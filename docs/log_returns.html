@@ -19,16 +19,16 @@ returns, compounding, return aggregation, quantitative finance" />
 <meta property="og:url" content="https://rmahfoud.github.io/quant-research/log_returns.html" />
 <meta property="og:locale" content="en_US" />
 <meta property="article:published_time" content="2026-09-06" />
-<meta property="article:modified_time" content="2026-10-13" />
+<meta property="article:modified_time" content="2026-10-20" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Simple and Log Returns" />
 <meta name="twitter:description" content="Why two return conventions exist, what each is exactly right for, and how the choice propagates through econometrics, risk models and ML features." />
-<meta property="og:image" content="https://rmahfoud.github.io/quant-research/og/log_returns.png?v=b026ba954e" />
+<meta property="og:image" content="https://rmahfoud.github.io/quant-research/og/log_returns.png?v=1b5e1014df" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Simple and Log Returns" />
-<meta name="twitter:image" content="https://rmahfoud.github.io/quant-research/og/log_returns.png?v=b026ba954e" />
+<meta name="twitter:image" content="https://rmahfoud.github.io/quant-research/og/log_returns.png?v=1b5e1014df" />
 <meta name="twitter:image:alt" content="Simple and Log Returns" />
 <script type="application/ld+json">
 {
@@ -50,7 +50,7 @@ returns, compounding, return aggregation, quantitative finance" />
     "name": "Robert Mahfoud"
   },
   "datePublished": "2026-09-06",
-  "dateModified": "2026-10-13",
+  "dateModified": "2026-10-20",
   "inLanguage": "en",
   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
   "isPartOf": {
@@ -60,7 +60,7 @@ returns, compounding, return aggregation, quantitative finance" />
   },
   "image": {
     "@type": "ImageObject",
-    "url": "https://rmahfoud.github.io/quant-research/og/log_returns.png?v=b026ba954e",
+    "url": "https://rmahfoud.github.io/quant-research/og/log_returns.png?v=1b5e1014df",
     "width": 1200,
     "height": 630
   }
@@ -1044,14 +1044,14 @@ Foundations</a>
 <ul>
 <li><a href="#1-what-a-return-is-and-why-there-are-two-of-them" id="toc-1-what-a-return-is-and-why-there-are-two-of-them">1. What a
 return is, and why there are two of them</a></li>
-<li><a href="#2-the-spine-additivity-or-linearity-never-both" id="toc-2-the-spine-additivity-or-linearity-never-both">2. The central
-trade-off: additivity or linearity, never both</a></li>
+<li><a href="#2-the-spine-additivity-or-linearity-never-both" id="toc-2-the-spine-additivity-or-linearity-never-both">2. Time
+additivity and portfolio linearity</a></li>
 <li><a href="#3-the-identity-catalogue" id="toc-3-the-identity-catalogue">3. The identity catalogue</a></li>
 </ul></li>
 <li><a href="#part-ii-statistical-theory" id="toc-part-ii-statistical-theory">Part II — Statistical theory</a>
 <ul>
 <li><a href="#4-distributional-properties-what-actually-differs" id="toc-4-distributional-properties-what-actually-differs">4.
-Distributional properties: what actually differs</a></li>
+Distributional properties: what differs</a></li>
 <li><a href="#5-comparability-laterally-and-longitudinally" id="toc-5-comparability-laterally-and-longitudinally">5. Comparability,
 laterally and longitudinally</a></li>
 <li><a href="#6-the-time-series-econometrics-of-returns" id="toc-6-the-time-series-econometrics-of-returns">6. The time-series
@@ -1086,50 +1086,43 @@ cited</a></li>
 </ul>
 </nav>
 <h1 id="simple-and-log-returns">Simple and Log Returns</h1>
-<h3 id="what-changes-when-you-take-the-logarithm-and-when-it-matters">What
-changes when you take the logarithm, and when it matters</h3>
+<h3 id="return-aggregation-statistical-properties-and-model-implementation">Return
+aggregation, statistical properties and model implementation</h3>
 <hr />
 <aside class="abstract">
 <h1 id="abstract">Abstract</h1>
-<p>Simple returns and log returns carry the same information, and
-neither approximates the other. Each one is exactly right for a
-different job. Log returns add across time. Simple returns add across
-positions. Wherever the two disagree, the gap is about half the
-variance. This chapter derives these facts and traces their consequences
-through econometrics, risk models and machine-learning features.</p>
-<p>No return measure can add both across time and across positions.
-Compounding creates a cross-term, and plain addition cannot represent
-it. Models of a price through time use logs: volatility models, option
-pricing, simulation and realised variance. Calculations that count money
-use simple returns: portfolio returns, attribution, profit and loss,
-costs, leverage and client reporting. A well-built system converts
-between the two in one place.</p>
-<p>The half-variance gap appears in many forms. It is the volatility
-drag on compound growth and the drift correction in geometric Brownian
-motion. It is also the Kelly growth rate, the rebalancing premium, and
-the difference between two versions of the Sharpe ratio. A 10% rise
-followed by a 10% fall leaves an investor down 1%. A threefold leveraged
-ETF on an index with 20% annual volatility trails three times the
-index’s growth by about 12 percentage points a year, from arithmetic
-alone.</p>
-<p>In many settings the choice does not matter. On daily stock data the
-two series correlate at 0.99996. Tree-based models give identical
-results for both, because a monotone transform preserves the order of a
-feature. The Sharpe ratio is the main exception. Its two versions differ
-by about half the annual volatility. The difference is 0.1 for a
-long-only stock portfolio and 0.3 for a volatile one. Volatility scaling
-matters about a thousand times more than the choice of measure. The same
-3% daily move ranges from half a standard deviation to 30 standard
-deviations across a realistic universe.</p>
-<p>Log returns do not exist for spreads, rates or profit-and-loss series
-that can be zero or negative. Taking the log of a return instead of one
-plus the return turns the return into a sign indicator without raising
-any error. Converting a predicted log return to a simple return gives a
-median rather than a mean. The resulting bias reorders a ranking. The
-chapter recommends scaling returns by volatility before choosing a
-measure. It also recommends adding across positions in simple returns
-and across time in log returns, with one conversion function between the
-two.</p>
+<p>Simple and log returns are invertible representations of the same
+positive gross return. They preserve information but support different
+aggregation operations. Log returns add across time, while portfolio
+weights combine simple returns across positions. No nontrivial return
+convention has both properties for arbitrary returns and portfolios.</p>
+<p>The difference between expected simple and log returns depends on the
+return distribution. For small returns and a negligible squared mean, it
+is approximately half the variance. Related variance corrections appear
+in compound growth, geometric Brownian motion, portfolio rebalancing and
+leverage. A 10% rise followed by a 10% fall reduces wealth by 1%. Under
+the chapter’s diffusion approximation, a fund with threefold daily
+leverage and an index volatility of 20% trails three times the index’s
+log growth by about 12 percentage points annually, before financing and
+fees.</p>
+<p>The numerical effect of the convention depends on the operation that
+follows it. At daily frequencies the difference between the two return
+series is usually small relative to differences in volatility across
+assets. Decision trees based on ordered thresholds produce the same
+training partitions after a strictly increasing transformation. Derived
+features such as rolling means need not preserve that ordering.
+Predictions for unseen observations can also differ near thresholds. For
+neural networks, scaling and tail treatment affect the fitted model
+under either convention.</p>
+<p>Log returns require a positive gross return. Taking the logarithm of
+a simple return instead of one plus that return produces invalid values
+for nonpositive observations. Exponentiating a predicted mean log return
+also does not generally recover the expected simple return. Under
+conditional normality it recovers the median; estimating the mean
+requires a conditional variance correction. The chapter recommends
+explicit return conventions at each calculation stage, volatility
+scaling for comparable model inputs, and tests that reconcile compounded
+wealth with portfolio profit and loss.</p>
 </aside>
 <hr />
 <p><strong>How to read this document.</strong> Sections 1–3 are the
@@ -1148,8 +1141,8 @@ who need only that. Sections 12–14 cover conventions, references, and
 the synthesis. Appendix A defines the supporting concepts in dependency
 order, and Appendix B lists additional works cited.</p>
 <p>For the short answer, read §2, the table in §3.6, and §14.</p>
-<p><strong>Objectives.</strong> After this chapter, you should be able
-to:</p>
+<p><strong>Objectives.</strong> After this chapter, the reader should be
+able to:</p>
 <ul>
 <li>explain why simple and log returns carry the same information, and
 why neither one approximates the other.</li>
@@ -1173,8 +1166,8 @@ replicated across independent datasets or implementations, with broad
 agreement.</li>
 <li><strong>[Contested]</strong> — documented, but researchers still
 disagree about magnitude, robustness, or cause.</li>
-<li><strong>[Hypothesis]</strong> — a proposed mechanism, not decisively
-tested.</li>
+<li><strong>[Hypothesis]</strong> — a proposed mechanism that still
+needs decisive testing.</li>
 <li><strong>[Practice]</strong> — practitioner convention. The evidence
 may be private or absent. A [Practice] claim has not been debunked.</li>
 </ul>
@@ -1358,8 +1351,7 @@ econometrics of returns, and the risk-free rate is <span class="math inline">\(r
 <h1 id="part-i-foundations">Part I — Foundations</h1>
 <h2 id="1-what-a-return-is-and-why-there-are-two-of-them">1. What a
 return is, and why there are two of them</h2>
-<h3 id="the-primitive-is-wealth-not-return">1.1 The primitive is wealth,
-not return</h3>
+<h3 id="wealth-and-gross-returns">1.1 Wealth and gross returns</h3>
 <p>Every return describes a change in a quantity of money. An investor
 holds <span class="math inline">\(W_{t-1}\)</span> dollars at the end of
 period <span class="math inline">\(t-1\)</span> and <span class="math inline">\(W_t\)</span> dollars at the end of period <span class="math inline">\(t\)</span>. Each convention in this chapter
@@ -1377,10 +1369,9 @@ return}} \qquad\qquad \underbrace{r_t = \ln G_t}_{\text{log
 return}}\]</span></p>
 <p>Neither coordinate is more fundamental than the other. Each is an
 invertible function of <span class="math inline">\(G_t\)</span>, so both
-carry exactly the same information. Common belief about log returns
-assumes otherwise, so this point comes first. The conventions differ in
-which <em>algebraic operations</em> on the coordinate correspond to
-meaningful operations on wealth. §2 makes this precise.</p>
+carry exactly the same information. The conventions differ in which
+<em>algebraic operations</em> on the coordinate correspond to meaningful
+operations on wealth. §2 makes this precise.</p>
 <p><strong>The map between them.</strong> The two coordinates are
 related by a bijection from <span class="math inline">\((-1,
 \infty)\)</span> onto <span class="math inline">\(\mathbb{R}\)</span>:</p>
@@ -1397,48 +1388,38 @@ around zero:</p>
 <p>The series converges for <span class="math inline">\(|R| &lt;
 1\)</span>. At the return magnitudes seen in practice, the quadratic
 term accounts for almost all of the gap between <span class="math inline">\(r\)</span> and <span class="math inline">\(R\)</span>.</p>
-<h3 id="the-wrong-intuition-and-why-it-costs-money">1.2 The wrong
-intuition, and why it costs money</h3>
-<p>Most readers start with this mental model:</p>
-<blockquote>
-<p><em>Log returns are an approximation to simple returns that is
-convenient because it makes them add up. The approximation is good for
-small returns and bad for large ones.</em></p>
-</blockquote>
-<p>Each clause of this model is wrong, and each error has
-consequences.</p>
-<p><strong>Log returns are not an approximation.</strong> The definition
-<span class="math inline">\(r = \ln(1+R)\)</span> is exact. The
-approximation is a separate claim, <span class="math inline">\(r \approx
-R\)</span>, about a different pair of objects. Much of the confusion in
-this area comes from conflating the log return with the approximation
-<span class="math inline">\(r \approx R\)</span>. The conflation
-suggests that the choice between conventions is a trade-off in
-precision. The choice is about which arithmetic operation should be
-exact. It involves no trade-off in precision.</p>
-<p><strong>Log returns do not “make returns add up” as a
-convenience.</strong> They make returns add up <em>across time</em>, and
-in exchange they stop adding up <em>across assets</em>. A theorem forces
-this exchange (§2). Simple returns have the complementary property. No
-third convention has both, and neither convention is the “right” one
-that the other approximates.</p>
-<p><strong>Whether the difference matters depends on the next operation,
-not on the size of the return.</strong> The choice does not affect a
-decision tree that takes a single 40% move as a raw feature (§11.2). The
-choice does affect a sequence of 0.5% moves that a pipeline compounds
-over ten years and then annualises. Here the per-period gap <span class="math inline">\(R_t - r_t \approx R_t^2/2\)</span> is <span class="math inline">\(1.25\times10^{-5}\)</span>, too small to notice on
+<h3 id="exact-definitions-and-approximation-error">1.2 Exact definitions
+and approximation error</h3>
+<p>The definition <span class="math inline">\(r = \ln(1+R)\)</span> is
+exact. The approximation is a separate claim, <span class="math inline">\(r \approx R\)</span>, about a different pair of
+objects. Much of the confusion in this area comes from conflating the
+log return with the approximation <span class="math inline">\(r \approx
+R\)</span>. The conflation suggests that the choice between conventions
+is a trade-off in precision. The choice is about which arithmetic
+operation should be exact. It involves no trade-off in precision.</p>
+<p>Log returns add across time but do not combine linearly across
+portfolio positions. The theorem in §2 establishes this incompatibility.
+Simple returns have the complementary property. No third convention has
+both, and neither convention is the “right” one that the other
+approximates.</p>
+<p>Whether the difference matters depends on the next operation, not on
+the size of the return. The choice does not affect a decision tree that
+takes a single 40% move as a raw feature (§11.2). The choice does affect
+a sequence of 0.5% moves that a pipeline compounds over ten years and
+then annualises. Here the per-period gap <span class="math inline">\(R_t
+- r_t \approx R_t^2/2\)</span> is <span class="math inline">\(1.25\times10^{-5}\)</span>, too small to notice on
 its own. The gap accumulates linearly in the number of periods, however,
 and over 2,520 trading days it reaches about 3 percentage points.</p>
-<p>A better mental model:</p>
+<p>The aggregation rules determine the convention:</p>
 <blockquote>
-<p><strong>Log returns are the natural coordinate for a process that
-evolves by multiplication. Simple returns are the natural coordinate for
-a quantity that adds across positions. A financial data pipeline does
-both, at different stages. A practitioner therefore needs both
-conventions, and needs to know which one each number is in.</strong></p>
+<p>Log returns are the natural coordinate for a process that evolves by
+multiplication. Simple returns are the natural coordinate for a quantity
+that adds across positions. A financial data pipeline does both, at
+different stages. A practitioner therefore needs both conventions, and
+needs to know which one each number is in.</p>
 </blockquote>
-<h3 id="vocabulary-and-the-things-that-share-a-name">1.3 Vocabulary and
-the things that share a name</h3>
+<h3 id="vocabulary-and-the-things-that-share-a-name">1.3 Return
+terminology</h3>
 <p>Several distinct objects share overlapping names, and the ambiguity
 commonly causes reconciliation errors between systems. The table gives
 each object one definition and lists its other names.</p>
@@ -1513,16 +1494,14 @@ arithmetic mean of the log returns. They are still different objects,
 because <span class="math inline">\(r_t\)</span> is a per-period
 quantity and <span class="math inline">\(g\)</span> summarises a sample.
 This chapter does not use the term.</p>
-<p>Two further distinctions cause more real-world damage than the choice
-between log and simple returns:</p>
+<p>Two further distinctions affect the measured returns directly:</p>
 <ul>
 <li><strong>Price return versus total return.</strong> The price return
 <span class="math inline">\(P_t/P_{t-1} - 1\)</span> ignores dividends,
 and the total return <span class="math inline">\((P_t + D_t)/P_{t-1} -
 1\)</span> includes them. For US equities at the index level, dividends
-are worth roughly 1.5–2% per year. That gap is larger than every
-second-order effect in this chapter, so settle it first, in either
-convention.</li>
+are worth roughly 1.5–2% per year. The treatment of dividends must
+therefore be explicit in either convention.</li>
 <li><strong>Adjusted versus unadjusted prices.</strong> Data vendors
 apply split and dividend adjustments retroactively, so an adjusted
 “close” series depends on the date of download. A missed two-for-one
@@ -1534,9 +1513,10 @@ in both (§9.6).</li>
 <h3 id="the-one-parameter-family-that-contains-both">1.4 The
 one-parameter family that contains both</h3>
 <p>Simple and log returns are the two endpoints of a continuum. The
-continuum explains why no convention in between is worth using. The
-Box–Cox family (<a href="https://www.jstor.org/stable/2984418" target="_blank">Box &amp; Cox, 1964</a>) applied to the gross return
-<span class="math inline">\(G = 1+R\)</span> is</p>
+family allows comparison of the aggregation properties of different
+conventions. The Box–Cox family (<a href="https://www.jstor.org/stable/2984418" target="_blank">Box &amp;
+Cox, 1964</a>) applied to the gross return <span class="math inline">\(G
+= 1+R\)</span> is</p>
 <p><span class="math display">\[
 f_\lambda(R) \;=\;
 \begin{cases}
@@ -1578,32 +1558,33 @@ timeline marks the moments when the field’s view changed.</p>
 the price itself as a Brownian motion gives a tractable theory, and it
 fits well at short horizons on liquid instruments. The model assigns
 positive probability to negative prices, and Bachelier himself noted
-this fatal defect. The same defect reappears in §4.2 as the “<span class="math inline">\(-100\%\)</span> floor,” the reason simple returns
-cannot be Gaussian.</p>
-<p><strong>Osborne’s argument was psychophysical and not
-mathematical.</strong> [Hypothesis] Writing in <em>Operations
-Research</em> in 1959, Osborne argued that investors perceive equal
-<em>ratios</em> of price as equally significant. This is the
-Weber–Fechner law from perception research, and it makes <span class="math inline">\(\ln P\)</span> the natural variable. The argument
-is not a proof, and the modern justification is different (variance
-stabilisation, §6.1). The field nonetheless moved because of it.</p>
-<p><strong>Mandelbrot’s challenge was never fully resolved, and it still
-shapes practice.</strong> [Contested] His 1963 finding is that cotton
-price changes have far fatter tails than the Gaussian, possibly with
-infinite variance. The finding is empirically robust in the tails. The
-open question is whether the variance is infinite, as in a
-stable-Paretian law, or merely large and time-varying, as ARCH models
-would later describe it. Researchers still debate the question for
-high-frequency data. The answer matters, because infinite variance would
-break the <span class="math inline">\(\sigma^2/2\)</span> corrections
-that this chapter relies on. The modern consensus leans toward finite
-variance with a time-varying scale. It also leans toward a tail index of
-about 3–5 for daily equity returns. With that tail index, enough moments
-exist for the corrections to be meaningful. Too few exist for
-trustworthy inference based on fourth moments.</p>
-<p><strong>The log convention won in continuous-time finance, but not in
-the cross-section.</strong> Derivatives pricing, volatility modelling,
-and time-series econometrics work almost entirely in logs. Asset-pricing
+this violation of the positive-price assumption. The same defect
+reappears in §4.2 as the “<span class="math inline">\(-100\%\)</span>
+floor,” the reason simple returns cannot be Gaussian.</p>
+<p>Osborne’s argument was psychophysical and not mathematical.
+[Hypothesis] Writing in <em>Operations Research</em> in 1959, Osborne
+argued that investors perceive equal <em>ratios</em> of price as equally
+significant. This is the Weber–Fechner law from perception research, and
+it makes <span class="math inline">\(\ln P\)</span> the natural
+variable. The argument is not a proof, and the modern justification is
+different (variance stabilisation, §6.1). The field nonetheless moved
+because of it.</p>
+<p>Mandelbrot’s challenge was never fully resolved, and it still shapes
+practice. [Contested] His 1963 finding is that cotton price changes have
+far fatter tails than the Gaussian, possibly with infinite variance. The
+finding is empirically robust in the tails. The open question is whether
+the variance is infinite, as in a stable-Paretian law, or large and
+time-varying, as ARCH models would later describe it. Researchers still
+debate the question for high-frequency data. The answer matters, because
+infinite variance would break the <span class="math inline">\(\sigma^2/2\)</span> corrections that this chapter
+relies on. The modern consensus leans toward finite variance with a
+time-varying scale. It also leans toward a tail index of about 3–5 for
+daily equity returns. With that tail index, enough moments exist for the
+corrections to be meaningful. Too few exist for trustworthy inference
+based on fourth moments.</p>
+<p>The log convention won in continuous-time finance, but not in the
+cross-section. Derivatives pricing, volatility modelling, and
+time-series econometrics work almost entirely in logs. Asset-pricing
 tests, portfolio construction, and performance reporting work almost
 entirely in simple returns. §12 argues that this split is correct.</p>
 <blockquote>
@@ -1630,13 +1611,13 @@ additivity did not.</li>
 </ol>
 </blockquote>
 <hr />
-<h2 id="2-the-spine-additivity-or-linearity-never-both">2. The central
-trade-off: additivity or linearity, never both</h2>
+<h2 id="2-the-spine-additivity-or-linearity-never-both">2. Time
+additivity and portfolio linearity</h2>
 <p>This section states the idea from which the rest of the chapter
 follows. Sections 3 through 14 are consequences of it, instances of it,
 or practical accommodations to it.</p>
-<h3 id="the-two-properties-you-want">2.1 The two properties you
-want</h3>
+<h3 id="time-and-portfolio-aggregation">2.1 Time and portfolio
+aggregation</h3>
 <p>Analysts aggregate financial data along two axes. A return measure
 should behave well along both.</p>
 <p><strong>Axis 1: time.</strong> An investor holds one asset for <span class="math inline">\(h\)</span> periods. The wealth relative over the
@@ -1670,8 +1651,8 @@ R_i, \qquad\qquad\;\; R_p = \textstyle\sum_i w_i R_i \quad\text{(exact)}
 \end{aligned}
 \]</span></p>
 <h3 id="the-impossibility-theorem">2.2 The impossibility theorem</h3>
-<p>A natural question is whether some other transform could have both
-properties. None can, and the proof takes three lines.</p>
+<p>No nonconstant transform has both properties. The following argument
+establishes this incompatibility.</p>
 <blockquote>
 <p><strong>Proposition.</strong> Let <span class="math inline">\(f :
 (-1, \infty) \to \mathbb{R}\)</span> be continuous, and suppose both</p>
@@ -1716,21 +1697,20 @@ represent. Simple returns are linear, so they cannot represent the
 cross-term, and that is why they fail to compound. Log returns turn
 multiplication into addition, so the transform already includes the
 cross-term, and that is why they fail to average across a portfolio.</p>
-<p>The result fits in one sentence: <strong>a transform cannot linearise
-multiplication and preserve addition at the same time.</strong></p>
+<p>The result fits in one sentence: a transform cannot linearise
+multiplication and preserve addition at the same time.</p>
 <h3 id="the-size-of-the-error-from-ignoring-the-theorem">2.3 The size of
 the error from ignoring the theorem</h3>
 <p>The theorem says that one property must be given up. The cost of
 giving it up is the practical question, and the theorem does not state
 it. Both gaps have simple second-order expressions. The two gaps are the
 same quantity.</p>
-<p><strong>Cost of using log returns across a portfolio.</strong> By the
-concavity of <span class="math inline">\(\ln\)</span> (Jensen’s
-inequality),</p>
+<p>Cost of using log returns across a portfolio. By the concavity of
+<span class="math inline">\(\ln\)</span> (Jensen’s inequality),</p>
 <p><span class="math display">\[r_p \;=\; \ln\Big(1 + \sum_i w_i
 R_i\Big) \;\ge\; \sum_i w_i \ln(1 + R_i) \;=\; \sum_i w_i
 r_i\]</span></p>
-<p>So a naive average of log returns across a portfolio always
+<p>So a weighted average of log returns across a portfolio always
 <em>understates</em> the portfolio’s log return. Jensen’s inequality
 needs the weights to form a probability distribution, so this subsection
 assumes a long-only book, <span class="math inline">\(w_i \ge
@@ -1760,9 +1740,9 @@ mis-aggregating log returns is therefore exactly the diversification
 return. Two equally weighted, uncorrelated assets with 30% volatility
 each generate <span class="math inline">\(\tfrac12(0.09 - 0.045) =
 2.25\%\)</span> per year of it.</p>
-<p><strong>Cost of using simple returns across time.</strong> Compare
-the compounded product of <span class="math inline">\(h\)</span> simple
-returns with their sum:</p>
+<p>Cost of using simple returns across time. Compare the compounded
+product of <span class="math inline">\(h\)</span> simple returns with
+their sum:</p>
 <p><span class="math display">\[\prod_{i=1}^{h}(1+R_i) - 1 \;=\; \sum_i
 R_i \;+\; \underbrace{\sum_{i&lt;j} R_i R_j}_{\text{first cross-term}}
 \;+\; \cdots\]</span></p>
@@ -1770,9 +1750,11 @@ R_i \;+\; \underbrace{\sum_{i&lt;j} R_i R_j}_{\text{first cross-term}}
 mean <span class="math inline">\(\mu\)</span>, the leading discrepancy
 has expectation <span class="math inline">\(\binom{h}{2}\mu^2 \approx
 \tfrac12 h^2\mu^2\)</span>. It grows <strong>quadratically</strong> in
-the horizon. This mechanism underlies the most common reporting error in
-the industry. The error is quoting <span class="math inline">\(A \cdot
-\bar R\)</span> as an “annualised return.” With a daily <span class="math inline">\(\bar R = 0.0004\)</span> and <span class="math inline">\(A = 252\)</span>, <span class="math inline">\(A\bar R = 10.08\%\)</span>, while <span class="math inline">\((1+\bar R)^{252} - 1 = 10.60\%\)</span>. The
+the horizon. This mechanism explains errors that arise when reports
+equate arithmetic mean returns with compound growth. The error is
+quoting <span class="math inline">\(A \cdot \bar R\)</span> as an
+“annualised return.” With a daily <span class="math inline">\(\bar R =
+0.0004\)</span> and <span class="math inline">\(A = 252\)</span>, <span class="math inline">\(A\bar R = 10.08\%\)</span>, while <span class="math inline">\((1+\bar R)^{252} - 1 = 10.60\%\)</span>. The
 cross-terms add 52 bp, so the linear figure is <em>below</em> the
 compounded one by that amount. Ignoring compounding therefore
 understates the return. <span class="math inline">\(A\bar R\)</span> is
@@ -1781,14 +1763,15 @@ effect, volatility drag. §3.5 combines the two effects.</p>
 <h3 id="two-exceptions">2.4 Two exceptions</h3>
 <p>The theorem concerns exact properties for arbitrary inputs. Two
 special structures escape it, and both arise in practice.</p>
-<p><strong>Continuous rebalancing makes log returns portfolio-linear in
-the limit.</strong> Suppose continuous rebalancing holds the weights
-fixed. Over an infinitesimal interval, the portfolio’s
-<em>instantaneous</em> log return then satisfies <span class="math inline">\(dr_p = \sum_i w_i \, dr_i + \tfrac12(\sum_i
-w_i\sigma_i^2 - \sigma_p^2)\,dt\)</span>. The relation is linear up to a
-deterministic Itô correction, and that correction is the diversification
-return again. This is why continuous-time portfolio theory can work in
-logs throughout, while discrete-time portfolio construction cannot.</p>
+<p>Continuous rebalancing makes log returns portfolio-linear in the
+limit. Suppose continuous rebalancing holds the weights fixed. Over an
+infinitesimal interval, the portfolio’s <em>instantaneous</em> log
+return then satisfies <span class="math inline">\(dr_p = \sum_i w_i \,
+dr_i + \tfrac12(\sum_i w_i\sigma_i^2 - \sigma_p^2)\,dt\)</span>. The
+relation is linear up to a deterministic Itô correction, and that
+correction is the diversification return again. This is why
+continuous-time portfolio theory can work in logs throughout, while
+discrete-time portfolio construction cannot.</p>
 <p><strong>Single-asset problems have no cross-section.</strong> If
 <span class="math inline">\(N = 1\)</span>, portfolio linearity is
 vacuous. No argument then opposes log returns until the conversion to
@@ -1797,7 +1780,7 @@ of practical work falls in this regime: volatility estimation,
 single-name signal research, and univariate time-series modelling. For
 that work, the debate does not arise.</p>
 <h3 id="the-second-job-logs-do-which-has-nothing-to-do-with-additivity">2.5
-The second job logs do, which has nothing to do with additivity</h3>
+Monotone transformations and rankings</h3>
 <p>Additivity is the property usually cited for log returns. Another
 property makes the log transform indispensable in econometrics:
 <strong>variance stabilisation</strong>. The argument is separate,
@@ -1818,10 +1801,11 @@ drift. Then <span class="math inline">\(\operatorname{Var}\big(\phi(P_t)
 this variance to be free of <span class="math inline">\(P_{t-1}\)</span>, the transform must satisfy</p>
 <p><span class="math display">\[\phi&#39;(P) \;\propto\; \frac{1}{P}
 \qquad\Longrightarrow\qquad \phi(P) = a\ln P + b\]</span></p>
-<p>[Fact] <strong>The logarithm is the unique variance-stabilising
-transform for a process whose volatility is proportional to its
-level.</strong> It is unique up to the affine rescaling by <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>, which changes nothing. This is why
-analysts run unit-root tests, cointegration, ARIMA, and GARCH on log
+<p>[Fact] The logarithm is the unique variance-stabilising transform for
+a process whose volatility is proportional to its level. It is unique up
+to the affine rescaling by <span class="math inline">\(a\)</span> and
+<span class="math inline">\(b\)</span>, which changes nothing. This is
+why analysts run unit-root tests, cointegration, ARIMA, and GARCH on log
 prices rather than on prices. The reason is independent of the
 additivity argument. Differencing raw prices instead would give a series
 whose variance grows with the price level. That unmodelled trend in the
@@ -1832,7 +1816,7 @@ econometricians prefer logs. They prefer logs because the residuals
 become homoskedastic, so the asymptotic theory applies. Returns adding
 up is not the reason.</p>
 <h3 id="the-third-generative-idea-one-correction-term-in-many-forms">2.6
-The third generative idea: one correction term in many forms</h3>
+Variance corrections across applications</h3>
 <p>To leading order, the gap between the two conventions is always the
 same quantity. For any smooth <span class="math inline">\(\phi\)</span>,
 the second-order delta method gives</p>
@@ -2100,11 +2084,11 @@ D_t/P_{t-1}\)</span></td>
 </tr>
 </tbody>
 </table>
-<p>The last two rows are the ones practitioners forget.
-<strong>Dividends and leverage are additive in simple returns, not in
-logs.</strong> A 3× daily-rebalanced ETF has a simple return of exactly
-<span class="math inline">\(3R_t\)</span> before costs, and a log return
-of <span class="math inline">\(\ln(1 + 3R_t) \neq 3r_t\)</span>. For
+<p>The last two rows are the ones practitioners forget. Cash
+distributions and proportional exposure enter simple-return calculations
+linearly. Their effect on log returns requires conversion. A 3×
+daily-rebalanced ETF has a simple return of exactly <span class="math inline">\(3R_t\)</span> before costs, and a log return of
+<span class="math inline">\(\ln(1 + 3R_t) \neq 3r_t\)</span>. For
 leveraged products, and for splitting a total return into price and
 income components, simple returns are exact and logs are the
 approximation. The leverage case is the clearest counterexample to the
@@ -2116,12 +2100,12 @@ any return distribution with mean <span class="math inline">\(\mu\)</span> and v
 \frac{\sigma^2}{2(1+\mu)^2}\;\approx\; \mu - \frac{\sigma^2}{2},
 \qquad\qquad s^2 \;\approx\;
 \frac{\sigma^2}{(1+\mu)^2}\;\approx\;\sigma^2\]</span></p>
-<p><strong>The two conventions disagree about the mean at first order in
-the variance, and they agree about the variance to the same
-order.</strong> This asymmetry explains why nearly every discrepancy in
-this chapter is a <em>level</em> discrepancy in a mean and not a scale
-discrepancy in a volatility. Volatility estimates barely depend on the
-convention. Return estimates depend on it strongly.</p>
+<p>The two conventions disagree about the mean at first order in the
+variance, and they agree about the variance to the same order. This
+asymmetry explains why nearly every discrepancy in this chapter is a
+<em>level</em> discrepancy in a mean and not a scale discrepancy in a
+volatility. Volatility estimates barely depend on the convention. Return
+estimates depend on it strongly.</p>
 <p><strong>Exact, under lognormality</strong> (<span class="math inline">\(r \sim \mathcal{N}(m, s^2)\)</span>, so <span class="math inline">\(1+R\)</span> is lognormal):</p>
 <p><span class="math display">\[
 \begin{aligned}
@@ -2138,10 +2122,9 @@ inverts it. Both directions are in constant use. The left column turns
 simulated log returns into economic quantities. The right column turns a
 historical mean and volatility in percentage terms into the parameters
 of a simulation.</p>
-<p><strong>A perfectly symmetric log-return distribution produces a
-right-skewed simple-return distribution, and the skew grows with the
-horizon.</strong> The table shows the size of the effect for equity-like
-volatility.</p>
+<p>A perfectly symmetric log-return distribution produces a right-skewed
+simple-return distribution, and the skew grows with the horizon. The
+table shows the size of the effect for equity-like volatility.</p>
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -2203,10 +2186,9 @@ volatility.</p>
 \exp\!\left(\frac1h\sum_{i=1}^{h} r_i\right) \;=\; \exp(\bar
 r)\]</span></p>
 <p>By the arithmetic–geometric mean inequality, <span class="math inline">\(g \le \bar R\)</span> always, with equality if and
-only if every <span class="math inline">\(R_i\)</span> is identical.
-<strong>The arithmetic mean of a return series is an upper bound on what
-the investor actually earned.</strong> The bound is strict whenever
-returns vary at all.</p>
+only if every <span class="math inline">\(R_i\)</span> is identical. The
+arithmetic mean of a return series is an upper bound on what the
+investor earned. The bound is strict whenever returns vary at all.</p>
 <p><strong>Second-order.</strong> Expanding, with <span class="math inline">\(\hat\sigma^2 = \tfrac1h\sum_i (R_i - \bar
 R)^2\)</span> the in-sample variance:</p>
 <p><span class="math display">\[g \;\approx\; \bar R -
@@ -2279,12 +2261,12 @@ leverage follows from the same <span class="math inline">\(\sigma^2/2\)</span> t
 10%/20% asset, <span class="math inline">\(L^\ast = 0.10/0.04 =
 2.5\)</span>, and the table shows <span class="math inline">\(g\)</span>
 peaking between <span class="math inline">\(2\times\)</span> and <span class="math inline">\(3\times\)</span>, as predicted.</p>
-<p>The table is also the clearest argument that <strong>volatility is a
-direct subtraction from compound return, not merely a measure of
-risk.</strong> An investor who maximises the long-run growth rate of
-wealth must account for volatility even with no risk aversion at all,
-because volatility reduces growth. Log-return arithmetic shows this fact
-immediately. Simple-return arithmetic does not.</p>
+<p>The table is also the clearest argument that volatility is a direct
+subtraction from compound return, not a measure of risk. An investor who
+maximises the long-run growth rate of wealth must account for volatility
+even with no risk aversion at all, because volatility reduces growth.
+Log-return arithmetic shows this fact immediately. Simple-return
+arithmetic does not.</p>
 <h3 id="annualisation-and-horizon-scaling">3.5 Annualisation and horizon
 scaling</h3>
 <p>The table gives the horizon-scaling and annualisation rules in each
@@ -2349,7 +2331,7 @@ however, does not subtract volatility drag. The accurate annualised
 <em>growth</em> figure is <span class="math inline">\(\exp(A\bar
 r)-1\)</span>, which is lower than both, so <span class="math inline">\(A\bar R\)</span> overstates growth.</p>
 <h3 id="the-summary-table">3.6 The summary table</h3>
-<p>The table below is the most useful single reference in the chapter.
+<p>The table below collects the aggregation and conversion identities.
 It lists common operations and marks the convention in which each one is
 exact.</p>
 <table>
@@ -2436,8 +2418,7 @@ exact.</p>
 </table>
 <p>The last row records that the two conventions are monotonically
 related, so any statement about <em>rankings</em> holds in both. §11.2
-turns this fact into the central practical result for tree-based
-models.</p>
+turns this fact into the invariance result for tree-based models.</p>
 <blockquote>
 <h3 id="key-takeaways-2">§3 Key takeaways</h3>
 <ol type="1">
@@ -2458,7 +2439,8 @@ peak at the Kelly fraction <span class="math inline">\(\mu/\sigma^2\)</span>. A 
 <li>The log transform itself produces some of the observed right skew in
 long-horizon simple returns. Symmetric annual log returns with <span class="math inline">\(s = 0.20\)</span> imply a skew of 0.61 in simple
 returns.</li>
-<li>Dividends and leverage are additive in simple returns, not in logs.
+<li>Cash distributions and proportional exposure enter simple-return
+calculations linearly. Their effect on log returns requires conversion.
 Leveraged products are the standard counterexample to the claim that
 logs are unconditionally better.</li>
 </ol>
@@ -2466,7 +2448,7 @@ logs are unconditionally better.</li>
 <hr />
 <h1 id="part-ii-statistical-theory">Part II — Statistical theory</h1>
 <h2 id="4-distributional-properties-what-actually-differs">4.
-Distributional properties: what actually differs</h2>
+Distributional properties: what differs</h2>
 <p>A common claim is that “log returns are normally distributed.” As an
 empirical statement about daily data, the claim is false. As a statement
 about a <em>model</em>, it is true. This section explains the difference
@@ -2483,11 +2465,11 @@ forty years:</p>
 <ol type="1">
 <li><strong>Prices stay positive.</strong> <span class="math inline">\(P_T = P_0 e^{X}\)</span> with <span class="math inline">\(X\)</span> real is strictly positive by
 construction, which removes Bachelier’s defect.</li>
-<li><strong>The model is closed under time aggregation.</strong> A sum
-of independent Gaussians is Gaussian. A model calibrated on daily data
-therefore makes an internally consistent statement about monthly data,
-with parameters <span class="math inline">\((Tm, Ts^2)\)</span>, and
-needs no refitting.</li>
+<li>The model is closed under time aggregation. A sum of independent
+Gaussians is Gaussian. A model calibrated on daily data therefore makes
+an internally consistent statement about monthly data, with parameters
+<span class="math inline">\((Tm, Ts^2)\)</span>, and needs no
+refitting.</li>
 <li><strong>Expectations of payoffs have closed forms.</strong> <span class="math inline">\(\mathbb{E}[e^{r}] = e^{m + s^2/2}\)</span> is the
 moment generating function of the Gaussian evaluated at 1. Every
 Black–Scholes-type formula integrates a payoff against a lognormal
@@ -2496,8 +2478,7 @@ density in the same way.</li>
 <p>Point 2 is the deepest of the three, though analysts usually take it
 for granted. §4.2 develops it.</p>
 <h3 id="why-simple-returns-cannot-be-gaussian-and-why-it-is-not-a-technicality">4.2
-Why simple returns cannot be Gaussian, and why it is not a
-technicality</h3>
+Gaussian models and the lower bound on simple returns</h3>
 <p>Two arguments show this. The first is weak, and the second is
 strong.</p>
 <p><strong>The weak argument: support.</strong> A limited-liability
@@ -2550,16 +2531,14 @@ obvious example. A modeller cannot <strong>choose the family in
 simple-return coordinates</strong>. [Fact] The simple-return families
 that aggregate consistently are exactly the images under <span class="math inline">\(R = e^{r}-1\)</span> of the infinitely divisible
 ones. Only logs can <em>state</em> the closure condition. None of the
-distributions a modeller would actually fit to a simple-return series
-(Gaussian, Student-<span class="math inline">\(t\)</span>, skew-<span class="math inline">\(t\)</span>, a mixture of normals) is among those
+distributions a modeller would fit to a simple-return series (Gaussian,
+Student-<span class="math inline">\(t\)</span>, skew-<span class="math inline">\(t\)</span>, a mixture of normals) is among those
 images.</p>
-<p>This theorem underlies the practitioner rule of thumb. <strong>Log
-returns are the only coordinate in which “the distribution at horizon
-<span class="math inline">\(h\)</span>” is determined by “the
-distribution at horizon 1.”</strong> The rule does not rest on log
-returns being more normal.</p>
-<h3 id="what-the-data-actually-looks-like">4.3 What the data actually
-looks like</h3>
+<p>This theorem underlies the practitioner rule of thumb. Log returns
+are the only coordinate in which “the distribution at horizon <span class="math inline">\(h\)</span>” is determined by “the distribution at
+horizon 1.” The rule does not rest on log returns being more normal.</p>
+<h3 id="what-the-data-looks-like">4.3 Empirical return
+distributions</h3>
 <p>[Fact] The table lists the “stylized facts” of <a href="http://www-stat.wharton.upenn.edu/~steele/Resources/FTSResources/StylizedFacts/Cont2001.pdf" target="_blank">Cont (2001)</a>, the standard reference list.
 Researchers have replicated each across markets, asset classes, and
 decades. Any candidate model has to reproduce them. The right-hand
@@ -2620,18 +2599,18 @@ run-ups</td>
 </tr>
 </tbody>
 </table>
-<p>Quotations of this list often omit the right-hand column. <strong>At
-daily frequency, on liquid equities, switching conventions changes none
-of the first three facts qualitatively.</strong> The sample excess
-kurtosis of daily S&amp;P 500 returns typically lies between 5 and 25,
-depending on the sample window and on whether the window includes
-October 1987. On a window without a crash, the simple-return and
-log-return figures agree to within about 1%. On a window that contains
-October 1987, the log figure is visibly larger. §4.5 gives the reason:
-the transform stretches the single observation that dominates the fourth
-moment. Either way, the heavy tails are a property of markets. No
-transform removes them. A claim that log returns “fix” non-normality
-confuses the daily case with the annual case.</p>
+<p>Quotations of this list often omit the right-hand column. At daily
+frequency, on liquid equities, switching conventions changes none of the
+first three facts qualitatively. The sample excess kurtosis of daily
+S&amp;P 500 returns typically lies between 5 and 25, depending on the
+sample window and on whether the window includes October 1987. On a
+window without a crash, the simple-return and log-return figures agree
+to within about 1%. On a window that contains October 1987, the log
+figure is visibly larger. §4.5 gives the reason: the transform stretches
+the single observation that dominates the fourth moment. Either way, the
+heavy tails are a property of markets. No transform removes them. A
+claim that log returns “fix” non-normality confuses the daily case with
+the annual case.</p>
 <p>The convention does matter for the fourth row and for the two
 asymmetry rows below it.</p>
 <h3 id="aggregational-gaussianity-runs-in-opposite-directions">4.4
@@ -2687,11 +2666,10 @@ shows.</p>
   the (negligible) induced amount. What the picture shows is which way each
   effect runs. Past about six months the log curve sits on the floor at this
   resolution and is hidden under the induced curve until that one lifts off.</code></pre>
-<p>The chart carries two lessons. <strong>Longitudinally, log returns
-are decisively more comparable</strong>, because a distributional
-statement made at one horizon transfers to another. <strong>At short
-horizons, the choice does not matter here</strong>, because both series
-are non-Gaussian for reasons unrelated to the transform.</p>
+<p>Under the aggregation assumptions used in this chart, log returns
+permit comparison of distributional shape across horizons. At short
+horizons, the choice does not matter here, because both series are
+non-Gaussian for reasons unrelated to the transform.</p>
 <h3 id="the-tail-asymmetry-the-transform-introduces">4.5 The tail
 asymmetry the transform introduces</h3>
 <p>Because <span class="math inline">\(\ln(1+R)\)</span> is concave, it
@@ -2744,15 +2722,16 @@ has a bounded left tail and an unbounded right tail. In log coordinates
 both tails are unbounded, and a halving is the exact negative of a
 doubling.</p>
 <p>This asymmetry has a practical consequence that counts against log
-returns. §11.3 returns to it. [Practice] <strong>For any method that
-squares its errors or assumes light tails, log returns can be the worse
-choice on crash-heavy data.</strong> A <span class="math inline">\(-90\%\)</span> day is a <span class="math inline">\(-2.3\)</span> observation in log space and only a
-<span class="math inline">\(-0.9\)</span> observation in simple space. A
-Gaussian likelihood fitted in logs to a series that contains delistings,
-halts, or bankruptcies amplifies exactly the observations that will
-dominate the loss.</p>
-<h3 id="what-does-not-differ-the-information">4.6 What does not differ:
-the information</h3>
+returns. §11.3 returns to it. [Practice] For any method that squares its
+errors or assumes light tails, log returns can be the worse choice on
+crash-heavy data. A <span class="math inline">\(-90\%\)</span> day is a
+<span class="math inline">\(-2.3\)</span> observation in log space and
+only a <span class="math inline">\(-0.9\)</span> observation in simple
+space. A Gaussian likelihood fitted in logs to a series that contains
+delistings, halts, or bankruptcies amplifies exactly the observations
+that will dominate the loss.</p>
+<h3 id="what-does-not-differ-the-information">4.6 Information preserved
+by the transformation</h3>
 <p>How much the choice can matter is limited, and the limit constrains
 every claim that follows.</p>
 <p>The map <span class="math inline">\(R \mapsto \ln(1+R)\)</span> is a
@@ -2773,9 +2752,9 @@ the denominator alike and cancels:</p>
 <p><span class="math display">\[\frac{L_{\mathcal{H}_1}(r_1,\dots,r_n)}{L_{\mathcal{H}_0}(r_1,\dots,r_n)}
 \;=\;
 \frac{L_{\mathcal{H}_1}(R_1,\dots,R_n)}{L_{\mathcal{H}_0}(R_1,\dots,R_n)}\]</span></p>
-<p>[Fact] <strong>A likelihood ratio test has identical power in either
-coordinate system.</strong> This settles whether log returns can support
-more powerful conclusions. The transform itself cannot make them more
+<p>[Fact] A likelihood ratio test has identical power in either
+coordinate system. This settles whether log returns can support more
+powerful conclusions. The transform itself cannot make them more
 powerful. Neither series contains information absent from the other, and
 no test is intrinsically more powerful in one coordinate.</p>
 <p>Differences in power do occur. They enter through three channels, and
@@ -2789,8 +2768,8 @@ hypothesis, not from the logarithm.</li>
 under a non-linear transform: <span class="math inline">\(\overline{\ln(1+R)} \neq \ln(1+\bar R)\)</span>.
 If the estimand is a compound growth rate, computing it in the wrong
 coordinate biases it by <span class="math inline">\(\sigma^2/2\)</span>
-at any sample size. The error is an <em>inconsistency</em>, not
-noise.</li>
+at any sample size. The error results from inconsistent
+transformations.</li>
 <li><strong>Aggregation exactness.</strong> If a pipeline sums returns
 anywhere, the sum is exact in one coordinate and approximate in the
 other.</li>
@@ -2818,8 +2797,8 @@ differs only on samples that contain a crash, and then the log figure is
 the larger. Claims that logs “fix normality” confuse the daily case with
 the annual case.</li>
 <li>As the horizon grows, log returns become more Gaussian, while simple
-returns become more lognormal and more skewed. This is the real
-longitudinal advantage of logs.</li>
+returns become more lognormal and more skewed. This result requires the
+aggregation assumptions stated in §4.4.</li>
 <li>The log transform stretches the left tail and compresses the right
 tail: a <span class="math inline">\(-90\%\)</span> move is a <span class="math inline">\(-2.3\)</span> log observation. On crash-heavy
 data, this can make squared-error objectives <em>worse</em> behaved in
@@ -2901,10 +2880,9 @@ distributional family imposed on log returns extends coherently to every
 horizon, and one imposed on simple returns does not. A statement such as
 “this is a three-sigma move” therefore transfers between horizons in log
 coordinates but not in simple coordinates.</p>
-<p><strong>Count 3: symmetry, which is a metric property.</strong> In
-log coordinates, a move up and the move that exactly undoes it are
-negatives of each other. In simple coordinates they are not, as the
-table shows.</p>
+<p>Count 3: symmetry, which is a metric property. In log coordinates, a
+move up and the move that exactly undoes it are negatives of each other.
+In simple coordinates they are not, as the table shows.</p>
 <table>
 <thead>
 <tr>
@@ -2952,11 +2930,9 @@ S&amp;P 500 volatility ranged from roughly 0.35% in mid-2017 to roughly
 that. §5.4 describes a method that does.</p>
 <h3 id="lateral-comparability-log-returns-do-not-win-with-two-exceptions">5.3
 Lateral comparability: log returns do not win, with two exceptions</h3>
-<p><strong>Log returns are not more comparable across assets at short
-horizons, and the usual argument for them is wrong.</strong> Both
-conventions are already scale-free. The naive argument that “logs put
-everything on the same scale” therefore fails, because simple returns
-already do that.</p>
+<p>Both return conventions are scale-free. At short horizons, taking
+logs does not address the differences in volatility that limit
+comparisons across assets.</p>
 <p>The claim holds in two places and fails in a third.</p>
 <p><strong>Where it is true: long-horizon cross-sections.</strong> The
 skewness table in §3.3 shows that the log transform removes a shape
@@ -2974,12 +2950,12 @@ kurtosis is 0.37 and 515. A regression of annual simple returns on
 characteristics across this cross-section has residuals whose shape
 varies across observations by a factor of 24 in skewness and 1,400 in
 kurtosis. Least squares behaves badly in exactly that setting. In log
-coordinates the shapes are far closer. [Practice]
-<strong>Recommendation: use log returns for long-horizon cross-sectional
-regressions.</strong> The practice rests on the arithmetic above.</p>
-<p><strong>Where it is true: exact multiplicative decompositions across
-a cross-section.</strong> For a holder of foreign assets, the USD return
-of asset <span class="math inline">\(i\)</span> decomposes as</p>
+coordinates the shapes are far closer. [Practice] Recommendation: use
+log returns for long-horizon cross-sectional regressions. The practice
+rests on the arithmetic above.</p>
+<p>Where it is true: exact multiplicative decompositions across a
+cross-section. For a holder of foreign assets, the USD return of asset
+<span class="math inline">\(i\)</span> decomposes as</p>
 <p><span class="math display">\[r_i^{\mathrm{USD}} \;=\;
 r_i^{\mathrm{loc}} \;+\; r^{\mathrm{fx}} \qquad\text{exactly, for every
 } i\]</span></p>
@@ -2991,16 +2967,15 @@ and currency contributions, or for hedging a currency overlay, log
 coordinates make the decomposition exact and simple coordinates do not.
 The same structure applies to inflation, fees, and any chain of gross
 returns.</p>
-<p><strong>Where it is false: leverage, income, and portfolio
-aggregation.</strong> This repeats §3.2, because readers commonly
-over-correct here. A leveraged product’s return is exactly <span class="math inline">\(L\)</span> times the underlying’s <em>simple</em>
-return. Dividends add to the <em>simple</em> price return. The
-portfolio’s <em>simple</em> return is the weighted average of its
-constituents’ simple returns. Moving any of these into logs replaces an
-identity with an approximation.</p>
-<h3 id="what-actually-makes-returns-comparable-and-the-numbers-that-settle-it">5.4
-What actually makes returns comparable, and the numbers that settle
-it</h3>
+<p>Where it is false: leverage, income, and portfolio aggregation. This
+repeats §3.2, because readers commonly over-correct here. A leveraged
+product’s return is exactly <span class="math inline">\(L\)</span> times
+the underlying’s <em>simple</em> return. Dividends add to the
+<em>simple</em> price return. The portfolio’s <em>simple</em> return is
+the weighted average of its constituents’ simple returns. Moving any of
+these into logs replaces an identity with an approximation.</p>
+<h3 id="what-makes-returns-comparable-and-the-numbers-that-settle-it">5.4
+Volatility normalisation for return comparisons</h3>
 <p>The effects above are second-order. The first-order effect is
 volatility, and neither convention addresses it.</p>
 <p>The table shows what a <span class="math inline">\(+3\%\)</span>
@@ -3061,7 +3036,7 @@ factor of 50. The choice between log and simple returns changes its
 value by 1.5%. The former is roughly three orders of magnitude more
 important, and it is available in either convention.</p>
 </blockquote>
-<p>This calibration is the most useful one in the chapter. It should set
+<p>This calibration compares the size of the two effects. It should set
 how much weight a reader gives the rest of the chapter. Consider a
 choice between two options:</p>
 <ol type="1">
@@ -3127,8 +3102,8 @@ econometrics of returns</h2>
 <p>In time-series econometrics the log transform is a requirement. Each
 subsection names a standard method and states exactly what breaks when
 the method receives simple returns.</p>
-<h3 id="stationarity-unit-roots-and-the-thing-you-should-difference">6.1
-Stationarity, unit roots, and the thing you should difference</h3>
+<h3 id="stationarity-unit-roots-and-differencing">6.1 Stationarity, unit
+roots and differencing</h3>
 <p>Time-series econometrics usually assumes that the modelled series is
 covariance-stationary. Its mean and variance are constant, and its
 autocovariances depend only on the lag. Prices are not stationary, so
@@ -3156,9 +3131,9 @@ Phillips–Perron, KPSS, Johansen) on <span class="math inline">\(p_t\)</span>, 
 invalid. The derivation of the asymptotic distribution of its test
 statistic assumes homoskedastic innovations. Heteroskedasticity
 proportional to the level invalidates the critical values.</p>
-<p><strong>The cost of differencing, and fractional differencing as the
-compromise.</strong> A full first difference achieves stationarity by
-discarding the series’ information about its own level. The return <span class="math inline">\(r_t\)</span> carries no information about the
+<p>The cost of differencing, and fractional differencing as the
+compromise. A full first difference achieves stationarity by discarding
+the series’ information about its own level. The return <span class="math inline">\(r_t\)</span> carries no information about the
 level of <span class="math inline">\(p_t\)</span>. Recovering the level
 would take an unbounded window of past returns. In forecasting, this
 loss is costly. Level-dependent quantities carry signal that the
@@ -3191,9 +3166,9 @@ published evidence.</p>
 \sigma_t^2 = \omega + \alpha\varepsilon_{t-1}^2 +
 \beta\sigma_{t-1}^2\]</span></p>
 <p>At daily frequency, estimating the model on simple returns gives
-parameter estimates that agree to two or three decimal places. Logs
-matter for <strong>aggregating the forecast</strong>, not for
-estimation. The multi-period variance forecast is</p>
+parameter estimates that agree to two or three decimal places. At these
+return magnitudes, the material difference arises when aggregating
+forecasts across periods. The multi-period variance forecast is</p>
 <p><span class="math display">\[\operatorname{Var}_t\big(r_{t+1:t+h}\big) \;=\;
 \sum_{j=1}^{h}\mathbb{E}_t\big[\sigma_{t+j}^2\big]\]</span></p>
 <p>The sum is exact because log returns are additive and <span class="math inline">\(\varepsilon_t\)</span> is a martingale difference.
@@ -3232,9 +3207,8 @@ unconstrained and the innovations closer to symmetric. Most logs in
 financial models have this explanation. To interpret a log in a model,
 identify which positive, multiplicatively evolving quantity it
 transforms.</p>
-<p><strong>Realized variance, where log returns are not
-optional.</strong> Sum the squared intraday log returns over a day with
-<span class="math inline">\(M\)</span> intervals:</p>
+<p>Realized variance, where log returns are not optional. Sum the
+squared intraday log returns over a day with <span class="math inline">\(M\)</span> intervals:</p>
 <p><span class="math display">\[\mathrm{RV}_t \;=\; \sum_{j=1}^{M}
 r_{t,j}^2 \quad\xrightarrow[\;M\to\infty\;]{}\quad [\,p\,]_t \;=\;
 \int_{t-1}^{t}\sigma_u^2\,du\]</span></p>
@@ -3246,18 +3220,19 @@ summed squared dollar changes, has a different limit, <span class="math inline">
 P_u^2\,du\)</span>. That quantity is in squared dollars and scales with
 the price level. It is not a volatility. Analysts cannot compare it
 across assets or across time.</p>
-<p>Squared <em>simple</em> returns are an intermediate case. They need
-an exact treatment, not grouping with dollar changes. Since <span class="math inline">\(R_{t,j} = r_{t,j} + O(r_{t,j}^2)\)</span>, the
-discrepancy <span class="math inline">\(\sum_j (R_{t,j}^2 - r_{t,j}^2) =
-\sum_j r_{t,j}^3 + \cdots\)</span> is third order. It vanishes as <span class="math inline">\(M\to\infty\)</span>. Summed squared simple returns
+<p>Squared <em>simple</em> returns are an intermediate case. Their
+quadratic variation requires a separate calculation from that for dollar
+changes. Since <span class="math inline">\(R_{t,j} = r_{t,j} +
+O(r_{t,j}^2)\)</span>, the discrepancy <span class="math inline">\(\sum_j (R_{t,j}^2 - r_{t,j}^2) = \sum_j r_{t,j}^3
++ \cdots\)</span> is third order. It vanishes as <span class="math inline">\(M\to\infty\)</span>. Summed squared simple returns
 therefore converge to the same integrated variance. At five-minute
 sampling on liquid equities, the two estimators agree to about five
-decimal places. The case for logs here is definitional, not
-numerical.</p>
+decimal places. The definition of realised variance in this section uses
+log-price increments.</p>
 <p>The definitional case is the first non-negotiable one in this
-chapter. <strong>Integrated variance is, by definition, the quadratic
-variation of the log price.</strong> No simple-return object has it as
-its quadratic variation. The nearest candidate, <span class="math inline">\([\,P\,]_t\)</span>, is a different quantity. The
+chapter. Integrated variance is, by definition, the quadratic variation
+of the log price. No simple-return object has it as its quadratic
+variation. The nearest candidate, <span class="math inline">\([\,P\,]_t\)</span>, is a different quantity. The
 whole asymptotic theory applies to <span class="math inline">\(p\)</span>. It includes the consistency result,
 the mixed-normal limit law, and the jump-robust and noise-robust
 refinements. Working in logs keeps an analysis inside that theory.</p>
@@ -3288,10 +3263,9 @@ S\)</span>, with <span class="math inline">\(f&#39; = 1/S\)</span> and
 \mathcal{N}\Big(\big(\mu - \tfrac{\sigma^2}{2}\big)T,\;\; \sigma^2
 T\Big)\]</span></p>
 <p>This result is the cleanest statement of the chapter’s central theme.
-<strong>In continuous time, the expected simple return per unit time is
-<span class="math inline">\(\mu\)</span>, and the expected log return
-per unit time is <span class="math inline">\(\mu - \sigma^2/2\)</span>.
-The relation is exact.</strong> The discrete-time <span class="math inline">\(\sigma^2/2\)</span> corrections in §3 are
+In continuous time, the expected simple return per unit time is <span class="math inline">\(\mu\)</span>, and the expected log return per unit
+time is <span class="math inline">\(\mu - \sigma^2/2\)</span>. The
+relation is exact. The discrete-time <span class="math inline">\(\sigma^2/2\)</span> corrections in §3 are
 approximate versions of this identity. The Itô correction term
 <em>is</em> volatility drag, written in different notation.</p>
 <p>Two further consequences follow:</p>
@@ -3300,16 +3274,14 @@ approximate versions of this identity. The Itô correction term
 a constant, while <span class="math inline">\(d\langle S\rangle_t =
 \sigma^2 S_t^2\,dt\)</span> grows with the price. This restates the
 variance stabilisation of §2.5 in continuous time.</li>
-<li><strong>The risk-neutral drift of the log price is <span class="math inline">\(r_f - \sigma^2/2\)</span>, not <span class="math inline">\(r_f\)</span>.</strong> Under the pricing measure
-<span class="math inline">\(\mathbb{Q}\)</span> the discounted price is
-a martingale, so <span class="math inline">\(\mathbb{E}^{\mathbb{Q}}[S_T] =
-S_0e^{r_fT}\)</span>. This is a statement about the <em>simple</em>
+<li>The risk-neutral drift of the log price is <span class="math inline">\(r_f - \sigma^2/2\)</span>, not <span class="math inline">\(r_f\)</span>. Under the pricing measure <span class="math inline">\(\mathbb{Q}\)</span> the discounted price is a
+martingale, so <span class="math inline">\(\mathbb{E}^{\mathbb{Q}}[S_T]
+= S_0e^{r_fT}\)</span>. This is a statement about the <em>simple</em>
 return. The identity <span class="math inline">\(\mathbb{E}[e^X] =
 e^{\mathbb{E}X + \operatorname{Var}(X)/2}\)</span>, applied to <span class="math inline">\(X = \ln S_T\)</span> with <span class="math inline">\(\operatorname{Var}^{\mathbb{Q}}(X) = \sigma^2
 T\)</span>, translates this statement to the log price: <span class="math inline">\(\mathbb{E}^{\mathbb{Q}}[\ln S_T] = \ln S_0 + (r_f
-- \tfrac12\sigma^2)T\)</span>. Setting the log drift to <span class="math inline">\(r_f\)</span> in a Monte Carlo simulation is the
-most common derivatives-pricing bug. [Fact] The error has an exact size.
-If <span class="math inline">\(\ln S_T \sim \mathcal{N}(\ln S_0 +
+- \tfrac12\sigma^2)T\)</span>. Setting the log drift to <span class="math inline">\(r_f\)</span> in a Monte Carlo simulation omits the
+variance correction. [Fact] The error has an exact size. If <span class="math inline">\(\ln S_T \sim \mathcal{N}(\ln S_0 +
 r_fT,\,\sigma^2T)\)</span>, the simulation gives <span class="math inline">\(\mathbb{E}^{\mathbb{Q}}[S_T] = S_0e^{r_fT}\cdot
 e^{\sigma^2T/2}\)</span>. The simulated forward is too high by a factor
 of exactly <span class="math inline">\(e^{\sigma^2T/2}\)</span>. That is
@@ -3363,24 +3335,23 @@ test the log relationship. [Contested] Much published pairs-trading work
 tests the level relationship and then trades the rebalanced version,
 which is a specification error, not a stylistic one. Practitioners
 disagree about how much the error matters empirically.</p>
-<p>The log formulation has two further advantages, and both are decisive
-in practice. First, it survives a change of currency, and the level
-formulation does not. Quoting both legs in a new currency multiplies
-both prices by the same <em>time-varying</em> rate <span class="math inline">\(X_t\)</span>. In logs at <span class="math inline">\(\beta = 1\)</span>, the two <span class="math inline">\(\ln X_t\)</span> terms cancel. Then <span class="math inline">\(\ln P_A - \ln P_B\)</span> is the same series in
+<p>The log formulation has two further properties. First, when <span class="math inline">\(\beta=1\)</span>, the log spread is invariant to a
+common change of currency. Quoting both legs in a new currency
+multiplies both prices by the same <em>time-varying</em> rate <span class="math inline">\(X_t\)</span>. In logs at <span class="math inline">\(\beta = 1\)</span>, the two <span class="math inline">\(\ln X_t\)</span> terms cancel. Then <span class="math inline">\(\ln P_A - \ln P_B\)</span> is the same series in
 any currency. Away from <span class="math inline">\(\beta = 1\)</span> a
-term <span class="math inline">\((1-\beta)\ln X_t\)</span> survives, so
+term <span class="math inline">\((1-\beta)\ln X_t\)</span> remains, so
 the analyst must re-specify the relation. In levels the spread becomes
 <span class="math inline">\(X_t\big(P_A - \beta P_B\big)\)</span>, a
-stationary spread multiplied by a unit-root process. That product is not
-stationary for any choice of <span class="math inline">\(\beta\)</span>,
-so re-estimation cannot fix it. A constant change of <em>units</em>,
-such as pence to pounds or a share split, is harmless in both
-coordinates. The stochastic rate causes the damage. Second, the
-cointegrating relationships that hold up in economics are proportional
-relationships. Examples are purchasing power parity, money demand, the
-consumption–wealth ratio, and the term structure. Proportional
-relationships are linear in logs and non-linear in levels. Applied
-macroeconometrics therefore works almost entirely in logs.</p>
+stationary spread multiplied by a unit-root process. That product need
+not be stationary, so re-estimating <span class="math inline">\(\beta\)</span> does not generally restore
+stationarity. A constant change of <em>units</em>, such as pence to
+pounds or a share split, is harmless in both coordinates. The
+time-varying exchange rate changes the spread’s stochastic properties.
+Second, the cointegrating relationships that hold up in economics are
+proportional relationships. Examples are purchasing power parity, money
+demand, the consumption–wealth ratio, and the term structure.
+Proportional relationships are linear in logs and non-linear in levels.
+Applied macroeconometrics therefore works almost entirely in logs.</p>
 <h3 id="the-log-linear-present-value-identity">6.5 The log-linear
 present-value identity</h3>
 <p>The return identity</p>
@@ -3404,11 +3375,10 @@ return-predictability literature:</p>
 <p><span class="math display">\[d_t - p_t \;\approx\; \text{const} \;+\;
 \mathbb{E}_t\sum_{j=0}^{\infty}\rho^{\,j}\Big(r_{t+1+j} \;-\; \Delta
 d_{t+1+j}\Big)\]</span></p>
-<p><strong>A high dividend yield must forecast either high future
-returns or low future dividend growth. No third possibility
-exists.</strong> The statement is an accounting identity,
-log-linearised, plus a transversality condition that rules out a bubble
-term <span class="math inline">\(\lim_{j\to\infty}\rho^{\,j}(d_{t+j}-p_{t+j})\)</span>.
+<p>A high dividend yield must forecast either high future returns or low
+future dividend growth. No third possibility exists. The statement is an
+accounting identity, log-linearised, plus a transversality condition
+that rules out a bubble term <span class="math inline">\(\lim_{j\to\infty}\rho^{\,j}(d_{t+j}-p_{t+j})\)</span>.
 It is not a model. Nothing in it is estimated. The question of whether
 the dividend yield is a valid predictor therefore differs in kind from
 other predictor questions. <a href="https://www.jstor.org/stable/2233809" target="_blank">Campbell
@@ -3612,10 +3582,10 @@ preference.</p>
 = \mu/\sigma\)</span>. Both results come from the expansion <span class="math inline">\(\mathbb{E}[\ln(1+fR)] \approx f\mu -
 \tfrac12f^2\sigma^2\)</span>. This is a downward parabola in <span class="math inline">\(f\)</span>, with its peak at <span class="math inline">\(f^\ast = \mu/\sigma^2\)</span> and a height of
 <span class="math inline">\(g^\ast = \mu^2/(2\sigma^2)\)</span>.</p>
-<p>The second formula deserves more attention. <strong>A strategy with
-an annual Sharpe ratio of 1.0, run at full Kelly, compounds at 50% per
-year in excess of the risk-free rate.</strong> The 50% is a log growth
-rate. It corresponds to a wealth multiple of <span class="math inline">\(e^{0.5} = 1.65\times\)</span> a year. This number
+<p>The second formula describes the corresponding effect on risk. A
+strategy with an annual Sharpe ratio of 1.0, run at full Kelly,
+compounds at 50% per year in excess of the risk-free rate. The 50% is a
+log growth rate. It corresponds to a wealth multiple of <span class="math inline">\(e^{0.5} = 1.65\times\)</span> a year. This number
 surprises most readers, so state it together with the leverage it
 requires. For <span class="math inline">\(\mu = 10\%\)</span> and <span class="math inline">\(\sigma = 10\%\)</span>, the same Sharpe-1.0
 strategy requires <span class="math inline">\(f^\ast = 0.10/0.01 =
@@ -3642,9 +3612,8 @@ mathematics and Kelly’s proponents are right about practice. Maximising
 only if utility is logarithmic. No theorem makes log utility mandatory.
 As an <em>engineering</em> heuristic, however, fractional Kelly is hard
 to beat for sizing a repeated bet over a long horizon when ruin is
-unacceptable. Its failure modes are well understood.
-<strong>Recommendation: use Kelly as a ceiling on leverage, not as a
-target.</strong></p>
+unacceptable. Its failure modes are well understood. Recommendation: use
+Kelly as a ceiling on leverage, not as a target.</p>
 <h3 id="applications-that-require-simple-returns">7.2 Applications that
 require simple returns</h3>
 <p>The second table lists the applications that require simple
@@ -3721,17 +3690,17 @@ D_t/P_{t-1}\)</span> is additive in simple returns</td>
 </tr>
 </tbody>
 </table>
-<p>The unifying principle is short. <strong>Anything that adds up across
-positions, and anything denominated in dollars, uses simple
-returns.</strong> Anything that compounds through time uses log returns.
-So does anything that a model treats as a stochastic process.</p>
+<p>The unifying principle is short. Anything that adds up across
+positions, and anything denominated in dollars, uses simple returns.
+Anything that compounds through time uses log returns. So does anything
+that a model treats as a stochastic process.</p>
 <h3 id="the-two-space-discipline">7.3 The two-space discipline</h3>
 <p>Well-built quantitative systems do not pick one convention. They
 state explicitly which space each stage works in. <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1586656" target="_blank">Meucci (2010)</a> frames this as a three-step pipeline.
 First, find the invariants. Second, project them to the horizon. Third,
-map back to simple returns for pricing and aggregation. The pipeline is
-the most useful organising idea for production code. The diagram shows
-its stages.</p>
+map back to simple returns for pricing and aggregation. The pipeline
+separates estimation, projection and portfolio valuation. The diagram
+shows its stages.</p>
 <p><img role="img" aria-label src="data:image/svg+xml;base64,PHN2ZyBpZD0ibXktc3ZnIiB3aWR0aD0iMTAwJSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgc3R5bGU9Im1heC13aWR0aDogMTE1OC4yNnB4OyBiYWNrZ3JvdW5kLWNvbG9yOiB3aGl0ZTsiIHZpZXdCb3g9Ii04IC04IDExNTguMjU3ODEyNSA4Ni41IiByb2xlPSJncmFwaGljcy1kb2N1bWVudCBkb2N1bWVudCIgYXJpYS1yb2xlZGVzY3JpcHRpb249ImZsb3djaGFydC12MiI+PHN0eWxlPiNteS1zdmd7Zm9udC1mYW1pbHk6InRyZWJ1Y2hldCBtcyIsdmVyZGFuYSxhcmlhbCxzYW5zLXNlcmlmO2ZvbnQtc2l6ZToxNnB4O2ZpbGw6IzMzMzt9I215LXN2ZyAuZXJyb3ItaWNvbntmaWxsOiM1NTIyMjI7fSNteS1zdmcgLmVycm9yLXRleHR7ZmlsbDojNTUyMjIyO3N0cm9rZTojNTUyMjIyO30jbXktc3ZnIC5lZGdlLXRoaWNrbmVzcy1ub3JtYWx7c3Ryb2tlLXdpZHRoOjJweDt9I215LXN2ZyAuZWRnZS10aGlja25lc3MtdGhpY2t7c3Ryb2tlLXdpZHRoOjMuNXB4O30jbXktc3ZnIC5lZGdlLXBhdHRlcm4tc29saWR7c3Ryb2tlLWRhc2hhcnJheTowO30jbXktc3ZnIC5lZGdlLXBhdHRlcm4tZGFzaGVke3N0cm9rZS1kYXNoYXJyYXk6Mzt9I215LXN2ZyAuZWRnZS1wYXR0ZXJuLWRvdHRlZHtzdHJva2UtZGFzaGFycmF5OjI7fSNteS1zdmcgLm1hcmtlcntmaWxsOiMzMzMzMzM7c3Ryb2tlOiMzMzMzMzM7fSNteS1zdmcgLm1hcmtlci5jcm9zc3tzdHJva2U6IzMzMzMzMzt9I215LXN2ZyBzdmd7Zm9udC1mYW1pbHk6InRyZWJ1Y2hldCBtcyIsdmVyZGFuYSxhcmlhbCxzYW5zLXNlcmlmO2ZvbnQtc2l6ZToxNnB4O30jbXktc3ZnIC5sYWJlbHtmb250LWZhbWlseToidHJlYnVjaGV0IG1zIix2ZXJkYW5hLGFyaWFsLHNhbnMtc2VyaWY7Y29sb3I6IzMzMzt9I215LXN2ZyAuY2x1c3Rlci1sYWJlbCB0ZXh0e2ZpbGw6IzMzMzt9I215LXN2ZyAuY2x1c3Rlci1sYWJlbCBzcGFuLCNteS1zdmcgcHtjb2xvcjojMzMzO30jbXktc3ZnIC5sYWJlbCB0ZXh0LCNteS1zdmcgc3BhbiwjbXktc3ZnIHB7ZmlsbDojMzMzO2NvbG9yOiMzMzM7fSNteS1zdmcgLm5vZGUgcmVjdCwjbXktc3ZnIC5ub2RlIGNpcmNsZSwjbXktc3ZnIC5ub2RlIGVsbGlwc2UsI215LXN2ZyAubm9kZSBwb2x5Z29uLCNteS1zdmcgLm5vZGUgcGF0aHtmaWxsOiNFQ0VDRkY7c3Ryb2tlOiM5MzcwREI7c3Ryb2tlLXdpZHRoOjFweDt9I215LXN2ZyAuZmxvd2NoYXJ0LWxhYmVsIHRleHR7dGV4dC1hbmNob3I6bWlkZGxlO30jbXktc3ZnIC5ub2RlIC5rYXRleCBwYXRoe2ZpbGw6IzAwMDtzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MXB4O30jbXktc3ZnIC5ub2RlIC5sYWJlbHt0ZXh0LWFsaWduOmNlbnRlcjt9I215LXN2ZyAubm9kZS5jbGlja2FibGV7Y3Vyc29yOnBvaW50ZXI7fSNteS1zdmcgLmFycm93aGVhZFBhdGh7ZmlsbDojMzMzMzMzO30jbXktc3ZnIC5lZGdlUGF0aCAucGF0aHtzdHJva2U6IzMzMzMzMztzdHJva2Utd2lkdGg6Mi4wcHg7fSNteS1zdmcgLmZsb3djaGFydC1saW5re3N0cm9rZTojMzMzMzMzO2ZpbGw6bm9uZTt9I215LXN2ZyAuZWRnZUxhYmVse2JhY2tncm91bmQtY29sb3I6I2U4ZThlODt0ZXh0LWFsaWduOmNlbnRlcjt9I215LXN2ZyAuZWRnZUxhYmVsIHJlY3R7b3BhY2l0eTowLjU7YmFja2dyb3VuZC1jb2xvcjojZThlOGU4O2ZpbGw6I2U4ZThlODt9I215LXN2ZyAubGFiZWxCa2d7YmFja2dyb3VuZC1jb2xvcjpyZ2JhKDIzMiwgMjMyLCAyMzIsIDAuNSk7fSNteS1zdmcgLmNsdXN0ZXIgcmVjdHtmaWxsOiNmZmZmZGU7c3Ryb2tlOiNhYWFhMzM7c3Ryb2tlLXdpZHRoOjFweDt9I215LXN2ZyAuY2x1c3RlciB0ZXh0e2ZpbGw6IzMzMzt9I215LXN2ZyAuY2x1c3RlciBzcGFuLCNteS1zdmcgcHtjb2xvcjojMzMzO30jbXktc3ZnIGRpdi5tZXJtYWlkVG9vbHRpcHtwb3NpdGlvbjphYnNvbHV0ZTt0ZXh0LWFsaWduOmNlbnRlcjttYXgtd2lkdGg6MjAwcHg7cGFkZGluZzoycHg7Zm9udC1mYW1pbHk6InRyZWJ1Y2hldCBtcyIsdmVyZGFuYSxhcmlhbCxzYW5zLXNlcmlmO2ZvbnQtc2l6ZToxMnB4O2JhY2tncm91bmQ6aHNsKDgwLCAxMDAlLCA5Ni4yNzQ1MDk4MDM5JSk7Ym9yZGVyOjFweCBzb2xpZCAjYWFhYTMzO2JvcmRlci1yYWRpdXM6MnB4O3BvaW50ZXItZXZlbnRzOm5vbmU7ei1pbmRleDoxMDA7fSNteS1zdmcgLmZsb3djaGFydFRpdGxlVGV4dHt0ZXh0LWFuY2hvcjptaWRkbGU7Zm9udC1zaXplOjE4cHg7ZmlsbDojMzMzO30jbXktc3ZnIDpyb290ey0tbWVybWFpZC1mb250LWZhbWlseToidHJlYnVjaGV0IG1zIix2ZXJkYW5hLGFyaWFsLHNhbnMtc2VyaWY7fTwvc3R5bGU+PGc+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC1wb2ludEVuZCIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iNiIgcmVmWT0iNSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iMTIiIG1hcmtlckhlaWdodD0iMTIiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTSAwIDAgTCAxMCA1IEwgMCAxMCB6IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAxOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtcG9pbnRTdGFydCIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iNC41IiByZWZZPSI1IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSIxMiIgbWFya2VySGVpZ2h0PSIxMiIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNIDAgNSBMIDEwIDEwIEwgMTAgMCB6IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAxOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtY2lyY2xlRW5kIiBjbGFzcz0ibWFya2VyIGZsb3djaGFydCIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSIxMSIgcmVmWT0iNSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iMTEiIG1hcmtlckhlaWdodD0iMTEiIG9yaWVudD0iYXV0byI+PGNpcmNsZSBjeD0iNSIgY3k9IjUiIHI9IjUiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHN0eWxlPSJzdHJva2Utd2lkdGg6IDE7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC1jaXJjbGVTdGFydCIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iLTEiIHJlZlk9IjUiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjExIiBtYXJrZXJIZWlnaHQ9IjExIiBvcmllbnQ9ImF1dG8iPjxjaXJjbGUgY3g9IjUiIGN5PSI1IiByPSI1IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAxOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtY3Jvc3NFbmQiIGNsYXNzPSJtYXJrZXIgY3Jvc3MgZmxvd2NoYXJ0IiB2aWV3Qm94PSIwIDAgMTEgMTEiIHJlZlg9IjEyIiByZWZZPSI1LjIiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjExIiBtYXJrZXJIZWlnaHQ9IjExIiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0gMSwxIGwgOSw5IE0gMTAsMSBsIC05LDkiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHN0eWxlPSJzdHJva2Utd2lkdGg6IDI7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC1jcm9zc1N0YXJ0IiBjbGFzcz0ibWFya2VyIGNyb3NzIGZsb3djaGFydCIgdmlld0JveD0iMCAwIDExIDExIiByZWZYPSItMSIgcmVmWT0iNS4yIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSIxMSIgbWFya2VySGVpZ2h0PSIxMSIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNIDEsMSBsIDksOSBNIDEwLDEgbCAtOSw5IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAyOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxnIGNsYXNzPSJyb290Ij48ZyBjbGFzcz0iY2x1c3RlcnMiLz48ZyBjbGFzcz0iZWRnZVBhdGhzIj48cGF0aCBkPSJNOTIuMjY2LDM1LjI1TDk2LjQzMiwzNS4yNUMxMDAuNTk5LDM1LjI1LDEwOC45MzIsMzUuMjUsMTE2LjM4MiwzNS4yNUMxMjMuODMyLDM1LjI1LDEzMC4zOTksMzUuMjUsMTMzLjY4MiwzNS4yNUwxMzYuOTY2LDM1LjI1IiBpZD0iTC1BLUItMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtQSBMRS1CIiBzdHlsZT0iZmlsbDpub25lOyIgbWFya2VyLWVuZD0idXJsKCNteS1zdmdfZmxvd2NoYXJ0LXBvaW50RW5kKSIvPjxwYXRoIGQ9Ik0zNDguMTQxLDM1LjI1TDM1Mi4zMDcsMzUuMjVDMzU2LjQ3NCwzNS4yNSwzNjQuODA3LDM1LjI1LDM3Mi4yNTcsMzUuMjVDMzc5LjcwNywzNS4yNSwzODYuMjc0LDM1LjI1LDM4OS41NTcsMzUuMjVMMzkyLjg0MSwzNS4yNSIgaWQ9IkwtQi1DLTAiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGZsb3djaGFydC1saW5rIExTLUIgTEUtQyIgc3R5bGU9ImZpbGw6bm9uZTsiIG1hcmtlci1lbmQ9InVybCgjbXktc3ZnX2Zsb3djaGFydC1wb2ludEVuZCkiLz48cGF0aCBkPSJNNTcyLjk2OSwzNS4yNUw1NzcuMTM1LDM1LjI1QzU4MS4zMDIsMzUuMjUsNTg5LjYzNSwzNS4yNSw1OTcuMDg1LDM1LjI1QzYwNC41MzUsMzUuMjUsNjExLjEwMiwzNS4yNSw2MTQuMzg1LDM1LjI1TDYxNy42NjksMzUuMjUiIGlkPSJMLUMtRC0wIiBjbGFzcz0iZWRnZS10aGlja25lc3Mtbm9ybWFsIGVkZ2UtcGF0dGVybi1zb2xpZCBmbG93Y2hhcnQtbGluayBMUy1DIExFLUQiIHN0eWxlPSJmaWxsOm5vbmU7IiBtYXJrZXItZW5kPSJ1cmwoI215LXN2Z19mbG93Y2hhcnQtcG9pbnRFbmQpIi8+PHBhdGggZD0iTTc3Ny45NTMsMzUuMjVMNzgyLjEyLDM1LjI1Qzc4Ni4yODYsMzUuMjUsNzk0LjYyLDM1LjI1LDgwMi4wNywzNS4yNUM4MDkuNTIsMzUuMjUsODE2LjA4NiwzNS4yNSw4MTkuMzcsMzUuMjVMODIyLjY1MywzNS4yNSIgaWQ9IkwtRC1FLTAiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGZsb3djaGFydC1saW5rIExTLUQgTEUtRSIgc3R5bGU9ImZpbGw6bm9uZTsiIG1hcmtlci1lbmQ9InVybCgjbXktc3ZnX2Zsb3djaGFydC1wb2ludEVuZCkiLz48cGF0aCBkPSJNOTU1LjEwOSwzNS4yNUw5NTkuMjc2LDM1LjI1Qzk2My40NDMsMzUuMjUsOTcxLjc3NiwzNS4yNSw5NzkuMjI2LDM1LjI1Qzk4Ni42NzYsMzUuMjUsOTkzLjI0MywzNS4yNSw5OTYuNTI2LDM1LjI1TDk5OS44MDksMzUuMjUiIGlkPSJMLUUtRi0wIiBjbGFzcz0iZWRnZS10aGlja25lc3Mtbm9ybWFsIGVkZ2UtcGF0dGVybi1zb2xpZCBmbG93Y2hhcnQtbGluayBMUy1FIExFLUYiIHN0eWxlPSJmaWxsOm5vbmU7IiBtYXJrZXItZW5kPSJ1cmwoI215LXN2Z19mbG93Y2hhcnQtcG9pbnRFbmQpIi8+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWxzIj48ZyBjbGFzcz0iZWRnZUxhYmVsIj48ZyBjbGFzcz0ibGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIDApIj48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMCIgaGVpZ2h0PSIwIj48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogaW5saW5lLWJsb2NrOyB3aGl0ZS1zcGFjZTogbm93cmFwOyI+PHNwYW4gY2xhc3M9ImVkZ2VMYWJlbCI+PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWwiPjxnIGNsYXNzPSJsYWJlbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCwgMCkiPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIwIiBoZWlnaHQ9IjAiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7Ij48c3BhbiBjbGFzcz0iZWRnZUxhYmVsIj48L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9ImVkZ2VMYWJlbCI+PGcgY2xhc3M9ImxhYmVsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLCAwKSI+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjAiIGhlaWdodD0iMCI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJlZGdlTGFiZWwiPjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0iZWRnZUxhYmVsIj48ZyBjbGFzcz0ibGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIDApIj48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMCIgaGVpZ2h0PSIwIj48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogaW5saW5lLWJsb2NrOyB3aGl0ZS1zcGFjZTogbm93cmFwOyI+PHNwYW4gY2xhc3M9ImVkZ2VMYWJlbCI+PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWwiPjxnIGNsYXNzPSJsYWJlbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCwgMCkiPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIwIiBoZWlnaHQ9IjAiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7Ij48c3BhbiBjbGFzcz0iZWRnZUxhYmVsIj48L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PC9nPjxnIGNsYXNzPSJub2RlcyI+PGcgY2xhc3M9Im5vZGUgZGVmYXVsdCBkZWZhdWx0IGZsb3djaGFydC1sYWJlbCIgaWQ9ImZsb3djaGFydC1BLTAiIGRhdGEtbm9kZT0idHJ1ZSIgZGF0YS1pZD0iQSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDYuMTMyODEyNSwgMzUuMjUpIj48cmVjdCBjbGFzcz0iYmFzaWMgbGFiZWwtY29udGFpbmVyIiBzdHlsZT0iIiByeD0iMCIgcnk9IjAiIHg9Ii00Ni4xMzI4MTI1IiB5PSItMjYiIHdpZHRoPSI5Mi4yNjU2MjUiIGhlaWdodD0iNTIiLz48ZyBjbGFzcz0ibGFiZWwiIHN0eWxlPSIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0zOC42MzI4MTI1LCAtMTguNSkiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iNzcuMjY1NjI1IiBoZWlnaHQ9IjM3Ij48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogaW5saW5lLWJsb2NrOyB3aGl0ZS1zcGFjZTogbm93cmFwOyI+PHNwYW4gY2xhc3M9Im5vZGVMYWJlbCI+UmF3IHByaWNlczxiciAvPlAodCk8L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9Im5vZGUgZGVmYXVsdCBkZWZhdWx0IGZsb3djaGFydC1sYWJlbCIgaWQ9ImZsb3djaGFydC1CLTEiIGRhdGEtbm9kZT0idHJ1ZSIgZGF0YS1pZD0iQiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQ1LjIwMzEyNSwgMzUuMjUpIj48cmVjdCBjbGFzcz0iYmFzaWMgbGFiZWwtY29udGFpbmVyIiBzdHlsZT0iZmlsbDojMGI2ZTRmOyIgcng9IjAiIHJ5PSIwIiB4PSItMTAyLjkzNzUiIHk9Ii0zNS4yNSIgd2lkdGg9IjIwNS44NzUiIGhlaWdodD0iNzAuNSIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9ImNvbG9yOiNmZmY7IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtOTUuNDM3NSwgLTI3Ljc1KSI+PHJlY3QvPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxOTAuODc1IiBoZWlnaHQ9IjU1LjUiPjxkaXYgc3R5bGU9ImNvbG9yOiByZ2IoMjU1LCAyNTUsIDI1NSk7IGRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIj48c3BhbiBjbGFzcz0ibm9kZUxhYmVsIiBzdHlsZT0iY29sb3I6I2ZmZjsiPjxiPkludmFyaWFudHM8L2I+PGJyIC8+bG9nIHJldHVybnMsIHlpZWxkIGNoYW5nZXMsPGJyIC8+aW1wbGllZC12b2wgY2hhbmdlczwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0ibm9kZSBkZWZhdWx0IGRlZmF1bHQgZmxvd2NoYXJ0LWxhYmVsIiBpZD0iZmxvd2NoYXJ0LUMtMyIgZGF0YS1ub2RlPSJ0cnVlIiBkYXRhLWlkPSJDIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0ODUuNTU0Njg3NSwgMzUuMjUpIj48cmVjdCBjbGFzcz0iYmFzaWMgbGFiZWwtY29udGFpbmVyIiBzdHlsZT0iIiByeD0iMCIgcnk9IjAiIHg9Ii04Ny40MTQwNjI1IiB5PSItMzUuMjUiIHdpZHRoPSIxNzQuODI4MTI1IiBoZWlnaHQ9IjcwLjUiLz48ZyBjbGFzcz0ibGFiZWwiIHN0eWxlPSIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC03OS45MTQwNjI1LCAtMjcuNzUpIj48cmVjdC8+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjE1OS44MjgxMjUiIGhlaWdodD0iNTUuNSI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJub2RlTGFiZWwiPjxiPlByb2plY3Rpb248L2I+PGJyIC8+ZXN0aW1hdGUgYW5kIHNpbXVsYXRlPGJyIC8+dG8gdGhlIGhvcml6b248L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9Im5vZGUgZGVmYXVsdCBkZWZhdWx0IGZsb3djaGFydC1sYWJlbCIgaWQ9ImZsb3djaGFydC1ELTUiIGRhdGEtbm9kZT0idHJ1ZSIgZGF0YS1pZD0iRCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzAwLjQ2MDkzNzUsIDM1LjI1KSI+PHJlY3QgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciIgc3R5bGU9ImZpbGw6IzhiMmY1ZjsiIHJ4PSIwIiByeT0iMCIgeD0iLTc3LjQ5MjE4NzUiIHk9Ii0zNS4yNSIgd2lkdGg9IjE1NC45ODQzNzUiIGhlaWdodD0iNzAuNSIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9ImNvbG9yOiNmZmY7IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNjkuOTkyMTg3NSwgLTI3Ljc1KSI+PHJlY3QvPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxMzkuOTg0Mzc1IiBoZWlnaHQ9IjU1LjUiPjxkaXYgc3R5bGU9ImNvbG9yOiByZ2IoMjU1LCAyNTUsIDI1NSk7IGRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIj48c3BhbiBjbGFzcz0ibm9kZUxhYmVsIiBzdHlsZT0iY29sb3I6I2ZmZjsiPjxiPlByaWNpbmc8L2I+PGJyIC8+bWFwIGJhY2sgdG8gc2ltcGxlPGJyIC8+cmV0dXJucyBhbmQgUCBhbmQgTDwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0ibm9kZSBkZWZhdWx0IGRlZmF1bHQgZmxvd2NoYXJ0LWxhYmVsIiBpZD0iZmxvd2NoYXJ0LUUtNyIgZGF0YS1ub2RlPSJ0cnVlIiBkYXRhLWlkPSJFIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4OTEuNTMxMjUsIDM1LjI1KSI+PHJlY3QgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciIgc3R5bGU9IiIgcng9IjAiIHJ5PSIwIiB4PSItNjMuNTc4MTI1IiB5PSItMzUuMjUiIHdpZHRoPSIxMjcuMTU2MjUiIGhlaWdodD0iNzAuNSIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9IiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTU2LjA3ODEyNSwgLTI3Ljc1KSI+PHJlY3QvPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxMTIuMTU2MjUiIGhlaWdodD0iNTUuNSI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJub2RlTGFiZWwiPjxiPkFnZ3JlZ2F0aW9uPC9iPjxiciAvPndlaWdodGVkIHN1bTxiciAvPmFjcm9zcyBwb3NpdGlvbnM8L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9Im5vZGUgZGVmYXVsdCBkZWZhdWx0IGZsb3djaGFydC1sYWJlbCIgaWQ9ImZsb3djaGFydC1GLTkiIGRhdGEtbm9kZT0idHJ1ZSIgZGF0YS1pZD0iRiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTA3My42ODM1OTM3NSwgMzUuMjUpIj48cmVjdCBjbGFzcz0iYmFzaWMgbGFiZWwtY29udGFpbmVyIiBzdHlsZT0iIiByeD0iMCIgcnk9IjAiIHg9Ii02OC41NzQyMTg3NSIgeT0iLTM1LjI1IiB3aWR0aD0iMTM3LjE0ODQzNzUiIGhlaWdodD0iNzAuNSIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9IiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTYxLjA3NDIxODc1LCAtMjcuNzUpIj48cmVjdC8+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjEyMi4xNDg0Mzc1IiBoZWlnaHQ9IjU1LjUiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7Ij48c3BhbiBjbGFzcz0ibm9kZUxhYmVsIj5SaXNrIG51bWJlcnMsPGJyIC8+b3B0aW1pc2VyIGlucHV0cyw8YnIgLz5yZXBvcnRzPC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjwvZz48L2c+PC9nPjwvc3ZnPg==" alt /></p>
 <p>The <strong>invariants</strong> stage matters most. Model the
 transformation of the raw data that is closest to independent and
@@ -3741,11 +3710,11 @@ return. For interest rates it is the <em>yield change</em>, not the log
 return of the yield, because rates mean-revert and can be negative. For
 options it is the change in implied volatility, or in log implied
 volatility. For credit it is the change in log spread.</p>
-<p>[Practice] The general rule is <strong>“find the invariant for the
+<p>[Practice] The general rule is “find the invariant for the
 instrument, model it, and map back to simple returns before aggregating
-or reporting.”</strong> It is not “use log returns.” The log return is
-the invariant for equity-like instruments, so it dominates the
-discussion. The principle generalises to other instruments.</p>
+or reporting.” It is not “use log returns.” The log return is the
+invariant for equity-like instruments, so it dominates the discussion.
+The principle generalises to other instruments.</p>
 <p>Bugs occur mostly at the two boundary crossings. On the way into
 invariant space, check the domain, which excludes zero and negative
 prices. On the way out, remember that <span class="math inline">\(\mathbb{E}[e^{r}] \neq e^{\mathbb{E}[r]}\)</span>.
@@ -3885,12 +3854,11 @@ R\rvert\)</span></th>
 </tr>
 </tbody>
 </table>
-<p>Memorise this rule: <strong>the relative error of the approximation
-<span class="math inline">\(r \approx R\)</span> is about <span class="math inline">\(\lvert R\rvert/2\)</span>.</strong> The
-approximation is accurate to within half a percent of itself for a 1%
-return, and to within 5% for a 10% return. For a 50% return the rule
-predicts 25%, but the true figure, 19%, is smaller, because the cubic
-term reduces the error.</p>
+<p>Memorise this rule: the relative error of the approximation <span class="math inline">\(r \approx R\)</span> is about <span class="math inline">\(\lvert R\rvert/2\)</span>. The approximation is
+accurate to within half a percent of itself for a 1% return, and to
+within 5% for a 10% return. For a 50% return the rule predicts 25%, but
+the true figure, 19%, is smaller, because the cubic term reduces the
+error.</p>
 <h3 id="the-correlation-between-the-two-series">8.2 The correlation
 between the two series</h3>
 <p>For a return series with volatility <span class="math inline">\(\sigma\)</span> and an approximately symmetric
@@ -3946,15 +3914,15 @@ same symmetry and <span class="math inline">\(\operatorname{Var}(R^2) =
 </tbody>
 </table>
 <p>At daily frequency the correlation between the two series is 1 to
-five significant figures. <strong>Any statistic that is a smooth
-function of the series agrees across conventions to a precision far
-below the sampling error of any achievable sample.</strong> This covers
-an autocorrelation, a beta, an information coefficient, and a signal’s
-rank correlation with forward returns. For scale, an information
-coefficient estimated on a decade of daily cross-sections has a standard
-error in the <em>second</em> decimal place. The convention moves it in
-the fifth decimal place, three orders of magnitude below the noise in
-the estimate. A rank-based statistic moves by exactly zero (§11.6).</p>
+five significant figures. Any statistic that is a smooth function of the
+series agrees across conventions to a precision far below the sampling
+error of any achievable sample. This covers an autocorrelation, a beta,
+an information coefficient, and a signal’s rank correlation with forward
+returns. For scale, an information coefficient estimated on a decade of
+daily cross-sections has a standard error in the <em>second</em> decimal
+place. The convention moves it in the fifth decimal place, three orders
+of magnitude below the noise in the estimate. A rank-based statistic
+moves by exactly zero (§11.6).</p>
 <h3 id="the-one-daily-frequency-statistic-that-does-differ-the-sharpe-ratio">8.3
 The one daily-frequency statistic that does differ: the Sharpe
 ratio</h3>
@@ -3967,11 +3935,10 @@ one computed on log returns by</p>
 \mathrm{SR}_{\text{log}} \;\approx\; \frac{(\mu - m)\sqrt{A}}{\sigma}
 \;=\; \frac{(\sigma^2/2)\sqrt{A}}{\sigma} \;=\; \frac{\sigma\sqrt{A}}{2}
 \;=\; \frac{\sigma_{\text{ann}}}{2}\]</span></p>
-<p>[Fact] <strong>Switching from simple to log returns lowers the
-reported Sharpe ratio by half the annualised volatility.</strong> The
-numerator causes the whole difference. The denominators agree to order
-<span class="math inline">\(\sigma^2\)</span> (§3.3). The means differ
-by <span class="math inline">\(\sigma^2/2\)</span>, and annualisation
+<p>[Fact] Switching from simple to log returns lowers the reported
+Sharpe ratio by half the annualised volatility. The numerator causes the
+whole difference. The denominators agree to order <span class="math inline">\(\sigma^2\)</span> (§3.3). The means differ by
+<span class="math inline">\(\sigma^2/2\)</span>, and annualisation
 multiplies that difference by <span class="math inline">\(\sqrt{A}/\sigma\)</span>. The table gives the size
 of the gap.</p>
 <table>
@@ -4011,12 +3978,12 @@ statistic that needs a stated convention. The two numbers differ
 materially, and both computations are defensible.</p>
 <p>Of the two, the log-return Sharpe is the more conservative and the
 more meaningful, because its numerator is the compound growth rate an
-investor actually experiences. The industry convention, however, is
-simple returns. An unlabelled log Sharpe makes a manager look worse than
-peers for no economic reason. [Practice] <strong>Recommendation: report
-the simple-return Sharpe, state the convention, and remember that
-compound growth is <span class="math inline">\(\sigma^2/2\)</span> lower
-than the arithmetic mean suggests.</strong></p>
+investor experiences. The industry convention, however, is simple
+returns. An unlabelled log Sharpe makes a manager look worse than peers
+for no economic reason. [Practice] Recommendation: report the
+simple-return Sharpe, state the convention, and remember that compound
+growth is <span class="math inline">\(\sigma^2/2\)</span> lower than the
+arithmetic mean suggests.</p>
 <h3 id="the-decision-rule">8.4 The decision rule</h3>
 <p>The results of this section combine into a mechanical rule:</p>
 <pre><code>  Does the choice of return convention matter here?
@@ -4040,8 +4007,8 @@ than the arithmetic mean suggests.</strong></p>
                                                     0.99996 — see §8.2)</code></pre>
 <p>The last line covers a large share of day-to-day signal research on
 daily equity bars. Experienced practitioners therefore often dismiss
-this question. The dismissal is wrong as soon as the work moves into any
-of the six branches above.</p>
+this question. The distinction affects results in the six applications
+above.</p>
 <blockquote>
 <h3 id="key-takeaways-7">§8 Key takeaways</h3>
 <ol type="1">
@@ -4116,11 +4083,10 @@ April 2020</td>
 </table>
 <p><strong>Symptom.</strong>
 <code>RuntimeWarning: invalid value encountered in log</code>, followed
-by <code>NaN</code> values that propagate silently through every
-downstream rolling window. A worse case gives no warning at all. The
-library returns <code>-inf</code>, which corrupts a rolling mean for the
-length of the window and produces a plausible-looking but wrong
-feature.</p>
+by <code>NaN</code> values that propagate through every downstream
+rolling window. A worse case gives no warning at all. The library
+returns <code>-inf</code>, which corrupts a rolling mean for the length
+of the window and produces a plausible-looking but wrong feature.</p>
 <p><strong>Fix.</strong> For sign-crossing quantities, do not use
 returns at all. Model the <em>difference</em> of the level. Normalise it
 by a volatility estimate of that difference, not by the level. For
@@ -4129,19 +4095,19 @@ provides one). Otherwise cap the log return at a finite floor. A <span class="ma
 something like <span class="math inline">\(\ln(0.01) = -4.6\)</span>,
 not <span class="math inline">\(-\infty\)</span>. Record the chosen
 floor, because it affects the tail statistics.</p>
-<h3 id="log-where-you-meant-log1p">9.2 <code>log</code> where you meant
+<h3 id="confusing-log-and-log1p">9.2 Confusing <code>log</code> and
 <code>log1p</code></h3>
 <p><strong>Mechanism.</strong> The code applies <code>np.log(R)</code>
 to a <em>return</em> series instead of a gross-return series. Roughly
 half of all returns are negative, so roughly half the output is
 <code>NaN</code>.</p>
-<p><strong>Symptom.</strong> This is the most common code-level bug in
-the area. It is hard to spot because gradient-boosting libraries accept
-<code>NaN</code> natively and treat it as a learnable branch. The model
-trains and produces reasonable-looking metrics. The bug silently turns
-the return feature into a <em>sign indicator</em>, because every
-negative return becomes the same value. Even the feature importance
-looks plausible.</p>
+<p><strong>Symptom.</strong> This error changes which observations
+remain valid. It is hard to spot because gradient-boosting libraries
+accept <code>NaN</code> natively and treat it as a learnable branch. The
+model trains and produces reasonable-looking metrics. The bug turns the
+return feature into a <em>sign indicator</em>, because every negative
+return becomes the same value. Even the feature importance looks
+plausible.</p>
 <p><strong>Fix.</strong> Use <code>np.log1p(R)</code> for returns and
 <code>np.log(P).diff()</code> for prices. Also assert on feature
 matrices. A return-derived column whose fraction of <code>NaN</code>
@@ -4155,8 +4121,8 @@ repository convention is <code>ret(1,close)</code> for simple returns
 and <code>log1p(ret(1,close))</code> for log returns, the name records
 the convention, and a double application is visible in the column
 name.</p>
-<h3 id="regressions-run-in-the-wrong-space">9.3 Regressions run in the
-wrong space</h3>
+<h3 id="return-conventions-in-regressions">9.3 Return conventions in
+regressions</h3>
 <p><strong>Mechanism.</strong> The CAPM and every factor model use
 simple excess returns, because the left-hand side must be a portfolio
 return that aggregates linearly. If the same regression uses log excess
@@ -4178,8 +4144,8 @@ collect terms. The second equality uses <span class="math inline">\(\sigma_i^2 =
 mechanical negative alpha proportional to idiosyncratic variance. A
 stock with 50% annualised idiosyncratic volatility gets <span class="math inline">\(-12.5\%\)</span> per year of spurious alpha, and
 one with 15% gets <span class="math inline">\(-1.1\%\)</span>. [Fact]
-<strong>The arithmetic alone produces a low-volatility anomaly of
-roughly 11 percentage points a year.</strong></p>
+The arithmetic alone produces a low-volatility anomaly of roughly 11
+percentage points a year.</p>
 <p><strong>Fix.</strong> Run asset-pricing regressions on simple excess
 returns. This is <em>not</em> a claim about the published
 idiosyncratic-volatility literature. Ang, Hodrick, Xing &amp; Zhang and
@@ -4239,12 +4205,9 @@ return. In simple space that return is <span class="math inline">\(-0.5\)</span>
 it contributes 0.25 in simple space and 0.48 in log space. The log
 transform nearly doubles the damage that a single bad print does to a
 volatility estimate.</p>
-<p>More generally, the concavity of the log <strong>amplifies bad data
-on the downside and compresses bad data on the upside</strong>. A
-spurious <span class="math inline">\(10\times\)</span> price print
-contributes 9.0 to a simple-return series and 2.3 to a log series. A
-spurious <span class="math inline">\(99\%\)</span> drop contributes
-<span class="math inline">\(-0.99\)</span> and <span class="math inline">\(-4.6\)</span> respectively.</p>
+<p>More generally, the concavity of the log amplifies bad data on the
+downside and compresses bad data on the upside. A spurious <span class="math inline">\(10\times\)</span> price print contributes 9.0 to a
+simple-return series and 2.3 to a log series. A spurious <span class="math inline">\(99\%\)</span> drop contributes <span class="math inline">\(-0.99\)</span> and <span class="math inline">\(-4.6\)</span> respectively.</p>
 <p><strong>Symptom.</strong> Volatility estimates spike on specific
 historical dates. Data from a different vendor does not reproduce the
 spikes.</p>
@@ -4257,23 +4220,28 @@ in one space is asymmetric in the other. Clipping <span class="math inline">\(r\
 50\%\)</span> allows log returns in <span class="math inline">\([-0.69,
 +0.41]\)</span>.</p>
 <h3 id="exponentiating-a-forecast">9.7 Exponentiating a forecast</h3>
-<p><strong>Mechanism.</strong> The analyst fits a model to <span class="math inline">\(\mathbb{E}[r \mid x]\)</span> but wants <span class="math inline">\(\mathbb{E}[R \mid x]\)</span>. Applying <span class="math inline">\(e^{\hat r} - 1\)</span> gives the conditional
-<em>median</em>, not the conditional <em>mean</em>. It is biased low by
-<span class="math inline">\(\hat s^2(x)/2\)</span>.</p>
+<p><strong>Mechanism.</strong> The analyst fits a model to <span class="math inline">\(\mathbb{E}[r \mid x]\)</span> but wants <span class="math inline">\(\mathbb{E}[R \mid x]\)</span>. If conditional log
+returns are normal and <span class="math inline">\(\hat r\)</span>
+estimates their mean, <span class="math inline">\(e^{\hat r} -
+1\)</span> estimates the conditional median simple return. The
+conditional mean instead requires adding half the conditional log-return
+variance to the exponent.</p>
 <p><strong>Symptom.</strong> Forecast returns sit systematically below
 realised returns, and the gap is largest for the most volatile names.
-The <em>ranking</em> is therefore distorted, not just the level.</p>
+Because the correction varies across observations, omitting it changes
+rankings as well as levels.</p>
 <p><strong>Fix.</strong> §11.5 covers this in full. In brief, three
 options exist. First, add <span class="math inline">\(\hat
 s^2(x)/2\)</span> from a companion volatility model. Second, use the
-smearing estimator of <a href="https://people.stat.sc.edu/hoyen/PastTeaching/STAT704-2022/Notes/Smearing.pdf" target="_blank">Duan (1983)</a>. Third, and usually best, stay in log
-space and evaluate the model on the quantity it estimates.</p>
+smearing estimator of <a href="https://people.stat.sc.edu/hoyen/PastTeaching/STAT704-2022/Notes/Smearing.pdf" target="_blank">Duan (1983)</a>. Third, when the decision concerns log
+returns, evaluate the model directly on that target.</p>
 <h3 id="mixing-conventions-across-a-system-boundary">9.8 Mixing
 conventions across a system boundary</h3>
 <p><strong>Mechanism.</strong> The research code computes log returns,
 the execution system computes simple returns, the risk system computes
-log returns, and the reporting layer computes simple returns. No
-component is wrong, yet the numbers do not reconcile.</p>
+log returns, and the reporting layer computes simple returns. Each
+component follows its own convention, so the reported numbers require
+conversion before comparison.</p>
 <p><strong>Symptom.</strong> A persistent, small, unexplained difference
 appears between backtest and live P&amp;L and scales with volatility.
 This pattern is the classic symptom. A discrepancy of roughly <span class="math inline">\(\sigma^2/2\)</span> per period indicates a
@@ -4290,10 +4258,9 @@ ways in both systems, and assert that they agree after conversion.</p>
 <li>Log returns require strictly positive prices. Spreads, negative
 rates, negative futures prices, and P&amp;L series have no log return.
 Model their level differences instead.</li>
-<li><code>np.log</code> in place of <code>np.log1p</code> silently
-converts a return feature into a sign indicator, because
-gradient-boosting libraries absorb the <code>NaN</code>s without raising
-an error.</li>
+<li><code>np.log</code> in place of <code>np.log1p</code> converts a
+return feature into a sign indicator, because gradient-boosting
+libraries absorb the <code>NaN</code>s without raising an error.</li>
 <li>Factor regressions run on log returns manufacture a negative alpha
 proportional to idiosyncratic variance. Between a stock with 50%
 idiosyncratic volatility and one with 15%, the gap is about 11
@@ -4381,9 +4348,9 @@ without conversion.</p>
 </table>
 <h3 id="the-mental-model-log-return-counts-doublings">10.2 The mental
 model: log return counts doublings</h3>
-<p><strong>A log return counts multiplications, in units of <span class="math inline">\(e\)</span>.</strong> This is the most useful
-reframing. Dividing by <span class="math inline">\(0.693\)</span> gives
-a count of <em>doublings</em>, which most readers find more natural:</p>
+<p>A log return counts multiplications, in units of <span class="math inline">\(e\)</span>. This interpretation supports the
+following conversions. Dividing by <span class="math inline">\(0.693\)</span> gives a count of
+<em>doublings</em>, which most readers find more natural:</p>
 <p><span class="math display">\[\text{doublings} \;=\; \frac{r}{\ln 2}
 \;=\; \frac{r}{0.693}\]</span></p>
 <p>A cumulative log return of <span class="math inline">\(+2.08\)</span>
@@ -4406,18 +4373,18 @@ pairs below builds the intuition.</p>
    100 → 150 → 100    +50.0%, −33.33%      +0.4055, −0.4055      exactly 0
    100 → 150 →  75    +50.0%, −50.00%      +0.4055, −0.6931      −25.0%
    100 →  50 → 100    −50.0%, +100.0%      −0.6931, +0.6931      exactly 0</code></pre>
-<p>The pattern is general. <strong>Equal-and-opposite simple returns
-always lose <span class="math inline">\(x^2\)</span>, and
-equal-and-opposite log returns always return exactly to the
-start.</strong> A whipsawing market with <span class="math inline">\(\pm
-2\%\)</span> daily moves and no trend loses <span class="math inline">\(0.02^2 = 4\)</span> bp per round trip, which
-annualises to roughly 5%. This is the volatility drag of §3.4, derived a
-second way.</p>
+<p>The pattern is general. Equal-and-opposite simple returns always lose
+<span class="math inline">\(x^2\)</span>, and equal-and-opposite log
+returns always return exactly to the start. A whipsawing market with
+<span class="math inline">\(\pm 2\%\)</span> daily moves and no trend
+loses <span class="math inline">\(0.02^2 = 4\)</span> bp per round trip,
+which annualises to roughly 5%. This is the volatility drag of §3.4,
+derived a second way.</p>
 <h3 id="the-drag-calculator">10.4 The drag calculator</h3>
-<p>One formula handles most mental arithmetic. <strong>Compound growth
-equals the arithmetic mean minus half the variance.</strong> Variance is
-volatility squared, and practitioners think in volatility, so the
-practical version is:</p>
+<p>One formula handles most mental arithmetic. Compound growth equals
+the arithmetic mean minus half the variance. Variance is volatility
+squared, and practitioners think in volatility, so the practical version
+is:</p>
 <p><span class="math display">\[\text{drag} \;=\; \frac{\sigma^2}{2}
 \qquad\Longrightarrow\qquad \sigma = 20\% \Rightarrow 2\%, \quad \sigma
 = 40\% \Rightarrow 8\%, \quad \sigma = 60\% \Rightarrow
@@ -4433,10 +4400,13 @@ Compound growth is <span class="math inline">\(25 - 12.5 =
 12.5\%\)</span> for the first and <span class="math inline">\(10 - 1.1 =
 8.9\%\)</span> for the second. The margin is about a quarter of what the
 headline numbers suggest.</p>
-<p>The levered-ETF figure is the most useful instance, so this paragraph
-verifies it. A daily-rebalanced <span class="math inline">\(L\times\)</span> fund has a simple return of <span class="math inline">\(LR_t\)</span> per day, so its log drift is <span class="math inline">\(L\mu - \tfrac12L^2\sigma^2\)</span>, against the
-index’s <span class="math inline">\(\mu - \tfrac12\sigma^2\)</span>.
-Multiplying the index’s <em>compound</em> growth by <span class="math inline">\(L\)</span> gives <span class="math inline">\(L\mu
+<p>For the leveraged-ETF calculation, assume daily rebalancing and use
+the diffusion approximation before financing and fees. A
+daily-rebalanced <span class="math inline">\(L\times\)</span> fund has a
+simple return of <span class="math inline">\(LR_t\)</span> per day, so
+its log drift is <span class="math inline">\(L\mu -
+\tfrac12L^2\sigma^2\)</span>, against the index’s <span class="math inline">\(\mu - \tfrac12\sigma^2\)</span>. Multiplying the
+index’s <em>compound</em> growth by <span class="math inline">\(L\)</span> gives <span class="math inline">\(L\mu
 - \tfrac{L}{2}\sigma^2\)</span>. [Fact] The shortfall is therefore <span class="math inline">\(\tfrac12(L^2 - L)\sigma^2\)</span>, which for
 <span class="math inline">\(L = 3\)</span> and <span class="math inline">\(\sigma = 20\%\)</span> is <span class="math inline">\(\tfrac12(9-3)(0.04) = 12\%\)</span> per year.</p>
 <h3 id="reading-a-chart">10.5 Reading a chart</h3>
@@ -4448,10 +4418,10 @@ a linear axis, a stock that went from 10 to 20 looks like a smaller move
 than one that went from 100 to 120. This reverses the true order of the
 two returns. A linear axis visually understates the moves in the early
 part of any long price history.</p>
-<p><strong>Read vertical distance as a log return.</strong> On a
-log-price chart, the distance from a low to a high is the cumulative log
-return of that leg, with no arithmetic required. Two legs of equal
-visual height are the same multiplicative move.</p>
+<p>Read vertical distance as a log return. On a log-price chart, the
+distance from a low to a high is the cumulative log return of that leg,
+with no arithmetic required. Two legs of equal visual height are the
+same multiplicative move.</p>
 <h3 id="three-drills">10.6 Three drills</h3>
 <p>Each drill takes a few minutes. Together they build the
 intuition.</p>
@@ -4493,8 +4463,8 @@ subtraction. Drag is quadratic in volatility, so doubling volatility
 quadruples it.</li>
 <li>A <span class="math inline">\(3\times\)</span> daily-rebalanced fund
 lags three times the index’s compound growth by <span class="math inline">\(\tfrac12(L^2-L)\sigma^2\)</span>, which is 12
-percentage points a year on a 20%-volatility index. The lag is
-arithmetic, not fees.</li>
+percentage points a year on a 20%-volatility index. This calculation
+excludes fees and financing costs.</li>
 <li>Plot prices on a log axis. A linear axis understates the early moves
 in any long price history.</li>
 </ol>
@@ -4504,12 +4474,13 @@ in any long price history.</li>
 learning, convention, synthesis</h1>
 <h2 id="11-returns-as-features-and-targets-for-gbt-and-dnn">11. Returns
 as features and targets for GBT and DNN</h2>
-<p>This section stands alone. Its answers differ most from what
-practitioners expect. For tree models, the dominant consideration is a
-theorem that makes the question moot. For every other model, the
-dominant consideration is a bias that has nothing to do with
-features.</p>
-<h3 id="four-decisions-not-one">11.1 Four decisions, not one</h3>
+<p>This section examines how return conventions affect model inputs,
+derived features, prediction targets and loss functions. Tree models
+have an ordering invariance for individual features. Converting
+predicted log returns to expected simple returns introduces a separate
+retransformation problem.</p>
+<h3 id="features-derived-features-targets-and-objectives">11.1 Features,
+derived features, targets and objectives</h3>
 <p>The question “should a model use log returns?” contains four
 independent questions with different answers. The table lists them.</p>
 <table>
@@ -4554,8 +4525,8 @@ against the decision the model feeds. The subsections take the four
 decisions in order.</p>
 <h3 id="gradient-boosted-trees-the-invariance-result">11.2
 Gradient-boosted trees: the invariance result</h3>
-<p>This is the central practical result of the section. It is stronger
-than most practitioners assume.</p>
+<p>A tree split based on order statistics depends on feature ordering. A
+strictly increasing transformation preserves that ordering.</p>
 <blockquote>
 <p><strong>Proposition (monotone invariance of axis-aligned
 trees).</strong> Let <span class="math inline">\(\phi\)</span> be
@@ -4584,20 +4555,20 @@ are identical, the residuals passed to the next boosting round are
 identical too. The argument then repeats over the whole ensemble. <span class="math inline">\(\blacksquare\)</span></p>
 <p>Since <span class="math inline">\(R \mapsto \ln(1+R)\)</span> is
 strictly increasing on <span class="math inline">\((-1,\infty)\)</span>,
-<strong>a gradient-boosted tree cannot distinguish a simple-return
-feature from its log-return counterpart.</strong> [Fact] The difference
-is zero. The splits, predictions, and importances are the same. Only the
-printed threshold values change.</p>
-<p>The result survives the histogram-based implementations used in
-practice. XGBoost’s <code>hist</code> method and LightGBM both bin
-features before searching, and both derive bin boundaries from order
-statistics. XGBoost uses a weighted quantile sketch, and LightGBM uses
-the sorted distinct values and their counts. Quantiles and value counts
-are defined by rank, and <span class="math inline">\(\phi\)</span>
-preserves rank exactly. Every training row therefore lands in the same
-bin in both coordinates, and the argument above holds bin by bin. It
-still holds when <code>max_bin</code> is small enough to force distinct
-values to share a bin, because rank also decides which values merge.
+a gradient-boosted tree cannot distinguish a simple-return feature from
+its log-return counterpart. [Fact] The difference is zero. The splits,
+predictions, and importances are the same. Only the printed threshold
+values change.</p>
+<p>The same argument applies to histogram implementations when their bin
+assignments depend only on order statistics. XGBoost’s <code>hist</code>
+method and LightGBM both bin features before searching, and both derive
+bin boundaries from order statistics. XGBoost uses a weighted quantile
+sketch, and LightGBM uses the sorted distinct values and their counts.
+Quantiles and value counts are defined by rank, and <span class="math inline">\(\phi\)</span> preserves rank exactly. Every
+training row therefore lands in the same bin in both coordinates, and
+the argument above holds bin by bin. It still holds when
+<code>max_bin</code> is small enough to force distinct values to share a
+bin, because rank also decides which values merge.
 Equal-<strong>width</strong> binning <em>would</em> break invariance. It
 cuts the observed range into intervals of equal size, so it depends on
 the values, not on their order. Neither library uses it by default.
@@ -4607,23 +4578,21 @@ changes no signs. XGBoost’s learned default direction for missing values
 also stays the same. The set of missing rows is the same in both
 coordinates. The gain comparison that picks the direction is one of the
 gains the proposition has already fixed.</p>
-<p><strong>Three caveats, all small and all real.</strong> First, the
-invariance is exact in exact arithmetic. In floating point, two values
-that are distinct in one coordinate can round together in the other.
-That breaks a tie and can move a split. Second, bin edges lie
-<em>between</em> observed values (LightGBM uses the midpoint of an
-adjacent pair), and <span class="math inline">\(\phi\)</span> does not
-preserve midpoints. An unseen observation that falls inside that gap can
-land on different sides of the same split in the two coordinates. The
-training partition does not change. The effect reaches only points
-within a bin width of a threshold. Third, <span class="math inline">\(\phi = \ln(1+\cdot)\)</span> is strictly
-increasing only on <span class="math inline">\((-1, \infty)\)</span>. A
-delisting return of exactly <span class="math inline">\(-1\)</span>
-leaves the domain and becomes <code>-inf</code> or <code>NaN</code>.
-That changes <em>which rows are missing</em>, and therefore the default
-direction the tree learns. It is not a monotone transform of anything.
-It is the one route by which the log step really alters a tree model
-(§9.1, §12.3).</p>
+<p><strong>Three qualifications.</strong> First, the invariance is exact
+in exact arithmetic. In floating point, two values that are distinct in
+one coordinate can round together in the other. That breaks a tie and
+can move a split. Second, bin edges lie <em>between</em> observed values
+(LightGBM uses the midpoint of an adjacent pair), and <span class="math inline">\(\phi\)</span> does not preserve midpoints. An
+unseen observation that falls inside that gap can land on different
+sides of the same split in the two coordinates. The training partition
+does not change. The effect reaches only points within a bin width of a
+threshold. Third, <span class="math inline">\(\phi =
+\ln(1+\cdot)\)</span> is strictly increasing only on <span class="math inline">\((-1, \infty)\)</span>. A delisting return of
+exactly <span class="math inline">\(-1\)</span> leaves the domain and
+becomes <code>-inf</code> or <code>NaN</code>. That changes <em>which
+rows are missing</em>, and therefore the default direction the tree
+learns. It is not a monotone transform of anything. It is the one route
+by which the log step alters a tree model (§9.1, §12.3).</p>
 <p><strong>Where the invariance stops.</strong> The proposition concerns
 a <em>single feature entering a single split</em>. It does not extend to
 features that combine observations. The table shows the boundary.</p>
@@ -4705,34 +4674,33 @@ r_{t-k}\)</span></td>
 </tr>
 </tbody>
 </table>
-<p>The second row is counterintuitive and useful. <strong>A 20-day
-cumulative return is convention-free for a tree model</strong>, because
+<p>The second row distinguishes cumulative returns from average returns.
+A 20-day cumulative return is convention-free for a tree model, because
 the log version is the log of the simple version. The 20-day
 <em>average</em> return is not convention-free, because averaging the
 logs and averaging the simple returns give different orderings across
 observations. Momentum measured as a cumulative return over the last
 quarter is therefore unaffected by the convention. The convention does
 affect the average daily return over the last quarter.</p>
-<p><strong>The practical implication.</strong> For a GBT pipeline whose
-features are raw and cumulative returns, ranks, and indicators, the
-question deserves no time. Use whatever the data layer produces, which
-is usually simple returns (§12.3). Skip the <code>log1p</code> step
-entirely. It is a source of bugs (§9.2) and has no offsetting benefit.
-Switch to logs as soon as a feature averages, differences, or
-aggregates.</p>
-<h3 id="neural-networks-the-transform-matters-but-not-for-the-reason-usually-given">11.3
-Neural networks: the transform matters, but not for the reason usually
-given</h3>
+<p><strong>The practical implication.</strong> For a GBT pipeline using
+raw returns, cumulative returns, ranks and indicators, the invariance
+result permits either convention, subject to the qualifications above.
+Use whatever the data layer produces, which is usually simple returns
+(§12.3). Skip the <code>log1p</code> step entirely. It is a source of
+bugs (§9.2) and has no offsetting benefit. Switch to logs as soon as a
+feature averages, differences, or aggregates.</p>
+<h3 id="neural-networks-input-distributions-and-scaling">11.3 Neural
+networks: input distributions and scaling</h3>
 <p>The first layer of a neural network computes <span class="math inline">\(Wx + b\)</span>, an affine map. Affine maps are
 not invariant to monotone transformations of their inputs. So a network,
 unlike a tree, sees a different problem under each convention. The usual
 explanation is that “log returns are more normal, and networks work best
-with normal inputs.” At daily frequency that explanation is wrong
-(§4.3). Daily returns are heavy-tailed and volatility-clustered in
-<em>both</em> coordinates. The sample excess kurtosis of the two series
-differs only in the second decimal place. The real considerations point
-in a mixed direction.</p>
-<p><strong>What actually changes.</strong> After the near-universal
+with normal inputs.” At daily frequency, the empirical evidence in §4.3
+does not support that explanation. Daily returns are heavy-tailed and
+volatility-clustered in <em>both</em> coordinates. The sample excess
+kurtosis of the two series differs only in the second decimal place. The
+effects on the two tails differ.</p>
+<p><strong>What changes.</strong> After the near-universal
 standardisation step, a monotone transform changes only the
 <em>shape</em> of the input distribution, meaning its skewness and its
 tail weight. The log transform of returns has two effects:</p>
@@ -4745,13 +4713,13 @@ risk.</li>
 left-skewed, so the log transform makes them <em>more</em> left-skewed,
 not less.</li>
 </ul>
-<p>Practitioners often miss the second point. On 19 October 1987 the
-S&amp;P 500 fell 20.47%, a simple return of <span class="math inline">\(-0.2047\)</span> and a log return of <span class="math inline">\(-0.2290\)</span>. [Fact] A pre-crash volatility of
+<p>On 19 October 1987 the S&amp;P 500 fell 20.47%, a simple return of
+<span class="math inline">\(-0.2047\)</span> and a log return of <span class="math inline">\(-0.2290\)</span>. [Fact] A pre-crash volatility of
 about 1% standardises that move to a 20-sigma input in simple
-coordinates and a 23-sigma input in log coordinates. [Practice]
-<strong>When the concern is a handful of extreme observations dominating
-the gradient, log returns make the problem slightly worse for equity
-indices, not better.</strong></p>
+coordinates and a 23-sigma input in log coordinates. [Practice] When the
+concern is a handful of extreme observations dominating the gradient,
+log returns make the problem slightly worse for equity indices, not
+better.</p>
 <p><strong>What to do instead.</strong> Fix the conditioning of network
 inputs with one of the following transformations. The logarithm does not
 do this:</p>
@@ -4783,12 +4751,11 @@ stationary across regimes and comparable across assets. Raw returns have
 neither property (§5.4). Use it as the default for both model
 families.</p>
 <h3 id="where-the-convention-sits-in-the-hierarchy-of-things-that-matter">11.4
-Where the convention sits in the hierarchy of things that matter</h3>
-<p>Practitioners consistently misallocate feature-engineering effort.
-The table ranks the main decisions by the size of their effect on
-out-of-sample performance. [Practice] The ranking reflects practitioner
-experience and is consistent with published financial ML work. It is a
-judgement, not a measured result, so the tag covers the whole table.</p>
+Return conventions among model-development choices</h3>
+<p>The table lists decisions that affect financial model development.
+[Practice] The ranking reflects practitioner experience and is
+consistent with published financial ML work. It is a judgement, not a
+measured result, so the tag covers the whole table.</p>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -4806,22 +4773,22 @@ judgement, not a measured result, so the tag covers the whole table.</p>
 <tr>
 <td>1</td>
 <td>Point-in-time correctness; no lookahead in any feature or label</td>
-<td>Decides whether results are real at all</td>
+<td>Prevents leakage from invalidating evaluation</td>
 </tr>
 <tr>
 <td>2</td>
 <td>Purged, embargoed cross-validation respecting label overlap</td>
-<td>Can swing measured performance by more than 100%</td>
+<td>Depends on label overlap and temporal dependence</td>
 </tr>
 <tr>
 <td>3</td>
 <td>Volatility normalisation of features and targets</td>
-<td>Large; often the single biggest modelling gain</td>
+<td>Depends on variation in volatility across inputs</td>
 </tr>
 <tr>
 <td>4</td>
 <td>Feature stationarity (fractional differencing over raw levels)</td>
-<td>Moderate to large</td>
+<td>Depends on persistence and model specification</td>
 </tr>
 <tr>
 <td>5</td>
@@ -4845,23 +4812,23 @@ judgement, not a measured result, so the tag covers the whole table.</p>
 </tr>
 </tbody>
 </table>
-<p>Items 1 and 2 separate a real result from an artefact. Item 3 is
-roughly the size of everything below it combined. Deliberating over item
-7 while leaving item 3 unaddressed optimises the wrong thing. The one
-exception is the <em>target</em>, where the log-versus-simple choice has
-real consequences. That half of item 7 is the subject of the next two
-subsections.</p>
+<p>Items 1 and 2 address invalid evaluation caused by leakage or
+dependence. Item 3 improves comparability of inputs across volatility
+regimes. The relative benefit of these choices depends on the data and
+model. The one exception is the <em>target</em>, where the
+log-versus-simple choice has real consequences. That half of item 7 is
+the subject of the next two subsections.</p>
 <h3 id="the-target-and-the-retransformation-bias">11.5 The target, and
 the retransformation bias</h3>
-<p>In the machine-learning question, a wrong choice here costs real
-money. The finance ML literature discusses the problem far too little.
-Health econometrics solved it forty years ago.</p>
+<p>Exponentiating a conditional mean log return generally understates
+the conditional mean simple return. The bias depends on the conditional
+distribution and can change portfolio rankings.</p>
 <p><strong>The setup.</strong> A model estimates the conditional mean
 log return, <span class="math inline">\(\hat m(x) = \hat{\mathbb{E}}[r
 \mid x]\)</span>. Downstream, a portfolio optimiser or a P&amp;L
-calculation needs an expected simple return. The naive conversion is
-<span class="math inline">\(e^{\hat m(x)} - 1\)</span>, and it is
-wrong:</p>
+calculation needs an expected simple return. Direct exponentiation gives
+<span class="math inline">\(e^{\hat m(x)} - 1\)</span>, which generally
+differs from the required mean:</p>
 <p><span class="math display">\[\mathbb{E}[R \mid x] \;=\;
 \mathbb{E}\big[e^{r} \mid x\big] - 1 \;\ne\; e^{\mathbb{E}[r \mid x]} -
 1\]</span></p>
@@ -4871,17 +4838,16 @@ wrong:</p>
 <p>In this expression, <span class="math inline">\(\hat s^2(x)\)</span>
 is the <em>conditional</em> variance of the log return at <span class="math inline">\(x\)</span>. It equals the model’s residual
 variance at that point, not the unconditional variance of the series.
-The naive <span class="math inline">\(e^{\hat m(x)} - 1\)</span>
-therefore gives the conditional <strong>median</strong>, not the mean.
-This is the retransformation problem of <a href="https://www.jstor.org/stable/1909517" target="_blank">Goldberger
+Under conditional normality, <span class="math inline">\(e^{\hat m(x)} -
+1\)</span> estimates the conditional median. The conditional mean also
+depends on the variance. This is the retransformation problem of <a href="https://www.jstor.org/stable/1909517" target="_blank">Goldberger
 (1968)</a> and <a href="https://people.stat.sc.edu/hoyen/PastTeaching/STAT704-2022/Notes/Smearing.pdf" target="_blank">Duan (1983)</a>. <a href="https://ideas.repec.org/a/eee/jhecon/v17y1998i3p283-295.html" target="_blank">Manning (1998)</a> gives the standard treatment of the
 case where the residual variance is not constant.</p>
-<p><strong>Why it is worse in finance than elsewhere.</strong> In most
-applications the correction <span class="math inline">\(\tfrac12
-s^2\)</span> is roughly constant, so the bias is a level shift that
-changes no decision. In finance, <span class="math inline">\(s^2(x)\)</span> varies by an order of magnitude
-across the cross-section. <strong>The bias therefore varies across
-observations, and it changes the ranking.</strong></p>
+<p>When the correction <span class="math inline">\(\tfrac12 s^2\)</span>
+is constant, the transformation preserves rankings. In financial
+applications, <span class="math inline">\(s^2(x)\)</span> can vary by an
+order of magnitude across the cross-section. The bias therefore varies
+across observations, and it changes the ranking.</p>
 <p>Consider two stocks, both with a predicted log return of exactly
 zero. Stock A has 1% daily volatility, and stock B has 5%. The table
 shows the two conversions.</p>
@@ -4947,16 +4913,15 @@ conditional-variance model: <span class="math inline">\(\hat{\mathbb{E}}[R\mid x
 \tfrac12\hat s^2(x)) - 1\)</span>. The correction is right if the
 conditional distribution is close to lognormal. For daily returns it is
 not close to lognormal in the tails.</li>
-<li><strong>Use the smearing estimator of <a href="https://people.stat.sc.edu/hoyen/PastTeaching/STAT704-2022/Notes/Smearing.pdf" target="_blank">Duan (1983)</a>.</strong> It replaces the parametric
-correction with the empirical residual distribution: <span class="math inline">\(\hat{\mathbb{E}}[R\mid x] =
+<li>Use the smearing estimator of <a href="https://people.stat.sc.edu/hoyen/PastTeaching/STAT704-2022/Notes/Smearing.pdf" target="_blank">Duan (1983)</a>. It replaces the parametric correction
+with the empirical residual distribution: <span class="math inline">\(\hat{\mathbb{E}}[R\mid x] =
 \tfrac1n\sum_{j}\exp\big(\hat m(x) + \hat\varepsilon_j\big) -
 1\)</span>. It makes no assumption about the residual shape. It does
 assume homoskedastic residuals, and finance violates that assumption. <a href="https://ideas.repec.org/a/eee/jhecon/v17y1998i3p283-295.html" target="_blank">Manning (1998)</a> shows that heteroskedasticity breaks
 smearing too and recommends modelling the variance directly.</li>
 <li><strong>Fit the simple return directly</strong> if the economic
 objective is a one-period dollar return. The targets are worse
-conditioned, but the estimate of the quantity actually wanted is
-unbiased.</li>
+conditioned, but the estimate of the quantity wanted is unbiased.</li>
 </ol>
 <p><strong>The deeper point.</strong> Choosing the “right” target is a
 question about the objective, not a statistical question:</p>
@@ -5010,13 +4975,11 @@ conventions give different squares in the tails.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>MSE on log returns is therefore a crash-sensitive loss, and
-MSE on simple returns is a rally-sensitive one.</strong> If the economic
-objective is dollar P&amp;L, the simple-return loss is aligned, since a
-<span class="math inline">\(+100\%\)</span> winner really is worth twice
-a <span class="math inline">\(-50\%\)</span> loser in dollars. If the
-objective is survival and compounding, the log loss is aligned. In
-growth terms a <span class="math inline">\(-90\%\)</span> move has <span class="math inline">\(3.3\times\)</span> the magnitude of a <span class="math inline">\(+100\%\)</span> move, because undoing it takes a
+<p>MSE on log returns is therefore a crash-sensitive loss, and MSE on
+simple returns is a rally-sensitive one. If the economic objective is
+dollar P&amp;L, the simple-return loss is aligned, since a <span class="math inline">\(+100\%\)</span> winner is worth twice a <span class="math inline">\(-50\%\)</span> loser in dollars. If the objective
+is survival and compounding, the log loss is aligned. In growth terms a
+<span class="math inline">\(-90\%\)</span> move has <span class="math inline">\(3.3\times\)</span> the magnitude of a <span class="math inline">\(+100\%\)</span> move, because undoing it takes a
 tenfold recovery. A halving undoes a doubling. Squaring turns that <span class="math inline">\(3.3\times\)</span> into an <span class="math inline">\(11\times\)</span> weight, which is 5.30 against
 0.48 in the table.</p>
 <p>Huber and quantile losses shrink the difference substantially,
@@ -5164,11 +5127,12 @@ a rank transform makes the question moot.</li>
 seventh. Point-in-time correctness, purged cross-validation, and
 volatility normalisation each matter more, and volatility normalisation
 matters more than everything below it combined.</li>
-<li>The retransformation bias is the real ML hazard. <span class="math inline">\(e^{\hat m(x)}-1\)</span> is a conditional median,
-not a mean. The missing <span class="math inline">\(\tfrac12
-s^2(x)\)</span> varies across the cross-section, so it changes rankings.
-Two stocks with identical predicted log returns and volatilities of 1%
-and 5% differ by 12 bp per day in expected simple return.</li>
+<li>Under conditional normality, <span class="math inline">\(e^{\hat
+m(x)}-1\)</span> estimates a conditional median. Estimating the
+conditional mean requires the variance correction. The missing <span class="math inline">\(\tfrac12 s^2(x)\)</span> varies across the
+cross-section, so it changes rankings. Two stocks with identical
+predicted log returns and volatilities of 1% and 5% differ by 12 bp per
+day in expected simple return.</li>
 <li>The target convention depends on the objective: the log return for
 growth maximisation, the simple return for one-period dollar P&amp;L.
 Choose deliberately, and convert once, explicitly.</li>
@@ -5271,12 +5235,11 @@ returns, where the claim is defensible. A risk manager who hears it may
 apply it to daily simple returns for a tail estimate. There it is badly
 wrong, for reasons unrelated to the transform. The claim is meaningful
 only with both a frequency and a convention attached.</p>
-<p><strong>Arithmetic versus geometric expected returns in portfolio
-optimisation.</strong> Mean-variance optimisation takes arithmetic
-expected simple returns as inputs. Suppose a practitioner estimates
-long-run expected returns from historical <em>compound</em> growth and
-feeds them to an optimiser. That practitioner has silently subtracted
-<span class="math inline">\(\sigma^2/2\)</span> from each asset. The
+<p>Arithmetic versus geometric expected returns in portfolio
+optimisation. Mean-variance optimisation takes arithmetic expected
+simple returns as inputs. Suppose a practitioner estimates long-run
+expected returns from historical <em>compound</em> growth and feeds them
+to an optimiser. That practitioner has subtracted <span class="math inline">\(\sigma^2/2\)</span> from each asset. The
 subtraction is asset-specific, so it tilts the optimiser toward
 low-volatility assets by an amount unrelated to the investor’s risk
 aversion. The error is real and common. It is hard to see because both
@@ -5310,10 +5273,10 @@ processes.</li>
 <li>Risk management already follows the invariant, projection, and
 pricing discipline. It models log changes and reports dollars. It has
 done so since RiskMetrics in 1996.</li>
-<li>Feeding compound growth rates to a mean-variance optimiser silently
-subtracts an asset-specific <span class="math inline">\(\sigma^2/2\)</span> and tilts the solution toward
-low-volatility assets. The optimiser needs arithmetic expected simple
-returns.</li>
+<li>Feeding compound growth rates to a mean-variance optimiser subtracts
+an asset-specific <span class="math inline">\(\sigma^2/2\)</span> and
+tilts the solution toward low-volatility assets. The optimiser needs
+arithmetic expected simple returns.</li>
 <li>“The market returned 10%” is uncertain by about two percentage
 points until it says arithmetic or geometric.</li>
 <li>Vendor data is simple by default, so the log transform is always a
@@ -5327,8 +5290,7 @@ entry has a link where one exists.</p>
 <h3 id="books">13.1 Books</h3>
 <p><strong>Modern, and the ones worth buying.</strong></p>
 <ul>
-<li><strong>Campbell, J. Y., Lo, A. W. &amp; MacKinlay, A. C.
-(1997).</strong> <a href="https://press.princeton.edu/books/hardcover/9780691043012/the-econometrics-of-financial-markets"><em>The
+<li>Campbell, J. Y., Lo, A. W. &amp; MacKinlay, A. C. (1997). <a href="https://press.princeton.edu/books/hardcover/9780691043012/the-econometrics-of-financial-markets"><em>The
 Econometrics of Financial Markets.</em></a> Princeton University Press.
 — Chapter 1 is still the best single treatment of the definitions in §1
 and §3. The book is the standard reference for the empirical methodology
@@ -5342,12 +5304,11 @@ implementing.</li>
 and Asset Allocation.</em></a> Springer. — Develops the
 invariant/projection/pricing pipeline of §7.3 systematically. The book
 is dense and worth the effort.</li>
-<li><strong>Ruppert, D. &amp; Matteson, D. S. (2015).</strong> <a href="https://link.springer.com/book/10.1007/978-1-4939-2614-5"><em>Statistics
+<li>Ruppert, D. &amp; Matteson, D. S. (2015). <a href="https://link.springer.com/book/10.1007/978-1-4939-2614-5"><em>Statistics
 and Data Analysis for Financial Engineering</em>, 2nd ed.</a> Springer.
 — Covers the transformation and distributional issues of §4 best, with R
 code.</li>
-<li><strong>McNeil, A. J., Frey, R. &amp; Embrechts, P. (2015).</strong>
-<a href="https://press.princeton.edu/books/hardcover/9780691166278/quantitative-risk-management"><em>Quantitative
+<li>McNeil, A. J., Frey, R. &amp; Embrechts, P. (2015). <a href="https://press.princeton.edu/books/hardcover/9780691166278/quantitative-risk-management"><em>Quantitative
 Risk Management</em>, revised ed.</a> Princeton University Press. — The
 authority on tail modelling. It states the convention question in risk
 factor mapping explicitly.</li>
@@ -5358,16 +5319,14 @@ Covers §6.3 in full. Chapter 4 covers Itô calculus.</li>
 in Financial Machine Learning.</em></a> Wiley. — Chapter 5 is the
 fractional-differencing treatment cited in §6.1. Chapter 7 covers the
 purged cross-validation of §11.4. The book is idiosyncratic and
-occasionally over-claims, but the two chapters named are genuinely
-useful.</li>
+occasionally over-claims, but the two chapters named are useful.</li>
 <li><strong>Bouchaud, J.-P. &amp; Potters, M. (2003).</strong> <a href="https://www.cambridge.org/core/books/theory-of-financial-risk-and-derivative-pricing/1F3EBA5D6D3D4C2BA30ABEEEBAB50B03"><em>Theory
 of Financial Risk and Derivative Pricing</em>, 2nd ed.</a> Cambridge
 University Press. — Gives the physicist’s view of §4.3. It is the most
 direct book on the list about how badly the Gaussian assumption
 fails.</li>
 </ul>
-<p><strong>Classic, for historical background rather than current
-fact.</strong></p>
+<p>Classic, for historical background rather than current fact.</p>
 <ul>
 <li><strong>Cootner, P. H., ed. (1964).</strong> <a href="https://archive.org/details/randomcharactero00coot"><em>The Random
 Character of Stock Market Prices.</em></a> MIT Press. — The collection
@@ -5385,7 +5344,7 @@ Management.”</a> <em>GARP Risk Professional</em>, April 2010, 49–51. —
 The paper has three pages and gives the clearest statement anywhere of
 the “linear aggregates across securities, compounded aggregates across
 time” dichotomy. Start here.</li>
-<li><strong>Hudson, R. S. &amp; Gregoriou, A. (2015).</strong> <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1549328">“Calculating
+<li>Hudson, R. S. &amp; Gregoriou, A. (2015). <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1549328">“Calculating
 and Comparing Security Returns Is Harder Than You Think: A Comparison
 Between Logarithmic and Simple Returns.”</a> <em>International Review of
 Financial Analysis</em> 38, 151–162. <a href="https://doi.org/10.1016/j.irfa.2014.10.008">[DOI]</a> — Works
@@ -5398,7 +5357,7 @@ the Return Notion Matters.”</a> <em>International Journal of Theoretical
 and Applied Finance</em> 6(1), 73–88. — Shows that empirical conclusions
 about return distributions can reverse depending on the notion used. It
 is underread.</li>
-<li><strong>Blume, M. E. &amp; Stambaugh, R. F. (1983).</strong> <a href="https://doi.org/10.1016/0304-405X(83)90056-9">“Biases in Computed
+<li>Blume, M. E. &amp; Stambaugh, R. F. (1983). <a href="https://doi.org/10.1016/0304-405X(83)90056-9">“Biases in Computed
 Returns: An Application to the Size Effect.”</a> <em>Journal of
 Financial Economics</em> 12(3), 387–404. [[paywalled]] — The canonical
 demonstration that the method of computing and compounding returns can
@@ -5450,18 +5409,18 @@ Econometrics</em> 31(3), 307–327. [[paywalled]]</li>
 Heteroskedasticity in Asset Returns: A New Approach.”</a>
 <em>Econometrica</em> 59(2), 347–370. [[paywalled]] — EGARCH, and the
 second logarithm of §6.2.</li>
-<li><strong>Engle, R. F. &amp; Granger, C. W. J. (1987).</strong> <a href="https://www.jstor.org/stable/1913236">“Co-integration and Error
+<li>Engle, R. F. &amp; Granger, C. W. J. (1987). <a href="https://www.jstor.org/stable/1913236">“Co-integration and Error
 Correction: Representation, Estimation, and Testing.”</a>
 <em>Econometrica</em> 55(2), 251–276. [[paywalled]]</li>
-<li><strong>Lo, A. W. &amp; MacKinlay, A. C. (1988).</strong> <a href="https://doi.org/10.1093/rfs/1.1.41">“Stock Market Prices Do Not
+<li>Lo, A. W. &amp; MacKinlay, A. C. (1988). <a href="https://doi.org/10.1093/rfs/1.1.41">“Stock Market Prices Do Not
 Follow Random Walks: Evidence from a Simple Specification Test.”</a>
 <em>Review of Financial Studies</em> 1(1), 41–66. — The variance ratio
 of §6.6.</li>
-<li><strong>Campbell, J. Y. &amp; Shiller, R. J. (1988).</strong> <a href="https://pages.stern.nyu.edu/~dbackus/GE_asset_pricing/CampbellShiller%20RFS%2088.PDF">“The
+<li>Campbell, J. Y. &amp; Shiller, R. J. (1988). <a href="https://pages.stern.nyu.edu/~dbackus/GE_asset_pricing/CampbellShiller%20RFS%2088.PDF">“The
 Dividend-Price Ratio and Expectations of Future Dividends and Discount
 Factors.”</a> <em>Review of Financial Studies</em> 1(3), 195–228. — The
 log-linearisation of §6.5. Also <a href="https://www.nber.org/papers/w2100">NBER w2100</a>.</li>
-<li><strong>Granger, C. W. J. &amp; Joyeux, R. (1980).</strong> <a href="https://doi.org/10.1111/j.1467-9892.1980.tb00297.x">“An
+<li>Granger, C. W. J. &amp; Joyeux, R. (1980). <a href="https://doi.org/10.1111/j.1467-9892.1980.tb00297.x">“An
 Introduction to Long-Memory Time Series Models and Fractional
 Differencing.”</a> <em>Journal of Time Series Analysis</em> 1(1), 15–29.
 [[paywalled]] — With Hosking (1981), the basis for §6.1’s fractional
@@ -5470,13 +5429,12 @@ differencing.</li>
 <h3 id="volatility-and-realized-variance">13.5 Volatility and realized
 variance</h3>
 <ul>
-<li><strong>Andersen, T. G., Bollerslev, T., Diebold, F. X. &amp; Labys,
-P. (2003).</strong> <a href="https://www.nber.org/papers/w8160">“Modeling and Forecasting
-Realized Volatility.”</a> <em>Econometrica</em> 71(2), 579–625. — The
-realized-variance framework of §6.2, including the log-realized-variance
-finding.</li>
-<li><strong>Barndorff-Nielsen, O. E. &amp; Shephard, N. (2002).</strong>
-<a href="https://ideas.repec.org/p/oxf/wpaper/71.html">“Econometric
+<li>Andersen, T. G., Bollerslev, T., Diebold, F. X. &amp; Labys, P.
+(2003). <a href="https://www.nber.org/papers/w8160">“Modeling and
+Forecasting Realized Volatility.”</a> <em>Econometrica</em> 71(2),
+579–625. — The realized-variance framework of §6.2, including the
+log-realized-variance finding.</li>
+<li>Barndorff-Nielsen, O. E. &amp; Shephard, N. (2002). <a href="https://ideas.repec.org/p/oxf/wpaper/71.html">“Econometric
 Analysis of Realised Volatility and Its Use in Estimating Stochastic
 Volatility Models.”</a> <em>Journal of the Royal Statistical Society,
 Series B</em> 64(2), 253–280. — The asymptotic theory for realized
@@ -5485,7 +5443,7 @@ variance as an estimator of quadratic variation.</li>
 Properties of Asset Returns: Stylized Facts and Statistical Issues.”</a>
 <em>Quantitative Finance</em> 1(2), 223–236. — The canonical
 stylized-facts list used in §4.3, and the best single paper on what
-return data actually looks like.</li>
+return data looks like.</li>
 </ul>
 <h3 id="growth-optimality-and-the-debate-about-it">13.6 Growth
 optimality, and the debate about it</h3>
@@ -5495,8 +5453,8 @@ researchers.</p>
 <ul>
 <li><strong>Kelly, J. L., Jr. (1956).</strong> <a href="https://www.princeton.edu/~wbialek/rome/refs/kelly_56.pdf">“A New
 Interpretation of Information Rate.”</a> <em>Bell System Technical
-Journal</em> 35(4), 917–926. — The origin. It is an information-theory
-paper, not a finance paper.</li>
+Journal</em> 35(4), 917–926. — The origin. The paper develops the result
+in information theory.</li>
 <li><strong>Latané, H. A. (1959).</strong> <a href="https://www.jstor.org/stable/1826282">“Criteria for Choice Among
 Risky Ventures.”</a> <em>Journal of Political Economy</em> 67(2),
 144–155. [[paywalled]] — The independent finance-side derivation.</li>
@@ -5504,7 +5462,7 @@ Risky Ventures.”</a> <em>Journal of Political Economy</em> 67(2),
 ‘Fallacy’ of Maximizing the Geometric Mean in Long Sequences of
 Investing or Gambling.”</a> <em>Proceedings of the National Academy of
 Sciences</em> 68, 2493–2496. — The criticism of the criterion.</li>
-<li><strong>Merton, R. C. &amp; Samuelson, P. A. (1974).</strong> <a href="https://doi.org/10.1016/0304-405X(74)90009-9">“Fallacy of the
+<li>Merton, R. C. &amp; Samuelson, P. A. (1974). <a href="https://doi.org/10.1016/0304-405X(74)90009-9">“Fallacy of the
 Log-Normal Approximation to Optimal Portfolio Decision-Making Over Many
 Periods.”</a> <em>Journal of Financial Economics</em> 1(1), 67–94.
 [[paywalled]] — The formal version of that criticism.</li>
@@ -5537,13 +5495,14 @@ construction.</li>
 <h3 id="compounding-diversification-and-skewness">13.8 Compounding,
 diversification, and skewness</h3>
 <ul>
-<li><strong>Booth, D. G. &amp; Fama, E. F. (1992).</strong> <a href="https://doi.org/10.2469/faj.v48.n3.26">“Diversification Returns
+<li>Booth, D. G. &amp; Fama, E. F. (1992). <a href="https://doi.org/10.2469/faj.v48.n3.26">“Diversification Returns
 and Asset Contributions.”</a> <em>Financial Analysts Journal</em> 48(3),
 26–32. [[paywalled]] — The diversification return of §2.3. The authors
 have an interest in the topic: Booth co-founded Dimensional Fund
-Advisors, which sells diversified portfolios. [Contested] The dispute
-concerns emphasis, not arithmetic. The identity is not in question. Its
-interpretation as a “return” is.</li>
+Advisors, which sells diversified portfolios. [Contested] The authors
+agree on the arithmetic but differ in how they interpret its investment
+relevance. The identity is not in question. Its interpretation as a
+“return” is.</li>
 <li><strong>Willenbrock, S. (2011).</strong> <a href="https://arxiv.org/abs/1109.1256">“Diversification Return,
 Portfolio Rebalancing, and the Commodity Return Puzzle.”</a>
 <em>Financial Analysts Journal</em> 67(4), 42–49. — The clearest
@@ -5560,13 +5519,12 @@ accounts for the entire net gain. This is §3.3’s induced skewness at a
 </ul>
 <h3 id="machine-learning">13.9 Machine learning</h3>
 <ul>
-<li><strong>Gu, S., Kelly, B. &amp; Xiu, D. (2020).</strong> <a href="https://www.nber.org/papers/w25398">“Empirical Asset Pricing via
+<li>Gu, S., Kelly, B. &amp; Xiu, D. (2020). <a href="https://www.nber.org/papers/w25398">“Empirical Asset Pricing via
 Machine Learning.”</a> <em>Review of Financial Studies</em> 33(5),
 2223–2273. — The benchmark study. Their target construction and
 preprocessing choices are more consequential than their model
 choices.</li>
-<li><strong>Grinsztajn, L., Oyallon, E. &amp; Varoquaux, G.
-(2022).</strong> <a href="https://proceedings.neurips.cc/paper_files/paper/2022/file/0378c7692da36807bdec87ab043cdadc-Paper-Datasets_and_Benchmarks.pdf">“Why
+<li>Grinsztajn, L., Oyallon, E. &amp; Varoquaux, G. (2022). <a href="https://proceedings.neurips.cc/paper_files/paper/2022/file/0378c7692da36807bdec87ab043cdadc-Paper-Datasets_and_Benchmarks.pdf">“Why
 Do Tree-Based Models Still Outperform Deep Learning on Typical Tabular
 Data?”</a> <em>NeurIPS Datasets and Benchmarks.</em> — The
 inductive-bias analysis behind §11.2 and §11.3. Their
@@ -5580,16 +5538,15 @@ the better match.</li>
 Not All You Need.”</a> <em>Information Fusion</em> 81, 84–90. — A
 companion benchmarking study.</li>
 </ul>
-<h3 id="if-you-only-read-five-things">13.10 If you only read five
-things</h3>
+<h3 id="selected-readings">13.10 Selected readings</h3>
 <p>In order:</p>
 <ol type="1">
 <li><strong><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1586656" target="_blank">Meucci (2010)</a></strong>, three pages, for the
 dichotomy.</li>
-<li><strong><a href="https://press.princeton.edu/books/hardcover/9780691043012/the-econometrics-of-financial-markets" target="_blank">Campbell, Lo &amp; MacKinlay (1997)</a>, Chapter
-1</strong>, for the definitions done carefully.</li>
-<li><strong><a href="http://www-stat.wharton.upenn.edu/~steele/Resources/FTSResources/StylizedFacts/Cont2001.pdf" target="_blank">Cont (2001)</a></strong>, for what the data actually
-looks like.</li>
+<li><a href="https://press.princeton.edu/books/hardcover/9780691043012/the-econometrics-of-financial-markets" target="_blank">Campbell, Lo &amp; MacKinlay (1997)</a>, Chapter 1, for
+the definitions done carefully.</li>
+<li><strong><a href="http://www-stat.wharton.upenn.edu/~steele/Resources/FTSResources/StylizedFacts/Cont2001.pdf" target="_blank">Cont (2001)</a></strong>, for what the data looks
+like.</li>
 <li><strong><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1549328" target="_blank">Hudson &amp; Gregoriou (2015)</a></strong>, for the
 empirical consequences of the choice.</li>
 <li><strong><a href="https://ideas.repec.org/a/eee/jhecon/v17y1998i3p283-295.html" target="_blank">Manning (1998)</a></strong>, for the retransformation
@@ -5646,8 +5603,8 @@ of a return.</p>
 <h3 id="a-roadmap-for-building-this-correctly">14.3 A roadmap for
 building this correctly</h3>
 <p>The roadmap has six stages, with a gate at the end of each. Stages 0
-through 2 are infrastructure, not the interesting part. Skipping them is
-the usual cause of failure.</p>
+through 2 establish consistent data and return calculations for the
+later analysis. Skipping them is the usual cause of failure.</p>
 <p><strong>Stage 0: data correctness.</strong> Use total returns rather
 than price returns, and verify the split and dividend adjustments. Write
 an explicit policy for delistings and <span class="math inline">\(R =
@@ -5656,14 +5613,14 @@ see a later revision. <em>Gate:</em> reconcile a full year of one
 instrument’s returns against a second vendor to within a basis point.
 Confirm that the delisting policy is a real policy and not a dropped
 row.</p>
-<p><strong>Stage 1: choose the invariant for each instrument
-class.</strong> Use log returns for equities, ETFs, futures on
-positive-priced underlyings, and FX. Use absolute changes for interest
-rates, spreads, and anything that crosses zero. Use changes in log
-implied volatility for options. Record the choices in a table, not as an
-unwritten convention. <em>Gate:</em> one named transform function per
-instrument class, with a round-trip test asserting that
-inverse-of-forward is the identity to machine precision.</p>
+<p>Stage 1: choose the invariant for each instrument class. Use log
+returns for equities, ETFs, futures on positive-priced underlyings, and
+FX. Use absolute changes for interest rates, spreads, and anything that
+crosses zero. Use changes in log implied volatility for options. Record
+the choices in a table so each calculation has an explicit convention.
+<em>Gate:</em> one named transform function per instrument class, with a
+round-trip test asserting that inverse-of-forward is the identity to
+machine precision.</p>
 <p><strong>Stage 2: normalisation.</strong> Build a volatility estimator
 for each instrument (an EWMA or rolling standard deviation over 20–60
 periods) and a normalised return <span class="math inline">\(r_t/\hat\sigma_{t-1}\)</span>. Lag the estimator,
@@ -5682,14 +5639,13 @@ return by both routes. The first route weights simple returns and then
 compounds. The second compounds the constituents and then weights.
 Confirm that the difference equals the predicted diversification return
 and is not an unexplained number.</p>
-<p><strong>Stage 4: targets tied to the objective.</strong> Decide what
-the prediction is for before choosing its convention. After any
-conversion, apply the <span class="math inline">\(\tfrac12\hat
-s^2(x)\)</span> correction or document the reason for omitting it.
-<em>Gate:</em> a calibration check of predicted against realised
-returns, bucketed by volatility decile. A monotone tilt across the
-deciles is the retransformation bias, the most likely defect in a
-finance ML pipeline.</p>
+<p>Stage 4: targets tied to the objective. Decide what the prediction is
+for before choosing its convention. After any conversion, apply the
+<span class="math inline">\(\tfrac12\hat s^2(x)\)</span> correction or
+document the reason for omitting it. <em>Gate:</em> a calibration check
+of predicted against realised returns, bucketed by volatility decile. A
+monotone tilt across the deciles is the retransformation bias, the most
+likely defect in a finance ML pipeline.</p>
 <p><strong>Stage 5: reporting.</strong> Every published statistic states
 its convention. <em>Gate:</em> the annualised arithmetic mean behind the
 Sharpe ratio in the tearsheet exceeds the compound growth of the equity
@@ -5701,41 +5657,40 @@ starting today</h3>
 <p>These recommendations condense the chapter for a practitioner
 starting work in this area.</p>
 <ol type="1">
-<li><strong>Normalise by volatility before arguing about the
-transform.</strong> Volatility normalisation matters roughly three
-orders of magnitude more than the transform (§5.4), and it is available
-in either convention.</li>
-<li><strong>For tree models on raw or cumulative return features, the
-question does not exist.</strong> The invariance is exact. Do not spend
-a week on it, and do not add a <code>log1p</code> step whose only effect
-is a new class of bug.</li>
-<li><strong>As soon as a feature averages, the question exists
-again.</strong> The mean of log returns is a compound growth rate. The
-mean of simple returns is not a growth rate of anything.</li>
-<li><strong>Know which axis the aggregation runs along.</strong> Across
-assets, use simple returns. Across time, use logs. Write the conversion
-as one named function and route everything through it.</li>
-<li><strong>Subtract <span class="math inline">\(\sigma^2/2\)</span>
-when converting an arithmetic mean to compound growth.</strong> Compound
-growth is the arithmetic mean minus half the variance. Drag is quadratic
-in volatility. A <span class="math inline">\(3\times\)</span> levered
-fund lags <span class="math inline">\(3\times\)</span> the index by
-<span class="math inline">\(3\sigma^2\)</span> a year.</li>
-<li><strong>Never exponentiate a forecast of a log return and call it an
-expected return.</strong> The result is a median, and the missing
-correction varies across the cross-section, so it distorts rankings as
-well as levels.</li>
-<li><strong>State the convention on every reported Sharpe
-ratio.</strong> The two versions differ by half the annualised
-volatility, which is a third of a unit for a levered book.</li>
-<li><strong>Have an explicit policy for <span class="math inline">\(R =
--1\)</span>.</strong> Dropping the row introduces survivorship bias,
-even when a <code>NaN</code> filter does it silently.</li>
+<li>Normalise by volatility before arguing about the transform.
+Volatility normalisation matters roughly three orders of magnitude more
+than the transform (§5.4), and it is available in either
+convention.</li>
+<li>For tree models on raw or cumulative return features, the question
+does not exist. The invariance is exact. Do not spend a week on it, and
+do not add a <code>log1p</code> step whose only effect is a new class of
+bug.</li>
+<li>As soon as a feature averages, the question exists again. The mean
+of log returns is a compound growth rate. The mean of simple returns is
+not a growth rate of anything.</li>
+<li>Know which axis the aggregation runs along. Across assets, use
+simple returns. Across time, use logs. Write the conversion as one named
+function and route everything through it.</li>
+<li>Subtract <span class="math inline">\(\sigma^2/2\)</span> when
+converting an arithmetic mean to compound growth. Compound growth is the
+arithmetic mean minus half the variance. Drag is quadratic in
+volatility. A <span class="math inline">\(3\times\)</span> levered fund
+lags <span class="math inline">\(3\times\)</span> the index by <span class="math inline">\(3\sigma^2\)</span> a year.</li>
+<li>Never exponentiate a forecast of a log return and call it an
+expected return. The result is a median, and the missing correction
+varies across the cross-section, so it distorts rankings as well as
+levels.</li>
+<li>State the convention on every reported Sharpe ratio. The two
+versions differ by half the annualised volatility, which is a third of a
+unit for a levered book.</li>
+<li>Have an explicit policy for <span class="math inline">\(R =
+-1\)</span>. Dropping the row introduces survivorship bias, including
+when a <code>NaN</code> filter removes the row automatically.</li>
 <li><strong>Plot prices on a log axis.</strong> A linear axis
 understates the early moves in any long price history.</li>
-<li><strong>Fix total-return construction and split adjustment
-first.</strong> They are worth more basis points than everything else in
-this chapter combined.</li>
+<li>Fix total-return construction and split adjustment first. They are
+worth more basis points than everything else in this chapter
+combined.</li>
 </ol>
 <h3 id="what-is-and-is-not-known">14.5 What is and is not known</h3>
 <p>This subsection states the epistemic status of the chapter as a
@@ -5792,9 +5747,8 @@ convention. Aggregate across assets before compounding across time.</li>
 <li>For tree models the question is provably moot on raw and cumulative
 return features, and it returns as soon as a feature averages.</li>
 <li>For targets, the convention depends on the objective: log for
-growth, simple for dollar P&amp;L. Converting between them without the
-<span class="math inline">\(\tfrac12 s^2(x)\)</span> term distorts
-rankings, not just levels.</li>
+growth, simple for dollar P&amp;L. Omitting the <span class="math inline">\(\tfrac12 s^2(x)\)</span> term can change rankings
+when conditional variances differ.</li>
 <li>The mathematics is settled. The finite-variance assumption and the
 normative status of Kelly are not, and the machine-learning question has
 almost no direct published evidence behind it.</li>
@@ -5809,10 +5763,9 @@ mathematically strong but not a specialist in quantitative finance. Each
 entry gives the idea in plain language first and the formal statement
 second. It then says where the chapter relies on the concept and where
 to read more.</p>
-<p><strong>The entries follow dependency order, not alphabetical
-order.</strong> Later entries use earlier ones, so the appendix builds
-from the first entry to the last. The index below gives direct
-links.</p>
+<p><strong>The entries follow dependency order.</strong> Later entries
+use earlier ones, so the appendix builds from the first entry to the
+last. The index below gives direct links.</p>
 <h3 id="index">Index</h3>
 <table>
 <colgroup>
@@ -6263,7 +6216,8 @@ finite, and the fourth moment is marginal.</p>
 <p><strong>Why it appears here.</strong> §1.5 presents Mandelbrot’s
 stable-Paretian challenge, under which <span class="math inline">\(\alpha &lt; 2\)</span> and the variance is
 infinite. §4.3 gives the modern estimates, and §14.5 flags finite
-variance as the chapter’s most consequential contested assumption.</p>
+variance as an assumption needed for its variance-based
+approximations.</p>
 <p><strong>Deeper.</strong> Embrechts, Klüppelberg &amp; Mikosch,
 <em>Modelling Extremal Events</em>; Hill, “A simple general approach to
 inference about the tail of a distribution,” <em>Annals of
@@ -6302,8 +6256,8 @@ Divisible Distributions</em>; Cont &amp; Tankov, <em>Financial Modelling
 with Jump Processes</em>, ch. 3.</p>
 <h3 id="a12">A.12 Likelihood ratios and the power of a test</h3>
 <p><strong>Conceptually.</strong> A test’s power is its probability of
-detecting an effect that is really there. The Neyman–Pearson lemma says
-that the most powerful test between two simple hypotheses compares their
+detecting an effect that is there. The Neyman–Pearson lemma says that
+the most powerful test between two simple hypotheses compares their
 likelihood ratio with a threshold. A change of variables that leaves the
 ratio unchanged also leaves the best achievable power unchanged.
 Relabelling the data cannot add statistical strength.</p>
@@ -6532,9 +6486,9 @@ to beat.</p>
 and still be tied to one another, so that some combination of them is
 stable. This is cointegration. It is the formal content of “these two
 things move together in the long run.” That statement is much stronger
-and more useful than correlation, which says nothing about levels.
-Cointegration is the statistical basis of pairs trading and of most
-long-run macroeconomic relationships.</p>
+and more useful than correlation, which alone does not establish a
+relation between levels. Cointegration is the statistical basis of pairs
+trading and of most long-run macroeconomic relationships.</p>
 <p><strong>Formally.</strong> <span class="math inline">\(X_t, Y_t \sim
 I(1)\)</span> are cointegrated if some <span class="math inline">\(\beta
 \ne 0\)</span> gives <span class="math inline">\(Y_t - \beta X_t \sim
@@ -6562,8 +6516,8 @@ return on today’s predictor, once every month, produces overlapping
 observations. Consecutive observations share eleven months of data. The
 residuals are mechanically correlated. Ordinary standard errors are far
 too small. The overlap inflates <span class="math inline">\(t\)</span>-statistics, often by a factor of two or
-three. This is the most common reason long-horizon predictability
-results fail to replicate.</p>
+three. This can prevent long-horizon predictability results from
+replicating.</p>
 <p><strong>Formally.</strong> With <span class="math inline">\(r_{t+1:t+h} = \sum_{j=1}^{h}r_{t+j}\)</span>
 sampled at every <span class="math inline">\(t\)</span>, the error term
 follows an MA(<span class="math inline">\(h-1\)</span>) process even
@@ -6584,10 +6538,10 @@ Financial Studies</em> 21(4), 2008.</p>
 <h3 id="a23">A.23 The variance ratio</h3>
 <p><strong>Conceptually.</strong> If returns were unpredictable,
 variance would grow linearly with the horizon, so two days of variance
-would be twice one day’s. Measuring how variance actually grows shows
-directly whether the series trends or mean-reverts, and at which
-horizon. A ratio above one indicates trending, and a ratio below one
-indicates reversion.</p>
+would be twice one day’s. Measuring how variance grows shows directly
+whether the series trends or mean-reverts, and at which horizon. A ratio
+above one indicates trending, and a ratio below one indicates
+reversion.</p>
 <p><strong>Formally.</strong></p>
 <p><span class="math display">\[\mathrm{VR}(q) \;=\;
 \frac{\operatorname{Var}\big(r_{t+1:t+q}\big)}{q\,\operatorname{Var}(r_{t+1})}
@@ -6612,10 +6566,11 @@ consequences for measured performance.</p>
 total return is <span class="math inline">\(R^{\mathrm{TR}}_t = (P_t +
 D_t)/P_{t-1} - 1 = R^{\mathrm{PR}}_t + D_t/P_{t-1}\)</span>, where the
 second term is the dividend yield over the period. This decomposition is
-<strong>additive in simple returns and not in logs</strong>. A
-<strong>delisting return</strong> is the return recorded for the final
-partial period, based on the last traded or liquidation value. CRSP
-supplies one, and it can be exactly <span class="math inline">\(-1\)</span>. The log return of that value is <span class="math inline">\(-\infty\)</span>.</p>
+additive in simple returns and not in logs. A <strong>delisting
+return</strong> is the return recorded for the final partial period,
+based on the last traded or liquidation value. CRSP supplies one, and it
+can be exactly <span class="math inline">\(-1\)</span>. The log return
+of that value is <span class="math inline">\(-\infty\)</span>.</p>
 <p><strong>Why it appears here.</strong> §1.3 flags the distinction
 between total and price returns as more consequential than the whole log
 question. §9.1 and §12.3 treat the case <span class="math inline">\(R=-1\)</span>. Dropping the row introduces
@@ -6742,8 +6697,7 @@ objective removes it.</p>
 coefficient. Without constraints, the solution is <span class="math inline">\(\mathbf{w}^\ast \propto
 \Sigma^{-1}\boldsymbol\mu\)</span>. The inputs are
 <strong>arithmetic</strong> expected simple returns. Feeding the
-optimiser compound growth rates silently subtracts an asset-specific
-<span class="math inline">\(\sigma_i^2/2\)</span>. It tilts the solution
+optimiser compound growth rates subtracts an asset-specific <span class="math inline">\(\sigma_i^2/2\)</span>. It tilts the solution
 toward low-volatility assets for no economic reason.</p>
 <p><strong>Why it appears here.</strong> §7.2 and §12.2 rely on it. The
 log-return version of the objective is a log-sum-exp (§A.6), not a
@@ -6775,7 +6729,7 @@ peak, so <span class="math inline">\(c = \tfrac12\)</span> retains <span class="
 <p><strong>Why it appears here.</strong> §7.1 relies on it, including
 the contested question of its status. Maximising expected log wealth is
 optimal if and only if utility is logarithmic, so it may be a
-<em>normative</em> criterion or merely a good engineering heuristic.</p>
+<em>normative</em> criterion or a good engineering heuristic.</p>
 <p><strong>Deeper.</strong> <a href="https://www.princeton.edu/~wbialek/rome/refs/kelly_56.pdf" target="_blank">Kelly (1956)</a>; <a href="http://www-stat.wharton.upenn.edu/~steele/Courses/434F2005/Context/Kelly%20Resources/Samuelson1979.pdf" target="_blank">Samuelson (1979)</a> for the objection; MacLean, Thorp
 &amp; Ziemba, eds., <em>The Kelly Capital Growth Investment
 Criterion</em> (2011), which collects both sides.</p>
@@ -6848,13 +6802,14 @@ management has run it since RiskMetrics in 1996.</p>
 ch. 3; <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1586656" target="_blank">Meucci (2010)</a>.</p>
 <h3 id="a34">A.34 Conditional means, medians, and retransformation
 bias</h3>
-<p><strong>Conceptually.</strong> Exponentiating the prediction of a
-model fitted in log space gives the median outcome, not the average
-outcome. The gap between the two depends on how noisy the particular
+<p><strong>Conceptually.</strong> Under conditional normality,
+exponentiating a predicted conditional mean in log space estimates the
+median outcome. Recovering the conditional mean requires a variance
+adjustment. The gap between the two depends on how noisy the particular
 observation is. In finance the noise varies enormously across assets, so
 the gap varies too. The gap therefore reorders the predictions instead
-of shifting them all by a constant. This is the most damaging silent
-error in a finance ML pipeline.</p>
+of shifting them all by a constant. Omitting this adjustment can
+therefore change the portfolio allocation.</p>
 <p><strong>Formally.</strong> For a model <span class="math inline">\(\hat m(x) = \hat{\mathbb{E}}[r \mid x]\)</span>
 with conditional residual variance <span class="math inline">\(s^2(x)\)</span>, under conditional
 lognormality,</p>
@@ -6890,11 +6845,12 @@ candidate only through the partition of rows it induces. The whole
 procedure is therefore invariant to any strictly increasing transform of
 any feature (§A.7).</p>
 <p><strong>Why it appears here.</strong> §11.2 states and proves that
-invariance and marks where it stops holding. It survives cumulative
-returns. It fails for averages, differences, ratios, and cross-sectional
-aggregates. §11.2 also lists the practical caveats. One caveat is that
-<span class="math inline">\(R = -1\)</span> leaves the domain of <span class="math inline">\(\ln(1+\cdot)\)</span>, which changes which rows
-are missing.</p>
+invariance and marks where it stops holding. It also applies to
+cumulative returns. It fails for averages, differences, ratios, and
+cross-sectional aggregates. §11.2 also lists the practical caveats. One
+caveat is that <span class="math inline">\(R = -1\)</span> leaves the
+domain of <span class="math inline">\(\ln(1+\cdot)\)</span>, which
+changes which rows are missing.</p>
 <p><strong>Deeper.</strong> Friedman, “Greedy function approximation: a
 gradient boosting machine,” <em>Annals of Statistics</em> 29(5), 2001,
 1189–1232; <a href="https://arxiv.org/abs/1603.02754" target="_blank">Chen &amp; Guestrin (2016)</a>; <a href="https://papers.nips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html" target="_blank">Ke et al. (2017)</a>.</p>
@@ -7006,20 +6962,19 @@ on Functional Equations and Their Applications.</em></a> Academic Press.
 — The standard reference for the Cauchy equations used in the
 impossibility proof of §2.2, including the regularity conditions that
 allow measurability to replace continuity.</li>
-<li><strong>Andersen, T. G., Bollerslev, T., Diebold, F. X. &amp; Labys,
-P. (2001).</strong> <a href="https://www.nber.org/papers/w6961">“The
-Distribution of Realized Exchange Rate Volatility.”</a> <em>Journal of
-the American Statistical Association</em> 96(453), 42–55. — The
-empirical companion to their 2003 <em>Econometrica</em> paper. The paper
-is the source of the observation that log realized volatility is close
-to Gaussian (§6.2).</li>
-<li><strong>Ang, A., Hodrick, R. J., Xing, Y. &amp; Zhang, X.
-(2006).</strong> <a href="https://doi.org/10.1111/j.1540-6261.2006.00836.x">“The
+<li>Andersen, T. G., Bollerslev, T., Diebold, F. X. &amp; Labys, P.
+(2001). <a href="https://www.nber.org/papers/w6961">“The Distribution of
+Realized Exchange Rate Volatility.”</a> <em>Journal of the American
+Statistical Association</em> 96(453), 42–55. — The empirical companion
+to their 2003 <em>Econometrica</em> paper. The paper is the source of
+the observation that log realized volatility is close to Gaussian
+(§6.2).</li>
+<li>Ang, A., Hodrick, R. J., Xing, Y. &amp; Zhang, X. (2006). <a href="https://doi.org/10.1111/j.1540-6261.2006.00836.x">“The
 Cross-Section of Volatility and Expected Returns.”</a> <em>Journal of
 Finance</em> 61(1), 259–299. [[paywalled]] — The
 idiosyncratic-volatility puzzle referenced in §9.3. The authors compute
 it on simple returns, so the bias described there does not apply.</li>
-<li><strong>Box, G. E. P. &amp; Cox, D. R. (1964).</strong> <a href="https://www.jstor.org/stable/2984418">“An Analysis of
+<li>Box, G. E. P. &amp; Cox, D. R. (1964). <a href="https://www.jstor.org/stable/2984418">“An Analysis of
 Transformations.”</a> <em>Journal of the Royal Statistical Society,
 Series B</em> 26(2), 211–252. [[paywalled]] — The transformation family
 of §1.4, and the general theory of variance-stabilising transforms
@@ -7040,7 +6995,7 @@ framework of §6.5.</li>
 Long-Memory Model of Realized Volatility.”</a> <em>Journal of Financial
 Econometrics</em> 7(2), 174–196. [[paywalled]] — The HAR model, usually
 fit on log realized variance (§6.2).</li>
-<li><strong>Fama, E. F. &amp; MacBeth, J. D. (1973).</strong> <a href="https://www.jstor.org/stable/1831028">“Risk, Return, and
+<li>Fama, E. F. &amp; MacBeth, J. D. (1973). <a href="https://www.jstor.org/stable/1831028">“Risk, Return, and
 Equilibrium: Empirical Tests.”</a> <em>Journal of Political Economy</em>
 81(3), 607–636. [[paywalled]] — The cross-sectional regression
 methodology that requires simple returns (§7.2).</li>
@@ -7048,11 +7003,11 @@ methodology that requires simple returns (§7.2).</li>
 Estimation of Cobb-Douglas Functions.”</a> <em>Econometrica</em> 36(3),
 464–472. [[paywalled]] — The earliest widely cited statement of the
 lognormal retransformation bias of §11.5.</li>
-<li><strong>Hansen, L. P. &amp; Hodrick, R. J. (1980).</strong> <a href="https://www.jstor.org/stable/1837056">“Forward Exchange Rates as
+<li>Hansen, L. P. &amp; Hodrick, R. J. (1980). <a href="https://www.jstor.org/stable/1837056">“Forward Exchange Rates as
 Optimal Predictors of Future Spot Rates.”</a> <em>Journal of Political
 Economy</em> 88(5), 829–853. [[paywalled]] — Standard errors for
 overlapping-observation regressions (§6.6).</li>
-<li><strong>Hansen, P. R. &amp; Lunde, A. (2005).</strong> <a href="https://ideas.repec.org/a/jae/japmet/v20y2005i7p873-889.html">“A
+<li>Hansen, P. R. &amp; Lunde, A. (2005). <a href="https://ideas.repec.org/a/jae/japmet/v20y2005i7p873-889.html">“A
 Forecast Comparison of Volatility Models: Does Anything Beat a
 GARCH(1,1)?”</a> <em>Journal of Applied Econometrics</em> 20(7),
 873–889. — The 330-model comparison behind the claim in §A.20 that
@@ -7068,7 +7023,7 @@ multivariate cointegration procedure referenced in §6.1 and §6.4.</li>
 A Highly Efficient Gradient Boosting Decision Tree.”</a> <em>NeurIPS
 30.</em> — Histogram construction over sorted feature values. See
 §11.2.</li>
-<li><strong>Newey, W. K. &amp; West, K. D. (1987).</strong> <a href="https://www.jstor.org/stable/1913610">“A Simple, Positive
+<li>Newey, W. K. &amp; West, K. D. (1987). <a href="https://www.jstor.org/stable/1913610">“A Simple, Positive
 Semi-Definite, Heteroskedasticity and Autocorrelation Consistent
 Covariance Matrix.”</a> <em>Econometrica</em> 55(3), 703–708.
 [[paywalled]] — §6.6.</li>

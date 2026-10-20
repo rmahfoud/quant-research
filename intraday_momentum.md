@@ -1,5 +1,5 @@
 ---
-pagetitle: "Intraday Momentum: What Survives Inside the Day"
+pagetitle: "Intraday Momentum: Evidence and Implementation"
 description: "How momentum's mechanisms, diagnostics and signals translate inside the trading day: the intraday evidence, the flows behind it, and the pitfalls."
 keywords: ["intraday momentum", "market intraday momentum", "last half-hour return", "opening range breakout", "intraday seasonality", "order flow", "day trading", "market microstructure"]
 author: "Robert Mahfoud"
@@ -8,7 +8,7 @@ lang: en
 
 # Intraday Momentum
 
-### A follow-up to the momentum deep dive: which of its ideas survive inside one trading session, and how they fail
+### Momentum within a trading session: mechanisms, evidence, measurement and implementation
 
 ---
 
@@ -22,13 +22,13 @@ lang: en
 \begin{chapterabstract}
 ```
 
-Within a trading day, prices mostly revert rather than trend. The one robust exception is late-day continuation. A market that has moved strongly tends to move a little further in its last half hour. Traders who must trade in the direction of the move cause it. The effect is small. It has weakened over time. It is profitable only in the cheapest markets to trade.
+Intraday momentum concentrates in particular trading windows and market conditions. The evidence reviewed here supports late-day continuation in liquid index futures more consistently than generic momentum rules on individual stocks. Its magnitude and profitability depend on transaction costs, conditioning variables and the period studied.
 
-Prices absorb news in seconds within a day, so intraday momentum is a different bet from monthly momentum. Short-term moves in individual stocks tend to reverse over minutes to an hour. Dealers charge for providing immediacy, and prices recover once the order pressure ends. Continuation needs traders who must buy after rises and sell after falls. Leveraged ETFs rebalance near the close. Short-gamma options dealers re-hedge. Stop-loss orders trigger as prices cross levels. This trading concentrates late in the day. Across more than 60 futures markets and 45 years, a 1% move in a stock-index future before the last half hour predicted about 0.04% more in the same direction. A partial reversal followed over the next day or two. The first half hour also predicts the last. This better-known result mostly fails out of sample and depends heavily on the 2008 crisis.
+Public information can enter prices within seconds or minutes, while institutional execution and hedging can continue over hours. Individual-stock returns often reverse over short intraday horizons as temporary order pressure dissipates. By contrast, leveraged ETFs, short-gamma dealers and stop-loss traders can buy after price rises and sell after declines. Their trading can produce continuation near scheduled execution times. In a study of more than 60 futures markets over 45 years, a 1% move in an equity index future before the last half hour predicted about 0.04% more in the same direction. Partial reversal followed over subsequent days. The first half hour also predicted the last in several samples, but its out-of-sample performance was less consistent and depended heavily on crisis observations.
 
-Trading costs decide the outcome. A shorter holding period shrinks the expected move but not the cost per trade. A 30-minute hold needs a forecast about 16 times sharper than a one-month hold to break even. Only the large stock-index futures and index ETFs meet this requirement. No documented intraday momentum in individual stocks survives costs. The capacity of the best-documented effect is a few million dollars a year. Large funds have not removed the effect because this capacity is too small for them.
+Trading costs limit which effects are implementable. Under the chapter's normal-return model and square-root-of-time volatility approximation, a 30-minute trade needs about 16 times the information coefficient of a one-month trade at the same round-trip cost. Illustrative comparisons place index futures and liquid index ETFs above their break-even thresholds, while several other futures markets are near or below them. The reviewed evidence does not establish profitable generic intraday momentum in individual stocks after costs. A stylized market-impact calculation puts annual profit capacity in the millions of dollars for the studied effect, which may limit competition from large funds.
 
-Most intraday findings come from measurement errors. Bid–ask bounce looks like reversal. Stale index components look like morning momentum. A one-bar timestamp error looks like predictive skill. The number of ways to slice a day makes the best backtest look good by chance. About one day in 20 looks like a clean trend day at random. The chapter recommends three things. Start from a named group of forced traders, not a chart pattern. Trade only the cheapest index futures. Test every result on simulated random data first. For slower strategies, the most reliable use of this research is execution timing.
+Measurement and validation require session-specific controls. Bid–ask bounce creates apparent reversal, stale index components create apparent continuation, and timestamp errors introduce look-ahead bias. Searching many intraday windows also raises selection bias. The chapter recommends specifying a flow mechanism, validating timestamps and execution assumptions, and testing the pipeline on simulated data without predictability. For slower strategies, the same evidence can inform execution timing. Current profitability still requires out-of-sample and live validation.
 
 ```{=latex}
 \end{chapterabstract}
@@ -40,9 +40,9 @@ Most intraday findings come from measurement errors. Bid–ask bounce looks like
 
 ---
 
-**How to read this chapter.** This chapter is a sequel. It assumes [Momentum in Financial Markets](momentum_deep_dive.html), called *the main document* throughout, and re-derives nothing from it. The chapter sorts the main document's ideas into three groups when the holding period shrinks from months to minutes or hours. Some still hold. Some change sign. Some stop meaning anything. Sections 1–3 build the model. They define intraday momentum, show which mechanisms survive the shorter time scale, and describe the autocorrelation pattern inside a day. Section 4 surveys the evidence effect by effect. Section 5 is the main section of the chapter. It takes the main document's concepts one at a time and says how each translates. Sections 6–7 cover engineering: costs, capacity, execution and testing. Sections 8–9 cover practice and synthesis.
+**How to read this chapter.** This chapter is a sequel. It assumes [Momentum in Financial Markets](momentum_deep_dive.html), called *the main document* throughout, and re-derives nothing from it. The chapter sorts the main document's ideas into three groups when the holding period shrinks from months to minutes or hours. Some still hold. Some change sign. Others require a different interpretation. Sections 1–3 build the model. They define intraday momentum, show which mechanisms operate at the shorter time scale, and describe the autocorrelation pattern inside a day. Section 4 surveys the evidence effect by effect. Section 5 is the main section of the chapter. It takes the main document's concepts one at a time and says how each translates. Sections 6–7 cover engineering: costs, capacity, execution and testing. Sections 8–9 cover practice and synthesis.
 
-If you have time for one section, read §5. If you are about to backtest an intraday signal, read §7 first. Appendix A explains from first principles the market-microstructure and statistical concepts the text uses in passing. These include auctions, price impact, bid–ask bounce, out-of-sample $R^2$ and others. Its index says where each concept is first used.
+Section 5 compares monthly and intraday methods. Section 7 provides the checks needed before backtesting an intraday signal. Appendix A explains from first principles the market-microstructure and statistical concepts the text uses in passing. These include auctions, price impact, bid–ask bounce, out-of-sample $R^2$ and others. Its index says where each concept is first used.
 
 **What this chapter takes as known.** Other chapters in the collection develop the following concepts. This chapter references them and does not repeat them.
 
@@ -62,7 +62,7 @@ If you have time for one section, read §5. If you are about to backtest an intr
 
 - **[Fact]** — replicated across independent datasets or implementations, with broad agreement.
 - **[Contested]** — documented, but researchers disagree about its magnitude, robustness or cause.
-- **[Hypothesis]** — a proposed mechanism, not decisively tested.
+- **[Hypothesis]** — a proposed mechanism that requires further testing.
 - **[Practice]** — practitioner convention. It may be right, but the evidence is private or absent.
 
 **Notation.** Trading days (sessions) are indexed $d = 1,\dots,D$ and bars within a day $i = 1,\dots,M$. A 6.5-hour US equity session has $M = 13$ half-hours, 78 five-minute bars or 390 one-minute bars. $p_{d,i}$ is the log price at the end of bar $i$ on day $d$, $p_{d,0}$ the opening price, and $p_{d-1,M}$ the previous close. The bar return is $r_{d,i} = p_{d,i} - p_{d,i-1}$ and the overnight return is $r^{\text{on}}_d = p_{d,0} - p_{d-1,M}$. Windowed returns use the main document's notation: $r_{d,a:b} = p_{d,b} - p_{d,a}$.
@@ -86,13 +86,13 @@ As in the main document, two symbols have more than one use. $\beta$ is a predic
 
 - [Abstract](#abstract)
 
-1. [The question: does momentum survive inside the day?](#1-the-question)
-2. [Mechanisms: which explanations survive the shorter clock](#2-mechanisms)
-3. [The signature: autocorrelation inside the day](#3-signature)
+1. [Momentum within a trading session](#1-the-question)
+2. [Mechanisms at intraday horizons](#2-mechanisms)
+3. [Autocorrelation inside the day](#3-signature)
 4. [The evidence, effect by effect](#4-evidence)
 5. [Translating the main document's methods](#5-translation)
 6. [Implementation: costs, capacity, execution and risk](#6-implementation)
-7. [Testing intraday signals without fooling yourself](#7-testing)
+7. [Testing intraday signals](#7-testing)
 8. [Practice: who uses intraday momentum, and how](#8-practice)
 9. [Synthesis](#9-synthesis)
 10. [References](#10-references)
@@ -100,19 +100,17 @@ As in the main document, two symbols have more than one use. $\beta$ is a predic
 
 ---
 
-# 1. The question: does momentum survive inside the day? {#1-the-question}
+# 1. Momentum within a trading session {#1-the-question}
 
-## 1.1 The wrong intuition: momentum on a faster clock
+## 1.1 Horizon dependence {#the-wrong-intuition-momentum-on-a-faster-clock}
 
-Most people start from the assumption of scale invariance. If prices trend over months because they adjust slowly to news, they should trend over minutes for the same reason, only faster. Under this assumption, a trader takes the twelve-month signal, shrinks it to sixty minutes and runs it on one-minute bars. Every charting package builds in this assumption through its time-frame selector. It offers the same moving average, the same breakout rule and the same RSI on any bar size.
+Momentum mechanisms depend on the observation and holding horizons. Applying the same indicator to minute and monthly bars does not preserve its economic interpretation. Three features distinguish intraday signals.
 
-Three facts contradict this assumption. Each is a theme of this chapter.
+1. Information is not slow inside the day. The main document's first mechanism, slow diffusion of information, operates over weeks. Inside the day, public information is priced in seconds. The S&P 500 ETF (SPY) and the E-mini futures contract (ES) respond to macroeconomic surprises within five milliseconds ([Chordia, Green & Kottimukkalur, 2018](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3062161){target="_blank"}). Prices fully incorporate analysts' views broadcast live on CNBC within a minute when the views are positive and within about fifteen minutes when they are negative ([Busse & Green, 2002](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=270958){target="_blank"}). Even in 1984, with news arriving on a teleprinter, the returns to trading on earnings announcements disappeared within five to ten minutes ([Patell & Wolfson, 1984](<https://doi.org/10.1016/0304-405X(84)90024-2>){target="_blank"}). Order flow stays predictable for longer, but price does not. For actively traded NYSE stocks, [Chordia, Roll & Subrahmanyam (2005)](https://www.anderson.ucla.edu/documents/areas/fac/finance/17-01.pdf){target="_blank"} find that past returns predict nothing even over five-minute intervals. Order imbalances predicted returns for up to thirty minutes in 1996, ten minutes in 1999 and five minutes in 2002.
+2. The day is not a stationary process. Volatility, volume and spreads follow a deterministic U shape across the session. The flows that move prices arrive on a schedule: the open, the close, benchmark fixes, option expiries and scheduled announcements. The main document's unifying diagnostic, the variance ratio of a stationary return series, has no single value inside a day. Its value depends on *when* in the day it is measured.
+3. Costs do not shrink with the horizon. The gross edge of a trade scales with the information coefficient times the volatility over the holding period. That volatility shrinks with the square root of the horizon. The cost of a round trip does not shrink at all. So the IC needed to break even rises as one over the square root of the holding period. It is about sixteen times higher for a thirty-minute trade than for a one-month trade at the same cost per trade (§6.2).
 
-1. **Information is not slow inside the day.** The main document's first mechanism, slow diffusion of information, operates over weeks. Inside the day, public information is priced in seconds. The S&P 500 ETF (SPY) and the E-mini futures contract (ES) respond to macroeconomic surprises within five milliseconds ([Chordia, Green & Kottimukkalur, 2018](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3062161){target="_blank"}). Prices fully incorporate analysts' views broadcast live on CNBC within a minute when the views are positive and within about fifteen minutes when they are negative ([Busse & Green, 2002](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=270958){target="_blank"}). Even in 1984, with news arriving on a teleprinter, the returns to trading on earnings announcements disappeared within five to ten minutes ([Patell & Wolfson, 1984](<https://doi.org/10.1016/0304-405X(84)90024-2>){target="_blank"}). Order flow stays predictable for longer, but price does not. For actively traded NYSE stocks, [Chordia, Roll & Subrahmanyam (2005)](https://www.anderson.ucla.edu/documents/areas/fac/finance/17-01.pdf){target="_blank"} find that past returns predict nothing even over five-minute intervals. Order imbalances predicted returns for up to thirty minutes in 1996, ten minutes in 1999 and five minutes in 2002.
-2. **The day is not a stationary process.** Volatility, volume and spreads follow a deterministic U shape across the session. The flows that move prices arrive on a schedule: the open, the close, benchmark fixes, option expiries and scheduled announcements. The main document's unifying diagnostic, the variance ratio of a stationary return series, has no single value inside a day. Its value depends on *when* in the day it is measured.
-3. **Costs do not shrink with the horizon.** The gross edge of a trade scales with the information coefficient times the volatility over the holding period. That volatility shrinks with the square root of the horizon. The cost of a round trip does not shrink at all. So the IC needed to break even rises as one over the square root of the holding period. It is about sixteen times higher for a thirty-minute trade than for a one-month trade at the same cost per trade (§6.2).
-
-The same indicator on minute bars is therefore a different bet. It is usually a bet *on* a negative autocorrelation (§3.3), made at a cost that is an order of magnitude larger relative to the edge. Less survives the translation than the naive assumption implies. The survivor is **conditional, scheduled continuation**. Index futures and index ETFs show it most. It concentrates in the last half hour of the session. It grows stronger on volatile days and when hedgers hold positions that amplify moves.
+The same indicator on minute bars is therefore a different bet. It is usually a bet *on* a negative autocorrelation (§3.3), made at a cost that is an order of magnitude larger relative to the edge. Evidence of continuation concentrates in particular windows and market states. Index futures and index ETFs show it most. It concentrates in the last half hour of the session. It grows stronger on volatile days and when hedgers hold positions that amplify moves.
 
 ## 1.2 What "intraday momentum" names: five different objects
 
@@ -134,7 +132,7 @@ The same five, by mechanism and by who can trade them:
 | 2 | Days to weeks, at a fixed time | Repetitive institutional trading (§4.3) | An execution-timing tool, not a strategy |
 | 3 | Milliseconds to minutes | Order splitting and queue dynamics | Flow is predictable and price barely is. Only the fastest firms trade it |
 | 4 | Hours | A mix of object 1, stop cascades and attention | [Contested]: strong claims, weak independent evidence (§4.8) |
-| 5 | Overnight versus intraday | Clienteles trading at different times of day (§4.4) | Momentum stocks have *underperformed* during the session |
+| 5 | Overnight versus intraday | Clienteles trading at different times of day (§4.4) | Momentum stocks have underperformed during the session |
 
 Traders usually mean only objects 1 and 4 by the phrase. Object 2 is a seasonality. Object 3 is the flow prediction that section 2.6 of the main document already covers. Object 5 is a fact about which part of the day earns the main document's momentum. A sixth row would describe the default behind all five: **short-horizon reversal**. An individual security's returns reverse inside the day when nothing scheduled is happening (§2.3).
 
@@ -142,7 +140,7 @@ Traders usually mean only objects 1 and 4 by the phrase. Object 2 is a seasonali
 
 Three ideas underlie the rest of this chapter. Each is the intraday counterpart of one leg of the main document's framework.
 
-**(I) Flow, not news — the mechanism.** Inside the day, *inventory and pre-committed flow* adjust slowly. Information does not. Some participants trade by rules fixed in advance, as functions of the price and the clock. They include dealers hedging short option positions, leveraged ETFs restoring their leverage, stop-loss orders, portfolio insurers, benchmark trackers and funds that rebalance on a schedule. Many of them must trade *in the direction* of the day's move, and many do so at predictable times. Liquidity providers absorb whatever arrives in between. The price must compensate them for holding it, so the default is reversal. The following equation states this compactly:
+**(I) Price-contingent flow.** Inside the day, *inventory and pre-committed flow* adjust slowly. Information does not. Some participants trade by rules fixed in advance, as functions of the price and the clock. They include dealers hedging short option positions, leveraged ETFs restoring their leverage, stop-loss orders, portfolio insurers, benchmark trackers and funds that rebalance on a schedule. Many of them must trade *in the direction* of the day's move, and many do so at predictable times. Liquidity providers absorb whatever arrives in between. The price must compensate them for holding it, so the default is reversal. The following equation states this compactly:
 
 $$
 \mathbb{E}\big[\, r_{d,W} \,\big|\, \mathcal{F}_{d,\tau} \big] \;\approx\; \lambda_W \, G \; r_{d,\,\text{prev close}:\tau}, \qquad G = \sum_j g_j .
@@ -150,15 +148,15 @@ $$
 
 The expected return in a window $W$ later in the day equals the price impact per dollar in that window, $\lambda_W$, times a net dollar flow. The day's move so far obliges participants to execute that flow in the window. Each participant class $j$ contributes its **flow convexity** $g_j$, the dollars it must trade in the direction of the market per unit of return. Positive-feedback traders (short-gamma hedgers, leveraged ETFs, stops) have $g_j > 0$. Negative-feedback traders (long-gamma hedgers, profit-takers) have $g_j < 0$. When $G$ is near zero, liquidity provision leaves reversal as the only pattern. Two corrections apply. Traders who *anticipate* the flow buy before $W$ and move part of the effect earlier. The flow's impact also partly reverts once the flow stops (§2.4, §4.2). Every documented intraday continuation effect estimates $\lambda_W G$ for some window. Every documented decay reflects $G$ shrinking or traders anticipating the flow.
 
-**(II) The clock — the autocorrelation pattern.** Volatility is periodic and flows arrive on a schedule. So a surface, $\rho(i,k)$, replaces the main document's autocorrelation function $\rho_k$. It is the correlation between the return in bar $i$ and the return $k$ bars earlier, measured across days. The expected P&L of any linear intraday rule is the inner product of its weights with this surface (§3.2). Momentum appears in a few cells of the surface, chiefly the last half hour against the rest of the day. The cells near the diagonal are negative. Normalisation must use the time-of-day volatility profile. The variance ratio must be measured per window and per day (§3.4).
+**(II) Time-of-day autocorrelation.** Volatility is periodic and flows arrive on a schedule. So a surface, $\rho(i,k)$, replaces the main document's autocorrelation function $\rho_k$. It is the correlation between the return in bar $i$ and the return $k$ bars earlier, measured across days. The expected P&L of any linear intraday rule is the inner product of its weights with this surface (§3.2). Momentum appears in a few cells of the surface, chiefly the last half hour against the rest of the day. The cells near the diagonal are negative. Normalisation must use the time-of-day volatility profile. The variance ratio must be measured per window and per day (§3.4).
 
-**(III) The cost wall — the economics.** Expected edge per trade is proportional to $\mathrm{IC} \cdot \sigma_h$, and $\sigma_h$ grows as $\sqrt{h}$. The cost per trade does not shrink. For a sign strategy, the break-even information coefficient is
+(III) Trading costs and the break-even return. Expected edge per trade is proportional to $\mathrm{IC} \cdot \sigma_h$, and $\sigma_h$ grows as $\sqrt{h}$. The cost per trade does not shrink. For a sign strategy, the break-even information coefficient is
 
 $$
 \mathrm{IC}^\ast \;=\; \frac{c}{\sigma_h}\sqrt{\frac{\pi}{2}} ,
 $$
 
-§6.2 derives this result. Intraday effects survive only where $c/\sigma_h$ is tiny, as in index futures and the most liquid ETFs, or where the IC is unusually high. The IC is unusually high where the flows behind the effect are mechanical rather than informational. Capacity is also small: at the size that maximises profit, a trader keeps a third of the gross edge (§6.5).
+§6.2 derives this result. Intraday effects remain profitable only where $c/\sigma_h$ is tiny, as in index futures and the most liquid ETFs, or where the IC is unusually high. The IC is unusually high where the flows behind the effect are mechanical rather than informational. Capacity is also small: at the size that maximises profit, a trader keeps a third of the gross edge (§6.5).
 
 The table maps the three legs onto the main document's framework (section 9.1 of the [main document](momentum_deep_dive.html#a-unifying-conceptual-framework)).
 
@@ -166,7 +164,7 @@ The table maps the three legs onto the main document's framework (section 9.1 of
 |---|---|---|
 | Mechanism | Incomplete adjustment to information | Incomplete adjustment to *flow*. Information is priced in seconds, while pre-committed, price-contingent flow and dealers' inventory adjust over hours |
 | Signature | The variance-ratio profile $\mathrm{VR}(q)$ | The periodic autocorrelation surface $\rho(i,k)$, and the variance ratio per window and per day |
-| Estimation | One master form: a normalised, weighted sum of past returns | Anchored, time-of-day kernels normalised by the intraday profile. The cost wall decides which kernels are worth estimating |
+| Estimation | One master form: a normalised, weighted sum of past returns | Anchored, time-of-day kernels normalised by the intraday profile. The trading-cost threshold decides which kernels are worth estimating |
 
 ## 1.4 The intraday time-scale map
 
@@ -194,14 +192,14 @@ The pattern is the one that the flow mechanism of §1.3 predicts. Unconditionall
 >
 > 1. **Momentum is not scale-invariant.** The main document's primary mechanism, slow diffusion of information, is complete within minutes for public news in liquid markets. The twelve-month signal shrunk to sixty minutes is a different bet, usually on a negative autocorrelation.
 > 2. **"Intraday momentum" names five different objects.** Traders usually mean only market intraday momentum (the day's move predicting the last half hour) and breakout trading. The other three are a seasonality, a flow prediction and a fact about where daily momentum accrues.
-> 3. **The mechanism is flow, not news.** Participants whose trades are fixed functions of price and clock create continuation in the window where they execute. They are hedgers, leveraged ETFs, stops and rebalancers. Liquidity providers create reversal everywhere else. Expected continuation is roughly price impact times net flow convexity times the day's move.
-> 4. **The autocorrelation pattern is a surface, not a function.** Predictability depends on the time of day as well as the lag. The positive cells occur at scheduled times. The cells near the diagonal are negative.
-> 5. **The economics is a cost wall.** The IC needed to break even rises as one over the square root of the holding period. It is about sixteen times higher at thirty minutes than at a month. Only the cheapest instruments can meet it.
+> 3. **Price-contingent flows can produce scheduled continuation.** Participants whose trades are fixed functions of price and clock create continuation in the window where they execute. They are hedgers, leveraged ETFs, stops and rebalancers. Liquidity providers create reversal everywhere else. Expected continuation is roughly price impact times net flow convexity times the day's move.
+> 4. **Autocorrelation depends on both lag and time of day.** Predictability depends on the time of day as well as the lag. The positive cells occur at scheduled times. The cells near the diagonal are negative.
+> 5. **Trading costs impose a minimum forecast accuracy.** The IC needed to break even rises as one over the square root of the holding period. It is about sixteen times higher at thirty minutes than at a month. Only the cheapest instruments can meet it.
 > 6. **Reversal is the intraday default.** Any intraday momentum claim must first explain why it beats the reversal that liquidity provision produces at every short lag.
 
 ---
 
-# 2. Mechanisms: which explanations survive the shorter clock {#2-mechanisms}
+# 2. Mechanisms at intraday horizons {#2-mechanisms}
 
 Section 1.3 of the [main document](momentum_deep_dive.html#why-momentum-exists-despite-the-efficient-market-hypothesis) gives four families of explanation for momentum. They are slow information diffusion, behavioural bias, order flow and risk. This section asks what each predicts at intraday horizons and what the evidence says. Two more families matter at intraday horizons, because they operate on exactly the intraday scale. **Liquidity provision** produces reversal. **Price-contingent flow** produces continuation. The scorecard in §2.7 summarises the results.
 
@@ -218,7 +216,7 @@ Section 1.3 of the [main document](momentum_deep_dive.html#why-momentum-exists-d
 
 **The exceptions.** Negative news is slower than positive news in Busse and Green's data. Information that arrives overnight enters prices through the open. Much of Patell and Wolfson's residual effect occurs there. "Late-informed trading" is one of the two explanations [Gao, Han, Li & Zhou (2018)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2440866){target="_blank"} offer for market intraday momentum. In this idea, some investors process the morning's information and act on it near the close. [Baltussen, Da, Lammers & Martens (2021)](https://www3.nd.edu/~zda/intramom.pdf){target="_blank"} argue against it with a test. S&P 500 futures trade actively for fifteen minutes after the cash market closes, so informed traders could act then too. Yet the predictability stops at 4:00 p.m., when index options and leveraged ETFs settle.
 
-**Verdict.** **[Fact]** Public, hard information in liquid markets is priced in seconds to minutes. Slow diffusion cannot drive continuation over thirty minutes to hours in index futures. The one exception is the weak form of late-informed trading, which is **[Contested]**.
+**Evidence.** **[Fact]** Public, hard information in liquid markets is priced in seconds to minutes. Slow diffusion cannot drive continuation over thirty minutes to hours in index futures. The one exception is the weak form of late-informed trading, which is **[Contested]**.
 
 ## 2.2 Behavioural channels: pressure that reverses within minutes
 
@@ -230,7 +228,7 @@ Section 1.3 of the [main document](momentum_deep_dive.html#why-momentum-exists-d
 - [Barber & Odean (2008)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=460660){target="_blank"} show that individual investors are net buyers of attention-grabbing stocks. These are stocks in the news, with unusual volume or with extreme one-day returns. [Berkman, Koch, Tuttle & Zhang (2012)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1625495){target="_blank"} find the intraday pattern. Attention-driven buying by individuals at the open produces high overnight returns, followed by reversal during the trading day. The reversal is concentrated in high-attention stocks.
 - Sentiment extracted from social media shows one intraday predictive pattern. [Renault (2017)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3010856){target="_blank"} studies StockTwits messages from 2012 to 2016. The change in investor sentiment over the first half hour predicts the SPY return over the last half hour, after controlling for past returns. Novice traders drive the result.
 
-**Verdict.** **[Fact]** Behavioural pressure inside the day mostly appears as transient price moves that reverse within minutes to a day. Behaviour can produce continuation only if it keeps generating flow in the same direction through the session. The attention buying behind "stocks in play" (§4.8) is the candidate. That link is a **[Hypothesis]**.
+**Evidence.** **[Fact]** Behavioural pressure inside the day mostly appears as transient price moves that reverse within minutes to a day. Behaviour can produce continuation only if it keeps generating flow in the same direction through the session. The attention buying behind "stocks in play" (§4.8) is the candidate. That link is a **[Hypothesis]**.
 
 ## 2.3 Liquidity provision and inventory: the source of reversal
 
@@ -243,10 +241,10 @@ The main document treats liquidity provision as the reason one-month returns rev
 - Using NYSE intermediary data, [Hendershott & Menkveld (2014)](http://faculty.haas.berkeley.edu/hender/price_pressures.pdf){target="_blank"} estimate that inventory-driven price pressure averages 0.49%, with a half-life of under a day.
 - [Heston, Korajczyk & Sadka (2010)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1192643){target="_blank"} attribute the short-term reversal in the US cross-section of half-hour returns to temporary liquidity imbalances lasting less than an hour, and to bid–ask bounce.
 - [Nagel (2012)](https://www.nber.org/papers/w17653){target="_blank"} shows that the returns to short-term reversal strategies are returns to liquidity provision. They are highest when the VIX is high, and the cost of bearing inventory risk is high with it.
-- For German blue-chip stocks, [Herberger, Horn & Oehler (2020)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3719233){target="_blank"} test sixteen intraday strategies on five-minute returns. Momentum formation and holding periods run from 15 to 60 minutes, and reversal periods from 60 to 300 minutes. They find no momentum and strong reversal. The reversal is statistically significant but too small to survive a retail investor's costs.
+- For German blue-chip stocks, [Herberger, Horn & Oehler (2020)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3719233){target="_blank"} test sixteen intraday strategies on five-minute returns. Momentum formation and holding periods run from 15 to 60 minutes, and reversal periods from 60 to 300 minutes. They find no momentum and strong reversal. The reversal is statistically significant but too small to cover a retail investor’s costs.
 - The pattern also appears at scheduled points. Around the London 4 p.m. fix, [Evans (2018)](https://mpra.ub.uni-muenchen.de/58151/7/MPRA_paper_58151.pdf){target="_blank"} finds that rate changes before and after the fix are negatively correlated across 21 currency pairs in 2000–2013. This differs from other times of day. At the equity close, auction price deviations revert quickly and almost completely ([Bogousslavsky & Muravyev, 2023](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3485840){target="_blank"}).
 
-**Verdict.** **[Fact]** Reversal is the default intraday sign for individual securities. The main document tells the trader to skip the most recent month to avoid a known opposite-signed effect. Intraday, that instruction becomes: skip the last bar or bars and work with midquotes (§5.1).
+**Evidence.** **[Fact]** Reversal is the default intraday sign for individual securities. The main document tells the trader to skip the most recent month to avoid a known opposite-signed effect. Intraday, that instruction becomes: skip the last bar or bars and work with midquotes (§5.1).
 
 ## 2.4 Metaorders: continuation that others see first
 
@@ -260,7 +258,7 @@ A metaorder executed over several hours pushes the price steadily while it runs.
 
 The SEC's 2010 concept release on equity market structure names "order anticipation" and "momentum ignition" as strategies some investors regard as abusive ([Securities and Exchange Commission, 2010](https://www.sec.gov/files/rules/concept/2010/34-61358.pdf){target="_blank"}). The regulator's decision to name them shows how contested the topic is.
 
-**Verdict.** **[Fact]** for the flow: metaorders produce intraday continuation while they execute. **[Contested]** for whether a trader using bars can profit from it. A momentum rule on five-minute bars is a slow, noisy metaorder detector that competes with fast, precise ones. My expectation is that it detects each metaorder last.
+**Evidence.** **[Fact]** Metaorders produce intraday continuation while they execute. **[Contested]** Evidence does not establish whether bar-based trading can capture this profit. A momentum rule on five-minute bars is a slow, noisy metaorder detector that competes with fast, precise ones. The author’s assessment is that bar aggregation delays detection relative to order-level methods.
 
 ## 2.5 Price-contingent flows: the source of continuation
 
@@ -272,13 +270,13 @@ $$
 \Delta X \;=\; \ell A (1 + \ell R) - \ell A (1 + R) \;=\; A\,\ell(\ell - 1)\,R .
 $$
 
-Because $\ell(\ell-1) > 0$ for every $\ell > 1$ *and* every $\ell < 0$, every leveraged and every inverse fund buys after the market rises and sells after it falls. Its flow convexity is $g = A\,\ell(\ell-1)$. Per dollar of assets, $\ell = 2$ gives $2A$, $\ell = 3$ gives $6A$, $\ell = -1$ gives $2A$, $\ell = -2$ gives $6A$, and $\ell = -3$ gives $12A$. The inverse funds are the most convex. These funds promise a multiple of the *daily* return, so they rebalance near the close. As of February 2009, Cheng and Madhavan estimated leveraged-ETF rebalancing at 16.8% of market-on-close volume on a day the market moved 1%. They estimated 50.2% on a 5% day. [Baltussen, Da, Lammers & Martens (2021)](https://www3.nd.edu/~zda/intramom.pdf){target="_blank"} report these estimates (see also [Cheng & Madhavan (2009)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1539120){target="_blank"}). Market-on-close orders execute at the closing auction's price (A.3). [Shum, Hejazi, Haryanto & Rodier (2016)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2161057){target="_blank"} relate the rebalancing to end-of-day volatility. [Ivanov & Lenkey (2018)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2504012){target="_blank"} show that investors' capital flows into and out of these funds offset much of the rebalancing, and in the limit all of it. They find the net effect on late-day returns and volatility economically insignificant in 2006–2014. **[Contested]**.
+Because $\ell(\ell-1) > 0$ for every $\ell > 1$ and every $\ell < 0$, every leveraged and every inverse fund buys after the market rises and sells after it falls. Its flow convexity is $g = A\,\ell(\ell-1)$. Per dollar of assets, $\ell = 2$ gives $2A$, $\ell = 3$ gives $6A$, $\ell = -1$ gives $2A$, $\ell = -2$ gives $6A$, and $\ell = -3$ gives $12A$. The inverse funds are the most convex. These funds promise a multiple of the *daily* return, so they rebalance near the close. As of February 2009, Cheng and Madhavan estimated leveraged-ETF rebalancing at 16.8% of market-on-close volume on a day the market moved 1%. They estimated 50.2% on a 5% day. [Baltussen, Da, Lammers & Martens (2021)](https://www3.nd.edu/~zda/intramom.pdf){target="_blank"} report these estimates (see also [Cheng & Madhavan (2009)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1539120){target="_blank"}). Market-on-close orders execute at the closing auction's price (A.3). [Shum, Hejazi, Haryanto & Rodier (2016)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2161057){target="_blank"} relate the rebalancing to end-of-day volatility. [Ivanov & Lenkey (2018)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2504012){target="_blank"} show that investors' capital flows into and out of these funds offset much of the rebalancing, and in the limit all of it. They find the net effect on late-day returns and volatility economically insignificant in 2006–2014. **[Contested]**.
 
 **Dealers who are short gamma.** An options dealer hedges *delta*, the amount of the underlying that cancels the sensitivity of its options to small price moves. *Gamma*, $\Gamma$, is the rate at which that sensitivity changes as the price moves (A.8). A dealer who hedges delta trades $-\Gamma\,\Delta S$ shares for a price change $\Delta S$, or $-\Gamma S^2 R$ dollars for a return $R$. When dealers are net short gamma ($\Gamma < 0$), they buy after rises and sell after falls, with $g = |\Gamma| S^2$. When they are long gamma, the sign reverses and they dampen moves. Sections 5–7 of [Dealer Hedging](dealer_hedging.html#the-feedback-multiplier) give the derivation, the evidence and the zero-day-option complication, so this chapter does not repeat them. The intraday point is timing. A dealer can re-hedge at any time. It has three reasons to finish before the close: overnight risk, capital requirements computed from end-of-day deltas, and better liquidity near the close ([Baltussen, Da, Lammers & Martens, 2021](https://www3.nd.edu/~zda/intramom.pdf){target="_blank"}).
 
 **Stop-loss and take-profit orders.** [Osler (2003)](https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr125.pdf){target="_blank"} uses the order book of a large foreign-exchange dealer to show that take-profit orders cluster at round numbers, while stop-loss orders cluster just beyond them. Take-profits are negative feedback, so trends tend to reverse at round numbers. Stop-losses are positive feedback, so trends accelerate once prices cross a round number. [Osler (2005)](https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr150.pdf){target="_blank"} documents the resulting *price cascades*. Exchange rates move unusually fast when they reach levels where stop-losses cluster. Almost 10% of stop and take-profit orders sit at rates ending in 00. The response to stop-losses is larger and longer-lasting than the response to take-profits. Here the flow convexity is zero until prices reach a level. At that level it becomes a sudden large flow. This is the microstructural basis of support, resistance and breakout rules. It also explains why breakouts often overshoot and then fail.
 
-**Portfolio insurance and volatility targeting.** Rules that cut exposure after losses or when volatility rises sell into declines. Their flow is positive feedback. It usually executes daily near the close. Section 5.10 of [Dealer Hedging](dealer_hedging.html#others-who-trade-like-hedgers) and section 2.4 of [Trend-Following](trend_following.html#family-c-mechanical-and-flow-driven-persistence) give the mechanics. **[Practice]** for the timing.
+**Portfolio insurance and volatility targeting.** Rules that cut exposure after losses or when volatility rises sell into declines. Their flow is positive feedback. It usually executes daily near the close. Section 5.10 of [Dealer Hedging](dealer_hedging.html#others-who-trade-like-hedgers) and section 2.4 of [Trend-Following](trend_following.html#family-c-mechanical-and-flow-driven-persistence) give the mechanics. **[Practice]** The near-close timing reflects common execution schedules.
 
 **Benchmark hedges at a fix.** Foreign investors who hedge the currency risk of an equity portfolio must resize the hedge when equity prices move. Many do it at month-end, at the London 4 p.m. fix. [Melvin & Prins (2015)](https://www.ecb.europa.eu/events/pdf/conferences/131216/Third_FX_Workshop_MELVIN_PRINS_Equity%20hedging%20and%20exchange%20rates%20Nov%202013.pdf){target="_blank"} find that, in 2004–2013, a market's relative equity appreciation predicts depreciation of its currency before the month-end fix. A partial reversal follows the next day. This is the cleanest example of the master relation outside equities. A flow proportional to a price, executed at a known time, moves the price in the window and then reverts. [Ito & Yamada (2017)](https://www.nber.org/papers/w22820){target="_blank"} find related effects at the Tokyo fix, where customer orders are predictably biased towards buying foreign currency.
 
@@ -313,12 +311,12 @@ $G$ is not constant. It changes sign when dealers move between long and short ga
 
 The fourth family, risk, predicts *where* in the 24-hour cycle returns accrue. It does not predict continuation within the session. The evidence is directly relevant to anyone trading the main document's momentum.
 
-- **US equities have earned their premium overnight.** [Cliff, Cooper & Gulen (2008)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1004081){target="_blank"} and [Kelly & Clark (2011)](https://doi.org/10.1057/jam.2011.2){target="_blank"} find that, for US equities, returns during trading hours have been close to zero or negative on average. Returns from close to open have been positive.
+- US equities have earned their premium overnight. [Cliff, Cooper & Gulen (2008)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1004081){target="_blank"} and [Kelly & Clark (2011)](https://doi.org/10.1057/jam.2011.2){target="_blank"} find that, for US equities, returns during trading hours have been close to zero or negative on average. Returns from close to open have been positive.
 - **Much of it in one hour.** [Boyarchenko, Larsen & Whelan (2023)](https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr917.pdf){target="_blank"} locate the overnight return in ES futures during the opening hours of European markets. They link it to order imbalances at the previous US close. This is consistent with dealers earning a payment for carrying inventory overnight. Robust overnight reversals follow sell-offs, and modest ones follow rallies. In a July 2026 update, the same authors report that the 2:00–3:00 a.m. window earned about 3.7% a year from 1998 to 2020. This is more than 60% of the contract's 5.9% annualised close-to-close return. The window has averaged close to zero since 2021. The authors explain this by a fall in the dispersion of end-of-day order imbalances from 6.5% to 2.9%, as algorithms slice flow more finely ([Boyarchenko, Larsen & Whelan, 2026](https://libertystreeteconomics.newyorkfed.org/2026/07/the-disappearing-overnight-drift/){target="_blank"}).
 - **Market risk is priced at night.** [Hendershott, Livdan & Rösch (2020)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3117663){target="_blank"} find stock returns positively related to beta overnight and negatively during the trading day, in the US and internationally.
 - **Momentum earns its return overnight.** [Lou, Polk & Skouras (2019)](https://www.sciencedirect.com/science/article/pii/S0304405X19300650){target="_blank"} decompose fourteen trading strategies into overnight and intraday components. Momentum and reversal strategies earn their profits entirely overnight. Most other strategies earn theirs entirely intraday. Typically the other component has the opposite sign, which reflects opposing flows from clienteles who trade at different times of day. [Bogousslavsky (2021)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2869624){target="_blank"} adds that size and illiquidity premia accrue in the last thirty minutes of trading. Anomalies such as profitability and idiosyncratic volatility accrue during the day and lose overnight, consistent with mispricing at the open. [Akbas, Boehmer, Jiang & Koch (2022)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3324880){target="_blank"} find that stocks earn higher future returns when positive overnight returns frequently precede negative daytime reversals.
 
-**Verdict.** **[Fact]** for the day–night decomposition in US data, which rests on several independent papers over several decades. **[Contested]** for the mechanism. The split rests on opening prices, which are noisier than closing prices, so measurement error is the first objection. The pattern persists for years and across strategies, which makes pure noise an unlikely explanation. For this chapter the implication is that the main document's twelve-month momentum is, in US stocks, an overnight phenomenon. A trader who buys momentum winners in the morning and sells them at the close holds them through the half of the day in which they have historically *underperformed*.
+**Evidence.** **[Fact]** Several independent papers document the day–night decomposition in US data over several decades. **[Contested]** The mechanism remains unresolved. The split rests on opening prices, which are noisier than closing prices, so measurement error is the first objection. The pattern persists for years and across strategies, which makes pure noise an unlikely explanation. For this chapter the implication is that the main document's twelve-month momentum is, in US stocks, an overnight phenomenon. A trader who buys momentum winners in the morning and sells them at the close holds them through the half of the day in which they have historically underperformed.
 
 ## 2.7 The scorecard
 
@@ -332,7 +330,7 @@ The fourth family, risk, predicts *where* in the 24-hour cycle returns accrue. I
 | Price-contingent flows | Order flow | Continuation into the window where flows execute, reversal after | Last half hour; fixes | **[Fact]** that it exists; **[Contested]** shares |
 | Risk premia | Risk | Returns accrue overnight | The 24-hour cycle | **[Contested]** mechanism |
 
-Inside the day, the main document's four families behave differently. Slow diffusion of public news no longer operates. Behaviour survives mostly as reversal. Risk changes character and becomes a statement about day versus night. Order flow dominates and splits into a reversal half and a continuation half.
+Inside the day, the main document's four families behave differently. Slow diffusion of public news no longer operates. Behavioural effects appear mainly as reversal. Risk changes character and becomes a statement about day versus night. Order flow dominates and splits into a reversal half and a continuation half.
 
 ---
 
@@ -347,7 +345,7 @@ Inside the day, the main document's four families behave differently. Slow diffu
 
 ---
 
-# 3. The signature: autocorrelation inside the day {#3-signature}
+# 3. Autocorrelation inside the day {#3-signature}
 
 The main document's second leg is an observable diagnostic, the variance-ratio profile. It shows whether a market trends at a given horizon before the trader builds any signal. This section rebuilds that diagnostic for a process that is not stationary within the day.
 
@@ -355,7 +353,7 @@ The main document's second leg is an observable diagnostic, the variance-ratio p
 
 Three features of intraday data prevent a single autocorrelation function from describing it.
 
-**The intraday profile.** Volatility, volume and spreads follow a U shape across the session, or a reverse J in which the open dominates. [Wood, McInish & Ord (1985)](https://doi.org/10.1111/j.1540-6261.1985.tb04996.x){target="_blank"} and [Harris (1986)](<https://doi.org/10.1016/0304-405X(86)90044-9>){target="_blank"} documented the pattern in NYSE transaction data. [Admati & Pfleiderer (1988)](https://doi.org/10.1093/rfs/1.1.3){target="_blank"} explain the concentration. Traders who can choose when to trade cluster together to reduce their costs, and informed traders follow them. [Andersen & Bollerslev (1997)](<https://doi.org/10.1016/S0927-5398(97)00004-2>){target="_blank"} show that the profile badly distorts naive statistics. If left in, it dominates the autocorrelations of absolute returns and obscures the slow decay of volatility persistence. If filtered out, the underlying dynamics appear. The distortion of signed returns is smaller but real. A lag-one autocorrelation pooled over all five-minute bars mostly reflects the first and last half hour, because those bars carry most of the variance.
+**The intraday profile.** Volatility, volume and spreads follow a U shape across the session, or a reverse J in which the open dominates. [Wood, McInish & Ord (1985)](https://doi.org/10.1111/j.1540-6261.1985.tb04996.x){target="_blank"} and [Harris (1986)](<https://doi.org/10.1016/0304-405X(86)90044-9>){target="_blank"} documented the pattern in NYSE transaction data. [Admati & Pfleiderer (1988)](https://doi.org/10.1093/rfs/1.1.3){target="_blank"} explain the concentration. Traders who can choose when to trade cluster together to reduce their costs, and informed traders follow them. [Andersen & Bollerslev (1997)](<https://doi.org/10.1016/S0927-5398(97)00004-2>){target="_blank"} show that omitting the intraday profile distorts statistics. If left in, it dominates the autocorrelations of absolute returns and obscures the slow decay of volatility persistence. If filtered out, the underlying dynamics appear. The distortion of signed returns is smaller but real. A lag-one autocorrelation pooled over all five-minute bars mostly reflects the first and last half hour, because those bars carry most of the variance.
 
 **The overnight bar.** The previous close to the open is one "bar" spanning seventeen and a half hours of calendar time and a large, variable share of the day's variance. It is a different random variable from any intraday bar, and a rolling window that crosses it mixes the two.
 
@@ -389,10 +387,10 @@ Four readings of the identity show how to use it.
 
 - **Gao and co-authors' timing rule** puts weight only on the overnight bar and the first half hour, and holds a position only in the last half hour. It samples a single cell of the surface, the last half hour against the overnight-plus-first-half-hour return. Its sign-rule version is a nonlinear function of the same cell.
 - **Baltussen and co-authors' rule** puts equal weight on every bar from the previous close to 3:30 p.m. It samples the whole column of the surface that ends at the last half hour.
-- **A rolling five-minute momentum rule** puts its weight on the cells next to the diagonal, at every time of day. An example is the sign of the last hour's return, re-evaluated every bar. Bid–ask bounce and inventory make those cells negative (§3.3). The rule bets on the wrong part of the surface.
+- **A rolling five-minute momentum rule** puts its weight on the cells next to the diagonal, at every time of day. An example is the sign of the last hour's return, re-evaluated every bar. Bid–ask bounce and inventory make those cells negative (§3.3). The rule places positive weight on lags associated with reversal.
 - **The drift term** $\mu_j \mu_{i+1}$ is the intraday version of the drift confound that section 5.3 of [Trend-Following](trend_following.html#the-drift-confound-stated-precisely) warns about. A rule that is usually long late in the day earns the average late-day return whether or not anything is predictable. In Gao and co-authors' SPY sample, being long in the last half hour earned −1.11% a year. So the drift term worked *against* the timing rule there.
 
-Two practical consequences follow. First, **estimate the surface before designing rules**. One regression per cell is cheap, and it shows where any rule's weights ought to sit. Second, **many rules that look different are different weightings of the same few cells**. This is the intraday version of the main document's equivalence results (§5.2).
+Two practical consequences follow. First, **estimate the surface before designing rules**. One regression per cell is cheap, and it shows where any rule's weights ought to sit. Second, many rules that look different are different weightings of the same few cells. This is the intraday version of the main document's equivalence results (§5.2).
 
 ## 3.3 What the surface looks like
 
@@ -430,7 +428,7 @@ $$
 
 The sum runs over the day's $M$ intraday bars only. It excludes the overnight bar $0$, which §3.1 treats separately as a different random variable. The numerator is the square of the day's net move. The denominator is the day's realised variance. The ratio exceeds 1 exactly when the day's bars are, on balance, positively correlated with one another, which means the day trended. It falls below 1 when the bars are, on balance, negatively correlated, which means the day reversed repeatedly. Its average across days estimates one plus twice the variance-weighted average within-day autocorrelation. This is the one-day variance ratio, measured with intraday bars.
 
-**Its null distribution is known and corrects intuition.** Suppose the day is a driftless random walk with *any* deterministic intraday volatility profile. Write $v_d = \sum_{i \ge 1} \operatorname{Var}(r_{d,i})$ for the variance of the session's net move. Then that net move is normal with variance $v_d$. The realised variance $\sum_{i \ge 1} r_{d,i}^2$ converges to $v_d$ as the bars get finer, which is the property that makes realised variance a consistent estimator. So
+Its null distribution is known and corrects intuition. Suppose the day is a driftless random walk with *any* deterministic intraday volatility profile. Write $v_d = \sum_{i \ge 1} \operatorname{Var}(r_{d,i})$ for the variance of the session's net move. Then that net move is normal with variance $v_d$. The realised variance $\sum_{i \ge 1} r_{d,i}^2$ converges to $v_d$ as the bars get finer, which is the property that makes realised variance a consistent estimator. So
 
 $$
 \mathrm{VR}_d \;\longrightarrow\; \frac{v_d\, Z^2}{v_d} \;=\; Z^2 \;\sim\; \chi^2_1 ,
@@ -453,7 +451,7 @@ The simulation behind the figure checks this with persistent day-to-day volatili
 
 Three uses follow.
 
-- **The right diagnostic is the whole distribution.** Compare the empirical distribution of $\mathrm{VR}_d$ with $\chi^2_1$. A mean above 1 and excess mass in the upper tail indicate within-day persistence. A mean below 1 indicates within-day reversal. Conditional versions carry the most information. Examples are versions on high-volatility days, on days when dealers are short gamma and on announcement days.
+- The right diagnostic is the whole distribution. Compare the empirical distribution of $\mathrm{VR}_d$ with $\chi^2_1$. A mean above 1 and excess mass in the upper tail indicate within-day persistence. A mean below 1 indicates within-day reversal. Conditional versions carry the most information. Examples are versions on high-volatility days, on days when dealers are short gamma and on announcement days.
 - **Prefer it to the efficiency ratio.** Section 4.5.3 of the [main document](momentum_deep_dive.html#efficiency-ratio-kaufman) describes Kaufman's efficiency ratio, $|\sum r| / \sum |r|$. Inside the day it depends on the bar size even on pure noise. The same simulation gives a mean of 0.118 with five-minute bars and 0.056 with one-minute bars. A threshold tuned at one bar size has no meaning at another. The variance ratio is scale-free under the null.
 - **Measure it on midquotes.** With transaction prices at fine sampling, bid–ask bounce inflates the realised variance in the denominator but not the net move in the numerator. This pushes $\mathrm{VR}_d$ below 1 and creates false "reversal days". Use midquotes or five-minute sampling, as with realised variance generally (Appendix A.4 of the [main document](momentum_deep_dive.html#a.4-volatility-and-its-estimation)).
 
@@ -468,7 +466,7 @@ Two methods remove the profile, and they suit different problems.
 1. **Re-clock.** Build bars of equal volume or an equal number of trades. This suits microstructure and flow work, where activity is the natural unit.
 2. **Rescale.** Keep clock-time bars and divide each return by an estimate of its standard deviation, $\hat\sigma_d\,\hat s_i$. This is the multiplicative decomposition of [Andersen & Bollerslev (1997)](<https://doi.org/10.1016/S0927-5398(97)00004-2>){target="_blank"}, which writes volatility as a day-level volatility times a periodic intraday factor.
 
-For intraday momentum, I recommend the second method. The flows behind the effect follow a schedule in clock time. The close is at 4:00 p.m. however much has traded. So the bars should stay in clock time, and the *normaliser* should carry the profile. §5.3 gives the practical version.
+**Recommendation.** Use the second method for intraday momentum. The flows behind the effect follow a schedule in clock time. The close is at 4:00 p.m. however much has traded. So the bars should stay in clock time, and the *normaliser* should carry the profile. §5.3 gives the practical version.
 
 ## 3.6 Measurement artefacts that look like momentum or reversal
 
@@ -485,7 +483,7 @@ Intraday data creates false patterns. Six are common enough that every pipeline 
 
 > ### §3 Key takeaways
 >
-> 1. **Intraday returns are periodically correlated, not stationary.** The U-shaped profile, the overnight bar and the schedule of flows make any single autocorrelation or variance ratio a mixture of different random variables.
+> 1. **Intraday return covariance depends on the time within the session.** The U-shaped profile, the overnight bar and the schedule of flows make any single autocorrelation or variance ratio a mixture of different random variables.
 > 2. **The expected P&L of a linear intraday rule is its weight matrix dotted into the periodic autocovariance surface**, plus a time-of-day drift term. Estimate the surface first. Most rules are different weightings of the same few cells.
 > 3. **The surface is negative next to the diagonal and positive in the last-half-hour column.** Intraday momentum is a property of where the target window sits in the day, not of the lag.
 > 4. **Measure the variance ratio per day.** On noise it is chi-squared with one degree of freedom regardless of the volatility profile, so one day in twenty is a "trend day" by chance. Test the whole distribution, conditionally.
@@ -503,8 +501,8 @@ The same fields, in the same order, describe each effect below, so a reader can 
 - **Magnitude** — the headline numbers, before costs unless stated.
 - **Mechanism offered** — what the authors think causes it.
 - **Replications and critiques** — who has checked it, and what they found.
-- **Tradability** — whether it survives costs, and for whom.
-- **Verdict** — my assessment, tagged.
+- **Tradability** — whether it remains profitable after costs, and for whom.
+- **Assessment** — the author’s assessment, with epistemic tags.
 
 ## 4.1 Market intraday momentum: the first half hour predicts the last
 
@@ -512,7 +510,7 @@ The same fields, in the same order, describe each effect below, so a reader can 
 
 **Construction.** [Gao, Han, Li & Zhou (2018)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2440866){target="_blank"} use SPY from 1993 to 2013, split into thirteen half hours. The first half-hour return is measured from the previous close, so it includes the overnight move. They also use the second-to-last half hour as a predictor, and repeat the analysis on ten other heavily traded ETFs and two international index futures.
 
-**Magnitude.** In the working-paper version the slope is 0.069 and the $R^2$ is 1.6%. The second-to-last half hour alone gives an $R^2$ of 1.1%, and the two predictors together give 2.6%. The out-of-sample $R^2$ is 1.2% for the first predictor and 1.8% for both. This statistic compares forecasts made only with data available at the time against the historical average. It turns negative when the forecasts do worse (A.19). A timing strategy goes long or short in the last half hour according to the sign of the first half-hour return. It earns 6.67% a year before costs, with a volatility of 6.19% and a Sharpe ratio of 1.08. Simply being long in the last half hour earns −1.11% a year. The strategy's daily returns have a skewness of 0.90 and a kurtosis of 15.65.
+**Magnitude.** In the working-paper version the slope is 0.069 and the $R^2$ is 1.6%. The second-to-last half hour alone gives an $R^2$ of 1.1%, and the two predictors together give 2.6%. The out-of-sample $R^2$ is 1.2% for the first predictor and 1.8% for both. This statistic compares forecasts made only with data available at the time against the historical average. It turns negative when the forecasts do worse (A.19). A timing strategy goes long or short in the last half hour according to the sign of the first half-hour return. It earns 6.67% a year before costs, with a volatility of 6.19% and a Sharpe ratio of 1.08. Holding a long position in the last half hour earns −1.11% a year. The strategy's daily returns have a skewness of 0.90 and a kurtosis of 15.65.
 
 The effect is heavily state-dependent. Sorted by first half-hour volatility, the $R^2$ is 0.6% (and insignificant) in the calmest third of days, 1.0% in the middle third and 3.3% in the most volatile third. It is stronger on high-volume days, in recessions and on days with major macroeconomic releases. In the financial crisis from December 2007 to June 2009, the first predictor's $R^2$ reaches 4.1%, and the two predictors together reach 6.9%. Excluding those days, they fall to 0.8% and 1.1%.
 
@@ -522,11 +520,11 @@ The effect is heavily state-dependent. Sorted by first half-hour volatility, the
 
 - *International.* [Li, Sakkas & Urquhart (2022)](https://centaur.reading.ac.uk/95566/1/Accepted-Version.pdf){target="_blank"} find significant in-sample predictability in 12 of 16 developed equity markets in 2005–2017. The predictability is stronger during the financial crisis, when the US slope is about four times larger than outside it. It is also stronger when liquidity is low, volatility is high and information is discrete. Out of sample, the evidence is thinner than the paper's summary suggests. Only 5 of the 16 markets have a positive out-of-sample $R^2$. Adjusted tests of forecast improvement reject the null in 10 markets, and a forecast-encompassing test rejects it in 14.
 - *Other markets.* The pattern appears in Chinese stocks, including the morning session predicting the afternoon across the lunch break ([Zhang, Ma & Zhu, 2019](https://doi.org/10.1016/j.econmod.2018.08.009){target="_blank"}). It appears in four Chinese commodity futures, strongest after high-volume, high-volatility opening sessions ([Jin, Kearney, Li & Yang, 2020](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3493927){target="_blank"}). It appears in the United States Oil Fund in 2006–2018. There only the first half hour predicts, its overnight component carries most of the information, and scheduled inventory announcements add nothing ([Wen, Gong, Ma & Xu, 2021](https://doi.org/10.1016/j.econmod.2020.03.004){target="_blank"}). It appears in the rouble–dollar exchange rate in 2005–2014. There the authors reject informed trading in favour of liquidity providers' aversion to holding positions overnight ([Elaut, Frömmel & Lampaert, 2018](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2694985){target="_blank"}). It appears in bitcoin, which has no close, using trading volume to define a session ([Shen, Urquhart & Wang, 2022](https://centaur.reading.ac.uk/100181/3/21Sep2021Bitcoin%20Intraday%20Time-Series%20Momentum.R2.pdf){target="_blank"}). [Wen, Bouri, Xu & Zhao (2022)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4080253){target="_blank"} find both momentum and reversal across cryptocurrencies.
-- *Critiques.* [Rosa (2022)](https://doi.org/10.1002/fut.22375){target="_blank"} finds that the predictability *disappears* out of sample. A Markov-switching model identifies two regimes in which predictability depends on the strength of the signal. A strategy that trades only beyond a threshold beats one that is always active. Pooling 17 equity index futures over 1974–2020, [Baltussen, Da, Lammers & Martens (2021)](https://www3.nd.edu/~zda/intramom.pdf){target="_blank"} find that the first-half-hour predictor has an in-sample $R^2$ of 1.49% and an out-of-sample $R^2$ of **−1.71%**. It forecasts worse than the historical mean. When the first half hour and the rest of the day disagree in sign, the first half hour's coefficient has the *wrong* sign.
+- *Critiques.* [Rosa (2022)](https://doi.org/10.1002/fut.22375){target="_blank"} finds that the predictability disappears out of sample. A Markov-switching model identifies two regimes in which predictability depends on the strength of the signal. A strategy that trades only beyond a threshold beats one that is always active. Pooling 17 equity index futures over 1974–2020, [Baltussen, Da, Lammers & Martens (2021)](https://www3.nd.edu/~zda/intramom.pdf){target="_blank"} find that the first-half-hour predictor has an in-sample $R^2$ of 1.49% and an out-of-sample $R^2$ of **−1.71%**. It forecasts worse than the historical mean. When the first half hour and the rest of the day disagree in sign, the first half hour's coefficient has the wrong sign.
 
 **Tradability.** In SPY or ES, costs are small relative to an average edge of about 2.6 basis points a day (§6.2). Capacity is small (§6.5).
 
-**Verdict.** **[Fact]** that the pattern appears in-sample in many markets, and that it is strongest in volatile periods. **[Contested]** as a stable, unconditional effect. The published out-of-sample record is weak, and the headline results depend on a small number of crisis days. Excluding eighteen months of 2007–2009 halves the $R^2$. My view is that the first half hour is a noisy proxy for the stronger rest-of-day predictor in §4.2. Do not trade it unconditionally.
+**Evidence.** **[Fact]** The pattern appears in sample in many markets and is strongest in volatile periods. **[Contested]** Its stability as an unconditional effect remains unresolved. The published out-of-sample record is weak, and the headline results depend on a small number of crisis days. Excluding eighteen months of 2007–2009 halves the $R^2$. The author’s assessment is that the first half hour is a noisy proxy for the stronger rest-of-day predictor in §4.2. Do not trade it unconditionally.
 
 ## 4.2 The rest of the day predicts the last half hour: the hedging channel
 
@@ -555,7 +553,7 @@ The Sharpe ratios are for equal-weighted portfolios of the contracts in each cla
 
 **Tradability.** For equity index futures the edge comfortably exceeds costs (§6.2). For bond, commodity and currency futures, whose slopes are a third to a sixth as large, the edge is close to or below the cost of crossing the spread. For these markets the effect is better used to time trades than as a stand-alone strategy.
 
-**Verdict.** **[Fact]** that the rest-of-day predictor works in-sample across four asset classes and out of sample in equities and bonds, and that it beats the first-half-hour predictor. **[Contested]** as to how much of it hedging explains. **[Fact]** that it has weakened since 2000 outside equities. This is the best-documented intraday momentum effect. I would build on it.
+**Evidence.** **[Fact]** The rest-of-day predictor works in sample across four asset classes and out of sample in equities and bonds. It outperforms the first-half-hour predictor. **[Contested]** Estimates differ on how much hedging explains. **[Fact]** The effect has weakened since 2000 outside equities. **Recommendation.** Use the rest-of-day predictor as the baseline for replication.
 
 ## 4.3 Same-time-of-day continuation in the cross-section
 
@@ -571,7 +569,7 @@ The Sharpe ratios are for equal-weighted portfolios of the contracts in each cla
 
 **Tradability.** As a stand-alone long–short strategy the per-trade return is small relative to single-stock costs. As an execution tool it is valuable.
 
-**Verdict.** **[Fact]** for the pattern in US data. **[Hypothesis]** for the mechanism. Treat it as information about *when to trade*, not *what to trade*.
+**Evidence.** **[Fact]** US data support the pattern. **[Hypothesis]** Repeated institutional trading accounts for it. **Recommendation.** Use it to evaluate execution timing.
 
 ## 4.4 Where the main document's momentum is earned: overnight
 
@@ -587,7 +585,7 @@ The Sharpe ratios are for equal-weighted portfolios of the contracts in each cla
 
 **Tradability.** This is not a strategy in itself. It constrains anyone trading momentum stocks within the day. It also matters for when a slower momentum book trades (§8.2).
 
-**Verdict.** **[Fact]** for the decomposition in US data. **[Contested]** for the mechanism.
+**Evidence.** **[Fact]** US data support the decomposition. **[Contested]** The mechanism remains unresolved.
 
 ## 4.5 Intraday cross-sectional momentum: mostly absent
 
@@ -595,7 +593,7 @@ The Sharpe ratios are for equal-weighted portfolios of the contracts in each cla
 
 **Evidence against.** For German blue chips, [Herberger, Horn & Oehler (2020)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3719233){target="_blank"} find no momentum at 15–60 minute horizons. They find strong but economically insignificant reversal at 60–300 minutes. [Heston, Korajczyk & Sadka (2010)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1192643){target="_blank"} find reversal at short lags within the day in the US. [Chordia, Roll & Subrahmanyam (2005)](https://www.anderson.ucla.edu/documents/areas/fac/finance/17-01.pdf){target="_blank"} find liquid NYSE stocks weak-form efficient at five minutes. Past returns alone predict nothing.
 
-**Verdict.** **[Fact]** Reversal dominates the intraday cross-section at lags under an hour. Outside the same-time-of-day seasonality of §4.3, no robust evidence of cross-sectional intraday momentum exists. The main document's cross-sectional momentum translates least well here.
+**Evidence.** **[Fact]** Reversal dominates the intraday cross-section at lags under an hour. Outside the same-time-of-day seasonality of §4.3, no robust evidence of cross-sectional intraday momentum exists. The main document's cross-sectional momentum translates least well here.
 
 ## 4.6 Levels, stops and fixes
 
@@ -608,7 +606,7 @@ The Sharpe ratios are for equal-weighted portfolios of the contracts in each cla
 
 **Tradability.** Stop cascades are fast and gappy. The rate can jump over levels without trading, so the continuation after a break is hard to capture. Fix flows are predictable in sign. The pre-fix drift is partly offset by the post-fix reversal. Regulators have fined banks for trading around the fix.
 
-**Verdict.** **[Fact]** for the order clustering and the fix patterns in the samples studied. **[Hypothesis]** that stop cascades explain breakout continuation in equities. No comparable order-book study of equities exists in the public literature.
+**Evidence.** **[Fact]** The studies document order clustering and the fix patterns in their samples. **[Hypothesis]** Stop cascades may explain breakout continuation in equities. No comparable order-book study of equities exists in the public literature.
 
 ## 4.7 Technical rules on intraday bars
 
@@ -621,7 +619,7 @@ The Sharpe ratios are for equal-weighted portfolios of the contracts in each cla
 - [Schulmeister (2009)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1714981){target="_blank"} tests 2,580 technical models on the S&P 500. On daily data, profitability has declined steadily since 1960 and turned negative in the early 1990s. On thirty-minute data, the same models earn an average *gross* return of 7.2% a year from 1983 to 2007, with no clear downward trend.
 - A survey by [Neely & Weller (2012)](https://files.stlouisfed.org/files/htdocs/wp/2011/2011-001.pdf){target="_blank"} reports a tick-data rule for sterling–dollar. The rule was profitable after costs in 2003 and not in 2008.
 
-**Verdict.** **[Fact]** Generic technical rules on intraday bars do not survive realistic costs and corrections for data snooping. Where gross profits appear, they are in index futures, before costs. The cost wall says any residual edge would be in the same place.
+**Evidence.** **[Fact]** Generic technical rules on intraday bars do not remain profitable after realistic costs and corrections for data snooping. Where gross profits appear, they are in index futures, before costs. Trading costs are lowest in index futures, so net returns are most plausible there.
 
 ## 4.8 Practitioner systems: opening-range breakouts, stocks in play and the noise area
 
@@ -641,14 +639,14 @@ These are the most widely circulated intraday momentum strategies, and the least
 **Replications and critiques.**
 
 - *Interested parties.* The three Zarattini papers are working papers in the Swiss Finance Institute series. They are not peer-reviewed. Andrew Aziz is the author of the day-trading guide *How to Day Trade for a Living*. He runs the Bear Bull Traders day-trading community and founded a proprietary trading firm. Carlo Zarattini runs Concretum Group, a quantitative research firm. Andrea Barbon is an academic at the University of St. Gallen. Independent replication is the standard to wait for. These affiliations do not make the results wrong.
-- *The noise area on noise.* I ran the base noise-area rule, without the gap adjustment, on 20,000 simulated random-walk days with a realistic intraday profile. The figure in §3.4 uses the same simulation. The price is outside the band at **42%** of the half-hourly checks, and the rule trades on 86% of days. The band's construction implies this result. Under normality, the absolute move from the open exceeds its own mean with probability $P(|Z| > \sqrt{2/\pi}) \approx 0.42$. The band is a threshold at about 0.8 standard deviations. It does not filter for "abnormal" imbalance. On noise, the rule's gross P&L is zero, as it must be. Everything in the reported results comes from the data, and from the choices the authors made while studying it.
+- *The noise area on noise.* A simulation for this chapter applied the base noise-area rule, without the gap adjustment, on 20,000 simulated random-walk days with a realistic intraday profile. The figure in §3.4 uses the same simulation. The price is outside the band at **42%** of the half-hourly checks, and the rule trades on 86% of days. The band's construction implies this result. Under normality, the absolute move from the open exceeds its own mean with probability $P(|Z| > \sqrt{2/\pi}) \approx 0.42$. The band is a threshold at about 0.8 standard deviations. It does not filter for "abnormal" imbalance. On noise, the rule's gross P&L is zero, as it must be. Everything in the reported results comes from the data, and from the choices the authors made while studying it.
 - *Degrees of freedom.* The reported Sharpe ratio rises from 0.61 to 1.24 when the authors add the VWAP stop, and to 1.33 with sizing. Each step uses the same seventeen years. The 14-day window, the half-hourly decision times, the gap adjustment, the VWAP stop, the 2% target and the leverage cap are all choices. A follow-up working paper already optimises the parameters and exits further ([Maróy, 2025](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5095349){target="_blank"}). The headline 19.6% a year is mostly leverage of two to four times applied to the 1.24-Sharpe version.
 - *In its favour.* Seventeen years is a long sample. At a Sharpe ratio of 1.33, the result is far too large for selection alone to produce from any realistic number of trials (§7.2). The rule's mechanism also matches the academic evidence. It is a thresholded, early-entry version of the rest-of-day effect of §4.2. Thresholds help precisely because the effect is concentrated on large-move, high-volatility days (Gao and co-authors; Rosa).
-- *Stocks in play.* The universe definition is the central issue, and the paper defines it correctly. Relative volume in the first five minutes is known at 9:35, before any entry. The cost model is the weakest part. Costs are a commission of \$0.0035 a share on a \$25,000 account. I find no allowance for the spread or for slippage on stop-order entries in fast-moving stocks. That cost matters most for this strategy (§6.2). The step from a Sharpe ratio of 0.48 for all stocks to 2.81 for the top twenty is also a selection made on the same eight years.
+- *Stocks in play.* The universe definition is the central issue, and the paper defines it correctly. Relative volume in the first five minutes is known at 9:35, before any entry. The cost model is the weakest part. Costs are a commission of \$0.0035 a share on a \$25,000 account. The stated cost model includes no allowance for the spread or for slippage on stop-order entries in fast-moving stocks. That cost matters most for this strategy (§6.2). The step from a Sharpe ratio of 0.48 for all stocks to 2.81 for the top twenty is also a selection made on the same eight years.
 
 **Tradability.** Uncertain. The base SPY rule's Sharpe ratio of 0.61 net of the assumed costs is a more defensible figure to rely on than the headline 1.33.
 
-**Verdict.** **[Contested]**. The mechanism is plausible, and consistent with the rest-of-day effect. Discount the magnitudes heavily until someone without a stake in the result replicates them out of sample.
+**Evidence.** **[Contested]**. The mechanism is plausible, and consistent with the rest-of-day effect. Discount the magnitudes heavily until someone without a stake in the result replicates them out of sample.
 
 ```{=latex}
 \newpage
@@ -688,7 +686,7 @@ This section takes each concept of the main document in turn and asks what happe
 - **In the main document** — the concept, in one line, with a link.
 - **Inside the day** — what changes.
 - **Evidence** — what the literature of §4 says.
-- **Verdict** — *translates*, *translates with changes*, *inverts*, or *does not apply*.
+- **Assessment** — *translates*, *translates with changes*, *inverts*, or *does not apply*.
 - **Pitfall** — the characteristic way it goes wrong inside the day.
 
 The table in §5.11 collects the verdicts.
@@ -697,11 +695,11 @@ The table in §5.11 collects the verdicts.
 
 **In the main document.** A lookback $L$ and a holding period $H$ are both counted in bars. The rule skips the most recent month to avoid its opposite-signed reversal (section 1.5 of the [main document](momentum_deep_dive.html#momentum-across-time-scales)).
 
-**Inside the day.** The session replaces the rolling window as the natural unit. The lookback is *anchored*. It starts from the previous close or from the open, not a fixed number of bars back from now. The holding period is a fixed clock window, such as the last half hour, not a fixed number of bars forward. The skip survives in three new forms. Skip the bounce: use midquotes, or leave out the last bar before a decision. Skip the auction print if you cannot trade at it. Treat the overnight return as its own bar with its own weight, not as one more intraday bar.
+**Inside the day.** The session replaces the rolling window as the natural unit. The lookback is *anchored*. It starts from the previous close or from the open, not a fixed number of bars back from now. The holding period is a fixed clock window, such as the last half hour, not a fixed number of bars forward. The skip has three intraday applications. Skip the bounce: use midquotes, or leave out the last bar before a decision. Exclude auction prints unavailable for execution. Treat the overnight return as its own bar with its own weight, not as one more intraday bar.
 
 **Evidence.** The anchored rest-of-day window beats the shorter first-half-hour window out of sample in pooled equity futures ([Baltussen, Da, Lammers & Martens, 2021](https://www3.nd.edu/~zda/intramom.pdf){target="_blank"}). Reversal at the shortest lags is universal (§2.3).
 
-**Verdict.** Translates with changes: rolling becomes anchored.
+**Evidence.** Translates with changes: rolling becomes anchored.
 
 **Pitfall.** A rolling lookback that straddles the open mixes the overnight gap into an "intraday" signal. At 9:45, a sixty-minute lookback mostly covers the previous session. A lookback counted in bars also changes meaning with the bar size. Twelve bars is an hour of five-minute bars and twelve minutes of one-minute bars.
 
@@ -734,15 +732,15 @@ $$
 p_{d,i} - \mathrm{vwap}_{d,i} \;\approx\; \sum_{j \le i} \frac{v_j}{\sum_{m\le i} v_m}\,\big(p_{d,i} - p_{d,j}\big) \;=\; \sum_{k=2}^{i} \Omega_{k-1}\, r_{d,k} .
 $$
 
-Each bar's return gets the weight of the share of that volume which traded *before* it. So recent returns get more weight, and the first bar gets none. The result is exactly price minus a simple moving average anchored at the open, computed in volume time. This is the moving-average displacement of section 4.1.5 of the [main document](momentum_deep_dive.html#moving-average-displacement-and-crossover), measured in volume time and anchored to the session.
+Each bar's return gets the weight of the share of that volume which traded before it. So recent returns get more weight, and the first bar gets none. The result is exactly price minus a simple moving average anchored at the open, computed in volume time. This is the moving-average displacement of section 4.1.5 of the [main document](momentum_deep_dive.html#moving-average-displacement-and-crossover), measured in volume time and anchored to the session.
 
-**Verdict.** Translates with changes. The equivalences transfer. At a matched window and threshold, the ORB, the noise area and the rest-of-day sign rule are close to the same bet.
+**Evidence.** Translates with changes. The equivalences transfer. At a matched window and threshold, the ORB, the noise area and the rest-of-day sign rule are close to the same bet.
 
 **Pitfall.** An anchored sum covers thirty minutes at 10:00 and six hours at 3:30, so its variance grows through the day. Without time-of-day normalisation, a fixed threshold fires mostly late and a sign rule is dominated by late-day noise.
 
 ## 5.3 Volatility normalisation becomes a two-factor normalisation
 
-**In the main document.** Dividing by volatility is the most valuable transformation the main document describes (section 4.3.1 of the [main document](momentum_deep_dive.html#volatility-normalized-momentum)).
+**In the main document.** Dividing by volatility expresses the signal in risk units (section 4.3.1 of the [main document](momentum_deep_dive.html#volatility-normalized-momentum)).
 
 **Inside the day.** The normaliser needs two factors: a day-level volatility $\hat\sigma_d$ and the intraday profile $\hat s_i$. For an anchored window, the expected standard deviation at time $i$ is
 
@@ -752,11 +750,11 @@ $$
 
 The sum starts at $j = 0$, the overnight bar, when the window starts at the previous close. It starts at $j = 1$ when the window starts at the open. The day-level factor can use what is known before the window: yesterday's realised variance, a HAR-type forecast, the overnight gap and the range of the first half hour. The profile comes from trailing days. The noise area of §4.8 is a crude estimator of exactly this quantity. Its fourteen-day mean absolute move at each time of day estimates $\sqrt{2/\pi}\,\hat\sigma_{d,0:i}$, with no adjustment for today's volatility.
 
-Volatility has a second role inside the day, with no counterpart in the main document. Monthly momentum is normalised by volatility to equalise risk, and volatility is otherwise a nuisance. Inside the day, volatility is also a *state variable* that predicts how strong the effect will be. Gao and co-authors' $R^2$ is five times higher in the most volatile third of days than in the calmest. So **size positions by volatility, but condition the signal on it**. Dividing the signal by volatility and stopping there discards the most predictive variable in the problem.
+Volatility has a second role inside the day, with no counterpart in the main document. Monthly momentum is normalised by volatility to equalise risk, and volatility is otherwise a nuisance. Inside the day, volatility is also a *state variable* that predicts how strong the effect will be. Gao and co-authors' $R^2$ is five times higher in the most volatile third of days than in the calmest. So size positions by volatility, but condition the signal on it. Dividing the signal by volatility and stopping there discards the most predictive variable in the problem.
 
 **Evidence.** [Gao, Han, Li & Zhou (2018)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2440866){target="_blank"} on volatility terciles. [Li, Sakkas & Urquhart (2022)](https://centaur.reading.ac.uk/95566/1/Accepted-Version.pdf){target="_blank"} on high volatility and low liquidity. In [Zarattini, Aziz & Barbon (2024b)](https://alexandria.unisg.ch/bitstreams/a99aba00-f967-49b3-aceb-f544dc386e0b/download){target="_blank"}, the gain from volatility-targeted sizing is small (a Sharpe ratio of 1.24 to 1.33) next to the gain from the exit rule.
 
-**Verdict.** Translates, with an added role for volatility: normalise for risk, condition for strength.
+**Evidence.** Translates, with an added role for volatility: normalise for risk, condition for strength.
 
 **Pitfall.** Estimating the profile on the full sample is look-ahead. The profile also drifts. The closing auction's share of volume more than doubled between 2010 and 2018, and zero-day options changed the afternoon. So estimate the profile on trailing data.
 
@@ -764,11 +762,11 @@ Volatility has a second role inside the day, with no counterpart in the main doc
 
 **In the main document.** Sign, rank, clip and squash matter much less than the horizon and the normaliser (section 4.3.4 of the [main document](momentum_deep_dive.html#signal-transforms-sign-rank-clip-and-squash)).
 
-**Inside the day.** The transform matters *more*, because the cost of a trade is large relative to its expected edge. A dead band does nothing unless the signal is beyond a threshold. It filters costs as much as signals. It trades only on the days when the expected move is large enough to pay for the round trip. The effect is concentrated on large-move, high-volatility days, so the dead band also selects the days on which the signal is strongest.
+**Inside the day.** The transform matters more, because the cost of a trade is large relative to its expected edge. A dead band does nothing unless the signal is beyond a threshold. It filters costs as much as signals. It trades only on the days when the expected move is large enough to pay for the round trip. The effect is concentrated on large-move, high-volatility days, so the dead band also selects the days on which the signal is strongest.
 
 **Evidence.** [Rosa (2022)](https://doi.org/10.1002/fut.22375){target="_blank"} finds that a threshold strategy beats an always-active one. [Baltussen, Da, Lammers & Martens (2021)](https://www3.nd.edu/~zda/intramom.pdf){target="_blank"} find that trading only when the first half hour and the rest of the day agree in sign raises the Sharpe ratio in equity futures. The Sharpe ratio rises from 1.07 to 1.60, relative to the first half hour alone. The rule skips the days on which the two disagree.
 
-**Verdict.** Translates, and matters more inside the day than in the main document.
+**Evidence.** Translates, and matters more inside the day than in the main document.
 
 **Pitfall.** Thresholds are the most-tuned parameters in intraday research. Each one tried is a trial to count (§7.2).
 
@@ -776,11 +774,11 @@ Volatility has a second role inside the day, with no counterpart in the main doc
 
 **In the main document.** Time-series momentum (an asset against its own history) and cross-sectional momentum (an asset against its peers) are different products, with different crash risk (sections 4.6.1–4.6.2 of the [main document](momentum_deep_dive.html#time-series-momentum-absolute-momentum)).
 
-**Inside the day.** The two behave completely differently. Time-series momentum survives at the level of the index. The rest-of-day effect is a market-level phenomenon. Cross-sectional momentum *inverts*. Relative to the market, a stock's intraday move tends to reverse. A likely reason is that the price-contingent flows of §2.5 are market-level flows: index options, index leveraged ETFs and index futures hedges. The flows that reach individual stocks within the day are mostly liquidity demands that get absorbed and laid off. The pattern is **[Fact]**. The reason is my **[Hypothesis]**.
+**Inside the day.** The two behave completely differently. Time-series momentum appears at the index level. The rest-of-day effect is a market-level phenomenon. Cross-sectional momentum *inverts*. Relative to the market, a stock's intraday move tends to reverse. A likely reason is that the price-contingent flows of §2.5 are market-level flows: index options, index leveraged ETFs and index futures hedges. The flows that reach individual stocks within the day are mostly liquidity demands that get absorbed and laid off. **[Fact]** The cited studies document the pattern. **[Hypothesis]** The flow composition may explain it.
 
 **Evidence.** [Baltussen, Da, Lammers & Martens (2021)](https://www3.nd.edu/~zda/intramom.pdf){target="_blank"} for the index. [Herberger, Horn & Oehler (2020)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3719233){target="_blank"} and [Heston, Korajczyk & Sadka (2010)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1192643){target="_blank"} for the cross-section. §4.4 for where the cross-sectional momentum of the main document is earned.
 
-**Verdict.** Time-series translates, at the index level. Cross-sectional inverts.
+**Evidence.** Time-series translates, at the index level. Cross-sectional inverts.
 
 **Pitfall.** Using an equal-weighted basket of cash stocks as "the market" within the day inherits the staleness of §3.6. Use the futures contract.
 
@@ -792,7 +790,7 @@ Volatility has a second role inside the day, with no counterpart in the main doc
 
 **Evidence.** [Epps (1979)](https://www.jstor.org/stable/2286325){target="_blank"}. [Budish, Cramton & Shim (2015)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2388265){target="_blank"}. No published evidence of profitable *residual* intraday momentum exists.
 
-**Verdict.** Translates with care, and to no documented effect.
+**Evidence.** Translates with care, and to no documented effect.
 
 **Pitfall.** A residual reversal signal built on one-minute residuals is mostly a bet on the part of the market move that the beta missed.
 
@@ -804,7 +802,7 @@ Volatility has a second role inside the day, with no counterpart in the main doc
 
 **Evidence.** [Marshall, Cahan & Cahan (2008)](https://doi.org/10.1016/j.jempfin.2006.05.003){target="_blank"}. [Neely & Weller (2003)](https://wrap.warwick.ac.uk/id/eprint/1846/1/WRAP_Neely_fwp99-02.pdf){target="_blank"}. [Schulmeister (2009)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1714981){target="_blank"}.
 
-**Verdict.** Does not translate as momentum. Short-window oscillators on minute bars measure bounce and inventory.
+**Evidence.** Does not translate as momentum. Short-window oscillators on minute bars measure bounce and inventory.
 
 **Pitfall.** Tuning the defaults on intraday data is risky because the parameter space is large and the effective sample is small (§7.1–7.2).
 
@@ -816,7 +814,7 @@ Volatility has a second role inside the day, with no counterpart in the main doc
 
 **Evidence.** [Gao, Han, Li & Zhou (2018)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2440866){target="_blank"} on volatility, volume, recessions and news days. [Baltussen, Da, Lammers & Martens (2021)](https://www3.nd.edu/~zda/intramom.pdf){target="_blank"} on dealers' gamma. [Barbon & Buraschi (2020)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3725454){target="_blank"} on the sign flip. [Li, Sakkas & Urquhart (2022)](https://centaur.reading.ac.uk/95566/1/Accepted-Version.pdf){target="_blank"} on liquidity and information. [Rosa (2022)](https://doi.org/10.1002/fut.22375){target="_blank"} on Markov regimes. Section 10.3 of [Dealer Hedging](dealer_hedging.html#use-2-choosing-between-reversal-and-continuation) on using the gamma estimate.
 
-**Verdict.** Translates, and matters more than the signal's functional form.
+**Evidence.** Translates, and matters more than the signal's functional form.
 
 **Pitfall.** Regime variables can carry look-ahead. Examples are an end-of-day gamma estimate, the full day's volume, or a news flag stamped with the day's date rather than the time of release.
 
@@ -828,19 +826,19 @@ Volatility has a second role inside the day, with no counterpart in the main doc
 
 **Evidence.** The published intraday momentum effects are low-dimensional and conditional. Nothing in §4 suggests that a high-capacity model would find a large effect that a regression misses, outside order-book prediction at horizons of seconds.
 
-**Verdict.** Translates, with validation by day.
+**Evidence.** Translates, with validation by day.
 
 **Pitfall.** Shuffled cross-validation over bars, and target leakage through overlapping labels such as "return to the close" computed at every bar.
 
 ## 5.10 Calibration: what a good IC is inside the day
 
-**In the main document.** A monthly cross-sectional IC of 0.02–0.05 is good. A 55% hit rate implies an IC near 0.16, which "should make you suspicious rather than pleased" (section 7.3.4 of the [main document](momentum_deep_dive.html#hit-rate-confusion-matrices-precision-and-recall)).
+**In the main document.** Monthly cross-sectional signals can be useful at an IC of 0.02–0.05. A 55% hit rate implies an IC near 0.16 under the normal model, which warrants checks for leakage and selection bias (section 7.3.4 of the [main document](momentum_deep_dive.html#hit-rate-confusion-matrices-precision-and-recall)).
 
-**Inside the day.** The best-documented intraday effects have ICs of that size. The rest-of-day effect in equity index futures has $R^2 = 2.45\%$, an IC of $\sqrt{0.0245} \approx 0.157$, and a reported success rate of 55%. By the arcsine identity of the main document's Appendix A.3, $\tfrac12 + \arcsin(0.157)/\pi = 55.0\%$. The two numbers agree. Here, though, the high IC does not indicate a problem, for three reasons. The bet is *narrow*: one window a day on one market. It has no large cross-section that would dilute a real edge. The flows behind it are *mechanical*, so no informed trader is being outsmarted. The *capacity* is small: a few million dollars a year of profit at the optimal size in the deepest market (§6.5). So no large trader has a reason to arbitrage the effect away.
+**Inside the day.** The best-documented intraday effects have ICs of that size. The rest-of-day effect in equity index futures has $R^2 = 2.45\%$, an IC of $\sqrt{0.0245} \approx 0.157$, and a reported success rate of 55%. By the arcsine identity of the main document's Appendix A.3, $\tfrac12 + \arcsin(0.157)/\pi = 55.0\%$. The two numbers agree. Here, though, the high IC does not indicate a problem, for three reasons. The bet is *narrow*: one window a day on one market. It has no large cross-section that would dilute a real edge. The proposed mechanism is mechanical hedging flow rather than an informational advantage. The *capacity* is small: a few million dollars a year of profit at the optimal size in the deepest market (§6.5). So no large trader has a reason to arbitrage the effect away.
 
-The main document's heuristic therefore translates as a different test. **An intraday IC is credible when it comes with a flow mechanism and a small capacity.** A high IC on a broad universe of single stocks, where the mechanism is information and the capacity would be large, deserves the main document's suspicion in full.
+The main document's heuristic therefore translates as a different test. An intraday IC is credible when it comes with a flow mechanism and a small capacity. A high IC on a broad universe of single stocks, where the mechanism is information and the capacity would be large, requires the validation checks in the main document.
 
-**Verdict.** Inverts in level, translates in spirit.
+**Evidence.** Inverts in level, translates in spirit.
 
 **Pitfall.** Taking the level of a published intraday IC as a reason to trust a *different* intraday signal.
 
@@ -850,7 +848,7 @@ The main document's heuristic therefore translates as a different test. **An int
 
 ## 5.11 The translation table
 
-| Concept in the main document | Verdict inside the day | The one thing to change |
+| Concept in the main document | Intraday assessment | The one thing to change |
 |---|---|---|
 | Slow information diffusion | Does not apply (seconds to minutes) | Look for flow, not news |
 | Variance ratio $\mathrm{VR}(q)$ | Translates with changes | Measure per window and per day, against $\chi^2_1$ |
@@ -871,12 +869,12 @@ The main document's heuristic therefore translates as a different test. **An int
 > ### §5 Key takeaways
 >
 > 1. **Rolling windows become anchored ones.** The session is the unit. Lookbacks start at the previous close or the open, holding periods are clock windows, and the overnight return is its own bar.
-> 2. **The master form survives with time-of-day weights.** The equivalences transfer. At a matched window and threshold, the opening-range breakout, the noise area and the rest-of-day sign rule are close to the same bet. Price minus VWAP is price minus an anchored moving average in volume time.
+> 2. **The master form extends to time-of-day weights.** The equivalences transfer. At a matched window and threshold, the opening-range breakout, the noise area and the rest-of-day sign rule are close to the same bet. Price minus VWAP is price minus an anchored moving average in volume time.
 > 3. **Normalise for risk, condition for strength.** Inside the day, volatility is both a nuisance and the best predictor of how strong the effect will be.
 > 4. **Dead bands matter more than in the main document**, because they filter costs as well as noise.
-> 5. **Time-series momentum survives at the index level, and cross-sectional momentum inverts.** Residual and oscillator-based versions have no documented intraday edge.
+> 5. **Time-series momentum appears at the index level, and cross-sectional momentum inverts.** Residual and oscillator-based versions have no documented intraday edge.
 > 6. **The regime is today's flow composition.** It includes dealers' gamma, leveraged-ETF assets and the event calendar. It matters more than the signal's form.
-> 7. **A high intraday IC is credible when it is mechanical, narrow and small in capacity.** An IC near 0.16 in index futures is plausible. The same IC on a broad universe of single stocks is a bug until proven otherwise.
+> 7. **A high intraday IC is credible when it is mechanical, narrow and small in capacity.** An IC near 0.16 in index futures is plausible. The same IC across individual stocks requires checks for leakage, costs and selection bias.
 
 ---
 
@@ -884,7 +882,7 @@ The main document's heuristic therefore translates as a different test. **An int
 
 ## 6.1 What matters, in order
 
-Readers consistently spend their effort in the wrong place. This is the order I would use, most important first.
+**Recommendation.** Validate the implementation in the following order.
 
 1. **Timestamps and data.** A one-bar misalignment is worth more than any effect in §4. Get the bar convention, the auction prints and the session boundaries right before anything else (§3.6, §7.3).
 2. **The cost and fill model.** At intraday horizons the cost of a trade is of the same order as its expected edge, so a backtest's cost assumptions *are* its result.
@@ -892,7 +890,7 @@ Readers consistently spend their effort in the wrong place. This is the order I 
 4. **The window.** Use the rest of day rather than the first half hour. Use the last half hour rather than a rolling horizon.
 5. **The signal's functional form.** Last, as in the main document.
 
-## 6.2 The cost wall, derived
+## 6.2 The break-even information coefficient {#the-cost-wall-derived}
 
 Let a signal $s$ and the return $r$ over the next holding period be jointly normal, with correlation $\mathrm{IC}$ and $r \sim N(0, \sigma_h^2)$. A sign strategy holds $\operatorname{sign}(s)$, and its expected return per trade is
 
@@ -909,7 +907,7 @@ $$
 \mathrm{IC}^\ast \;=\; \frac{c}{\sigma_h}\sqrt{\frac{\pi}{2}} \;\approx\; \frac{c}{\sigma_D}\sqrt{\frac{M}{h}}\;\sqrt{\frac{\pi}{2}} ,
 $$
 
-where the second form spreads the daily variance evenly over $M = 390$ one-minute bars (the notation section's bar count, at one-minute granularity). So $\sigma_h \approx \sigma_D\sqrt{h/M}$. That approximation is good to a factor of about 1.5 at any single time of day. It errs in the strategy's favour for the last half hour, which carries more than its even share of variance. Two results follow. The break-even IC scales with the **cost-to-volatility ratio** $c/\sigma_D$, a property of the instrument. It also scales as $1/\sqrt{h}$, a property of the horizon. From one month ($h = 21 \times 390$ minutes) to thirty minutes, $\sqrt{8190/30} \approx 16.5$. **At the same cost per trade, a thirty-minute trade needs about sixteen times the IC of a one-month trade.**
+where the second form spreads the daily variance evenly over $M = 390$ one-minute bars (the notation section's bar count, at one-minute granularity). So $\sigma_h \approx \sigma_D\sqrt{h/M}$. That approximation is good to a factor of about 1.5 at any single time of day. It errs in the strategy's favour for the last half hour, which carries more than its even share of variance. Two results follow. The break-even IC scales with the **cost-to-volatility ratio** $c/\sigma_D$, a property of the instrument. It also scales as $1/\sqrt{h}$, a property of the horizon. From one month ($h = 21 \times 390$ minutes) to thirty minutes, $\sqrt{8190/30} \approx 16.5$. At the same cost per trade, a thirty-minute trade needs about sixteen times the IC of a one-month trade.
 
 ```{=latex}
 \begin{center}
@@ -934,13 +932,13 @@ The table applies the formula at thirty minutes. The costs are illustrative. The
 | Large-cap stock | ~3–4 bp | 1.8% | 0.02 | 0.09 | None documented |
 | Small-cap stock | ~15–20 bp | 3% | 0.06 | 0.26 | None documented |
 
-Only equity index futures and ETFs clear the wall by a wide margin. Their documented IC is about six times the break-even. Commodity and currency futures sit near break-even. 10-year Treasury futures sit *below* it, because their tick is large relative to their volatility. A bond-futures intraday momentum strategy that crosses the spread every day loses money even if the effect is real. **[Hypothesis]** for these per-instrument readings, since the pooled ICs mix contracts with different costs. The broad conclusion is robust. Intraday momentum is an index-futures phenomenon *economically*, whatever it is statistically.
+Equity index futures and ETFs have documented ICs substantially above the illustrative break-even values. Their documented IC is about six times the break-even. Commodity and currency futures sit near break-even. 10-year Treasury futures sit *below* it, because their tick is large relative to their volatility. A bond-futures intraday momentum strategy that crosses the spread every day loses money even if the effect is real. **[Hypothesis]** These instrument-level comparisons use pooled ICs from contracts with different costs. The broad conclusion is robust. Intraday momentum is an index-futures phenomenon *economically*, whatever it is statistically.
 
 ## 6.3 Breadth is not free
 
 The fundamental law of active management says the information ratio grows with the square root of the number of independent bets, $\mathrm{IR} \approx \mathrm{IC}\sqrt{\mathrm{BR}}$. Intraday trading appears to offer many bets. Two things shrink that apparent breadth.
 
-**Bets within a day are not independent.** They share the day's volatility, the dealers' positioning and the news. With $m$ bets a day whose returns have average pairwise correlation $\bar\rho$, the number of *effective* independent bets is
+Bets within a day are not independent. They share the day's volatility, the dealers' positioning and the news. With $m$ bets a day whose returns have average pairwise correlation $\bar\rho$, the number of *effective* independent bets is
 
 $$
 m_{\text{eff}} \;=\; \frac{m}{1 + (m-1)\,\bar\rho} ,
@@ -950,13 +948,13 @@ so ten intraday signals with $\bar\rho = 0.3$ are worth $10/3.7 \approx 2.7$ ind
 
 **The IC is not constant.** For a once-a-day strategy the law predicts $0.126 \times \sqrt{252} \approx 2.0$ for Gao and co-authors' first-half-hour signal, against a realised Sharpe ratio of 1.08. The gap is the variability of the IC itself. An effect concentrated on a few volatile days behaves like a smaller number of larger bets. The kurtosis of 15.65 in the strategy's daily returns reflects the same fact in the P&L.
 
-## 6.4 Execution: trading the window you forecast
+## 6.4 Execution within the forecast window {#execution-trading-the-window-you-forecast}
 
 The rest-of-day effect forecasts the move from 3:30 p.m. to the close. Capturing it cleanly takes decisions at both ends.
 
-- **Entry at 3:30 p.m.** Liquidity is high late in the session (the right-hand end of the U-shaped intraday profile), so the spread and impact are near their lowest. Compute the signal from prices that are final at 3:30:00. The order must reach the market after that. A decision that uses the 3:30:00 print and fills at it is look-ahead.
-- **Exit at the close.** A market-on-close order fills at the closing-auction price and avoids paying the spread. You must enter it before the exchange's cutoff, 3:50 p.m. at NYSE and 3:55 p.m. at Nasdaq. So you cannot manage the position after the cutoff. In the final minutes the exchanges publish the closing auction's order imbalance. It directly observes part of the flow that drives the effect. **[Practice]** Desks that can react to it use it.
-- **Futures after 4:00 p.m.** S&P 500 futures trade after the cash close, but the effect ends at 4:00 p.m. ([Baltussen, Da, Lammers & Martens, 2021](https://www3.nd.edu/~zda/intramom.pdf){target="_blank"}). So exit at 4:00 p.m. rather than holding into the futures-only period.
+- Entry at 3:30 p.m. Liquidity is high late in the session (the right-hand end of the U-shaped intraday profile), so the spread and impact are near their lowest. Compute the signal from prices that are final at 3:30:00. The order must reach the market after that. A decision that uses the 3:30:00 print and fills at it is look-ahead.
+- **Exit at the close.** A market-on-close order fills at the closing-auction price and avoids paying the spread. The trader must enter it before the exchange's cutoff, 3:50 p.m. at NYSE and 3:55 p.m. at Nasdaq. The cutoff limits subsequent changes to the closing-auction order. In the final minutes the exchanges publish the closing auction's order imbalance. It directly observes part of the flow that drives the effect. **[Practice]** Desks that can react to it use it.
+- Futures after 4:00 p.m. S&P 500 futures trade after the cash close, but the effect ends at 4:00 p.m. ([Baltussen, Da, Lammers & Martens, 2021](https://www3.nd.edu/~zda/intramom.pdf){target="_blank"}). So exit at 4:00 p.m. rather than holding into the futures-only period.
 - **Passive entry.** Resting limit orders save the spread, but for a momentum strategy their fills are adversely selected. A buy order rests below the market and fills when sellers push the price down to it. This happens on the days the signal is failing. On the days it works, the price runs away and the order never fills. The spread saved is usually smaller than the edge lost. **[Practice]** This is also a general property of passive fills.
 
 ## 6.5 Capacity
@@ -975,14 +973,14 @@ $$
 
 At the optimum, impact consumes two-thirds of the gross edge, and the trader keeps one third.
 
-Gao and co-authors' first-half-hour strategy earned about 6.67% a year, or $\Delta \approx 2.6$ basis points a day. With $\sigma_D = 1.1\%$ and $Y = 1$, $Q^\ast/V = \tfrac49 (2.6/110)^2 \approx 2.5 \times 10^{-4}$. SPY trades roughly \$30 billion a day, and S&P 500 futures trade a few hundred billion. This puts the optimal position at roughly \$7.5 million in SPY and \$75 million in ES. The profit at that size in ES is $75\text{m} \times 0.00026 / 3 \approx \$6{,}500$ a day, or about \$1.6 million a year. With $Y = 0.5$, the profit is four times that. These figures are orders of magnitude from a stylised model, not estimates. Conditioning on volatile days raises $\Delta$ on the days that matter. The conclusion is robust. **The best-documented intraday momentum effect is worth a few million dollars a year at its best size in the deepest futures market in the world.** That amount is negligible for a large fund. It is also the most convincing explanation of why no one has arbitraged the effect away.
+Gao and co-authors' first-half-hour strategy earned about 6.67% a year, or $\Delta \approx 2.6$ basis points a day. With $\sigma_D = 1.1\%$ and $Y = 1$, $Q^\ast/V = \tfrac49 (2.6/110)^2 \approx 2.5 \times 10^{-4}$. SPY trades roughly \$30 billion a day, and S&P 500 futures trade a few hundred billion. This puts the optimal position at roughly \$7.5 million in SPY and \$75 million in ES. The profit at that size in ES is $75\text{m} \times 0.00026 / 3 \approx \$6{,}500$ a day, or about \$1.6 million a year. With $Y = 0.5$, the profit is four times that. These figures are orders of magnitude from a stylised model, not estimates. Conditioning on volatile days raises $\Delta$ on the days that matter. The conclusion is robust. The best-documented intraday momentum effect is worth a few million dollars a year at its best size in the deepest futures market in the world. That amount is negligible for a large fund. It is also the most convincing explanation of why no one has arbitraged the effect away.
 
 ## 6.6 Risk
 
 - **Be flat at the close.** Everything in this chapter is an intraday bet. Holding a last-half-hour position overnight swaps it for a different bet, on the overnight return. §2.6 shows that this return has its own, very different, dynamics.
-- **Put stops where the autocorrelation is positive.** [Kaminski & Lo (2014)](https://dspace.mit.edu/bitstream/handle/1721.1/114876/Lo_When%20Do%20Stop-Loss.pdf){target="_blank"} show that a stop-loss adds expected return when returns are positively autocorrelated and subtracts it when they are not. Section 11.3 of [Trend-Following](trend_following.html#stops-and-a-result-that-surprises-people) develops the result. Inside the day the surface of §3.3 is negative next to the diagonal. So tight stops, the kind that trigger on a few minutes' noise, sit in the reversal zone and are expected to cost money. Stops should be wide enough to match the scale of the effect's window.
-- **Treat event days as a separate regime.** Releases at 8:30 a.m. fall before the open and into the overnight return. Releases at 10:00 a.m. fall into the first hour. Federal Reserve announcements at 2:00 p.m. fall into the middle window. Option expiries, index rebalances (with very large closing imbalances), month-ends and half-day sessions change the flows and the depth. Model them separately or exclude them, but decide before testing.
-- **Expect the tails to coincide with the signal.** The effect is strongest on the most volatile days (§4.1). These are also the days of trading halts, widened spreads and gaps. Single-stock limit-up/limit-down pauses and market-wide circuit breakers interrupt trading exactly when a momentum position is largest. In the Flash Crash of May 6, 2010, a large automated sell program in ES traded into disappearing depth. [Kirilenko, Kyle, Samadi & Tuzun (2017)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1686004){target="_blank"} find that the most active intraday intermediaries did not change their trading pattern as prices fell. A momentum-following or stop-driven strategy on such a day is on the same side as the cascade and fills at the worst prices of the day.
+- Put stops where the autocorrelation is positive. [Kaminski & Lo (2014)](https://dspace.mit.edu/bitstream/handle/1721.1/114876/Lo_When%20Do%20Stop-Loss.pdf){target="_blank"} show that a stop-loss adds expected return when returns are positively autocorrelated and subtracts it when they are not. Section 11.3 of [Trend-Following](trend_following.html#stops-and-a-result-that-surprises-people) develops the result. Inside the day the surface of §3.3 is negative next to the diagonal. So tight stops, the kind that trigger on a few minutes' noise, sit in the reversal zone and are expected to cost money. Stops should be wide enough to match the scale of the effect's window.
+- Treat event days as a separate regime. Releases at 8:30 a.m. fall before the open and into the overnight return. Releases at 10:00 a.m. fall into the first hour. Federal Reserve announcements at 2:00 p.m. fall into the middle window. Option expiries, index rebalances (with very large closing imbalances), month-ends and half-day sessions change the flows and the depth. Model them separately or exclude them, but decide before testing.
+- Expect the tails to coincide with the signal. The effect is strongest on the most volatile days (§4.1). These are also the days of trading halts, widened spreads and gaps. Single-stock limit-up/limit-down pauses and market-wide circuit breakers interrupt trading exactly when a momentum position is largest. In the Flash Crash of May 6, 2010, a large automated sell program in ES traded into disappearing depth. [Kirilenko, Kyle, Samadi & Tuzun (2017)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1686004){target="_blank"} find that the most active intraday intermediaries did not change their trading pattern as prices fell. A momentum-following or stop-driven strategy on such a day is on the same side as the cascade and fills at the worst prices of the day.
 - **Size by volatility, and cap leverage.** Volatility-targeted sizing stabilises risk (§5.3), but a target set as a share of daily volatility implies leverage on calm days. Cap it, and keep within intraday leverage limits.
 
 ## 6.7 Base rates: who makes money trading within the day
@@ -994,7 +992,7 @@ Before building an intraday momentum strategy, look at the populations that alre
 - **High-frequency traders.** [Baron, Brogaard, Hagströmer & Kirilenko (2019)](https://doi.org/10.1017/S0022109018001096){target="_blank"} find that differences in relative latency account for large differences in high-frequency trading firms' performance. They also find that firms which move up the latency ranking after co-location upgrades trade more profitably.
 - **Speed on announcements.** Even at five milliseconds, the profits from trading SPY and ES on macroeconomic surprises are about \$19,000 and \$50,000 per event ([Chordia, Green & Kottimukkalur, 2018](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3062161){target="_blank"}).
 
-These results are consistent with the cost wall and the capacity calculation. At retail costs the population loses. The profits that exist are small. They go to the fastest traders or to those with the cheapest execution in the deepest instruments.
+These results are consistent with the trading-cost threshold and the capacity calculation. At retail costs the population loses. The profits that exist are small. They go to the fastest traders or to those with the cheapest execution in the deepest instruments.
 
 ---
 
@@ -1002,17 +1000,17 @@ These results are consistent with the cost wall and the capacity calculation. At
 >
 > 1. **Get the data and the cost model right before the signal.** A one-bar misalignment or a missing spread is larger than any documented intraday effect.
 > 2. **The break-even IC is $(c/\sigma_h)\sqrt{\pi/2}$.** It scales as $1/\sqrt{h}$. For the same cost, it is about sixteen times higher at thirty minutes than at one month.
-> 3. **Only equity index futures and ETFs clear the cost wall by a wide margin.** Commodity and currency futures sit near break-even. 10-year Treasury futures sit below it. No documented single-stock effect would clear it.
+> 3. **Equity index futures and ETFs have documented ICs substantially above the illustrative break-even values.** Commodity and currency futures sit near break-even. 10-year Treasury futures sit below it. No documented single-stock effect would clear it.
 > 4. **Intraday breadth is overstated.** Bets within a day share its state. An IC concentrated in a few volatile days behaves like fewer, larger bets.
-> 5. **Capacity is small.** At the profit-maximising size, impact consumes two-thirds of the edge. The best-documented effect is worth a few million dollars a year in ES. This is why it survives.
+> 5. **Capacity is small.** At the profit-maximising size, impact consumes two-thirds of the edge. The best-documented effect is worth a few million dollars a year in ES. Limited capacity may explain why competition has not removed the effect.
 > 6. **Stops belong where the autocorrelation is positive.** Tight stops sit in the intraday reversal zone and cost money.
 > 7. **The base rates are poor.** 97% of persistent Brazilian futures day traders lost money. In Taiwan, skill exists only in a thin tail.
 
 ---
 
-# 7. Testing intraday signals without fooling yourself {#7-testing}
+# 7. Testing intraday signals {#7-testing}
 
-Section 7 of the [main document](momentum_deep_dive.html#7-testing-momentum-based-trading-signals) covers the general methods: the evaluation ladder, walk-forward validation, the information coefficient, the deflated Sharpe ratio, the Reality Check and the bootstrap. All of them apply. This section covers only what is specific to intraday data. That is a great deal, because intraday data offers more ways to be wrong per unit of truth than any other data.
+Section 7 of the [main document](momentum_deep_dive.html#7-testing-momentum-based-trading-signals) covers the general methods: the evaluation ladder, walk-forward validation, the information coefficient, the deflated Sharpe ratio, the Reality Check and the bootstrap. All of them apply. This section covers only what is specific to intraday data. Session boundaries, intraday seasonality and timestamp conventions require additional checks.
 
 ## 7.1 The unit of evidence is the day
 
@@ -1044,12 +1042,12 @@ The trials are correlated, so the effective number is far smaller than the raw c
 
 Applied to the published results, the arithmetic supports one result and weakens another.
 
-- **Baltussen and co-authors' equity result is not selection.** A Sharpe ratio of 1.73 over 45 years has a standard error of about $1/\sqrt{45} = 0.15$. So selection alone would need $\sqrt{2\ln N} \approx 11.6$, or $N \approx 10^{29}$ trials. Something real is there.
-- **The noise-area strategy is probably not *pure* selection either.** A Sharpe ratio of 1.33 over seventeen years (standard error 0.24) would need about three million independent trials. But the step from the base version's 0.61 to 1.33 came from a sequence of refinements chosen on the same sample. Apply the deflated Sharpe ratio to that step, not to the base.
+- Baltussen and co-authors' equity result is not selection. A Sharpe ratio of 1.73 over 45 years has a standard error of about $1/\sqrt{45} = 0.15$. So selection alone would need $\sqrt{2\ln N} \approx 11.6$, or $N \approx 10^{29}$ trials. Something real is there.
+- The noise-area strategy is probably not *pure* selection either. A Sharpe ratio of 1.33 over seventeen years (standard error 0.24) would need about three million independent trials. But the step from the base version's 0.61 to 1.33 came from a sequence of refinements chosen on the same sample. Apply the deflated Sharpe ratio to that step, not to the base.
 
-**Count your trials as you go**, including the ones abandoned in a notebook, and deflate by that count (section 7.6.2 of the main document). In intraday work the count is usually larger than you think.
+**Recommendation: record every trial**, including the ones abandoned in a notebook, and deflate by that count (section 7.6.2 of the main document). The count includes every window, filter and parameter combination examined.
 
-## 7.3 Look-ahead traps specific to intraday data
+## 7.3 Sources of intraday look-ahead bias {#look-ahead-traps-specific-to-intraday-data}
 
 The main document's look-ahead catalogue (section 6.10 of the [main document](momentum_deep_dive.html#avoiding-look-ahead-bias)) was written for daily bars. Intraday data adds its own.
 
@@ -1059,7 +1057,7 @@ The main document's look-ahead catalogue (section 6.10 of the [main document](mo
 4. **Universe selection.** Choosing stocks by the whole day's volume, range or news, such as "stocks that gapped and ran", uses information from after the decision. Define every filter as of the decision time, as the relative-volume filter of [Zarattini, Barbon & Aziz (2024a)](https://alexandria.unisg.ch/bitstreams/3c2989c4-688d-4d78-8a71-f02690990d51/download){target="_blank"} does.
 5. **The normaliser.** An intraday volatility profile estimated on the full sample carries information about the future's volatility pattern into the past. Estimate it on trailing data.
 6. **The path inside a bar.** Open–high–low–close bars do not say whether the high came before the low. A backtest of a breakout with a stop on such bars must assume an order, and the favourable assumption is look-ahead. [Holmberg, Lönnbark & Lundström (2013)](http://www.econ.umu.se/ueslpnr/ues845.pdf){target="_blank"} develop a test from daily open, high, low and close data precisely because intraday paths were unavailable. With intraday data available, use that data.
-7. **Clocks and calendars.** Daylight-saving changes fall on different dates in the US and Europe. This shifts cross-market windows by an hour for several weeks a year. Futures sessions start the previous evening. Half-day sessions close at 1:00 p.m. Each misaligns windows silently.
+7. **Clocks and calendars.** Daylight-saving changes fall on different dates in the US and Europe. This shifts cross-market windows by an hour for several weeks a year. Futures sessions start the previous evening. Half-day sessions close at 1:00 p.m. Each can misalign windows without causing an execution error.
 8. **Event timestamps.** A news or regime flag stamped with the day's date rather than its release time leaks the afternoon into the morning.
 
 ## 7.4 Fill realism
@@ -1085,11 +1083,11 @@ Every intraday effect with a long enough record shows decay or instability.
 - The first-half-hour effect fails out of sample in several studies ([Rosa, 2022](https://doi.org/10.1002/fut.22375){target="_blank"}; §4.1).
 - The overnight drift in ES, was 3.7% a year in its best hour from 1998 to 2020. It has averaged close to zero since 2021, as end-of-day imbalances became less dispersed ([Boyarchenko, Larsen & Whelan, 2026](https://libertystreeteconomics.newyorkfed.org/2026/07/the-disappearing-overnight-drift/){target="_blank"}).
 
-Across 97 cross-sectional predictors of stock returns, [McLean & Pontiff (2016)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2156623){target="_blank"} find returns 26% lower out of sample and 58% lower after publication. No reason exists to expect intraday effects to fare better. Flow-based effects have an additional failure mode: the flow can change. **Monitor the flow, not just the P&L.** If leveraged-ETF assets shrink, dealers' gamma turns positive, or the closing auction reorganises, the effect's premise has changed even though its backtest has not.
+Across 97 cross-sectional predictors of stock returns, [McLean & Pontiff (2016)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2156623){target="_blank"} find returns 26% lower out of sample and 58% lower after publication. No reason exists to expect intraday effects to fare better. Flow-based effects have an additional failure mode: the flow can change. **Monitor flow measures alongside the P&L.** If leveraged-ETF assets shrink, dealers' gamma turns positive, or the closing auction reorganises, the effect's premise has changed even though its backtest has not.
 
 ## 7.7 Synthetic nulls for intraday pipelines
 
-The main document recommends running every pipeline on a random walk first. Intraday pipelines need a richer null, because the most dangerous artefacts come from the *data-generating details*: the profile, the bounce, the staleness. The simulation behind the figure in §3.4 is a template. It produced these benchmarks, which a correct pipeline should reproduce.
+The main document recommends running every pipeline on a random walk first. Intraday pipelines need a richer null, because measurement artefacts come from the *data-generating details*: the profile, the bounce, the staleness. The simulation behind the figure in §3.4 is a template. It produced these benchmarks, which a correct pipeline should reproduce.
 
 | Null | What a correct pipeline shows | What a broken one shows |
 |---|---|---|
@@ -1098,7 +1096,7 @@ The main document recommends running every pipeline on a random walk first. Intr
 | Midquote random walk plus random bid–ask bounce (5 bp spread) | Lag-1 autocorrelation −0.054 at one minute; a reversal rule earns +0.48 bp per bar on transaction prices and zero at midquotes | Profit that survives marking at midquotes |
 | A cash index built from constituents that open late | Opening correlation of 0.18 between the first five minutes and the next twenty-five in the stale index; −0.02 in the true one | The same "opening momentum" in futures data, which indicates an alignment bug |
 
-Two more nulls are cheap and powerful for effects like the rest-of-day predictor. **Shuffle days.** Permute the last half-hour returns across days within volatility buckets. This destroys the link to the rest of the day and keeps the dependence of both on volatility. Re-estimate the slope a thousand times. **Shift the window.** Re-run the analysis with the target moved to a window where no scheduled flow executes, such as 1:00–1:30 p.m. An effect that appears in every window is a bug or a drift term, and not a flow effect.
+Two more nulls are cheap and powerful for effects like the rest-of-day predictor. **Shuffle days.** Permute the last half-hour returns across days within volatility buckets. This removes the link to the rest of the day and keeps the dependence of both on volatility. Re-estimate the slope a thousand times. **Shift the window.** Re-run the analysis with the target moved to a window where no scheduled flow executes, such as 1:00–1:30 p.m. An effect that appears in every window is a bug or a drift term, and not a flow effect.
 
 ## 7.8 A checklist
 
@@ -1123,8 +1121,8 @@ Two more nulls are cheap and powerful for effects like the rest-of-day predictor
 > 3. **The long-sample results are not selection, but the refinements may be.** Baltussen and co-authors' 45-year Sharpe ratio is far beyond what selection can produce. The noise area's step from 0.61 to 1.33 is exactly what selection produces.
 > 4. **Intraday look-ahead enters through labels and clocks.** The sources are bar-start timestamps, same-bar fills, the official close, full-day universe filters, full-sample profiles and the order of high and low within a bar.
 > 5. **A long sample spans several markets.** Decimalisation, Regulation NMS, high-frequency trading, the growth of the closing auction and daily option expiries each changed the flows behind the effects.
-> 6. **Every intraday effect with a long record has decayed or become unstable.** Flow effects can vanish when the flow changes, as the overnight drift did after 2020. Monitor the flow, not just the P&L.
-> 7. **Run the intraday nulls.** Profile, bounce and staleness each produce patterns that a naive pipeline will report as alpha.
+> 6. **Every intraday effect with a long record has decayed or become unstable.** Flow effects can vanish when the flow changes, as the overnight drift did after 2020. Monitor flow measures alongside the P&L.
+> 7. **Run the intraday nulls.** Profile, bounce and staleness each produce patterns that a pipeline without these controls will report as alpha.
 
 ---
 
@@ -1143,15 +1141,15 @@ Two more nulls are cheap and powerful for effects like the rest-of-day predictor
 | Futures and systematic managers | Last half hour, and execution | Conditional rest-of-day signals; timing of their own trades | Low costs and many markets ([Baltussen, Da, Lammers & Martens, 2021](https://www3.nd.edu/~zda/intramom.pdf){target="_blank"}) |
 | Proprietary firms and day traders | Minutes to hours | Breakouts, stocks in play | Attention, discipline and low costs, for the few who have them (§6.7) |
 
-The cost wall predicts this pattern. At shorter horizons, the edge is more a matter of speed. At longer horizons, it is more a matter of cost and conditioning. At the middle horizons, the effects of this chapter are most valuable to those who already have to trade.
+The trading-cost threshold predicts this pattern. At shorter horizons, the edge is more a matter of speed. At longer horizons, it is more a matter of cost and conditioning. At the middle horizons, the effects of this chapter are most valuable to those who already have to trade.
 
 ## 8.2 Intraday momentum as execution alpha
 
-The most valuable use of this chapter for a slower momentum book is probably better execution of the trades the book already has to make. It is probably not a new strategy. This chapter offers five uses, in rough order of evidence:
+For a slower momentum portfolio, intraday return patterns can inform execution timing for planned trades. This chapter offers five uses, in rough order of evidence:
 
-1. **Time around the close on large-move days.** When the market has moved strongly by 3:30 p.m., the rest-of-day effect predicts further movement in the same direction into the close. It also predicts a partial reversal over the following one to three days. A buyer on a strong up day therefore does better to buy before the last half hour, or to wait a day, than to buy at the close. A seller on the same day can sell into the move. Baltussen and co-authors draw exactly this conclusion. Investors can benefit by providing liquidity against predictable hedging flows, or by timing trades they had already planned. **[Fact]** for the pattern. **[Hypothesis]** for the size of the saving.
+1. Time around the close on large-move days. When the market has moved strongly by 3:30 p.m., the rest-of-day effect predicts further movement in the same direction into the close. It also predicts a partial reversal over the following one to three days. A buyer on a strong up day therefore does better to buy before the last half hour, or to wait a day, than to buy at the close. A seller on the same day can sell into the move. Baltussen and co-authors draw exactly this conclusion. Investors can benefit by providing liquidity against predictable hedging flows, or by timing trades they had already planned. **[Fact]** The studies document the pattern. **[Hypothesis]** Execution savings depend on the implementation.
 2. **Use the same-time-of-day pattern.** [Heston, Korajczyk & Sadka (2010)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1192643){target="_blank"} estimate that timing trades to the half-hour periodicity can save about the effective spread.
-3. **Trade momentum names at the close rather than the open.** In US stocks, momentum profits have accrued overnight (§4.4). **[Hypothesis]** A momentum book that rebalances at the next open misses that night's return on its new positions. One that rebalances at the close captures it. For a monthly rebalance this is one night in about twenty-one, so the gain is small. The change adds no cost.
+3. Trade momentum names at the close rather than the open. In US stocks, momentum profits have accrued overnight (§4.4). **[Hypothesis]** A momentum book that rebalances at the next open misses that night's return on its new positions. One that rebalances at the close captures it. For a monthly rebalance this is one night in about twenty-one, so the gain is small. The change adds no cost.
 4. **Avoid the open for size.** Spreads are widest and prices noisiest in the first minutes, and the opening auction's price can deviate from the continuous market. Unless the information in the trade decays by the minute, paying the open's costs has little justification.
 5. **Be the counterparty to predictable flow.** If late-day hedging flow is predictable in direction, providing the liquidity it needs earns a return. The reversal over the following days is that return.
 
@@ -1165,13 +1163,13 @@ The most valuable use of this chapter for a slower momentum book is probably bet
 | Same-time-of-day continuation in the cross-section | The window in which order imbalances predict returns | The idea that slow diffusion of public news drives intraday trends |
 | Public news priced in seconds to minutes | | |
 
-## 8.4 An honest note on expected performance
+## 8.4 Expected performance {#an-honest-note-on-expected-performance}
 
-- **A single equity index future**, trading the rest-of-day effect in the last half hour, had a gross Sharpe ratio of the order of one historically. It is lower after costs. It is probably lower in the current market structure than in the full-sample estimates (§7.5–7.6). My central expectation for a careful implementation today is a net Sharpe ratio between 0.3 and 0.8 on a single market, before diversification. This is an opinion, not a measurement.
+- **A single equity index future**, trading the rest-of-day effect in the last half hour, had a gross Sharpe ratio of the order of one historically. It is lower after costs. It is probably lower in the current market structure than in the full-sample estimates (§7.5–7.6). The author’s central expectation for a careful implementation today is a net Sharpe ratio between 0.3 and 0.8 on a single market, before diversification. This is the author’s assessment rather than an empirical estimate.
 - **Diversified across equity index futures**, the Sharpe ratio is higher. The markets' last half hours are correlated through global risk, so the gain is less than the count of markets suggests (§6.3).
-- **Capacity**: millions of dollars of annual profit, not hundreds of millions (§6.5).
-- **A backtest above a Sharpe ratio of 2** for an intraday momentum strategy at realistic costs: treat it as a problem with costs, fills or look-ahead. Keep that view until shown otherwise (§7.3–7.4).
-- **The reliable payoff** of understanding intraday momentum comes in execution and in risk management. It tells you when a day's move is likely to extend into the close, and when it is likely to reverse.
+- **Capacity**: annual profit in the millions of dollars under the illustrative impact model (§6.5).
+- A backtest above a Sharpe ratio of 2 for an intraday momentum strategy at realistic costs: treat it as a problem with costs, fills or look-ahead. Keep that view until shown otherwise (§7.3–7.4).
+- **The reliable payoff** of understanding intraday momentum comes in execution and in risk management. It indicates when a day's move is likely to extend into the close, and when it is likely to reverse.
 
 ---
 
@@ -1189,11 +1187,11 @@ The most valuable use of this chapter for a slower momentum book is probably bet
 
 ## 9.1 The framework on one page
 
-The main document's synthesis has three parts: incomplete adjustment as the mechanism, the variance ratio as the signature, and one master form as the estimator. Inside the day each part has a replacement, and the replacements explain the evidence.
+The main document's synthesis has three parts: incomplete adjustment as the mechanism, the variance ratio as the diagnostic, and one master form as the estimator. Inside the day each part has a replacement, and the replacements explain the evidence.
 
 - **Mechanism: incomplete adjustment to flow.** Information is priced in seconds. Inventory and pre-committed, price-contingent flow adjust over hours. Positive-feedback participants create continuation in the window where they execute. Liquidity providers create reversal everywhere else. The master relation $\mathbb{E}[r_{d,W}] \approx \lambda_W\, G\, r_{d,\text{prev close}:\tau}$ has three inputs: who is in $G$, how deep the market is in the window, and how much of the flow is anticipated. Every result in §4 depends on one of them.
-- **Signature: the periodic autocorrelation surface.** It is negative next to the diagonal, positive in the last-half-hour column, and positive at daily lags in the cross-section only. The per-day variance ratio, tested against $\chi^2_1$, is the one-number summary.
-- **Estimator: the anchored, time-of-day kernel.** It is normalised by a two-factor volatility, conditioned on the day's state and put through a dead band. The cost wall then judges it. Only equity index futures and ETFs clear the wall by a wide margin.
+- **Diagnostic: the periodic autocorrelation surface.** It is negative next to the diagonal, positive in the last-half-hour column, and positive at daily lags in the cross-section only. The per-day variance ratio, tested against $\chi^2_1$, is the one-number summary.
+- **Estimator: the anchored, time-of-day kernel.** It is normalised by a two-factor volatility, conditioned on the day's state and put through a dead band. Expected returns must then exceed trading costs. Equity index futures and ETFs have documented ICs substantially above the illustrative break-even values.
 
 ```{=latex}
 \newpage
@@ -1209,7 +1207,7 @@ flowchart TB
     C --> S["Periodic autocorrelation surface<br/>negative near the diagonal,<br/>positive in the last half hour"]
     R --> S
     S --> K["Anchored, time-of-day signals<br/>two-factor normalisation, dead band"]
-    K --> W["The cost wall and capacity"]
+    K --> W["The trading-cost threshold and capacity"]
     W --> O["What is left - index futures, last half hour,<br/>volatile days, small size - or execution alpha"]
     style C fill:#0B6E75,color:#fff
     style R fill:#A8452B,color:#fff
@@ -1224,61 +1222,61 @@ flowchart TB
 
 ```mermaid
 flowchart TB
-    Q1{"Your cost and speed?"}
+    Q1{"Execution cost and latency?"}
     Q1 -->|"co-located, sub-millisecond"| H1["Flow prediction from the order book<br/>- main document section 2.6"]
-    Q1 -->|"institutional futures and ETF costs"| Q2{"What do you need?"}
+    Q1 -->|"institutional futures and ETF costs"| Q2{"Implementation objective?"}
     Q1 -->|"retail costs or single stocks"| R1["Not as alpha. At most, index ETFs,<br/>flat at the close, tiny size,<br/>rules fixed before testing"]
     Q2 -->|"better execution of a slower book"| X1["Time planned trades around the close,<br/>the same-time-of-day pattern, the open"]
     Q2 -->|"alpha"| Q3{"Which instrument?"}
     Q3 -->|"equity index futures"| A1["Rest of day to last half hour,<br/>dead band, conditioned on volatility,<br/>gamma and events; flat at 4 p.m.;<br/>sized below capacity"]
-    Q3 -->|"bond, commodity, currency futures"| A2["Near or below the cost wall -<br/>execution timing, or passive fills<br/>proven on live data"]
+    Q3 -->|"bond, commodity, currency futures"| A2["Near or below the trading-cost threshold -<br/>execution timing, or passive fills<br/>proven on live data"]
     Q3 -->|"single stocks"| A3["Reversal is the default - no documented<br/>momentum edge; use the periodicity<br/>for execution"]
 ```
 
-Four steps apply on every branch. Verify timestamps and session boundaries. Mark results at midquotes. Count every window and threshold you try. Name the flow you are betting on, and have a way to watch it.
+Four steps apply on every branch. Verify timestamps and session boundaries. Mark results at midquotes. Count every tested window and threshold. Identify the flow mechanism and specify a monitoring measure.
 
 ## 9.3 A staged build, with gates
 
-Skipping the early stages is the usual cause of failure. These stages are infrastructure work, not research.
+Skipping the early stages is the usual cause of failure. These stages validate the data and execution infrastructure before signal testing.
 
 | Stage | Work | Gate before moving on |
 |---|---|---|
 | 0. Data and clocks | Bars with verified timestamps; session calendars; midquotes; auction prints kept separate; futures for indices | The synthetic nulls of §7.7 reproduce |
-| 1. Measure the surface | Half-hour periodic autocorrelations for your instruments; the per-day variance-ratio distribution against $\chi^2_1$ | The negative band next to the diagonal appears, and the last-half-hour column is measured, not assumed |
+| 1. Measure the surface | Half-hour periodic autocorrelations for the selected instruments; the per-day variance-ratio distribution against $\chi^2_1$ | The negative band next to the diagonal appears, and the last-half-hour column is measured, not assumed |
 | 2. Replicate the published effect | Rest of day → last half hour with the published window definitions; by sub-period; out-of-sample $R^2$ | Sign and rough size replicate in the last ten years, not only over the full sample |
 | 3. Condition | Volatility terciles, dealers' gamma, event days, chosen and written down before looking | The effect is monotone in the conditioning variable |
 | 4. Costs, execution, capacity | Fills at 3:30 p.m. plus latency; market-on-close exits; costs at twice the estimate; the capacity calculation of §6.5 | Positive net Sharpe ratio at twice the costs, at an intended size below half of $Q^\ast$ |
 | 5. Shadow trading | Live signals and simulated fills against real quotes for six to twelve months | Fills and slippage match the model. This stage validates operations, not the effect. A sample of 250 days cannot confirm an $R^2$ of 2% |
 | 6. Small live, monitored | Real size. Track the flow alongside the P&L: leveraged-ETF assets, dealers' gamma and the closing auction's share | A kill rule written before launch, tied to both the P&L and the flow |
 
-## 9.4 Ten things I would tell someone starting today
+## 9.4 Recommendations for a first implementation {#ten-things-i-would-tell-someone-starting-today}
 
-1. **Start from the flow, not the chart.** Name the participant who must trade, when, in which direction, and why, before testing anything.
+1. **Specify the flow mechanism before testing.** Name the participant who must trade, when, in which direction, and why, before testing anything.
 2. **Assume reversal until shown otherwise.** It is the default at every short intraday lag.
-3. **For alpha, trade index futures or ETFs or nothing.** Everything else is behind the cost wall.
-4. **Use the rest of the day, not the first half hour.** The rest of the day is the better predictor. It also survives out of sample.
-5. **Condition on the day, and put a dead band on the signal.** The effect appears on volatile days. The dead band covers the cost of the round trip.
-6. **Treat the day as the unit of evidence, and the crisis days as the sample.** Show every result with the most volatile days removed.
-7. **Count your windows.** Researchers can choose the day's windows in millions of ways, and each choice is a trial.
-8. **Mark to midquotes, use futures for the index, and verify every timestamp.** The artefacts of §3.6 are larger than the effects of §4.
-9. **Expect small and decaying.** The strategy earns a few million dollars a year at best, and the effect shrinks as the flows change. If you run a slower book, the biggest win is better execution.
+3. For alpha, trade index futures or ETFs or nothing. Everything else is behind the trading-cost threshold.
+4. Use the rest-of-day predictor as the baseline. The rest of the day is the better predictor. It also holds out of sample.
+5. Condition on the day, and put a dead band on the signal. The effect appears on volatile days. The dead band covers the cost of the round trip.
+6. Treat the day as the unit of evidence, and the crisis days as the sample. Show every result with the most volatile days removed.
+7. **Count tested windows.** Researchers can choose the day's windows in millions of ways, and each choice is a trial.
+8. Mark to midquotes, use futures for the index, and verify every timestamp. The artefacts of §3.6 are larger than the effects of §4.
+9. Allow for limited capacity and declining returns. The strategy earns a few million dollars a year at best, and the effect shrinks as the flows change. A slower portfolio can use these patterns to improve execution timing.
 10. **Watch the flow composition.** When leveraged-ETF assets, dealers' gamma or the closing auction change, the effect changes. Flow measures show the change before the backtest does.
 
-## 9.5 What is known, what is not, and what I would bet on
+## 9.5 Evidence, uncertainties and working hypotheses {#what-is-known-what-is-not-and-what-i-would-bet-on}
 
-**Known.** Prices in liquid markets absorb public information within seconds to minutes. Reversal dominates individual securities at intraday lags under an hour. In index futures, the day's move before the last half hour has predicted the last half hour for decades, across four asset classes. Partial reversal follows. In US stocks, the main document's momentum profits have accrued overnight. Generic technical rules on intraday bars do not survive costs and corrections for data snooping. Most people who day trade lose money.
+**Known.** Prices in liquid markets absorb public information within seconds to minutes. Reversal dominates individual securities at intraday lags under an hour. In index futures, the day's move before the last half hour has predicted the last half hour for decades, across four asset classes. Partial reversal follows. In US stocks, the main document's momentum profits have accrued overnight. Generic technical rules on intraday bars do not remain profitable after costs and corrections for data snooping. Most people who day trade lose money.
 
-**Not known.** The evidence does not say how much of the last-half-hour effect comes from hedging, how much from leveraged-ETF rebalancing, how much from scheduled rebalancing, and how much from late-informed trading. It does not say whether daily S&P 500 option expiries have strengthened the effect or spread it over the rest of the day. The evidence on zero-day options' effect on volatility is mixed (section 7.9 of [Dealer Hedging](dealer_hedging.html#zero-days-to-expiry-options)). It does not say whether the rest-of-day effect has survived the market structure after 2020. I found no published out-of-sample test of that period. It does not say whether the practitioner breakout systems replicate in independent hands. It does not say what causes the day–night split.
+**Not known.** The evidence does not say how much of the last-half-hour effect comes from hedging, how much from leveraged-ETF rebalancing, how much from scheduled rebalancing, and how much from late-informed trading. It does not say whether daily S&P 500 option expiries have strengthened the effect or spread it over the rest of the day. The evidence on zero-day options' effect on volatility is mixed (section 7.9 of [Dealer Hedging](dealer_hedging.html#zero-days-to-expiry-options)). It does not say whether the rest-of-day effect persists under the market structure after 2020. This review identified no published out-of-sample test of that period. It does not say whether the practitioner breakout systems replicate in independent hands. It does not say what causes the day–night split.
 
-**What I would bet on.** The rest-of-day effect in equity index futures survives in a weaker, more conditional form. It is strongest on volatile days when dealers are short gamma. The first-half-hour version will not replicate at its published size. The practitioner systems' headline numbers will not replicate at their published sizes either. For most readers of the main document, the lasting value of intraday momentum is a better understanding of when to trade. It is not a strategy.
+**Working hypotheses (the author’s assessment).** The rest-of-day effect in equity index futures persists in a weaker, more conditional form. It is strongest on volatile days when dealers are short gamma. The first-half-hour version will not replicate at its published size. The practitioner systems' headline numbers will not replicate at their published sizes either. For most readers of the main document, the lasting value of intraday momentum is a better understanding of when to trade. It is not a strategy.
 
-The main document's decision tree ends its intraday branch with a warning that, at that horizon, "this is order-flow prediction, not momentum". This chapter finds the warning right at the scale of seconds. There, traders predict the flow from the order book. At the scale of the session, the warning needs a refinement. Traders can predict a narrow slice of the flow from the price itself, because some participants must trade as functions of the price. That slice is momentum in form and flow in substance. Momentum over months is incomplete adjustment to information. Momentum within a day is incomplete adjustment to obligation.
+The main document's decision tree ends its intraday branch with a warning that, at that horizon, "this is order-flow prediction, not momentum". This chapter finds the warning right at the scale of seconds. There, traders predict the flow from the order book. At the scale of the session, the warning needs a refinement. Traders can predict a narrow slice of the flow from the price itself, because some participants must trade as functions of the price. The resulting price-based predictability can reflect delayed execution of price-contingent orders. This mechanism differs from gradual adjustment to information over longer horizons.
 
 ---
 
 # 10. References {#10-references}
 
-Links go to a free copy where one exists, with the publisher's DOI where useful. Free copies include author pages, SSRN, NBER, arXiv, and central-bank and university repositories. Entries marked *paywalled* have no free copy that I could find. The main document's bibliography already covers Jegadeesh & Titman, Moskowitz, Ooi & Pedersen, the deflated Sharpe ratio and the Reality Check. This chapter does not repeat them unless it relies on them.
+Links go to a free copy where one exists, with the publisher's DOI where useful. Free copies include author pages, SSRN, NBER, arXiv, and central-bank and university repositories. Entries marked *paywalled* have no free copy identified in this review. The main document's bibliography already covers Jegadeesh & Titman, Moskowitz, Ooi & Pedersen, the deflated Sharpe ratio and the Reality Check. This chapter does not repeat them unless it relies on them.
 
 ## 10.1 Intraday patterns, clocks and measurement
 
@@ -1299,13 +1297,13 @@ Links go to a free copy where one exists, with the publisher's DOI where useful.
 - **Patell, J. M. & Wolfson, M. A. (1984).** ["The Intraday Speed of Adjustment of Stock Prices to Earnings and Dividend Announcements."](https://doi.org/10.1016/0304-405X(84)90024-2) *Journal of Financial Economics* 13(2), 223–252. *Paywalled.* — Trading-rule returns gone within five to ten minutes, even in 1979–1981 (§2.1).
 - **Busse, J. A. & Green, T. C. (2002).** ["Market Efficiency in Real Time."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=270958) *Journal of Financial Economics* 65(3), 415–437. [[DOI]](https://doi.org/10.1016/S0304-405X(02)00148-4) — Prices absorb CNBC reports within a minute for positive reports and fifteen minutes for negative reports (§2.1).
 - **Andersen, T. G., Bollerslev, T., Diebold, F. X. & Vega, C. (2003).** ["Micro Effects of Macro Announcements: Real-Time Price Discovery in Foreign Exchange."](https://www.nber.org/papers/w8959) *American Economic Review* 93(1), 38–62. [[DOI]](https://doi.org/10.1257/000282803321455151) — Announcement surprises produce jumps in exchange rates. Bad news moves prices more (§2.1).
-- **Chordia, T., Roll, R. & Subrahmanyam, A. (2005).** ["Evidence on the Speed of Convergence to Market Efficiency."](https://www.anderson.ucla.edu/documents/areas/fac/finance/17-01.pdf) *Journal of Financial Economics* 76(2), 271–292. [[DOI]](https://doi.org/10.1016/j.jfineco.2004.06.004) — Past returns predict nothing at five minutes. Order imbalances did, for a shrinking window (§1.1, §2.4). It is one of the most important papers for this chapter.
+- **Chordia, T., Roll, R. & Subrahmanyam, A. (2005).** ["Evidence on the Speed of Convergence to Market Efficiency."](https://www.anderson.ucla.edu/documents/areas/fac/finance/17-01.pdf) *Journal of Financial Economics* 76(2), 271–292. [[DOI]](https://doi.org/10.1016/j.jfineco.2004.06.004) — Past returns predict nothing at five minutes. Order imbalances did, for a shrinking window (§1.1, §2.4). It provides evidence on the rate of price adjustment.
 - **Chordia, T., Green, T. C. & Kottimukkalur, B. (2018).** ["Rent Seeking by Low-Latency Traders: Evidence from Trading on Macroeconomic Announcements."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3062161) *Review of Financial Studies* 31(12), 4650–4687. [[DOI]](https://doi.org/10.1093/rfs/hhy025) — SPY and ES respond within five milliseconds. Profits per event are small (§2.1, §6.7).
 
 ## 10.3 Market intraday momentum
 
 - **Gao, L., Han, Y., Li, S. Z. & Zhou, G. (2018).** ["Market Intraday Momentum."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2440866) *Journal of Financial Economics* 129(2), 394–414. [[DOI]](https://doi.org/10.1016/j.jfineco.2018.05.009) — The first half hour predicts the last in SPY, 1993–2013. This paper started the modern literature (§4.1). The chapter quotes figures from the working-paper version.
-- **Baltussen, G., Da, Z., Lammers, S. & Martens, M. (2021).** ["Hedging Demand and Market Intraday Momentum."](https://www3.nd.edu/~zda/intramom.pdf) *Journal of Financial Economics* 142(1), 377–403. [[DOI]](https://doi.org/10.1016/j.jfineco.2021.04.029) — The rest of the day predicts the last half hour in 60+ futures, 1974–2020. The authors link the effect to hedging. It is the best-documented effect (§4.2). If you read one paper from this list, read this one.
+- **Baltussen, G., Da, Z., Lammers, S. & Martens, M. (2021).** ["Hedging Demand and Market Intraday Momentum."](https://www3.nd.edu/~zda/intramom.pdf) *Journal of Financial Economics* 142(1), 377–403. [[DOI]](https://doi.org/10.1016/j.jfineco.2021.04.029) — The rest of the day predicts the last half hour in 60+ futures, 1974–2020. The authors link the effect to hedging. It is the best-documented effect (§4.2). This study provides the chapter’s baseline replication target.
 - **Li, Z., Sakkas, A. & Urquhart, A. (2022).** ["Intraday Time Series Momentum: Global Evidence and Links to Market Characteristics."](https://centaur.reading.ac.uk/95566/1/Accepted-Version.pdf) *Journal of Financial Markets* 57, 100619. [[DOI]](https://doi.org/10.1016/j.finmar.2021.100619) — Sixteen developed markets. The evidence is strong in sample and thinner out of sample than the paper's summary suggests (§4.1).
 - **Rosa, C. (2022).** ["Understanding Intraday Momentum Strategies."](https://doi.org/10.1002/fut.22375) *Journal of Futures Markets* 42(12), 2218–2234. *Paywalled.* — The critique is that out-of-sample predictability disappears. Thresholds help (§4.1, §5.4).
 - **Elaut, G., Frömmel, M. & Lampaert, K. (2018).** ["Intraday Momentum in FX Markets: Disentangling Informed Trading from Liquidity Provision."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2694985) *Journal of Financial Markets* 37, 35–51. [[DOI]](https://doi.org/10.1016/j.finmar.2016.09.002) — Rouble–dollar intraday momentum, attributed to liquidity providers' aversion to overnight positions (§4.1).
@@ -1366,14 +1364,14 @@ Links go to a free copy where one exists, with the publisher's DOI where useful.
 ## 10.7 Technical rules and practitioner systems
 
 - **Neely, C. J. & Weller, P. A. (2003).** ["Intraday Technical Trading in the Foreign Exchange Market."](https://wrap.warwick.ac.uk/id/eprint/1846/1/WRAP_Neely_fwp99-02.pdf) *Journal of International Money and Finance* 22(2), 223–237. [[DOI]](https://doi.org/10.1016/S0261-5606(02)00101-8) — No excess returns under realistic costs and trading hours (§4.7).
-- **Marshall, B. R., Cahan, R. H. & Cahan, J. M. (2008).** ["Does Intraday Technical Analysis in the U.S. Equity Market Have Value?"](https://doi.org/10.1016/j.jempfin.2006.05.003) *Journal of Empirical Finance* 15(2), 199–210. *Paywalled.* — 7,846 rules on five-minute data. None survive data-snooping corrections (§4.7).
+- **Marshall, B. R., Cahan, R. H. & Cahan, J. M. (2008).** ["Does Intraday Technical Analysis in the U.S. Equity Market Have Value?"](https://doi.org/10.1016/j.jempfin.2006.05.003) *Journal of Empirical Finance* 15(2), 199–210. *Paywalled.* — 7,846 rules on five-minute data. None remain significant after data-snooping corrections (§4.7).
 - **Schulmeister, S. (2009).** ["Profitability of Technical Stock Trading: Has It Moved from Daily to Intraday Data?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1714981) *Review of Financial Economics* 18(4), 190–201. [[DOI]](https://doi.org/10.1016/j.rfe.2008.10.001) — Gross profits on thirty-minute S&P 500 data after daily profits vanished (§4.7).
 - **Neely, C. J. & Weller, P. A. (2012).** ["Technical Analysis in the Foreign Exchange Market."](https://files.stlouisfed.org/files/htdocs/wp/2011/2011-001.pdf) In *Handbook of Exchange Rates*, Wiley, 343–373. [[DOI]](https://doi.org/10.1002/9781118445785.ch12) — A survey, including the decay of intraday rules (§4.7).
 - **Crabel, T. (1990).** *Day Trading with Short Term Price Patterns and Opening Range Breakout.* Traders Press. — The practitioner source of the opening-range breakout. Out of print, with no stable link.
 - **Holmberg, U., Lönnbark, C. & Lundström, C. (2013).** ["Assessing the Profitability of Intraday Opening Range Breakout Strategies."](http://www.econ.umu.se/ueslpnr/ues845.pdf) *Finance Research Letters* 10(1), 27–33. [[DOI]](https://doi.org/10.1016/j.frl.2012.09.001) — An ORB test on crude oil futures from daily data (§4.8, §7.3).
 - **Zarattini, C. & Aziz, A. (2023).** ["Can Day Trading Really Be Profitable? Evidence of Sustainable Long-term Profits from Opening Range Breakout (ORB) Day Trading Strategy vs. Benchmark in the US Stock Market."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4416622) Working paper, SSRN 4416622. — Five-minute ORB on QQQ. The authors are interested parties (§4.8).
-- **Zarattini, C., Barbon, A. & Aziz, A. (2024a).** ["A Profitable Day Trading Strategy for the U.S. Equity Market."](https://alexandria.unisg.ch/bitstreams/3c2989c4-688d-4d78-8a71-f02690990d51/download) Swiss Finance Institute Research Paper 24-98. — ORB on stocks in play. The authors are interested parties (§4.8).
-- **Zarattini, C., Aziz, A. & Barbon, A. (2024b).** ["Beat the Market: An Effective Intraday Momentum Strategy for S&P500 ETF (SPY)."](https://alexandria.unisg.ch/bitstreams/a99aba00-f967-49b3-aceb-f544dc386e0b/download) Swiss Finance Institute Research Paper 24-97. — The noise area. The authors are interested parties (§4.8).
+- Zarattini, C., Barbon, A. & Aziz, A. (2024a). ["A Profitable Day Trading Strategy for the U.S. Equity Market."](https://alexandria.unisg.ch/bitstreams/3c2989c4-688d-4d78-8a71-f02690990d51/download) Swiss Finance Institute Research Paper 24-98. — ORB on stocks in play. The authors are interested parties (§4.8).
+- Zarattini, C., Aziz, A. & Barbon, A. (2024b). ["Beat the Market: An Effective Intraday Momentum Strategy for S&P500 ETF (SPY)."](https://alexandria.unisg.ch/bitstreams/a99aba00-f967-49b3-aceb-f544dc386e0b/download) Swiss Finance Institute Research Paper 24-97. — The noise area. The authors are interested parties (§4.8).
 - **Maróy, Á. (2025).** ["Improvements to Intraday Momentum Strategies Using Parameter Optimization and Different Exit Strategies."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5095349) Working paper, SSRN 5095349. — A follow-up that optimises the noise-area rule. It illustrates how fast the trial count grows (§4.8).
 
 ## 10.8 Who makes money trading within the day
@@ -1411,7 +1409,7 @@ The main document's section 7 and its bibliography cover the other methods: the 
 - **Hamilton, J. D. (1989).** ["A New Approach to the Economic Analysis of Nonstationary Time Series and the Business Cycle."](https://doi.org/10.2307/1912559) *Econometrica* 57(2), 357–384. *Paywalled.* — The Markov-switching filter (A.24).
 - **López de Prado, M. (2018).** [*Advances in Financial Machine Learning.*](https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086) Wiley. — Purged and embargoed cross-validation (A.25).
 
-## 10.12 If you only read seven things
+## 10.12 Selected references {#if-you-only-read-seven-things}
 
 1. **[Baltussen, Da, Lammers & Martens (2021)](https://www3.nd.edu/~zda/intramom.pdf){target="_blank"}** — the best-documented intraday momentum effect, its mechanism and its reversal.
 2. **[Chordia, Roll & Subrahmanyam (2005)](https://www.anderson.ucla.edu/documents/areas/fac/finance/17-01.pdf){target="_blank"}** — why price is efficient at five minutes while flow is not.
@@ -1419,7 +1417,7 @@ The main document's section 7 and its bibliography cover the other methods: the 
 4. **[Lou, Polk & Skouras (2019)](https://www.sciencedirect.com/science/article/pii/S0304405X19300650){target="_blank"}** — where the main document's momentum is earned.
 5. **[Heston, Korajczyk & Sadka (2010)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1192643){target="_blank"}** — the intraday cross-section: reversal within the day, periodicity across days.
 6. **[Osler (2005)](https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr150.pdf){target="_blank"}** — stop cascades: the microstructure of breakouts.
-7. **[Barber, Lee, Liu & Odean (2014)](https://faculty.haas.berkeley.edu/odean/papers/day%20traders/The%20Cross-Section%20of%20Speculator%20Skill.pdf){target="_blank"}** and **[Chague, De-Losso & Giovannetti (2019)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3423101){target="_blank"}** — the base rates, before you start.
+7. **[Barber, Lee, Liu & Odean (2014)](https://faculty.haas.berkeley.edu/odean/papers/day%20traders/The%20Cross-Section%20of%20Speculator%20Skill.pdf){target="_blank"}** and **[Chague, De-Losso & Giovannetti (2019)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3423101){target="_blank"}** — the base rates, before implementation.
 
 ---
 
@@ -1427,7 +1425,7 @@ The main document's section 7 and its bibliography cover the other methods: the 
 
 This appendix explains the concepts that the main text uses without explanation. The intended reader is comfortable with mathematics and has read the main document. This reader has not necessarily seen market microstructure or forecast-evaluation econometrics. The reader may meet "market-on-close order" in §6.4 or "Clark–West test" in §4.1. The reader then wants the idea and the precise definition, not a citation, and wants to get them without leaving the document.
 
-Entries follow **dependency** order, not alphabetical order: a later entry uses an earlier one. The entries fall into four parts: the mechanics of trading, the participants whose flows the chapter studies, the measurement problems of intraday data, and the statistics of prediction. Cross-references between entries look like "(A.3)". References back to the main text look like "§x.y", as everywhere else. Each entry gives the idea in words first, then the formal definition, then why it appears here, then where to go deeper. The main document already explains the variance ratio, volatility normalisation and the deflated Sharpe ratio. Those concepts get a short entry that points to it.
+Entries follow dependency order: a later entry uses an earlier one. The entries fall into four parts: the mechanics of trading, the participants whose flows the chapter studies, the measurement problems of intraday data, and the statistics of prediction. Cross-references between entries look like "(A.3)". References back to the main text look like "§x.y", as everywhere else. Each entry gives the idea in words first, then the formal definition, then why it appears here, then where to go deeper. The main document already explains the variance ratio, volatility normalisation and the deflated Sharpe ratio. Those concepts get a short entry that points to it.
 
 **Index.** The table shows where each concept is first used:
 
@@ -1450,15 +1448,15 @@ Entries follow **dependency** order, not alphabetical order: a later entry uses 
 
 ---
 
-**Part I — The mechanics of trading.** The chapter's mechanism is flow. Understanding flow requires three pieces of market mechanics. The first is an order book that quotes two prices. The second is auctions that set the open and the close. The third is a price that moves when someone demands immediate trading.
+Part I — The mechanics of trading. The chapter's mechanism is flow. Understanding flow requires three pieces of market mechanics. The first is an order book that quotes two prices. The second is auctions that set the open and the close. The third is a price that moves when someone demands immediate trading.
 
 ## A.1 The order book, the spread and the midquote {#a1}
 
-**The idea.** Most modern markets are continuous auctions that run through an *order book*. The order book is a list of standing offers to buy (bids) and to sell (asks, or offers) at each price. Markets quote two prices, not one. The first is the best price at which you can sell immediately. The second is the best price at which you can buy immediately. The gap between them is the cost of trading immediately.
+**The idea.** Most modern markets are continuous auctions that run through an *order book*. The order book is a list of standing offers to buy (bids) and to sell (asks, or offers) at each price. Markets quote a best bid for immediate sales and a best ask for immediate purchases. The gap between them is the cost of trading immediately.
 
 **Formally.** With best bid $b_t$ and best ask $a_t$, the **quoted spread** is $a_t - b_t$. Analysts usually express it relative to the **midquote** $m_t = (a_t + b_t)/2$. A trade at price $p$ has **effective spread** $2\,|p - m_t|$. This is twice the distance from the midquote at the moment of the trade. It captures price improvement and trades that walk the book. The **tick size** is the minimum price increment. It is one cent for US stocks above a dollar and a quarter of an index point for S&P 500 futures. A spread can never be narrower than one tick. A *round trip* buys at the ask and sells at the bid. It pays one full spread in total, half on each leg.
 
-**Why it appears here.** §6.2 states the cost wall in spreads and ticks. The analyses of §3.6 and §7.4 depend on the difference between transaction prices and midquotes.
+**Why it appears here.** §6.2 states the trading-cost threshold in spreads and ticks. The analyses of §3.6 and §7.4 depend on the difference between transaction prices and midquotes.
 
 **Deeper.** [Harris (2003)](https://global.oup.com/academic/product/trading-and-exchanges-9780195144703){target="_blank"}, *Trading and Exchanges*, parts I–II; Appendix A.8 of the [main document](momentum_deep_dive.html#a.8-market-microstructure-and-trading-costs).
 
@@ -1494,7 +1492,7 @@ Entries follow **dependency** order, not alphabetical order: a later entry uses 
 
 ## A.5 Price impact, Kyle's lambda and the square-root law {#a5}
 
-**The idea.** **Price impact** is how much the price moves per unit of flow. Prices move *because* people trade, not only while they trade. A market maker cannot tell informed from uninformed flow, so the market maker must move the price in the direction of net demand. Demand is evidence about value. Two regularities matter here. For the *net* imbalance of many traders over a window, impact is close to proportional to the imbalance when the imbalance is small. A *single* large order split into many pieces is a **metaorder**. Its impact grows only with the square root of its size.
+**The idea.** **Price impact** is how much the price moves per unit of flow. Trades can move prices by consuming liquidity and conveying information. A market maker cannot tell informed from uninformed flow, so the market maker must move the price in the direction of net demand. Demand is evidence about value. Two regularities matter here. For the *net* imbalance of many traders over a window, impact is close to proportional to the imbalance when the imbalance is small. A *single* large order split into many pieces is a **metaorder**. Its impact grows only with the square root of its size.
 
 **Formally.** In [Kyle (1985)](https://doi.org/10.2307/1913210){target="_blank"}, the price change is linear in net order flow, $\Delta p = \lambda Q$. Here $\lambda$ measures illiquidity. Empirically, a metaorder of $Q$ dollars in a market trading $V$ dollars a day with daily volatility $\sigma_D$ moves the price by about
 
@@ -1656,7 +1654,7 @@ The autocorrelation grows in magnitude as bars shrink, because $\sigma_b^2$ shri
 
 ---
 
-**Part IV — The statistics of prediction.** The evidence of §4 is a set of predictive regressions, tested in and out of sample, often pooled across markets. This part explains the methods well enough for a reader to read those papers critically.
+Part IV — The statistics of prediction. The evidence of §4 is a set of predictive regressions, tested in and out of sample, often pooled across markets. This part explains the methods well enough for a reader to read those papers critically.
 
 ## A.19 Predictive regressions and the out-of-sample $R^2$ {#a19}
 
@@ -1676,7 +1674,7 @@ It is positive when the predictive forecasts beat the historical mean and negati
 
 ## A.20 Tests for nested forecasts {#a20}
 
-**The idea.** Comparing a model with a predictor against a model without it compares *nested* models, and the comparison is biased against the predictor. Even when the predictor genuinely helps, estimating its coefficient adds noise to the forecasts. This noise can make the bigger model's squared errors larger. Two tests correct for this bias. They explain how a paper can report both a negative out-of-sample $R^2$ and significant out-of-sample predictability.
+**The idea.** Comparing a model with a predictor against a model without it compares *nested* models, and the comparison is biased against the predictor. Even when the predictor helps, estimating its coefficient adds noise to the forecasts. This noise can make the bigger model's squared errors larger. Two tests correct for this bias. They explain how a paper can report both a negative out-of-sample $R^2$ and significant out-of-sample predictability.
 
 **Formally.** Let $e_{0,d}$ be the error of the historical-mean forecast, $e_{1,d}$ the error of the predictive forecast, and $\hat r_{0,d}, \hat r_{1,d}$ the two forecasts. The [Clark & West (2007)](https://www.nber.org/papers/t0326){target="_blank"} statistic averages
 
@@ -1706,7 +1704,7 @@ and tests whether its mean is positive with a one-sided $t$-test. The subtracted
 
 **Formally.** Take a jointly normal forecast and outcome with correlation $\mathrm{IC}$. The hit rate is $\tfrac12 + \arcsin(\mathrm{IC})/\pi$, the arcsine identity. A sign strategy earns $\mathrm{IC}\,\sigma_h\sqrt{2/\pi}$ per trade (§6.2). The **fundamental law of active management** ([Grinold, 1989](https://doi.org/10.3905/jpm.1989.409211){target="_blank"}) gives an information ratio of about $\mathrm{IC}\sqrt{\mathrm{BR}}$ for $\mathrm{BR}$ independent bets a year. The law is the arithmetic of adding bets. A set of $\mathrm{BR}$ bets, each with expected return proportional to $\mathrm{IC}$ and the same standard deviation, has a total expected return proportional to $\mathrm{BR}\cdot\mathrm{IC}$. If the bets are independent, their total standard deviation is proportional to $\sqrt{\mathrm{BR}}$. The ratio is $\mathrm{IC}\sqrt{\mathrm{BR}}$. The law therefore assumes independent bets and a constant IC. §6.3 shows both assumptions failing inside the day. For a univariate regression, $R^2 = \mathrm{IC}^2$.
 
-**Why it appears here.** §5.10 covers calibration, §6.2 the cost wall and §6.3 breadth.
+**Why it appears here.** §5.10 covers calibration, §6.2 the trading-cost threshold and §6.3 breadth.
 
 **Deeper.** Sections 7.3.1 and 7.3.4 and Appendix A.3 of the [main document](momentum_deep_dive.html#information-coefficient).
 

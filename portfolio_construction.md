@@ -1,6 +1,6 @@
 ---
 pagetitle: "Portfolio Construction and the Covariance Matrix"
-description: "Why mean-variance optimisation destroys itself when fed sample estimates, and what shrinkage, constraints and transaction costs are secretly doing about it."
+description: "How estimation error affects portfolio weights, and how covariance shrinkage, constraints and transaction costs regularise the solution."
 keywords: ["portfolio construction", "covariance matrix", "mean-variance optimisation", "shrinkage", "risk parity"]
 author: "Robert Mahfoud"
 lang: en
@@ -8,7 +8,7 @@ lang: en
 
 # Portfolio Construction and the Covariance Matrix
 
-### Why the optimiser is not the problem, and the matrix is
+### Estimation error, covariance models, constraints, and implementation
 
 ---
 
@@ -22,13 +22,13 @@ lang: en
 \begin{chapterabstract}
 ```
 
-The formula for the optimal portfolio has been known since 1952. The difficulty is in its inputs. The optimiser treats every estimate as exact, and estimates of expected returns and covariances are much noisier than they appear. This chapter explains the damage and the methods that limit it.
+Mean-variance portfolio weights depend on estimates of expected returns and covariances. Errors in those inputs can produce concentrated positions and understated risk. Shrinkage, constraints and trading-cost penalties reduce sensitivity to estimation error, although their combined effect also needs assessment.
 
-Mean-variance optimisation inverts the covariance matrix. Its largest positions are bets between assets it estimates to be nearly identical, which is where the data are weakest. Better optimisation of noisy inputs therefore gives worse portfolios. In one simulation with a correct model and a finite sample, the optimiser reported a Sharpe ratio of 5.3 against an attainable 0.43. The ratio of assets to observations measures the damage. Realised risk exceeds predicted risk by a factor of one over one minus that ratio. Doubling the universe does as much harm as halving the history. Expected returns are the most dangerous input. Their errors cost about 11 times as much as volatility errors and 22 times as much as correlation errors. Without a real return forecast, the best choice is to leave expected returns out. Studies find that equal weighting beats optimisation. This is evidence against sample means, not against optimisation.
+An unconstrained optimiser multiplies expected returns by the inverse covariance matrix. It therefore gives high sensitivity to directions with small estimated variance. In the chapter's finite-sample simulation, the estimated Sharpe ratio was 5.3 against an attainable 0.43. Under the stated sample-covariance assumptions, the asymptotic ratio of realised to predicted volatility is one divided by one minus the asset-to-observation ratio. Increasing the number of assets or shortening the history increases this distortion. Expected-return errors had the largest effect in the cited sensitivity study: at its specified risk tolerance, their cost was about 11 times that of variance errors and 22 times that of covariance errors.
 
-Minimum variance, maximum diversification, inverse volatility, risk parity and equal weighting are one formula. They differ in the proxy they use for expected return and in the structure they impose on the covariance matrix. Equal weighting makes the strongest assumptions of all of them. A no-short constraint is equivalent to shrinking the covariance matrix. A turnover penalty is also a form of shrinkage, toward the current portfolio. Shrinkage, no-shorting, position caps and a turnover penalty applied together can reproduce equal weighting without anyone intending it, so measure the distance to it. With proportional costs, rebalance to the edge of a no-trade band whose width grows with the cube root of the cost.
+Several allocation methods fit a common mean-variance formulation after specifying return proxies and covariance structure. Minimum variance, maximum diversification, inverse volatility and equal weighting impose different assumptions within that formulation. Risk parity also admits a related representation. Under the conditions derived in the chapter, no-short constraints correspond to an adjusted covariance matrix, and a quadratic turnover penalty shrinks weights toward existing holdings. Applying several regularisers together can produce weights close to equal weighting. Their combined effect should therefore be measured.
 
-Several small errors have large effects. Stale prices make illiquid assets look like diversifiers, and the optimiser then overweights the positions that are hardest to exit. The standard exponentially weighted estimate has an effective sample size of about 32 observations, which makes it unreliable above about 30 assets. Estimate volatilities with short windows and correlations with long ones. The chapter recommends three practices. First, leave out expected returns unless a real forecast exists. Second, shrink the covariance matrix, and prefer too much shrinkage to too little. Third, track realised over predicted volatility out of sample.
+Risk estimates also depend on data handling and estimation windows. Stale prices can understate covariance and encourage allocations to illiquid assets. Exponential weighting with a decay factor of 0.94 has an effective sample size of about 32 observations. The chapter recommends estimating volatility over shorter windows than correlation, shrinking covariance estimates, and evaluating realised relative to predicted volatility out of sample. Expected returns should enter the optimiser only when a forecast has evidence beyond its estimation sample. Otherwise, methods based on risk estimates provide alternatives whose assumptions can be tested separately.
 
 ```{=latex}
 \end{chapterabstract}
@@ -40,17 +40,17 @@ Several small errors have large effects. Stale prices make illiquid assets look 
 
 ---
 
-**What this is.** Portfolio construction is the step between having views and having positions. Investors have lost more real money at this step, to a correct-looking calculation, than anywhere else in quantitative finance. The reason is that the calculation is trivial and the inputs are not trivial. This chapter builds the subject from first principles. It covers four topics. The first is what the optimal portfolio *is*. The second is why feeding it sample estimates makes it fail. The third is what the covariance matrix does in that formula. The fourth is the set of remedies in common use, in enough detail to implement one.
+**What this is.** Portfolio construction is the step between having views and having positions. Errors in expected returns and covariances can produce concentrated positions and understated risk. This chapter builds the subject from first principles. It covers four topics. The first is what the optimal portfolio *is*. The second is why feeding it sample estimates makes it fail. The third is what the covariance matrix does in that formula. The fourth is the set of remedies in common use, in enough detail to implement one.
 
 **How to read this chapter.** Sections 1–2 are the conceptual core. §2 is the one section every reader should read, because it gives the mechanism behind every other section. §3 is history and §4 is the bibliography. §5 is the theory. It covers the closed forms, the regression identity that explains the whole failure, and the random-matrix results that quantify it. §6 and §7 are the two surveys. §6 covers ways to estimate a covariance matrix. §7 covers ways to turn one into weights. §8 shows that most of §6 and §7 is one method with five adjustable choices. Sections 9–11 cover engineering: implementation, costs and evaluation. §12 is the synthesis.
 
 Different readers can start in different places.
 
-- Readers who want only the most important idea should read §2.3, §5.4 and §8.2.
+- Readers focusing on estimation error should read §2.3, §5.4 and §8.2.
 - Readers implementing a system should read §9 and §10, and treat the rest as reference.
 - Readers who already know mean-variance theory and want the part that textbooks omit should start at §5.4.
 
-**Objectives.** After this chapter, you should be able to:
+**Objectives.** After this chapter, the reader should be able to:
 
 - state the master form $w^\star = \gamma^{-1}\Sigma^{-1}\mu$, and place any named allocation rule in it as a choice of return view, regulariser, constraints and leverage.
 - use the eigen-portfolio decomposition and the regression identity to explain why inverting a sample covariance matrix puts the largest bets in the least reliable directions.
@@ -67,7 +67,7 @@ Different readers can start in different places.
 
 - **[Fact]** — replicated across independent datasets or implementations, with broad agreement.
 - **[Contested]** — documented, but with live disagreement about magnitude, robustness, or cause.
-- **[Hypothesis]** — a proposed mechanism, not decisively tested.
+- **[Hypothesis]** — a proposed mechanism that still needs decisive testing.
 - **[Practice]** — practitioner convention, and the evidence may be private or absent. A [Practice] tag does not say that anyone has refuted the claim.
 
 Tags appear only where the status changes what a reader should do. A tag governs the sentence or clause it opens. Untagged sentences are definitions, derivations or arithmetic: true by construction rather than by evidence.
@@ -87,7 +87,7 @@ Tags appear only where the status changes what a reader should do. A tag governs
 | $\mu$; $\hat\mu$ | Vector of expected excess returns; an estimate of it, or the return view fed to the optimiser | §1.1, §1.2 |
 | $\Sigma$ | **True** covariance matrix of returns, unobservable | §1.2 |
 | $S$ | **Sample** covariance matrix computed from $T$ observations | §2.1 |
-| $\hat\Sigma$ | **Whatever covariance estimator is actually used**: $S$, a shrunk version of it, a factor model or something else | §1.1 |
+| $\hat\Sigma$ | **Whatever covariance estimator is used**: $S$, a shrunk version of it, a factor model or something else | §1.1 |
 | $\gamma$ | Risk aversion, $\gamma > 0$ | §1.3 |
 | $\sigma_i$; $D$ | Volatility of asset $i$; $D = \operatorname{diag}(\sigma_1, \dots, \sigma_N)$ | §5.3 |
 | $C$; $\bar\rho$ | Correlation matrix $C = D^{-1}\Sigma D^{-1}$, so $\Sigma = DCD$; average pairwise correlation | §5.3, §6.4 |
@@ -121,14 +121,14 @@ Several symbols carry a qualification:
 - [Abstract](#abstract)
 
 1. [What portfolio construction is](#1-what-portfolio-construction-is)
-2. [Why the naive answer fails](#2-why-the-naive-answer-fails)
+2. [Estimation error and portfolio risk](#2-why-the-naive-answer-fails)
 3. [How the field evolved](#3-how-the-field-evolved)
 4. [Foundational references](#4-foundational-references)
 5. [The mathematics](#5-the-mathematics)
 6. [Estimating the covariance matrix](#6-estimating-the-covariance-matrix)
 7. [From covariance to weights](#7-from-covariance-to-weights)
 8. [Taxonomy and equivalences](#8-taxonomy-and-equivalences)
-9. [Implementation: what actually matters](#9-implementation-what-actually-matters)
+9. [Implementation and validation](#9-implementation-what-actually-matters)
 10. [Costs, turnover, and rebalancing](#10-costs-turnover-and-rebalancing)
 11. [Evaluation and pitfalls](#11-evaluation-and-pitfalls)
 12. [Synthesis](#12-synthesis)
@@ -137,25 +137,17 @@ Several symbols carry a qualification:
 
 # 1. What portfolio construction is {#1-what-portfolio-construction-is}
 
-## 1.1 The wrong intuition
+## 1.1 Estimation error in portfolio inputs
 
-The usual starting intuition is this:
+Mean-variance optimisation computes weights from expected returns and covariances. In its basic form, it treats the supplied estimates as exact. Errors in those estimates therefore change the positions, sometimes substantially.
 
-> Portfolio optimisation takes the forecasts and finds the best portfolio.
+Suppose the true expected return of asset 17 is 4% and the estimate is 45%. The optimiser assigns a larger weight to that asset because it does not distinguish the estimated return from estimation error. Similarly, estimating a correlation of 0.97 when the true value is 0.90 understates the risk of a long–short position between the assets. The resulting position can exceed the intended risk.
 
-Each word of that sentence is defensible, but the sentence as a whole is badly wrong. The way it is wrong determines what the entire field studies, so the failure needs a precise statement.
+The methods in this chapter address uncertainty in the inputs. Some improve estimation, some impose constraints or regularisation, and others use allocation rules that require fewer estimated parameters. Their performance depends on the sample size, asset universe and trading costs.
 
-An optimiser cannot tell which parts of its input are forecasts and which are errors. It receives a vector $\hat\mu$ and a matrix $\hat\Sigma$, and it treats every entry as exact. Suppose the true expected return of asset 17 is 4% and the estimate says 45%. The optimiser does not hedge that possibility, discount it or flag it. It buys asset 17 heavily, because the input says to. Now suppose a *pair* of assets has a true correlation of 0.90 and the sample says 0.97. The optimiser builds a long-short position between them at significant leverage, because at 0.97 that spread looks nearly riskless.
+## 1.2 Decision rules under parameter uncertainty
 
-The accurate description therefore contradicts the intuition:
-
-> **Optimisation amplifies whatever the forecasts contain, signal and error alike, in proportion to the confidence the inputs imply. It does not extract value from forecasts.**
-
-The field's history (§3) is therefore a history of better inputs, not of better optimisers. Markowitz solved the optimisation itself in 1952, and computationally it is a first-year exercise. Every advance since then has concerned the inputs. Some advances estimate the inputs better. Some impose structure so that analysts estimate less. Others avoid needing the inputs at all.
-
-## 1.2 The right starting point
-
-Portfolio construction is a **decision made under uncertainty about the parameters of the decision problem itself.**
+Portfolio construction is a decision made under uncertainty about the parameters of the decision problem itself.
 
 That framing has three parts. Keeping them separate prevents most of the confusion in the field.
 
@@ -174,7 +166,7 @@ $$
 \quad \text{versus} \quad U(w^\star;\ \mu, \Sigma)
 $$
 
-The expectation runs over samples, and the utility $U$ is always evaluated at the *true* parameters. The first quantity is what an investor actually experiences. The second is what the optimiser reports. §2 measures the gap between them, and it is much larger than most readers expect.
+The expectation runs over samples, and the utility $U$ is always evaluated at the *true* parameters. The first quantity is what an investor experiences. The second is what the optimiser reports. §2 measures the gap between them, and it is much larger than most readers expect.
 
 ## 1.3 The master form
 
@@ -194,9 +186,9 @@ Three properties of this equation matter before anything else.
 
 **The weight is a ratio.** It is expected return *divided by* risk, in a matrix sense. The division can make the weights very large. Every pathology in §2 comes from the inverted $\Sigma$.
 
-**$1/\gamma$ is only a scalar.** It sets leverage and nothing else. The *direction* of the portfolio is $\Sigma^{-1}\mu$ regardless of risk aversion. The direction means the relative weights, which are the interesting part. This is Tobin's separation result. It means the sizing question (section 8.5 of [Trend-Following in Financial Markets](trend_following.html)) and the composition question are genuinely separable. A portfolio can have the right direction and the wrong scale, or the reverse. These are different mistakes with different fixes.
+**$1/\gamma$ is only a scalar.** It sets leverage and nothing else. The *direction* of the portfolio is $\Sigma^{-1}\mu$ regardless of risk aversion. The direction means the relative weights, which are the interesting part. This is Tobin's separation result. It means the sizing question (section 8.5 of [Trend-Following in Financial Markets](trend_following.html)) and the composition question are separable. A portfolio can have the right direction and the wrong scale, or the reverse. These are different mistakes with different fixes.
 
-**Almost every method in the field is this formula with particular choices.** The list includes equal weighting, minimum variance, risk parity, maximum diversification, Black–Litterman and hierarchical risk parity. The survey in §7 works through them. §8 shows that each is $\Sigma^{-1}\mu$ under a specific pair of assumptions about the value of $\mu$ and the regularisation of $\Sigma$. Several of them appear to have abandoned optimisation entirely, but none of them has.
+Almost every method in the field is this formula with particular choices. The list includes equal weighting, minimum variance, risk parity, maximum diversification, Black–Litterman and hierarchical risk parity. The survey in §7 works through them. §8 shows that each is $\Sigma^{-1}\mu$ under a specific pair of assumptions about the value of $\mu$ and the regularisation of $\Sigma$. Several of them appear to have abandoned optimisation entirely, but none of them has.
 
 ## 1.4 The three claims, stated once
 
@@ -257,17 +249,17 @@ The table evaluates these weights at five correlations.
 | 0.95 | 2.27 | −1.27 | 3.5× | |
 | 0.99 | 9.55 | −8.55 | 18.1× | An 18× spread trade on a 1% return difference |
 
-**This small table shows the central result of the chapter.** As the two assets become more alike, the optimiser stops allocating between them and starts arbitraging between them. The leverage it applies grows without bound. The optimiser works as designed. Given *exact* inputs, these really are the optimal weights, and at $\rho = 0.99$ the spread really is nearly riskless.
+The table shows how estimated correlation affects the weights. As the two assets become more alike, the optimiser stops allocating between them and starts arbitraging between them. The leverage it applies grows without bound. The optimiser works as designed. Given *exact* inputs, these are the optimal weights, and at $\rho = 0.99$ the spread is nearly riskless.
 
 The problem is that $\rho = 0.99$ is unknown. Analysts must estimate it. The large-sample standard error of a correlation estimated from $T$ observations is roughly $(1-\rho^2)/\sqrt{T}$. Two years of daily data ($T = 500$) give a standard error of 0.0009. A two-standard-error band around a sample correlation of 0.99 therefore runs from 0.988 to 0.992. The corresponding gross exposures run from 15.3× to 22.0×. In any other context, a band this narrow is negligible. Here the trade at the top end is 44% larger than the trade at the bottom.
 
-The estimate in this example was good. It had four significant figures and a tight confidence interval. It had no misspecification, no outliers and no regime change. The instability comes from the $1/(1-\rho)$ in the denominator. That term is a property of the map from parameters to weights, not of the estimate. **Precision in the input does not imply stability in the output, and the optimiser reports no diagnostic that reveals which case applies.**
+The estimate in this example was good. It had four significant figures and a tight confidence interval. It had no misspecification, no outliers and no regime change. The instability comes from the $1/(1-\rho)$ in the denominator. That term is a property of the map from parameters to weights, not of the estimate. Precision in the input does not imply stability in the output, and the optimiser reports no diagnostic that reveals which case applies.
 
 §2 scales this example from two assets to 500.
 
 > ### §1 Key takeaways
 >
-> 1. An optimiser cannot distinguish a forecast from an error. It amplifies both in proportion to the confidence its inputs imply. Better optimisation of bad inputs makes the result worse, not better.
+> 1. An optimiser cannot distinguish a forecast from an error. It amplifies both in proportion to the confidence its inputs imply. Optimising estimated inputs more precisely does not remove their estimation error.
 > 2. The master form is $w^\star = \gamma^{-1}\Sigma^{-1}\mu$. Every method in the field chooses a return view and a way to regularise the inverse.
 > 3. Composition and leverage separate cleanly. $1/\gamma$ sets the scale, and $\Sigma^{-1}\mu$ sets the direction. Treat them as two problems, because they fail in different ways.
 > 4. The classical question, whether $w^\star$ is optimal, has been settled since 1952. The practical question is how a *decision rule* performs on a finite sample.
@@ -280,21 +272,21 @@ The estimate in this example was good. It had four significant figures and a tig
 \newpage
 ```
 
-# 2. Why the naive answer fails {#2-why-the-naive-answer-fails}
+# 2. Estimation error and portfolio risk {#2-why-the-naive-answer-fails}
 
-This section gives the mechanism behind everything that follows. §2.3 is the most important single part of the chapter.
+This section gives the mechanism behind everything that follows. §2.3 explains how covariance inversion amplifies estimation error.
 
 ## 2.1 The demonstration
 
 The experiment runs under conditions as favourable to the optimiser as possible. It uses 50 assets. A one-factor model, a market factor plus idiosyncratic noise, generates the returns. Betas lie between 0.6 and 1.4, and idiosyncratic volatilities lie between 15% and 35%. Expected returns are 5% per unit of beta plus a small alpha. The sample is two years of daily data, so $T = 500$ and $q = N/T = 0.10$. By industry standards that ratio is comfortable.
 
-**The simulation draws the data from exactly the model the optimiser assumes.** Returns are IID, multivariate normal and stationary. The data have no fat tails, no regime changes, no missing data, no non-synchronous trading and no misspecification of any kind. Any failure is estimation error and nothing else.
+The simulation draws the data from exactly the model the optimiser assumes. Returns are IID, multivariate normal and stationary. The data have no fat tails, no regime changes, no missing data, no non-synchronous trading and no misspecification of any kind. Any failure is estimation error and nothing else.
 
 The experiment computes the sample mean $\hat\mu$ and the sample covariance $S$, then traces out the mean-variance frontier. The figure plots three curves:
 
 - the frontier the optimiser *reports*, using $\hat\mu$ and $S$.
-- the frontier that is genuinely *available*, using $\mu$ and $\Sigma$.
-- what the optimiser's chosen weights *actually deliver*, with the estimated weights evaluated at the true parameters.
+- the frontier that is *available*, using $\mu$ and $\Sigma$.
+- what the optimiser's chosen weights *deliver*, with the estimated weights evaluated at the true parameters.
 
 ```{=latex}
 \newpage
@@ -335,15 +327,15 @@ The table gives the numbers from a simulation run for this chapter.
 | True expected returns, range across assets | 1.9% to 7.8% |
 | *Sample* mean returns, range across assets | **−38.9% to +44.9%** |
 | Estimated frontier at its top end | 14.0% return, 10.9% volatility |
-| What those weights actually deliver | **3.0% return, 12.6% volatility** |
+| What those weights deliver | **3.0% return, 12.6% volatility** |
 
 Three observations follow, in increasing order of importance.
 
-**The reported Sharpe ratio is wrong by a factor of 12.** The optimiser's error is far larger than slight optimism. Its report claims a portfolio 12 times better than the best portfolio in the universe it received. A research process that treats an in-sample optimised Sharpe ratio as evidence does not measure what it intends to measure.
+The reported Sharpe ratio overstates the attainable ratio by a factor of 12. The optimiser's error is far larger than slight optimism. Its report claims a portfolio 12 times better than the best portfolio in the universe it received. A research process that treats an in-sample optimised Sharpe ratio as evidence does not measure what it intends to measure.
 
-**The sample means are an order of magnitude more dispersed than the truth.** The true spread of expected returns is about six percentage points. The sample spread is about 84. Essentially all of the cross-sectional variation in a two-year sample of mean returns is noise. This effect is not specific to small samples. The standard error of an annualised mean equals the annual volatility divided by the square root of the number of *years*. Annual expected returns are a few percent, while annual volatility is 20%. Over two years the standard error is therefore $0.20/\sqrt{2} \approx 14\%$, which is several times the quantity it estimates. [Fact] More data barely improves the ratio, because the standard error of a mean falls as $1/\sqrt{T}$ in *calendar time*, not in sample size. Sampling the same two years more finely does not help at all ([Merton, 1980](https://www.nber.org/papers/w0444)).
+The sample means are an order of magnitude more dispersed than the truth. The true spread of expected returns is about six percentage points. The sample spread is about 84. Essentially all of the cross-sectional variation in a two-year sample of mean returns is noise. This effect is not specific to small samples. The standard error of an annualised mean equals the annual volatility divided by the square root of the number of *years*. Annual expected returns are a few percent, while annual volatility is 20%. Over two years the standard error is therefore $0.20/\sqrt{2} \approx 14\%$, which is several times the quantity it estimates. [Fact] More data barely improves the ratio, because the standard error of a mean falls as $1/\sqrt{T}$ in *calendar time*, not in sample size. Sampling the same two years more finely does not help at all ([Merton, 1980](https://www.nber.org/papers/w0444)).
 
-**The realised frontier is flat.** This finding should change behaviour. Asking the estimated frontier for 4% expected return delivers 2.8%. Asking for 14% delivers 3.0%. The dashed curve's entire ascent looks like the optimiser trading risk for return, and a committee would discuss it. That ascent adds only two-tenths of one percent of return. Otherwise it adds leverage on noise.
+**The realised frontier is flat.** Asking the estimated frontier for 4% expected return delivers 2.8%. Asking for 14% delivers 3.0%. Across that range, realised expected return increases by only two-tenths of a percentage point. Most of the estimated improvement therefore reflects estimation error.
 
 ## 2.2 Error maximisation
 
@@ -351,11 +343,11 @@ Three observations follow, in increasing order of importance.
 
 The optimiser overweights assets with a high estimated return, a low estimated variance and a low estimated correlation with the rest. In a large group of assets, the highest return estimates disproportionately belong to assets whose *errors* were positive. The lowest variance and correlation estimates disproportionately belong to assets whose errors were negative. The optimiser's largest positions therefore concentrate systematically in the assets whose inputs are most overstated. The effect grows with the number of assets the optimiser chooses among.
 
-Writers often describe this failure loosely as "overfitting", which understates it. Overfitting usually means a model with too many parameters fitting the noise in a training set. Here the optimiser has no model and does no fitting. $\Sigma^{-1}\mu$ has no free parameters, and nobody chooses it to fit anything. **The optimiser takes a maximum, and a maximum over noisy inputs is biased upward by construction.** For the same reason, the best of 100 coin-flippers looks skilled. The optimiser selects a *direction in portfolio space*, not a parameter. It has effectively as many directions to choose from as there are assets.
+Writers often describe this failure loosely as "overfitting", which understates it. Overfitting usually means a model with too many parameters fitting the noise in a training set. Here the optimiser has no model and does no fitting. $\Sigma^{-1}\mu$ has no free parameters, and nobody chooses it to fit anything. The optimiser takes a maximum, and a maximum over noisy inputs is biased upward by construction. For the same reason, the best of 100 coin-flippers looks skilled. The optimiser selects a combination of asset weights from the available portfolio directions. It has effectively as many directions to choose from as there are assets.
 
-## 2.3 The mechanism: what inversion actually does
+## 2.3 The mechanism: what inversion does
 
-The selection argument above is correct but qualitative. The precise version concerns eigenvalues. It deserves a slow treatment, because every method in §6 and §7 addresses it.
+The selection argument above is correct but qualitative. The precise version concerns eigenvalues. The methods in §6 and §7 address this mechanism.
 
 Write any covariance matrix in terms of its eigenvalues and eigenvectors:
 
@@ -379,9 +371,9 @@ w^\star \;\propto\; \Sigma^{-1}\mu \;=\; \sum_{i=1}^{N}
 \underbrace{\frac{v_i'\mu}{\lambda_i}}_{\text{how much of }v_i}\; v_i .
 $$
 
-**The optimiser holds each eigen-portfolio in proportion to its expected return divided by its variance.** This is correct, and it is also the source of the problem. The optimiser divides the lowest-variance direction, $v_N$, by the smallest eigenvalue, so that direction receives the largest multiplier. *By construction, the optimiser's biggest bets are on the combinations of assets it estimates to be least risky.*
+The optimiser holds each eigen-portfolio in proportion to its expected return divided by its variance. This is correct, and it is also the source of the problem. The optimiser divides the lowest-variance direction, $v_N$, by the smallest eigenvalue, so that direction receives the largest multiplier. *By construction, the optimiser's biggest bets are on the combinations of assets it estimates to be least risky.*
 
-Now consider what the sample gets wrong. Estimating $\Sigma$ from $T$ observations does not give the eigenvalues independent, symmetric errors. The sample eigenvalues are **spread apart in a specific, predictable way**. The large ones are biased up, and the small ones are biased down. This is the Marchenko–Pastur result, stated in §5.5. The consequence here runs in four steps. The sample's smallest eigenvalue is too small. The optimiser therefore divides by a number that is too small. It therefore takes a position that is too large. That position lies in the direction where its estimate of risk is least reliable.
+Now consider what the sample gets wrong. Estimating $\Sigma$ from $T$ observations does not give the eigenvalues independent, symmetric errors. The sample eigenvalues are spread apart in a specific, predictable way. The large ones are biased up, and the small ones are biased down. This is the Marchenko–Pastur result, stated in §5.5. The consequence here runs in four steps. The sample's smallest eigenvalue is too small. The optimiser therefore divides by a number that is too small. It therefore takes a position that is too large. That position lies in the direction where its estimate of risk is least reliable.
 
 The figure shows the effect at $N = 200$ and $T = 600$, on data with *no structure at all*. The data are 200 independent series, so every true eigenvalue equals 1.
 
@@ -397,17 +389,17 @@ The figure shows the effect at $N = 200$ and $T = 600$, on data with *no structu
      alt="Sample eigenvalue spectra against the Marchenko-Pastur law">
 ```
 
-The true spectrum is a single point at 1. The sample spreads it from 0.18 to 2.49, a 14-fold range. An optimiser given this matrix applies leverage of $1/0.18 = 5.6$ times to the lowest-variance direction and only $1/2.49 = 0.4$ times to the highest-variance direction. The result is a **14:1 spread of leverage across directions that are in truth identical.** All of that spread is noise, and the optimiser treats it as exact.
+The true spectrum is a single point at 1. The sample spreads it from 0.18 to 2.49, a 14-fold range. An optimiser given this matrix applies leverage of $1/0.18 = 5.6$ times to the lowest-variance direction and only $1/2.49 = 0.4$ times to the highest-variance direction. The result is a 14:1 spread of leverage across directions that are in truth identical. All of that spread is noise, and the optimiser treats it as exact.
 
 The summary is this:
 
-> **The optimiser allocates in inverse proportion to estimated variance, and estimated variance is least accurate exactly where it is smallest. The largest positions therefore carry the largest errors. Regularisation is essential here. Without it, the optimiser builds the portfolio entirely from the least reliable part of the data.**
+> The optimiser allocates in inverse proportion to estimated variance, and estimated variance is least accurate exactly where it is smallest. The largest positions therefore carry the largest errors. Regularisation is essential here. Without it, the optimiser builds the portfolio entirely from the least reliable part of the data.
 
-The right-hand panel shows how to repair the situation. Adding one real market factor raises its eigenvalue to 66, far outside the noise band. Every other eigenvalue stays inside a bulk. Once an analyst removes the factor's share of variance, the bulk keeps the Marchenko–Pastur shape. **Signal and noise separate cleanly in the spectrum.** This separation underlies eigenvalue clipping (§6.7), factor models (§6.8) and, in a sense, every method in §6. Theory says in advance that the bulk is noise. So an analyst can replace the bulk with something better behaved at no cost in information.
+The right-hand panel shows how to repair the situation. Adding one real market factor raises its eigenvalue to 66, far outside the noise band. Every other eigenvalue stays inside a bulk. Once an analyst removes the factor's share of variance, the bulk keeps the Marchenko–Pastur shape. Signal and noise separate cleanly in the spectrum. This separation underlies eigenvalue clipping (§6.7), factor models (§6.8) and, in a sense, every method in §6. Theory says in advance that the bulk is noise. So an analyst can replace the bulk with something better behaved at no cost in information.
 
-## 2.4 The diagnostic: everything is governed by $q = N/T$
+## 2.4 Estimation error and the ratio $q = N/T$ {#the-diagnostic-everything-is-governed-by-q-nt}
 
-The natural question after §2.3 is how much data is needed. That question leaves out the number of assets. The damage depends on $q = N/T$, not on $T$ alone.
+The natural question after §2.3 is how much data is needed. That question leaves out the number of assets. The distortion depends on $q=N/T$, so both universe size and sample length matter.
 
 The global minimum-variance portfolio is the simplest case, because it uses no $\mu$ at all. Three of its quantities have clean large-sample limits. Write $\sigma^2_{\text{opt}}$ for the variance of the true optimal portfolio. Then
 
@@ -422,7 +414,7 @@ $$
 \end{aligned}
 $$
 
-In units of volatility rather than variance, the last line is simply $1/(1-q)$. Remember this number. §5.6 gives the derivation, and the figure confirms it by simulation.
+In units of volatility rather than variance, the last line is $1/(1-q)$. Remember this number. §5.6 gives the derivation, and the figure confirms it by simulation.
 
 ```{=latex}
 \newpage
@@ -449,31 +441,31 @@ The table gives the practical consequences.
 
 Two lessons follow. Both are counterintuitive, so the text states them flatly.
 
-**Doubling the universe is exactly as harmful as halving the history.** Adding assets is diversification with a cost: it directly reduces the reliability of every position. A firm running 500 names on two years of data is in a qualitatively worse position than one running 50 names on the same data. No amount of care elsewhere compensates.
+Doubling the universe is exactly as harmful as halving the history. Adding assets is diversification with a cost: it directly reduces the reliability of every position. A firm running 500 names on two years of data is in a qualitatively worse position than one running 50 names on the same data. No amount of care elsewhere compensates.
 
-**At $q \ge 1$ the sample covariance matrix is singular, and the optimiser is meaningless.** With 500 names and two years of daily history, infinitely many "zero-risk" portfolios exist. These combinations had exactly zero variance in sample, purely by construction. The optimiser finds one and applies unlimited leverage to it. Code that fails silently in this case is worse than code that raises an error. [Practice] **Recommendation: check $q$ before anything else.** The check is one line, and it can invalidate an entire research programme.
+At $q \ge 1$ the sample covariance matrix is singular, and the optimiser is meaningless. With 500 names and two years of daily history, infinitely many "zero-risk" portfolios exist. These combinations had exactly zero variance in sample, purely by construction. The optimiser finds one and applies unlimited leverage to it. Code that fails in this case is worse than code that raises an error. [Practice] Recommendation: check $q$ before anything else. The check is one line, and it can invalidate an entire research programme.
 
 ## 2.5 Which input hurts most
 
 The inputs differ in how much damage their errors cause. The differences are large enough to drive design decisions.
 
-[Chopra & Ziemba (1993)](https://jpm.pm-research.com/content/19/2/6) measured the damage from each input. They perturbed each input and computed the *certainty-equivalent loss*: the amount of money an investor would give up by holding the perturbed portfolio instead of the true optimum. The result is among the most useful numbers in the field. [Fact] At a risk tolerance of 50, errors in **means** cost roughly **11 times** as much as errors in **variances**, and roughly **22 times** as much as errors in **covariances**. Risk tolerance is their scale for the reciprocal of risk aversion. The ratio is approximately **22 : 2 : 1**, and the dominance of means grows further as risk tolerance rises.
+[Chopra & Ziemba (1993)](https://jpm.pm-research.com/content/19/2/6) measured the damage from each input. They perturbed each input and computed the *certainty-equivalent loss*: the amount of money an investor would give up by holding the perturbed portfolio instead of the true optimum. [Fact] At a risk tolerance of 50, errors in **means** cost roughly **11 times** as much as errors in **variances**, and roughly **22 times** as much as errors in **covariances**. Risk tolerance is their scale for the reciprocal of risk aversion. The ratio is approximately **22 : 2 : 1**, and the dominance of means grows further as risk tolerance rises.
 
 The mechanism is the second observation of §2.1. Estimating a mean takes calendar time, and its standard error stays comparable to its own magnitude even over decades. A few months of daily data estimate a variance to within a few percent. Finer sampling improves variance estimates and does not improve mean estimates. [Fact] This asymmetry is structural. It is not a data problem, and a better dataset will not fix it.
 
-The design conclusion is direct. It is the most consequential single decision in this chapter.
+The result motivates the following recommendation.
 
-> **Without a genuine, tested return forecast, do not put one in.** Setting $\hat\mu \propto \mathbf{1}$ treats all assets as having the same expected return. It removes the dominant error term outright. This is the entire justification for the risk-based portfolios of §7.2–§7.6, and it explains why they perform so much better than their crudeness suggests.
+> Without a genuine, tested return forecast, do not put one in. Setting $\hat\mu \propto \mathbf{1}$ treats all assets as having the same expected return. It removes the dominant error term outright. This is the entire justification for the risk-based portfolios of §7.2–§7.6, and it explains why they perform so much better than their crudeness suggests.
 
 The argument has limits. It does not say that expected returns are unforecastable. It does not forbid using a $\mu$. It sets a high standard. A return forecast must beat zero, and it must also beat the substantial benefit of removing the largest source of estimation error from the problem. A weak but real signal can easily make the portfolio worse.
 
-## 2.6 The 1/N challenge, and what it actually showed
+## 2.6 The 1/N challenge, and what it showed
 
-The most cited empirical result in this literature comes from [DeMiguel, Garlappi & Uppal (2009)](https://academic.oup.com/rfs/article-abstract/22/5/1915/1592901). Across seven datasets, they compared 14 portfolio rules against the naive rule of putting $1/N$ in each asset. The rules included sample mean-variance, Bayes–Stein, methods in the style of Black–Litterman, minimum variance and various constrained versions. [Fact] None of the 14 rules beat $1/N$ consistently on out-of-sample Sharpe ratio.
+The most cited empirical result in this literature comes from [DeMiguel, Garlappi & Uppal (2009)](https://academic.oup.com/rfs/article-abstract/22/5/1915/1592901). Across seven datasets, they compared 14 portfolio rules against the equal-weight rule of putting $1/N$ in each asset. The rules included sample mean-variance, Bayes–Stein, methods in the style of Black–Litterman, minimum variance and various constrained versions. [Fact] None of the 14 rules beat $1/N$ consistently on out-of-sample Sharpe ratio.
 
-Their most quoted calculation gives the estimation window that sample-based mean-variance needs to beat $1/N$ reliably. The window is **about 3,000 months for 25 assets, and about 6,000 months for 50**: 250 and 500 years respectively. No such dataset exists, and none will.
+Their most quoted calculation gives the estimation window that sample-based mean-variance needs to beat $1/N$ reliably. The window is about 3,000 months for 25 assets, and about 6,000 months for 50: 250 and 500 years respectively. No such dataset exists, and none will.
 
-Many sources report this result as "optimisation doesn't work". That reading is wrong.
+The result depends on the input estimates and does not establish that every form of optimisation underperforms equal weighting.
 
 [Kritzman, Page & Turkington (2010)](https://www.tandfonline.com/doi/abs/10.2469/faj.v66.n2.6) made the counter-argument directly. [Contested] The DeMiguel–Garlappi–Uppal comparison uses *sample means* as the return input. Replacing them with almost anything else lets optimised portfolios beat $1/N$ comfortably over long samples. The alternatives include a constant, a risk-premium estimate and a shrunk mean. They conclude that the finding is about the input and not about the method.
 
@@ -487,11 +479,11 @@ This chapter takes the view that Kritzman and co-authors have the better argumen
 >
 > 1. In a simulation where the optimiser's model was exactly correct, it reported a Sharpe ratio of 5.3 against a true attainable 0.43. Its realised frontier was flat: asking for 14% return rather than 4% delivered an extra two-tenths of a percent.
 > 2. The mechanism is inversion. The optimiser holds eigen-portfolios in proportion to expected return over variance, so the smallest eigenvalue gets the largest bet. The sample also gets the smallest eigenvalue most wrong.
-> 3. Sample eigenvalues are spread apart in a known way. At $q = 1/3$, a truly flat spectrum appears spread 14-fold in the sample. Because the distortion is predictable, it is also correctable, which is the purpose of §6.
+> 3. Sample eigenvalues are spread apart in a known way. At $q = 1/3$, a flat spectrum appears spread 14-fold in the sample. Because the distortion is predictable, it is also correctable, which is the purpose of §6.
 > 4. One number governs the damage: $q = N/T$. Realised volatility exceeds predicted volatility by $1/(1-q)$. At $q = 0.5$ the portfolio takes twice the risk it reports. At $q \ge 1$ the problem is not defined at all.
-> 5. Doubling the number of assets does exactly as much harm as halving the history. Universe size is a statistical decision, not only a business one.
+> 5. Doubling the number of assets does exactly as much harm as halving the history. Universe size affects estimation uncertainty as well as investment coverage.
 > 6. Errors in means cost roughly 11 times as much as errors in variances and 22 times as much as errors in covariances. Without a real return forecast, omitting $\mu$ entirely is the best available move. It is not a compromise.
-> 7. The famous $1/N$ result is evidence against sample means, not against optimisation. It justifies dropping $\hat\mu$, not dropping $\hat\Sigma$.
+> 7. The $1/N$ comparison demonstrates the effect of sample-mean error in the tested optimisation procedures. It supports considering allocations based on covariance estimates when expected-return forecasts lack out-of-sample evidence.
 
 ---
 
@@ -503,7 +495,7 @@ This chapter takes the view that Kritzman and co-authors have the better argumen
 
 The history has one thesis, and each change of era illustrates it:
 
-> **The field's focus moved from "solve the optimisation" to "estimate the inputs", and then to "arrange not to need the inputs that analysts cannot estimate."**
+> The field's focus moved from "solve the optimisation" to "estimate the inputs", and then to "arrange not to need the inputs that analysts cannot estimate."
 
 ```mermaid
 timeline
@@ -517,19 +509,19 @@ timeline
     2010-now  : Hierarchy, costs, and machine learning
 ```
 
-**Era I — Diversification as folklore (1900–1951).** *Contribution:* the idea that spreading holdings reduces risk. It appeared in the practice of investment trusts and in Keynes's writings on portfolio policy. *What changed:* nothing formal. No method existed to say how much diversification was needed, or between which assets. *Limitations:* without a concept of covariance, the proverb "don't put all your eggs in one basket" cannot distinguish 20 correlated bets from five independent ones. *Lasting influence:* the intuition survives. §7.2 shows that the naive $1/N$ rule it implies is a far stronger competitor than the theory that displaced it.
+Era I — Diversification as folklore (1900–1951). *Contribution:* the idea that spreading holdings reduces risk. It appeared in the practice of investment trusts and in Keynes's writings on portfolio policy. *What changed:* nothing formal. No method existed to say how much diversification was needed, or between which assets. *Limitations:* without a concept of covariance, the proverb "don't put all your eggs in one basket" cannot distinguish 20 correlated bets from five independent ones. *Lasting influence:* the diversification argument remains in use. §7.2 shows that the equal-weight $1/N$ rule it implies is a far stronger competitor than the theory that displaced it.
 
-**Era II — The theory arrives complete (1952–1962).** *Contribution:* [Markowitz (1952)](https://www.jstor.org/stable/2975974) made risk a property of the *portfolio* rather than of its holdings, through the covariance matrix. He posed the problem as a quadratic programme. [Tobin (1958)](https://www.jstor.org/stable/2296205) added the separation theorem: the composition of the risky portfolio does not depend on risk aversion. *What changed:* everything conceptual. "Risk" gained a definition that analysts could compute. *Limitations:* Markowitz needed $N(N+1)/2$ covariance estimates and computers that could invert the result. Neither existed at scale. More importantly, nobody yet understood that the estimates, not the arithmetic, were the binding constraint. *Lasting influence:* total. The master form of §1.3 is unchanged, and every later section builds on it.
+Era II — The theory arrives complete (1952–1962). *Contribution:* [Markowitz (1952)](https://www.jstor.org/stable/2975974) made risk a property of the *portfolio* rather than of its holdings, through the covariance matrix. He posed the problem as a quadratic programme. [Tobin (1958)](https://www.jstor.org/stable/2296205) added the separation theorem: the composition of the risky portfolio does not depend on risk aversion. *What changed:* everything conceptual. "Risk" gained a definition that analysts could compute. *Limitations:* Markowitz needed $N(N+1)/2$ covariance estimates and computers that could invert the result. Neither existed at scale. More importantly, nobody yet understood that the estimates, not the arithmetic, were the binding constraint. *Lasting influence:* total. The master form of §1.3 is unchanged, and every later section builds on it.
 
-**Era III — Structure instead of data (1963–1985).** *Contribution:* [Sharpe (1963)](https://www.jstor.org/stable/2627407) proposed the single-index model. It models all co-movement through one market factor, and so replaces $N(N+1)/2$ covariances with $2N+1$ parameters. Barr Rosenberg's commercial risk models, at the firm that became BARRA, generalised this to fundamental models with many factors. *What changed:* analysts recognised that they should *model* a covariance matrix and not measure it. *Limitations:* factor structure is an assumption. The structure discards genuine residual correlation within industries. A statistical-arbitrage desk trades exactly that correlation. *Lasting influence:* very large. Factor covariance models (§6.8) remain the default in institutional equity risk management, and §8.2 shows that they are a form of shrinkage.
+Era III — Structure instead of data (1963–1985). *Contribution:* [Sharpe (1963)](https://www.jstor.org/stable/2627407) proposed the single-index model. It models all co-movement through one market factor, and so replaces $N(N+1)/2$ covariances with $2N+1$ parameters. Barr Rosenberg's commercial risk models, at the firm that became BARRA, generalised this to fundamental models with many factors. *What changed:* analysts recognised that they should *model* a covariance matrix and not measure it. *Limitations:* factor structure is an assumption. The structure discards genuine residual correlation within industries. A statistical-arbitrage desk trades exactly that correlation. *Lasting influence:* very large. Factor covariance models (§6.8) remain the default in institutional equity risk management, and §8.2 shows that they are a form of shrinkage.
 
-**Era IV — The estimation-error reckoning (1986–1999).** *Contribution:* a cluster of papers established that estimation error, not model error, was the binding constraint. [Jorion (1986)](https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/abs/bayessteinestimation-for-portfolio-analysis/B7D5C6C54432BDE3F8E3B107E68B0E1E) applied Bayes–Stein shrinkage to the means. [Michaud (1989)](https://www.jstor.org/stable/4479185) named the error-maximisation property. [Best & Grauer (1991)](https://academic.oup.com/rfs/article-abstract/4/2/315/1571031) computed analytically how sensitive optimal weights are to the means. [Chopra & Ziemba (1993)](https://jpm.pm-research.com/content/19/2/6) measured the damage. [Black & Litterman (1992)](https://www.tandfonline.com/doi/abs/10.2469/faj.v48.n5.28) avoided it by starting from market-implied returns. *What changed:* the field stopped treating the optimiser as a solved problem. It started treating the optimiser as a source of error. *Limitations:* the diagnoses were more precise than the cures. Most cures were tuning parameters without theory. *Lasting influence:* decisive. Everything after this era is a response to it.
+Era IV — The estimation-error reckoning (1986–1999). *Contribution:* a cluster of papers established that estimation error, not model error, was the binding constraint. [Jorion (1986)](https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/abs/bayessteinestimation-for-portfolio-analysis/B7D5C6C54432BDE3F8E3B107E68B0E1E) applied Bayes–Stein shrinkage to the means. [Michaud (1989)](https://www.jstor.org/stable/4479185) named the error-maximisation property. [Best & Grauer (1991)](https://academic.oup.com/rfs/article-abstract/4/2/315/1571031) computed analytically how sensitive optimal weights are to the means. [Chopra & Ziemba (1993)](https://jpm.pm-research.com/content/19/2/6) measured the damage. [Black & Litterman (1992)](https://www.tandfonline.com/doi/abs/10.2469/faj.v48.n5.28) avoided it by starting from market-implied returns. *What changed:* the field stopped treating the optimiser as a solved problem. It started treating the optimiser as a source of error. *Limitations:* the diagnoses were more precise than the cures. Most cures were tuning parameters without theory. *Lasting influence:* decisive. Everything after this era is a response to it.
 
-**Era V — The physics import (1999–2010).** *Contribution:* two independent literatures arrived at the same repair. Statistical physicists, in [Laloux, Cizeau, Bouchaud & Potters (1999)](https://link.aps.org/doi/10.1103/PhysRevLett.83.1467), showed that the bulk of the eigenvalue spectrum of a financial correlation matrix is indistinguishable from random-matrix noise. That gave a principled rule for what to discard. Statisticians, in [Ledoit & Wolf (2003](https://www.econ.uzh.ch/dam/jcr:ffffffff-935a-b0d6-ffff-ffff9961f70f/jef.pdf), [2004)](http://www.ledoit.net/honey.pdf), derived in closed form the optimal intensity of shrinkage toward a structured target. Meanwhile [Jagannathan & Ma (2003)](https://www.nber.org/papers/w8922) proved that a no-short-sale constraint is *mathematically identical* to shrinking the covariance matrix. This explained why unsophisticated practice had been outperforming sophisticated theory. *What changed:* regularisation became principled rather than ad hoc, and the equivalences of §8.2 became visible. *Limitations:* almost all of this work addresses $\Sigma$, and §2.5 says that $\mu$ is the larger problem. *Lasting influence:* Ledoit–Wolf shrinkage is now the default in `scikit-learn` and in most risk systems. The ideas of this era are the methods practitioners use today.
+Era V — The physics import (1999–2010). *Contribution:* two independent literatures arrived at the same repair. Statistical physicists, in [Laloux, Cizeau, Bouchaud & Potters (1999)](https://link.aps.org/doi/10.1103/PhysRevLett.83.1467), showed that the bulk of the eigenvalue spectrum of a financial correlation matrix is indistinguishable from random-matrix noise. That gave a principled rule for what to discard. Statisticians, in [Ledoit & Wolf (2003](https://www.econ.uzh.ch/dam/jcr:ffffffff-935a-b0d6-ffff-ffff9961f70f/jef.pdf), [2004)](http://www.ledoit.net/honey.pdf), derived in closed form the optimal intensity of shrinkage toward a structured target. Meanwhile [Jagannathan & Ma (2003)](https://www.nber.org/papers/w8922) proved that a no-short-sale constraint is *mathematically identical* to shrinking the covariance matrix. This explained why unsophisticated practice had been outperforming sophisticated theory. *What changed:* regularisation became principled rather than ad hoc, and the equivalences of §8.2 became visible. *Limitations:* almost all of this work addresses $\Sigma$, and §2.5 says that $\mu$ is the larger problem. *Lasting influence:* Ledoit–Wolf shrinkage is now the default in `scikit-learn` and in most risk systems. The ideas of this era are the methods practitioners use today.
 
-**Era VI — The risk-based turn (2005–2015).** *Contribution:* practitioners acted on the conclusion of §2.5 and abandoned $\mu$. Minimum-variance, maximum-diversification ([Choueifaty & Coignard, 2008](https://www.tobam.fr/wp-content/uploads/2014/12/TOBAM-JoPM-Maximum-Div-2008.pdf)) and equal-risk-contribution ([Maillard, Roncalli & Teiletche, 2010](https://www.semanticscholar.org/paper/The-Properties-of-Equally-Weighted-Risk-Portfolios-Maillard-Roncalli/b8d10295fcceaeacea34d933574260e8c2136f71)) portfolios became products. [DeMiguel, Garlappi & Uppal (2009)](https://academic.oup.com/rfs/article-abstract/22/5/1915/1592901) supplied the negative result that justified this change. *What changed:* "we do not forecast returns" went from an admission to a selling point. *Limitations:* [Contested] much of the measured outperformance comes from exposure to the low-volatility and value factors and not from superior construction. The products are also capacity-constrained and crowded. *Lasting influence:* large and ongoing. Risk-based allocation is now the default starting point for multi-asset portfolios.
+Era VI — The risk-based turn (2005–2015). *Contribution:* practitioners acted on the conclusion of §2.5 and abandoned $\mu$. Minimum-variance, maximum-diversification ([Choueifaty & Coignard, 2008](https://www.tobam.fr/wp-content/uploads/2014/12/TOBAM-JoPM-Maximum-Div-2008.pdf)) and equal-risk-contribution ([Maillard, Roncalli & Teiletche, 2010](https://www.semanticscholar.org/paper/The-Properties-of-Equally-Weighted-Risk-Portfolios-Maillard-Roncalli/b8d10295fcceaeacea34d933574260e8c2136f71)) portfolios became products. [DeMiguel, Garlappi & Uppal (2009)](https://academic.oup.com/rfs/article-abstract/22/5/1915/1592901) supplied the negative result that justified this change. *What changed:* "we do not forecast returns" went from an admission to a selling point. *Limitations:* [Contested] much of the measured outperformance comes from exposure to the low-volatility and value factors and not from superior construction. The products are also capacity-constrained and crowded. *Lasting influence:* large and ongoing. Risk-based allocation is now the default starting point for multi-asset portfolios.
 
-**Era VII — Hierarchy, costs, and learning (2010–present).** *Contribution:* three lines of work. [López de Prado (2016)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2708678) proposed hierarchical risk parity, which allocates with the covariance matrix without ever inverting it. [Gârleanu & Pedersen (2013)](https://nbgarleanu.github.io/DynTrad.pdf) solved the dynamic problem with transaction costs in closed form. They showed that the optimal portfolio is a weighted average of current holdings and a forward-looking target. [Ledoit & Wolf (2017)](https://academic.oup.com/rfs/article-abstract/30/12/4349/3863121) extended shrinkage from a single intensity to a whole function of the spectrum. *What changed:* costs moved from an after-the-fact adjustment into the objective, and regularisation became nonparametric. *Limitations:* [Contested] researchers dispute the empirical advantage of HRP over well-regularised alternatives, and it appears sensitive to the test design. End-to-end allocation by machine learning remains mostly promising rather than demonstrated. *Lasting influence:* too early to judge for the machine-learning work. The cost-aware work is already standard.
+Era VII — Hierarchy, costs, and learning (2010–present). *Contribution:* three lines of work. [López de Prado (2016)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2708678) proposed hierarchical risk parity, which allocates with the covariance matrix without ever inverting it. [Gârleanu & Pedersen (2013)](https://nbgarleanu.github.io/DynTrad.pdf) solved the dynamic problem with transaction costs in closed form. They showed that the optimal portfolio is a weighted average of current holdings and a forward-looking target. [Ledoit & Wolf (2017)](https://academic.oup.com/rfs/article-abstract/30/12/4349/3863121) extended shrinkage from a single intensity to a whole function of the spectrum. *What changed:* costs moved from an after-the-fact adjustment into the objective, and regularisation became nonparametric. *Limitations:* [Contested] researchers dispute the empirical advantage of HRP over well-regularised alternatives, and it appears sensitive to the test design. End-to-end allocation by machine learning remains mostly promising rather than demonstrated. *Lasting influence:* too early to judge for the machine-learning work. The cost-aware work is already standard.
 
 > ### §3 Key takeaways
 >
@@ -537,7 +529,7 @@ timeline
 > 2. Factor models (1963) were the field's first regularisation. Practitioners adopted them for computational reasons and kept them for statistical ones.
 > 3. The 1986–1999 papers diagnosed estimation error precisely, but their cures were mostly tuning without theory.
 > 4. Physics and statistics converged on the same repair around 2000. Analysts can identify the noisy part of the spectrum in advance and should replace it.
-> 5. Jagannathan and Ma's 2003 proof that constraints *are* shrinkage is the central result of the whole history. It explained why crude practice beat refined theory, and it unified two literatures that appeared to disagree.
+> 5. Jagannathan and Ma's 2003 result expresses constrained minimum-variance weights through an adjusted covariance matrix. This connects constraints with shrinkage and helps explain their out-of-sample performance.
 > 6. The risk-based turn applied the Chopra–Ziemba result. Dropping an input that analysts cannot estimate beats estimating it badly.
 
 ---
@@ -555,48 +547,48 @@ This section groups the references by kind, because readers read each kind diffe
 - **Markowitz, H. (1952).** ["Portfolio Selection."](https://www.jstor.org/stable/2975974) *Journal of Finance* 7(1), 77–91. — The original paper. It shows how carefully Markowitz already qualified his claims about the inputs. The field took 50 years to rediscover his caution.
 - **Tobin, J. (1958).** ["Liquidity Preference as Behavior Towards Risk."](https://www.jstor.org/stable/2296205) *Review of Economic Studies* 25(2), 65–86. — The separation theorem: leverage and composition are independent choices (§1.3).
 - **Sharpe, W. F. (1963).** ["A Simplified Model for Portfolio Analysis."](https://www.jstor.org/stable/2627407) *Management Science* 9(2), 277–293. — The single-index model, and the first argument that analysts should model a covariance matrix and not measure it.
-- **Merton, R. C. (1980).** ["On Estimating the Expected Return on the Market."](https://www.nber.org/papers/w0444) *Journal of Financial Economics* 8(4), 323–361. — Explains why expected returns are hard to estimate and variances are not. The precision of the mean depends on calendar span, and the precision of the variance depends on sampling frequency. It is the most important single paper for understanding §2.5.
+- **Merton, R. C. (1980).** ["On Estimating the Expected Return on the Market."](https://www.nber.org/papers/w0444) *Journal of Financial Economics* 8(4), 323–361. — Explains why expected returns are hard to estimate and variances are not. The precision of the mean depends on calendar span, and the precision of the variance depends on sampling frequency. It supports the input-sensitivity comparison in §2.5.
 - **Stevens, G. V. G. (1998).** ["On the Inverse of the Covariance Matrix in Portfolio Analysis."](https://www.federalreserve.gov/pubs/ifdp/1995/528/ifdp528.pdf) *Journal of Finance* 53(5), 1821–1827. — Few people read it, and §5.4 rests on it. $\Sigma^{-1}$ decomposes into the coefficients and residual variance from regressing each asset on all the others. The link is the Federal Reserve working-paper version.
 
 ## 4.2 The estimation-error critique
 
 - **Jorion, P. (1986).** ["Bayes-Stein Estimation for Portfolio Analysis."](https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/abs/bayessteinestimation-for-portfolio-analysis/B7D5C6C54432BDE3F8E3B107E68B0E1E) *Journal of Financial and Quantitative Analysis* 21(3), 279–292. [[paywalled]] — Applies shrinkage to the means, a decade before shrinkage reached the covariance matrix.
 - **Michaud, R. O. (1989).** ["The Markowitz Optimization Enigma: Is 'Optimized' Optimal?"](https://www.jstor.org/stable/4479185) *Financial Analysts Journal* 45(1), 31–42. — Names error maximisation. It is short and non-technical, and it is the best single statement of why the failure in §2 happens.
-- **Best, M. J. & Grauer, R. R. (1991).** ["On the Sensitivity of Mean-Variance-Efficient Portfolios to Changes in Asset Means."](https://academic.oup.com/rfs/article-abstract/4/2/315/1571031) *Review of Financial Studies* 4(2), 315–342. [[paywalled]] — The analytical companion to Michaud. It measures how far weights move per unit of change in $\mu$.
-- **Chopra, V. K. & Ziemba, W. T. (1993).** ["The Effect of Errors in Means, Variances, and Covariances on Optimal Portfolio Choice."](https://jpm.pm-research.com/content/19/2/6) *Journal of Portfolio Management* 19(2), 6–11. [[paywalled]] — The 22 : 2 : 1 result of §2.5. It is the most important single number in this chapter.
+- Best, M. J. & Grauer, R. R. (1991). ["On the Sensitivity of Mean-Variance-Efficient Portfolios to Changes in Asset Means."](https://academic.oup.com/rfs/article-abstract/4/2/315/1571031) *Review of Financial Studies* 4(2), 315–342. [[paywalled]] — The analytical companion to Michaud. It measures how far weights move per unit of change in $\mu$.
+- Chopra, V. K. & Ziemba, W. T. (1993). ["The Effect of Errors in Means, Variances, and Covariances on Optimal Portfolio Choice."](https://jpm.pm-research.com/content/19/2/6) *Journal of Portfolio Management* 19(2), 6–11. [[paywalled]] — The 22 : 2 : 1 result of §2.5. The ratio indicates the scale of covariance estimation error.
 - **[Merton (1980)](https://www.nber.org/papers/w0444){target="_blank"}**, above, belongs here as much as in §4.1.
 
 ## 4.3 Estimating the covariance matrix
 
-- **Laloux, L., Cizeau, P., Bouchaud, J.-P. & Potters, M. (1999).** ["Noise Dressing of Financial Correlation Matrices."](https://link.aps.org/doi/10.1103/PhysRevLett.83.1467) *Physical Review Letters* 83(7), 1467–1470. — Four pages. It showed that most of the spectrum of a financial correlation matrix is indistinguishable from noise. Also on [arXiv](https://arxiv.org/abs/cond-mat/9810255).
+- Laloux, L., Cizeau, P., Bouchaud, J.-P. & Potters, M. (1999). ["Noise Dressing of Financial Correlation Matrices."](https://link.aps.org/doi/10.1103/PhysRevLett.83.1467) *Physical Review Letters* 83(7), 1467–1470. — Four pages. It showed that most of the spectrum of a financial correlation matrix is indistinguishable from noise. Also on [arXiv](https://arxiv.org/abs/cond-mat/9810255).
 - **Ledoit, O. & Wolf, M. (2003).** ["Improved Estimation of the Covariance Matrix of Stock Returns with an Application to Portfolio Selection."](https://www.econ.uzh.ch/dam/jcr:ffffffff-935a-b0d6-ffff-ffff9961f70f/jef.pdf) *Journal of Empirical Finance* 10(5), 603–621. — Shrinkage toward a single-index target, with the optimal intensity derived rather than tuned.
 - **Ledoit, O. & Wolf, M. (2004).** ["Honey, I Shrunk the Sample Covariance Matrix."](http://www.ledoit.net/honey.pdf) *Journal of Portfolio Management* 30(4), 110–119. — The version written for practitioners, and the most readable entry point to the whole subject. Start here.
 - **Ledoit, O. & Wolf, M. (2004).** "A Well-Conditioned Estimator for Large-Dimensional Covariance Matrices." *Journal of Multivariate Analysis* 88(2), 365–411. — The theory behind the previous two.
 - **Ledoit, O. & Wolf, M. (2017).** ["Nonlinear Shrinkage of the Covariance Matrix for Portfolio Selection: Markowitz Meets Goldilocks."](https://ssrn.com/abstract=2383361) *Review of Financial Studies* 30(12), 4349–4388. — Shrinks each eigenvalue by its own amount rather than all of them by one intensity (§6.6).
 - **Ledoit, O. & Wolf, M. (2022).** ["The Power of (Non-)Linear Shrinking: A Review and Guide to Covariance Matrix Estimation."](https://www.econ.uzh.ch/dam/jcr:e946b1e3-35e8-4c4f-894f-5f4306bf28a5/jfec_2022.pdf) *Journal of Financial Econometrics* 20(1), 187–218. — A review of 15 years of the authors' own work, with practical guidance on which variant to use when. Use it as the efficient entry point if you read only one item from this subsection.
-- **Bun, J., Bouchaud, J.-P. & Potters, M. (2017).** ["Cleaning Large Correlation Matrices: Tools from Random Matrix Theory."](https://arxiv.org/abs/1610.08104) *Physics Reports* 666, 1–109. — The definitive technical review of the random-matrix literature. It is long, and the first 30 pages are the useful ones.
+- Bun, J., Bouchaud, J.-P. & Potters, M. (2017). ["Cleaning Large Correlation Matrices: Tools from Random Matrix Theory."](https://arxiv.org/abs/1610.08104) *Physics Reports* 666, 1–109. — The definitive technical review of the random-matrix literature. It is long, and the first 30 pages are the useful ones.
 - **Engle, R. F. (2002).** ["Dynamic Conditional Correlation: A Simple Class of Multivariate GARCH Models."](https://faculty.washington.edu/ezivot/econ589/EngleDCCJBES.pdf) *Journal of Business and Economic Statistics* 20(3), 339–350. — Time-varying correlation, estimated in two tractable steps (§6.10).
-- **Fan, J., Liao, Y. & Mincheva, M. (2013).** ["Large Covariance Estimation by Thresholding Principal Orthogonal Complements."](https://arxiv.org/abs/1201.0175) *Journal of the Royal Statistical Society, Series B* 75, 603–680. — POET: a factor model plus a *thresholded* residual matrix. It recovers the within-industry correlation that a pure factor model discards (§6.9).
+- Fan, J., Liao, Y. & Mincheva, M. (2013). ["Large Covariance Estimation by Thresholding Principal Orthogonal Complements."](https://arxiv.org/abs/1201.0175) *Journal of the Royal Statistical Society, Series B* 75, 603–680. — POET: a factor model plus a *thresholded* residual matrix. It recovers the within-industry correlation that a pure factor model discards (§6.9).
 - **Higham, N. J. (2002).** ["Computing the Nearest Correlation Matrix — a Problem from Finance."](https://eprints.maths.manchester.ac.uk/232/1/paper3.pdf) *IMA Journal of Numerical Analysis* 22(3), 329–343. — The remedy for a matrix that is not positive semi-definite. Every implementation eventually needs it (§9.5).
 - **Epps, T. W. (1979).** ["Comovements in Stock Prices in the Very Short Run."](https://www.jstor.org/stable/2286325) *Journal of the American Statistical Association* 74(366), 291–298. [[paywalled]] — Measured correlation falls as the sampling interval shrinks. This is why §9.3 recommends estimating correlations weekly and volatilities daily.
 
 ## 4.4 Constraints, and why they work
 
-- **Jagannathan, R. & Ma, T. (2003).** ["Risk Reduction in Large Portfolios: Why Imposing the Wrong Constraints Helps."](https://www.nber.org/papers/w8922) *Journal of Finance* 58(4), 1651–1684. — The central result of the field: a no-short constraint is *exactly* a shrinkage of the covariance matrix. Read next to Ledoit–Wolf, it unifies the two literatures. The link is the NBER working paper.
-- **DeMiguel, V., Garlappi, L., Nogales, F. J. & Uppal, R. (2009).** ["A Generalized Approach to Portfolio Optimization: Improving Performance by Constraining Portfolio Norms."](https://pubsonline.informs.org/doi/10.1287/mnsc.1080.0986) *Management Science* 55(5), 798–812. [[paywalled]] — Generalises Jagannathan–Ma. Constraining any norm of $w$ is equivalent to a corresponding regularisation. The identity between constraints and shrinkage therefore holds for a family of constraints and not only for one special case.
+- **Jagannathan, R. & Ma, T. (2003).** ["Risk Reduction in Large Portfolios: Why Imposing the Wrong Constraints Helps."](https://www.nber.org/papers/w8922) *Journal of Finance* 58(4), 1651–1684. — A no-short constraint is *exactly* a shrinkage of the covariance matrix. Read next to Ledoit–Wolf, it unifies the two literatures. The link is the NBER working paper.
+- DeMiguel, V., Garlappi, L., Nogales, F. J. & Uppal, R. (2009). ["A Generalized Approach to Portfolio Optimization: Improving Performance by Constraining Portfolio Norms."](https://pubsonline.informs.org/doi/10.1287/mnsc.1080.0986) *Management Science* 55(5), 798–812. [[paywalled]] — Generalises Jagannathan–Ma. Constraining any norm of $w$ is equivalent to a corresponding regularisation. The identity between constraints and shrinkage therefore holds for a family of constraints and not only for one special case.
 
 ## 4.5 Risk-based portfolios
 
 - **Choueifaty, Y. & Coignard, Y. (2008).** ["Toward Maximum Diversification."](https://www.tobam.fr/wp-content/uploads/2014/12/TOBAM-JoPM-Maximum-Div-2008.pdf) *Journal of Portfolio Management* 35(1), 40–51. — The diversification ratio, and the portfolio that maximises it. [Contested] The authors' firm sells this strategy. The mathematics is sound. The performance claims come from a party with a financial interest.
-- **Maillard, S., Roncalli, T. & Teiletche, J. (2010).** ["The Properties of Equally Weighted Risk Contribution Portfolios."](https://www.semanticscholar.org/paper/The-Properties-of-Equally-Weighted-Risk-Portfolios-Maillard-Roncalli/b8d10295fcceaeacea34d933574260e8c2136f71) *Journal of Portfolio Management* 36(4), 60–70. — Risk parity done properly. It gives the existence and uniqueness results, and proves that ERC lies between $1/N$ and minimum variance.
-- **Clarke, R., de Silva, H. & Thorley, S. (2011).** ["Minimum-Variance Portfolio Composition."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1549949) *Journal of Portfolio Management* 37(2), 31–45. — An analytic characterisation of *which* assets a minimum-variance portfolio ends up holding, and why so few. It is the best explanation for a reader surprised by a concentrated solution.
-- **Asness, C. S., Frazzini, A. & Pedersen, L. H. (2012).** ["Leverage Aversion and Risk Parity."](https://www.aqr.com/-/media/AQR/Documents/Insights/Journal-Article/Leverage-Aversion-and-Risk-Parity.pdf) *Financial Analysts Journal* 68(1), 47–59. — The economic argument for why risk parity should earn anything at all. [Contested] AQR runs risk-parity products.
+- Maillard, S., Roncalli, T. & Teiletche, J. (2010). ["The Properties of Equally Weighted Risk Contribution Portfolios."](https://www.semanticscholar.org/paper/The-Properties-of-Equally-Weighted-Risk-Portfolios-Maillard-Roncalli/b8d10295fcceaeacea34d933574260e8c2136f71) *Journal of Portfolio Management* 36(4), 60–70. — Risk parity done properly. It gives the existence and uniqueness results, and proves that ERC lies between $1/N$ and minimum variance.
+- Clarke, R., de Silva, H. & Thorley, S. (2011). ["Minimum-Variance Portfolio Composition."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1549949) *Journal of Portfolio Management* 37(2), 31–45. — An analytic characterisation of *which* assets a minimum-variance portfolio ends up holding, and why so few. It is the best explanation for a reader surprised by a concentrated solution.
+- Asness, C. S., Frazzini, A. & Pedersen, L. H. (2012). ["Leverage Aversion and Risk Parity."](https://www.aqr.com/-/media/AQR/Documents/Insights/Journal-Article/Leverage-Aversion-and-Risk-Parity.pdf) *Financial Analysts Journal* 68(1), 47–59. — The economic argument for why risk parity should earn anything at all. [Contested] AQR runs risk-parity products.
 - **López de Prado, M. (2016).** ["Building Diversified Portfolios that Outperform Out of Sample."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2708678) *Journal of Portfolio Management* 42(4), 59–69. — Hierarchical risk parity: allocation with the covariance matrix, without inverting it (§7.11).
-- **Meucci, A. (2009).** ["Managing Diversification."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1358533) *Risk*, 74–79. — The effective number of bets, which is the right measure of whether a portfolio is actually diversified (§11.4).
+- **Meucci, A. (2009).** ["Managing Diversification."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1358533) *Risk*, 74–79. — The effective number of bets, which is the right measure of whether a portfolio is diversified (§11.4).
 
 ## 4.6 Costs and dynamics
 
-- **Gârleanu, N. & Pedersen, L. H. (2013).** ["Dynamic Trading with Predictable Returns and Transaction Costs."](https://nbgarleanu.github.io/DynTrad.pdf) *Journal of Finance* 68(6), 2309–2340. — The closed-form multi-period solution. Its result is the most useful single fact in §10: trade partway toward a forward-looking *aim* portfolio, not toward today's target.
+- Gârleanu, N. & Pedersen, L. H. (2013). ["Dynamic Trading with Predictable Returns and Transaction Costs."](https://nbgarleanu.github.io/DynTrad.pdf) *Journal of Finance* 68(6), 2309–2340. — The closed-form multi-period solution. Its result informs the trading rule in §10: trade partway toward a forward-looking *aim* portfolio, not toward today's target.
 - **Almgren, R. & Chriss, N. (2000).** ["Optimal Execution of Portfolio Transactions."](https://www.smallake.kr/wp-content/uploads/2016/03/optliq.pdf) *Journal of Risk* 3, 5–39. — The treatment of execution that §10 relies on. It covers how a trader executes a given trade list, as distinct from the choice of the list.
 - **Constantinides, G. M. (1986).** ["Capital Market Equilibrium with Transaction Costs."](https://www.journals.uchicago.edu/doi/abs/10.1086/261410) *Journal of Political Economy* 94(4), 842–862. [[paywalled]] — The origin of the no-trade region, and of the result that its width scales as the cube root of the cost rather than linearly (§10.4).
 
@@ -604,8 +596,8 @@ This section groups the references by kind, because readers read each kind diffe
 
 A bibliography that lists only a field's successes misleads the reader. These works belong next to everything above.
 
-- **DeMiguel, V., Garlappi, L. & Uppal, R. (2009).** ["Optimal Versus Naive Diversification: How Inefficient is the 1/N Portfolio Strategy?"](https://academic.oup.com/rfs/article-abstract/22/5/1915/1592901) *Review of Financial Studies* 22(5), 1915–1953. — Fourteen rules and seven datasets, and none beats equal weighting. Read it with the correction of §2.6 in hand.
-- **Kritzman, M., Page, S. & Turkington, D. (2010).** ["In Defense of Optimization: The Fallacy of 1/N."](https://www.tandfonline.com/doi/abs/10.2469/faj.v66.n2.6) *Financial Analysts Journal* 66(2), 31–39. [[paywalled]] — The rebuttal: the problem is sample means, not optimisation. This chapter finds the rebuttal persuasive (§2.6).
+- DeMiguel, V., Garlappi, L. & Uppal, R. (2009). ["Optimal Versus Naive Diversification: How Inefficient is the 1/N Portfolio Strategy?"](https://academic.oup.com/rfs/article-abstract/22/5/1915/1592901) *Review of Financial Studies* 22(5), 1915–1953. — Fourteen rules and seven datasets, and none beats equal weighting. Read it with the correction of §2.6 in hand.
+- Kritzman, M., Page, S. & Turkington, D. (2010). ["In Defense of Optimization: The Fallacy of 1/N."](https://www.tandfonline.com/doi/abs/10.2469/faj.v66.n2.6) *Financial Analysts Journal* 66(2), 31–39. [[paywalled]] — A comparison separating sample-mean error from the effect of optimisation. This chapter finds the rebuttal persuasive (§2.6).
 - **[Michaud (1989)](https://www.jstor.org/stable/4479185){target="_blank"}** and **[Chopra & Ziemba (1993)](https://jpm.pm-research.com/content/19/2/6){target="_blank"}**, above, are critiques as much as contributions.
 
 - **Lo, A. W. (2002).** ["The Statistics of Sharpe Ratios."](https://www.tandfonline.com/doi/abs/10.2469/faj.v58.n4.2453) *Financial Analysts Journal* 58(4), 36–52. [[paywalled]] — The source of the standard error in §11.5, and of the effect of serial correlation on an annualised Sharpe ratio. Read it before believing the headline number of any backtest.
@@ -614,19 +606,19 @@ A bibliography that lists only a field's successes misleads the reader. These wo
 
 - **Meucci, A. (2005).** *Risk and Asset Allocation.* Springer. — The most complete single treatment of estimation and allocation together. It is demanding and worth the effort.
 - **Roncalli, T. (2013).** *Introduction to Risk Parity and Budgeting.* Chapman and Hall. — The definitive treatment of risk budgeting, with the algorithms written out.
-- **Grinold, R. C. & Kahn, R. N. (1999).** *Active Portfolio Management*, 2nd ed. McGraw-Hill. — The practitioner's framework: the information ratio, breadth, the fundamental law, and the transfer coefficient, which measures how much of a signal survives construction (§11.4).
-- **Michaud, R. O. & Michaud, R. O. (2008).** *Efficient Asset Management*, 2nd ed. Oxford. — Resampled efficiency (§7.9), by its inventors. [Contested] The authors patented the method and sell it. The diagnosis in the first chapters is excellent regardless.
+- Grinold, R. C. & Kahn, R. N. (1999). *Active Portfolio Management*, 2nd ed. McGraw-Hill. — The practitioner's framework: the information ratio, breadth, the fundamental law, and the transfer coefficient, which measures how much of a signal is retained after construction (§11.4).
+- Michaud, R. O. & Michaud, R. O. (2008). *Efficient Asset Management*, 2nd ed. Oxford. — Resampled efficiency (§7.9), by its inventors. [Contested] The authors patented the method and sell it. The diagnosis in the first chapters is excellent regardless.
 
-## 4.9 If you only read six things
+## 4.9 Selected readings
 
 Read them in this order:
 
 1. **[Michaud (1989)](https://www.jstor.org/stable/4479185){target="_blank"}** — why the problem exists, in 15 readable pages.
 2. **[Chopra & Ziemba (1993)](https://jpm.pm-research.com/content/19/2/6){target="_blank"}** — which input to worry about, quantified.
-3. **[Ledoit & Wolf (2004)](http://www.ledoit.net/honey.pdf){target="_blank"}, "Honey, I Shrunk…"** — the standard repair, explained for practitioners.
+3. [Ledoit & Wolf (2004)](http://www.ledoit.net/honey.pdf){target="_blank"}, "Honey, I Shrunk…" — the standard repair, explained for practitioners.
 4. **[Jagannathan & Ma (2003)](https://www.nber.org/papers/w8922){target="_blank"}** — the result that unifies constraints and shrinkage, and retroactively justifies most of what desks were already doing.
 5. **[DeMiguel, Garlappi & Uppal (2009)](https://academic.oup.com/rfs/article-abstract/22/5/1915/1592901){target="_blank"}** *then* **[Kritzman, Page & Turkington (2010)](https://www.tandfonline.com/doi/abs/10.2469/faj.v66.n2.6){target="_blank"}** — the field's central controversy, both sides, in that order.
-6. **[Ledoit & Wolf (2022)](https://www.econ.uzh.ch/dam/jcr:e946b1e3-35e8-4c4f-894f-5f4306bf28a5/jfec_2022.pdf){target="_blank"}** — what to actually use, from the people who built it.
+6. **[Ledoit & Wolf (2022)](https://www.econ.uzh.ch/dam/jcr:e946b1e3-35e8-4c4f-894f-5f4306bf28a5/jfec_2022.pdf){target="_blank"}** — what to use, from the people who built it.
 
 The list contains nothing about optimisation algorithms. That omission reflects the thesis of §3.
 
@@ -654,7 +646,7 @@ $$
 
 The objective does not fix the scale, because scaling the weights does not change the Sharpe ratio. This is the separation result of §1.3, seen as a property of the objective and not of the investor.
 
-**Problem B — global minimum variance (GMV).** This problem uses no return forecast at all:
+Problem B — global minimum variance (GMV). This problem uses no return forecast at all:
 
 $$
 \min_w\ w'\Sigma w \quad\text{s.t.}\quad \mathbf{1}'w = 1
@@ -662,7 +654,7 @@ $$
 w_{\text{gmv}} = \frac{\Sigma^{-1}\mathbf{1}}{\mathbf{1}'\Sigma^{-1}\mathbf{1}} .
 $$
 
-The solution has the form $\Sigma^{-1}\mu$ with $\mu = \mathbf{1}$, normalised to sum to one. **The minimum-variance portfolio is the mean-variance portfolio for an investor who assumes every asset has the same expected return.** This is the same formula, not an approximation or an analogy. It is the first entry in the equivalence table of §8.2. It is the reason the "risk-based" methods of §7 do not form a separate family.
+The solution has the form $\Sigma^{-1}\mu$ with $\mu = \mathbf{1}$, normalised to sum to one. The minimum-variance portfolio is the mean-variance portfolio for an investor who assumes every asset has the same expected return. The formulas are algebraically identical under these assumptions. It is the first entry in the equivalence table of §8.2. It is the reason the "risk-based" methods of §7 do not form a separate family.
 
 ## 5.2 The frontier, and two-fund separation
 
@@ -697,9 +689,9 @@ Separate the two jobs that $\Sigma$ does before inverting anything. Analysts est
 | Volatilities $D$ | $N$ | Easy. Realised volatility from daily data is accurate within weeks. It is the most forecastable quantity in finance |
 | Correlations $C$ | $N(N-1)/2$ | Hard. Quadratically many parameters, each individually noisy, and the errors interact through the inverse |
 
-[Fact] Essentially all of the difficulty lies in $C$, and so does essentially all of the $N^2$ growth. This suggests, correctly, that the most valuable regularisation acts on the correlation matrix and leaves the volatilities alone. §9.5 turns that into a concrete implementation rule.
+[Fact] Essentially all of the difficulty lies in $C$, and so does essentially all of the $N^2$ growth. This suggests, correctly, that regularisation can act on the correlation matrix and leaves the volatilities alone. §9.5 turns that into a concrete implementation rule.
 
-## 5.4 What $\Sigma^{-1}$ actually is: the regression identity
+## 5.4 What $\Sigma^{-1}$ is: the regression identity
 
 The following result makes everything else intuitive. It is standard in multivariate statistics. [Stevens (1998)](https://www.federalreserve.gov/pubs/ifdp/1995/528/ifdp528.pdf) brought it into portfolio theory, where it remains underused.
 
@@ -733,11 +725,11 @@ Here $\alpha_i \equiv \mu_i - \sum_{j\neq i}\beta_{ij}\mu_j$ is the **residual a
 
 This one line reorganises the whole subject. It supports four readings.
 
-**1. The optimiser responds to expected returns net of replication, not to raw expected returns.** Suppose an asset's forecast return is exactly what its replicating portfolio already delivers. Then $\alpha_i = 0$, and the asset correctly receives *zero* weight, however attractive its headline number looks. This also explains why adding a highly correlated asset to a universe can change the existing weights drastically. The addition changes every other asset's $\alpha_i$ and $R_i^2$ at once.
+1. The optimiser responds to expected returns net of replication, not to raw expected returns. Suppose an asset's forecast return is exactly what its replicating portfolio already delivers. Then $\alpha_i = 0$, and the asset correctly receives *zero* weight, however attractive its headline number looks. This also explains why adding a highly correlated asset to a universe can change the existing weights drastically. The addition changes every other asset's $\alpha_i$ and $R_i^2$ at once.
 
-**2. Every position is a hedged bet, sized by its own Sharpe ratio.** The form $\alpha_i / s_i^2$ is exactly the sizing that would apply to a single stand-alone asset with mean $\alpha_i$ and variance $s_i^2$. It is that asset's own Sharpe ratio $\alpha_i/s_i$, divided once more by $s_i$ to turn a ratio into a position size. Mean-variance optimisation therefore does nothing exotic. It hedges each asset against all the others, then sizes each hedged residual independently. This describes the optimiser much better than "it balances risk and return across the portfolio."
+2. Every position is a hedged bet, sized by its own Sharpe ratio. The form $\alpha_i / s_i^2$ is exactly the sizing that would apply to a single stand-alone asset with mean $\alpha_i$ and variance $s_i^2$. It is that asset's own Sharpe ratio $\alpha_i/s_i$, divided once more by $s_i$ to turn a ratio into a position size. Mean-variance optimisation therefore does nothing exotic. It hedges each asset against all the others, then sizes each hedged residual independently. This describes the optimiser much better than "it balances risk and return across the portfolio."
 
-**3. $1/(1-R_i^2)$ is the leverage amplifier, and it has no bound.** As an asset becomes more replicable, $R_i^2 \to 1$ and the weight diverges. The two-asset example of §1.6 is exactly this case. Regressing one asset on the other gives $R^2 = \rho^2$, so at $\rho = 0.99$ the amplifier is $1/(1-0.99^2) \approx 50$. It acts on a residual alpha of $\alpha_1 = 0.06 - 0.99 \times 0.05 = 0.0105$, not on the 6% headline return. That product, divided by $\sigma_1^2 = 0.04$ and normalised so that the weights sum to one, produced the 18× gross exposure.
+3. $1/(1-R_i^2)$ is the leverage amplifier, and it has no bound. As an asset becomes more replicable, $R_i^2 \to 1$ and the weight diverges. The two-asset example of §1.6 is exactly this case. Regressing one asset on the other gives $R^2 = \rho^2$, so at $\rho = 0.99$ the amplifier is $1/(1-0.99^2) \approx 50$. It acts on a residual alpha of $\alpha_1 = 0.06 - 0.99 \times 0.05 = 0.0105$, not on the 6% headline return. That product, divided by $\sigma_1^2 = 0.04$ and normalised so that the weights sum to one, produced the 18× gross exposure.
 
 **4. The key consequence follows.** An analyst estimates $R_i^2$ by regressing on $N-1$ regressors with $T$ observations. Suppose asset $i$ has *no genuine relation* to the others. Under that null hypothesis, the expected in-sample $R^2$ is not zero. It is
 
@@ -745,9 +737,9 @@ $$
 \mathbb{E}\big[\hat R_i^2\big] \;=\; \frac{N-1}{T-1} \;\approx\; q .
 $$
 
-The sample therefore indicates that every asset is about $q$-replicable, when none of them is replicable at all. Put $\hat R_i^2 = q$ into the boxed formula in place of the true $R_i^2 = 0$. The denominator shrinks by a factor of $1-q$, so the weight grows by roughly $1/(1-q)$. **§5.5 obtains the same constant from the Marchenko–Pastur spectrum, and §5.6 derives it again from the Wishart inverse.**
+The sample therefore indicates that every asset is about $q$-replicable, when none of them is replicable at all. Put $\hat R_i^2 = q$ into the boxed formula in place of the true $R_i^2 = 0$. The denominator shrinks by a factor of $1-q$, so the weight grows by roughly $1/(1-q)$. §5.5 obtains the same constant from the Marchenko–Pastur spectrum, and §5.6 derives it again from the Wishart inverse.
 
-The agreement needs an exact statement. The three results are not independent confirmations. The regression identity above is an algebraic fact about *any* positive-definite matrix. Applying it to $S$ and applying the inverse-Wishart expectation to $S$ are the same statement expressed two ways: one asset by asset, the other over the whole matrix. The spectral integral states the same fact a third time, in the eigenbasis. **It is one fact expressed in three ways.**
+The agreement needs an exact statement. The three results are not independent confirmations. The regression identity above is an algebraic fact about *any* positive-definite matrix. Applying it to $S$ and applying the inverse-Wishart expectation to $S$ are the same statement expressed two ways: one asset by asset, the other over the whole matrix. The spectral integral states the same fact a third time, in the eigenbasis. It is one fact expressed in three ways.
 
 The agreement therefore adds interpretation and no corroboration. The spectral form shows *where* the bias occurs: in the small eigenvalues. The regression form shows *which assets* carry it: the replicable ones. Only the regression form gives a quantity to compute per asset, which is the diagnostic below.
 
@@ -769,9 +761,9 @@ $$
 
 The law has three useful properties.
 
-**The law is a prediction, not a description.** Theory gives the noise spectrum *before* the analyst examines the data. Anything inside $[\lambda_-, \lambda_+]$ is consistent with pure noise, and anything outside is not. This turns "how much of the correlation matrix is real?" from a judgement call into a test. [Laloux and co-authors (1999)](https://link.aps.org/doi/10.1103/PhysRevLett.83.1467) used exactly this property.
+The law predicts the sample eigenvalue distribution under its stated population assumptions. Theory gives the noise spectrum *before* the analyst examines the data. Anything inside $[\lambda_-, \lambda_+]$ is consistent with pure noise, and anything outside is not. This turns "how much of the correlation matrix is real?" from a judgement call into a test. [Laloux and co-authors (1999)](https://link.aps.org/doi/10.1103/PhysRevLett.83.1467) used exactly this property.
 
-**The spread is severe at realistic $q$.** The implied condition number of a pure-noise matrix is $\kappa = \lambda_+/\lambda_- = \big((1+\sqrt q)/(1-\sqrt q)\big)^2$. The table evaluates it at five values of $q$.
+The spread is severe at realistic $q$. The implied condition number of a pure-noise matrix is $\kappa = \lambda_+/\lambda_- = \big((1+\sqrt q)/(1-\sqrt q)\big)^2$. The table evaluates it at five values of $q$.
 
 | $q$ | $\lambda_-$ | $\lambda_+$ | $\kappa$ (noise only) |
 |---|---|---|---|
@@ -792,11 +784,11 @@ $$
 \;=\; \frac{1}{1-q} .
 $$
 
-**The average eigenvalue of a pure-noise correlation matrix is exactly 1, and the average of its reciprocals is $1/(1-q)$.** That is the whole bias, taken directly from the spectrum. §5.6 derives the same constant by a different route.
+The average eigenvalue of a pure-noise correlation matrix is exactly 1, and the average of its reciprocals is $1/(1-q)$. That is the whole bias, taken directly from the spectrum. §5.6 derives the same constant by a different route.
 
 Two numbers are easy to confuse here, because they differ a lot. $1/(1-q)$ is an **average** over the spectrum. At $q = 1/3$ it is 1.5, a 50% inflation. The *worst single direction* is a different and much larger quantity, $1/\lambda_- = (1-\sqrt q)^{-2}$, which is 5.6 at the same $q$. The 14:1 leverage spread of §2.3 concerns the extremes. The $1/(1-q)$ of §2.4 and §5.6 concerns the average. Both follow from the same spreading. A portfolio concentrated in the lowest-variance direction suffers the extreme, and a diversified one suffers something closer to the average. That is why the ratio of §5.6 and the measured 1.155 of §9.8 are mild compared with the alarming figure in §2.3.
 
-## 5.6 Why the minimum-variance portfolio misstates its own risk
+## 5.6 Risk underestimation in sample-based minimum-variance portfolios {#why-the-minimum-variance-portfolio-misstates-its-own-risk}
 
 This subsection derives the $(1-q)$ results quoted in §2.4. Let $S$ be the sample covariance from $T$ observations, so that $TS \sim W_N(\Sigma, T)$. This is a Wishart matrix with $T$ degrees of freedom. That count assumes a known mean. Subtracting an estimated mean costs one degree of freedom and changes nothing below. The key fact is the inverse-Wishart expectation, valid whenever $T > N+1$:
 
@@ -804,7 +796,7 @@ $$
 \mathbb{E}\big[S^{-1}\big] \;=\; \frac{T}{T - N - 1}\,\Sigma^{-1} .
 $$
 
-**The inverse is biased upward, by a factor of about $1/(1-q)$.** The sample covariance itself is unbiased. Its inverse is biased, and the optimiser uses the inverse. Inversion is convex, so Jensen's inequality guarantees a bias. The aspect ratio sets the size of the bias.
+The inverse is biased upward, by a factor of about $1/(1-q)$. The sample covariance itself is unbiased. Its inverse is biased, and the optimiser uses the inverse. Inversion is convex, so Jensen's inequality guarantees a bias. The aspect ratio sets the size of the bias.
 
 The GMV portfolio built on $S$ *reports* the variance $\hat\sigma^2_{\text{pred}} = 1/(\mathbf{1}'S^{-1}\mathbf{1})$. This is the $1/a$ of §5.2, computed from the sample. The same subsection gives $\sigma^2_{\text{opt}} = 1/(\mathbf{1}'\Sigma^{-1}\mathbf{1})$. Taking expectations in the denominator gives
 
@@ -823,9 +815,9 @@ $$
 \;\approx\; \frac{\sigma^2_{\text{opt}}}{1-q} .
 $$
 
-Both statements hold to leading order, in the limit of large $N$ and $T$ with $q$ fixed. The simulation in the figure of §2.4 tracks them closely up to $q \approx 0.8$. Dividing one by the other gives the main result. **Realised variance exceeds predicted variance by a factor of $1/(1-q)^2$. In volatility terms, the factor is $1/(1-q)$.**
+Both statements hold to leading order, in the limit of large $N$ and $T$ with $q$ fixed. The simulation in the figure of §2.4 tracks them closely up to $q \approx 0.8$. Dividing one by the other gives the main result. Realised variance exceeds predicted variance by a factor of $1/(1-q)^2$. In volatility terms, the factor is $1/(1-q)$.
 
-The two errors compound and do not offset, so the error is dangerous and not merely inaccurate. The optimiser takes more risk than is optimal *and* reports less risk than it takes. Both errors have the same cause. Suppose a risk report uses the same covariance matrix that built the portfolio. The report will confirm that the portfolio is safe, using exactly the numbers that made it unsafe. §11.2 turns this into a monitoring rule.
+The two errors compound and do not offset, so the error is dangerous and not inaccurate. The optimiser takes more risk than is optimal *and* reports less risk than it takes. Both errors have the same cause. Suppose a risk report uses the same covariance matrix that built the portfolio. The report will confirm that the portfolio is safe, using exactly the numbers that made it unsafe. §11.2 turns this into a monitoring rule.
 
 ## 5.7 The condition number as a working diagnostic
 
@@ -866,11 +858,11 @@ Computing $\kappa$ costs one `eigvalsh` call and needs no forecast. It therefore
 
 # 6. Estimating the covariance matrix {#6-estimating-the-covariance-matrix}
 
-## 6.1 The one axis that organises this section
+## 6.1 Covariance estimators by structural assumptions {#the-one-axis-that-organises-this-section}
 
 The dozen named estimators in this section share one idea:
 
-> **Every estimator sets how much structure to impose in exchange for less estimation error.**
+> Every estimator sets how much structure to impose in exchange for less estimation error.
 
 The sample covariance sits at one end. It has no structure, no bias and maximal variance. A single number applied to everything sits at the other end. It has total structure, large bias and no variance. Every useful estimator lies between the two. The choice is a bias-variance trade-off. Because of §2, the variance term is almost always the binding one.
 
@@ -898,7 +890,7 @@ Each estimator below has the same six fields: intuition, definition, assumptions
 
 **Failure modes.** The matrix is singular whenever $T \le N$, and near-singular well before that. The table in §5.5 gives the numbers. The eigenvalue spreading of §2.3 is at its maximum here, because nothing reduces it. The estimator is highly sensitive to outliers. A single 10-sigma day enters squared and can dominate a covariance entry. The estimator also mis-estimates without any error message when assets trade in different time zones (§9.3).
 
-**When preferred.** Use it when $q$ is below about 0.05, which means a genuinely small universe with a long history. It also serves as the baseline for every other estimator to beat. Never use it in production above $q \approx 0.1$ without regularisation. [Practice] Compute it in every case, because most other estimators are functions of it.
+**When preferred.** Use it when $q$ is below about 0.05, which means a small universe with a long history. It also serves as the baseline for every other estimator to beat. Never use it in production above $q \approx 0.1$ without regularisation. [Practice] Compute it in every case, because most other estimators are functions of it.
 
 ## 6.3 Exponentially weighted (EWMA / RiskMetrics)
 
@@ -918,7 +910,7 @@ $$
 
 At the standard $\theta = 0.94$, the effective sample size is **32 observations**. A RiskMetrics covariance matrix on a universe of 100 assets therefore has an effective aspect ratio of $q_{\text{eff}} = 100/32 = 3.1$. That aspect ratio makes the matrix effectively singular, however many years of history it receives. [Practice] The matrix still inverts, because the arithmetic runs on all $T$ rows. But the result is numerically meaningless, and the optimiser uses it anyway. **Compute $N/T_{\text{eff}}$, not $N/T$.** A universe of 100 names needs $\theta \gtrsim 0.995$, or $T_{\text{eff}} \approx 400$, before the matrix is usable for optimisation at all.
 
-**When preferred.** EWMA works well for volatilities. Responsiveness genuinely helps there, and $N$ parameters are cheap to estimate. EWMA is dangerous for correlations at any realistic $N$. [Practice] A sensible hybrid is common and rarely written down. Apply EWMA with a short decay to the volatilities. Estimate the correlation matrix on a much longer window. Then recombine them as $\hat\Sigma = \hat D\hat C\hat D$.
+**When preferred.** EWMA works well for volatilities. Responsiveness helps there, and $N$ parameters are cheap to estimate. EWMA is dangerous for correlations at any realistic $N$. [Practice] A sensible hybrid is common and rarely written down. Apply EWMA with a short decay to the volatilities. Estimate the correlation matrix on a much longer window. Then recombine them as $\hat\Sigma = \hat D\hat C\hat D$.
 
 ## 6.4 Constant correlation
 
@@ -930,9 +922,9 @@ At the standard $\theta = 0.94$, the effective sample size is **32 observations*
 
 **Cost.** Trivial. The inverse has a closed form through Sherman–Morrison and never needs a decomposition.
 
-**Failure modes.** The estimator discards all sector and industry structure. For equities, that structure is a large part of the true covariance, and strategies can trade on it. The estimator destroys any strategy whose edge comes from relative value within a sector.
+**Failure modes.** The estimator discards all sector and industry structure. For equities, that structure is a large part of the true covariance, and strategies can trade on it. The estimator omits within-sector covariance differences that relative-value strategies may require.
 
-**When preferred.** Rarely on its own. It is the single most useful *shrinkage target* (§6.5), and it is a surprisingly strong benchmark. Ledoit and Wolf's own work returns repeatedly to two targets, constant correlation and single index. Both capture the dominant market mode with almost no parameters.
+**When preferred.** Rarely on its own. It supplies a shrinkage target (§6.5) and a benchmark for out-of-sample evaluation. Ledoit and Wolf's own work returns repeatedly to two targets, constant correlation and single index. Both capture the dominant market mode with almost no parameters.
 
 ## 6.5 Linear shrinkage (Ledoit–Wolf)
 
@@ -951,7 +943,7 @@ Here $\Phi$ is a target with few parameters. Common choices are the identity sca
 
 **Cost.** $O(N^2T)$, dominated by forming $S$. `scikit-learn` provides `LedoitWolf` and `OAS`. Without it, the estimator takes a handful of lines to write.
 
-**Failure modes.** The optimal intensity is optimal for *matrix* estimation. It is not optimal for *portfolio* performance, because the two objectives differ. Portfolio variance weights the small-eigenvalue directions far more heavily than Frobenius loss does. [Contested] In practice the Frobenius-optimal $\delta$ is usually somewhat too small for portfolio use, and shrinking harder often does better out of sample. Shrinking toward the identity also distorts the volatility structure, because it pulls up an asset with genuinely low volatility. For that reason a target in correlation space is generally better (§9.5). Finally, a single $\delta$ applies one affine map to the whole spectrum. §5.5 says the distortion is not uniform. The largest eigenvalue needs almost no correction, and the smallest needs a great deal. §6.6 fixes exactly this.
+**Failure modes.** The optimal intensity is optimal for *matrix* estimation. It is not optimal for *portfolio* performance, because the two objectives differ. Portfolio variance weights the small-eigenvalue directions far more heavily than Frobenius loss does. [Contested] In practice the Frobenius-optimal $\delta$ is usually somewhat too small for portfolio use, and shrinking harder often does better out of sample. Shrinking toward the identity also distorts the volatility structure, because it pulls up an asset with low volatility. For that reason a target in correlation space is generally better (§9.5). Finally, a single $\delta$ applies one affine map to the whole spectrum. §5.5 says the distortion is not uniform. The largest eigenvalue needs almost no correction, and the smallest needs a great deal. §6.6 fixes exactly this.
 
 **When preferred.** [Practice] **Recommendation: this is the default.** If the covariance matrix receives only one treatment, use this one. The method is well tested and cheap, and it captures most of the available improvement. The method derives its intensity instead of guessing it, but the user can still set a higher value. Treat $\delta^\star$ as a floor, not a final answer, for the reason given under failure modes. §9.8 shows what raising it buys. Every later estimator in this section is a refinement with a worse ratio of effort to benefit.
 
@@ -967,7 +959,7 @@ Here $\Phi$ is a target with few parameters. Common choices are the identity sca
 
 **Failure modes.** The spectral estimation needs a reasonably large $N$ to be meaningful. Below roughly 50 assets the estimate rests on too few eigenvalues, and linear shrinkage does as well. The theory assumes IID observations, so the method is as sensitive to non-stationarity as every other estimator. [Contested] Its out-of-sample advantage over well-tuned linear shrinkage is real but modest in most published comparisons. The advantage can vanish once the backtest includes transaction costs.
 
-**When preferred.** Use it for large universes ($N \gtrsim 100$) with $q$ between roughly 0.2 and 1. Use it when the user optimises the portfolio and does not merely report its risk, and when a few basis points of variance reduction justify the implementation effort. Ledoit and Wolf's own [2022 review](https://www.econ.uzh.ch/dam/jcr:e946b1e3-35e8-4c4f-894f-5f4306bf28a5/jfec_2022.pdf) guides the choice of variant.
+**When preferred.** Use it for large universes ($N \gtrsim 100$) with $q$ between roughly 0.2 and 1. Use it when the user optimises the portfolio and does not report its risk, and when a few basis points of variance reduction justify the implementation effort. Ledoit and Wolf's own [2022 review](https://www.econ.uzh.ch/dam/jcr:e946b1e3-35e8-4c4f-894f-5f4306bf28a5/jfec_2022.pdf) guides the choice of variant.
 
 ## 6.7 Random-matrix eigenvalue clipping
 
@@ -979,7 +971,7 @@ Here $\Phi$ is a target with few parameters. Common choices are the identity sca
 
 **Cost.** One eigendecomposition, $O(N^3)$, plus a short fitting loop.
 
-**Failure modes.** The hard threshold is arbitrary at the margin. The method treats an eigenvalue just inside the edge as pure noise and one just outside as pure signal. The two are nearly indistinguishable. Nonlinear shrinkage (§6.6) is the smooth version, and it generally dominates clipping. Fat tails inflate the empirical edge, so a naive fit clips too much during turbulent periods. [Practice] Clipping also destroys genuine structure in the small eigenvalues, such as tightly cointegrated pairs. That is fatal if the strategy trades that structure.
+**Failure modes.** The hard threshold is arbitrary at the margin. The method treats an eigenvalue just inside the edge as pure noise and one just outside as pure signal. The two are nearly indistinguishable. Nonlinear shrinkage (§6.6) is the smooth version, and it generally dominates clipping. Fat tails inflate the empirical edge, so a fit that assumes thin tails clips too much during turbulent periods. [Practice] Clipping can also remove structure in the small eigenvalues, such as tightly cointegrated pairs. This can misstate risk for a strategy that trades that structure.
 
 **When preferred.** Use it when transparency matters. Clipping reports *how many* real risk factors the data support. That is a useful diagnostic in its own right, and it is easy to explain to a risk committee. As an estimator, §6.6 has largely replaced it.
 
@@ -989,7 +981,7 @@ Here $\Phi$ is a target with few parameters. Common choices are the identity sca
 
 **Definition.** $\hat\Sigma = F\Omega F' + \Psi$. Here $F$ is the $N \times K$ matrix of loadings, $\Omega$ is the $K \times K$ factor covariance and $\Psi$ is diagonal. The loadings come from *observable* characteristics, such as sector, size, value, momentum, duration and country. That distinguishes this family from §6.9. The parameter count drops from $O(N^2)$ to $O(NK)$.
 
-**Assumptions.** The factor set spans the systematic risk, and the residuals are genuinely uncorrelated. The second assumption is the one that fails.
+**Assumptions.** The factor set spans the systematic risk, and the residuals are uncorrelated. The second assumption is the one that fails.
 
 **Cost.** $O(NK^2 + K^3)$. The inverse has a closed form through the Sherman–Morrison–Woodbury identity and never requires an $N \times N$ decomposition. That is a large practical advantage when $N$ runs into the thousands.
 
@@ -1051,7 +1043,7 @@ Here $\Phi$ is a target with few parameters. Common choices are the identity sca
 
 **Failure modes.** When the assumption above fails, a robustified risk model may ignore exactly the days that matter. Robust estimators also interact badly with shrinkage. Both pull toward the centre, and the combined effect is easy to overdo.
 
-**When preferred.** Use it for *data errors*, where the outlier is genuinely spurious. Examples are bad prints, stale quotes and mis-scaled corporate actions. [Practice] Treat this as a data-cleaning step (§9.2–§9.3), not a modelling step. Clean the errors robustly, then estimate on the cleaned series without further robustification.
+**When preferred.** Use it for *data errors*, where the outlier is spurious. Examples are bad prints, stale quotes and mis-scaled corporate actions. [Practice] Treat this as a data-cleaning step (§9.2–§9.3), not a modelling step. Clean the errors robustly, then estimate on the cleaned series without further robustification.
 
 ```{=latex}
 \newpage
@@ -1059,13 +1051,13 @@ Here $\Phi$ is a target with few parameters. Common choices are the identity sca
 
 ## 6.13 Comparison
 
-The table compares the estimators on the attributes that separate them. The ratings are this chapter's assessment, not measurements.
+The table compares the estimators on the attributes that separate them. The ratings express the author's assessment.
 
 | Estimator | Structure imposed | Cost | Needs $T > N$ | Main risk |
 |---|---|---|---|---|
 | Sample | None | Low | Yes | Unusable above $q \approx 0.1$ |
 | EWMA | Recency | Very low | Effectively | Misjudged $T_{\text{eff}}$ (§6.3) |
-| Constant correlation | Extreme | Trivial | No | Destroys sector structure |
+| Constant correlation | Extreme | Trivial | No | Omits sector-specific correlations |
 | Linear shrinkage | Moderate, tunable | Low | No | One $\delta$ for all eigenvalues |
 | Nonlinear shrinkage | Moderate, adaptive | Medium | No | Implementation effort |
 | RMT clipping | Moderate | Medium | No | Hard threshold; kills real spreads |
@@ -1083,7 +1075,7 @@ The table compares the estimators on the attributes that separate them. The rati
 > 4. EWMA's effective sample size is $(1+\theta)/(1-\theta)$. This is only 32 observations at the standard $\theta = 0.94$. A RiskMetrics correlation matrix is unusable for optimisation above about 30 assets, and it gives no warning.
 > 5. Split the problem. Volatilities are easy and benefit from responsiveness. Correlations are hard and benefit from long windows. Estimate them separately, then recombine.
 > 6. A factor model's diagonal residual assumption removes exactly what a relative-value book trades. If the edge comes from residual correlation, a standard factor risk model will report the position as riskless.
-> 7. Robust estimation is a data-cleaning tool, not a modelling tool. In markets, the outliers are usually the information.
+> 7. Robust estimation limits sensitivity to outliers. It does not by itself specify a model of time-varying risk. In markets, the outliers are usually the information.
 
 ---
 
@@ -1095,7 +1087,7 @@ The table compares the estimators on the attributes that separate them. The rati
 
 ## 7.1 How to read this section
 
-Each rule below has the same six fields. One field is unusual: **what the rule implicitly assumes about $\mu$ and $\Sigma$.** Every rule here is $w \propto \hat\Sigma^{-1}\hat\mu$ for some choice, including the rules that explicitly disclaim optimisation. Naming that choice is the fastest way to see how a rule behaves when its assumptions fail. Filling in that field for all 11 rules gives the taxonomy of §8 directly.
+Each rule below has the same six fields. One field is unusual: what the rule implicitly assumes about $\mu$ and $\Sigma$. Every rule here is $w \propto \hat\Sigma^{-1}\hat\mu$ for some choice, including the rules that explicitly disclaim optimisation. Naming that choice is the fastest way to see how a rule behaves when its assumptions fail. Filling in that field for all 11 rules gives the taxonomy of §8 directly.
 
 A rule that "doesn't use expected returns" uses a *particular* vector of expected returns. It chooses that vector for statistical stability and not for plausibility. That is often a good trade. It is still a choice, and not an abstention. Practitioners who treat it as an abstention find their own portfolios surprising.
 
@@ -1143,11 +1135,11 @@ A rule that "doesn't use expected returns" uses a *particular* vector of expecte
 
 ## 7.5 Maximum diversification
 
-**Intuition.** Maximise the gap between the weighted-average volatility of the holdings and the volatility the portfolio actually realises. That gap *is* diversification.
+**Intuition.** Maximise the gap between the weighted-average volatility of the holdings and the volatility the portfolio realises. That gap *is* diversification.
 
 **Definition.** Maximise the **diversification ratio** $\mathrm{DR}(w) = (w'\sigma)/\sqrt{w'\Sigma w}$, where $\sigma$ is the vector of asset volatilities. The solution is $w \propto \Sigma^{-1}\sigma$ ([Choueifaty & Coignard, 2008](https://www.tobam.fr/wp-content/uploads/2014/12/TOBAM-JoPM-Maximum-Div-2008.pdf)).
 
-**Implied beliefs.** $\mu \propto \sigma$: every asset has the same Sharpe ratio. This is a genuinely defensible prior, and arguably more defensible than that of GMV. Equal Sharpe ratios are roughly what an efficient market with risk-averse investors would produce.
+**Implied beliefs.** $\mu \propto \sigma$: every asset has the same Sharpe ratio. This prior differs from the equal-expected-return assumption of GMV. Equal Sharpe ratios are roughly what an efficient market with risk-averse investors would produce.
 
 **Cost.** One solve, as for GMV.
 
@@ -1167,7 +1159,7 @@ A rule that "doesn't use expected returns" uses a *particular* vector of expecte
 
 **Failure modes.** The volatility of ERC always lies between that of the minimum-variance portfolio and that of $1/N$. This guarantee is useful, and it also caps how much ERC can help. ERC never shorts and never concentrates, so it is *robust*. The robustness comes from ignoring most of the information in $\Sigma$. [Contested] The levered version scales risk parity up to equity-like volatility. Its results depend heavily on the bond leg and on borrowing costs, as is well known.
 
-**When preferred.** Use it for multi-asset allocation, where the assets have genuinely different volatilities and the answer must be defensible, explainable and low in turnover. [Practice] ERC behaves best of the risk-based rules in production. Of these rules, it is also the easiest to explain to someone who will not read §5.
+**When preferred.** Use it for multi-asset allocation, where the assets have different volatilities and the answer must be defensible, explainable and low in turnover. [Practice] ERC behaves best of the risk-based rules in production. Of these rules, it is also the easiest to explain to someone who will not read §5.
 
 ## 7.7 Mean-variance with an explicit $\mu$
 
@@ -1179,7 +1171,7 @@ A rule that "doesn't use expected returns" uses a *particular* vector of expecte
 
 **Cost.** One solve.
 
-**Failure modes.** Every failure in §2 applies. Specifically, the portfolio concentrates on whichever assets have the most extreme $\hat\mu$, and those assets disproportionately carry the largest forecast errors. The damage scales with the *dispersion* of $\hat\mu$, not its accuracy. A signal that ranks correctly but is badly scaled will still wreck the portfolio.
+**Failure modes.** Every failure in §2 applies. Specifically, the portfolio concentrates on whichever assets have the most extreme $\hat\mu$, and those assets disproportionately carry the largest forecast errors. Sensitivity increases with the dispersion of $\hat\mu$, even when forecast rankings are accurate. Incorrect forecast scaling can therefore produce excessive concentration.
 
 **When preferred.** Use it when a real signal exists and out-of-sample tests have validated it. Even then, [Practice] the signal should almost always enter in a *moderated* form. Rank-transform it, winsorise it, scale it to a sensible dispersion and shrink it toward zero. A common industry practice converts a signal to cross-sectional z-scores, clips at ±2 or ±3, and multiplies by a modest assumed information coefficient. The practice is defensible, despite looking crude. The optimiser exploits any error of scale left in the input.
 
@@ -1221,7 +1213,7 @@ A rule that "doesn't use expected returns" uses a *particular* vector of expecte
 
 **Cost.** A convex programme. The $\ell_2$ version is a QP. The $\ell_1$ version becomes a QP once the formulation splits $w$ into positive and negative parts. That split makes the constraint linear. Both are fast at realistic $N$.
 
-**Failure modes.** $c$ is a tuning parameter, so choose it out of sample. Otherwise the overfitting simply moves to $c$. The $\ell_1$ constraint produces sparse portfolios. Sparsity sounds appealing, but the solution then jumps discontinuously as the inputs change, which raises turnover.
+**Failure modes.** $c$ is a tuning parameter, so choose it out of sample. Otherwise the procedure can overfit $c$. The $\ell_1$ constraint produces sparse portfolios. Sparsity sounds appealing, but the solution then jumps discontinuously as the inputs change, which raises turnover.
 
 **When preferred.** Use it when explicit, explainable control over gross exposure and position size is required. Institutions usually require it. [Practice] Regularisation most often takes this form in production. A leverage limit is easier to defend to a risk committee than a shrinkage intensity, even though §8.2 shows that the two are the same thing.
 
@@ -1322,7 +1314,7 @@ A design is a point in this five-dimensional space. A method's name, such as "mi
 
 ## 8.2 The equivalences
 
-This half page is the most valuable in the chapter. Each row states that two things that look different are the same, and says whether the identity is exact or only approximate. **A practitioner who does not know these identities will apply the same correction three times under three names.**
+The following identities relate the regularisation methods. Each row states that two things that look different are the same, and says whether the identity is exact or only approximate. A practitioner who does not know these identities will apply the same correction three times under three names.
 
 **Exact identities.**
 
@@ -1343,11 +1335,11 @@ This half page is the most valuable in the chapter. Each row states that two thi
 | Black–Litterman with no views | Reverse-optimised market weights | The posterior equals the prior |
 | Any efficient portfolio | An affine combination of GMV and tangency | Two-fund separation (§5.2). The two weights sum to one but may be negative |
 
-The bold row is the most consequential result in the practical history of the field. [Jagannathan & Ma (2003)](https://www.nber.org/papers/w8922) solved minimum variance subject to $w \ge 0$. They showed that the Karush–Kuhn–Tucker conditions make the solution *identical* to the unconstrained solution on a modified matrix, $\tilde\Sigma = \Sigma - \zeta\mathbf 1' - \mathbf 1\zeta'$. Here $\zeta \ge 0$ holds the multipliers on the non-negativity constraints. The modification reduces the covariances of assets that the unconstrained solution would short. That is precisely shrinkage, reached by a completely different derivation.
+The no-short-constraint row gives the covariance-adjustment identity. [Jagannathan & Ma (2003)](https://www.nber.org/papers/w8922) solved minimum variance subject to $w \ge 0$. They showed that the Karush–Kuhn–Tucker conditions make the solution *identical* to the unconstrained solution on a modified matrix, $\tilde\Sigma = \Sigma - \zeta\mathbf 1' - \mathbf 1\zeta'$. Here $\zeta \ge 0$ holds the multipliers on the non-negativity constraints. The modification reduces the covariances of assets that the unconstrained solution would short. That is precisely shrinkage, reached by a completely different derivation.
 
 Two practical consequences follow.
 
-**A no-short constraint is a statistical estimator, and often a good one. It does not simply cost performance, as a business restriction would.** This explains an otherwise puzzling record. Constrained naive optimisation kept beating unconstrained sophisticated optimisation.
+A no-short constraint is a statistical estimator, and often a good one. Its effect includes regularisation as well as the restriction on feasible portfolios. This explains an otherwise puzzling record. Constrained sample-based optimisation kept beating unconstrained sophisticated optimisation.
 
 **Regularisation compounds.** Suppose a portfolio shrinks its covariance matrix, imposes a long-only constraint, caps position sizes and adds a turnover penalty. It has applied four shrinkages, and not one strategy plus three prudent safeguards. The combined effect is frequently a portfolio far closer to $1/N$ than anyone intended. Worse, each component looks conservative in isolation. [Practice] **Recommendation: measure the total.** Compare the final weights with the unregularised solution *and* with $1/N$, and see which is nearer.
 
@@ -1362,19 +1354,19 @@ Two practical consequences follow.
 | Kelly | Mean-variance with $\gamma = 1$ | Exact only in the small-return limit |
 | Fractional Kelly at $f$ | Mean-variance with $\gamma = 1/f$ | Same caveat |
 
-## 8.3 Which slot actually matters
+## 8.3 Which slot matters
 
 The taxonomy yields this ordering. It is this chapter's assessment and not a measured result, though the evidence of §2.5 strongly supports its first item.
 
 The list ranks the five *slots*. Data quality is not a slot, because it comes before the whole formula. §9.1 ranks it above everything here, and the ranking is literal. A bug in synchronicity (§9.3) outweighs every choice below. The ordering that follows assumes clean data and asks which slot matters most.
 
-**1. S3, the return view, dominates the other four combined.** Whether a forecast enters the formula, and how dispersed it is, changes outcomes more than every other slot together. The 22 : 2 : 1 ratio of Chopra–Ziemba is the quantitative version. The binary decision *"is there a real $\mu$ or not"* is the most consequential line in the codebase.
+1. S3, the return view, dominates the other four combined. Whether a forecast enters the formula, and how dispersed it is, changes outcomes more than every other slot together. The 22 : 2 : 1 ratio of Chopra–Ziemba is the quantitative version. The evidence for an expected-return forecast determines whether it should enter the allocation rule.
 
-**2. S2 and S4 jointly, but only as a binary.** Whether to regularise matters enormously. *Which* regulariser to pick matters much less. Linear shrinkage, eigenvalue clipping, a long-only constraint and a cap on gross exposure all buy most of the same improvement, because §8.2 shows that they are the same act. Choose the one that can be explained and monitored.
+2. S2 and S4 jointly, but only as a binary. Whether to regularise matters enormously. *Which* regulariser to pick matters much less. Linear shrinkage, eigenvalue clipping, a long-only constraint and a cap on gross exposure all buy most of the same improvement, because §8.2 shows that they are the same act. Choose the one that can be explained and monitored.
 
-**3. S5, leverage.** It sets the volatility that the portfolio actually realises, which is what investors notice. It is orthogonal to composition and easy to change.
+**3. S5, leverage.** It sets the volatility that the portfolio realises, which is what investors notice. It is orthogonal to composition and easy to change.
 
-**4. S1, the covariance estimator, matters least.** *Conditional on some regularisation*, the choice between a shrunk sample matrix, a factor model and nonlinear shrinkage is real but second-order. It is typically worth a few percent of portfolio variance, not a multiple of it.
+4. S1, the covariance estimator, matters least. *Conditional on some regularisation*, the choice between a shrunk sample matrix, a factor model and nonlinear shrinkage is real but second-order. It is typically worth a few percent of portfolio variance, not a multiple of it.
 
 Point 4 is counterintuitive, and half of this chapter concerns covariance estimation.
 
@@ -1437,7 +1429,7 @@ The last row causes more confusion than any other. A factor model used for risk 
 >
 > 1. The formula has five slots: covariance estimator, regulariser, return view, constraints and leverage. Every named method is a point in this space, and most names fix only two or three of the slots.
 > 2. Minimum variance, maximum diversification, inverse volatility, ERC and $1/N$ are one formula. They use two choices of $\mu$, $\mathbf 1$ or $\sigma$, and five different amounts of structure imposed on $\Sigma$. They form no separate "risk-based" family.
-> 3. The most important result is Jagannathan and Ma's identity. A long-only constraint *is* covariance shrinkage. Constraints are estimators, not concessions.
+> 3. Jagannathan and Ma's identity connects constraints and covariance adjustment. A long-only constraint *is* covariance shrinkage. Constraints change the effective estimator.
 > 4. Regularisers compound and are not independent safeguards. Shrinkage plus long-only plus position caps plus a turnover penalty adds up to four shrinkages. Measure how close the result is to $1/N$. The portfolio may already be there.
 > 5. The importance ordering is the return view, then whether to regularise at all, then leverage, and last the choice of covariance estimator.
 > 6. The covariance literature is the largest because the problem is the most mathematically interesting, and not because covariance estimation moves returns most.
@@ -1449,7 +1441,7 @@ The last row causes more confusion than any other. A factor model used for risk 
 \newpage
 ```
 
-# 9. Implementation: what actually matters {#9-implementation-what-actually-matters}
+# 9. Implementation and numerical checks {#9-implementation-what-actually-matters}
 
 ## 9.1 Effort ordering
 
@@ -1468,9 +1460,9 @@ The gap between rank 1 and rank 6 is larger than intuition suggests. [Practice] 
 
 ## 9.2 The data layer
 
-**Define the universe as of each date, not as of today.** The most common backtest error in this area builds a covariance matrix over the assets that exist now. Removing every dead ticker creates survivorship bias, and the bias makes covariance estimates look better than they are. The assets that disappeared are disproportionately the ones that moved violently.
+Define the universe as of each date, not as of today. Building historical covariance matrices only from assets that exist now introduces survivorship bias. Removing every dead ticker creates survivorship bias, and the bias makes covariance estimates look better than they are. The assets that disappeared are disproportionately the ones that moved violently.
 
-**Apply corporate actions before computing returns, not after.** A missed 3-for-1 split produces a −67% return. That return enters the covariance squared and can reorder the eigenvalues on its own. [Practice] A cheap and effective guard is to flag any daily return beyond ±50% for a liquid name and inspect it, rather than winsorising it silently. A real −50% day is information, and a split artefact is a bug. Only inspection tells them apart.
+Apply corporate actions before computing returns, not after. A missed 3-for-1 split produces a −67% return. That return enters the covariance squared and can reorder the eigenvalues on its own. [Practice] A cheap and effective guard is to flag any daily return beyond ±50% for a liquid name and inspect it, before applying any winsorisation. A real −50% day is information, and a split artefact is a bug. Only inspection tells them apart.
 
 **Decide the return convention once.** Log returns aggregate over time, and simple returns aggregate across assets. A portfolio is a cross-sectional aggregation, so portfolio weights multiply *simple* returns. Using log returns in a covariance matrix and then treating $w'r$ as the portfolio return is a small error at daily frequency and a real one at monthly frequency. The companion chapter [Simple and Log Returns](log_returns.html) explains when the distinction matters.
 
@@ -1484,11 +1476,11 @@ This problem has its own subsection because it is the most damaging data problem
 
 The same thing happens without any time zones, whenever an asset trades infrequently. A bond or small-cap stock that did not trade near the close carries a stale price. Its measured return is then zero on days when its true return was not. These zeros depress measured volatility and pull measured correlation toward zero.
 
-**Why it is dangerous and not merely inaccurate.** Both biases push in the same direction, *toward zero correlation and lower volatility*. In the notation of §5.4, they lower $\hat R_i^2$ and $\hat\sigma_i^2$, and both sit in the denominator of the weight. An asset that is illiquid or non-synchronous in measurement therefore looks like a genuine diversifier with low risk. The optimiser overweights exactly such assets.
+Why it is dangerous and not inaccurate. Both biases push in the same direction, *toward zero correlation and lower volatility*. In the notation of §5.4, they lower $\hat R_i^2$ and $\hat\sigma_i^2$, and both sit in the denominator of the weight. An asset that is illiquid or non-synchronous in measurement therefore looks like a genuine diversifier with low risk. The optimiser overweights exactly such assets.
 
-> **Non-synchronous and stale pricing makes the optimiser systematically overweight the illiquid, the foreign and the infrequently traded. Investors can least afford to underestimate the risk of these assets, and they are the hardest to exit.** [Fact] This effect is a recognised contributor to the historical understatement of risk in portfolios that hold private, illiquid or appraisal-priced assets.
+> Non-synchronous and stale pricing makes the optimiser systematically overweight the illiquid, the foreign and the infrequently traded. Investors can least afford to underestimate the risk of these assets, and they are the hardest to exit. [Fact] This effect is a recognised contributor to the historical understatement of risk in portfolios that hold private, illiquid or appraisal-priced assets.
 
-**The frequency interaction.** The bias worsens at higher frequency. Measured correlation between two assets falls monotonically as the sampling interval shrinks. [Epps (1979)](https://www.jstor.org/stable/2286325) documented the effect, and the effect bears his name. Sampling the data more finely, which §9.2 recommended for lowering $q$, therefore makes this problem worse. The two goals genuinely trade off.
+**The frequency interaction.** The bias worsens at higher frequency. Measured correlation between two assets falls monotonically as the sampling interval shrinks. [Epps (1979)](https://www.jstor.org/stable/2286325) documented the effect, and the effect bears his name. Sampling the data more finely, which §9.2 recommended for lowering $q$, therefore makes this problem worse. The two goals trade off.
 
 **Remedies**, in increasing order of effort:
 
@@ -1523,7 +1515,7 @@ $$
 
 Three levers move $q$, and they differ in cost.
 
-- **Reduce $N$.** This is usually the most effective lever and the least popular. Group 500 stocks into 40 sector baskets, allocate across the baskets and equal-weight within them. That turns $q = 1.0$ into $q = 0.08$. The portfolio loses differentiation within sectors and gains a well-posed problem, which is often a good trade.
+- **Reduce $N$.** This reduces the number of parameters relative to the available observations. Group 500 stocks into 40 sector baskets, allocate across the baskets and equal-weight within them. That turns $q = 1.0$ into $q = 0.08$. The portfolio loses differentiation within sectors and gains a well-posed problem, which is often a good trade.
 - **Increase $T$.** This is cheap, but a long window eventually breaks stationarity. [Practice] Beyond roughly five years of daily data, equity correlations average over structurally different regimes.
 - **Increase the frequency.** This lowers $q$ fastest, and §9.3 explains the cost.
 
@@ -1533,15 +1525,15 @@ Small implementation choices here have large consequences, and most of them poin
 
 **Never form the inverse.** `np.linalg.inv(cov) @ mu` is slower and less accurate than `np.linalg.solve(cov, mu)`. For a symmetric positive-definite matrix, `scipy.linalg.cho_solve` on a cached Cholesky factor is better than both. At the condition numbers of §5.7, the difference matters for correctness.
 
-**Work in correlation space.** Split $\hat\Sigma = \hat D\hat C\hat D$, regularise $\hat C$ and recombine. Shrinking $\Sigma$ toward the identity pulls every *volatility* toward the average as a side effect. That is wrong, because the data estimate volatilities well (§5.3), and there is no reason to damage them. Shrinking $C$ leaves them unchanged.
+**Work in correlation space.** Split $\hat\Sigma = \hat D\hat C\hat D$, regularise $\hat C$ and recombine. Shrinking $\Sigma$ toward the identity pulls every *volatility* toward the average as a side effect. That also changes the volatility estimates, which are more precise than the correlation estimates in the setting of §5.3. Shrinking $C$ leaves them unchanged.
 
-**Choose the shrinkage target to match the data.** [Practice] The identity is the wrong target for anything with a market factor, which is nearly everything. A constant-correlation or single-index target is nearly always better. §9.8 shows the size of the difference, which is large.
+Choose the shrinkage target to match the data. [Practice] The identity is the wrong target for anything with a market factor, which is nearly everything. A constant-correlation or single-index target is nearly always better. §9.8 shows the size of the difference, which is large.
 
 **Check positive-definiteness, and fix it properly.** Blends of estimators, pairwise deletion of missing data and lead–lag corrections can all produce a matrix with small negative eigenvalues. The right repair is the nearest-correlation-matrix projection of [Higham (2002)](https://eprints.maths.manchester.ac.uk/232/1/paper3.pdf). The cheap approximation clips negative eigenvalues to a small floor and rescales to a unit diagonal. It is adequate when the violation is tiny. Adding $\epsilon I$ until Cholesky succeeds is a crude fix that works. Log how large $\epsilon$ had to be, because a large value means an earlier step in the pipeline is faulty.
 
-**Keep units consistent, and assert it.** Mixing annualised and per-period quantities is the most common numerical bug in this code. It produces results that are wrong by a factor of $\sqrt{252}$. It is easy to miss, because the portfolio still looks sensible. [Practice] Annualise once, at a boundary. Before using the covariance matrix, assert that its diagonal implies volatilities in a plausible range.
+**Keep units consistent, and assert it.** Mixing annualised and per-period quantities introduces a unit mismatch. The unit mismatch changes the results by a factor of $\sqrt{252}$. It is easy to miss, because the portfolio still looks sensible. [Practice] Annualise once, at a boundary. Before using the covariance matrix, assert that its diagonal implies volatilities in a plausible range.
 
-**Log $q$ and $\kappa$ on every rebalance.** Each takes one line (§5.7). When they drift, the weights are becoming unstable. Detect the instability before it appears in the P&L.
+Log $q$ and $\kappa$ on every rebalance. Each takes one line (§5.7). When they drift, the weights are becoming unstable. Detect the instability before it appears in the P&L.
 
 ## 9.6 Constraints in practice
 
@@ -1555,7 +1547,7 @@ Small implementation choices here have large consequences, and most of them poin
 | Turnover | $\|w - w_{\text{prev}}\|_1 \le \tau$ | Shrinks toward the current portfolio (§10.3) | Makes the problem path-dependent. Backtest it as such |
 | Cardinality | at most $k$ non-zero | Limits operational complexity | Non-convex. Avoid unless it is a genuine requirement |
 
-[Practice] Two rules apply without exception. First, **count how many constraints bind at the solution.** If most positions sit at their cap, the optimiser has no effect, and the portfolio is a constrained naive portfolio. That may be acceptable, but the team should know it. Second, **always solve the unconstrained problem too**, purely as a diagnostic. The distance between the constrained and unconstrained solutions measures how much the prior shapes the result. §8.2 says to track exactly this quantity.
+[Practice] Two rules apply without exception. First, count how many constraints bind at the solution. If most positions sit at their cap, the optimiser has no effect, and the portfolio is determined mainly by its constraints. That may be acceptable, but the team should know it. Second, **always solve the unconstrained problem too**, purely as a diagnostic. The distance between the constrained and unconstrained solutions measures how much the prior shapes the result. §8.2 says to track exactly this quantity.
 
 ```{=latex}
 \newpage
@@ -1625,19 +1617,19 @@ def build_portfolio(returns, view=None, delta=0.3, max_weight=0.05,
 
 Five features of this listing matter most, and developers most often implement them wrongly.
 
-**The code splits the matrix into correlations and volatilities before regularising, and it regularises only the correlations.** This is the rule of §9.5. It separates a shrinkage that helps from one that quietly damages the volatility estimates.
+The code splits the matrix into correlations and volatilities before regularising, and it regularises only the correlations. This is the rule of §9.5. It separates a shrinkage that helps from one that damages the volatility estimates.
 
-**The shrinkage target is the constant-correlation matrix, not the identity.** §9.8 shows the consequence of getting this wrong, and the consequence is large.
+The shrinkage target is the constant-correlation matrix, not the identity. §9.8 shows the consequence of getting this wrong, and the consequence is large.
 
-**The solve uses `cho_solve` on a factorisation, not an explicit inverse.** At the condition numbers of §5.7, this is a matter of correctness, not performance.
+The solve uses `cho_solve` on a factorisation, not an explicit inverse. At the condition numbers of §5.7, this is a matter of correctness, not performance.
 
-**Constraining and scaling are separate steps, in that order.** Clipping changes the portfolio's volatility, so the code must apply the risk target *after* the clip. Otherwise the portfolio misses the target. Reversing these two lines is a common bug, and it produces a portfolio that runs persistently below target. This order also determines what `max_weight` caps. It caps the gross-normalised *shape*, before the code applies leverage. A position at the cap ends up at `max_weight` times gross exposure. The 5% cap above, on a book running a gross exposure of 3.6, is therefore an 18% position. A hard cap on the weights actually held is a different constraint, and the code must impose it after the scaling.
+Constraining and scaling are separate steps, in that order. Clipping changes the portfolio's volatility, so the code must apply the risk target *after* the clip. Otherwise the portfolio misses the target. Reversing these two lines is a common bug, and it produces a portfolio that runs persistently below target. This order also determines what `max_weight` caps. It caps the gross-normalised *shape*, before the code applies leverage. A position at the cap ends up at `max_weight` times gross exposure. The 5% cap above, on a book running a gross exposure of 3.6, is therefore an 18% position. A hard cap on the weights held is a different constraint, and the code must impose it after the scaling.
 
-**$q$ and $\kappa$ come out with the weights.** Log these diagnostics on every rebalance. Do not compute them after something has already gone wrong. The code measures $\kappa$ on the regularised correlation matrix, which is the matrix that the shrinkage acts on.
+$q$ and $\kappa$ come out with the weights. Log these diagnostics on every rebalance. Do not compute them after something has already gone wrong. The code measures $\kappa$ on the regularised correlation matrix, which is the matrix that the shrinkage acts on.
 
 The listing omits turnover control and costs, because they belong to the next section. This function returns a *target*, and §10 explains why a portfolio should usually not trade all the way to it.
 
-## 9.8 What the shrinkage choice actually buys
+## 9.8 Effects of shrinkage choice {#what-the-shrinkage-choice-buys}
 
 The experiment runs the code above on simulated one-factor data and sweeps the shrinkage intensity. The data have $N = 120$ and $T = 750$ daily observations, so $q = 0.16$. The identity rows replace the constant-correlation target with $I$ and change nothing else. The experiment computes realised volatility against the true covariance matrix. The simulation knows this matrix and the estimator does not. The numbers come from a simulation run for this chapter. Step 4 of §9.7 scales every portfolio to the target, so the predicted-volatility column is 10.0% by construction. Only the *realised* column and the ratio are informative.
 
@@ -1657,15 +1649,15 @@ The experiment runs the code above on simulated one-factor data and sweeps the s
 
 The table supports four readings. The fourth matters most.
 
-**The main effect of shrinkage is an accurate risk forecast, not lower risk.** At $\delta = 0.3$, the ratio of realised to predicted volatility is 0.999. The unshrunk portfolio took 16% more risk than it reported. This is consistent with the $1/(1-q) = 1.19$ of §5.6. Shrinkage removed essentially all of that gap.
+The main effect of shrinkage is an accurate risk forecast, not lower risk. At $\delta = 0.3$, the ratio of realised to predicted volatility is 0.999. The unshrunk portfolio took 16% more risk than it reported. This is consistent with the $1/(1-q) = 1.19$ of §5.6. Shrinkage removed essentially all of that gap.
 
 **Gross exposure falls monotonically**, from 4.35 to 3.20. Costs scale with turnover. Turnover scales with gross exposure. So shrinkage has a large effect on P&L that the volatility column does not show.
 
 **Over-shrinking has a mild cost.** At $\delta = 0.8$ the target's bias starts to affect the result, but the ratio only rises back to 1.07. The loss function is distinctly asymmetric. Too little shrinkage is much worse than too much. This is a good reason to err toward higher shrinkage.
 
-**The identity target gives a misleading condition number.** At $\delta = 0.8$, the identity target produces the best-conditioned matrix in the table by a wide margin. Its condition number is $\kappa = 10$, against 64 for the comparable constant-correlation row. It also produces the *worst* risk forecast, understating realised volatility by 44%. This is worse than no shrinkage at all. A practitioner who monitors the condition number as a proxy for matrix quality would pick this row.
+The identity target gives a misleading condition number. At $\delta = 0.8$, the identity target produces the best-conditioned matrix in the table by a wide margin. Its condition number is $\kappa = 10$, against 64 for the comparable constant-correlation row. It also produces the *worst* risk forecast, understating realised volatility by 44%. This is worse than no shrinkage at all. A practitioner who monitors the condition number as a proxy for matrix quality would pick this row.
 
-> [Practice] **The condition number shows whether a matrix is numerically invertible. It does not show whether the answer is right.** Shrinking toward a badly chosen target improves $\kappa$ and destroys the structure that made the estimate useful. Monitoring $\kappa$ does not reveal the damage. The only check that catches it compares realised with predicted risk, measured out of sample (§11.2).
+> [Practice] The condition number shows whether a matrix is numerically invertible. It does not show whether the answer is right. Shrinking toward a badly chosen target improves $\kappa$ and removes covariance structure needed by the strategy. Monitoring $\kappa$ does not reveal the damage. The only check that catches it compares realised with predicted risk, measured out of sample (§11.2).
 
 > ### §9 Key takeaways
 >
@@ -1686,13 +1678,13 @@ The table supports four readings. The fourth matters most.
 
 # 10. Costs, turnover, and rebalancing {#10-costs-turnover-and-rebalancing}
 
-## 10.1 Why turnover is the overlooked variable
+## 10.1 Turnover and net performance {#why-turnover-is-the-overlooked-variable}
 
 Every section so far has treated portfolio construction as a one-shot problem. Given inputs, it produces weights. In production, portfolio construction is a *sequence* of such problems. The cost of moving links them.
 
 Repetition changes the effect of the instability of §2. In a one-shot setting, an optimiser that produces very different weights from slightly different inputs is unreliable. In a repeated setting, the same instability *is* turnover. Turnover is a direct, compounding cost that the trader cannot recover. §2 and §5 characterised the sensitivity as a statistical problem. In the P&L it appears as trading costs.
 
-> **Weight instability and transaction costs are one problem, measured in two units.** Anything that stabilises weights reduces costs. Examples are shrinkage, constraints, longer windows and fewer assets. Anything that reduces costs does so by stabilising weights.
+> Weight instability and transaction costs are one problem, measured in two units. Anything that stabilises weights reduces costs. Examples are shrinkage, constraints, longer windows and fewer assets. Anything that reduces costs does so by stabilising weights.
 
 For this reason the gross-exposure column of §9.8 mattered as much as its volatility column. For the same reason, a frictionless backtest systematically overstates the value of better estimation. The methods that look best without costs are typically the ones that trade most.
 
@@ -1706,7 +1698,7 @@ Costs have three components, and each scales differently. Getting the scaling ri
 | Temporary impact | Roughly the square root of participation rate | The dominant term for institutional size |
 | Permanent impact | Trade size, linearly | Hard to measure. Often folded into the above |
 
-† [Practice] Those magnitudes are indicative figures, not measurements. A desk's own fills are the only reliable source.
+† [Practice] Those magnitudes are illustrative practitioner estimates. A desk's own fills are the only reliable source.
 
 [Fact] The square-root *form* of impact is one of the more robust empirical regularities in market microstructure. Cost per share rises roughly with the square root of the fraction of daily volume traded, across venues, asset classes and decades. [Contested] Researchers debate the exponent itself, with estimates spanning roughly 0.4 to 0.6. They agree on the concavity. They dispute the precise power.
 
@@ -1746,7 +1738,7 @@ Distributing the inverse gives two matrix coefficients that sum to the identity.
 
 This completes the argument that §8.2 began:
 
-> **The three main regularisers are covariance shrinkage, position constraints and transaction costs. They are the same operation, justified in three different ways.** Statistics justifies shrinkage, institutions justify constraints and economics justifies costs. All three add structure that reduces the positions taken in the small-eigenvalue directions. Their effects compound.
+> The three main regularisers are covariance shrinkage, position constraints and transaction costs. They are the same operation, justified in three different ways. Statistics justifies shrinkage, institutions justify constraints and economics justifies costs. All three add structure that reduces the positions taken in the small-eigenvalue directions. Their effects compound.
 
 The practical consequence is the same warning as before, now with a third contributor. Suppose a firm shrinks its covariance matrix, imposes a long-only constraint, caps positions *and* runs a turnover penalty. It has applied four regularisations. Its weights will end up close to $1/N$, often without anyone having decided that. [Practice] The cheapest way to detect this is to compute the distance between the live weights and $1/N$ and track it. If the distance is small and falling, the extra sophistication adds nothing.
 
@@ -1772,7 +1764,7 @@ The subtlest result in this area changes what the optimiser optimises, not only 
 
 Suppose a signal will have decayed by the time the trader has fully built the position. The trader then pays the full cost of establishing the position and captures only part of the return. A fast signal therefore needs less weight than its stand-alone Sharpe ratio implies, and a slow one needs more.
 
-> [Practice] **Signal persistence, not only signal strength, belongs in the portfolio construction step.** Two signals with identical information coefficients but different half-lives should receive different weights, and the difference can be large. Weighting each signal by its Sharpe ratio alone and applying costs afterwards gets this wrong, and no later cost adjustment repairs it.
+> [Practice] Signal persistence, not only signal strength, belongs in the portfolio construction step. Two signals with identical information coefficients but different half-lives should receive different weights, and the difference can be large. Weighting each signal by its Sharpe ratio alone and applying costs afterwards gets this wrong, and no later cost adjustment repairs it.
 
 This connects directly to the treatment of trading rate and buffering in section 8.7 of [Trend-Following in Financial Markets](trend_following.html). It is the strongest argument in this chapter for treating costs as part of the objective rather than as a later deduction.
 
@@ -1786,7 +1778,7 @@ The table compares three rebalancing policies.
 | Threshold | Rebalance when drift exceeds a band | §10.4's theory, and generally better |
 | Cost-aware optimisation | Costs inside the objective | Best, and the only one that handles §10.5 |
 
-[Practice] Two details matter more than the choice among these. First, **rebalance the risk model on a different schedule from the portfolio.** Re-estimating $\hat\Sigma$ daily while trading monthly is fine and often preferable. It keeps the risk view current without generating turnover. Second, **never rebalance everything on the same day.** Staggering trades across the universe reduces market impact and avoids a predictable monthly trading pattern that others can trade against.
+[Practice] Two details matter more than the choice among these. First, rebalance the risk model on a different schedule from the portfolio. Re-estimating $\hat\Sigma$ daily while trading monthly is fine and often preferable. It keeps the risk view current without generating turnover. Second, never rebalance everything on the same day. Staggering trades across the universe reduces market impact and avoids a predictable monthly trading pattern that others can trade against.
 
 > ### §10 Key takeaways
 >
@@ -1818,15 +1810,15 @@ Test in the order of the table. Each stage is cheaper than the next, and each ca
 | **4** | Does it survive realistic costs and constraints? | Expensive |
 | **5** | Is the improvement statistically distinguishable from zero? | Requires care (§11.5) |
 
-[Practice] Most published and internal comparisons start at stage 3 and never run stages 1 and 2. This order is wrong. Stage 1 catches the failure mode that destroys portfolios. It does so without any return forecast, any backtest or any assumption about the future.
+[Practice] Most published and internal comparisons start at stage 3 and never run stages 1 and 2. Evaluation should begin with risk calibration. Stage 1 detects underestimated portfolio risk. It does so without any return forecast, any backtest or any assumption about the future.
 
-## 11.2 The single most important test
+## 11.2 Realised and predicted portfolio risk {#the-single-most-important-test}
 
 §5.6 established that a portfolio built on $\hat\Sigma$ and evaluated on $\hat\Sigma$ reports risk that is too low by construction. §9.8 showed a shrinkage target that made this worse while improving every other diagnostic. One test catches both problems:
 
-> **Compute the ratio of realised to predicted portfolio volatility, out of sample, and track it over time.**
+> Compute the ratio of realised to predicted portfolio volatility, out of sample, and track it over time.
 
-At each rebalance, record the volatility that the risk model predicted for the portfolio actually held. Later, compute the volatility that the portfolio actually realised. The ratio should be close to 1. The table below explains how to read its value.
+At each rebalance, record the volatility that the risk model predicted for the portfolio held. Later, compute the volatility that the portfolio realised. The ratio should be close to 1. The table below explains how to read its value.
 
 | Ratio | Reading |
 |---|---|
@@ -1835,19 +1827,19 @@ At each rebalance, record the volatility that the risk model predicted for the p
 | $> 1.5$ | Something is badly wrong. The causes include $q$ too high, a mis-chosen target (§9.8) and stale data (§9.3) |
 | $< 0.9$ | Over-shrunk, or the realised period was unusually calm. Less dangerous, still worth explaining |
 
-[Practice] This is one number. It needs no return forecast, and it uses data that the firm already stores. **Recommendation: put it on the first page of every risk report, ahead of the portfolio volatility itself.** A model that predicts 10% and delivers 10% is more valuable than one that predicts 8% and delivers 13%.
+[Practice] This is one number. It needs no return forecast, and it uses data that the firm already stores. Recommendation: put it on the first page of every risk report, ahead of the portfolio volatility itself. A model that predicts 10% and delivers 10% is more valuable than one that predicts 8% and delivers 13%.
 
 ## 11.3 Errors specific to portfolio construction
 
-**Evaluating on the matrix that built the portfolio.** This is the error described in §11.2. Use a genuinely out-of-sample window, not a different estimator on the same window.
+Evaluating on the matrix that built the portfolio. This is the error described in §11.2. Use an out-of-sample window to evaluate predictive performance.
 
-**Comparing at unmatched volatility.** A method that produces 14% volatility usually beats one that produces 9% on raw return. That comparison is meaningless, because leverage is a free parameter (§1.3). **Always scale every candidate to the same target volatility before comparing.** This single discipline invalidates a surprising fraction of published comparisons.
+**Comparing at unmatched volatility.** A method that produces 14% volatility usually beats one that produces 9% on raw return. That comparison is meaningless, because leverage is a free parameter (§1.3). Always scale every candidate to the same target volatility before comparing. This single discipline invalidates a surprising fraction of published comparisons.
 
 **Ignoring the universe's own selection.** Testing on today's index members introduces survivorship into the covariance matrix. It flatters minimum-variance methods in particular, because the assets that vanished were the volatile ones.
 
-**Reporting one $(N, T)$ pair.** §2.4 shows that $q$ governs everything, so a result at $q = 0.1$ says almost nothing about behaviour at $q = 0.6$. **Report a curve over $q$, not a point.** A method that wins at one aspect ratio and loses at another is common, and the sweep is cheap.
+**Reporting one $(N, T)$ pair.** §2.4 shows that $q$ governs everything, so a result at $q = 0.1$ says almost nothing about behaviour at $q = 0.6$. Report performance across a range of $q$ values. A method that wins at one aspect ratio and loses at another is common, and the sweep is cheap.
 
-**Free constraints.** A long-only constraint improves out-of-sample results, and §8.2 explains why. Suppose a comparison constrains the sophisticated method and leaves the naive one unconstrained. It then measures the constraint, not the method. Constrain both identically.
+**Free constraints.** A long-only constraint improves out-of-sample results, and §8.2 explains why. Suppose a comparison constrains the sophisticated method and leaves the baseline unconstrained. The binding constraint then determines the comparison. Constrain both identically.
 
 **Frictionless turnover.** See §10.1. The methods that look best without costs are disproportionately the ones that trade most.
 
@@ -1855,7 +1847,7 @@ At each rebalance, record the volatility that the risk model predicted for the p
 
 ## 11.4 What to measure
 
-Beyond return and volatility, five diagnostics actually discriminate between methods.
+Beyond return and volatility, five diagnostics discriminate between methods.
 
 **Realised ÷ predicted risk.** See §11.2. It ranks first of the five.
 
@@ -1865,7 +1857,7 @@ Beyond return and volatility, five diagnostics actually discriminate between met
 
 **Effective number of bets.** This is Meucci's refinement. Decompose the portfolio into uncorrelated risk sources, compute each source's share of total variance, and take the exponential of the entropy of that distribution. The Herfindahl index counts *positions*. This measure counts independent *risks*. The gap between the two is the accurate measure of diversification. [Practice] Consider a portfolio of 40 correlated bank stocks. Its effective number of positions is near 40, and its effective number of bets is near two. Only the second number predicts what will happen in a crisis.
 
-**Transfer coefficient.** This measures how much of the signal survived construction. It is the *risk-adjusted* correlation between the portfolio held and the unconstrained optimum $w^\star$:
+**Transfer coefficient.** This measures how much of the signal is retained after construction. It is the *risk-adjusted* correlation between the portfolio held and the unconstrained optimum $w^\star$:
 
 $$
 \mathrm{TC} = \frac{w'\Sigma w^\star}
@@ -1882,20 +1874,20 @@ $$
 \operatorname{se}(\widehat{\mathrm{SR}}) \;\approx\; \sqrt{\frac{1 + \mathrm{SR}^2/2}{n}} .
 $$
 
-At a true Sharpe ratio of 0.5 over 10 years, the standard error is 0.34. A 95% interval runs from about $-0.16$ to $1.16$. This interval comfortably contains zero. The comparison that practitioners actually make is worse still. Take two methods, each measured over 10 years, one at 0.5 and one at 1.5. They differ by 1.0. The standard error of that difference is $\sqrt{0.34^2 + 0.46^2} \approx 0.57$. The difference is under two standard errors, so it is not distinguishable at any conventional level. That step treats the two estimates as independent. This is the conservative reading, and it is correct when the methods ran on *different* data. The closing paragraph below explains how much sharper the test becomes when they share a sample.
+At a true Sharpe ratio of 0.5 over 10 years, the standard error is 0.34. A 95% interval runs from about $-0.16$ to $1.16$. This interval comfortably contains zero. The comparison that practitioners make is worse still. Take two methods, each measured over 10 years, one at 0.5 and one at 1.5. They differ by 1.0. The standard error of that difference is $\sqrt{0.34^2 + 0.46^2} \approx 0.57$. The difference is under two standard errors, so it is not distinguishable at any conventional level. That step treats the two estimates as independent. This is the conservative reading, and it is correct when the methods ran on *different* data. The closing paragraph below explains how much sharper the test becomes when they share a sample.
 
-> [Fact] **A 10-year backtest cannot distinguish a Sharpe ratio of 0.5 from one of 1.5.** Any claim that method A beat method B on 10 years of data, presented as a comparison of levels, is a claim about noise.
+> [Fact] A 10-year backtest cannot distinguish a Sharpe ratio of 0.5 from one of 1.5. Any claim that method A beat method B on 10 years of data, presented as a comparison of levels, is a claim about noise.
 
-One method resolves this: **compare the difference, not the levels.** Two portfolio construction methods run on the same universe share almost all of their market exposure. The *difference* of their return series therefore has far lower volatility than either series alone. The paired comparison can be significant when neither level is. It also tests the actual question, "does B beat A", not "is B good".
+A paired comparison estimates the performance difference directly. Two portfolio construction methods run on the same universe share almost all of their market exposure. The *difference* of their return series therefore has far lower volatility than either series alone. The paired comparison can be significant when neither level is. It also tests the actual question, "does B beat A", not "is B good".
 
-[Practice] Three further disciplines are worth the effort. Use a **block bootstrap** on the return series rather than an IID one, because both volatility and correlation cluster. **Deflate for the number of configurations tried.** After evaluating 12 shrinkage intensities, the best of the 12 is biased upward. The deflated Sharpe ratio adjustment measures the size of that bias. **Test on several universes.** Portfolio construction methods are much more sensitive to the universe than signal research is. A method that wins on US large caps, loses on futures and wins on emerging markets shows a pattern that a single number cannot capture.
+[Practice] Three further disciplines are worth the effort. Use a **block bootstrap** on the return series rather than an IID one, because both volatility and correlation cluster. Deflate for the number of configurations tried. After evaluating 12 shrinkage intensities, the best of the 12 is biased upward. The deflated Sharpe ratio adjustment measures the size of that bias. **Test on several universes.** Portfolio construction methods are much more sensitive to the universe than signal research is. A method that wins on US large caps, loses on futures and wins on emerging markets shows a pattern that a single number cannot capture.
 
 > ### §11 Key takeaways
 >
 > 1. Test in this order: sanity checks, the accuracy of the risk model, weight stability, then performance. Most comparisons skip straight to performance and miss the failure that matters.
-> 2. Realised ÷ predicted volatility, out of sample, is the most valuable single number in this chapter. It needs no forecast and no backtest.
+> 2. The out-of-sample ratio of realised to predicted volatility measures risk calibration. It needs no forecast and no backtest.
 > 3. Compare methods only at matched volatility. Leverage is a free parameter, so unmatched comparisons measure nothing.
-> 4. Report a curve over $q$, not a point. A result at one aspect ratio does not transfer to another.
+> 4. Report performance across a range of $q$ values. A result at one aspect ratio does not transfer to another.
 > 5. Give every candidate the same constraints. Constraints are estimators, so an asymmetric comparison measures the constraint.
 > 6. The effective number of *bets* and the effective number of *positions* are different numbers. The gap between them measures the real diversification.
 > 7. A 10-year backtest cannot separate a Sharpe ratio of 0.5 from 1.5. Compare the paired difference between methods, where the shared market exposure cancels.
@@ -1928,16 +1920,16 @@ A method's name fixes some of the five slots and leaves others implicit. Minimum
 
 **The consequence.** Every repair in the field adds structure that raises the smallest eigenvalues and reduces the positions taken in those directions. Covariance shrinkage does this statistically, position constraints institutionally, transaction costs economically and factor models structurally. For the first three, the identity is exact and proved. §8.2 proves it for constraints and §10.3 for costs. For factor models and hierarchical methods, §6.8 and §6.11 give an argument, not a theorem. Either way, the effects compound instead of adding up to four independent safeguards. A practitioner who applies all of them at full strength has built $1/N$ without deciding to.
 
-The chapter condenses into one sentence: **the return view and the aspect ratio are the binding constraints, in that order. The optimiser is not the problem, and the covariance estimator is not the solution.**
+The chapter condenses into one sentence: the return view and the aspect ratio are the binding constraints, in that order. The optimiser is not the problem, and the covariance estimator is not the solution.
 
-## 12.2 What to actually run
+## 12.2 What to run
 
-The table gives a configuration for each situation, with all five slots specified. These are the recommendations of this chapter, not measured optima.
+The table gives a configuration for each situation, with all five slots specified. These are the author's recommendations rather than empirically established optima.
 
 | Situation | Recommended configuration |
 |---|---|
 | **No return forecast, $q < 0.3$** | Minimum variance or ERC. Sample covariance, shrunk to constant correlation at $\delta \approx 0.3$–0.5, in correlation space. Long-only or box-constrained. Scaled to a volatility target |
-| **No return forecast, $0.3 < q < 0.7$** | Equal risk contribution, shrunk harder ($\delta \approx 0.5$) and box-constrained. A factor covariance model where credible characteristics exist |
+| No return forecast, $0.3 < q < 0.7$ | Equal risk contribution, shrunk harder ($\delta \approx 0.5$) and box-constrained. A factor covariance model where credible characteristics exist |
 | **No return forecast, $q > 0.7$** | Inverse volatility, or HRP if the universe has real group structure. Do not invert anything. Reduce $N$ by grouping where possible |
 | **Validated forecast, $q < 0.3$** | Mean-variance. Rank-transform and clip the signal, scale it to a modest dispersion, shrink toward zero. Same covariance treatment as above. Gross-exposure cap |
 | **Validated forecast, $q > 0.3$** | Factor covariance model or nonlinear shrinkage. Both stay invertible by construction where the sample matrix does not. Constrain hard. Consider allocating across signal-sorted baskets rather than individual names |
@@ -1953,7 +1945,7 @@ Each stage has a gate. Do not proceed past a failed gate. Later stages will not 
 
 **Stage 1 — Data.** Build a point-in-time universe, apply corporate actions, fix one return convention and document the estimation frequency. *Gate:* the fraction of exactly-zero returns per asset is below a deliberately chosen threshold, and you have inspected every return beyond ±50% rather than clipping it.
 
-**Stage 2 — The naive baseline.** Implement $1/N$ and inverse volatility end to end, with real rebalancing and real costs. *Gate:* both run in production shape, and you have recorded their Sharpe ratio, turnover and realised volatility. Everything after this stage must beat these two at matched volatility, or it is not worth its complexity.
+**Stage 2 — The allocation baseline.** Implement $1/N$ and inverse volatility end to end, with real rebalancing and real costs. *Gate:* both run in production shape, and you have recorded their Sharpe ratio, turnover and realised volatility. Everything after this stage must beat these two at matched volatility, or it is not worth its complexity.
 
 **Stage 3 — Risk model.** Use the sample covariance, split into correlation and volatility, and shrunk toward constant correlation. *Gate:* the out-of-sample ratio of realised to predicted volatility is within about 10% of 1.0 (§11.2). If it is not, the fault lies in stage 1 or in $q$, not in the estimator. Go back rather than reaching for a better estimator.
 
@@ -1961,41 +1953,41 @@ Each stage has a gate. Do not proceed past a failed gate. Later stages will not 
 
 **Stage 5 — Costs.** Add turnover buffering or a cost term in the objective. *Gate:* the net-of-cost improvement over stage 2 is still positive. [Practice] This gate fails more often than any other, and it is a legitimate place for a project to stop.
 
-**Stage 6 — Return views.** Add views only now, and only with a signal validated independently of the portfolio. *Gate:* the paired difference against stage 4 is significant (§11.5), and the result survives a sweep over $q$.
+**Stage 6 — Return views.** Add views only now, and only with a signal validated independently of the portfolio. *Gate:* the paired difference against stage 4 is significant (§11.5), and the result holds across a sweep over $q$.
 
 Stages 1 through 3 are infrastructure, and they seem uninteresting. They determine the outcome. [Practice] The characteristic failure of this project is to spend a month on stage 6 while a fault in stage 1 goes unnoticed. Stage 6 then produces plausible, presentable and wrong portfolios the whole time.
 
 ## 12.4 Advice for someone starting today
 
-1. **Fix the data before touching the mathematics.** Build point-in-time universes, apply corporate actions, synchronise prices and count the zero returns per asset. This outranks everything below it. It is the least interesting work in the project, and it usually decides the outcome (§9.2, §9.3).
+1. Fix the data before touching the mathematics. Build point-in-time universes, apply corporate actions, synchronise prices and count the zero returns per asset. This outranks everything below it. It is the least interesting work in the project, and it usually decides the outcome (§9.2, §9.3).
 2. **Check $q = N/T$ next.** It takes one line, and it shows whether the problem is well-posed. A large amount of published and internal work runs at values of $q$ where the problem is not well-posed.
-3. **Decide explicitly whether a return forecast exists.** This is the line in the codebase with the largest effect on the result. If the answer is no, set $\hat\mu$ to a constant. That deletes the dominant error term.
-4. **Never skip $1/N$ and inverse volatility as baselines.** They are hard to beat and cheap to run. A method that cannot beat them at matched volatility does not justify its complexity.
-5. **Regularise in correlation space, and shrink harder than feels comfortable.** Volatilities are the part that the data can estimate, so do not damage them while fixing the part that it cannot. The loss is asymmetric. §9.8 showed that too little shrinkage costs much more than too much.
+3. Decide explicitly whether a return forecast exists. This is the line in the codebase with the largest effect on the result. If the answer is no, set $\hat\mu$ to a constant. That deletes the dominant error term.
+4. Never skip $1/N$ and inverse volatility as baselines. They are hard to beat and cheap to run. A method that cannot beat them at matched volatility does not justify its complexity.
+5. Regularise in correlation space, and shrink harder than feels comfortable. Volatilities are the part that the data can estimate, so do not damage them while fixing the part that it cannot. The loss is asymmetric. §9.8 showed that too little shrinkage costs much more than too much.
 6. **Count the regularisers.** Shrinkage, long-only, position caps and a turnover penalty are four applications of one idea. Applied together, they may produce $1/N$ through a more complicated route.
-7. **Measure realised against predicted risk, out of sample, permanently.** It is one number, it requires no forecast, and it is the only diagnostic that catches the failure in §9.8.
-8. **Compare at matched volatility, on several universes, over a sweep of $q$.** A comparison that violates these conditions measures something other than what it claims.
+7. Measure realised against predicted risk, out of sample, permanently. It is one number, it requires no forecast, and it is the only diagnostic that catches the failure in §9.8.
+8. Compare at matched volatility, on several universes, over a sweep of $q$. A comparison that violates these conditions measures something other than what it claims.
 9. **Never form an explicit matrix inverse**, and never trade all the way to the target.
 10. **Distrust a beautifully conditioned matrix.** A good $\kappa$ means the arithmetic will complete. It does not mean the answer is right. Practitioners routinely confuse the two.
 
-## 12.5 What is known, what is not, and where to bet
+## 12.5 Established results and working hypotheses {#what-is-known-what-is-not-and-where-to-bet}
 
 **Known.** [Fact] Estimation error dominates model error in this problem, and errors in means dominate errors in covariances by an order of magnitude. Sample eigenvalues spread in a predictable way governed by $q$, and the resulting distortion is correctable. Constraints and shrinkage are mathematically the same operation. This holds exactly for long-only minimum variance and for norm constraints. It does not hold for constraints in general. A cardinality constraint is not a shrinkage of anything. Minimum-variance portfolios have delivered better risk-adjusted returns than cap-weighting over long samples in most equity markets. [Contested] The record of risk parity is real but far more disputed, and it rests on a leverage assumption that minimum variance does not need. Non-synchronous and stale pricing biases correlations downward. As a result, optimisers systematically overweight illiquid assets.
 
 **Not known.** [Contested] Four questions remain open.
 
-- Whether the out-of-sample advantage of sophisticated covariance estimators over simple shrinkage survives realistic costs and constraints. The published evidence is mixed and depends heavily on universe, period and constraint set.
-- Whether hierarchical methods genuinely beat well-regularised conventional ones, or merely match them while being easier to compute at $q \ge 1$.
+- Whether the out-of-sample advantage of sophisticated covariance estimators over simple shrinkage persists after realistic costs and constraints. The published evidence is mixed and depends heavily on universe, period and constraint set.
+- Whether hierarchical methods beat well-regularised conventional ones, or match them while being easier to compute at $q \ge 1$.
 - How much of the minimum-variance premium is skill in construction, and how much is exposure to the low-volatility factor.
 - Whether end-to-end allocation by machine learning will add anything beyond what shrinkage already provides. The results so far are promising in sample and weak out of sample.
 
-**Where to bet.** [Hypothesis] The view taken here makes three bets. They are views, not findings.
+**Where to bet.** [Hypothesis] The view taken here makes three bets. They state the author's assessments.
 
-First, **the covariance-estimation literature has reached diminishing returns**, while the return-view and cost sides remain comparatively neglected. The former is mathematically tractable. The latter two are not. The field concentrates on the problems with the easiest mathematics.
+First, the covariance-estimation literature has reached diminishing returns, while the return-view and cost sides remain comparatively neglected. The former is mathematically tractable. The latter two are not. The field concentrates on the problems with the easiest mathematics.
 
-Second, **most live portfolios are more heavily regularised than their owners believe**, for the compounding reason of §10.3. In a meaningful fraction of cases, the claim "our risk model is conservative" reflects four shrinkages applied together without anyone noticing.
+Second, most live portfolios are more heavily regularised than their owners believe, for the compounding reason of §10.3. In a meaningful fraction of cases, the claim "our risk model is conservative" reflects four shrinkages applied together without anyone noticing.
 
-Third, **for most practitioners the largest available improvement lies in §9.2 and §9.3 of this chapter, not in §6**. These sections cover point-in-time universes, correct corporate actions and synchronised prices. The claim is unglamorous, and this chapter holds it more firmly than any other.
+Third, for most practitioners the largest available improvement lies in §9.2 and §9.3 of this chapter, not in §6. These sections cover point-in-time universes, correct corporate actions and synchronised prices. The claim is unglamorous, and this chapter holds it more firmly than any other.
 
 In summary, portfolio construction is a problem where the mathematics is easy, the statistics are hard and the data work is harder. The field allocates its attention in almost exactly the reverse order.
 
@@ -2013,7 +2005,7 @@ In summary, portfolio construction is a problem where the mathematics is easy, t
 
 This appendix covers everything the main text relies on without stopping to explain. The intended reader is mathematically comfortable but does not work in this field. Such a reader meets "the tangency portfolio" or "complementary slackness" somewhere in §7. This reader wants the idea rather than a bare definition and prefers not to leave the chapter to get it.
 
-The entries follow **dependency** order, not alphabetical order. Later entries use earlier ones. The five parts are also in dependency order, so the appendix can be read from first to last. Each entry gives the idea in words first, then the formal definition, then why it appears here, then where to go deeper. The notation follows the main text's notation block exactly. Where a standard formula from another field would conflict with it, the entry flags the conflict instead of inventing new symbols.
+The entries follow dependency order. Later entries use earlier ones. The five parts are also in dependency order, so the appendix can be read from first to last. Each entry gives the idea in words first, then the formal definition, then why it appears here, then where to go deeper. The notation follows the main text's notation block exactly. Where a standard formula from another field would conflict with it, the entry flags the conflict instead of inventing new symbols.
 
 None of this is needed to follow the *argument* of the chapter. Much of it is needed to implement it.
 
@@ -2047,7 +2039,7 @@ None of this is needed to follow the *argument* of the chapter. Much of it is ne
 
 ---
 
-**Part I — Linear algebra and numerics.** The whole chapter manipulates the covariance matrix. Almost every claim in §2 and §5 concerns what happens when the optimiser inverts a matrix. These nine entries define the terms needed to state this precisely.
+Part I — Linear algebra and numerics. The whole chapter manipulates the covariance matrix. Almost every claim in §2 and §5 concerns what happens when the optimiser inverts a matrix. These nine entries define the terms needed to state this precisely.
 
 ## A.1 Quadratic forms, and differentiating with respect to a vector {#a1}
 **The idea.** Portfolio variance is a sum over every *pair* of holdings, with each covariance counted twice. It is not the sum of the assets' variances. The compact way to write that double sum is $w'\Sigma w$. An expression of that shape, a vector on each side of a matrix, is called a quadratic form. The quadratic form is the only non-linear object in this chapter. This makes the subject tractable, because differentiating a quadratic form gives a *linear* equation, and linear equations can be solved.
@@ -2068,7 +2060,7 @@ Differentiating a scalar by a vector produces a vector of partial derivatives, o
 ## A.2 Positive definiteness and semi-definiteness {#a2}
 **The idea.** A covariance matrix cannot be arbitrary. Every portfolio formed from it has non-negative variance, because variance is an average of squares. This requirement *is* positive semi-definiteness. Strict positive definiteness adds that no portfolio has *exactly* zero variance. This is the condition for the matrix to be invertible, and therefore for the master form to be defined.
 
-**Formally.** A symmetric $A$ is **positive semi-definite** (PSD) if $x'Ax \ge 0$ for every $x \in \mathbb{R}^N$. It is **positive definite** (PD) if $x'Ax > 0$ for every $x \ne 0$. Equivalently, all eigenvalues are $\ge 0$ (PSD) or $> 0$ (PD). A true covariance matrix is always PSD. The sample covariance $S$ from $T$ observations has rank at most $\min(N, T-1)$. It is therefore PD only when $T > N$, and otherwise merely PSD, which means singular.
+**Formally.** A symmetric $A$ is **positive semi-definite** (PSD) if $x'Ax \ge 0$ for every $x \in \mathbb{R}^N$. It is **positive definite** (PD) if $x'Ax > 0$ for every $x \ne 0$. Equivalently, all eigenvalues are $\ge 0$ (PSD) or $> 0$ (PD). A true covariance matrix is always PSD. The sample covariance $S$ from $T$ observations has rank at most $\min(N, T-1)$. It is therefore PD only when $T > N$, and otherwise PSD, which means singular.
 
 **Why it appears here.** This formalises the statement in §2.4 that "at $q \ge 1$ the sample covariance matrix is singular, and the optimiser is meaningless". With $N \ge T$, non-zero vectors $w$ exist with $w'Sw = 0$ exactly. The optimiser finds one and scales it without limit. The positive-definiteness check of §9.5 and the repair of [Higham (2002)](https://eprints.maths.manchester.ac.uk/232/1/paper3.pdf) restore the property after blending or patching has destroyed it.
 
@@ -2089,7 +2081,7 @@ Because $v_i$ has unit length, $v_i'\Sigma v_i = \lambda_i$. So the eigenvalue *
 
 **Why it appears here.** This is the mechanism of the whole chapter. §2.3 decomposes $w^\star \propto \sum_i (v_i'\mu/\lambda_i)v_i$ and shows that the smallest eigenvalue receives the largest bet. §5.5 describes how the sample spreads the $\lambda_i$ apart. §6.6 and §6.7 repair the spectrum directly. The key fact is that the eigenvalues of $\Sigma$ are the variances of $N$ uncorrelated portfolios that together span every possible holding.
 
-**Deeper.** Strang, *Introduction to Linear Algebra*, 5th ed. (2016), chapter 6, for the geometry. Golub & Van Loan, *Matrix Computations*, 4th ed. (2013), chapter 8, for how the decomposition is actually computed.
+**Deeper.** Strang, *Introduction to Linear Algebra*, 5th ed. (2016), chapter 6, for the geometry. Golub & Van Loan, *Matrix Computations*, 4th ed. (2013), chapter 8, for how the decomposition is computed.
 
 ## A.4 The trace, and trace preservation {#a4}
 **The idea.** The trace is the sum of a matrix's diagonal entries. For a covariance matrix, it is the sum of the individual asset variances. The same number is also the sum of the eigenvalues. Total variance can therefore be counted two ways, asset by asset or eigen-portfolio by eigen-portfolio, and the two counts agree. So the trace is a fixed total of variance. An estimator that redistributes variance across directions should neither create nor remove any. "Preserving the trace" is the constraint that enforces this.
@@ -2110,7 +2102,7 @@ Because $v_i$ has unit length, $v_i'\Sigma v_i = \lambda_i$. So the eigenvalue *
 **Deeper.** [Bun, Bouchaud & Potters (2017)](https://arxiv.org/abs/1610.08104), *Physics Reports* 666, sec. 5, which develops the class under exactly this name.
 
 ## A.6 The condition number {#a6}
-**The idea.** Inverting a matrix amplifies input errors by some factor. If an input to the linear system is wrong by one part in a thousand, the answer can be wrong by that factor times one part in a thousand. The condition number is that factor. It is a property of the matrix alone, and one can compute it before any data error exists. So it can warn of an error before it occurs, instead of diagnosing it afterwards.
+**The idea.** Inverting a matrix amplifies input errors by some factor. An input error of one part in a thousand can produce a solution error larger by that factor. The condition number is that factor. It is a property of the matrix alone, and one can compute it before any data error exists. So it can warn of an error before it occurs, instead of diagnosing it afterwards.
 
 **Formally.** For a symmetric positive definite $\Sigma$ with eigenvalues $\lambda_1 \ge \dots \ge \lambda_N > 0$, the spectral condition number is
 
@@ -2120,7 +2112,7 @@ $$
 
 For $w$ solving $\Sigma w = \mu$, a relative perturbation of size $\epsilon$ in $\Sigma$ or $\mu$ changes $w$ by at most about $\kappa(\Sigma)\,\epsilon$ in relative terms. A singular matrix has $\kappa = \infty$. As a rule of thumb, a solve loses roughly $\log_{10}\kappa$ decimal digits of accuracy, so at $\kappa \approx 10^{16}$ double precision retains none.
 
-**Why it appears here.** §5.7 makes $\kappa$ one of the two numbers that belong in production monitoring. §5.5 shows that pure noise at $q = 0.9$ produces $\kappa = 1442$ in a matrix whose true value is the identity. §9.8 gives the most important result. The best-conditioned row of its table has the *worst* risk forecast. So $\kappa$ certifies that the arithmetic will complete. It does not show whether the answer is right.
+**Why it appears here.** §5.7 makes $\kappa$ one of the two numbers that belong in production monitoring. §5.5 shows that pure noise at $q = 0.9$ produces $\kappa = 1442$ in a matrix whose true value is the identity. §9.8 compares the effects of shrinkage targets. The best-conditioned row of its table has the *worst* risk forecast. So $\kappa$ certifies that the arithmetic will complete. It does not show whether the answer is right.
 
 **Deeper.** Trefethen & Bau, *Numerical Linear Algebra* (SIAM, 1997), lectures 12 and 18.
 
@@ -2135,7 +2127,7 @@ $$
 
 For symmetric $A$, it is therefore the sum of squared eigenvalues. It is the norm induced by the inner product $\langle A, B\rangle = \operatorname{tr}(A'B)$, which makes minimising it a least-squares problem.
 
-**Why it appears here.** The shrinkage intensity $\delta$ of §6.5 minimises $\mathbb{E}\|\hat\Sigma_{\text{LW}} - \Sigma\|_F^2$. The most important caveat in the same section applies to that choice. Portfolio variance depends on $\Sigma^{-1}$, which weights small-eigenvalue directions enormously, while the Frobenius loss weights them like any other entry. That mismatch is why the Frobenius-optimal $\delta$ is usually somewhat too small for portfolio use. It is also why §9.8 finds the loss function asymmetric in favour of over-shrinking.
+**Why it appears here.** The shrinkage intensity $\delta$ of §6.5 minimises $\mathbb{E}\|\hat\Sigma_{\text{LW}} - \Sigma\|_F^2$. The same section gives a limitation of that choice. Portfolio variance depends on $\Sigma^{-1}$, which weights small-eigenvalue directions enormously, while the Frobenius loss weights them like any other entry. That mismatch is why the Frobenius-optimal $\delta$ is usually somewhat too small for portfolio use. It is also why §9.8 finds the loss function asymmetric in favour of over-shrinking.
 
 **Deeper.** [Ledoit & Wolf (2004)](http://www.ledoit.net/honey.pdf), "Honey, I Shrunk the Sample Covariance Matrix," which sets up the loss explicitly.
 
@@ -2178,7 +2170,7 @@ The **Sherman–Morrison** special case is $K = 1$. Apply the identity to the fa
 **Part II — Probability and estimation.** Part I described what the matrix *is*. This part describes what goes wrong when it must be estimated from $T$ observations, which is the entire subject of §2 and §5.
 
 ## A.10 IID, and stationarity {#a10}
-**The idea.** Every estimator here averages over history. An average estimates a quantity only if the quantity stayed constant during the sample. Two assumptions are involved, and practitioners routinely conflate them. *Independence* means that today's return carries no information about tomorrow's. *Stationarity* means that the statistical properties do not change over time. Stationarity can hold without independence, and volatility clustering is exactly that case. Stationarity is the assumption actually needed.
+**The idea.** Every estimator here averages over history. An average estimates a quantity only if the quantity stayed constant during the sample. Two assumptions are involved, and practitioners routinely conflate them. *Independence* means that today's return carries no information about tomorrow's. *Stationarity* means that the statistical properties do not change over time. Stationarity can hold without independence, and volatility clustering is exactly that case. Stationarity is the assumption needed.
 
 **Formally.** Observations $r_1, \dots, r_T$ are **IID** if they are mutually independent and share one distribution. A process is **strictly stationary** if the joint law of $(r_t, \dots, r_{t+k})$ does not change when $t$ shifts. **Covariance (weak) stationarity** is the version used in practice. It requires only that $\mathbb{E}[r_t]$, $\operatorname{Var}(r_t)$ and $\operatorname{Cov}(r_t, r_{t-k})$ exist and do not depend on $t$. IID implies stationarity, and the converse fails badly for returns.
 
@@ -2204,7 +2196,7 @@ and the cross term vanishes identically. The decomposition extends entrywise to 
 **Deeper.** Hastie, Tibshirani & Friedman, *The Elements of Statistical Learning*, 2nd ed. (Springer, 2009), sec. 7.3.
 
 ## A.12 Effective sample size, in the Kish sense {#a12}
-**The idea.** When observations are weighted unequally, the number of rows in the data is no longer the number of observations actually available. A weighting scheme that puts most of its weight on a handful of days is statistically equivalent to a handful of days. The effective sample size is the count of *equally weighted* observations that would give an estimator the same sampling variance. It can be far smaller than $T$, and nothing in the code shows this.
+**The idea.** When observations are weighted unequally, the number of rows in the data is no longer the number of observations available. A weighting scheme that puts most of its weight on a handful of days is statistically equivalent to a handful of days. The effective sample size is the count of *equally weighted* observations that would give an estimator the same sampling variance. It can be far smaller than $T$, and nothing in the code shows this.
 
 **Formally.** For non-negative weights $u_1, \dots, u_T$, Kish's effective sample size is
 
@@ -2223,7 +2215,7 @@ $$
 **Deeper.** Kish, *Survey Sampling* (Wiley, 1965), sec. 8.2, where the formula originates in the context of survey designs with unequal probabilities.
 
 ## A.13 The Wishart and inverse-Wishart distributions {#a13}
-**The idea.** A single sample variance has a chi-squared distribution. The matrix generalisation, the sampling distribution of a whole sample covariance matrix, is the Wishart. It describes how $S$ varies across repeated samples. Its most useful property for this chapter concerns $S^{-1}$, not $S$. The inverse of an unbiased estimate is a biased estimate of the inverse, and the Wishart gives the exact size of the bias.
+**The idea.** A single sample variance has a chi-squared distribution. The matrix generalisation, the sampling distribution of a whole sample covariance matrix, is the Wishart. It describes how $S$ varies across repeated samples. The property used in this chapter concerns the inverse $S^{-1}$. The inverse of an unbiased estimate is a biased estimate of the inverse, and the Wishart gives the exact size of the bias.
 
 **Formally.** Suppose $r_1, \dots, r_T$ are IID $\mathcal{N}(0, \Sigma)$ in $\mathbb{R}^N$. Then $A = \sum_t r_t r_t' \sim W_N(\Sigma, T)$, the Wishart distribution with scale $\Sigma$ and $T$ degrees of freedom. It has $\mathbb{E}[A] = T\Sigma$, so $S = A/T$ is unbiased. The distribution of $A^{-1}$ is the **inverse-Wishart**. Provided $T > N + 1$,
 
@@ -2264,7 +2256,7 @@ It has strictly smaller total mean squared error than $\hat\mu$ for every $\mu$.
 **Deeper.** Gelman, Carlin, Stern, Dunson, Vehtari & Rubin, *Bayesian Data Analysis*, 3rd ed. (CRC, 2013), chapters 1–2.
 
 ## A.16 The coefficient of determination, and its adjusted form {#a16}
-**The idea.** $R^2$ is the fraction of a variable's variation that the regressors account for. Its main defect is that it can only rise when regressors are added, even regressors made of pure noise. With enough regressors, a regression explains any data perfectly and reveals nothing. The adjusted version penalises each regressor, and the size of that penalty is the central result of §5.4.
+**The idea.** $R^2$ is the fraction of a variable's variation that the regressors account for. Its main defect is that it can only rise when regressors are added, even regressors made of pure noise. With enough regressors, a regression explains any data perfectly and reveals nothing. The adjusted version penalises each regressor, and §5.4 derives the size of that penalty.
 
 **Formally.** Take a regression with $T$ observations and $k$ regressors plus an intercept. Then $R^2 = 1 - \mathrm{SS}_{\text{res}}/\mathrm{SS}_{\text{tot}}$, the fraction of variance explained. Under the null that no regressor has any relationship to the target, $\mathbb{E}[R^2] = k/(T-1)$, not zero. The adjusted version corrects for the degrees of freedom consumed:
 
@@ -2294,7 +2286,7 @@ This is a quadratic form (A.1) in the *inverse* covariance. Under multivariate n
 **Deeper.** Mardia, Kent & Bibby, *Multivariate Analysis* (Academic Press, 1979), sec. 1.6 and chapter 3.
 
 ## A.18 The bootstrap, and the block bootstrap {#a18}
-**The idea.** The goal is to find the sampling distribution of a statistic, meaning how much the statistic would vary across alternative histories. Only one history is available. The bootstrap resamples that history with replacement, recomputes the statistic on each resample and measures the spread. It fails when the data are serially dependent. Resampling one observation at a time destroys the serial structure the analysis relies on. The block bootstrap repairs this. It resamples *blocks* of consecutive observations instead of single points.
+**The idea.** The goal is to find the sampling distribution of a statistic, meaning how much the statistic would vary across alternative histories. Only one history is available. The bootstrap resamples that history with replacement, recomputes the statistic on each resample and measures the spread. It fails when the data are serially dependent. Resampling one observation at a time removes the serial structure the analysis relies on. The block bootstrap repairs this. It resamples *blocks* of consecutive observations instead of single points.
 
 **Formally.** Given data $r_1, \dots, r_T$ and a statistic $\hat\vartheta$, draw $B$ resamples of size $T$ with replacement. Compute $\hat\vartheta^{(1)}, \dots, \hat\vartheta^{(B)}$, and use their empirical distribution as an estimate of the sampling distribution. The **moving-block** bootstrap instead draws blocks of $\ell$ consecutive observations and concatenates $T/\ell$ of them. That preserves dependence up to lag $\ell$. The **stationary** bootstrap randomises $\ell$ geometrically, so that the resampled series is itself stationary. The choice of $\ell$ trades bias against variance. Too short a block loses the dependence. Too long a block leaves too few distinct blocks.
 
@@ -2312,7 +2304,7 @@ This is a quadratic form (A.1) in the *inverse* covariance. Under multivariate n
 **Deeper.** Harvey, Liu & Zhu, "…and the Cross-Section of Expected Returns," *Review of Financial Studies* 29(1) (2016), 5–68. This is the finance-specific version. It argues that the field's usual hurdle of $t > 2$ should be roughly $t > 3$.
 
 ## A.20 Shannon entropy {#a20}
-**The idea.** Entropy measures how spread out a distribution is. It measures how many outcomes genuinely share the probability, not distance from a centre. A distribution concentrated on one outcome has zero entropy, and a uniform distribution over $n$ outcomes has the maximum. Its exponential is therefore an *effective count*, the number of equally likely outcomes that would be this spread out. Entropy appears in a chapter on portfolios for this reason.
+**The idea.** Entropy measures how spread out a distribution is. It measures how many outcomes share the probability, not distance from a centre. A distribution concentrated on one outcome has zero entropy, and a uniform distribution over $n$ outcomes has the maximum. Its exponential is therefore an *effective count*, the number of equally likely outcomes that would be this spread out. Entropy appears in a chapter on portfolios for this reason.
 
 **Formally.** For a discrete distribution $p_1, \dots, p_n$ with $p_i \ge 0$ and $\sum_i p_i = 1$,
 
@@ -2351,7 +2343,7 @@ with $\mathcal{C}$ defined by linear equalities and inequalities. That is the co
 **Deeper.** Boyd & Vandenberghe, *Convex Optimization* (CUP, 2004), chapters 2–4, free at [web.stanford.edu/~boyd/cvxbook](https://web.stanford.edu/~boyd/cvxbook/).
 
 ## A.22 Lagrange multipliers, KKT conditions, and complementary slackness {#a22}
-**The idea.** At a constrained optimum, the constraints exactly cancel the direction in which the objective would improve. A Lagrange multiplier measures the size of that cancelling force. It is also a price. The multiplier equals the improvement in the objective when the constraint loosens by one unit. *Inequality* constraints add a feature that is the most consequential fact in §8. A constraint either binds, and then it has a positive price, or it is slack, and then its price is zero. It is never both. This is complementary slackness. It converts a constrained solution into the unconstrained solution of a modified problem.
+**The idea.** At a constrained optimum, the constraints exactly cancel the direction in which the objective would improve. A Lagrange multiplier measures the marginal effect of changing the constraint bound on the optimal objective. The multiplier equals the improvement in the objective when the constraint loosens by one unit. Inequality constraints add complementary slackness, used in §8. A constraint either binds, and then it has a positive price, or it is slack, and then its price is zero. It is never both. This is complementary slackness. It converts a constrained solution into the unconstrained solution of a modified problem.
 
 **Formally.** For $\min_w J(w)$ subject to $g_j(w) \le 0$ and $h_m(w) = 0$, form the Lagrangian $\mathcal{L}(w, \zeta, \xi) = J(w) + \sum_j \zeta_j g_j(w) + \sum_m \xi_m h_m(w)$. The **Karush–Kuhn–Tucker** conditions are necessary at any optimum under mild regularity, and sufficient when the problem is convex:
 
@@ -2419,7 +2411,7 @@ until a sweep changes $w$ by less than a tolerance. Suppose $J$ is convex and eq
 \newpage
 ```
 
-**Part IV — Time series and clustering.** This part covers two smaller topics. The first supports estimators that let $\Sigma$ change over time (§6.3, §6.10). The second supports estimators that impose group structure on $\Sigma$ (§6.11, §7.11).
+Part IV — Time series and clustering. This part covers two smaller topics. The first supports estimators that let $\Sigma$ change over time (§6.3, §6.10). The second supports estimators that impose group structure on $\Sigma$ (§6.11, §7.11).
 
 ## A.26 Realised volatility {#a26}
 **The idea.** Volatility is not observed, but unlike expected return it can be measured almost directly. Divide a period into many small intervals, square each return and add the squares. The sum measures that period's variation, and it becomes more precise as the intervals get shorter. This asymmetry recurs throughout the chapter. The precision of a mean depends on how *long* the data run. The precision of a variance depends on how *finely* the data are sampled. A researcher can buy finer data but cannot buy a longer history.
@@ -2477,7 +2469,7 @@ This is a proper metric. It has $d_{ii} = 0$, it is symmetric, and it satisfies 
 **Deeper.** Mantegna, "Hierarchical Structure in Financial Markets," *European Physical Journal B* 11 (1999), 193–197. This paper introduced the metric to finance.
 
 ## A.30 Hierarchical clustering, and linkage {#a30}
-**The idea.** Given distances between objects, the algorithm repeatedly merges the two closest into a group. It then treats that group as an object and continues until everything forms one tree. The output is a nested hierarchy called a dendrogram, and not a single partition. Cutting the dendrogram at any height gives any desired number of clusters. One decision is genuinely arbitrary: how to measure the distance between two *groups* once they contain more than one member. That choice is called the linkage.
+**The idea.** Given distances between objects, the algorithm repeatedly merges the two closest into a group. It then treats that group as an object and continues until everything forms one tree. The output is a nested hierarchy called a dendrogram, and not a single partition. Cutting the dendrogram at any height gives any desired number of clusters. One decision is arbitrary: how to measure the distance between two *groups* once they contain more than one member. That choice is called the linkage.
 
 **Formally.** Agglomerative clustering starts with $N$ singletons and merges the nearest pair at each of $N-1$ steps. For clusters $\mathcal{A}$ and $\mathcal{B}$, the common linkages are
 
@@ -2492,7 +2484,7 @@ $$
 
 Single linkage readily builds long, thin clusters, a behaviour called chaining. Complete linkage and Ward produce compact groups of roughly equal size. The cost is $O(N^2\log N)$.
 
-**Why it appears here.** §6.11 uses the tree to impose block structure on the correlation matrix. §7.11 uses it to order and bisect the universe without ever inverting anything. Both sections flag the same two weaknesses, and both are real. First, the linkage is "a free parameter with real consequences and no principled selection rule". Second, the tree is unstable. Small perturbations to $\hat C$ can reorganise it entirely, and the change passes directly into the weights. A tree also cannot represent an asset that genuinely belongs to two groups, and most assets do.
+**Why it appears here.** §6.11 uses the tree to impose block structure on the correlation matrix. §7.11 uses it to order and bisect the universe without ever inverting anything. Both sections flag the same two weaknesses, and both are real. First, the linkage is "a free parameter with real consequences and no principled selection rule". Second, the tree is unstable. Small perturbations to $\hat C$ can reorganise it entirely, and the change passes directly into the weights. A tree also cannot represent an asset that belongs to two groups, and most assets do.
 
 **Deeper.** Hastie, Tibshirani & Friedman, *The Elements of Statistical Learning*, 2nd ed. (Springer, 2009), sec. 14.3.12; Murtagh & Contreras, "Algorithms for Hierarchical Clustering: An Overview," *WIREs Data Mining and Knowledge Discovery* 2(1) (2012), 86–97.
 
@@ -2565,7 +2557,7 @@ the vector of implied equilibrium excess returns. This is $\mu = \gamma\Sigma w$
 **Deeper.** Sharpe, "Capital Asset Prices," *Journal of Finance* 19(3) (1964), 425–442; and [Black & Litterman (1992)](https://www.tandfonline.com/doi/abs/10.2469/faj.v48.n5.28) for the reverse-optimisation step in use.
 
 ## A.35 Cap-weighted benchmarks {#a35}
-**The idea.** The default way to build an index is to hold every constituent in proportion to its market value. Cap-weighting has two properties that no other weighting has. First, it is the only weighting that everyone can hold simultaneously, because it is what the market actually consists of. Second, it needs no rebalancing as prices move, because a stock that doubles also doubles its own weight. Zero turnover and universal capacity make it the benchmark. Both properties follow from arithmetic, not from any performance claim.
+**The idea.** The default way to build an index is to hold every constituent in proportion to its market value. Cap-weighting has two properties that no other weighting has. First, it is the only weighting that everyone can hold simultaneously, because it is what the market consists of. Second, it needs no rebalancing as prices move, because a stock that doubles also doubles its own weight. Zero turnover and universal capacity make it the benchmark. Both properties follow from the portfolio-weight identities.
 
 **Formally.** Asset $i$'s weight is $w_i = \mathrm{Cap}_i / \sum_j \mathrm{Cap}_j$, where $\mathrm{Cap}_i$ is shares outstanding times price, usually adjusted for free float. Because $\mathrm{Cap}_i$ moves with price, the weights adjust automatically between index reconstitutions. Under CAPM (A.34) this portfolio is the tangency portfolio, so cap-weighting is mean-variance optimal exactly when CAPM holds.
 
@@ -2583,7 +2575,7 @@ the vector of implied equilibrium excess returns. This is $\mu = \gamma\Sigma w$
 **Deeper.** Frazzini & Pedersen, "Betting Against Beta," *Journal of Financial Economics* 111(1) (2014), 1–25; Black, Jensen & Scholes (1972) for the original finding of a flat line.
 
 ## A.37 The information coefficient {#a37}
-**The idea.** The information coefficient measures forecast quality as the cross-sectional correlation between the prediction and the outcome. It is not the share of correct signs, and it is not an $R^2$. The measure is useful because it has no scale. It grades the *ranking*, which is what a cross-sectional portfolio uses. It ignores calibration, which is a separate and easier problem. The realistic range is small. A valuable equity signal has an IC of perhaps 0.03 to 0.05. Treat an out-of-sample IC above 0.10 as wrong until proven otherwise.
+**The idea.** The information coefficient measures forecast quality as the cross-sectional correlation between the prediction and the outcome. It is not the share of correct signs, and it is not an $R^2$. The measure is useful because it has no scale. It grades the *ranking*, which is what a cross-sectional portfolio uses. It ignores calibration, which is a separate and easier problem. The realistic range is small. A valuable equity signal has an IC of perhaps 0.03 to 0.05. An out-of-sample IC above 0.10 warrants checks for leakage, selection effects and estimation uncertainty.
 
 **Formally.** For forecasts $\hat\mu_i$ and realised returns $r_i$ across $N$ assets in one period,
 
@@ -2593,12 +2585,12 @@ $$
 
 Analysts usually compute it on ranks (Spearman) rather than levels, and average it over periods. It maps directly to a return forecast. Under a standard normalisation, $\mathbb{E}[r_i \mid \hat\mu_i] \approx \mathrm{IC} \cdot \sigma_i \cdot z_i$, where $z_i$ is the cross-sectional z-score of the signal. This is exactly the industry method described in §7.7.
 
-**Why it appears here.** The tamed mean-variance method of §7.7 converts a signal to cross-sectional z-scores, clips at ±2 or ±3 and multiplies by "a modest assumed information coefficient". That multiplication sets the *dispersion* of $\hat\mu$. §7.7 states that dispersion, and not accuracy, determines the damage. §10.5 then notes that two signals with identical ICs but different half-lives deserve different weights. In that case the IC alone is not sufficient.
+**Why it appears here.** The tamed mean-variance method of §7.7 converts a signal to cross-sectional z-scores, clips at ±2 or ±3 and multiplies by "a modest assumed information coefficient". That multiplication sets the *dispersion* of $\hat\mu$. §7.7 states that dispersion, and not accuracy, determines the damage. §10.5 then notes that two signals with identical ICs but different half-lives require different optimal weights. In that case the IC alone is not sufficient.
 
 **Deeper.** Grinold & Kahn, *Active Portfolio Management*, 2nd ed. (McGraw-Hill, 1999), chapter 6.
 
 ## A.38 The transfer coefficient, and the fundamental law of active management {#a38}
-**The idea.** Grinold's law gives the performance a manager *should* achieve from two numbers: the quality of each forecast and the number of independent forecasts the manager makes. Performance is skill times the square root of breadth. The original version assumes that the manager can hold whatever the forecasts imply, and no manager can. The extended version therefore adds a third factor. This factor measures how much of the intended portfolio survives the constraint set. It is the transfer coefficient. It turns "our constraints cost us something" from a complaint into a number.
+**The idea.** Grinold's law gives the performance a manager *should* achieve from two numbers: the quality of each forecast and the number of independent forecasts the manager makes. Performance is skill times the square root of breadth. The original version assumes that the manager can hold whatever the forecasts imply, and no manager can. The extended version therefore adds a third factor. This factor measures how closely the constrained portfolio follows the intended portfolio. It is the transfer coefficient. It turns "our constraints cost us something" from a complaint into a number.
 
 **Formally.** Take $\mathrm{IC}$ as in A.37, and let the breadth $\mathrm{BR}$ be the number of independent bets per year. The information ratio then satisfies $\mathrm{IR} \approx \mathrm{IC}\sqrt{\mathrm{BR}}$. The generalised form inserts the **transfer coefficient**:
 
@@ -2608,9 +2600,9 @@ $$
 \mathrm{TC} = \frac{w'\Sigma\, w^\star}{\sqrt{w'\Sigma w}\ \sqrt{w^{\star\prime}\Sigma w^\star}} .
 $$
 
-$\mathrm{TC}$ is the correlation between the portfolio actually held and the unconstrained optimum $w^\star$, measured in risk-adjusted terms. So $\Sigma$ appears in the inner product, and the measure is not a plain correlation of the weight vectors. Typical values for long-only institutional portfolios are 0.3 to 0.6. The construction step therefore discards most of the signal.
+$\mathrm{TC}$ is the correlation between the portfolio held and the unconstrained optimum $w^\star$, measured in risk-adjusted terms. So $\Sigma$ appears in the inner product, and the measure is not a plain correlation of the weight vectors. Typical values for long-only institutional portfolios are 0.3 to 0.6. The construction step therefore discards most of the signal.
 
-**Why it appears here.** §11.4 lists $\mathrm{TC}$ as one of the five diagnostics that actually discriminate, and it gives the right reading. A low value is not necessarily bad, because §8.2 shows that constraints are estimators. A low value should still be a decision and not a surprise. §9.6 advises always solving the unconstrained problem too. $\mathrm{TC}$ is the number that quantifies the answer.
+**Why it appears here.** §11.4 lists $\mathrm{TC}$ as one of the five diagnostics that discriminate, and it gives the right reading. A low value is not necessarily bad, because §8.2 shows that constraints are estimators. A low value should still be a decision and not a surprise. §9.6 advises always solving the unconstrained problem too. $\mathrm{TC}$ is the number that quantifies the answer.
 
 **Deeper.** Grinold & Kahn, *Active Portfolio Management*, 2nd ed. (1999), chapter 6; Clarke, de Silva & Thorley, "Portfolio Constraints and the Fundamental Law of Active Management," *Financial Analysts Journal* 58(5) (2002), 48–66, for the transfer coefficient itself.
 
@@ -2619,7 +2611,7 @@ $\mathrm{TC}$ is the correlation between the portfolio actually held and the unc
 
 **Formally.** Using the notation of §5.4, a relative-value book holds positions in residual space. The book hedges asset $i$ against its replicating portfolio and sizes the position by $\alpha_i / s_i^2$, where $s_i^2 = \sigma_i^2(1 - R_i^2)$ is the residual variance. $R_i^2$ is high by construction, because the aim is to pick assets that are well replicated. Such books therefore operate exactly where the $1/(1-R_i^2)$ factor is largest.
 
-**Why it appears here.** §6.8 states the failure. A factor model with diagonal $\Psi$ asserts that residuals are uncorrelated. In §6.8's words, "Two airlines have correlated residuals after every standard factor. A pairs strategy that trades that residual will be told by its risk model that the position is riskless." §6.7 adds the same warning for eigenvalue clipping, which destroys tightly cointegrated structure. Era III of §3 makes the general point. A statistical-arbitrage desk trades exactly what factor structure discards. For such a business, the recommendation is POET (§6.9).
+**Why it appears here.** §6.8 states the failure. A factor model with diagonal $\Psi$ asserts that residuals are uncorrelated. In §6.8's words, "Two airlines have correlated residuals after every standard factor. For a pairs strategy trading that residual, the risk model will report zero residual risk." §6.7 adds the same warning for eigenvalue clipping, which removes tightly cointegrated structure. Era III of §3 makes the general point. A statistical-arbitrage desk trades exactly what factor structure discards. For such a business, the recommendation is POET (§6.9).
 
 **Deeper.** Avellaneda & Lee, "Statistical Arbitrage in the US Equities Market," *Quantitative Finance* 10(7) (2010), 761–782.
 
@@ -2628,7 +2620,7 @@ $\mathrm{TC}$ is the correlation between the portfolio actually held and the unc
 
 **Formally.** Consider series that are individually non-stationary with a unit root, which means integrated of order one. They are **cointegrated** if some linear combination of them is stationary. That is, there exists $u \ne 0$ with $u'p_t$ stationary, where $p_t$ stacks the levels. The Engle–Granger procedure tests this by regressing one series on the other and testing the residual for a unit root. The Johansen procedure handles several series and several cointegrating relationships at once. Cointegration implies an error-correction representation, in which returns respond to the current size of the disequilibrium.
 
-**Why it appears here.** §6.7 warns that clipping "destroys genuine structure in the small eigenvalues, such as tightly cointegrated pairs. That is fatal if the structure is what the strategy trades." This warning states the central tension in §6. The smallest eigenvalues contain the noise *and* the real spread relationships, and no rotationally invariant estimator (A.5) can tell them apart. For a book that holds cointegrated positions, the aggressive spectral repairs of §6.6 and §6.7 remove the structure the book trades, and not only the noise.
+**Why it appears here.** §6.7 warns that clipping "removes structure in the small eigenvalues, such as tightly cointegrated pairs. This can misstate risk when the strategy trades that structure." This warning states the central tension in §6. The smallest eigenvalues contain the noise *and* the real spread relationships, and no rotationally invariant estimator (A.5) can tell them apart. For a book that holds cointegrated positions, the aggressive spectral repairs of §6.6 and §6.7 remove the structure the book trades, and not only the noise.
 
 **Deeper.** Engle & Granger, "Co-integration and Error Correction," *Econometrica* 55(2) (1987), 251–276; Hamilton, *Time Series Analysis* (1994), chapters 19–20.
 
@@ -2661,7 +2653,7 @@ with $\sigma$ the asset's daily volatility. Total cost is that times $x$, so it 
 
 **Formally.** For shares $p_i \ge 0$ that sum to one, $\mathrm{HHI} = \sum_i p_i^2 \in [1/n, 1]$, and the **effective number** is $1/\mathrm{HHI} \in [1, n]$. For a portfolio, the shares must be normalised by gross exposure, $p_i = |w_i| / \sum_j |w_j|$. On a levered or long–short book, the raw squared weights measure leverage and not breadth.
 
-**Why it appears here.** §11.4 includes this among the five diagnostics worth reporting. It gives this example: "A 500-name portfolio with an effective count of 12 is a 12-name portfolio." The index pairs with the warning in §7.4 that unconstrained minimum variance is notoriously concentrated. It also complements the characterisation by [Clarke, de Silva & Thorley (2011)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1549949) of exactly which assets survive. But it counts *positions*. The next diagnostic in §11.4 exists because positions do not diversify a portfolio.
+**Why it appears here.** §11.4 includes this among the five diagnostics worth reporting. It gives this example: "A 500-name portfolio with an effective count of 12 is a 12-name portfolio." The index pairs with the warning in §7.4 that unconstrained minimum variance is notoriously concentrated. It also complements the characterisation by [Clarke, de Silva & Thorley (2011)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1549949) of which assets receive positive weights. But it counts *positions*. The next diagnostic in §11.4 exists because positions do not diversify a portfolio.
 
 **Deeper.** Hirschman, "The Paternity of an Index," *American Economic Review* 54(5) (1964), 761. It is a one-page note on the index's own history.
 
@@ -2689,7 +2681,7 @@ $$
 \operatorname{se}\big(\widehat{\mathrm{SR}}\big) \approx \sqrt{\frac{1 + \mathrm{SR}^2/2}{n}} .
 $$
 
-Distinguishing a true Sharpe ratio of 0.5 from zero at 95% confidence therefore needs roughly 16 years. Distinguishing 0.5 from 1.5 needs longer still. Serial correlation inflates the standard error further, and [Lo (2002)](https://www.tandfonline.com/doi/abs/10.2469/faj.v58.n4.2453) gives the corrected form. Positively autocorrelated returns are common in illiquid books. They make the naive annualisation overstate the Sharpe ratio as well as its precision.
+Distinguishing a true Sharpe ratio of 0.5 from zero at 95% confidence therefore needs roughly 16 years. Distinguishing 0.5 from 1.5 needs longer still. Serial correlation inflates the standard error further, and [Lo (2002)](https://www.tandfonline.com/doi/abs/10.2469/faj.v58.n4.2453) gives the corrected form. Positively autocorrelated returns are common in illiquid books. They make annualisation that assumes independent returns overstate the Sharpe ratio as well as its precision.
 
 **Why it appears here.** §11.5 works the arithmetic. At a true Sharpe ratio of 0.5 over 10 years, the standard error is 0.34. Two methods at 0.5 and 1.5 differ by 1.0 against a standard error of 0.57. That is under two standard errors, so it does not establish a difference. §11.5 avoids this problem by comparing the *paired difference* of the two return series rather than their levels. Two construction methods on the same universe share nearly all of their market exposure, so the difference has far lower volatility than either return series.
 

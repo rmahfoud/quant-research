@@ -1,6 +1,6 @@
 ---
 pagetitle: "Systematic Trading Strategies"
-description: "Which systematic strategy returns survive being widely known, how an individual can run them after costs and taxes, and how to spot a lucky backtest."
+description: "Sources of systematic strategy returns, implementation costs and taxes for individual investors, and methods for evaluating backtests."
 keywords: ["systematic trading", "quantitative strategies", "factor investing", "trend following", "backtesting", "retail trading"]
 author: "Robert Mahfoud"
 lang: en
@@ -8,7 +8,7 @@ lang: en
 
 # Systematic Trading Strategies
 
-### Where durable returns come from, how an individual can run them, and how to tell an edge from a lucky backtest
+### Sources of persistent returns and implementation for individual investors, and how to evaluate backtested performance
 
 ---
 
@@ -22,13 +22,13 @@ lang: en
 \begin{chapterabstract}
 ```
 
-A systematic strategy is a rule, fixed in advance, for what to hold. The rules that keep earning after they become widely known are those that pay investors to bear something unpleasant. This chapter covers where such returns come from, which strategies survive, and how to evaluate them.
+A systematic strategy specifies positions through a rule fixed before the observations on which it acts. Persistent returns can compensate investors for risk, illiquidity or constraints that other participants cannot accept. This chapter examines those return sources, their implementation and the evidence needed to evaluate them.
 
-A strategy's return splits into a static part, from holding its average position, and a timing part. The static part is usually most of the return, and it is cheap to buy. A rule that holds US stocks only while the market is above its 10-month average held stocks three-quarters of the time. That alone earned about six-sevenths of its 99-year return. Its timing skill was too small to prove in a century. It did cut the worst drawdown in half. Before costs, trading is zero-sum, so every lasting excess return needs a counterparty who keeps accepting the worse side. Returns paid by buyers of crash protection, by institutions with forced trades, or by repeated behavioural errors tend to last. Other investors trade away returns that come from noticing something first. Published stock-market anomalies lost about 58% of their returns after publication. Lasting premia must cause pain. Value stocks have not regained their 2007 high by the end of 2025, and momentum spent 24 years below its 1932 peak.
+A strategy's expected return separates into an average-exposure component and a timing component. In the chapter's 99-year US equity example, a rule holding stocks above their 10-month moving average was invested about three-quarters of the time. Its average exposure accounted for about six-sevenths of its excess return. The timing estimate was statistically inconclusive, although the rule reduced the worst drawdown by about half. Active returns relative to the aggregate portfolio sum to zero before costs. Evaluating an active strategy therefore requires identifying the risks, constraints or trading needs behind counterparties' decisions. Competition tends to reduce returns based on widely available information. In one study, published stock-market anomalies lost about 58% of their returns after publication.
 
-Six families have survived: a rebalanced mix of broad markets, multi-market trend following, value combined with momentum, carry, low volatility, and option selling. Calendar and news-reaction effects have mostly disappeared. An individual faces no benchmark or career pressure. But most investors trail their own funds by one to several points a year, because they time their flows badly. Taxes and costs can outweigh the strategy itself. An 8% pre-tax return compounds at between 4.7% and 8% after tax, depending on the account and turnover. A diversified futures program needs about 140,000 dollars, even with micro contracts.
+The chapter compares broad-market allocation, trend following, value and momentum, carry, low volatility and option selling. These strategies differ in turnover, crash exposure and the conditions under which they lose. In the factor histories examined here, value remained below its 2007 high at the end of 2025, while momentum previously spent 24 years below its 1932 peak. An individual investor avoids institutional benchmark constraints but still faces costs, taxes and the temptation to change strategies after losses. In the chapter's tax illustrations, an 8% pre-tax return compounds at between 4.7% and 8% after tax. Its contract-sizing example requires about 140,000 dollars for a diversified futures program using micro contracts.
 
-Backtests overstate results. The best of 100 skill-free rules tested on 10 years of data beats the stock market's century-long record. Confirming a good strategy with four-in-five probability takes about 30 years of history. A study of 888 retail algorithms found that backtests predicted almost nothing about live results. A good strategy loses money about one year in three. The chapter makes four recommendations. Name who pays before testing anything. Hold a few durable strategies that fail at different times. Plan on half the backtested performance. Write stop rules before starting.
+Backtest selection and sampling uncertainty limit inference. Under the chapter's simulation assumptions, the best of 100 strategies with no skill can exceed the stock market's historical Sharpe ratio over ten years. Detecting a Sharpe ratio of 0.5 with 80% power requires about 30 years under the stated model. A strategy with that Sharpe ratio can lose in about one year in three. The chapter recommends an economic rationale, strategies with different loss patterns, conservative performance assumptions and stopping rules specified before deployment.
 
 ```{=latex}
 \end{chapterabstract}
@@ -40,7 +40,7 @@ Backtests overstate results. The best of 100 skill-free rules tested on 10 years
 
 ---
 
-**What this is.** A systematic trading strategy is a rule, fixed in advance, that turns data into positions. This chapter explains where such rules get their returns and which of those returns survive being widely known. It also explains how an individual can run a strategy from a retail brokerage account, and how to evaluate one honestly. The chapter targets a technically strong reader who intends to build something. So it explains mechanisms and failure modes. It does not give step-by-step procedures or feature lists.
+**What this is.** A systematic trading strategy is a rule, fixed in advance, that turns data into positions. This chapter explains where such rules get their returns and which of those returns persist after widespread adoption. It also explains how an individual can run a strategy from a retail brokerage account, and how to evaluate its out-of-sample performance. The chapter targets a technically strong reader who intends to build something. So it explains mechanisms and failure modes. It does not give step-by-step procedures or feature lists.
 
 **How to read this chapter.** The chapter answers four questions. The table maps each to its sections:
 
@@ -58,10 +58,10 @@ Backtests overstate results. The best of 100 skill-free rules tested on 10 years
 
 Appendix A explains every concept that the main text relies on without stopping to explain. It builds each concept from first principles and orders the concepts by dependency.
 
-**Objectives.** After this chapter, you should be able to:
+**Objectives.** This chapter develops the following skills:
 
 - split any strategy's expected return into a static part, a timing part and cost, and say which part a given strategy earns.
-- name who pays for a return, classify it as a risk, structural, behavioural or informational premium, and judge whether it will survive being widely known.
+- name who pays for a return, classify it as a risk, structural, behavioural or informational premium, and judge whether it will persist after widespread adoption.
 - describe the main strategy families, how each one fails, and how an individual can run it.
 - estimate the effect of costs, taxes, account type and capital on a strategy's net return.
 - judge how much a backtest can show, correct it for the number of variants tried, and set a realistic expectation for live performance.
@@ -77,10 +77,10 @@ Appendix A explains every concept that the main text relies on without stopping 
 
 - **[Fact]** — replicated across independent datasets or implementations, with broad agreement.
 - **[Contested]** — documented, but with live disagreement about magnitude, robustness, or cause.
-- **[Hypothesis]** — a proposed mechanism, not decisively tested.
-- **[Practice]** — practitioner convention. The evidence may be private or absent. A [Practice] claim has not been debunked.
+- **[Hypothesis]** — a proposed mechanism that requires further testing.
+- **[Practice]** — practitioner convention. The evidence may be private or absent. Missing public evidence does not establish that a practice is ineffective.
 
-Tags appear only where the status changes what a reader should do. A tag governs the sentence or clause it opens. Untagged sentences are definitions, derivations or arithmetic. They are true by construction, not by evidence.
+Tags appear only where the status changes what a reader should do. A tag governs the sentence or clause it opens. Untagged sentences are definitions, derivations or arithmetic. Their validity follows from the stated definitions and assumptions.
 
 ---
 
@@ -120,7 +120,7 @@ Several symbols carry a qualification:
 - [Abstract](#abstract)
 
 1. [What a systematic strategy is](#1-what-a-systematic-strategy-is)
-2. [Where returns come from, and why some survive being known](#2-where-returns-come-from)
+2. [Where returns come from, and why some persist after widespread adoption](#2-where-returns-come-from)
 3. [How the field evolved](#3-how-the-field-evolved)
 4. [Foundational references](#4-foundational-references)
 5. [The strategy families](#5-the-strategy-families)
@@ -137,17 +137,15 @@ Several symbols carry a qualification:
 
 # 1. What a systematic strategy is {#1-what-a-systematic-strategy-is}
 
-## 1.1 The wrong intuition
+## 1.1 Strategy returns and the limits of backtesting {#the-wrong-intuition}
 
-Most people first meet systematic trading as a search problem. On this view, the history of prices contains patterns that predict what comes next, and a good enough search finds them. A strategy is a pattern plus the discipline to trade it. The work is searching the data, the tool is the backtest, and a better search makes a better strategy.
+A systematic strategy specifies positions from information available at the decision date. Evaluating it requires both an economic explanation for its returns and a test that accounts for strategy selection.
 
-Each part of this view misleads, and much of this chapter explains why.
+- Search finds noise before it finds signal. Try 100 variants of a rule with no skill at all on 10 years of data. The best of them will show a Sharpe ratio of about 0.8. That is nearly double the 0.45 that the US stock market earned over the last century. §8.3 derives this. The number comes from a calculation run for this chapter.
+- Other traders trade away publicly known predictive patterns. Suppose a rule earns money without risk, cost or discomfort. Other people find it and trade it until it stops working. [Fact] The typical published anomaly in US stock returns lost about 58% of its return after publication ([McLean & Pontiff, 2016](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2080900){target="_blank"}; §2.3).
+- A durable strategy earns most of its return as payment, not as prediction. The payment is for holding something that other people would rather not hold: risk, illiquidity, crash exposure or an unpopular position. The rule is a disciplined way of holding it. §1.6 examines one of the best-known retail timing rules. Time in the market, not timing, earned about six-sevenths of its 99-year return.
 
-- **Search finds noise before it finds signal.** Try 100 variants of a rule with no skill at all on 10 years of data. The best of them will show a Sharpe ratio of about 0.8. That is nearly double the 0.45 that the US stock market earned over the last century. §8.3 derives this. The number comes from a calculation run for this chapter.
-- **Other traders trade away patterns that are merely predictable.** Suppose a rule earns money without risk, cost or discomfort. Other people find it and trade it until it stops working. [Fact] The typical published anomaly in US stock returns lost about 58% of its return after publication ([McLean & Pontiff, 2016](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2080900){target="_blank"}; §2.3).
-- **A durable strategy earns most of its return as payment, not as prediction.** The payment is for holding something that other people would rather not hold: risk, illiquidity, crash exposure or an unpopular position. The rule is a disciplined way of holding it. §1.6 examines one of the best-known retail timing rules. Time in the market, not timing, earned about six-sevenths of its 99-year return.
-
-**A systematic strategy is a fixed rule for deciding what to hold. Its long-run return is whatever the market pays for holding that, minus what it costs to trade.** The rule only decides what to hold. The return comes from what the market pays for those holdings. The key question is where that payment comes from, and §2 answers it.
+A systematic strategy is a fixed rule for deciding what to hold. Its long-run return is whatever the market pays for holding that, minus what it costs to trade. The rule only decides what to hold. The return comes from what the market pays for those holdings. The key question is where that payment comes from, and §2 answers it.
 
 ## 1.2 Definition, and the anatomy of a strategy
 
@@ -165,7 +163,7 @@ $$
 
 where $c_{t+1}$ is the cost of the trades that moved the book from $w_{t-1}$ to $w_t$, charged to the period they fund.
 
-One property makes a strategy *systematic*: $f$ is fixed before the data it acts on arrive. So the same inputs always produce the same positions. That property, and only that one, makes a strategy testable. It lets an analyst ask what the rule *would have done* in the past, without hindsight entering the answer. The same property also makes a strategy dangerous. An analyst can re-fix a rule after every look at the past. Re-fixing a rule 100 times means the analyst has not really tested it (§8.3).
+One property makes a strategy *systematic*: $f$ is fixed before the data it acts on arrive. So the same inputs always produce the same positions. That property, and only that one, makes a strategy testable. It lets an analyst ask what the rule *would have done* in the past, without hindsight entering the answer. Repeatedly revising the rule after examining historical results introduces selection bias. An analyst can re-fix a rule after every look at the past. Re-fixing a rule 100 times means the analyst has not tested it (§8.3).
 
 In practice $f$ has five stages. Each stage fails in its own characteristic way, so naming the stages helps:
 
@@ -177,18 +175,18 @@ In practice $f$ has five stages. Each stage fails in its own characteristic way,
 | Execution | How are the positions reached? | Market-on-close orders; limit orders; rebalancing bands | Costs; fills that never happen |
 | Overlay | What limits a large loss? | Exposure caps; drawdown rules; a kill switch | Rules never tested, or that cut risk at the bottom |
 
-Most published research in this field concerns the second row. People running strategies lose most of their money in the other four stages.
+Most published research in this field concerns the second row. Universe selection, sizing, execution and risk limits also affect realised performance.
 
 ## 1.3 What systematic is not
 
-People use the word loosely and fold several neighbouring terms into it. Keeping the terms apart prevents a surprising number of confused decisions:
+People use the word loosely and fold several neighbouring terms into it. The following distinctions specify the decision process:
 
 | Term | What it is | What it is not |
 |---|---|---|
 | Systematic | A rule fixed in advance, reproducible from the same data | Automated. A quarterly rebalance done by hand from a spreadsheet is fully systematic |
 | Systematic | A property of the decision process | A level of sophistication. A 10-month moving average is as systematic as a neural network |
 | Passive investing | Holding market weights, the one strategy that needs no forecast | The opposite of systematic. It is a systematic strategy whose rule is "hold the index" |
-| Algorithmic execution | A rule for *how* to fill an order (VWAP, TWAP) | A rule for *what* to hold |
+| Algorithmic execution | A rule for how to fill an order (VWAP, TWAP) | A rule for *what* to hold |
 | High-frequency trading | A systematic subset at sub-second horizons, earning spreads and speed | Something an individual can compete in. It is out of scope here |
 | Technical analysis | A family of price-based signals | Necessarily systematic. Chart reading is discretionary |
 | Machine learning | One way to estimate $f$ | A source of return. It finds whatever the data contain, including noise |
@@ -196,19 +194,19 @@ People use the word loosely and fold several neighbouring terms into it. Keeping
 
 ## 1.4 The case for being systematic
 
-Four benefits are real:
+Systematic rules offer four benefits:
 
 1. **Testability.** The past behaviour of a rule can be measured. The past behaviour of one's own judgment cannot, because memory is selective. Testability is also the main hazard, because it invites over-testing (§8.3).
-2. **Consistency at the moment of decision.** A rule does not panic, get bored or anchor on its purchase price. [Fact] The documented losses of individual investors come mostly from decisions made at the time of trading. They trade too much ([Barber & Odean, 2000](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=219228){target="_blank"}). They pay for immediacy with aggressive orders ([Barber, Lee, Liu & Odean, 2009](https://faculty.haas.berkeley.edu/odean/papers%20current%20versions/justhowmuchdoindividualinvestorslose_rfs_2009.pdf){target="_blank"}). They buy after rises and sell after falls ([Dichev, 2007](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=544142){target="_blank"}). A rule removes those errors at the point of execution. It does not remove the larger error, which is abandoning the rule after a drawdown (§7.9).
+2. **Consistency at the moment of decision.** A fixed rule applies the same decision criteria regardless of the trader’s emotional response. [Fact] The documented losses of individual investors come mostly from decisions made at the time of trading. They trade too much ([Barber & Odean, 2000](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=219228){target="_blank"}). They pay for immediacy with aggressive orders ([Barber, Lee, Liu & Odean, 2009](https://faculty.haas.berkeley.edu/odean/papers%20current%20versions/justhowmuchdoindividualinvestorslose_rfs_2009.pdf){target="_blank"}). They buy after rises and sell after falls ([Dichev, 2007](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=544142){target="_blank"}). A rule removes those errors at the point of execution. It does not remove the larger error, which is abandoning the rule after a drawdown (§7.9).
 3. **Breadth.** A rule that takes 10 minutes to apply to one asset takes about as long to apply to 1,000. §1.7 shows that most of the value of any forecasting skill comes from breadth.
 4. **Auditability.** When a systematic strategy loses money, an analyst can check whether it did what its designer intended. That check separates bad luck from bad design. Discretionary trading rarely allows the check.
 
-Four costs are real too:
+They also have four limitations:
 
-- **Rigidity.** A rule cannot know that something structural changed this time.
+- **Rigidity.** A fixed rule does not adapt to structural changes unless its design includes that response.
 - **Model risk.** A rule encodes assumptions that its author may not know they made.
 - **Crowding.** Many people run rules published in papers at the same time. In the August 2007 "quant quake", many equity market-neutral funds lost heavily in a few days when they unwound crowded positions together ([Khandani & Lo, 2011](https://www.nber.org/papers/w14465){target="_blank"}).
-- **False confidence.** A backtest looks like knowledge.
+- **False confidence.** A backtest can encourage confidence that exceeds the evidence.
 
 [Contested] [Harvey, Rattray, Sinclair & Van Hemert (2017)](https://people.duke.edu/~charvey/Research/Published_Papers/P130_Man_vs_machine.pdf){target="_blank"} compare hedge funds that describe themselves as systematic or discretionary. After adjusting for exposure to well-known factors, they find broadly similar performance. The authors work for a systematic manager. [Frazzini, Kabiller & Pedersen (2018)](https://www.nber.org/papers/w19681){target="_blank"} show that a leveraged, rules-based portfolio of cheap, safe, high-quality stocks reproduces much of Warren Buffett's record. These authors also work at a systematic firm. The defensible conclusion is that rules can express much of what good judgment does. Unlike judgment, rules allow testing. The evidence does not show that rules beat judgment.
 
@@ -231,8 +229,8 @@ This is an identity, so it holds for every strategy with no assumptions about ho
 
 Lo calls $\delta/(\nu + \delta)$ the *active ratio*. Three consequences make the decomposition worth computing for every strategy under consideration:
 
-1. **The decomposition shows what the market pays the strategy for.** A strategy whose return is mostly $\nu$ collects a premium and only looks active. An investor can usually buy most of that return more cheaply and with less tax (§7.2). A strategy whose return is mostly $\delta$ is a forecasting strategy. It needs the statistical scrutiny of §8, because noise can fake $\delta$.
-2. **Timing can be negative inside a profitable strategy.** Many active strategies earn a static premium and lose a little through their timing. [Israelov & Nielsen (2015)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2444999){target="_blank"} show that the covered call is exactly this. It earns an equity premium and a volatility premium, both static. It has a negative equity timing component, because the position's equity exposure falls as the market rises (§5.7).
+1. The decomposition shows what the market pays the strategy for. A strategy whose return is mostly $\nu$ collects a premium and only looks active. An investor can usually buy most of that return more cheaply and with less tax (§7.2). A strategy whose return is mostly $\delta$ is a forecasting strategy. It needs the statistical scrutiny of §8, because noise can fake $\delta$.
+2. Timing can be negative inside a profitable strategy. Many active strategies earn a static premium and lose a little through their timing. [Israelov & Nielsen (2015)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2444999){target="_blank"} show that the covered call is exactly this. It earns an equity premium and a volatility premium, both static. It has a negative equity timing component, because the position's equity exposure falls as the market rises (§5.7).
 3. **Timing is hard to measure.** $\delta$ is a covariance between a slowly moving position and a noisy return. Its $t$-statistic grows only with the square root of the sample length. §1.6 gives an example in which 99 years are not enough.
 
 Two refinements matter in practice. First, the split is per asset. So in a cross-sectional strategy, "timing" includes rotation between assets. A stock that enters a momentum portfolio after rising contributes to $\delta$. A permanent tilt toward small companies contributes to $\nu$. The useful reading is *persistent tilt* against *time-varying bet*. This split also decides turnover, and therefore cost. Second, the identity decomposes the **mean**. A rule that holds less when volatility is high can raise the Sharpe ratio and shrink drawdowns without timing the mean at all. It times the *second* moment. This effect underlies volatility-managed portfolios ([Moreira & Muir, 2017](https://www.nber.org/papers/w22208){target="_blank"}) and explains much of why trend rules cut drawdowns (§5.2). It appears in the risk numbers, not in $\delta$.
@@ -264,11 +262,11 @@ Returns are annualised excess returns over T-bills. The table measures drawdowns
 
 The tables give five lessons, and each generalises:
 
-1. **Holding the market earns most of the return.** The rule held the market 73% of the time. Holding 73% of the market permanently would have earned 5.94 of its 6.90 points a year. About six-sevenths of the headline return needed no timing skill at all.
-2. **99 years do not establish the timing component.** It is 0.96 points a year, with a $t$-statistic of 1.2. Over the same period, the market premium itself has a $t$-statistic of 4.5.
-3. **The timing component comes from a handful of episodes.** Removing the three years from July 1929 turns the timing component slightly negative. It was essentially zero from 1963 to 1999. After 2000 it came from two bear markets, 2000–02 and 2008.
-4. **The rule robustly changed the shape of the distribution.** The worst drawdown roughly halved in every period. The Sharpe ratio rose in 1927–1962 and 2000–2025 and was flat in 1963–1999. In 1963–1999, whipsaw losses in the rest of those decades used up what the rule saved in the 1973–74 bear market. Most of the improvement came from being out of the market while volatility was high. That is timing of the second moment, not prediction of the first.
-5. **Trading costs are trivial here, but taxes are not.** About 1.5 switches a year cost almost nothing at retail spreads. But every exit realises accumulated gains, often short-term ones in a US taxable account (§7.2).
+1. Holding the market earns most of the return. The rule held the market 73% of the time. Holding 73% of the market permanently would have earned 5.94 of its 6.90 points a year. About six-sevenths of the headline return needed no timing skill at all.
+2. 99 years do not establish the timing component. It is 0.96 points a year, with a $t$-statistic of 1.2. Over the same period, the market premium itself has a $t$-statistic of 4.5.
+3. The timing component comes from a handful of episodes. Removing the three years from July 1929 turns the timing component slightly negative. It was essentially zero from 1963 to 1999. After 2000 it came from two bear markets, 2000–02 and 2008.
+4. The rule robustly changed the shape of the distribution. The worst drawdown roughly halved in every period. The Sharpe ratio rose in 1927–1962 and 2000–2025 and was flat in 1963–1999. In 1963–1999, whipsaw losses in the rest of those decades used up what the rule saved in the 1973–74 bear market. Most of the improvement came from being out of the market while volatility was high. That benefit comes from changing exposure with volatility rather than forecasting mean returns.
+5. Trading costs are trivial here, but taxes are not. About 1.5 switches a year cost almost nothing at retail spreads. But every exit realises accumulated gains, often short-term ones in a US taxable account (§7.2).
 
 Whether the rule "works" depends on what an investor wants from it. As a forecast of returns, the evidence is weak. As a rule that reliably cuts exposure during prolonged bear markets, it has done what it claims for a century. The cost is small, repeated whipsaw losses in bull markets. This is the profile of insurance. It is why §5.2 lists trend-following as a durable strategy and not as an anomaly. An investor who knows which of the two uses they bought can hold the rule through 1963–1999. An investor who does not know tends to abandon it in year three.
 
@@ -287,7 +285,7 @@ Some numbers show the scale of each term:
 - **Skill is small.** An IC of 0.05 means that the forecast gets the direction right 51.6% of the time. (For jointly normal variables with correlation $\rho$, the probability that they share a sign is $\tfrac12 + \arcsin(\rho)/\pi$.) [Practice] Useful signals commonly have ICs between about 0.02 and 0.10.
 - **One asset limits the payoff.** Consider timing a single index once a month, with no constraints on expressing the forecast ($\mathrm{TC} = 1$). That gives $\mathrm{BR} = 12$ and $\mathrm{IR} = 0.05\sqrt{12} = 0.17$. This Sharpe ratio is too small to confirm in a lifetime (§8.2), although the signal is one most people would consider good.
 - **Breadth multiplies it.** The same IC applied monthly across 50 independent futures markets gives $\mathrm{BR} = 600$ and $\mathrm{IR} = 1.2$. That arithmetic, not a better signal, is why professional trend-followers trade 50 to 150 markets.
-- **Real breadth is smaller than it looks.** Across 500 stocks monthly, the formula gives $\mathrm{BR} = 6000$ and $\mathrm{IR} = 3.9$, which no one achieves. Stocks share common factors, so the effective number of independent bets is far smaller. Constraints lower TC. Turnover costs grow with the number of bets.
+- Real breadth is smaller than it looks. Across 500 stocks monthly, the formula gives $\mathrm{BR} = 6000$ and $\mathrm{IR} = 3.9$, which no one achieves. Stocks share common factors, so the effective number of independent bets is far smaller. Constraints lower TC. Turnover costs grow with the number of bets.
 
 For an individual, the cheapest available improvement is almost never a cleverer signal. The cheapest improvement is more independent bets. That means more assets and more strategies that do not move together. §7.8 quantifies the second.
 
@@ -301,34 +299,34 @@ For an individual, the cheapest available improvement is almost never a cleverer
 > 6. A rule can time risk as well as return. Timing risk appears in the Sharpe ratio and the drawdown. It does not appear in the mean decomposition.
 > 7. The value of skill scales with the square root of the number of independent bets. Diversify across assets and strategies before refining a signal.
 
-# 2. Where returns come from, and why some survive being known {#2-where-returns-come-from}
+# 2. Where returns come from, and why some persist after widespread adoption {#2-where-returns-come-from}
 
-This section develops the second of the chapter's three ideas: **every durable return is a payment for something.** When an analyst knows what the payment is for and who pays, the analyst can say whether the return will survive being widely known. When that is unclear, the history of the field says to assume that the return will not survive.
+This section develops the second of the chapter's three ideas: every durable return is a payment for something. When an analyst knows what the payment is for and who pays, the analyst can say whether the return will persist after widespread adoption. When that is unclear, the history of the field says to assume that the return will not persist.
 
 ## 2.1 The arithmetic nobody escapes
 
 [Sharpe (1991)](https://web.stanford.edu/~wfsharpe/art/active/active.htm){target="_blank"} showed that active management is zero-sum before costs. The market portfolio's return is the value-weighted average of the returns of everyone who holds stocks. So before costs, the average actively managed dollar earns exactly the market return. After costs, it earns less. Positions that trail the market match every strategy that beats it, dollar for dollar.
 
-That reduces the question "which strategies don't get traded away?" to a task: **identify who is on the other side, and why they stay there.** A strategy's excess return is somebody else's shortfall. It persists only as long as that somebody keeps accepting it.
+That reduces the question "which strategies don't get traded away?" to a task: identify who is on the other side, and why they stay there. A strategy's excess return is somebody else's shortfall. It persists only as long as that somebody keeps accepting it.
 
 Economics has a precise answer for when they will. [Grossman & Stiglitz (1980)](https://www.aeaweb.org/aer/top20/70.3.393-408.pdf){target="_blank"} showed that prices cannot be perfectly efficient. If prices reflected all information, nobody would pay to gather it, and then prices could not reflect it. In equilibrium, the people who make prices more accurate earn just enough to cover the cost of doing so. [Pedersen (2015)](https://press.princeton.edu/books/hardcover/9780691166193/efficiently-inefficient){target="_blank"} calls the result *efficiently inefficient* markets. They are inefficient enough that markets compensate active investors for their costs and risks. They are efficient enough that the marginal active investor earns nothing extra.
 
-For an individual, this has a clear implication. **A durable excess return is compensation for a cost that the investor bears.** The cost may be risk, illiquidity, a constraint that others face and the investor does not, discomfort or effort. An investor must ask two things about any return. The first is whether a return exists. The second is whether this investor can bear the cost behind it more cheaply than the next person who wants it.
+For an individual, this has a clear implication. A durable excess return is compensation for a cost that the investor bears. The cost may be risk, illiquidity, a constraint that others face and the investor does not, discomfort or effort. An investor must ask two things about any return. The first is whether a return exists. The second is whether this investor can bear the cost behind it more cheaply than the next person who wants it.
 
 ## 2.2 Four sources, ordered by how long they last
 
-A systematic strategy can earn returns from four sources, sorted by who pays them. The sources differ in the dimension that matters here: whether publicity destroys them.
+A systematic strategy can earn returns from four sources, sorted by who pays them. The sources differ in the dimension that matters here: whether widespread adoption reduces their returns.
 
 | Source | Who is on the other side | Why they stay there | What ends it | Pattern in the returns |
 |---|---|---|---|---|
 | **A. Risk premium** | Investors shedding risk they cannot or will not bear | The risk is real, and aversion to losing money in bad times is stable | A change in risk appetite or in the risk itself. Knowledge does not end it, because the premium cannot be collected without bearing the risk | Losses concentrated in crashes, recessions and liquidity crises; negative skew |
 | **B. Structural premium** | Agents trading for reasons other than expected return: hedgers, index funds, leverage-constrained or benchmarked institutions, tax-motivated sellers, anyone who needs to trade *now* | Mandates, regulation, tax law and hedging needs change slowly | The constraint loosening, or arbitrage capital growing large enough to absorb the flow | Returns tied to identifiable flows or dates; limited capacity |
 | **C. Behavioural premium** | Investors making systematic errors: under-reacting to news, extrapolating growth, overpaying for lottery-like payoffs | The errors are human, and exploiting them is risky and uncomfortable, so arbitrage is limited ([Shleifer & Vishny, 1997](https://www.nber.org/papers/w5167){target="_blank"}) | Partly publication and cheap implementation; what survives is what is too painful or costly to arbitrage | Long drawdowns, crashes, large tracking error against benchmarks |
-| **D. Informational or mechanical inefficiency** | Nobody in particular: slow diffusion of public information, or a mechanical pattern | It lasts only while it is unknown or awkward to trade | Being found. Once it is cheap and safe to trade, capital trades it away | High Sharpe ratio, little risk, decay after publication |
+| D. Informational or mechanical inefficiency | Nobody in particular: slow diffusion of public information, or a mechanical pattern | It lasts only while it is unknown or awkward to trade | Being found. Once it is cheap and safe to trade, capital trades it away | High Sharpe ratio, little risk, decay after publication |
 
 Examples make the categories concrete. The equity premium, the term premium, the variance risk premium and much of carry are risk premia (A). Four examples are structural (B): futures roll yield driven by producers' hedging, the low-beta anomaly attributed to leverage constraints, index reconstitution, and short-term reversal as payment for supplying liquidity. Momentum, and on one reading value, are behavioural (C). The S&P 500 inclusion effect, the pre-FOMC drift and post-earnings drift in large stocks were informational or mechanical (D). As §2.3 and §5.9 show, they are largely gone.
 
-The categories blur. [Contested] Risk-based explanations ([Fama & French, 1993](<https://doi.org/10.1016/0304-405x(93)90023-5>){target="_blank"}) and behavioural ones ([Lakonishok, Shleifer & Vishny, 1994](https://www.nber.org/papers/w4360){target="_blank"}) both claim value. Leverage constraints ([Frazzini & Pedersen, 2014](https://www.nber.org/papers/w16601){target="_blank"}) and benchmarking ([Baker, Bradley & Wurgler, 2011](https://doi.org/10.2469/faj.v67.n1.4){target="_blank"}) both claim low beta. For persistence, the label matters less than this test: **the return depends on the other side continuing to do something costly, for reasons that publicity does not change.** Risk aversion, regulation and hedging needs pass that test. Ignorance does not.
+The categories blur. [Contested] Risk-based explanations ([Fama & French, 1993](<https://doi.org/10.1016/0304-405x(93)90023-5>){target="_blank"}) and behavioural ones ([Lakonishok, Shleifer & Vishny, 1994](https://www.nber.org/papers/w4360){target="_blank"}) both claim value. Leverage constraints ([Frazzini & Pedersen, 2014](https://www.nber.org/papers/w16601){target="_blank"}) and benchmarking ([Baker, Bradley & Wurgler, 2011](https://doi.org/10.2469/faj.v67.n1.4){target="_blank"}) both claim low beta. For persistence, the label matters less than this test: the return depends on the other side continuing to do something costly, for reasons that publicity does not change. Risk aversion, regulation and hedging needs pass that test. Ignorance does not.
 
 [Hypothesis] The ordering A, B, C, D by durability is a synthesis made for this chapter. It is not an established result. The decay evidence below would predict it. This chapter's view is that the ordering is the right way to weight any strategy under consideration.
 
@@ -343,7 +341,7 @@ The best evidence on what happens to a return once it is known comes from publis
 
 Researchers still debate whether the original findings were ever real. [Contested] [Hou, Xue & Zhang (2020)](https://www.nber.org/papers/w23394){target="_blank"} control for microcap stocks with NYSE size breakpoints and value weighting. On that basis, 65% of 452 anomalies fail a conventional $|t| \ge 1.96$ hurdle, and 82% fail the multiple-testing hurdle of 2.78. [Chen & Zimmermann (2022)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3604626){target="_blank"} use the original papers' own methods. They reproduce 98% of the 161 predictors that were clearly significant in the originals. [Jensen, Kelly & Pedersen (2023)](https://www.nber.org/papers/w28432){target="_blank"} find that most factors replicate. The factors cluster into 13 themes, and they work out of sample across 93 countries.
 
-The three findings contradict each other less than they appear to, because they measure different things. The original results are mostly real in the data as the authors constructed it (Chen and Zimmermann). Many of them depend on small, illiquid stocks and on equal weighting, which a real portfolio cannot hold at scale (Hou, Xue and Zhang). The broad theme survives out of sample, not the particular signal (Jensen, Kelly and Pedersen). For someone implementing a strategy, the second finding sets the relevant standard, and the third gives the relevant unit of analysis.
+The three findings contradict each other less than they appear to, because they measure different things. The original results are mostly real in the data as the authors constructed it (Chen and Zimmermann). Many of them depend on small, illiquid stocks and on equal weighting, which a real portfolio cannot hold at scale (Hou, Xue and Zhang). Out-of-sample evidence supports the broad theme more consistently than any particular signal (Jensen, Kelly and Pedersen). For someone implementing a strategy, the second finding sets the relevant standard, and the third gives the relevant unit of analysis.
 
 The broad cross-asset premia look more durable than narrow stock-level anomalies. [Contested] [Baltussen, Swinkels & van Vliet (2021)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3325720){target="_blank"} test 24 factor premia across equity indices, bonds, commodities and currencies, with data back to 1800. They find most of them present out of sample, with limited decay. [Hurst, Ooi & Pedersen (2017)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2993026){target="_blank"} find trend-following profitable in every decade since 1880. The disagreement concerns the 2010s, which were poor for several of these premia at once.
 
@@ -359,12 +357,12 @@ Three caveats apply. First, the analysis chose these three factors with hindsigh
 
 ## 2.4 Persistent, but uncollectable
 
-Some returns survive in the data precisely because nobody can collect them at scale. That category matters, because most claims of an individual investor's edge belong to it.
+Some returns remain positive in the data precisely because nobody can collect them at scale. That category matters, because most claims of an individual investor's edge belong to it.
 
-- **Fund flows compete skill away.** [Berk & Green (2004)](https://www.nber.org/papers/w9275){target="_blank"} show that even genuinely skilled managers deliver no excess return to their investors in equilibrium. Money flows to managers with good records until diseconomies of scale erase the edge. The manager keeps what remains as fees.
-- **Costs eliminate the fast anomalies.** [Fact] [Novy-Marx & Velikov (2016)](https://www.nber.org/papers/w20721){target="_blank"} find that anomalies with low turnover, such as value, profitability and size, mostly survive realistic transaction costs. High-turnover anomalies mostly do not. Short-term reversal is the standard example (§5.8).
-- **Machine-learning predictors find their profits in illiquid stocks.** [Avramov, Cheng & Metzker (2023)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3450322){target="_blank"} find that the profits of machine-learning return predictors concentrate in microcaps and in distressed, hard-to-arbitrage stocks. The profits weaken sharply once the analysis excludes those stocks or charges costs.
-- **Institutional costs are lower than academic proxies.** [Contested] [Frazzini, Israel & Moskowitz (2018)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3229719){target="_blank"} use 1.7 trillion dollars of live executions. They find real trading costs an order of magnitude below academic estimates, which implies large capacity for the major factors. The authors' firm runs these strategies.
+- **Fund flows compete skill away.** [Berk & Green (2004)](https://www.nber.org/papers/w9275){target="_blank"} show that even skilled managers deliver no excess return to their investors in equilibrium. Money flows to managers with good records until diseconomies of scale erase the edge. The manager keeps what remains as fees.
+- **Costs eliminate the fast anomalies.** [Fact] [Novy-Marx & Velikov (2016)](https://www.nber.org/papers/w20721){target="_blank"} find that anomalies with low turnover, such as value, profitability and size, mostly remain profitable after realistic transaction costs. High-turnover anomalies mostly do not. Short-term reversal is the standard example (§5.8).
+- Machine-learning predictors find their profits in illiquid stocks. [Avramov, Cheng & Metzker (2023)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3450322){target="_blank"} find that the profits of machine-learning return predictors concentrate in microcaps and in distressed, hard-to-arbitrage stocks. The profits weaken sharply once the analysis excludes those stocks or charges costs.
+- Institutional costs are lower than academic proxies. [Contested] [Frazzini, Israel & Moskowitz (2018)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3229719){target="_blank"} use 1.7 trillion dollars of live executions. They find real trading costs an order of magnitude below academic estimates, which implies large capacity for the major factors. The authors' firm runs these strategies.
 
 A small trader's market impact is negligible, so capacity limits that restrict a fund do not restrict the trader. [Hypothesis] That is a real advantage in niches too small for institutions. Three things partly offset it. Relative spreads are wider in exactly those niches. Borrowing constraints limit the short side. Fixed costs are large relative to a small account. The net effect is strategy-specific, and §7 is mostly about computing it.
 
@@ -380,7 +378,7 @@ Individuals have both advantages and disadvantages, so the comparison with insti
 | No mandate | Can combine asset classes, hold cash, use futures | Data and operations | Clean historical data costs money. One person is a single point of failure |
 | Tax control | Can choose accounts, lots and the timing of realisations, and harvest losses | Behaviour | A documented tendency to abandon strategies after losses (§7.9) |
 
-The table shows one pattern. **The institutional constraints that create structural and behavioural premia are exactly the ones that an individual does not face.** These constraints are benchmarks, leverage limits, career risk and redemption risk. So the natural edge for an individual is a cheaper tolerance for discomfort, not a better signal. That means holding diversified, well-documented, uncomfortable premia through their drawdowns, cheaply and tax-efficiently. Most individuals demonstrably fail to do this (§7.9). Because they fail, it remains an edge for those who can.
+The table shows one pattern. The institutional constraints that create structural and behavioural premia are exactly the ones that an individual does not face. These constraints are benchmarks, leverage limits, career risk and redemption risk. So the natural edge for an individual is a cheaper tolerance for discomfort, not a better signal. That means holding diversified, well-documented, uncomfortable premia through their drawdowns, cheaply and tax-efficiently. Most individuals demonstrably fail to do this (§7.9). Because they fail, it remains an edge for those who can.
 
 ```{=latex}
 \newpage
@@ -388,7 +386,7 @@ The table shows one pattern. **The institutional constraints that create structu
 
 ## 2.6 Durable premia involve long losing periods
 
-If investors could collect a premium without painful losses, capital would flow in until it was no longer a premium. So the strategies that survive must contain episodes that make people quit. These episodes are not a defect in the strategies. They are the mechanism that keeps arbitrageurs from trading the premium away. [Hypothesis] This is an argument and not a theorem. The history of the best-known US factors is consistent with it. The figures below come from a calculation run for this chapter, over 1927–2025. The calculation compounds long–short factors as fully collateralised positions:
+If investors could collect a premium without painful losses, capital would flow in until it was no longer a premium. Prolonged drawdowns can deter investors from holding strategies that earn a premium. These episodes are not a defect in the strategies. They are the mechanism that keeps arbitrageurs from trading the premium away. [Hypothesis] This is an argument and not a theorem. The history of the best-known US factors is consistent with it. The figures below come from a calculation run for this chapter, over 1927–2025. The calculation compounds long–short factors as fully collateralised positions:
 
 | Factor | Excess return | Sharpe ratio | Worst drawdown |
 |---|---|---|---|
@@ -436,20 +434,20 @@ If investors could collect a premium without painful losses, capital would flow 
      alt="Underwater curves for the US market, size, value and momentum factors, 1927 to 2025, each shaded to show its longest spell below a previous peak">
 ```
 
-A value investor who started in January 2007 was still below their high-water mark, in excess-return terms, at the end of 2025. A momentum investor who started in mid-1932 waited 24 years. These are the strategies that *work*. The last row shows the most useful result in the tables. Value and momentum are negatively correlated ($\rho = -0.41$ here), and [Asness, Moskowitz & Pedersen (2013)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2174501){target="_blank"} document the same pattern across asset classes. So an even mix of the two had a Sharpe ratio of 0.73, far above either alone, and a shallower worst drawdown. Yet even the mix has spent the 17 years since 2008 below its peak. Diversification reduces the depth of drawdowns much more reliably than it shortens their duration.
+A value investor who started in January 2007 was still below their high-water mark, in excess-return terms, at the end of 2025. A momentum investor who started in mid-1932 waited 24 years. These are the strategies that *work*. The last row shows the effect of combining strategies. Value and momentum are negatively correlated ($\rho = -0.41$ here), and [Asness, Moskowitz & Pedersen (2013)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2174501){target="_blank"} document the same pattern across asset classes. So an even mix of the two had a Sharpe ratio of 0.73, far above either alone, and a shallower worst drawdown. Yet even the mix has spent the 17 years since 2008 below its peak. Diversification reduces the depth of drawdowns much more reliably than it shortens their duration.
 
-Two points follow for anyone choosing a strategy. First, a backtest with no painful decade in it gives no reassurance. Either the sample is too short to contain one, or the return is a mispricing that no one has found yet. Second, the loss that an investor must be able to bear is the distribution of possible drawdowns, not the backtest's worst drawdown. That drawdown is one draw from the distribution. §8.8 shows how wide the distribution is, even for a strategy that genuinely works.
+Two points follow for anyone choosing a strategy. First, a backtest with no painful decade in it gives no reassurance. Either the sample is too short to contain one, or the return is a mispricing that no one has found yet. Second, the loss that an investor must be able to bear is the distribution of possible drawdowns, not the backtest's worst drawdown. That drawdown is one draw from the distribution. §8.8 shows how wide the distribution is, even for a strategy that works.
 
 ## 2.7 The durability test
 
 This section gives a short list of questions to ask of any strategy before testing it. The list puts the cheapest questions first:
 
-1. **Identify who is on the other side, and why they accept a lower expected return.** If no one can be named, the likeliest answers are "nobody, because the backtest is noise" and "the investor asking the question".
-2. **Decide whether the return would survive everyone knowing about it.** Risk premia do, by construction. Informational edges do not.
-3. **Describe the strategy's worst decade, and decide whether the investor would have held through it.** If the history contains no painful decade, be suspicious, not pleased.
-4. **Check whether it is a known premium under another name.** Split it into static and timing parts (§1.5), and regress it on known factors (§8.6). If it is mostly a premium that an investor can buy directly, buy it directly.
-5. **Compute what it costs to capture at the investor's size, after tax.** Many persistent returns persist because nobody can collect them.
-6. **Judge how easy it is to copy.** A published signal that anyone can compute from free data in an afternoon decays fastest.
+1. Identify who is on the other side, and why they accept a lower expected return. If no one can be named, the likeliest answers are "nobody, because the backtest is noise" and "the investor asking the question".
+2. Decide whether the return would persist after widespread adoption. Risk premia do, by construction. Informational edges do not.
+3. Describe the strategy's worst decade, and decide whether the investor would have held through it. A history with no sustained drawdown warrants checks for selection bias and omitted risks.
+4. Check whether it is a known premium under another name. Split it into static and timing parts (§1.5), and regress it on known factors (§8.6). If it is mostly a premium that an investor can buy directly, buy it directly.
+5. Compute what it costs to capture at the investor's size, after tax. Many persistent returns persist because nobody can collect them.
+6. Judge how easy it is to copy. A published signal that anyone can compute from free data in an afternoon decays fastest.
 
 ```{=latex}
 \newpage
@@ -459,15 +457,15 @@ The first five questions work as gates, in order. The sixth only indicates how q
 
 ```mermaid
 flowchart TB
-    S["A strategy with an attractive backtest"] --> Q1("Can you name who pays,<br/>and why they keep paying?")
+    S["A strategy with an attractive backtest"] --> Q1("What economic mechanism<br/>supports the expected return?")
     Q1 -- "no" --> X1["Treat it as noise until<br/>the tests of §8 say otherwise"]
     Q1 -- "yes" --> Q2("Would the return survive<br/>everyone knowing about it?")
     Q2 -- "no" --> X2["An informational edge: expect decay,<br/>size it small, monitor it closely"]
-    Q2 -- "yes" --> Q3("Is there a painful decade in its<br/>history, and could you hold through it?")
+    Q2 -- "yes" --> Q3("Does its history include prolonged losses,<br/>and can the account fund them?")
     Q3 -- "no" --> X3["Too little history, or a mispricing<br/>not yet found: be suspicious"]
     Q3 -- "yes" --> Q4("Is it just a known<br/>premium in disguise?")
     Q4 -- "yes" --> X4["Buy the premium directly,<br/>cheaply and tax-efficiently"]
-    Q4 -- "no" --> Q5("Does it survive costs and<br/>taxes at your size?")
+    Q4 -- "no" --> Q5("Does it remain profitable after costs and<br/>taxes at the intended size?")
     Q5 -- "no" --> X5["Persistent but uncollectable:<br/>skip it"]
     Q5 -- "yes" --> OK["A candidate: take it<br/>through the ladder of §8"]
     style OK fill:#0B6E75,color:#fff
@@ -479,7 +477,7 @@ flowchart TB
 >
 > 1. Before costs, active management is a zero-sum game against the market portfolio, so every durable excess return has a payer. Ask who pays, and why they keep paying.
 > 2. In equilibrium, a durable return compensates a cost that someone bears: risk, illiquidity, a constraint, discomfort or effort. An investor's edge is bearing that cost more cheaply than the next person.
-> 3. Risk premia and structural premia survive publicity. Behavioural premia partly survive it. Informational edges do not. Weight strategies accordingly.
+> 3. Risk premia and structural premia persist after publication. Behavioural premia partly persist after publication. Informational edges do not. Weight strategies accordingly.
 > 4. The typical published US stock anomaly lost about 58% of its return after publication. Out of sample, published anomalies lose roughly half of their in-sample performance. The more complex the signal, the faster the decay.
 > 5. Broad cross-asset themes are more durable than individual stock-level signals. The themes are value, momentum, carry, defensive and trend. Many stock-level signals depend on microcaps that nobody can trade at scale.
 > 6. An individual's natural edge is a cheaper tolerance for discomfort, not a better signal. The individual faces no benchmark, no career risk and no redemptions.
@@ -488,13 +486,13 @@ flowchart TB
 
 # 3. How the field evolved {#3-how-the-field-evolved}
 
-The history is short, and the same sequence recurs. Practitioners run rules. Academics test them. The tests find either nothing or a published anomaly. The anomaly then decays, while the rules that encode risk premia survive. The history falls into six eras, each with a one-line thesis.
+The history is short, and the same sequence recurs. Practitioners run rules. Academics test them. The tests find either nothing or a published anomaly. The anomaly then decays, while the rules that encode risk premia remain profitable. The history falls into six eras, each with a one-line thesis.
 
-**Rules before theory (1930s–1960s).** *Practitioners traded mechanical rules long before anyone could test them.* Richard Donchian's moving-average and channel-breakout rules date from this period. So does one of the first publicly offered managed-futures funds (Futures, Inc., 1949). Academics responded with the random-walk model. Filter rules that bought after a rise of a given percentage earned less than buy-and-hold after commissions ([Fama & Blume, 1966](https://doi.org/10.1086/294849){target="_blank"}). *What lasted:* the rules themselves, which survive almost unchanged in futures trend-following.
+**Rules before theory (1930s–1960s).** *Practitioners traded mechanical rules long before anyone could test them.* Richard Donchian's moving-average and channel-breakout rules date from this period. So does one of the first publicly offered managed-futures funds (Futures, Inc., 1949). Academics responded with the random-walk model. Filter rules that bought after a rise of a given percentage earned less than buy-and-hold after commissions ([Fama & Blume, 1966](https://doi.org/10.1086/294849){target="_blank"}). *What lasted:* the rules themselves, which remain almost unchanged in futures trend-following.
 
 **Efficiency and its anomalies (1970–1990).** *The efficient-markets hypothesis became the null hypothesis, and researchers catalogued the first systematic deviations from the CAPM.* [Fama (1970)](https://doi.org/10.2307/2325486){target="_blank"} framed efficiency as a testable proposition. The size effect and the price–earnings effect followed. So did long-horizon reversal ([De Bondt & Thaler, 1985](https://doi.org/10.1111/j.1540-6261.1985.tb05004.x){target="_blank"}) and short-term reversal ([Jegadeesh, 1990](https://doi.org/10.1111/j.1540-6261.1990.tb05110.x){target="_blank"}; [Lehmann, 1990](https://www.nber.org/papers/w2533){target="_blank"}). In parallel, commodity trading advisers industrialised trend-following in futures. The 1983 "Turtle" experiment showed that novices could learn a rules-based breakout system (Faith, 2007). *Limitation:* researchers found anomalies one at a time and did not account for how many they had searched.
 
-**The factor era (1990–2007).** *Researchers organised anomalies into a few factors, and systematic equity investing became an industry.* Fama & French ([1992](https://doi.org/10.2307/2329112){target="_blank"}, [1993](https://doi.org/10.1016/0304-405x(93)90023-5){target="_blank"}) reduced the cross-section to market, size and value. [Jegadeesh & Titman (1993)](https://doi.org/10.1111/j.1540-6261.1993.tb04702.x){target="_blank"} added momentum. [Carhart (1997)](https://doi.org/10.1111/j.1540-6261.1997.tb03808.x){target="_blank"} made the four-factor model the standard performance benchmark. [Grinold (1989)](https://doi.org/10.3905/jpm.1989.409211){target="_blank"} had already given active management its fundamental law. [Brock, Lakonishok & LeBaron (1992)](https://doi.org/10.1111/j.1540-6261.1992.tb04681.x){target="_blank"} found that simple moving-average rules had predictive power in a century of Dow Jones data. [Sullivan, Timmermann & White (1999)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=160330){target="_blank"} showed how much of that result survived a correction for the thousands of rules that someone could have tried. [Lo & MacKinlay (1990b)](https://www.nber.org/papers/w3001){target="_blank"} had already named the problem, data snooping. The collapse of Long-Term Capital Management in 1998 illustrated the limits of arbitrage described by [Shleifer & Vishny (1997)](https://www.nber.org/papers/w5167){target="_blank"}. *What changed:* "alpha" came to mean mostly exposure to factors that earlier analyses had not accounted for.
+**The factor era (1990–2007).** *Researchers organised anomalies into a few factors, and systematic equity investing became an industry.* Fama & French ([1992](https://doi.org/10.2307/2329112){target="_blank"}, [1993](https://doi.org/10.1016/0304-405x(93)90023-5){target="_blank"}) reduced the cross-section to market, size and value. [Jegadeesh & Titman (1993)](https://doi.org/10.1111/j.1540-6261.1993.tb04702.x){target="_blank"} added momentum. [Carhart (1997)](https://doi.org/10.1111/j.1540-6261.1997.tb03808.x){target="_blank"} made the four-factor model the standard performance benchmark. [Grinold (1989)](https://doi.org/10.3905/jpm.1989.409211){target="_blank"} had already given active management its fundamental law. [Brock, Lakonishok & LeBaron (1992)](https://doi.org/10.1111/j.1540-6261.1992.tb04681.x){target="_blank"} found that simple moving-average rules had predictive power in a century of Dow Jones data. [Sullivan, Timmermann & White (1999)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=160330){target="_blank"} showed how much of that result remained significant after a correction for the thousands of rules that someone could have tried. [Lo & MacKinlay (1990b)](https://www.nber.org/papers/w3001){target="_blank"} had already named the problem, data snooping. The collapse of Long-Term Capital Management in 1998 illustrated the limits of arbitrage described by [Shleifer & Vishny (1997)](https://www.nber.org/papers/w5167){target="_blank"}. *What changed:* "alpha" came to mean mostly exposure to factors that earlier analyses had not accounted for.
 
 **Crowding and crashes (2007–2012).** *Popular systematic strategies turned out to share positions, and to fail together.* In August 2007, quantitative equity funds suffered sudden, simultaneous losses when they unwound crowded positions ([Khandani & Lo, 2011](https://www.nber.org/papers/w14465){target="_blank"}). In 2009, momentum crashed when stocks that had fallen sharply rebounded violently ([Daniel & Moskowitz, 2016](https://www.nber.org/papers/w20439){target="_blank"}). Trend-followers, by contrast, profited in 2008, which established the idea of trend as "crisis alpha". [Moskowitz, Ooi & Pedersen (2012)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2089463){target="_blank"} formalised time-series momentum. [Asness, Moskowitz & Pedersen (2013)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2174501){target="_blank"} showed value and momentum in every major asset class. *Lasting influence:* the shift from single anomalies to diversified "style premia" across asset classes.
 
@@ -527,7 +525,7 @@ The table lists the milestones:
 
 > ### §3 Key takeaways
 >
-> 1. Mechanical trading rules are older than the theory used to test them. The rules that survived are mostly the ones that encode a risk premium.
+> 1. Mechanical trading rules are older than the theory used to test them. The rules that remained profitable are mostly the ones that encode a risk premium.
 > 2. Every generation of anomalies has prompted research on how many rules were tried. Researchers named the multiple-testing problem in 1990, and it is still the field's central statistical issue.
 > 3. The field moved from single anomalies to factors to diversified style premia. Each step traded headline returns for robustness.
 > 4. Crowding is a risk factor of its own. The 2007 quant quake and the 2009 momentum crash hit precisely the most popular systematic strategies.
@@ -544,7 +542,7 @@ The references fall into groups by kind, because readers use each kind different
 - **Grossman, S. J. & Stiglitz, J. E. (1980).** ["On the Impossibility of Informationally Efficient Markets."](https://www.aeaweb.org/aer/top20/70.3.393-408.pdf) *American Economic Review* 70(3), 393–408. — Why prices cannot be perfectly efficient, and why the return to information equals its cost in equilibrium.
 - **Cochrane, J. H. (2011).** ["Presidential Address: Discount Rates."](https://www.nber.org/papers/w16972) *Journal of Finance* 66(4), 1047–1108. [[DOI]](https://doi.org/10.1111/j.1540-6261.2011.01671.x) — Expected returns as compensation for bad-times risk, and why predictable returns need not be mispricing.
 - **Fama, E. F. (1970).** ["Efficient Capital Markets: A Review of Theory and Empirical Work."](https://doi.org/10.2307/2325486) *Journal of Finance* 25(2), 383–417. *Paywalled.* — The null hypothesis for every strategy test.
-- **Shleifer, A. & Vishny, R. W. (1997).** ["The Limits of Arbitrage."](https://www.nber.org/papers/w5167) *Journal of Finance* 52(1), 35–55. [[DOI]](https://doi.org/10.1111/j.1540-6261.1997.tb03807.x) — Why mispricings survive. Arbitrageurs with outside capital must retreat exactly when the opportunity is best.
+- **Shleifer, A. & Vishny, R. W. (1997).** ["The Limits of Arbitrage."](https://www.nber.org/papers/w5167) *Journal of Finance* 52(1), 35–55. [[DOI]](https://doi.org/10.1111/j.1540-6261.1997.tb03807.x) — Why mispricings persist. Arbitrageurs with outside capital must retreat exactly when the opportunity is best.
 - **Lo, A. W. (2008).** ["Where Do Alphas Come From? A Measure of the Value of Active Investment Management."](https://web.mit.edu/Alo/www/Papers/active_pub.pdf) *Journal of Investment Management*. — The static–timing decomposition of §1.5.
 - **Berk, J. B. & Green, R. C. (2004).** ["Mutual Fund Flows and Performance in Rational Markets."](https://www.nber.org/papers/w9275) *Journal of Political Economy* 112(6), 1269–1295. [[DOI]](https://doi.org/10.1086/424739) — Why investors capture none of a skilled manager's edge in equilibrium.
 - **Grinold, R. C. (1989).** ["The Fundamental Law of Active Management."](https://doi.org/10.3905/jpm.1989.409211) *Journal of Portfolio Management* 15(3), 30–37. *Paywalled.* — Skill times the square root of breadth.
@@ -553,9 +551,9 @@ The references fall into groups by kind, because readers use each kind different
 ## 4.2 Decay, persistence and replication
 
 - **McLean, R. D. & Pontiff, J. (2016).** ["Does Academic Research Destroy Stock Return Predictability?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2080900) *Journal of Finance* 71(1), 5–32. [[DOI]](https://doi.org/10.1111/jofi.12365) — The canonical decay study: 26% lower out of sample, 58% after publication.
-- **Falck, A., Rej, A. & Thesmar, D. (2022).** ["When Do Systematic Strategies Decay?"](https://arxiv.org/abs/2105.01380) *Quantitative Finance* 22(11), 1955–1969. [[DOI]](https://doi.org/10.1080/14697688.2022.2098810) — Half of in-sample performance survives. Complexity predicts decay.
+- **Falck, A., Rej, A. & Thesmar, D. (2022).** ["When Do Systematic Strategies Decay?"](https://arxiv.org/abs/2105.01380) *Quantitative Finance* 22(11), 1955–1969. [[DOI]](https://doi.org/10.1080/14697688.2022.2098810) — Out-of-sample performance is about half the in-sample estimate. Complexity predicts decay.
 - **Chordia, T., Subrahmanyam, A. & Tong, Q. (2014).** ["Have Capital Market Anomalies Attenuated in the Recent Era of High Liquidity and Trading Activity?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2029057) *Journal of Accounting and Economics* 58(1), 41–58. [[DOI]](https://doi.org/10.1016/j.jacceco.2014.06.001) — Cheaper arbitrage, smaller anomalies.
-- **Baltussen, G., Swinkels, L. & van Vliet, P. (2021).** ["Global Factor Premiums."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3325720) *Journal of Financial Economics* 142(3), 1128–1154. [[DOI]](https://doi.org/10.1016/j.jfineco.2021.06.030) — Tests 24 cross-asset premia back to 1800. Most survive out of sample.
+- **Baltussen, G., Swinkels, L. & van Vliet, P. (2021).** ["Global Factor Premiums."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3325720) *Journal of Financial Economics* 142(3), 1128–1154. [[DOI]](https://doi.org/10.1016/j.jfineco.2021.06.030) — Tests 24 cross-asset premia back to 1800. Most remain significant out of sample.
 - **Chen, A. Y. & Zimmermann, T. (2022).** ["Open Source Cross-Sectional Asset Pricing."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3604626) *Critical Finance Review* 11(2), 207–264. [[DOI]](https://doi.org/10.1561/104.00000112) — Reproduces 98% of clearly significant predictors, with open code and data.
 - **Jensen, T. I., Kelly, B. & Pedersen, L. H. (2023).** ["Is There a Replication Crisis in Finance?"](https://www.nber.org/papers/w28432) *Journal of Finance* 78(5), 2465–2518. [[DOI]](https://doi.org/10.1111/jofi.13249) — Most factors replicate as 13 themes, across 93 countries.
 
@@ -613,7 +611,7 @@ The references fall into groups by kind, because readers use each kind different
 
 - **Jegadeesh, N. (1990).** ["Evidence of Predictable Behavior of Security Returns."](https://doi.org/10.1111/j.1540-6261.1990.tb05110.x) *Journal of Finance* 45(3), 881–898. *Paywalled.* — One-month reversal.
 - **Lehmann, B. N. (1990).** ["Fads, Martingales, and Market Efficiency."](https://www.nber.org/papers/w2533) *Quarterly Journal of Economics* 105(1), 1–28. [[DOI]](https://doi.org/10.2307/2937816) — Weekly reversal.
-- **Lo, A. W. & MacKinlay, A. C. (1990a).** ["When Are Contrarian Profits Due to Stock Market Overreaction?"](https://www.nber.org/papers/w2977) *Review of Financial Studies* 3(2), 175–205. [[DOI]](https://doi.org/10.1093/rfs/3.2.175) — The decomposition of §6.3.
+- Lo, A. W. & MacKinlay, A. C. (1990a). ["When Are Contrarian Profits Due to Stock Market Overreaction?"](https://www.nber.org/papers/w2977) *Review of Financial Studies* 3(2), 175–205. [[DOI]](https://doi.org/10.1093/rfs/3.2.175) — The decomposition of §6.3.
 - **Nagel, S. (2012).** ["Evaporating Liquidity."](https://www.nber.org/papers/w17653) *Review of Financial Studies* 25(7), 2005–2039. [[DOI]](https://doi.org/10.1093/rfs/hhs066) — Reversal returns as the price of liquidity.
 - **Gatev, E., Goetzmann, W. N. & Rouwenhorst, K. G. (2006).** ["Pairs Trading: Performance of a Relative-Value Arbitrage Rule."](https://www.nber.org/papers/w7032) *Review of Financial Studies* 19(3), 797–827. [[DOI]](https://doi.org/10.1093/rfs/hhj020) — The canonical pairs-trading study.
 - **Do, B. & Faff, R. (2010).** ["Does Simple Pairs Trading Still Work?"](https://doi.org/10.2469/faj.v66.n4.1) *Financial Analysts Journal* 66(4), 83–95. *Paywalled.* — Declining profits.
@@ -655,7 +653,7 @@ The references fall into groups by kind, because readers use each kind different
 - **Sullivan, R., Timmermann, A. & White, H. (1999).** ["Data-Snooping, Technical Trading Rule Performance, and the Bootstrap."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=160330) *Journal of Finance* 54(5), 1647–1691. [[DOI]](https://doi.org/10.1111/0022-1082.00163) — The reality check applied to thousands of trading rules.
 - **Fama, E. F. & Blume, M. E. (1966).** ["Filter Rules and Stock-Market Trading."](https://doi.org/10.1086/294849) *Journal of Business* 39(1), 226–241. *Paywalled.* — Simple timing rules fail to beat buy-and-hold after commissions.
 - **Brock, W., Lakonishok, J. & LeBaron, B. (1992).** ["Simple Technical Trading Rules and the Stochastic Properties of Stock Returns."](https://doi.org/10.1111/j.1540-6261.1992.tb04681.x) *Journal of Finance* 47(5), 1731–1764. *Paywalled.*
-- **Lo, A. W. & MacKinlay, A. C. (1990b).** ["Data-Snooping Biases in Tests of Financial Asset Pricing Models."](https://www.nber.org/papers/w3001) *Review of Financial Studies* 3(3), 431–467. [[DOI]](https://doi.org/10.1093/rfs/3.3.431)
+- Lo, A. W. & MacKinlay, A. C. (1990b). ["Data-Snooping Biases in Tests of Financial Asset Pricing Models."](https://www.nber.org/papers/w3001) *Review of Financial Studies* 3(3), 431–467. [[DOI]](https://doi.org/10.1093/rfs/3.3.431)
 - **Wiecki, T., Campbell, A., Lent, J. & Stauth, J. (2016).** ["All That Glitters Is Not Gold: Comparing Backtest and Out-of-Sample Performance on a Large Cohort of Trading Algorithms."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2745220) *Journal of Investing* 25(3), 69–80. [[DOI]](https://doi.org/10.3905/joi.2016.25.3.069) — A study of 888 retail algorithms. Their backtests predicted almost nothing.
 - **Suhonen, A., Lennkh, M. & Perez, F. (2017).** ["Quantifying Backtest Overfitting in Alternative Beta Strategies."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2757113) *Journal of Portfolio Management* 43(2), 90–104. [[DOI]](https://doi.org/10.3905/jpm.2017.43.2.090) — A 73% median Sharpe ratio haircut from backtest to live.
 - **Arnott, R., Harvey, C. R. & Markowitz, H. (2019).** ["A Backtesting Protocol in the Era of Machine Learning."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3275654) *Journal of Financial Data Science* 1(1), 64–74. [[DOI]](https://doi.org/10.3905/jfds.2019.1.064) — A checklist version of §8.
@@ -666,7 +664,7 @@ The references fall into groups by kind, because readers use each kind different
 
 ## 4.8 Implementation and practice
 
-- **Novy-Marx, R. & Velikov, M. (2016).** ["A Taxonomy of Anomalies and Their Trading Costs."](https://www.nber.org/papers/w20721) *Review of Financial Studies* 29(1), 104–147. [[DOI]](https://doi.org/10.1093/rfs/hhv063) — Which anomalies survive costs.
+- **Novy-Marx, R. & Velikov, M. (2016).** ["A Taxonomy of Anomalies and Their Trading Costs."](https://www.nber.org/papers/w20721) *Review of Financial Studies* 29(1), 104–147. [[DOI]](https://doi.org/10.1093/rfs/hhv063) — Which anomalies remain profitable after costs.
 - **Frazzini, A., Israel, R. & Moskowitz, T. J. (2018).** ["Trading Costs."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3229719) Working paper. — Institutional execution costs from 1.7 trillion dollars of trades. Practitioner authors.
 - **Avramov, D., Cheng, S. & Metzker, L. (2023).** ["Machine Learning vs. Economic Restrictions: Evidence from Stock Return Predictability."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3450322) *Management Science* 69(5), 2587–2619. [[DOI]](https://doi.org/10.1287/mnsc.2022.4449) — Where machine-learning profits come from.
 - **Gu, S., Kelly, B. & Xiu, D. (2020).** ["Empirical Asset Pricing via Machine Learning."](https://www.nber.org/papers/w25398) *Review of Financial Studies* 33(5), 2223–2273. — Machine learning applied to the cross-section of stock returns.
@@ -729,13 +727,13 @@ Books without a stable free source are listed without a link.
 - **FINRA (2026).** ["Regulatory Notice 26-10."](https://www.finra.org/rules-guidance/notices/26-10) — The replacement of the pattern-day-trader provisions of Rule 4210.
 - **Internal Revenue Service.** [Publication 550, *Investment Income and Expenses*](https://www.irs.gov/publications/p550) — Wash sales, and the treatment of investment income.
 - **Internal Revenue Service.** [Topic 409, *Capital Gains and Losses*](https://www.irs.gov/taxtopics/tc409)
-- **26 U.S.C. section 1256.** [Section 1256 contracts marked to market.](https://www.law.cornell.edu/uscode/text/26/1256)
+- 26 U.S.C. section 1256. [Section 1256 contracts marked to market.](https://www.law.cornell.edu/uscode/text/26/1256)
 
-## 4.13 If you only read seven things
+## 4.13 Selected references {#if-you-only-read-seven-things}
 
 1. **[Sharpe (1991)](https://web.stanford.edu/~wfsharpe/art/active/active.htm){target="_blank"}** — three pages that frame every question in this chapter.
 2. **[McLean & Pontiff (2016)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2080900){target="_blank"}** — what happens to a return once it is known.
-3. **[Pedersen (2015)](https://press.princeton.edu/books/hardcover/9780691166193/efficiently-inefficient){target="_blank"}** — how the durable strategies make money, and why they survive.
+3. **[Pedersen (2015)](https://press.princeton.edu/books/hardcover/9780691166193/efficiently-inefficient){target="_blank"}** — how the durable strategies make money, and why their returns persist.
 4. **[Asness, Moskowitz & Pedersen (2013)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2174501){target="_blank"}** — the case for diversified style premia.
 5. **[Bailey, Borwein, López de Prado & Zhu (2014)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2308659){target="_blank"}** — why the best of many backtests is probably a fluke.
 6. **[Hurst, Ooi & Pedersen (2017)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2993026){target="_blank"}** — more than a century of evidence for trend-following, and what it does and does not show.
@@ -758,7 +756,7 @@ This section surveys the strategy families that an individual is likely to meet.
 - **Evidence**: what the literature supports, tagged.
 - **Failure modes**: how it breaks, with the mechanism. This field carries the most practical value.
 - **For an individual**: vehicles, capital, turnover and taxes.
-- **Durability**: the verdict of this chapter, given all of the above.
+- **Durability**: the assessment in this chapter, given all of the above.
 
 §5.10 compares the families in one table. Two families have their own chapters in this collection: [trend-following](trend_following.html) and [momentum](momentum_deep_dive.html). Their entries here are summaries.
 
@@ -831,11 +829,11 @@ US futures receive favourable tax treatment (§7.2). Switching ETFs in a taxable
 
 **Evidence.** [Fact] [Jegadeesh & Titman (1993)](https://doi.org/10.1111/j.1540-6261.1993.tb04702.x){target="_blank"} documented momentum. It persisted after publication in their own later data ([Jegadeesh & Titman, 2001](https://www.nber.org/papers/w7159){target="_blank"}). It appears in most countries and asset classes ([Asness, Moskowitz & Pedersen, 2013](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2174501){target="_blank"}). A calculation on the French data, run for this chapter, gives these results. Momentum earned 7.35 points a year from 1927 to 2025, with a Sharpe ratio of 0.45. But it earned 4.23 points after 1993 ($t = 1.4$) and 2.1 points since 2000 ($t = 0.6$). Its worst drawdown was −78% in 1932, and it crashed again in 2009.
 
-[Contested] Researchers dispute whether momentum survives costs. [Korajczyk & Sadka (2004)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=305282){target="_blank"} and [Lesmond, Schill & Zhou (2004)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=256926){target="_blank"} argued that trading costs consume much of the profit, which is concentrated in small, expensive-to-trade losers. [Frazzini, Israel & Moskowitz (2018)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3229719){target="_blank"} find institutional costs far lower. One result about taxes is counterintuitive. [Israel & Moskowitz (2012)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2089459){target="_blank"} find that momentum and value have similar tax burdens, although momentum's turnover is roughly five times higher. Momentum sells its losers and holds its winners, while value's return comes partly as dividends.
+[Contested] Researchers dispute whether momentum remains profitable after costs. [Korajczyk & Sadka (2004)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=305282){target="_blank"} and [Lesmond, Schill & Zhou (2004)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=256926){target="_blank"} argued that trading costs consume much of the profit, which is concentrated in small, expensive-to-trade losers. [Frazzini, Israel & Moskowitz (2018)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3229719){target="_blank"} find institutional costs far lower. One result about taxes is counterintuitive. [Israel & Moskowitz (2012)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2089459){target="_blank"} find that momentum and value have similar tax burdens, although momentum's turnover is roughly five times higher. Momentum sells its losers and holds its winners, while value's return comes partly as dividends.
 
 **Failure modes.**
 
-- *Crashes.* After a bear market, the short leg holds beaten-down, high-beta stocks that rebound hardest. Scaling positions by recent volatility reduces these losses. In-sample, it roughly doubles the Sharpe ratio ([Barroso & Santa-Clara, 2015](https://doi.org/10.1016/j.jfineco.2014.11.010){target="_blank"}). [Contested] Researchers dispute whether that survives out of sample, as they do for volatility management generally ([Cederburg, O'Doherty, Wang & Yan, 2020](https://www.lehigh.edu/~xuy219/research/COWY.pdf){target="_blank"}).
+- *Crashes.* After a bear market, the short leg holds beaten-down, high-beta stocks that rebound hardest. Scaling positions by recent volatility reduces these losses. In-sample, it roughly doubles the Sharpe ratio ([Barroso & Santa-Clara, 2015](https://doi.org/10.1016/j.jfineco.2014.11.010){target="_blank"}). [Contested] Researchers dispute whether that holds out of sample, as they do for volatility management generally ([Cederburg, O'Doherty, Wang & Yan, 2020](https://www.lehigh.edu/~xuy219/research/COWY.pdf){target="_blank"}).
 - *Turnover.* The portfolio changes substantially every month.
 - *Crowding.* It is among the most widely run systematic strategies.
 
@@ -889,7 +887,7 @@ which is the return that a long position earns if the spot price stays where it 
 
 **For an individual.** Retail accounts largely cannot trade currency forwards, but they can trade exchange-listed currency futures. An investor can take bond carry with Treasury futures or duration-matched ETFs. An investor can take commodity carry with futures, or with funds built around roll yield. US futures receive the tax treatment of §7.2.
 
-**Durability.** Carry is durable, because real crash risk pays for it. Size it by the crash, not by the steady returns between crashes.
+**Durability.** Carry is durable, because real crash risk pays for it. Size the position against stress losses, including correlated declines during crises.
 
 ## 5.6 Defensive: low volatility, low beta, and quality
 
@@ -899,7 +897,7 @@ which is the return that a long position earns if the spot price stays where it 
 
 **Who pays.** Mostly structural (B). Investors who cannot or will not borrow buy high-beta stocks to get more risk. This raises the prices of those stocks and flattens the relation between beta and return ([Black, 1972](https://doi.org/10.1086/295472){target="_blank"}; [Frazzini & Pedersen, 2014](https://www.nber.org/papers/w16601){target="_blank"}). Fund managers with a benchmark avoid low-volatility stocks, because those stocks create tracking error ([Baker, Bradley & Wurgler, 2011](https://doi.org/10.2469/faj.v67.n1.4){target="_blank"}). A behavioural source (C) also contributes: a preference for lottery-like stocks with extreme recent returns ([Bali, Cakici & Whitelaw, 2011](https://www.nber.org/papers/w14804){target="_blank"}).
 
-**Evidence.** [Fact] Early work documented a flat or negative relation between risk and return in the cross-section of stocks ([Haugen & Heins, 1975](https://doi.org/10.2307/2330270){target="_blank"}). High idiosyncratic volatility predicts low returns ([Ang, Hodrick, Xing & Zhang, 2006](https://www.nber.org/papers/w10852){target="_blank"}). Profitable firms earn higher returns ([Novy-Marx, 2013](https://www.nber.org/papers/w15940){target="_blank"}). [Contested] Researchers dispute how much of the betting-against-beta return an investor can collect. [Novy-Marx & Velikov (2022)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3300965){target="_blank"} show that its construction effectively equal-weights stocks. For each dollar invested, it commits on average 1.05 dollars to stocks in the bottom 1% of market capitalisation. Its non-standard beta estimates also produce part of the result mechanically. Low-turnover defensive strategies do survive costs ([Novy-Marx & Velikov, 2016](https://www.nber.org/papers/w20721){target="_blank"}).
+**Evidence.** [Fact] Early work documented a flat or negative relation between risk and return in the cross-section of stocks ([Haugen & Heins, 1975](https://doi.org/10.2307/2330270){target="_blank"}). High idiosyncratic volatility predicts low returns ([Ang, Hodrick, Xing & Zhang, 2006](https://www.nber.org/papers/w10852){target="_blank"}). Profitable firms earn higher returns ([Novy-Marx, 2013](https://www.nber.org/papers/w15940){target="_blank"}). [Contested] Researchers dispute how much of the betting-against-beta return an investor can collect. [Novy-Marx & Velikov (2022)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3300965){target="_blank"} show that its construction effectively equal-weights stocks. For each dollar invested, it commits on average 1.05 dollars to stocks in the bottom 1% of market capitalisation. Its non-standard beta estimates also produce part of the result mechanically. Low-turnover defensive strategies do remain profitable after costs ([Novy-Marx & Velikov, 2016](https://www.nber.org/papers/w20721){target="_blank"}).
 
 **Failure modes.**
 
@@ -916,7 +914,7 @@ which is the return that a long position earns if the spot price stays where it 
 
 **Intuition.** On average, options cost more than the volatility that later materialises. Selling them is writing insurance. The seller earns the difference in exchange for occasional large losses.
 
-**Rule.** The **variance risk premium** is the gap between two quantities. One is the market's risk-neutral expectation of future variance, read from option prices. The other is the variance actually realised. The premium has been positive on average for equity indices. An investor can collect it in four common ways:
+**Rule.** The **variance risk premium** is the gap between two quantities. One is the market's risk-neutral expectation of future variance, read from option prices. The other is the variance realised. The premium has been positive on average for equity indices. An investor can collect it in four common ways:
 
 - Selling one-month index puts against cash (a "put-write").
 - Writing covered calls.
@@ -937,7 +935,7 @@ which is the return that a long position earns if the spot price stays where it 
 
 **For an individual.** Most US retirement accounts allow cash-secured puts and covered calls. Put spreads limit the tail loss, at the cost of most of the premium. The popular "wheel" sells puts and, if assigned, sells calls against the shares. It is economically a short-put strategy with discretionary rules (§6.3). Size positions by a stress scenario, such as the one-day fall of more than 20% in October 1987. Never size them by the broker's margin requirement. Tax treatment differs sharply by instrument. Options on broad-based indices, such as the S&P 500 index, are Section 1256 contracts. The tax code taxes them 60% long-term and 40% short-term, regardless of holding period. It taxes options on an ETF that tracks the same index like stock options (§7.2).
 
-**Durability.** It is durable, because demand for crash insurance is durable. It is also the most dangerous family in this chapter. Its backtests understate its risk, and its Sharpe ratio overstates its attractiveness. The chapters on [implied volatility](implied_volatility.html) and [dealer hedging](dealer_hedging.html) cover these mechanisms.
+**Durability.** It is durable, because demand for crash insurance is durable. Option selling requires explicit limits on losses during volatility shocks. Its backtests understate its risk, and its Sharpe ratio overstates its attractiveness. The chapters on [implied volatility](implied_volatility.html) and [dealer hedging](dealer_hedging.html) cover these mechanisms.
 
 ## 5.8 Short-horizon reversal and liquidity provision
 
@@ -976,7 +974,7 @@ Most "strategies that stopped working" belong to this family. The table groups t
 | Merger arbitrage | [Mitchell & Pulvino (2001)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=268144){target="_blank"} | Persistent. Returns resemble selling index puts: small steady gains, losses in market crashes | A: deal-break risk |
 | Intraday momentum | [Gao, Han, Li & Zhou (2018)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2440866){target="_blank"} | Linked to option dealers' hedging flows ([Baltussen, Da, Lammers & Martens, 2021](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3760365){target="_blank"}) | B [Contested] |
 
-The pattern matches the prediction of §2. The effects that were pure information, or predictable flows that were easy to front-run (D), are gone. The surviving effects tie either to structural flows that someone must execute regardless (B), or to a risk premium (A). Merger arbitrage is the clearest survivor, and the finding of Mitchell & Pulvino explains why. Its return is an insurance premium, and it loses when the insured risk materialises.
+The pattern matches the prediction of §2. The effects that were pure information, or predictable flows that were easy to front-run (D), are gone. The effects that remain profitable tie either to structural flows that someone must execute regardless (B), or to a risk premium (A). Merger arbitrage is the clearest survivor, and the finding of Mitchell & Pulvino explains why. Its return is an insurance premium, and it loses when the insured risk materialises.
 
 For an individual, the practical lesson has two parts. Treat any calendar or event strategy as category D until proven otherwise, and expect its backtest to overstate its future. Effects with a structural payer can be worth small allocations. For the rest, expect decay as the usual outcome rather than as a risk.
 
@@ -1002,7 +1000,7 @@ Two structural points follow. First, an individual can run the low-turnover fami
 >
 > 1. Buy-and-hold with rebalancing is the benchmark that every other family must beat after costs and taxes. The rebalancing gain is arithmetic. For two uncorrelated 20%-volatility assets, it equals about one point a year. Rebalancing is also a short bet on trends in relative performance.
 > 2. Trend-following earns its return mainly as insurance: small whipsaw losses in ordinary markets, and gains in prolonged crises. Its evidence is long. Its Sharpe ratio is modest, and it needs many markets.
-> 3. Cross-sectional momentum and value are behavioural or risk premia that survived publication in weakened form. Each alone has had multi-decade periods of underperformance, and each hedges the other.
+> 3. Cross-sectional momentum and value are behavioural or risk premia that persisted after publication at lower estimated returns. Each alone has had multi-decade periods of underperformance, and each hedges the other.
 > 4. Carry and volatility selling are genuine risk premia, paid for crash exposure. Size them by the crash, never by the calm periods between crashes.
 > 5. Defensive strategies exploit leverage and benchmark constraints that institutions face and individuals do not. Their long-only versions lag in booms.
 > 6. Short-term reversal is a real premium. The lowest-cost liquidity provider collects it, and that provider is not the individual.
@@ -1050,18 +1048,18 @@ This form shows unexplored combinations: carry within equities, value within fut
 
 ## 6.2 Which slots matter
 
-Readers consistently spend their effort in the wrong slot. The slots rank as follows, from most to least important:
+The following order evaluates the economic exposure before signal details:
 
-1. **Information and transformation, because together they decide which premium the strategy harvests.** They determine the source in §2.2, and therefore durability. This choice deserves the most thought.
-2. **Horizon, because it decides turnover, and turnover decides cost and tax.** The same idea at a one-week horizon and at a one-year horizon makes two different strategies.
-3. **Sizing, above all scaling by volatility.** Scaling positions inversely to recent volatility is the most reliable single improvement in the risk profile of trend, momentum and diversified portfolios. [Contested] Researchers dispute whether it adds return, as well as reducing risk, out of sample ([Cederburg, O'Doherty, Wang & Yan, 2020](https://www.lehigh.edu/~xuy219/research/COWY.pdf){target="_blank"}). The evidence that it cuts tail risk in equity portfolios is strong ([Harvey, Hoyle, Korgaonkar, Rattray, Sargaison & Van Hemert, 2018](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3175538){target="_blank"}).
-4. **The functional form of the signal matters least.** Within a family, choosing a moving-average crossover, an exponentially weighted filter or a raw past return is choosing a weighting kernel over past returns ([Levine & Pedersen, 2016](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2603731){target="_blank"}). Performance differences between reasonable choices are small next to the differences between horizons. Backtest optimisation spends most of its time on this slot. That is one reason optimised backtests disappoint (§8.3).
+1. Information and transformation, because together they decide which premium the strategy harvests. They determine the source in §2.2, and therefore durability. This choice determines the economic exposure.
+2. Horizon, because it decides turnover, and turnover decides cost and tax. The same idea at a one-week horizon and at a one-year horizon makes two different strategies.
+3. **Sizing, above all scaling by volatility.** Scaling positions inversely to recent volatility can stabilise the risk of trend, momentum and diversified portfolios. [Contested] Researchers dispute whether it adds return, as well as reducing risk, out of sample ([Cederburg, O'Doherty, Wang & Yan, 2020](https://www.lehigh.edu/~xuy219/research/COWY.pdf){target="_blank"}). The evidence that it cuts tail risk in equity portfolios is strong ([Harvey, Hoyle, Korgaonkar, Rattray, Sargaison & Van Hemert, 2018](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3175538){target="_blank"}).
+4. The functional form of the signal matters least. Within a family, choosing a moving-average crossover, an exponentially weighted filter or a raw past return is choosing a weighting kernel over past returns ([Levine & Pedersen, 2016](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2603731){target="_blank"}). Performance differences between reasonable choices are small next to the differences between horizons. Backtest optimisation spends most of its time on this slot. That is one reason optimised backtests disappoint (§8.3).
 
 ## 6.3 The equivalences
 
 Several things that look different are the same trade. Recognising this prevents "diversifying" across three names for one position:
 
-| Looks like | Is actually | Status | Why it matters |
+| Looks like | Is | Status | Why it matters |
 |---|---|---|---|
 | A covered call (long stock, short call) | A cash-secured short put at the same strike | Exact for European options, by put–call parity | Two ways to hold the same short-volatility, long-equity position. The "wheel" is this trade with assignment |
 | Trend-following | A long position in lookback straddles ([Fung & Hsieh, 2001](https://doi.org/10.1093/rfs/14.2.313){target="_blank"}) | Approximate | Positive skew and convexity: it loses steadily in quiet markets, like any option buyer |
@@ -1090,23 +1088,23 @@ $$
 \;+\; \sigma^2_\mu .
 $$
 
-The first term is time-series momentum: each asset predicting itself. The second is lead–lag between assets. It *reduces* momentum profits when one asset's rise predicts another's. The third term needs no predictability at all. A strategy that buys past winners will, on average, hold assets with higher mean returns, simply because high-mean assets are more often among past winners. That third term is the static component of §1.5. It underlies the critique of pooled evidence for time-series momentum by [Huang, Li, Wang & Zhou (2020)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3165284){target="_blank"} (§5.2).
+The first term is time-series momentum: each asset predicting itself. The second is lead–lag between assets. It *reduces* momentum profits when one asset's rise predicts another's. The third term needs no predictability at all. A strategy that buys past winners will, on average, hold assets with higher mean returns, because high-mean assets are more often among past winners. That third term is the static component of §1.5. It underlies the critique of pooled evidence for time-series momentum by [Huang, Li, Wang & Zhou (2020)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3165284){target="_blank"} (§5.2).
 
 ## 6.4 Same name, different thing
 
 The converse problem causes as much confusion: one word covers several different trades.
 
 - **Momentum** can mean an asset's own past return (time-series), its return relative to peers (cross-sectional), revisions to earnings forecasts (earnings momentum), or intraday continuation driven by hedging flows (§5.9). These are correlated but not interchangeable.
-- **Mean reversion** can mean negative autocorrelation of returns at short horizons (§5.8), convergence of valuations (value, §5.4), or convergence of a spread between related assets (pairs). It can also mean the tendency of *volatility* to revert to its average. The last is a statement about risk, not returns.
+- **Mean reversion** can mean negative autocorrelation of returns at short horizons (§5.8), convergence of valuations (value, §5.4), or convergence of a spread between related assets (pairs). It can also mean the tendency of *volatility* to revert to its average. The last concerns the distribution of risk rather than expected returns.
 - **Carry** can mean an interest-rate differential in currencies, the roll yield $(S - F)/F$ in futures, roll-down along a yield curve, a dividend yield or a crypto funding rate. Loosely, it can also mean the time decay collected by an option seller. These have different risks.
 - **Value** means book-to-market, earnings yield or a composite in equities. Elsewhere it means long-horizon reversal, real exchange rates or real yields.
 - **Risk parity** can mean inverse-volatility weights, equal risk contributions that account for correlations, or a leveraged multi-asset portfolio built on either. The third is a leverage decision as much as a weighting scheme.
-- **Alpha** can mean a regression intercept against some set of factors, the timing component $\delta$ of §1.5, or simply return above a benchmark. A strategy can have positive alpha in one sense and none in another. §8.6 shows how to tell which.
+- **Alpha** can mean a regression intercept against some set of factors, the timing component $\delta$ of §1.5, or return above a benchmark. A strategy can have positive alpha in one sense and none in another. §8.6 shows how to tell which.
 
 > ### §6 Key takeaways
 >
 > 1. Every strategy is a choice of universe, information, transformation, horizon, sizing, leverage and constraints. The families of §5 are coordinates in that space.
-> 2. The information and transformation slots decide which premium a strategy harvests, and therefore its durability. They deserve the most thought.
+> 2. The information and transformation slots decide which premium a strategy harvests, and therefore its durability. They determine the economic exposure.
 > 3. Horizon decides turnover, and turnover decides cost and tax. The signal's functional form matters least, and it is where backtest optimisation spends most of its effort.
 > 4. A covered call is exactly a cash-secured short put. Merger arbitrage and currency carry are approximately short crash insurance. Trend-following is approximately long straddles.
 > 5. Rebalancing and trend-following are opposite bets on the persistence of relative moves, which is why they combine well.
@@ -1124,7 +1122,7 @@ People who build their first strategy spend most of their time on the signal. [P
 1. **The return source** (§2). It decides durability. Nothing downstream can rescue a strategy whose return has no payer.
 2. **The data.** A survivorship-biased universe or a mis-adjusted price series produces errors larger than any difference between reasonable signals. The errors produce no warning (§7.5).
 3. **Costs and taxes.** The after-tax difference between two otherwise similar strategies routinely exceeds the pre-tax difference between their signals (§7.2).
-4. **Sizing and risk.** Volatility scaling, diversification and position limits decide whether the account survives long enough to earn the premium (§7.8).
+4. **Sizing and risk.** Volatility scaling, diversification and position limits decide whether the account retains enough capital to earn the premium (§7.8).
 5. **Execution and operations.** A strategy that fails to trade on one day in 20, or trades twice, is a different strategy from the one the backtest tested (§7.7).
 6. **The signal.** It comes last, because within a family its functional form matters least (§6.2).
 
@@ -1134,7 +1132,7 @@ US federal tax treatment depends on the holding period and on the type of instru
 
 - **Short-term gains**, on positions held a year or less, are taxed as ordinary income, at federal rates up to 37%.
 - **Long-term gains** are taxed at 0%, 15% or 20%, depending on income.
-- A **3.8% net investment income tax** applies above income thresholds. Most states add their own tax.
+- A 3.8% net investment income tax applies above income thresholds. Most states add their own tax.
 - **Qualified dividends** are taxed at long-term rates. Other dividends are taxed as ordinary income.
 - The **wash-sale rule** disallows a loss if the investor buys a substantially identical security within 30 days before or after the sale. The rule adds the disallowed loss to the new position's cost basis (IRS Publication 550). A strategy that exits and re-enters the same fund within a month triggers it.
 - **Section 1256 contracts** include regulated futures, options on broad-based indices and certain currency contracts. The tax code marks them to market at year-end and taxes them 60% at long-term and 40% at short-term rates *regardless of holding period* (26 U.S.C. section 1256).
@@ -1152,8 +1150,8 @@ Take one strategy that earns 8% a year before tax for 20 years, and tax it four 
 The same pre-tax strategy compounds at anywhere from 4.7% to 8.0% a year. Buy-and-hold in a taxable account earns 6.9%. To match it, a strategy that realises everything short-term each year needs 11.6% before tax. That edge of about three and a half points a year is larger than the entire premium that most strategies in §5 earn. Three practical consequences follow:
 
 - **Asset location is a strategy decision.** High-turnover strategies, and those paying non-qualified income, belong in tax-advantaged accounts. Buy-and-hold and Section 1256 exposures tolerate taxable accounts best.
-- **Futures and broad index options are tax-favoured.** Consider a trend-follower who holds positions for weeks. At the top brackets, they pay a blended rate of about 31% through futures, against about 41% through ETFs.
-- **Tax management is a return source of its own.** [Fact] Harvesting losses in a portfolio of the 500 largest US stocks was worth an estimated 1.10% a year from 1926 to 2018 ([Chaudhuri, Burnham & Lo, 2020](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3351382){target="_blank"}). Under the wash-sale rule it was worth 0.85%. It is durable in the sense of §2, because the gain comes from the tax code's asymmetries, and no trading counterparty pays for it. It is available only to taxable investors.
+- Futures and broad index options are tax-favoured. Consider a trend-follower who holds positions for weeks. At the top brackets, they pay a blended rate of about 31% through futures, against about 41% through ETFs.
+- Tax management is a return source of its own. [Fact] Harvesting losses in a portfolio of the 500 largest US stocks was worth an estimated 1.10% a year from 1926 to 2018 ([Chaudhuri, Burnham & Lo, 2020](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3351382){target="_blank"}). Under the wash-sale rule it was worth 0.85%. It is durable in the sense of §2, because the gain comes from the tax code's asymmetries, and no trading counterparty pays for it. It is available only to taxable investors.
 
 ## 7.3 Instruments and vehicles
 
@@ -1195,7 +1193,7 @@ $$
 A \;\ge\; \frac{Q\, K\, m_i P_i \sigma_i}{\sigma^\star D}.
 $$
 
-A micro S&P 500 contract is worth 5 dollars times the index. At an index level of 6,500 and 16% volatility, it carries about 5,200 dollars of annual risk. Take 10 markets of similar risk with $\bar\rho = 0.2$ ($D = 1.9$) and a 20% volatility target. Holding a single contract of each needs about 138,000 dollars. [Practice] Adjusting positions in reasonable increments takes about four contracts per market, which needs about 550,000. Some markets carry less risk per contract, which helps. But the conclusion is robust: **a diversified futures portfolio needs a six-figure account, even with micro contracts.** Below that, investors should buy the same exposures through ETFs or managed-futures funds. Above it, a smaller universe or a higher volatility target trades diversification for feasibility.
+A micro S&P 500 contract is worth 5 dollars times the index. At an index level of 6,500 and 16% volatility, it carries about 5,200 dollars of annual risk. Take 10 markets of similar risk with $\bar\rho = 0.2$ ($D = 1.9$) and a 20% volatility target. Holding a single contract of each needs about 138,000 dollars. [Practice] Adjusting positions in reasonable increments takes about four contracts per market, which needs about 550,000. Some markets carry less risk per contract, which helps. But the conclusion is robust: a diversified futures portfolio needs a six-figure account, even with micro contracts. Below that, investors should buy the same exposures through ETFs or managed-futures funds. Above it, a smaller universe or a higher volatility target trades diversification for feasibility.
 
 ## 7.5 Data
 
@@ -1236,7 +1234,7 @@ def backtest(prices: pd.DataFrame, signal: pd.DataFrame,
     return (held * rets).sum(axis=1) - turnover * cost_bps / 1e4
 ```
 
-Even this is optimistic in one respect. It assumes that trades happen at the same closing price that the code used to compute the signal. In practice, two valid options exist. One is to compute the signal from prices a few minutes before the close, and trade in the closing auction. The other is to trade at the next day's open, and measure returns from open to open. Either way, test the version that will actually run.
+Even this is optimistic in one respect. It assumes that trades happen at the same closing price that the code used to compute the signal. In practice, two valid options exist. One is to compute the signal from prices a few minutes before the close, and trade in the closing auction. The other is to trade at the next day's open, and measure returns from open to open. Either way, test the version that will run.
 
 ## 7.7 Execution and operations
 
@@ -1258,9 +1256,9 @@ Even this is optimistic in one respect. It assumes that trades happen at the sam
 
 **Volatility targeting.** Scale each position, and then the whole portfolio, to a target volatility: $w_{i,t} \propto \sigma^\star / \hat\sigma_{i,t}$. This is the simplest robust sizing rule. It equalises risk across instruments whose volatilities differ by a factor of 10 or more. It reduces exposure when volatility rises. Its value lies mainly in the risk profile (§6.2).
 
-**The Kelly criterion, and why to use a fraction of it.** Take a strategy with expected excess return $\mu$ and volatility $\sigma$. Leverage $L$ produces a long-run growth rate of approximately $g(L) = L\mu - \tfrac12 L^2\sigma^2$. The growth rate peaks at $L^\star = \mu / \sigma^2$, where $g(L^\star) = \tfrac12 \mathrm{SR}^2$ ([Kelly, 1956](https://doi.org/10.1002/j.1538-7305.1956.tb03809.x){target="_blank"}; [Thorp, 2006](<https://doi.org/10.1016/s1872-0978(06)01009-x>){target="_blank"}). Take a strategy with a Sharpe ratio of 0.5 at 10% volatility. Its Kelly leverage is 5, its portfolio volatility is 50%, and its growth rate is 12.5% a year. Growth falls to zero at twice that leverage: $g(2L^\star) = 0$. **So if the true Sharpe ratio is half the estimate, full Kelly on the estimate has zero expected growth.** Estimation errors of that size are entirely ordinary, as §8.3 and §8.7 show. Half Kelly keeps three-quarters of the growth at half the volatility. [Practice] Practitioners who use Kelly at all use a fraction of it, and size on a haircut Sharpe ratio ([MacLean, Thorp & Ziemba, 2011](https://doi.org/10.1142/9789814293501_0039){target="_blank"}).
+The Kelly criterion, and why to use a fraction of it. Take a strategy with expected excess return $\mu$ and volatility $\sigma$. Leverage $L$ produces a long-run growth rate of approximately $g(L) = L\mu - \tfrac12 L^2\sigma^2$. The growth rate peaks at $L^\star = \mu / \sigma^2$, where $g(L^\star) = \tfrac12 \mathrm{SR}^2$ ([Kelly, 1956](https://doi.org/10.1002/j.1538-7305.1956.tb03809.x){target="_blank"}; [Thorp, 2006](<https://doi.org/10.1016/s1872-0978(06)01009-x>){target="_blank"}). Take a strategy with a Sharpe ratio of 0.5 at 10% volatility. Its Kelly leverage is 5, its portfolio volatility is 50%, and its growth rate is 12.5% a year. Growth falls to zero at twice that leverage: $g(2L^\star) = 0$. So if the true Sharpe ratio is half the estimate, full Kelly on the estimate has zero expected growth. Estimation errors of that size are entirely ordinary, as §8.3 and §8.7 show. Half Kelly keeps three-quarters of the growth at half the volatility. [Practice] Practitioners who use Kelly at all use a fraction of it, and size on a haircut Sharpe ratio ([MacLean, Thorp & Ziemba, 2011](https://doi.org/10.1142/9789814293501_0039){target="_blank"}).
 
-**Combining strategies is the most reliable improvement available.** Take $K$ strategies with equal Sharpe ratios $s$, equal risk, and pairwise correlation $\rho$. The combination has
+Combining imperfectly correlated strategies reduces portfolio variance for fixed component weights. Take $K$ strategies with equal Sharpe ratios $s$, equal risk, and pairwise correlation $\rho$. The combination has
 
 $$
 \mathrm{SR}_K = s\,\sqrt{\frac{K}{1 + (K-1)\rho}} .
@@ -1313,12 +1311,12 @@ The table applies the tests of §2 and §8 to the designs that individuals most 
 > 5. A strategy needs survivorship-free, dividend-adjusted, point-in-time data. Missing delisting returns alone overstate the returns of any strategy that holds weak stocks.
 > 6. Execution quality varies by broker, even at zero commission. Measure fills against the backtest's prices.
 > 7. Never size at full Kelly. Overestimating the Sharpe ratio by a factor of two is ordinary, and then full Kelly has zero expected growth.
-> 8. Combining strategies that lose at different times is the most reliable improvement available. Four uncorrelated strategies with a Sharpe ratio of 0.4 each combine to 0.8.
+> 8. Combining strategies that lose at different times can reduce portfolio drawdowns. Four uncorrelated strategies with a Sharpe ratio of 0.4 each combine to 0.8.
 > 9. The documented retail failure is behavioural. Pre-commit to the expected drawdown and to the evidence that would justify stopping.
 
 # 8. Evaluation {#8-evaluation}
 
-This section develops the chapter's third idea. **A backtest's evidence is a $t$-statistic that grows only with the square root of time. Every variant tried deflates it, and costs not yet paid discount it.** No statistical test can confirm most strategies that an individual would run within a lifetime. So evaluation has to rely on the economic prior of §2 and the attribution of §1.5. For the same reason, the statistics below are mostly tools for *rejecting* strategies.
+This section develops the chapter's third idea. A backtest's evidence is a $t$-statistic that grows only with the square root of time. Every variant tried deflates it, and costs not yet paid discount it. No statistical test can confirm most strategies that an individual would run within a lifetime. So evaluation has to rely on the economic prior of §2 and the attribution of §1.5. For the same reason, the statistics below are mostly tools for *rejecting* strategies.
 
 ## 8.1 The staged tests
 
@@ -1337,7 +1335,7 @@ Evaluation proceeds from cheap tests to expensive ones. Each stage can reject a 
 | 8. Out of sample | Does it work on data not used to build it? | Holdout; walk-forward; small live (§8.7) | It degrades beyond the expected haircut |
 | 9. Monitoring | Is it still doing what it was built to do? | Slippage; exposures; drawdown against expectations (§8.8) | The process breaks, or losses leave the expected range |
 
-Two orderings matter. The economic question comes first, because it is cheap and because no later stage can answer it. Attribution comes *before* the out-of-sample test. If a strategy is only a known premium, replace it with the premium instead of validating it.
+Two orderings matter. The economic question comes first, because it is cheap and because no later stage can answer it. Attribution comes before the out-of-sample test. If a strategy is only a known premium, replace it with the premium instead of validating it.
 
 ## 8.2 How much a backtest can reveal
 
@@ -1363,9 +1361,9 @@ In annual units over $T$ years, the standard error is about $\sqrt{(1 + \tfrac12
 
 The first two columns solve $\mathrm{SR}\sqrt{T} = 2$ or $3$. The last column asks for an 80% chance of rejecting "no skill" in a two-sided 5% test. That needs $\mathrm{SR}\sqrt{T} \ge 1.96 + 0.84 = 2.8$.
 
-A true Sharpe ratio of 0.5 is a good long-run figure for a real premium. **It takes 31 years to have a four-in-five chance of detecting it.** The same arithmetic bounds what an observed number means. A 10-year backtest with an observed Sharpe ratio of 1.0 has a standard error of about $\sqrt{1.5/10} = 0.39$. So its 95% confidence interval runs from roughly 0.25 to 1.75, before any correction for how the analyst chose the strategy.
+A true Sharpe ratio of 0.5 is a good long-run figure for a real premium. It takes 31 years to have a four-in-five chance of detecting it. The same arithmetic bounds what an observed number means. A 10-year backtest with an observed Sharpe ratio of 1.0 has a standard error of about $\sqrt{1.5/10} = 0.39$. So its 95% confidence interval runs from roughly 0.25 to 1.75, before any correction for how the analyst chose the strategy.
 
-Two further errors are common. First, **annualising with $\sqrt{12}$ assumes that monthly returns are independent.** Take a first-order monthly autocorrelation of 0.2. The correction of [Lo (2002)](https://doi.org/10.2469/faj.v58.n4.2453){target="_blank"} then gives an annualisation factor of $12/\sqrt{12 + 2 \cdot 11 \cdot 0.2} = 2.96$, not $\sqrt{12} = 3.46$. So the naive figure overstates the Sharpe ratio by 17%. Smoothly marked or illiquid holdings produce this autocorrelation. Second, **a Sharpe ratio computed on a strategy's live track record has the same standard error.** Three good years prove as little as three bad ones.
+Two further errors are common. First, annualising with $\sqrt{12}$ assumes that monthly returns are independent. Take a first-order monthly autocorrelation of 0.2. The correction of [Lo (2002)](https://doi.org/10.2469/faj.v58.n4.2453){target="_blank"} then gives an annualisation factor of $12/\sqrt{12 + 2 \cdot 11 \cdot 0.2} = 2.96$, not $\sqrt{12} = 3.46$. So the estimate that ignores serial correlation overstates the Sharpe ratio by 17%. Smoothly marked or illiquid holdings produce this autocorrelation. Second, a Sharpe ratio computed on a strategy's live track record has the same standard error. Three good years prove as little as three bad ones.
 
 ## 8.3 Selection: the best of many backtests
 
@@ -1401,10 +1399,10 @@ Four tools correct for this, in rough order of effort:
 
 - **Raise the threshold.** [Harvey, Liu & Zhu (2016)](https://www.nber.org/papers/w20592){target="_blank"} argue that, given the hundreds of factors already tried, a new one should clear $t > 3$, not $t > 2$.
 - **Deflate the Sharpe ratio.** The *deflated Sharpe ratio* ([Bailey & López de Prado, 2014](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2460551){target="_blank"}) is the probability that the true Sharpe ratio is positive. It conditions on the observed ratio, the number and dispersion of the trials, the sample length, and the skewness and kurtosis of returns. It replaces the benchmark of zero with the expected maximum above.
-- **Test the whole search.** The reality check of [White (2000)](https://doi.org/10.1111/1468-0262.00152){target="_blank"} and the test of superior predictive ability of [Hansen (2005)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=264569){target="_blank"} bootstrap the distribution of the best performance across *all* the rules tried. The reality check covered thousands of technical trading rules on a century of Dow Jones data. The best rules survived the correction in-sample, but not in the following decade ([Sullivan, Timmermann & White, 1999](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=160330){target="_blank"}).
+- **Test the whole search.** The reality check of [White (2000)](https://doi.org/10.1111/1468-0262.00152){target="_blank"} and the test of superior predictive ability of [Hansen (2005)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=264569){target="_blank"} bootstrap the distribution of the best performance across *all* the rules tried. The reality check covered thousands of technical trading rules on a century of Dow Jones data. The best rules remained significant after the correction in sample, but not in the following decade ([Sullivan, Timmermann & White, 1999](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=160330){target="_blank"}).
 - **Measure overfitting directly.** Split the history into blocks. Choose half the blocks as a training set, in every possible way. For each choice, pick the best configuration on the training half and rank it on the other half. The fraction of splits in which the in-sample winner ranks below the median out of sample estimates the *probability of backtest overfitting* ([Bailey, Borwein, López de Prado & Zhu, 2017](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2326253){target="_blank"}).
 
-All of these need an honest count of $M$. The true count is always larger than analysts expect. [Practice] **Recommendation: keep a trial log from the first day.** Count every variant examined, not only those "seriously considered". Decide the test and the parameter set before looking at results. Hold back the most recent fifth to third of the history, untouched, until the end. Use it only once.
+All of these need a recorded count of $M$. Unrecorded exploratory choices also contribute to selection. [Practice] Recommendation: keep a trial log from the first day. Count every variant examined, not only those "seriously considered". Decide the test and the parameter set before looking at results. Hold back the most recent fifth to third of the history, untouched, until the end. Use it only once.
 
 ## 8.4 The bias catalogue
 
@@ -1429,7 +1427,7 @@ Every metric answers one question and misleads on others:
 | Metric | Question it answers | How it misleads |
 |---|---|---|
 | Arithmetic mean return | Expected profit per year | It is not what compounds |
-| Compound (geometric) return | What wealth actually did | One number from one path |
+| Compound (geometric) return | What wealth did | One number from one path |
 | Volatility | The typical size of moves | Understates tail risk in skewed strategies |
 | Sharpe ratio | Return per unit of risk, comparable across leverage | Looks too good for negatively skewed strategies; wide standard error (§8.2) |
 | Maximum drawdown | The worst peak-to-trough loss | One draw from a wide distribution, and it grows with sample length (§8.8) |
@@ -1474,7 +1472,7 @@ The evidence on how much vanishes between backtest and reality is consistent:
 | [McLean & Pontiff (2016)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2080900){target="_blank"} | 97 published anomalies | Returns 26% lower out of sample, 58% lower after publication |
 | [Falck, Rej & Thesmar (2022)](https://arxiv.org/abs/2105.01380){target="_blank"} | Published factors | About half of in-sample performance retained; complexity predicts decay |
 
-[Harvey & Liu (2015)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2345489){target="_blank"} add that the right haircut varies. Cut marginal results by far more than 50%, and very strong ones by less. [Practice] **Recommendation: as a planning figure, assume half of a backtest's Sharpe ratio for a simple, economically motivated strategy with few parameters.** Assume much less for a complex or heavily searched one.
+[Harvey & Liu (2015)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2345489){target="_blank"} add that the right haircut varies. Cut marginal results by far more than 50%, and very strong ones by less. [Practice] Recommendation: as a planning figure, assume half of a backtest's Sharpe ratio for a simple, economically motivated strategy with few parameters. Assume much less for a complex or heavily searched one.
 
 ## 8.8 What a working strategy feels like, and when to stop
 
@@ -1497,15 +1495,15 @@ The hardest evaluation problem is the live one. When the strategy loses money, t
      alt="Distributions of the deepest drawdown and the longest spell below a previous peak over ten years, for strategies with true Sharpe ratios of 0.3, 0.5 and 1.0">
 ```
 
-Drawdowns scale roughly with volatility, so at 20% volatility the depths double. A genuinely good strategy with a Sharpe ratio of 0.5 loses money in about one year in three. One time in 10, it spends nearly seven of 10 years below a previous peak. Each of these paths comes from a strategy that works.
+Drawdowns scale roughly with volatility, so at 20% volatility the depths double. A good strategy with a Sharpe ratio of 0.5 loses money in about one year in three. One time in 10, it spends nearly seven of 10 years below a previous peak. Each of these paths comes from a strategy that works.
 
-**Profit and loss alone cannot reveal promptly that a strategy has stopped working.** The CUSUM of [Page (1954)](https://doi.org/10.2307/2333009){target="_blank"} is the classical detector for a shift in a mean. It accumulates the months in which returns fall short of a reference value. The reference value lies halfway between the expected return and zero. The detector raises an alarm when the shortfall exceeds a threshold. Tune it to raise a false alarm on a working strategy with a Sharpe ratio of 0.5 only about once every 19 years. It then takes 6.5 years on average (median 5.2) to detect that the same strategy's expected return has fallen to zero. One time in 10, detection takes more than 12 years. This is a calculation run for this chapter. A faster detector raises a false alarm about once a decade.
+Profit and loss alone cannot reveal promptly that a strategy has stopped working. The CUSUM of [Page (1954)](https://doi.org/10.2307/2333009){target="_blank"} is the classical detector for a shift in a mean. It accumulates the months in which returns fall short of a reference value. The reference value lies halfway between the expected return and zero. The detector raises an alarm when the shortfall exceeds a threshold. Tune it to raise a false alarm on a working strategy with a Sharpe ratio of 0.5 only about once every 19 years. It then takes 6.5 years on average (median 5.2) to detect that the same strategy's expected return has fallen to zero. One time in 10, detection takes more than 12 years. This is a calculation run for this chapter. A faster detector raises a false alarm about once a decade.
 
 So stopping rules have to rest on more than the P&L:
 
 1. **Stop at once for process failures.** These include data errors, slippage far beyond the cost model, exposures drifting from the design, and a failure to trade as specified. They are observable quickly and do not need statistics.
 2. **Stop when the payer disappears.** The reason the return existed (§2.7) may be gone. A constraint may have lifted, arbitrageurs may have front-run a flow, or the market may have restructured. In that case stop, even if recent returns are fine. Good performance at that point is luck.
-3. **Treat losses as evidence only against a distribution set in advance.** Before going live, write down the drawdown and time-under-water distributions for the Sharpe ratio actually expected, after the haircut of §8.7. Also write down a threshold at which to reduce size and re-examine the strategy, such as a drawdown beyond the 1-in-20 level of that distribution. Decide it before the drawdown, never during it.
+3. Treat losses as evidence only against a distribution set in advance. Before going live, write down the drawdown and time-under-water distributions for the Sharpe ratio expected, after the haircut of §8.7. Also write down a threshold at which to reduce size and re-examine the strategy, such as a drawdown beyond the 1-in-20 level of that distribution. Decide it before the drawdown, never during it.
 
 > ### §8 Key takeaways
 >
@@ -1515,7 +1513,7 @@ So stopping rules have to rest on more than the P&L:
 > 4. Negative skew makes the Sharpe ratio overstate performance in short samples. A strategy with a true Sharpe ratio of 0.40 shows 2.3 in nearly half of all four-year histories.
 > 5. Attribute before validating. If static exposure or known factors explain the return, buy the premia directly.
 > 6. Expect backtest Sharpe ratios to halve in live trading for simple, well-motivated strategies. Expect them to fall much further for complex or heavily searched ones.
-> 7. A working strategy with a Sharpe ratio of 0.5 loses money one year in three, and can spend seven years under water. A well-tuned detector needs about five to six years to detect that the strategy has stopped working. Stop for process failures and vanished payers, not for P&L alone.
+> 7. A working strategy with a Sharpe ratio of 0.5 loses money one year in three, and can spend seven years under water. A well-tuned detector needs about five to six years to detect that the strategy has stopped working. Stopping rules should consider operational failures and changes to the economic mechanism alongside the P&L.
 
 # 9. Synthesis {#9-synthesis}
 
@@ -1525,11 +1523,11 @@ Three ideas generate almost everything in this chapter.
 
 **What a strategy earns.** Every strategy's expected return splits exactly into three parts (§1.5). The static part is its average holdings times average returns. The timing part is the covariance of its positions with subsequent returns. The third part is cost. Investors can usually buy the static part cheaply. Only the timing part needs skill, and noise can imitate it.
 
-**Why a return lasts.** Every durable return is a payment for something, and a counterparty on the other side pays it (§2). Risk premia and structural premia survive being widely known. Behavioural premia partly survive because holding them is uncomfortable. Informational edges do not survive. Durable premia are painful to hold, and the history of the best of them includes decades under water.
+**Why a return lasts.** Every durable return is a payment for something, and a counterparty on the other side pays it (§2). Risk premia and structural premia persist after widespread adoption. Behavioural premia can partly persist because holding them is uncomfortable. Competition tends to reduce informational advantages. Durable premia are painful to hold, and the history of the best of them includes decades under water.
 
 **What the evidence can show.** A backtest's $t$-statistic grows only with the square root of time. Every variant tried deflates it, and costs and taxes reduce what remains (§8). For most strategies that an individual would run, statistics can reject, but rarely confirm, within a lifetime.
 
-The three ideas work together. The statistics are weak, so the economic prior must carry much of the weight. The prior asks who pays, and why they will keep paying. Much of what looks like skill is static exposure. So the decomposition shows what the statistics actually test. The diagram combines the ideas into one decision:
+The three ideas work together. The statistics are weak, so the economic prior must carry much of the weight. The prior asks who pays, and why they will keep paying. Much of what looks like skill is static exposure. So the decomposition shows what the statistics test. The diagram combines the ideas into one decision:
 
 ```mermaid
 flowchart LR
@@ -1537,7 +1535,7 @@ flowchart LR
     E["What does it earn?<br/>static versus timing (§1.5)"] --> D
     S["How strong is the evidence?<br/>deflated t-statistic (§8)"] --> D
     C["What does it cost you?<br/>costs, taxes, capacity (§7)"] --> D
-    D --> R["Run it at a size whose expected<br/>drawdowns you can hold (§7.8, §8.8)"]
+    D --> R["Run it at a size whose expected<br/>drawdowns the account can fund (§7.8, §8.8)"]
     style D fill:#0B6E75,color:#fff
 ```
 
@@ -1551,7 +1549,7 @@ Three questions decide the answer: temperament, capital and time, and tax status
 
 ```mermaid
 flowchart TB
-    Q0("Could you hold a strategy that<br/>trails the market for years?")
+    Q0("Can the mandate tolerate<br/>years of underperformance?")
     Q0 -- "no" --> A0["A rebalanced index portfolio (§5.1),<br/>with tax-loss harvesting if taxable"]
     Q0 -- "yes" --> Q1("More than about 140,000 dollars,<br/>and time to run operations?")
     Q1 -- "no" --> A1["Index core plus fund-based sleeves:<br/>a managed-futures fund and a combined<br/>value, momentum and quality fund"]
@@ -1587,20 +1585,20 @@ The early stages build infrastructure. Skipping them is the usual cause of failu
 | 4. Diversify and scale | A second family that loses at different times; sizing by a portfolio volatility target and fractional Kelly on a haircut Sharpe ratio | Realised volatility near target; correlations as expected |
 | 5. Monitor | Pre-registered drawdown distributions and stop rules; a yearly review of each payer | Stops triggered only by process failures, vanished payers or pre-set thresholds |
 
-Stage 0's gate is the most valuable one in the table. A pipeline that cannot reproduce a well-known result from public data gives no basis for trusting its later output. Its errors are also invisible.
+Stage 0 checks the economic basis before further testing. A pipeline that cannot reproduce a well-known result from public data gives no basis for trusting its later output. Its errors are also invisible.
 
 ## 9.4 Advice for someone starting today
 
-1. **Start from who pays, not from a backtest.** If the payer cannot be named, the backtest shows noise, or the investor's own future losses.
-2. **Reproduce a known result before trusting a new one.** This is the only test of the data and code with a known answer.
-3. **Keep a trial log from the first day.** Count every variant, keep a holdout, and use it once.
-4. **Split every strategy into static and timing parts.** Most of what looks like timing is exposure that investors can buy for less.
-5. **Model costs and taxes before optimising anything.** Location, meaning which account holds which strategy, is worth more than most signal refinements.
-6. **Prefer low-turnover, economically motivated premia, and expect painful periods.** A backtest with no painful decade is a warning sign.
-7. **Diversify across families that lose at different times before refining any one of them.**
-8. **Plan on half the backtest's Sharpe ratio, and size with a fraction of Kelly on that haircut figure.**
-9. **Write down the expected drawdowns and the stop rules before going live.** Stop for process failures and vanished payers, not for losses inside the expected range.
-10. **Automate execution, reconcile with the broker every day, and measure fills.** The strategy that runs is the one the operations implement, not the one the backtest tested.
+1. Identify the economic source of returns before backtesting. If the payer cannot be named, the backtest shows noise, or the investor's own future losses.
+2. Reproduce a known result before trusting a new one. This is the only test of the data and code with a known answer.
+3. Keep a trial log from the first day. Count every variant, keep a holdout, and use it once.
+4. Split every strategy into static and timing parts. Most of what looks like timing is exposure that investors can buy for less.
+5. Model costs and taxes before optimising anything. Location, meaning which account holds which strategy, is worth more than most signal refinements.
+6. Prefer low-turnover, economically motivated premia, and expect painful periods. A backtest with no painful decade is a warning sign.
+7. Diversify across families that lose at different times before refining any one of them.
+8. Plan on half the backtest's Sharpe ratio, and size with a fraction of Kelly on that haircut figure.
+9. Write down the expected drawdowns and the stop rules before going live. Stop for process failures and vanished payers, not for losses inside the expected range.
+10. Automate execution, reconcile with the broker every day, and measure fills. The strategy that runs is the one the operations implement, not the one the backtest tested.
 
 ## 9.5 What is known, and what is not
 
@@ -1614,7 +1612,7 @@ Some things are settled. [Fact] Equities have earned a premium over cash over lo
 - Whether volatility timing adds return or only reduces risk.
 - How much of the retail move into factor funds investors will lose to badly timed buying and selling.
 
-Some things are simply unknown. [Hypothesis] It is unknown whether cheaper research tools, including AI-assisted coding, will accelerate the decay of simple signals. It is unknown whether the removal of the pattern-day-trader rule changes retail short-horizon behaviour. It is unknown whether the growth of factor and managed-futures funds has compressed the premia they harvest.
+Some things are unknown. [Hypothesis] It is unknown whether cheaper research tools, including AI-assisted coding, will accelerate the decay of simple signals. It is unknown whether the removal of the pattern-day-trader rule changes retail short-horizon behaviour. It is unknown whether the growth of factor and managed-futures funds has compressed the premia they harvest.
 
 The view taken here is that an individual's reliable edges are cost and tax efficiency, diversification across premia with named payers, and the patience to hold those premia through drawdowns. Those drawdowns are the reason the premia persist. These edges do not come from prediction. Better prediction is also possible. But prediction is the edge with the most competition, the fastest decay and the weakest evidence. Individuals lose most often in this area.
 
@@ -1623,8 +1621,8 @@ The view taken here is that an individual's reliable edges are cost and tax effi
 > 1. What a strategy earns, why the return lasts and what the evidence can show are three separate questions. Answer all three before trading.
 > 2. Weak statistics make the economic prior decisive. The static–timing split shows whether any skill exists to test.
 > 3. For most individuals, the right structure is an index core plus sleeves of durable premia, chosen by temperament, capital and tax status.
-> 4. Build in stages with gates. Treat the ability to reproduce a published result as the first and most important gate.
-> 5. The individual's reliable edges are efficiency, diversification and patience, not prediction.
+> 4. Build in stages with gates. Treat the ability to reproduce a published result as the first validation requirement.
+> 5. An individual can improve implementation through cost efficiency, diversification and consistent adherence to the strategy.
 
 ```{=latex}
 \newpage
@@ -1634,7 +1632,7 @@ The view taken here is that an individual's reliable edges are cost and tax effi
 
 This appendix explains the concepts that the main text uses without stopping to explain them. It targets a reader who is mathematically comfortable but does not work in finance. Such a reader meets "excess return", "put–call parity" or "the deflated Sharpe ratio" somewhere in the text. The reader wants the idea, not a dictionary definition, and prefers not to leave the chapter to get it.
 
-Entries follow **dependency** order, not alphabetical order. Later entries use earlier ones. Five parts group the entries, and the parts follow dependency order too. Each entry gives the idea in words first, then the formal definition, then why it appears here, then where to go deeper. Notation follows the main text's notation table.
+Entries follow dependency order. Later entries use earlier ones. Five parts group the entries, and the parts follow dependency order too. Each entry gives the idea in words first, then the formal definition, then why it appears here, then where to go deeper. Notation follows the main text's notation table.
 
 **Index.** Where each concept first matters:
 
@@ -1662,7 +1660,7 @@ Entries follow **dependency** order, not alphabetical order. Later entries use e
 
 ## A.1 Returns: simple, excess, arithmetic and compound {#a1}
 
-**The idea.** A return is the proportional change in wealth over a period, counting dividends and coupons. The chapter uses three distinctions. First, an *excess* return subtracts what cash would have earned. Anyone can earn the cash rate without skill or risk, so the market pays a strategy only for the excess. Second, an *arithmetic* average of yearly returns overstates what wealth actually grows at. A loss reduces wealth more than an equal gain increases it. A rise of 50% followed by a fall of 50% leaves 75% of the starting wealth. Third, the gap between the two averages grows with volatility. This gap is called *volatility drag*.
+**The idea.** A return is the proportional change in wealth over a period, counting dividends and coupons. The chapter uses three distinctions. First, an *excess* return subtracts what cash would have earned. Anyone can earn the cash rate without skill or risk, so the market pays a strategy only for the excess. Second, an *arithmetic* average of yearly returns overstates what wealth grows at. A loss reduces wealth more than an equal gain increases it. A rise of 50% followed by a fall of 50% leaves 75% of the starting wealth. Third, the gap between the two averages grows with volatility. This gap is called *volatility drag*.
 
 **Formally.** The simple return is $R_t = (P_t + D_t)/P_{t-1} - 1$, for a price $P$ and cash distribution $D$. The excess return is $r_t = R_t - R_{f,t}$, for the cash rate $R_{f,t}$. The arithmetic mean is $\mu = \operatorname{E}[r]$. The compound growth rate is $g = \operatorname{E}[\ln(1 + R)]$. A second-order expansion $\ln(1+x) \approx x - \tfrac12 x^2$ gives
 
@@ -1742,13 +1740,13 @@ Correlation is $\rho = \operatorname{Cov}(X,Y)/(\sigma_X \sigma_Y)$. For a retur
 
 **Formally.** One basis point is $0.01\%$. One-way turnover $u$ is the sum of $|\Delta w_{i,t}|$ over a year. With a cost of $\kappa$ per unit traded, the annual drag is about $\kappa u$. So 200% turnover at 10 basis points costs 0.2 points a year, and at 50 basis points it costs a full point. Models often let market impact grow with the square root of the order's share of daily volume ([Tóth, Lempérière, Deremble, de Lataillade, Kockelkoren & Bouchaud, 2011](https://arxiv.org/abs/1105.1694){target="_blank"}). For individual-sized orders in liquid markets, impact is negligible and the spread dominates.
 
-**Why it appears here.** §2.4 asks which anomalies survive costs. §7.1 and §7.7 treat costs as an implementation priority. §8.4 lists cost omission as a bias.
+**Why it appears here.** §2.4 asks which anomalies remain profitable after costs. §7.1 and §7.7 treat costs as an implementation priority. §8.4 lists cost omission as a bias.
 
 **Deeper.** [Novy-Marx & Velikov (2016)](https://www.nber.org/papers/w20721){target="_blank"}. [Frazzini, Israel & Moskowitz (2018)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3229719){target="_blank"}.
 
 ---
 
-**Part II — Markets, premia and portfolios.** The economic concepts of §2 and §5.
+Part II — Markets, premia and portfolios. The economic concepts of §2 and §5.
 
 ## A.8 Beta and the capital asset pricing model {#a8}
 
@@ -1868,7 +1866,7 @@ Correlation is $\rho = \operatorname{Cov}(X,Y)/(\sigma_X \sigma_Y)$. For a retur
 
 ## A.19 The probabilistic and deflated Sharpe ratios {#a19}
 
-**The idea.** These are two corrections to the naive question "is the Sharpe ratio above zero?". The *probabilistic* Sharpe ratio asks how likely it is that the true Sharpe ratio exceeds a benchmark, given the length of the sample and the shape of the returns. So it penalises short histories, negative skew and fat tails. The *deflated* Sharpe ratio sets that benchmark at the best Sharpe ratio that luck alone would have produced across all the variants tried.
+**The idea.** These are two corrections to the unadjusted test "is the Sharpe ratio above zero?". The *probabilistic* Sharpe ratio asks how likely it is that the true Sharpe ratio exceeds a benchmark, given the length of the sample and the shape of the returns. So it penalises short histories, negative skew and fat tails. The *deflated* Sharpe ratio sets that benchmark at the best Sharpe ratio that luck alone would have produced across all the variants tried.
 
 **Formally.** Take a per-period estimate $\widehat{\mathrm{SR}}$ from $n$ observations with skewness $\gamma_3$ and kurtosis $\gamma_4$. The probabilistic Sharpe ratio against a benchmark $\mathrm{SR}^\ast$ is
 
@@ -1934,7 +1932,7 @@ The deflated Sharpe ratio evaluates it with $\mathrm{SR}^\ast$ set to the expect
 **Formally.** With strike $X$, at expiry a call pays $\max(S - X, 0)$ and a put pays $\max(X - S, 0)$. A portfolio of a call plus cash worth $X$ at expiry pays $\max(S, X)$. So does a put plus the stock. Equal payoffs imply equal prices. This gives $C + X e^{-r_f\tau_e} = P + S$, which is put–call parity. Several related terms appear in the main text:
 
 - An option's *delta* is the sensitivity of its price to the underlying's price.
-- *Delta hedging* holds an offsetting position in the underlying, adjusted as delta changes. The remaining position is a bet on volatility, not on direction.
+- *Delta hedging* holds an offsetting position in the underlying, adjusted as delta changes. The delta-hedged position retains volatility exposure while reducing first-order directional exposure.
 - A *straddle* is a call plus a put at the same strike. It pays on large moves either way. A *lookback* straddle pays the full range between the highest and lowest prices.
 - A *covered call* is a stock position with a call sold against it.
 - A *cash-secured put* is a short put backed by cash equal to the strike.

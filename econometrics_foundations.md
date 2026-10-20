@@ -8,7 +8,7 @@ lang: en
 
 # Foundations of Econometrics
 
-### Estimands, identification, and inference: what a regression can tell you, and how sure to be
+### Estimands, identification, and inference in economic and financial data
 
 ---
 
@@ -22,13 +22,13 @@ lang: en
 \begin{chapterabstract}
 ```
 
-A regression measures how two variables move together. Reading a coefficient as a causal effect requires an assumption that the data cannot test. This chapter identifies that assumption, shows how to argue for it, and shows how much confidence the result then deserves.
+A regression measures how two variables move together. Reading a coefficient as a causal effect requires an assumption that the data cannot test. This chapter explains identifying assumptions, research designs, and the uncertainty of the resulting estimates.
 
-Every empirical study answers three questions in order. The first asks what quantity is the target. The second asks whether the data can identify it. The third asks how precisely the data estimate it. Errors pass downward only. Precise estimation does not help when the data cannot identify the quantity. Most disputes concern the first two questions, but most effort goes into the third. Regression residuals are uncorrelated with the regressors by construction. No diagnostic computed from the fit can therefore detect the bias that matters most, and the case for a causal reading must come from outside the regression. A wrong identifying assumption gives a wrong answer. A wrong assumption about dependence gives a right answer with a wrong standard error. Robust and clustered standard errors fix only the second problem.
+Every empirical study answers three questions in order. The first asks what quantity is the target. The second asks whether the data can identify it. The third asks how precisely the data estimate it. Precise estimation does not help when the data cannot identify the quantity. Regression residuals are uncorrelated with the regressors by construction. Residual orthogonality therefore cannot establish a causal interpretation. That interpretation requires assumptions about the data-generating process. Invalid identifying assumptions can bias the coefficient estimate. When the estimator remains consistent, misspecifying dependence can invalidate its standard errors. Robust and clustered standard errors address the latter problem under their own sampling assumptions.
 
-Precision depends on the number of independent observations, not the number of rows. A persistent series of 1,000 observations can carry the information of about 53 independent ones. Forty years of overlapping 12-month returns carry about 40. With 50 clusters of 100 and an intra-cluster correlation of 0.05, the naive standard error is 2.4 times too small. An underpowered study misleads, because the only estimates that reach significance are overestimates. Controls can add bias as easily as remove it. Conditioning on a mediator removes part of the effect, and conditioning on a collider can reverse its sign. Survivorship and look-ahead filters act as colliders, and financial data contain many of them. Regressing one random walk on an unrelated one usually yields a "significant" fit, and more data makes the problem worse. Granger causality measures predictive timing, not causation.
+Precision depends on the number of independent observations, not the number of rows. A persistent series of 1,000 observations can carry the information of about 53 independent ones. Forty years of overlapping 12-month returns carry about 40. With 50 clusters of 100 and an intra-cluster correlation of 0.05, the independence-based standard error is 2.4 times too small. In an underpowered study, conditioning on significance tends to select overestimates of effect magnitude. Controls can introduce bias as well as reduce it. Conditioning on a mediator removes part of the effect, and conditioning on a collider can reverse its sign. Some forms of survivorship and look-ahead selection condition on colliders. Regressing one random walk on an unrelated one usually yields a "significant" fit, and more data makes the problem worse. Granger causality measures whether past values improve prediction. It does not establish a causal effect.
 
-Machine learning predicts well, but it is not a research design. Its feature importances describe the model and not the world. Standard cross-validation leaks information on financial data. The chapter concludes that most failures come from data handling: joins, units, timing, corporate actions and delistings. Published return predictors lose about a quarter of their effect out of sample and more than half after publication. The recommended defences are procedural. State the target before estimating, count independent observations, log every specification tried, and report the range of estimates across all reasonable choices.
+Machine learning can improve predictions, but causal interpretation still requires an identifying design. Feature importances describe the fitted model. Random cross-validation can leak information when financial observations overlap or depend on one another. Data handling also introduces errors through joins, units, timing, corporate actions and delistings. Published return predictors lose about a quarter of their effect out of sample and more than half after publication. The recommendations concern research procedure. State the target before estimating, count independent observations, log every specification tried, and report the range of estimates across all reasonable choices.
 
 ```{=latex}
 \end{chapterabstract}
@@ -47,7 +47,7 @@ Machine learning predicts well, but it is not a research design. Its feature imp
 
 **How to read it.** The chapter has six parts.
 
-- **Part I (§1–§3): what econometrics is for.** §1 states the idea that organises everything else, and no reader should skip it. §2 is the minimum probability needed. Readers who know the material can skim it, but should read §2.2 and §2.5. §3 builds regression from the conditional expectation function, and its §3.4 and §3.5 are the two results the rest of the chapter relies on most.
+- Part I (§1–§3): what econometrics is for. §1 states the idea that organises everything else, and no reader should skip it. §2 is the minimum probability needed. Readers who know the material can skim it, but should read §2.2 and §2.5. §3 builds regression from the conditional expectation function, and its §3.4 and §3.5 are the two results the rest of the chapter relies on most.
 - **Part II (§4–§5): estimation and inference.** §4 covers standard errors, tests, and the ways they mislead. For someone who already runs regressions, it is the most practically important section. §5 shows that OLS, instrumental variables, GMM, and maximum likelihood are one estimator with different inputs.
 - **Part III (§6–§7): identification.** §6 explains endogeneity, the reason a regression coefficient differs from a causal effect. §7 surveys the research designs that address it: experiments, instruments, panels, difference-in-differences, regression discontinuity, synthetic control, and structural models.
 - **Part IV (§8): time series.** §8 covers what changes when observations have a time order, from autoregressions to unit roots, cointegration, VARs, volatility models, breaks, and forecast evaluation.
@@ -56,7 +56,7 @@ Machine learning predicts well, but it is not a research design. Its feature imp
 
 Readers short of time should read four parts. **§1.5–§1.6** cover the master form and the sandwich. **§3.4–§3.5** explain what "controlling for" does and what leaving something out costs. **§4.4** shows why 5,000 observations can carry the information of 840. **§6.5** covers the controls that create bias instead of removing it. Readers who work on return prediction should add §2.5, §8.3, §9.2, and §10.6.
 
-**Objectives.** After this chapter, you should be able to:
+**Objectives.** After this chapter, the reader should be able to:
 
 - ask three questions of any empirical claim and answer them in order: what the estimand is, whether it is identified, and how precisely the data estimate it.
 - write an estimator as a moment condition, and derive its standard error from the sandwich formula.
@@ -73,7 +73,7 @@ Readers short of time should read four parts. **§1.5–§1.6** cover the master
 
 - **[Fact]** — a mathematical result, or an empirical finding that others have replicated or independently reanalysed, with broad agreement among those who have examined it.
 - **[Contested]** — documented, but with live disagreement about magnitude, robustness, or cause.
-- **[Hypothesis]** — a proposed mechanism, not decisively tested.
+- **[Hypothesis]** — a proposed mechanism that still needs decisive testing.
 - **[Practice]** — practitioner or professional convention. The evidence may be informal or absent. A [Practice] tag does not mean the claim has been debunked.
 
 A tag governs the sentence or clause it opens. Untagged sentences are definitions, derivations, or arithmetic, true by construction rather than by evidence. A fifth label, **[Simulated]**, marks results from simulations run for this chapter. It records provenance and not epistemic status. The generating code is in [`figures/em_*.py`](https://github.com/rmahfoud/quant-research/tree/master/figures){target="_blank"}, committed alongside this chapter. Each script prints the numbers quoted in the text. Readers can change the parameters and rerun the scripts.
@@ -122,7 +122,7 @@ A tag governs the sentence or clause it opens. Untagged sentences are definition
 | $\operatorname{Avar}$; $\operatorname{se}(\cdot)$ | Asymptotic variance; standard error | §1.6, §4.1 |
 | $\mathrm{SR}$ | Sharpe ratio | §2.6 |
 
-Keep two error terms strictly apart. The distinction between them carries much of §1 and §3. The projection error $e_i$ is the part of $Y_i$ that remains after the best linear prediction from $X_i$. It is uncorrelated with $X_i$ *by construction* (§3.2). Whether the structural error $u_i$ is uncorrelated with $X_i$ is an *assumption*. The CEF error $\epsilon_i$ has a stronger property than $e_i$. It is mean-independent of $X_i$ and not merely uncorrelated with it, per the hierarchy of §2.2.
+Keep two error terms strictly apart. The distinction between them carries much of §1 and §3. The projection error $e_i$ is the part of $Y_i$ that remains after the best linear prediction from $X_i$. It is uncorrelated with $X_i$ *by construction* (§3.2). Whether the structural error $u_i$ is uncorrelated with $X_i$ is an *assumption*. The CEF error $\epsilon_i$ has a stronger property than $e_i$. It is mean-independent of $X_i$ and not uncorrelated with it, per the hierarchy of §2.2.
 
 Three notational conventions need explanation. In §8.5 only, bold lowercase letters are vectors of several time series at one date, and plain capitals are coefficient matrices. This is standard for vector autoregressions. §8.6 writes the GARCH parameters as $\omega, a, b$ instead of the literature's $\omega, \alpha, \beta$. This keeps the regression meanings of $\alpha$ and $\beta$. The chapter writes significance levels as percentages, with no symbol.
 
@@ -132,10 +132,10 @@ Three notational conventions need explanation. In §8.5 only, bold lowercase let
 
 - [Abstract](#abstract)
 
-**Part I — What econometrics is for**
+Part I — What econometrics is for
 
 1. [What econometrics is](#1-what-econometrics-is)
-2. [The probability you actually need](#2-probability)
+2. [Probability foundations](#2-probability)
 3. [Regression from first principles](#3-regression)
 
 **Part II — Estimation and inference**
@@ -177,41 +177,33 @@ Three notational conventions need explanation. In §8.5 only, bold lowercase let
 
 # 1. What econometrics is {#1-what-econometrics-is}
 
-## 1.1 The wrong intuition
+## 1.1 Regression, causal interpretation, and precision
 
-Most readers arrive with a view like this one:
+Econometrics studies economic relationships through statistical models and research designs. A regression coefficient describes an association. Interpreting it as a causal effect requires assumptions about how the data arose.
 
-> *Econometrics is statistics applied to economic data. You regress an outcome on the
-> variables you think matter, check which coefficients are significant, and read each
-> significant coefficient as the effect of its variable.*
+**Association and causal effects.** A coefficient summarises how the average outcome differs between units whose regressor differs, after a linear adjustment for the other regressors. It becomes an *effect* only under an assumption about *why* the regressor differs across units. An effect is what would happen if someone changed the regressor. Consider firms that buy back their own shares. A regression of subsequent returns on a buyback indicator compares firms that chose to repurchase with firms that did not. Managers tend to repurchase when they believe their stock is cheap. The coefficient therefore mixes any effect of the buyback itself with the private information that prompted it. The two components imply different causal interpretations of the coefficient. Part III separates them.
 
-Each clause is defensible on its own. The sentence as a whole is wrong in three ways. Each way corresponds to a part of this chapter.
+**Statistical and economic significance.** A $t$-statistic is an estimate divided by its standard error. The analyst computes the standard error under an assumed model of how the sample could have come out differently. Misspecifying that model can multiply the $t$-statistic by a substantial factor (§4). The model goes wrong in common ways. Analysts ignore that observations share shocks, ignore that returns overlap, or ignore that they tried twenty specifications before this one. Also, a precise estimate can be of an economically trivial effect, and an important effect can have an imprecise estimate.
 
-**A regression coefficient is not an effect.** A coefficient summarises how the average outcome differs between units whose regressor differs, after a linear adjustment for the other regressors. It becomes an *effect* only under an assumption about *why* the regressor differs across units. An effect is what would happen if someone changed the regressor. Consider firms that buy back their own shares. A regression of subsequent returns on a buyback indicator compares firms that chose to repurchase with firms that did not. Managers tend to repurchase when they believe their stock is cheap. The coefficient therefore mixes any effect of the buyback itself with the private information that prompted it. Both components are economically interesting, and they call for opposite conclusions. Part III separates them.
+Interpreting a regression requires an argument connecting the computed coefficient to the question the analyst asks. That argument concerns the process that *generated* the data, not the data themselves. So two competent econometricians can run the same regression on the same data and disagree completely about what it means. They agree about the arithmetic and disagree about the data-generating process.
 
-**Significance is neither truth nor importance.** A $t$-statistic is an estimate divided by its standard error. The analyst computes the standard error under an assumed model of how the sample could have come out differently. If that model is wrong, the $t$-statistic is off by *multiples*, not by decimals (§4). The model goes wrong in common ways. Analysts ignore that observations share shocks, ignore that returns overlap, or ignore that they tried twenty specifications before this one. Also, a precise estimate can be of an economically trivial effect, and an important effect can have an imprecise estimate.
+An experimental comparison illustrates the importance of research design. In the 1970s the National Supported Work Demonstration randomly assigned disadvantaged workers to a job-training programme. Random assignment provided a benchmark estimate of the programme's effect on earnings. [LaLonde (1986)](https://ideas.repec.org/a/aea/aecrev/v76y1986i4p604-20.html){target="_blank"} set aside the experimental control group and substituted comparison samples drawn from standard household surveys. LaLonde then applied the non-experimental estimators that economists used at the time to evaluate training programmes. [Fact] The resulting estimates varied widely around the experimental benchmark. Many were far off. Some had the wrong sign. The specification tests of the day did not reliably separate the good estimates from the bad ones. That paper is a large part of why the field now discusses research design before it discusses estimators (§13).
 
-**The hard part is the argument, not the fitting.** A regression takes microseconds to compute. The intellectual content of econometrics is the argument that connects the computed number to the question the analyst asks. That argument concerns the process that *generated* the data, not the data themselves. So two competent econometricians can run the same regression on the same data and disagree completely about what it means. They agree about the arithmetic and disagree about the data-generating process.
-
-The field's own evidence against the naive view came from a clean test. In the 1970s the National Supported Work Demonstration randomly assigned disadvantaged workers to a job-training programme. The experiment therefore revealed the programme's true effect on earnings. [LaLonde (1986)](https://ideas.repec.org/a/aea/aecrev/v76y1986i4p604-20.html){target="_blank"} set aside the experimental control group and substituted comparison samples drawn from standard household surveys. LaLonde then applied the non-experimental estimators that economists used at the time to evaluate training programmes. [Fact] The resulting estimates varied widely around the experimental benchmark. Many were far off. Some had the wrong sign. The specification tests of the day did not reliably separate the good estimates from the bad ones. That paper is a large part of why the field now discusses research design before it discusses estimators (§13).
-
-A better definition:
-
-> **Econometrics is the discipline of stating, and defending, the conditions under which a number computed from data answers a question about the world. The computation is easy, and it is almost always a valid answer to *some* question. The hard step is making it an answer to the question actually asked.**
+Econometric analysis must state the conditions under which a statistic estimates the quantity of interest. These conditions determine how the result can inform an economic question.
 
 ## 1.2 The problem: data that nobody randomised
 
 Almost all economic and financial data are **observational**. They record the outcomes of decisions made by people and firms pursuing their own goals. A physicist who wants to know how a spring responds to force can apply the force. An economist who wants to know how earnings respond to schooling cannot assign schooling. A financial economist who wants to know how prices respond to index inclusion cannot assign stocks to indices.
 
-This fact makes econometrics a discipline and not a branch of statistics. **Agents who optimise generated the variation in the data, using information the econometrician does not see.** People choose schooling partly on ability, which also affects earnings. Firms choose leverage partly on the stability of their cash flows, which also affects their risk. Investors buy funds after good performance, and the resulting inflows affect subsequent performance. Central banks raise rates when they expect inflation, so a naive regression can make rate rises appear to cause the inflation they were responding to.
+Agents who optimise generated the variation in the data, using information the econometrician does not see. People choose schooling partly on ability, which also affects earnings. Firms choose leverage partly on the stability of their cash flows, which also affects their risk. Investors buy funds after good performance, and the resulting inflows affect subsequent performance. Central banks raise rates when they expect inflation, so a regression without controls for expected inflation can make rate rises appear to cause the inflation they were responding to.
 
 In 1944 Trygve Haavelmo gave the field its framework. He treated observed economic data as a single draw from a joint probability distribution. A system of behavioural relationships generates that distribution. Examples are demand curves, decision rules, and pricing equations. The analyst wants to learn the relationships but can see only the distribution. **Identification** is the question of whether the relationships can be recovered from the distribution. The analyst must answer it before any estimation starts.
 
 Three consequences recur throughout the chapter:
 
 1. **Correlation mixes effects with selection.** When a regressor is a choice, it is correlated with the reasons for the choice, and those reasons usually affect the outcome too (§6).
-2. **Jointly determined variables cannot be regressed on each other and interpreted.** Supply and demand set price and quantity together, so a scatter of price against quantity shows neither the supply curve nor the demand curve ([Working, 1927](https://doi.org/10.2307/1883501){target="_blank"}). The same holds for returns and order flow, volume and volatility, and fund flows and fund performance (§6.4).
-3. **Relationships estimated under one regime can break when the regime changes.** Agents re-optimise when policy or market structure changes, so a relationship that was stable in the past need not survive an intervention ([Lucas, 1976](<https://doi.org/10.1016/s0167-2231(76)80003-6>){target="_blank"}). This is why models can work in backtests and fail in deployment (§7.8, §8.7).
+2. Jointly determined variables cannot be regressed on each other and interpreted. Supply and demand set price and quantity together, so a scatter of price against quantity shows neither the supply curve nor the demand curve ([Working, 1927](https://doi.org/10.2307/1883501){target="_blank"}). The same holds for returns and order flow, volume and volatility, and fund flows and fund performance (§6.4).
+3. Relationships estimated under one regime can break when the regime changes. Agents re-optimise when policy or market structure changes, so a relationship that was stable in the past need not remain stable after an intervention ([Lucas, 1976](<https://doi.org/10.1016/s0167-2231(76)80003-6>){target="_blank"}). This is why models can work in backtests and fail in deployment (§7.8, §8.7).
 
 Much of finance appears to escape these problems. A trader who wants tomorrow's expected return asks a *prediction* question, not a causal one, and prediction does not need identification (§1.4). Two facts keep finance within the scope of the problem. First, a great deal of finance *is* causal. Examples are whether index inclusion moves prices, whether buybacks create value, and whether a regulation changes liquidity. Second, prediction has its own version of the problem. A predictive relationship is useful only if it holds in data the model has not seen. Re-optimisation and selection, described above, make such relationships unstable. The inference problems of §4 apply everywhere in full. They include dependent data, overlapping horizons, and many tested hypotheses.
 
@@ -219,13 +211,13 @@ Much of finance appears to escape these problems. A trader who wants tomorrow's 
 
 Every empirical claim answers three questions. This holds whether the claim is a published paper, a backtest, or a regression in a notebook. The analyst must answer the questions in order.
 
-**1. The estimand.** The first question is what the estimand is. The estimand is the precise population quantity the analyst wants to learn. "The effect of index inclusion on prices" is not an estimand. This is an estimand: the average change in a stock's price over the month after it joins the S&P 500. The comparison is to what its price would have been without the addition. The average runs over stocks of the kind that get added. A thought experiment defines the estimand, not the data. The data never say which question to ask.
+**1. The estimand.** The first question is what the estimand is. The estimand is the precise population quantity the analyst wants to learn. "The effect of index inclusion on prices" is not an estimand. This is an estimand: the average change in a stock's price over the month after it joins the S&P 500. The comparison is to what its price would have been without the addition. The average runs over stocks of the kind that get added. The analyst defines the estimand through the intervention and comparison of interest.
 
 **2. Identification.** The second question is whether one could recover the estimand from the population distribution of the observable variables, that is, from an infinite amount of data. Identification is a property of the assumptions and the data-generating process, not of the sample. If the data cannot identify the estimand, more data only give a more precise estimate of the wrong quantity. The economics enters here. Every identifying assumption is a claim about behaviour. One example is "the lottery number affected earnings only through military service." Another is "firms just above and just below the index cutoff are otherwise comparable."
 
 **3. Precision.** The third question is how much the estimate would vary across the other samples that the data-generating process could have produced, given identification and an estimator. This question is the subject of **inference**, and its central quantity is the standard error (§4).
 
-The order matters because errors propagate downwards and never upwards. A perfect standard error around an unidentified parameter is worthless. An elegant estimator cannot fix a badly chosen estimand. Practice nonetheless often inverts the order. Analysts choose the estimator first, because the software offers it. They compute standard errors second. They state the identifying assumption last or not at all. The diagram shows the correct order, with the typical failure at each step.
+Precision cannot resolve a failure of identification, and the estimator cannot determine which population quantity answers the research question. Practice nonetheless often inverts the order. Analysts choose the estimator first, because the software offers it. They compute standard errors second. They state the identifying assumption last or not at all. The diagram shows the correct order, with the typical failure at each step.
 
 ```mermaid
 flowchart TD
@@ -249,7 +241,7 @@ flowchart TD
 
 ## 1.4 Four kinds of question
 
-The question "what does the data say about $X$ and $Y$?" can mean four different questions. The four need different assumptions and different evaluation. Confusing them is one of the most common errors in empirical work. The table sets them side by side.
+The question "what does the data say about $X$ and $Y$?" can mean four different questions. The four need different assumptions and different evaluation. Confusing them changes the interpretation of an empirical estimate. The table sets them side by side.
 
 | Question | Estimand | What must be true | How it is checked | Typical tools |
 |---|---|---|---|---|
@@ -260,11 +252,11 @@ The question "what does the data say about $X$ and $Y$?" can mean four different
 
 $\mathcal{F}_t$ in the table is the information available at time $t$.
 
-An analyst can read the same regression as any of the four. The analyst's assumptions determine the reading, not the output. A regression of next month's return on this month's book-to-market ratio is a valid *description*, and possibly a useful *prediction*. It does not estimate what would happen to a firm's return if someone changed its book value. Nothing in the output warns against that reading. §10.1 returns to this point as the distinction between problems about $\hat Y$ and problems about $\hat\beta$.
+An analyst can read the same regression as any of the four. The interpretation depends on the analyst's assumptions about the data-generating process. A regression of next month's return on this month's book-to-market ratio is a valid *description*, and possibly a useful *prediction*. It does not estimate what would happen to a firm's return if someone changed its book value. Nothing in the output warns against that reading. §10.1 returns to this point as the distinction between problems about $\hat Y$ and problems about $\hat\beta$.
 
 Most machine learning in finance is prediction, and most empirical corporate finance is causal. Asset-pricing tests are closer to structural questions, because the moment conditions come from an economic model of prices. Knowing which kind of question a project asks shows which of the later sections apply to it.
 
-## 1.5 The master form: one equation behind every estimator
+## 1.5 Moment conditions and estimation {#the-master-form-one-equation-behind-every-estimator}
 
 This subsection states the idea that organises the rest of the chapter. Almost every estimator in econometrics rests on a **moment condition**. A moment condition is a function of the data and the parameters whose population expectation is zero at the true parameter value:
 
@@ -297,11 +289,11 @@ $\bar Y_i$ are unit $i$'s averages over time (§7.4).
 
 Writing estimators this way yields three facts. The chapter uses each of them repeatedly.
 
-**Identification is uniqueness of the solution.** A parameter is identified when the population moment condition holds at $\theta_0$ and nowhere else. For linear moment conditions this reduces to a rank condition. Instrumental variables, for example, needs $\mathbb{E}[Z_iX_i']$ to have full column rank. This is the formal version of "the instruments must actually move the regressors" (§7.3).
+**Identification is uniqueness of the solution.** A parameter is identified when the population moment condition holds at $\theta_0$ and nowhere else. For linear moment conditions this reduces to a rank condition. Instrumental variables, for example, needs $\mathbb{E}[Z_iX_i']$ to have full column rank. This is the formal version of "the instruments must move the regressors" (§7.3).
 
-**The substantive assumption is always an orthogonality condition.** Some observed variable is uncorrelated with some unobserved one. In the just-identified case, *the data cannot check this assumption*. A just-identified model has exactly as many equations as unknowns. The estimator forces the sample analogue to hold exactly. OLS residuals are orthogonal to the regressors by construction, so no plot of residuals against $X$ can reveal that $X$ is correlated with the structural error. [Fact] The residuals of a regression show no sign of the endogeneity that contaminates it. Over-identified models permit a partial check. The check tests only whether the instruments agree with each other (§5.3).
+The substantive assumption is always an orthogonality condition. Some observed variable is uncorrelated with some unobserved one. In the just-identified case, *the data cannot check this assumption*. A just-identified model has exactly as many equations as unknowns. The estimator forces the sample analogue to hold exactly. OLS residuals are orthogonal to the regressors by construction, so no plot of residuals against $X$ can reveal that $X$ is correlated with the structural error. [Fact] The residuals of a regression show no sign of the endogeneity that contaminates it. Over-identified models permit a partial check. The check tests only whether the instruments agree with each other (§5.3).
 
-**A new method changes only what must be orthogonal to the error.** Adding controls requires orthogonality conditional on the controls. Fixed effects require orthogonality with within-unit variation only. Instrumental variables require orthogonality with the instrument instead of the regressor. Regression discontinuity requires it only in a small window around a cutoff. The first question to ask of a new design is therefore *which orthogonality condition it requires, and what that requirement costs*.
+A new method changes only what must be orthogonal to the error. Adding controls requires orthogonality conditional on the controls. Fixed effects require orthogonality with within-unit variation only. Instrumental variables require orthogonality with the instrument instead of the regressor. Regression discontinuity requires it only in a small window around a cutoff. The first question to ask of a new design is therefore *which orthogonality condition it requires, and what that requirement costs*.
 
 ## 1.6 The sandwich: one formula behind every standard error
 
@@ -334,7 +326,7 @@ Dividing by $n$ gives the approximate variance of $\hat\theta$ itself. The squar
 The two ingredients do different jobs, so keep them apart.
 
 - **The model sets the bread, $Q$.** The bread measures how sharply the moment condition responds when the parameter moves. For OLS, $\psi_i = X_i(Y_i - X_i'\beta)$, so $Q = -\mathbb{E}[X_iX_i'] = -Q_{XX}$. More variation in the regressors gives a larger bread and a smaller variance. So an experiment with a wide spread of treatment doses is more informative than one with a narrow spread.
-- **The dependence in the data sets the meat, $\Omega$.** The meat is the variance of a sum. If the moment contributions are independent across observations, it is the sum of their variances. If they are correlated, the covariances enter too. With many positively correlated pairs, the covariances dominate.
+- The dependence in the data sets the meat, $\Omega$. The meat is the variance of a sum. If the moment contributions are independent across observations, it is the sum of their variances. If they are correlated, the covariances enter too. With many positively correlated pairs, the covariances dominate.
 
 Every standard-error "correction" in applied work is a different estimate of the meat. Each makes a different assumption about which observations are independent of which. The table lists the common estimates.
 
@@ -350,15 +342,15 @@ Every standard-error "correction" in applied work is a different estimate of the
 
 All of them use the same bread. §4 derives the entries and says when each is right. In a few cases the equivalence between rows is exact (§12.2).
 
-The table implies the most important practical fact about inference. This fact is the second organising idea of the chapter:
+The table shows how the sampling assumptions determine inference. This fact is the second organising idea of the chapter:
 
-> **The number of independent pieces of information in the meat sets the precision of an estimate, not the number of rows in the data.**
+> The number of independent pieces of information in the meat sets the precision of an estimate, not the number of rows in the data.
 
 Two examples show this. First, take 5,000 observations in 50 groups of 100. The regressor takes one value per group, and groups share 5% of the error variance internally. [Simulated] The effective sample size is about 840. Classical standard errors reject a true null hypothesis 42% of the time at a nominal 5% (§4.4). Second, take 40 years of monthly data on 12-month returns. The data have 480 rows. For estimating an average 12-month return, they carry the information of roughly 40 non-overlapping observations (§4.5).
 
 **The two failures, stated once.** Every estimate can go wrong in two ways, and the two come from different sources:
 
-> **Bias comes from a false orthogonality condition. False precision comes from a wrong meat.**
+> Bias comes from a false orthogonality condition. False precision comes from a wrong meat.
 
 Almost every method in the rest of this chapter does one of three things. It makes an orthogonality condition more credible (Part III). It estimates the meat correctly (§4, §8, §9). Or it trades a little bias for a large reduction in variance (§5.6, §10). Placing a new technique in one of these three groups says most of what matters about it.
 
@@ -391,7 +383,7 @@ Several distinctions come up often enough to fix at the start. The table lists t
 \newpage
 ```
 
-# 2. The probability you actually need {#2-probability}
+# 2. Probability foundations {#2-probability}
 
 This section covers the minimum probability theory that the rest of the chapter uses. A reader who has seen the definitions before can read it quickly. Two subsections go beyond standard textbook material, and no reader should skip them. §2.2 covers three strengths of "unrelated." §2.5 covers how dependence reduces the effective number of observations.
 
@@ -454,7 +446,7 @@ Unbiasedness and consistency are logically independent. Using only the first obs
 
 Econometrics relies on consistency more than on unbiasedness, because almost no estimator used in practice is unbiased. Instrumental variables, maximum likelihood, and every nonlinear estimator are biased in finite samples. In practice the analyst asks two things. The first is whether the estimator converges to the right quantity. The second is whether the sample is large enough that the remaining bias is small relative to the standard error.
 
-The MSE decomposition also previews a topic of §5.6 and §10. **An estimator with some bias can have a lower mean squared error than an unbiased one**, if the bias comes with a large enough reduction in variance. Shrinkage estimators use this deliberately.
+The MSE decomposition also previews a topic of §5.6 and §10. An estimator with some bias can have a lower mean squared error than an unbiased one, if the bias comes with a large enough reduction in variance. Shrinkage estimators use this deliberately.
 
 ## 2.4 The two limit theorems, and what they require
 
@@ -471,7 +463,7 @@ It needs a finite variance and, again, independence or fading dependence. Under 
 The theorems have three consequences for practice:
 
 1. **The $\sqrt n$ rule.** Standard errors fall in proportion to $1/\sqrt n$, so halving a standard error takes four times the data. Equivalently, detecting an effect half as large requires a sample four times as big. Precision is expensive, and its cost rises quickly.
-2. **The approximation applies to the average, not to the data.** The CLT makes no claim about whether individual observations are normal. It justifies $t$-tests on regression coefficients, which are weighted averages, with non-normal data. It does not justify treating tail probabilities of the data themselves as normal.
+2. The approximation concerns the sampling distribution of the average. The CLT makes no claim about whether individual observations are normal. It justifies $t$-tests on regression coefficients, which are weighted averages, with non-normal data. It does not justify treating tail probabilities of the data themselves as normal.
 3. **Heavy tails slow the approximation down.** When the variance exists but higher moments are large or infinite, the CLT still holds eventually, but the sample size it needs can be very large. [Fact] Daily equity returns have tails heavy enough that the fourth moment may not exist ([Cont, 2001](https://doi.org/10.1080/713665670){target="_blank"}). Estimators of their means and variances work tolerably well. Any statistic that depends on fourth moments is far less precise than its standard formula implies. Examples are sample kurtosis, the standard error of a variance estimate, and the non-normal standard error of a Sharpe ratio.
 
 ## 2.5 Effective sample size: dependence reduces the number of observations
@@ -505,7 +497,7 @@ The table shows how quickly persistence reduces the effective number of observat
 
 The same arithmetic holds across clusters. Suppose $n$ observations fall into groups of size $\bar n_g$, and every pair within a group has correlation $\rho$. The effective sample size for a mean is then $n / (1 + (\bar n_g - 1)\rho)$. For a regression coefficient the formula also includes the within-group correlation of the regressor. This gives the Moulton factor of §4.4.
 
-**Overlapping observations** are the most common case in finance. A series of overlapping $h$-period returns built from $T$ one-period returns carries roughly the information of $T/h$ non-overlapping ones, for the purpose of estimating a mean. Forty years of monthly data on 12-month returns have 480 rows and about 40 independent observations.
+**Overlapping observations** arise when financial returns use overlapping holding periods. A series of overlapping $h$-period returns built from $T$ one-period returns carries roughly the information of $T/h$ non-overlapping ones, for the purpose of estimating a mean. Forty years of monthly data on 12-month returns have 480 rows and about 40 independent observations.
 
 **Merton's asymmetry.** The precision of an estimated *mean* return depends on the calendar span of the data, not on how finely the data are sampled. The mean return over forty years is the total log price change divided by forty. Sampling daily instead of monthly does not change the endpoints. With an annual volatility of 16%, the standard error of a mean annual return estimated from 40 years is $16\%/\sqrt{40} = 2.5\%$. A 6% equity premium is therefore known only to within about $\pm 5$ percentage points at 95% confidence. *Variances* behave the opposite way. Summing squared high-frequency returns estimates the variance more and more precisely as the sampling interval shrinks ([Merton, 1980](https://www.nber.org/papers/w0444){target="_blank"}). This asymmetry explains a great deal of empirical finance. It explains three facts. Risk models work far better than return forecasts. The covariance matrix is estimable, but the mean vector is not. The evidence for any return anomaly is always weaker than its $t$-statistic implies.
 
@@ -537,7 +529,7 @@ A second example is the one that quants use most often. For independent, normall
 
 Asymptotic approximations describe what happens as some quantity goes to infinity. The approximation fails when the quantity that governs it is not the quantity the analyst assumes is large. The table lists the common cases.
 
-| Situation | What is really small | Symptom | Where |
+| Situation | What is small | Symptom | Where |
 |---|---|---|---|
 | Few clusters, or few *treated* clusters | The number of clusters, not observations | Tests reject true nulls far too often | §4.4 |
 | Weak instruments | The first-stage signal | IV biased toward OLS, oversized $t$-tests | §7.3 |
@@ -550,7 +542,7 @@ Asymptotic approximations describe what happens as some quantity goes to infinit
 
 > ### §2 Key takeaways
 >
-> 1. A standard error has no meaning until the analyst states what is being redrawn. In finance, the sample is usually the history, not the cross-section.
+> 1. A standard error has no meaning until the analyst states what is being redrawn. For these financial estimates, the time span limits the number of independent observations even when the cross-section is large.
 > 2. "Uncorrelated," "mean-independent," and "independent" are different assumptions. Returns are close to uncorrelated and far from independent, and tests that confuse the two are mis-sized.
 > 3. Consistency matters more than unbiasedness in practice, because almost no estimator in use is unbiased. A little bias can buy a large reduction in variance.
 > 4. Precision grows like $\sqrt n$: four times the data halves the standard error.
@@ -575,7 +567,7 @@ $$
 Y_i = m(X_i) + \epsilon_i, \qquad \epsilon_i = Y_i - \mathbb{E}[Y_i \mid X_i].
 $$
 
-By the law of iterated expectations, $\mathbb{E}[\epsilon_i \mid X_i] = 0$ automatically. **This is a definition, not an assumption.** Every outcome splits into its conditional mean and a mean-independent remainder, whatever the data are and whatever caused them. So a statement such as "the error has mean zero given $X$" has no content until the analyst gives the error a meaning *beyond* "whatever is left over." §3.2 separates out that meaning.
+By the law of iterated expectations, $\mathbb{E}[\epsilon_i \mid X_i] = 0$ automatically. This property follows from the definition. Every outcome splits into its conditional mean and a mean-independent remainder, whatever the data are and whatever caused them. So a statement such as "the error has mean zero given $X$" has no content until the analyst gives the error a meaning *beyond* "whatever is left over." §3.2 separates out that meaning.
 
 By §2.2, the CEF is the best predictor of $Y$ given $X$. The average log wage at each level of schooling is a CEF, and so is the average next-month return at each level of the dividend yield. A CEF describes the data. On its own, it does not show what would happen to a person's wage after more schooling, or to a market's return if its dividend yield changed.
 
@@ -615,7 +607,7 @@ $$
 = \beta_s + \underbrace{\mathbb{E}[X_iX_i']^{-1}\,\mathbb{E}[X_iu_i]}_{\text{endogeneity bias}} .
 $$
 
-This line states the whole problem of Part III. **The regression estimates $\beta$, while the question usually concerns $\beta_s$. The two differ by the projection of the structural error on the regressors.** That term is zero exactly when the regressors are uncorrelated with everything else that moves the outcome. No amount of data shrinks it, because it is a difference between two population quantities. The projection error $e_i$ is uncorrelated with $X_i$ by definition. The structural error $u_i$ is uncorrelated with $X_i$ only if the data-generating process makes it so.
+This line states the whole problem of Part III. The regression estimates $\beta$, while the question usually concerns $\beta_s$. The two differ by the projection of the structural error on the regressors. That term is zero exactly when the regressors are uncorrelated with everything else that moves the outcome. No amount of data shrinks it, because it is a difference between two population quantities. The projection error $e_i$ is uncorrelated with $X_i$ by definition. The structural error $u_i$ is uncorrelated with $X_i$ only if the data-generating process makes it so.
 
 ## 3.3 OLS: the sample moment condition, and its geometry
 
@@ -667,7 +659,7 @@ $$
 \hat\beta - \hat\beta_{(-i)} = (\mathbf{X}'\mathbf{X})^{-1}X_i\,\frac{\hat e_i}{1 - \mathbf{P}_{ii}},
 $$
 
-An observation is therefore influential when it has both high leverage and a large residual. Financial data contain many such points. Examples are crash months, microcap stocks, and firms with extreme accounting ratios. [Practice] **Recommendation: before trusting a coefficient, drop the most influential 1% of observations and compute how much the coefficient moves.** If the coefficient moves "most of the way to zero," the finding comes from those observations and not from the sample as a whole.
+An observation is therefore influential when it has both high leverage and a large residual. Financial data contain many such points. Examples are crash months, microcap stocks, and firms with extreme accounting ratios. [Practice] Recommendation: before trusting a coefficient, drop the most influential 1% of observations and compute how much the coefficient moves. If the coefficient moves "most of the way to zero," the finding comes from those observations and not from the sample as a whole.
 
 ## 3.4 Frisch–Waugh–Lovell: what "controlling for" means
 
@@ -681,7 +673,7 @@ Split the regressors into two groups, $\mathbf{Y} = \mathbf{X}_1\beta_1 + \mathb
 
 Residualising $\mathbf{Y}$ on $\mathbf{X}_2$ as well gives the same coefficient. The theorem follows from the geometry of §3.3. The component of $\mathbf{X}_1$ that lies inside the space of $\mathbf{X}_2$ is already captured by $\mathbf{X}_2$'s coefficients, so only the orthogonal component can identify $\beta_1$.
 
-The interpretation is the most useful single idea in applied regression:
+The interpretation explains the effect of controls in a regression:
 
 > **"Controlling for $X_2$" means using only the variation in $X_1$ that $X_2$ cannot
 > predict.** That residual variation is the only input to the coefficient estimate.
@@ -690,11 +682,11 @@ Four consequences follow. Each returns later in the chapter.
 
 **1. Controls reduce the identifying variation.** The precision of $\hat\beta_1$ depends on how much residual variation remains. Let $R^2_{1\cdot2}$ be the $R^2$ from regressing $X_1$ on the controls. Relative to a regression with no controls, the **variance inflation factor** $1/(1 - R^2_{1\cdot 2})$ inflates the variance of $\hat\beta_1$. With $R^2_{1\cdot2} = 0.9$, the standard error is $\sqrt{10} = 3.2$ times larger. This is equivalent to a sample ten times smaller. "Multicollinearity" violates no assumption. It is a shortage of independent variation. For this reason Goldberger (1991) suggested renaming it "micronumerosity."
 
-**2. The estimate is local to the residual variation.** Consider a regression of stock returns on analyst coverage that controls for firm size. Size explains most of the cross-sectional variation in coverage, so the data identify the coefficient from firms with *unusually* high or low coverage for their size. Those firms are unusual in other ways too, such as recent listings, controversy, or index membership. The estimate describes them, and extrapolating it to a typical firm is an additional assumption.
+2. The estimate is local to the residual variation. Consider a regression of stock returns on analyst coverage that controls for firm size. Size explains most of the cross-sectional variation in coverage, so the data identify the coefficient from firms with *unusually* high or low coverage for their size. Those firms are unusual in other ways too, such as recent listings, controversy, or index membership. The estimate describes them, and extrapolating it to a typical firm is an additional assumption.
 
-**3. Regression weights observations by the conditional variance of the regressor.** With a binary treatment and a set of discrete controls, the OLS coefficient is a weighted average of the treatment–control differences within each cell of the controls. OLS weights each cell by its size times $p(1-p)$, where $p$ is the share treated in that cell ([Angrist, 1998](https://www.nber.org/papers/w5192){target="_blank"}). Cells where almost everyone or almost no one receives treatment get almost no weight. If the effect differs across cells, the regression coefficient is a variance-weighted average. It equals neither the average effect in the population nor the average effect on the treated. An unrepresentative subset can dominate this average ([Aronow & Samii, 2016](https://doi.org/10.1111/ajps.12185){target="_blank"}; [Słoczyński, 2022](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3619680){target="_blank"}).
+3. Regression weights observations by the conditional variance of the regressor. With a binary treatment and a set of discrete controls, the OLS coefficient is a weighted average of the treatment–control differences within each cell of the controls. OLS weights each cell by its size times $p(1-p)$, where $p$ is the share treated in that cell ([Angrist, 1998](https://www.nber.org/papers/w5192){target="_blank"}). Cells where almost everyone or almost no one receives treatment get almost no weight. If the effect differs across cells, the regression coefficient is a variance-weighted average. It equals neither the average effect in the population nor the average effect on the treated. An unrepresentative subset can dominate this average ([Aronow & Samii, 2016](https://doi.org/10.1111/ajps.12185){target="_blank"}; [Słoczyński, 2022](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3619680){target="_blank"}).
 
-**4. Fixed effects and "partialling out" are FWL.** Adding a dummy for every firm is algebraically identical to subtracting each firm's mean from both sides (§7.4). The double machine learning estimator of §10.5 uses FWL with flexible predictions in place of the linear first-step regressions.
+4. Fixed effects and "partialling out" are FWL. Adding a dummy for every firm is algebraically identical to subtracting each firm's mean from both sides (§7.4). The double machine learning estimator of §10.5 uses FWL with flexible predictions in place of the linear first-step regressions.
 
 ## 3.5 The omitted variable bias formula
 
@@ -716,14 +708,14 @@ $$
 \operatorname{plim}\hat\beta_{\text{short}} = \beta + \gamma\,\delta .
 $$
 
-**The bias equals the effect of the omitted variable on the outcome, times the coefficient of the omitted variable on the included one.** Both links must be present. An omitted variable that affects $Y$ but is uncorrelated with $X$ reduces precision and causes no bias. One that is correlated with $X$ but does not affect $Y$ causes no bias either. The table gives the sign of the bias in each case.
+The bias equals the effect of the omitted variable on the outcome, times the coefficient of the omitted variable on the included one. Both links must be present. An omitted variable that affects $Y$ but is uncorrelated with $X$ reduces precision and causes no bias. One that is correlated with $X$ but does not affect $Y$ causes no bias either. The table gives the sign of the bias in each case.
 
 | | Omitted variable correlated positively with $X$ ($\delta > 0$) | Correlated negatively ($\delta < 0$) |
 |---|---|---|
 | **Omitted variable raises $Y$** ($\gamma > 0$) | Upward bias | Downward bias |
 | **Omitted variable lowers $Y$** ($\gamma < 0$) | Downward bias | Upward bias |
 
-**A worked example, with illustrative numbers.** Suppose a regression of log earnings on years of schooling gives $\hat\beta_{\text{short}} = 0.10$, a 10% earnings gain per year. Ability is unobserved. Suppose one standard deviation of ability raises log earnings by $\gamma = 0.05$ with schooling held fixed. Suppose also that each year of schooling goes with $\delta = 0.4$ standard deviations more ability. The bias is $0.05 \times 0.4 = 0.02$, so the causal return is about 0.08. A fifth of the naive estimate is selection. The formula does not supply $\gamma$ and $\delta$. It does state exactly what an analyst must believe about them to defend the estimate. This turns a vague worry into a specific argument.
+**A worked example, with illustrative numbers.** Suppose a regression of log earnings on years of schooling gives $\hat\beta_{\text{short}} = 0.10$, a 10% earnings gain per year. Ability is unobserved. Suppose one standard deviation of ability raises log earnings by $\gamma = 0.05$ with schooling held fixed. Suppose also that each year of schooling goes with $\delta = 0.4$ standard deviations more ability. The bias is $0.05 \times 0.4 = 0.02$, so the causal return is about 0.08. A fifth of the unadjusted estimate reflects selection. The formula does not supply $\gamma$ and $\delta$. It does state exactly what an analyst must believe about them to defend the estimate. This turns a vague worry into a specific argument.
 
 The formula has three further uses.
 
@@ -731,7 +723,7 @@ The formula has three further uses.
 - **Coefficient stability as evidence.** Suppose adding a set of observed controls barely moves the coefficient, and those controls are informative about the unobserved ones. Then the remaining bias may be small. §6.7 makes this argument formal and shows its limits.
 - **Noisy controls control only partly.** A control measured with error is only partially correlated with the true confounder, so including it removes only part of the bias. [Simulated] In the simulation of §6.5, controlling for a proxy with a reliability of 0.5 removes under 40% of the bias. Authors who claim to have "controlled for" a confounder often controlled for a noisy version of it.
 
-The multivariate generalisation is the endogeneity-bias formula at the end of §3.2, and OVB is its most common special case.
+The multivariate generalisation is the endogeneity-bias formula at the end of §3.2, and OVB is one special case.
 
 ## 3.6 Reading coefficients
 
@@ -750,9 +742,9 @@ The analyst can interpret a coefficient only in the units of the model it came f
 Four errors are common.
 
 - **Log approximations fail for large coefficients.** In a log regression, a dummy coefficient of 0.3 is a 35% difference, not 30%, and $-0.3$ is $-26\%$, not $-30\%$.
-- **The main effect in an interaction model applies where the other variable is zero.** If $Z$ is firm size in dollars, $\beta_1$ is the effect of $X$ for a firm of size zero, which does not exist. Centre $Z$ at a meaningful value before interacting.
-- **Logs of variables with zeros are not unit-free.** Analysts often apply transforms such as $\log(1 + Y)$ or $\operatorname{arcsinh}(Y)$ to trading volume, counts, or R&D spending. They give coefficients that change when $Y$ is rescaled, so the "percentage" reading is not well defined ([Chen & Roth, 2024](https://doi.org/10.1093/qje/qjad054){target="_blank"}).
-- **Predicting $\log Y$ is not predicting $Y$.** $\exp(\mathbb{E}[\log Y \mid X])$ is the conditional *geometric* mean, which is below $\mathbb{E}[Y \mid X]$. Retransforming a log-scale forecast needs a correction ([Simple and Log Returns](log_returns.html) §11.5).
+- The main effect in an interaction model applies where the other variable is zero. If $Z$ is firm size in dollars, $\beta_1$ is the effect of $X$ for a firm of size zero, which does not exist. Centre $Z$ at a meaningful value before interacting.
+- Logs of variables with zeros are not unit-free. Analysts often apply transforms such as $\log(1 + Y)$ or $\operatorname{arcsinh}(Y)$ to trading volume, counts, or R&D spending. They give coefficients that change when $Y$ is rescaled, so the "percentage" reading is not well defined ([Chen & Roth, 2024](https://doi.org/10.1093/qje/qjad054){target="_blank"}).
+- Predicting $\log Y$ is not predicting $Y$. $\exp(\mathbb{E}[\log Y \mid X])$ is the conditional *geometric* mean, which is below $\mathbb{E}[Y \mid X]$. Retransforming a log-scale forecast needs a correction ([Simple and Log Returns](log_returns.html) §11.5).
 
 "Holding other variables constant" needs its own warning. The phrase describes the arithmetic of the linear projection, a partial derivative of $X'\beta$. It describes no feasible change in the world. Suppose analyst coverage causes firms to grow. Then "the effect of coverage holding size constant" is the effect of coverage through every channel *except* size. That may not be the effect that anyone wanted (§6.5).
 
@@ -771,7 +763,7 @@ Textbooks list the assumptions of the linear model as if all were equally import
 
 [Fact] A failure of exogeneity gives the wrong answer. A failure of independence or homoskedasticity gives the wrong confidence in an answer. A failure of normality in a sample of reasonable size costs almost nothing.
 
-The **Gauss–Markov theorem** says that under the first five assumptions, OLS has the smallest variance among linear unbiased estimators. The theorem receives more attention than it deserves, for three reasons. The class of "linear unbiased" estimators is narrow. Efficiency is a second-order concern next to bias. Since [White (1980)](https://doi.org/10.2307/1912934){target="_blank"}, valid inference has not needed homoskedasticity at all. The theorem's main modern use is to show what is lost by *not* weighting when the error variance is known.
+The **Gauss–Markov theorem** says that under the first five assumptions, OLS has the smallest variance among linear unbiased estimators. Three limitations qualify the theorem. The class of "linear unbiased" estimators is narrow. Efficiency is a second-order concern next to bias. Since [White (1980)](https://doi.org/10.2307/1912934){target="_blank"}, valid inference has not needed homoskedasticity at all. The theorem's main modern use is to show what is lost by *not* weighting when the error variance is known.
 
 ## 3.8 R-squared, and what it is not
 
@@ -779,7 +771,7 @@ $R^2 = 1 - \sum_i \hat e_i^2 / \sum_i (Y_i - \bar Y)^2$ is the share of the samp
 
 - **R-squared does not test causal validity.** A randomised experiment with a noisy outcome can estimate a treatment effect precisely with an $R^2$ of 0.02. Two unrelated trending series produce an $R^2$ above 0.3 about a third of the time. Shared drift alone causes this (§8.3).
 - **R-squared does not measure out-of-sample performance.** In-sample $R^2$ never falls when a regressor is added, whatever the regressor is (§10.2).
-- **A small $R^2$ can be economically large.** This version matters in finance.
+- A small $R^2$ can be economically large. This version matters in finance.
 
 The last point has a short derivation. It changes intuition about return predictability. Consider an investor with mean-variance preferences and risk aversion $\gamma_r$. The investor holds a risky asset with excess-return mean $\mu$, volatility $\sigma$, and Sharpe ratio $S = \mu/\sigma$. Without a forecast, the optimal weight is $\mu/(\gamma_r\sigma^2)$. The expected excess return on the investor's portfolio is then $S^2/\gamma_r$. Now give the investor a predictor that explains a fraction $R^2$ of the variance of the asset's return. The conditional mean $\mu_t$ then has variance $R^2\sigma^2$ around $\mu$, and the unexplained variance is $(1 - R^2)\sigma^2$. The optimal weight becomes $\mu_t/(\gamma_r(1-R^2)\sigma^2)$. The expected portfolio excess return is this weight times $\mu_t$, averaged over the distribution of $\mu_t$. This average is $\mathbb{E}[\mu_t^2]/(\gamma_r(1-R^2)\sigma^2)$. Since $\mu_t$ has mean $\mu$ and variance $R^2\sigma^2$, $\mathbb{E}[\mu_t^2] = \mu^2 + R^2\sigma^2$. The expected portfolio excess return is therefore
 
@@ -787,7 +779,7 @@ $$
 \frac{\mathbb{E}[\mu_t^2]}{\gamma_r(1-R^2)\sigma^2} = \frac{\mu^2 + R^2\sigma^2}{\gamma_r(1-R^2)\sigma^2} = \frac{S^2 + R^2}{\gamma_r(1-R^2)} .
 $$
 
-Relative to no forecast, the expected return rises by a factor of $(1 + R^2/S^2)/(1 - R^2)$, which is approximately $1 + R^2/S^2$. **The right benchmark for a predictive $R^2$ is the squared Sharpe ratio, not 1.** A monthly Sharpe ratio of 0.12 (about 0.42 annualised) gives $S^2 = 0.0144$. A monthly $R^2$ of 0.5% would then raise the expected return by about 35%. This is the logic of [Campbell & Thompson (2008)](https://www.nber.org/papers/w11468){target="_blank"}. It explains why an out-of-sample $R^2$ that looks negligible can have economic value.
+Relative to no forecast, the expected return rises by a factor of $(1 + R^2/S^2)/(1 - R^2)$, which is approximately $1 + R^2/S^2$. The right benchmark for a predictive $R^2$ is the squared Sharpe ratio, not 1. A monthly Sharpe ratio of 0.12 (about 0.42 annualised) gives $S^2 = 0.0144$. A monthly $R^2$ of 0.5% would then raise the expected return by about 35%. This is the logic of [Campbell & Thompson (2008)](https://www.nber.org/papers/w11468){target="_blank"}. It explains why an out-of-sample $R^2$ that looks negligible can have economic value.
 
 The same logic has a second consequence. The benchmark is so small that an in-sample $R^2$ of that size is also easy to produce by accident. A search over predictors, overlapping observations, or a persistent regressor can produce it (§9.2). The relevant statistic for prediction is the **out-of-sample** $R^2$,
 
@@ -816,13 +808,13 @@ where $\hat r_t$ is the forecast made with information available before $t$, and
 
 # 4. Inference: how precise an estimate is {#4-inference}
 
-Identification decides whether an estimate measures the right parameter. Inference decides how far the estimate is likely to be from that parameter. This section covers the second question. Its central message is the one from §1.6. Every standard error rests on an assumption about which observations are independent of which. When that assumption is wrong, the standard error is wrong by multiples, not by small amounts.
+Identification decides whether an estimate measures the right parameter. Inference decides how far the estimate is likely to be from that parameter. This section covers the second question. Its central message is the one from §1.6. Every standard error rests on an assumption about which observations are independent of which. Violating that assumption can change the standard error by a multiplicative factor.
 
 ## 4.1 What a standard error measures
 
-A **standard error** is an estimate of the standard deviation of an estimator's sampling distribution. It measures how much the estimate would vary across the samples the data-generating process could have produced. A **$t$-statistic** divides the distance between the estimate and a hypothesised value by the standard error. A **95% confidence interval** is a procedure that covers the true value in 95% of repeated samples. It is roughly the estimate plus or minus two standard errors.
+A **standard error** is an estimate of the standard deviation of an estimator's sampling distribution. It measures how much the estimate would vary across the samples the data-generating process could have produced. A $t$-statistic divides the distance between the estimate and a hypothesised value by the standard error. A 95% confidence interval is a procedure that covers the true value in 95% of repeated samples. It is roughly the estimate plus or minus two standard errors.
 
-That last sentence is easy to misread. The correct and useful reading is that **the confidence interval is the set of parameter values that the data do not reject at the 5% level.** Values inside it are compatible with the data, and values outside it are not. A computed interval either contains the true value or does not, so in the frequentist sense it is not "95% likely" to contain it. On the correct reading, an interval of $[-0.1, 3.0]$ and one of $[-0.01, 0.02]$ are both "not significant," yet they say completely different things.
+That last sentence is easy to misread. The correct and useful reading is that the confidence interval is the set of parameter values that the data do not reject at the 5% level. Values inside it are compatible with the data, and values outside it are not. A computed interval either contains the true value or does not, so in the frequentist sense it is not "95% likely" to contain it. On the correct reading, an interval of $[-0.1, 3.0]$ and one of $[-0.01, 0.02]$ are both "not significant," yet they say completely different things.
 
 Every standard error is conditional on a model of how the sample could have differed. §4.2–§4.5 present four versions of that model.
 
@@ -844,7 +836,7 @@ This is §1.6 with the OLS bread. The rest of this section concerns $\Omega$.
 
 - **If the observations are independent**, the cross-products between different
   observations have expectation zero and $\Omega = \mathbb{E}[e_i^2X_iX_i']$.
-- **If, in addition, the error variance does not depend on $X$** ($\mathbb{E}[e_i^2 \mid X_i] = \sigma^2$), then $\Omega = \sigma^2 Q_{XX}$. The sandwich then reduces to the classical formula $\sigma^2 Q_{XX}^{-1}$.
+- If, in addition, the error variance does not depend on $X$ ($\mathbb{E}[e_i^2 \mid X_i] = \sigma^2$), then $\Omega = \sigma^2 Q_{XX}$. The sandwich then reduces to the classical formula $\sigma^2 Q_{XX}^{-1}$.
 
 The classical standard error is therefore the *most* restrictive special case, not the neutral default. It assumes both independence and constant variance. It is correct only when both hold.
 
@@ -861,8 +853,8 @@ The estimator is consistent whatever form the heteroskedasticity takes. Several 
 Three practical points follow:
 
 - **Heteroskedasticity leaves $\hat\beta$ unbiased.** It distorts only the classical standard error, and it usually makes that standard error too small. This happens whenever the error variance is larger where the regressor is far from its mean. That pattern is typical, because small firms have both extreme characteristics and volatile returns.
-- [Practice] **Recommendation: use robust standard errors by default.** In samples of reasonable size, they lose almost nothing when the errors happen to be homoskedastic. They remain valid when the errors are not.
-- **Weighting recovers efficiency when the variance is predictable.** Weighted least squares divides each observation by its error standard deviation. Scaling returns by a volatility forecast before regressing is exactly this. It often improves the estimate more than any change of estimator does. A large gap between classical and robust standard errors also signals that the model is misspecified in some other way ([King & Roberts, 2015](https://doi.org/10.1093/pan/mpu015){target="_blank"}).
+- [Practice] Recommendation: use robust standard errors by default. In samples of reasonable size, they lose almost nothing when the errors happen to be homoskedastic. They remain valid when the errors are not.
+- Weighting recovers efficiency when the variance is predictable. Weighted least squares divides each observation by its error standard deviation. Scaling returns by a volatility forecast before regressing is exactly this. It often improves the estimate more than any change of estimator does. A large gap between classical and robust standard errors also signals that the model is misspecified in some other way ([King & Roberts, 2015](https://doi.org/10.1093/pan/mpu015){target="_blank"}).
 
 ## 4.4 Clustering
 
@@ -915,7 +907,7 @@ $$
 \hat V_{\text{CR}} = (\mathbf{X}'\mathbf{X})^{-1}\Big(\sum_{g=1}^{G} \mathbf{X}_g'\hat{\mathbf{e}}_g\hat{\mathbf{e}}_g'\mathbf{X}_g\Big)(\mathbf{X}'\mathbf{X})^{-1},
 $$
 
-where $\mathbf{X}_g$ and $\hat{\mathbf{e}}_g$ stack the observations in group $g$. The usual small-sample adjustment multiplies by $\frac{G}{G-1}\cdot\frac{n-1}{n-k}$. Tests use the $t$ distribution with $G - 1$ degrees of freedom. The estimator now computes the meat from $G$ group sums. **The effective number of observations for inference is the number of clusters, not the number of rows.**
+where $\mathbf{X}_g$ and $\hat{\mathbf{e}}_g$ stack the observations in group $g$. The usual small-sample adjustment multiplies by $\frac{G}{G-1}\cdot\frac{n-1}{n-k}$. Tests use the $t$ distribution with $G - 1$ degrees of freedom. The estimator now computes the meat from $G$ group sums. The effective number of observations for inference is the number of clusters, not the number of rows.
 
 **Where to cluster.** Two rules are in use, and they usually agree.
 
@@ -950,7 +942,7 @@ The linear **Bartlett weights** guarantee that the estimate is positive semi-def
 
 HAC inference fails most often in finance with **overlapping observations**. In a regression of $h$-month returns on a predictor using monthly data, consecutive dependent variables share $h - 1$ months. Under the null of no predictability, the error is a moving average of order $h - 1$, so Newey–West with at least $h - 1$ lags is consistent in principle. In a sample of realistic length, the test is far from the nominal size. [Simulated] With 40 years of monthly data and an exogenous, persistent predictor, Newey–West with $h$ lags rejects a true null 15% of the time at $h = 12$. It rejects 28% of the time at $h = 60$. Classical standard errors reject 57% and 78% of the time. [Hodrick (1992)](https://www.nber.org/papers/t0108){target="_blank"} proposed standard errors that impose the null of no predictability when estimating the meat. These keep the rejection rate at about 5% (§9.2).
 
-The underlying rule comes from §2.5: **a long-horizon regression has about $T/h$ independent observations, and no standard-error formula can create information that the data do not contain.** A formula can only fail to account for the missing information.
+The underlying rule comes from §2.5: a long-horizon regression has about $T/h$ independent observations, and no standard-error formula can create information that the data do not contain. A formula can only fail to account for the missing information.
 
 ## 4.6 Tests, p-values, and confidence intervals
 
@@ -994,13 +986,13 @@ Under the null and a correctly specified likelihood, the three tests are asympto
 
 ## 4.7 Power, and the winner's curse
 
-A test with low power misses real effects. **When it does find one, it exaggerates it.** Estimates that pass a significance threshold are disproportionately those that overshot the true effect.
+A test with low power misses real effects. When it does find one, it exaggerates it. Estimates that pass a significance threshold are disproportionately those that overshot the true effect.
 
 A two-sided 5% test has 80% power when the true effect is about $1.96 + 0.84 = 2.8$ standard errors. That is the **minimum detectable effect**. Compute it *before* an analysis, not after. The right panel of the figure in §4.8 plots the exaggeration of statistically significant estimates against power. [Simulated] At 80% power, significant estimates overstate the true effect by 12% on average. At 50% power they overstate it by 41%, and at 18% power by a factor of 2.4. At very low power, a meaningful share of significant estimates even have the wrong sign. The share is about one in five at 6% power. The framework of "Type M" (magnitude) and "Type S" (sign) errors comes from [Gelman & Carlin (2014)](https://doi.org/10.1177/1745691614551642){target="_blank"}.
 
 Low power is normal. [Ioannidis, Stanley & Doucouliagos (2017)](https://doi.org/10.1111/ecoj.12461){target="_blank"} surveyed 159 empirical economics literatures containing about 64,000 estimates. They put median statistical power at 18% or less. They estimate that nearly 80% of reported effects are exaggerated, typically by a factor of two. [Contested] The magnitudes depend on their meta-analytic estimate of each literature's true effect, which is itself uncertain. The direction of the conclusion is not in serious dispute.
 
-**The finance version.** Suppose a strategy has a true annual Sharpe ratio of 0.3 and is backtested over ten years. Its expected $t$-statistic is $0.3 \times \sqrt{10} = 0.95$. The power of a 5% test is about 16%. If the backtest is nonetheless significant, the Sharpe ratio it reports averages about 0.8, roughly 2.6 times the true value. The strategies whose backtests look good enough to deploy are systematically the lucky ones. This is one reason live performance disappoints even when nothing is wrong with the strategy.
+**The finance version.** Suppose a strategy has a true annual Sharpe ratio of 0.3 and is backtested over ten years. Its expected $t$-statistic is $0.3 \times \sqrt{10} = 0.95$. The power of a 5% test is about 16%. If the backtest is nonetheless significant, the Sharpe ratio it reports averages about 0.8, roughly 2.6 times the true value. The strategies whose backtests look good enough to deploy are systematically the lucky ones. Selection on significance can therefore produce lower live performance even when the strategy's underlying return distribution is unchanged.
 
 ## 4.8 Multiple testing and the garden of forking paths
 
@@ -1046,7 +1038,7 @@ The remedies share one idea. Separate the choices from the data used to evaluate
 
 The **bootstrap** approximates an estimator's sampling distribution by treating the sample as if it were the population. It draws many samples from the data with replacement, recomputes the estimate in each, and uses the spread of the recomputed estimates ([Efron, 1979](https://doi.org/10.1214/aos/1176344552){target="_blank"}). It replaces analytical derivations with computation. For complicated estimators it is often the only practical way to obtain a standard error.
 
-**The one rule: resample the independent units.** The bootstrap is valid only if its assumption about which units are independent is right. The meat makes the same assumption. The table matches the resampling scheme to the dependence.
+The one rule: resample the independent units. The bootstrap is valid only if its assumption about which units are independent is right. The meat makes the same assumption. The table matches the resampling scheme to the dependence.
 
 | Dependence | Resample | Name |
 |---|---|---|
@@ -1060,14 +1052,14 @@ Two refinements matter in practice. Bootstrapping the $t$-statistic (the **perce
 
 **When the bootstrap fails.** The bootstrap fails in four situations.
 
-- **The resampling scheme destroys the relevant dependence.** An independent bootstrap of
+- The resampling scheme removes the relevant dependence. An independent bootstrap of
   autocorrelated or volatility-clustered returns understates uncertainty in the same way
   classical standard errors do.
 - **The statistic is an extreme.** The maximum Sharpe ratio across $K$ strategies is not a smooth
-  function of means, and a naive bootstrap of it is inconsistent. White's reality check exists to
+  function of means, and an ordinary bootstrap of it is inconsistent. White's reality check exists to
   handle this case.
-- **The parameter is at or near a boundary**, as with unit roots or variances near zero.
-- **The sample has too few independent units.** A few clusters or independent periods leave too little to resample.
+- The parameter is at or near a boundary, as with unit roots or variances near zero.
+- The sample has too few independent units. A few clusters or independent periods leave too little to resample.
 
 ## 4.10 Statistical significance and economic significance
 
@@ -1076,12 +1068,12 @@ Statistical significance measures how clearly an estimate differs from zero rela
 The practical consequences:
 
 - **Report magnitudes in meaningful units**: the effect of a one-standard-deviation change, annualised returns, basis points, or dollars. Put the confidence interval next to the point estimate.
-- **A precisely estimated zero is a finding.** An interval of $[-0.02, 0.01]$ rules out every economically meaningful effect. An interval of $[-3, 5]$ rules out nothing, and the label "not significant" does not distinguish between the two.
-- **With enough data, everything is significant.** With ten million observations, standard errors are tiny, and trivial effects clear any threshold. The questions become whether the effect is large enough to act on, and whether it survives the biases that no sample size removes (§3.2).
+- A precisely estimated zero is a finding. An interval of $[-0.02, 0.01]$ rules out every economically meaningful effect. An interval of $[-3, 5]$ rules out nothing, and the label "not significant" does not distinguish between the two.
+- **With enough data, everything is significant.** With ten million observations, standard errors are tiny, and trivial effects clear any threshold. The questions become whether the effect is large enough to act on, and whether biases that persist with sample size could explain it (§3.2).
 
 > ### §4 Key takeaways
 >
-> 1. A confidence interval is the set of values the data do not reject. Read the interval, not the p-value.
+> 1. A confidence interval is the set of values the data do not reject. Report the confidence interval to show the range of effect sizes consistent with the estimate.
 > 2. The classical standard error is the most restrictive special case of the sandwich. It assumes independence and constant variance. It is correct only when both hold.
 > 3. Heteroskedasticity leaves coefficients unbiased and distorts classical standard errors. Use robust standard errors by default.
 > 4. Clustering matters when both the regressor and the error are correlated within groups. Large groups amplify small correlations. With 50 groups of 100 and an error correlation of 0.05, classical standard errors are 2.4 times too small.
@@ -1097,7 +1089,7 @@ The practical consequences:
 
 # 5. One estimator family {#5-estimators}
 
-Textbooks present OLS, instrumental variables, GMM, and maximum likelihood as four separate techniques, each with its own chapter. This section presents them as one technique, the master form of §1.5, with four ways of choosing the moment function. The unified view shows how the estimators relate to each other, gives every standard error from one formula, and shows which choice matters. That choice is the moment condition, not the estimator.
+Textbooks present OLS, instrumental variables, GMM, and maximum likelihood as four separate techniques, each with its own chapter. This section presents them as one technique, the master form of §1.5, with four ways of choosing the moment function. The unified view shows how the estimators relate to each other, gives every standard error from one formula, and shows which choice matters. The moment condition specifies that choice before estimation.
 
 ## 5.1 The method of moments
 
@@ -1142,7 +1134,7 @@ $$
 \qquad \mathbf{P}_Z = \mathbf{Z}(\mathbf{Z}'\mathbf{Z})^{-1}\mathbf{Z}'.
 $$
 
-[Practice] **Never run the second stage by hand as an OLS regression of $Y$ on $\hat X$ and report its standard errors.** The point estimate is right. The residuals are computed with $\hat X$ instead of $X$, so the standard errors are wrong. Use a routine that computes 2SLS as one estimator.
+[Practice] Never run the second stage by hand as an OLS regression of $Y$ on $\hat X$ and report its standard errors. The point estimate is right. The residuals are computed with $\hat X$ instead of $X$, so the resulting standard errors do not account for the first-stage estimation. Use a routine that computes 2SLS as one estimator.
 
 IV is consistent but biased in finite samples. The bias is toward the OLS estimate, and it grows as the first stage weakens. §7.3 covers weak or invalid instruments, which cause most of the practical difficulty.
 
@@ -1161,7 +1153,7 @@ $$
 \operatorname{Avar}\big(\sqrt n(\hat\theta - \theta_0)\big) = (Q'WQ)^{-1}\,Q'W\,\Omega\,WQ\,(Q'WQ)^{-1},
 $$
 
-the same sandwich with the weighting matrix included in the bread. It is smallest when $W = \Omega^{-1}$, which gives $(Q'\Omega^{-1}Q)^{-1}$. **The efficient weighting matrix puts more weight on the moments that are estimated more precisely.** In practice, efficient GMM takes two steps. Estimate with a simple $W$, use the residuals to estimate $\Omega$, and re-estimate with $\hat\Omega^{-1}$. 2SLS is GMM with $W = (\mathbf{Z}'\mathbf{Z}/n)^{-1}$. This choice is efficient when the errors are homoskedastic.
+the same sandwich with the weighting matrix included in the bread. It is smallest when $W = \Omega^{-1}$, which gives $(Q'\Omega^{-1}Q)^{-1}$. The efficient weighting matrix puts more weight on the moments that are estimated more precisely. In practice, efficient GMM takes two steps. Estimate with a simple $W$, use the residuals to estimate $\Omega$, and re-estimate with $\hat\Omega^{-1}$. 2SLS is GMM with $W = (\mathbf{Z}'\mathbf{Z}/n)^{-1}$. This choice is efficient when the errors are homoskedastic.
 
 **The $J$-test.** Over-identification gives a test. If all $\ell$ moment conditions are valid, the minimised objective, scaled by $n$ and computed with the efficient weighting matrix,
 
@@ -1171,12 +1163,12 @@ $$
 
 is chi-squared with $\ell - k$ degrees of freedom. A large $J$ indicates that the moment conditions cannot all hold at once.
 
-- **The test can detect instruments that disagree with each other.** If one instrument implies
+- The test can detect instruments that disagree with each other. If one instrument implies
   $\beta = 0.1$ and another implies $\beta = 0.5$, they cannot both be valid.
-- **The test cannot detect instruments that are wrong in the same way.** If every instrument is
+- The test cannot detect instruments that share the same violation of the exclusion restriction. If every instrument is
   correlated with the error in the same direction, they agree on the same wrong answer and $J$
   is small.
-- **In a just-identified model, the test statistic is identically zero.** Nothing remains to test. This repeats §1.5's point that the orthogonality condition cannot be tested when it exactly identifies the model.
+- In a just-identified model, the test statistic is identically zero. Nothing remains to test. This repeats §1.5's point that the orthogonality condition cannot be tested when it exactly identifies the model.
 
 A passed $J$-test is weak evidence of validity. A failed one is strong evidence of a problem.
 
@@ -1191,8 +1183,8 @@ where the **stochastic discount factor** $M_{t+1}$ in the power-utility example 
 
 **Two practical warnings.**
 
-- [Fact] **Efficient GMM with many moments performs badly in finite samples.** The estimated weighting matrix is noisy. Its inverse overweights moments that happen to look precise in the sample. [Altonji & Segal (1996)](https://www.nber.org/papers/t0156){target="_blank"} found large small-sample biases in efficient GMM for covariance structures. Equally weighted moments performed better. Iterated and continuously updated GMM help somewhat ([Hansen, Heaton & Yaron, 1996](https://doi.org/10.1080/07350015.1996.10524656){target="_blank"}).
-- [Practice] **Statistical efficiency does not imply economic relevance.** The efficient weighting matrix may concentrate on portfolio combinations that are estimated precisely but are economically uninteresting, such as extreme long–short positions. Asset-pricing tests therefore often use a pre-specified weighting matrix, such as equal weights on test portfolios. This lets the test judge the model on the returns that matter to an investor ([Hansen & Jagannathan, 1997](https://doi.org/10.1111/j.1540-6261.1997.tb04813.x){target="_blank"}).
+- [Fact] Efficient GMM with many moments performs badly in finite samples. The estimated weighting matrix is noisy. Its inverse overweights moments that happen to look precise in the sample. [Altonji & Segal (1996)](https://www.nber.org/papers/t0156){target="_blank"} found large small-sample biases in efficient GMM for covariance structures. Equally weighted moments performed better. Iterated and continuously updated GMM help somewhat ([Hansen, Heaton & Yaron, 1996](https://doi.org/10.1080/07350015.1996.10524656){target="_blank"}).
+- [Practice] Statistical efficiency does not imply economic relevance. The efficient weighting matrix may concentrate on portfolio combinations that are estimated precisely but are economically uninteresting, such as extreme long–short positions. Asset-pricing tests therefore often use a pre-specified weighting matrix, such as equal weights on test portfolios. This lets the test judge the model on the returns that matter to an investor ([Hansen & Jagannathan, 1997](https://doi.org/10.1111/j.1540-6261.1997.tb04813.x){target="_blank"}).
 
 ## 5.4 Maximum likelihood, and quasi-likelihood
 
@@ -1204,7 +1196,7 @@ $$
 
 Its first-order condition sets the sample average of the **score** $s_i(\theta) = \partial\log f(Y_i \mid X_i;\theta)/\partial\theta$ to zero. So MLE is a method-of-moments estimator with $\psi_i = s_i$. The population moment condition $\mathbb{E}[s_i(\theta_0)] = 0$ holds whenever the model is correct. Differentiating $\int f(y \mid x;\theta)\,dy = 1$ with respect to $\theta$ gives $\int \partial f/\partial\theta\,dy = 0$. That integral is the expected score.
 
-**Why MLE is efficient, and when that stops being true.** Under correct specification, the **information matrix equality** holds. The variance of the score equals minus the expected Hessian of the log-likelihood,
+Why MLE is efficient, and when that stops being true. Under correct specification, the **information matrix equality** holds. The variance of the score equals minus the expected Hessian of the log-likelihood,
 
 $$
 \mathbb{E}\big[s_i(\theta_0)s_i(\theta_0)'\big] = -\,\mathbb{E}\Big[\frac{\partial s_i(\theta_0)}{\partial\theta'}\Big] \equiv \mathcal{I}(\theta_0).
@@ -1214,7 +1206,7 @@ In sandwich terms, the meat equals minus the bread. Then $Q^{-1}\Omega Q^{-1\pri
 
 The equality follows from the model being right. When the density is misspecified, the MLE converges to a **pseudo-true** value. This is the parameter whose implied distribution is closest to the truth in Kullback–Leibler divergence. The two sides of the equality then no longer match ([White, 1982](https://doi.org/10.2307/1912526){target="_blank"}). The estimator is then a **quasi-maximum likelihood estimator** (QMLE). Its standard errors must use the full sandwich, with the Hessian for the bread and the outer product of the scores for the meat.
 
-**Some quasi-likelihoods are robust, and some are not.** This is the practical content of QMLE theory.
+Some quasi-likelihoods are robust, and some are not. This is the practical content of QMLE theory.
 
 - **Robust.** A Gaussian likelihood for a GARCH model gives consistent estimates of the mean and variance parameters even when returns are fat-tailed. This requires that the conditional mean and variance equations are right ([Bollerslev & Wooldridge, 1992](https://doi.org/10.1080/07474939208800229){target="_blank"}). The Poisson likelihood gives consistent estimates of an exponential conditional mean for any non-negative outcome, count or not. It also handles zeros that a log-linear regression cannot ([Santos Silva & Tenreyro, 2006](https://doi.org/10.1162/rest.88.4.641){target="_blank"}).
 - **Not robust.** Probit and logit coefficients are inconsistent when the latent error is heteroskedastic or has the wrong distribution, although average marginal effects are often approximately right. Censored-regression (Tobit) estimates depend heavily on normality.
@@ -1241,7 +1233,7 @@ $$
 
 The penalty shrinks the coefficients toward zero, adds bias, and reduces variance. It helps most when the model has many regressors, each with a small effect, and the regressors are correlated. Replacing $\|b\|^2$ with $\sum_j|b_j|$ gives the **LASSO**, which also sets some coefficients exactly to zero (§10.4).
 
-**The Bayesian reading.** Suppose the errors are normal with variance $\sigma^2$. Suppose also that the prior is that each coefficient is normal around zero with variance $\tau^2$. The posterior mean of $\beta$ is then exactly the ridge estimator with $\kappa = \sigma^2/\tau^2$. The LASSO is the posterior mode under a Laplace (double-exponential) prior. **A penalty is a prior, and a prior is a penalty.** Choosing $\kappa$ by cross-validation sets how strongly the analyst assumes that effects are small.
+**The Bayesian reading.** Suppose the errors are normal with variance $\sigma^2$. Suppose also that the prior is that each coefficient is normal around zero with variance $\tau^2$. The posterior mean of $\beta$ is then exactly the ridge estimator with $\kappa = \sigma^2/\tau^2$. The LASSO is the posterior mode under a Laplace (double-exponential) prior. A penalty is a prior, and a prior is a penalty. Choosing $\kappa$ by cross-validation sets how strongly the analyst assumes that effects are small.
 
 Shrinkage can provably dominate the obvious estimator. [Fact] Suppose three or more means are estimated at once. Shrinking all the sample means toward a common value then gives a lower total mean squared error than the sample means themselves. This holds whatever the true means are. This is Stein's paradox. [Efron & Morris (1977)](https://doi.org/10.1038/scientificamerican0577-119){target="_blank"} explain it accessibly. In that setting, unbiasedness is not a virtue.
 
@@ -1277,7 +1269,7 @@ The ordering from §1.3 still holds. An analyst makes three choices: the orthogo
 > 1. OLS, IV, GMM, and maximum likelihood are one estimator. Each sets a sample average of a moment function to zero, and each gets its standard error from the same sandwich.
 > 2. IV is a ratio: the effect of the instrument on the outcome divided by its effect on the regressor. It uses only the variation in the regressor that the instrument drives.
 > 3. Never compute 2SLS standard errors by running the second stage by hand.
-> 4. Over-identification gives a $J$-test. The test catches instruments that disagree. It cannot catch instruments that are wrong in the same way.
+> 4. Over-identification gives a $J$-test. The test catches instruments that disagree. It cannot catch instruments that share the same violation of the exclusion restriction.
 > 5. Efficient GMM performs poorly in finite samples with many moments. Pre-specified weights are often more reliable and more economically meaningful.
 > 6. MLE is efficient because, under correct specification, the meat equals minus the bread. Under misspecification, use the sandwich, and know which quasi-likelihoods remain consistent.
 > 7. A penalty is a prior. Shrinkage trades bias for variance, and when many related quantities are estimated at once, it provably beats the unbiased estimates.
@@ -1309,7 +1301,7 @@ $$
 | Average effect on the treated (ATT) | $\mathbb{E}[\tau_i \mid D_i = 1]$ | What did the treatment do for those who got it? |
 | Average effect on the untreated (ATU) | $\mathbb{E}[\tau_i \mid D_i = 0]$ | What would extending it to the rest do? |
 | Conditional average effect (CATE) | $\mathbb{E}[\tau_i \mid X_i = x]$ | How does the effect vary with characteristics? |
-| Local average effect (LATE) | The effect for units whose treatment an instrument changes | What does IV actually estimate? (§7.3) |
+| Local average effect (LATE) | The effect for units whose treatment an instrument changes | What does IV estimate? (§7.3) |
 
 When effects are the same for everyone, these averages coincide. When effects differ, the averages differ too. Differing effects are the normal case. A method that is unbiased for one average is generally biased for another. State the estimand before choosing the design (§1.3).
 
@@ -1329,15 +1321,15 @@ $$
 
 The selection-bias term compares the *untreated* outcomes of the two groups. It measures how much the units that got treated would have differed from the others even without treatment. It is the potential-outcomes version of the omitted-variable term of §3.5.
 
-Consider share repurchases again. Suppose managers buy back stock when they believe it is undervalued. Then repurchasing firms would have earned higher returns than other firms *even had they not repurchased*, so $\mathbb{E}[Y_i(0) \mid D_i = 1] > \mathbb{E}[Y_i(0) \mid D_i = 0]$. The selection bias is positive, and the naive return difference overstates whatever the buyback itself contributes. Selection bias can also be negative. People who go to hospital are less healthy afterwards than people who do not, because the untreated health of those who seek treatment is worse. In a naive comparison, that difference can overwhelm any benefit of the treatment.
+Consider share repurchases again. Suppose managers buy back stock when they believe it is undervalued. Then repurchasing firms would have earned higher returns than other firms *even had they not repurchased*, so $\mathbb{E}[Y_i(0) \mid D_i = 1] > \mathbb{E}[Y_i(0) \mid D_i = 0]$. The selection bias is positive, and the unadjusted return difference overstates whatever the buyback itself contributes. Selection bias can also be negative. People who go to hospital are less healthy afterwards than people who do not, because the untreated health of those who seek treatment is worse. In an unadjusted comparison, that difference can overwhelm any benefit of the treatment.
 
 ## 6.3 Why randomisation works
 
 If treatment is assigned at random, it is independent of the potential outcomes: $D_i \perp (Y_i(1), Y_i(0))$. The untreated potential outcome then has the same distribution in both groups. The selection-bias term is therefore exactly zero. The simple difference in means estimates the ATT, which equals the ATE. In regression language, a randomly assigned regressor is uncorrelated with the structural error by construction, so the endogeneity term of §3.2 vanishes.
 
-Randomisation balances *unobserved* characteristics as well as observed ones, in expectation. No other method does this. The randomised experiment is therefore the reference point for every design in §7. Each design argues that some feature of the world assigned treatment "as good as randomly" for some units. [Practice] **Ask of any observational study what experiment it is trying to approximate and where the approximation breaks.**
+Randomisation balances *unobserved* characteristics as well as observed ones, in expectation. No other method does this. The randomised experiment is therefore the reference point for every design in §7. Each design argues that some feature of the world assigned treatment "as good as randomly" for some units. [Practice] Ask of any observational study what experiment it is trying to approximate and where the approximation breaks.
 
-Finance has a few genuine experiments. The best known is the SEC's **Regulation SHO pilot**. The SEC sorted the stocks in the 2004 Russell 3000 by listing market and trading volume. It designated every third one a pilot stock, exempt from short-sale price tests from May 2005 to August 2007 ([SEC, 2007](https://www.sec.gov/news/studies/2007/regshopilot020607.pdf){target="_blank"}). Dozens of papers have used the pilot to estimate the effects of short-selling constraints on outcomes from liquidity to earnings management ([Fang, Huang & Karpoff, 2016](https://doi.org/10.1111/jofi.12369){target="_blank"}). The pilot's heavy reuse taught a further lesson. [Heath, Ringgenberg, Samadi & Werner (2023)](https://www.federalreserve.gov/econres/ifdp/files/ifdp1339.pdf){target="_blank"} show that many results that were significant in isolation do not survive a correction for multiple testing (§4.8). The correction applies because many outcomes are tested against the same experiment. A clean experiment does not protect against the garden of forking paths.
+Finance has a few genuine experiments. The best known is the SEC's **Regulation SHO pilot**. The SEC sorted the stocks in the 2004 Russell 3000 by listing market and trading volume. It designated every third one a pilot stock, exempt from short-sale price tests from May 2005 to August 2007 ([SEC, 2007](https://www.sec.gov/news/studies/2007/regshopilot020607.pdf){target="_blank"}). Dozens of papers have used the pilot to estimate the effects of short-selling constraints on outcomes from liquidity to earnings management ([Fang, Huang & Karpoff, 2016](https://doi.org/10.1111/jofi.12369){target="_blank"}). The pilot's heavy reuse taught a further lesson. [Heath, Ringgenberg, Samadi & Werner (2023)](https://www.federalreserve.gov/econres/ifdp/files/ifdp1339.pdf){target="_blank"} show that many results that were significant in isolation are no longer significant after a correction for multiple testing (§4.8). The correction applies because many outcomes are tested against the same experiment. A clean experiment does not protect against the garden of forking paths.
 
 ## 6.4 Five routes to a correlated error
 
@@ -1353,15 +1345,15 @@ $$
 
 The **reliability ratio** $\lambda$ lies between 0 and 1, so classical measurement error **attenuates** the coefficient toward zero. A reliability of 0.5 halves it. Measurement error in the *outcome* adds noise without bias. With several regressors, measurement error in one regressor biases the others too, in directions that are hard to sign.
 
-Analysts most often miss a consequence in panels. **Fixed effects and differencing remove signal and keep noise.** Suppose the true regressor is persistent, with a correlation of 0.9 between adjacent periods. Suppose the measurement error is independent over time, with a reliability in levels of 0.8. First-differencing cuts the variance of the true regressor to $2(1 - 0.9) = 0.2$ of its level. It doubles the noise variance to $2 \times 0.25 = 0.5$ in the same units. The reliability of the differenced regressor is $0.2/(0.2 + 0.5) = 0.29$, down from 0.8 ([Griliches & Hausman, 1986](https://www.nber.org/papers/t0037){target="_blank"}). A "within-firm" estimate that is much smaller than the pooled one may therefore reflect attenuation, rather than confounding in the pooled regression.
+Analysts most often miss a consequence in panels. Fixed effects and differencing remove signal and keep noise. Suppose the true regressor is persistent, with a correlation of 0.9 between adjacent periods. Suppose the measurement error is independent over time, with a reliability in levels of 0.8. First-differencing cuts the variance of the true regressor to $2(1 - 0.9) = 0.2$ of its level. It doubles the noise variance to $2 \times 0.25 = 0.5$ in the same units. The reliability of the differenced regressor is $0.2/(0.2 + 0.5) = 0.29$, down from 0.8 ([Griliches & Hausman, 1986](https://www.nber.org/papers/t0037){target="_blank"}). A "within-firm" estimate that is much smaller than the pooled one may therefore reflect attenuation, rather than confounding in the pooled regression.
 
 Many regressors in finance are estimated with error. Examples are betas from a first-pass time-series regression (§9.4), expected returns proxied by characteristics, expectations proxied by analyst forecasts, and liquidity proxied by spreads.
 
 **3. Simultaneity.** The outcome also affects the regressor, because the two are determined together. The founding example is supply and demand. Two equations set quantity and price jointly. A regression of quantity on price estimates a mixture of the two curves, weighted by which curve's shocks happen to be larger. If demand shocks dominate, the regression recovers something close to the *supply* curve ([Working, 1927](https://doi.org/10.2307/1883501){target="_blank"}). Economists invented instrumental variables to solve exactly this problem (§7.3; [Stock & Trebbi, 2003](https://doi.org/10.1257/089533003769204416){target="_blank"}). Finance equivalents include order flow and returns, fund flows and performance, and trading volume and volatility. In the first pair, informed traders buy because they expect returns, and returns attract momentum traders.
 
-**4. Sample selection.** The outcome is observed only for a subsample chosen in a way related to the outcome. Wages are observed only for people who work, and fund returns only for funds that survive. [Heckman (1979)](https://doi.org/10.2307/1912352){target="_blank"} showed that selection is an omitted variable. Within the selected sample, the expected error depends on the regressors through the probability of selection. Correcting for selection credibly requires a variable that affects selection but not the outcome. This requirement is an exclusion restriction.
+**4. Sample selection.** The outcome is observed only for a subsample chosen in a way related to the outcome. Wages are observed only for people who work, and fund returns only for funds that remain in operation. [Heckman (1979)](https://doi.org/10.2307/1912352){target="_blank"} showed that selection is an omitted variable. Within the selected sample, the expected error depends on the regressors through the probability of selection. Correcting for selection credibly requires a variable that affects selection but not the outcome. This requirement is an exclusion restriction.
 
-The finance case is **survivorship bias**. [Fact] [Brown, Goetzmann, Ibbotson & Ross (1992)](https://terpconnect.umd.edu/~wermers/ftpsite/FAME/Brown_Goetzmann_Ibbotson_Ross.pdf){target="_blank"} showed that poorly performing funds disappear from the data. A sample truncated by survival can therefore display apparent persistence in performance even when none exists. A related problem is look-ahead bias in sample construction. Backtesting on today's index constituents, for example, guarantees that every stock in the sample survived to today.
+The finance case is **survivorship bias**. [Fact] [Brown, Goetzmann, Ibbotson & Ross (1992)](https://terpconnect.umd.edu/~wermers/ftpsite/FAME/Brown_Goetzmann_Ibbotson_Ross.pdf){target="_blank"} showed that poorly performing funds disappear from the data. A sample truncated by survival can therefore display apparent persistence in performance even when none exists. A related problem is look-ahead bias in sample construction. Backtesting on today's index constituents, for example, guarantees that every stock in the sample remained listed to today.
 
 **5. Bad controls.** Conditioning on the wrong variable *creates* a correlation between the regressor and the error where none existed. This mechanism is the least intuitive of the five, because an action normally taken to reduce bias causes it. §6.5 treats it separately.
 
@@ -1421,14 +1413,14 @@ A simple example shows the collider mechanism. Suppose skill and personal connec
 
 Finance has many colliders:
 
-- **Survival and database inclusion.** A firm or fund stays in the data if its performance and its characteristics jointly allow it to survive. Any study restricted to survivors conditions on a collider.
+- **Survival and database inclusion.** A firm or fund stays in the data if its performance and its characteristics jointly allow it to remain in operation. Any study restricted to survivors conditions on a collider.
 - **Post-treatment controls.** If analyst coverage raises liquidity and liquidity affects returns,
   "controlling for liquidity" when estimating the effect of coverage on returns removes a mediated
   channel. If liquidity is also affected by returns, it is a collider as well.
 - **Selecting on outcomes.** Studying "stocks that hit a 52-week high" or "funds that raised a second
   fund" conditions on a variable that depends on past returns.
 
-Two further lessons follow. First, **"only control for pre-treatment variables" is necessary but not sufficient.** A pre-treatment variable can still be a collider on a path between unobserved causes of treatment and outcome, although such cases usually produce small biases ([Cinelli, Forney & Pearl, 2024](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3689437){target="_blank"}). Second, graphs and potential outcomes complement each other. Graphs are best at deciding what to control for. Potential outcomes are best at defining estimands, handling heterogeneous effects, and connecting to design-based inference ([Imbens, 2020](https://www.nber.org/papers/w26104){target="_blank"}).
+Two further lessons follow. First, "only control for pre-treatment variables" is necessary but not sufficient. A pre-treatment variable can still be a collider on a path between unobserved causes of treatment and outcome, although such cases usually produce small biases ([Cinelli, Forney & Pearl, 2024](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3689437){target="_blank"}). Second, graphs and potential outcomes complement each other. Graphs are best at deciding what to control for. Potential outcomes are best at defining estimands, handling heterogeneous effects, and connecting to design-based inference ([Imbens, 2020](https://www.nber.org/papers/w26104){target="_blank"}).
 
 ## 6.6 Selection on observables: regression, matching, and weighting
 
@@ -1452,9 +1444,9 @@ The table lists the four families of estimator.
 
 **None of these estimators relaxes unconfoundedness.** They differ only in how they use $X$. The choice among them matters less than whether $X$ contains the confounders. [Practice] Matching is a way of doing covariate adjustment, not a research design. It inherits the adjustment's assumption.
 
-**Overlap is the one condition that can be checked.** Plot the estimated propensity score separately for treated and untreated units. Where the distributions do not overlap, the estimate extrapolates the effect from functional form. Inverse probability weights also grow without bound as $p(X)$ approaches 0 or 1. Trimming the sample to the region of common support changes the estimand, and the change is explicit.
+Overlap is the one condition that can be checked. Plot the estimated propensity score separately for treated and untreated units. Where the distributions do not overlap, the estimate extrapolates the effect from functional form. Inverse probability weights also grow without bound as $p(X)$ approaches 0 or 1. Trimming the sample to the region of common support changes the estimand, and the change is explicit.
 
-**The LaLonde question, forty years on.** [Dehejia & Wahba (1999)](https://www.nber.org/papers/w6586){target="_blank"} revisited LaLonde's data. They found that propensity score methods came close to the experimental benchmark on a subsample with two years of pre-programme earnings. [Smith & Todd (2005)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=286297){target="_blank"} showed that the result was sensitive to the sample and the specification. [Contested] The most recent reassessment, by [Imbens & Xu (2025)](https://arxiv.org/abs/2406.00827){target="_blank"}, finds that modern methods give robust estimates once covariate overlap is ensured. It also finds that robustness does not establish credibility. Validation exercises, such as placebo tests, have to judge whether the estimates can be read causally, not goodness of fit. The view here is that modern methods do not recover the benchmark merely because they are modern. The validation, not the estimator, separates good estimates from bad ones.
+**The LaLonde question, forty years on.** [Dehejia & Wahba (1999)](https://www.nber.org/papers/w6586){target="_blank"} revisited LaLonde's data. They found that propensity score methods came close to the experimental benchmark on a subsample with two years of pre-programme earnings. [Smith & Todd (2005)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=286297){target="_blank"} showed that the result was sensitive to the sample and the specification. [Contested] The most recent reassessment, by [Imbens & Xu (2025)](https://arxiv.org/abs/2406.00827){target="_blank"}, finds that modern methods give robust estimates once covariate overlap is ensured. It also finds that robustness does not establish credibility. Validation exercises, such as placebo tests, have to judge whether the estimates can be read causally, not goodness of fit. The view here is that modern methods do not recover the benchmark because they are modern. The validation, not the estimator, separates good estimates from bad ones.
 
 ## 6.7 Sensitivity analysis: how much confounding would overturn a result
 
@@ -1464,12 +1456,12 @@ Unconfoundedness cannot be tested, because the confounders in question are unobs
 - **Coefficient stability, done properly.** [Oster (2019)](https://doi.org/10.1080/07350015.2016.1227711){target="_blank"} formalised the common practice of watching how a coefficient moves when controls are added. Movement is informative only relative to how much explanatory power the controls add. The method therefore uses the change in both the coefficient and the $R^2$. It reports $\delta$. This is the ratio of selection on unobservables to selection on observables that would drive the effect to zero, given an assumed maximum attainable $R^2$. Oster's suggested defaults are a maximum $R^2$ of 1.3 times the $R^2$ with controls, and $|\delta| > 1$ as the robustness threshold. [Contested] Researchers debate both the default and the premise that observed controls are representative of unobserved ones.
 - **Partial $R^2$ benchmarks.** [Cinelli & Hazlett (2020)](https://doi.org/10.1111/rssb.12348){target="_blank"} extend the OVB formula to report a **robustness value**. This is the minimum share of the residual variance of both the treatment and the outcome that a confounder would have to explain to eliminate the estimate. The number can be benchmarked against observed covariates, as in "a confounder would need to be three times as strongly related to treatment as firm size is."
 
-[Practice] **Recommendation: report any estimate that rests on selection on observables with a sensitivity statistic.** An effect that a confounder half as strong as firm size would erase is a hypothesis. An effect that would need a confounder ten times as strong is evidence.
+[Practice] Recommendation: report any estimate that rests on selection on observables with a sensitivity statistic. An effect that a confounder half as strong as firm size would erase is a hypothesis. An effect that would need a confounder ten times as strong is evidence.
 
 > ### §6 Key takeaways
 >
 > 1. Potential outcomes define causal effects, and no unit's effect is ever observed. Choose the average (ATE, ATT, LATE, CATE) before choosing the method.
-> 2. A naive comparison equals the effect on the treated plus selection bias. Selection bias is the difference in what the two groups would have experienced without treatment.
+> 2. An unadjusted comparison equals the effect on the treated plus selection bias. Selection bias is the difference in what the two groups would have experienced without treatment.
 > 3. Randomisation removes selection bias by construction, including bias from unobserved characteristics. Every observational design is an argument that something mimicked it.
 > 4. Endogeneity has five sources: omitted variables, measurement error, simultaneity, sample selection, and bad controls. Naming the source indicates the direction of the bias.
 > 5. Measurement error attenuates, and fixed effects make it worse. Differencing a persistent regressor can cut its reliability from 0.8 to about 0.3.
@@ -1517,7 +1509,7 @@ A **research design** is an argument that some source of variation in the regres
 
 - **Non-compliance** dilutes the intention-to-treat effect and changes the estimand.
 - **Differential attrition** turns an experiment back into an observational study. If the treated units
-  who drop out are those for whom treatment failed, the surviving comparison is biased.
+  who drop out are those for whom treatment failed, the comparison among remaining participants is biased.
 - **Spillovers** contaminate the control group. Randomising at a higher level, such as markets rather than stocks or days rather than orders, can contain them. This costs many clusters.
 - **Small samples** produce chance imbalances large enough to matter, which stratified or paired
   randomisation reduces.
@@ -1525,7 +1517,7 @@ A **research design** is an argument that some source of variation in the regres
   standard.
 - **External validity.** An experiment identifies an effect for its population, its context, and its scale. The experiment cannot detect general-equilibrium effects that appear only when the treatment is scaled up.
 
-**In finance.** Genuine experiments are rare but valuable. Examples are the Regulation SHO pilot (§6.3), the SEC's Tick Size Pilot, and field experiments in household finance. The most common experiment a quant runs is an **A/B test of an execution algorithm**. Randomise at the level of the order or the day. Cluster inference by day, because every order on a given day shares the same market conditions. Check for interference, because two algorithms trading the same names can move each other's prices.
+**In finance.** Genuine experiments are rare but valuable. Examples are the Regulation SHO pilot (§6.3), the SEC's Tick Size Pilot, and field experiments in household finance. An **A/B test of an execution algorithm** is an application in quantitative trading. Randomise at the level of the order or the day. Cluster inference by day, because every order on a given day shares the same market conditions. Check for interference, because two algorithms trading the same names can move each other's prices.
 
 **When preferred.** Whenever an experiment is feasible. Every other design in this section is a substitute for it.
 
@@ -1533,7 +1525,7 @@ A **research design** is an argument that some source of variation in the regres
 
 **Intuition.** Find a variable that moves the regressor for reasons unrelated to the outcome's other causes. Use only the variation it creates (§5.2).
 
-**Estimand.** With a constant effect, IV estimates the structural coefficient. With effects that differ across units, IV estimates a **local average treatment effect** (LATE). The LATE is the average effect among **compliers**, the units whose treatment status the instrument actually changes ([Imbens & Angrist, 1994](https://www.nber.org/papers/t0118){target="_blank"}; [Angrist, Imbens & Rubin, 1996](https://www.nber.org/papers/t0136){target="_blank"}). Units that receive treatment whatever the instrument says contribute nothing. Units that go untreated whatever the instrument says also contribute nothing. Two consequences follow. Different valid instruments can legitimately give different answers, because they shift different compliers. A failed over-identification test may also reflect heterogeneous effects rather than invalid instruments.
+**Estimand.** With a constant effect, IV estimates the structural coefficient. With effects that differ across units, IV estimates a **local average treatment effect** (LATE). The LATE is the average effect among **compliers**, the units whose treatment status the instrument changes ([Imbens & Angrist, 1994](https://www.nber.org/papers/t0118){target="_blank"}; [Angrist, Imbens & Rubin, 1996](https://www.nber.org/papers/t0136){target="_blank"}). Units that receive treatment whatever the instrument says contribute nothing. Units that go untreated whatever the instrument says also contribute nothing. Two consequences follow. Different valid instruments can legitimately give different answers, because they shift different compliers. A failed over-identification test may also reflect heterogeneous effects rather than invalid instruments.
 
 **Identifying assumptions.** IV rests on four assumptions, and the last two are untestable.
 
@@ -1574,7 +1566,7 @@ The published thresholds agree. [Fact] For one instrument, keeping the size of a
 
 *Invalid exclusion.* The instrument affects the outcome through another channel. Weather is a popular instrument, and [Mellon (2025)](https://doi.org/10.1111/ajps.12894){target="_blank"} catalogues close to two hundred variables that published studies have linked to weather. Each one is a potential channel that violates the exclusion restriction of every other weather-IV study.
 
-*Weak instruments amplify small violations.* The large-sample bias of IV is $\operatorname{Cov}(Z, u) / \operatorname{Cov}(Z, X)$. A weak first stage divides a small correlation with the error by a small correlation with the treatment. **An instrument that is both slightly invalid and weak can be worse than OLS.**
+*Weak instruments amplify small violations.* The large-sample bias of IV is $\operatorname{Cov}(Z, u) / \operatorname{Cov}(Z, X)$. A weak first stage divides a small correlation with the error by a small correlation with the treatment. An instrument that is both slightly invalid and weak can be worse than OLS.
 
 *Many instruments.* 2SLS with many instruments over-fits the first stage and drifts toward OLS. [Fact] [Bound, Jaeger & Baker (1995)](https://doi.org/10.2307/2291055){target="_blank"} showed that *randomly generated* instruments could closely reproduce a famous estimate of the return to schooling. The original estimate used quarter of birth, interacted with many other variables, as instruments.
 
@@ -1616,10 +1608,10 @@ Here $\alpha_i$ absorbs every time-invariant characteristic of unit $i$, observe
 - **Feedback violates strict exogeneity.** If a bad year leads a firm to change its leverage, current leverage depends on past errors. With a lagged dependent variable and fixed effects, the within estimator is biased by roughly $-(1 + \phi)/(T - 1)$ in panels with $T$ periods ([Nickell, 1981](https://doi.org/10.2307/1911408){target="_blank"}). With ten periods and $\phi = 0.5$, the bias is about $-0.17$, a third of the true coefficient. GMM estimators that use lagged levels as instruments address the bias ([Arellano & Bond, 1991](https://doi.org/10.2307/2297968){target="_blank"}). They become weak-instrument problems when $\phi$ is near one.
 - **Fixed effects amplify measurement error**, as §6.4 showed, because demeaning removes signal and keeps noise.
 - **Identification comes from a few switchers.** If the regressor rarely changes within units, the estimate comes from the small and possibly unusual set of units where it does change. State laws and a CEO's characteristics are examples.
-- **Fixed effects can absorb the variation of interest.** With firm fixed effects, the estimated effect of a slow-moving characteristic such as governance quality comes from its noise.
-- **Substitutes for fixed effects give inconsistent estimates.** [Fact] [Gormley & Matsa (2014)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2023868){target="_blank"} show this for two common shortcuts in finance. The shortcuts are subtracting the industry mean from the dependent variable ("industry-adjusting") and adding the group mean of the dependent variable as a control. Use the fixed-effects estimator instead.
+- Fixed effects can absorb the variation of interest. With firm fixed effects, the estimated effect of a slow-moving characteristic such as governance quality comes from its noise.
+- Substitutes for fixed effects give inconsistent estimates. [Fact] [Gormley & Matsa (2014)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2023868){target="_blank"} show this for two common shortcuts in finance. The shortcuts are subtracting the industry mean from the dependent variable ("industry-adjusting") and adding the group mean of the dependent variable as a control. Use the fixed-effects estimator instead.
 
-**In finance.** Empirical corporate finance uses firm fixed effects widely, in studies of capital structure, investment, and payout policy. Fund and manager fixed effects separate skill from style. Stock fixed effects in return-predictability regressions deserve caution, because demeaning a persistent predictor over a short window creates the finite-sample biases of §9.2.
+**In finance.** Empirical corporate finance uses firm fixed effects widely, in studies of capital structure, investment, and payout policy. Fund and manager fixed effects separate skill from style. Stock fixed effects in return-predictability regressions require caution, because demeaning a persistent predictor over a short window creates the finite-sample biases of §9.2.
 
 **When preferred.** Prefer fixed effects when the main worry is a stable unobserved characteristic of each unit. The regressor must also change within units for reasons unrelated to the outcome's recent history.
 
@@ -1658,7 +1650,7 @@ $$
 \hat\tau_{\text{TWFE}} = 3\Big(\tfrac13\,\tau_{E2} - \tfrac16\,\tau_{E3} + \tfrac16\,\tau_{L3}\Big) = \tau_{E2} - \tfrac12\,\tau_{E3} + \tfrac12\,\tau_{L3}.
 $$
 
-**The early group's second-period effect enters with a negative weight.** In period 3 the early group, already treated, serves as the *control* for the late group. TWFE therefore subtracts growth in its treatment effect as if it were a trend. If every effect equals 1, TWFE correctly gives 1. If effects grow with exposure, $(\tau_{E2}, \tau_{E3}, \tau_{L3}) = (1, 2, 1)$, TWFE gives 0.5, while the average effect on the treated is $4/3$. If they grow faster, $(1, 4, 1)$, TWFE gives $-0.5$, **a negative estimate when every treatment effect is positive.** [Fact] [Goodman-Bacon (2021)](https://www.nber.org/papers/w25018){target="_blank"} and [de Chaisemartin & D'Haultfœuille (2020)](https://arxiv.org/abs/1803.08807){target="_blank"} document this mechanism.
+The early group's second-period effect enters with a negative weight. In period 3 the early group, already treated, serves as the *control* for the late group. TWFE therefore subtracts growth in its treatment effect as if it were a trend. If every effect equals 1, TWFE correctly gives 1. If effects grow with exposure, $(\tau_{E2}, \tau_{E3}, \tau_{L3}) = (1, 2, 1)$, TWFE gives 0.5, while the average effect on the treated is $4/3$. If they grow faster, $(1, 4, 1)$, TWFE gives $-0.5$, a negative estimate when every treatment effect is positive. [Fact] [Goodman-Bacon (2021)](https://www.nber.org/papers/w25018){target="_blank"} and [de Chaisemartin & D'Haultfœuille (2020)](https://arxiv.org/abs/1803.08807){target="_blank"} document this mechanism.
 
 The remedy is to compare treated units only with units that are not yet treated or never treated. Several estimators do this. One estimates group-by-period effects and then aggregates them ([Callaway & Sant'Anna, 2021](https://arxiv.org/abs/1803.09015){target="_blank"}). One uses interaction-weighted event studies ([Sun & Abraham, 2021](https://arxiv.org/abs/1804.05785){target="_blank"}). One imputes untreated outcomes from untreated observations ([Borusyak, Jaravel & Spiess, 2024](https://arxiv.org/abs/2108.12419){target="_blank"}). [Roth, Sant'Anna, Bilinski & Poe (2023)](https://arxiv.org/abs/2201.01194){target="_blank"} give a guide to choosing among them. [Baker, Larcker & Wang (2022)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3794018){target="_blank"} show that the problem affects published work in finance and accounting, where staggered designs are common.
 
@@ -1669,13 +1661,13 @@ The remedy is to compare treated units only with units that are not yet treated 
 - **The event-study plot.** Estimated effects in the periods before treatment should be near zero.
 - **Placebo dates and placebo outcomes.** Assign treatment to an earlier date, or look at outcomes it could
   not have affected.
-- **The scale.** Check whether conclusions survive switching between levels and logs.
+- **The scale.** Check whether conclusions remain unchanged when switching between levels and logs.
 
 Pre-trend tests have low power, so passing them is weak evidence. Reporting only designs that pass them also biases the resulting estimates ([Roth, 2022](https://doi.org/10.1257/aeri.20210236){target="_blank"}). A more transparent approach bounds how far post-treatment trends could depart from parallel, in proportion to the departures seen before treatment. It then reports the range of effects consistent with that bound ([Rambachan & Roth, 2023](https://doi.org/10.1093/restud/rdad018){target="_blank"}).
 
 **Failure modes.**
 
-- **Non-parallel trends from selection into timing.** Units adopt a treatment *because* of how their outcomes are evolving. [Fact] Workers who enter training programmes experience an earnings decline just before entering. The decline reverses whether or not the training works, so a naive DiD overstates the effect ([Ashenfelter & Card, 1985](https://www.nber.org/papers/w1489){target="_blank"}). Firms adopt policies when they are in trouble. Mean reversion then looks like a treatment effect.
+- **Non-parallel trends from selection into timing.** Units adopt a treatment *because* of how their outcomes are evolving. [Fact] Workers who enter training programmes experience an earnings decline just before entering. The decline reverses whether or not the training works, so an unadjusted DiD overstates the effect ([Ashenfelter & Card, 1985](https://www.nber.org/papers/w1489){target="_blank"}). Firms adopt policies when they are in trouble. Mean reversion then looks like a treatment effect.
 - **Anticipation.** In financial markets, prices respond at announcement, not at the effective date, so a DiD that uses the effective date misses most of the effect.
 - **Staggered timing with heterogeneous effects**, described above.
 - **Spillovers** to the control group, and changes in the composition of either group over time.
@@ -1712,7 +1704,7 @@ Pre-trend tests have low power, so passing them is weak evidence. Reporting only
 - **Manipulation of the running variable**, which recreates selection at exactly the point where the design
   needs none.
 - **Compound treatments.** Other rules use the same cutoff, so the jump bundles several effects.
-- **A coarse running variable**, which leaves no observations genuinely close to the cutoff.
+- **A coarse running variable**, which leaves no observations close to the cutoff.
 - **Extrapolation.** The effect at the cutoff can differ from the effect anywhere else.
 - **Specification search** over bandwidths, kernels, and polynomial orders.
 
@@ -1732,7 +1724,7 @@ Pre-trend tests have low power, so passing them is weak evidence. Reporting only
 
 **Inference.** Inference uses placebos. Apply the method to every donor as if it had been treated. Then find where the treated unit's post-treatment divergence, relative to its pre-treatment fit, ranks among the placebos. With 19 donors, being the most extreme of 20 units corresponds to a p-value of 0.05.
 
-**Diagnostics.** Check the pre-treatment fit first. If the synthetic unit does not track the treated unit before treatment, do not use it. Also check that the weights are sparse and interpretable, and that results survive dropping each donor in turn.
+**Diagnostics.** Check the pre-treatment fit first. If the synthetic unit does not track the treated unit before treatment, do not use it. Also check that the weights are sparse and interpretable, and that results remain unchanged after dropping each donor in turn.
 
 **Failure modes.**
 
@@ -1771,7 +1763,7 @@ Synthetic difference-in-differences combines synthetic-control unit weights with
   definition outside the data.
 - **Computational fragility**: local optima and sensitivity to starting values.
 - **Many modelling choices**, which give the analyst many degrees of freedom.
-- **Parameters that are not really invariant.** The Lucas critique (§1.2) motivates structural models, but it
+- **Parameters that are not invariant.** The Lucas critique (§1.2) motivates structural models, but it
   applies to them too if the "deep" parameters would change with policy.
 
 **In finance.** Researchers estimate consumption-based asset pricing models by GMM (§5.3). They estimate dynamic corporate finance models by simulated moments ([Hennessy & Whited, 2007](https://doi.org/10.1111/j.1540-6261.2007.01255.x){target="_blank"}). They estimate term-structure models by the Kalman filter. Demand-system asset pricing borrows the structural demand estimation of industrial organisation ([Berry, Levinsohn & Pakes, 1995](https://www.nber.org/papers/w4264){target="_blank"}; [Koijen & Yogo, 2019](https://www.nber.org/papers/w21749){target="_blank"}).
@@ -1799,12 +1791,12 @@ The table compares the designs of this section on the attributes that discrimina
 | Selection on observables | ATE or ATT | Unconfoundedness | Overlap only | Unobserved confounding |
 | Structural | Deep parameters; counterfactuals | The model | Untargeted moments | Misspecification |
 
-[Practice] This chapter ranks the designs by credibility for the effect each design identifies, assuming competent execution. Randomised experiments rank first, then regression discontinuity. Next come instrumental variables with a genuinely random instrument and difference-in-differences with a well-understood policy. Synthetic control and panel fixed effects follow. Selection on observables ranks last. A structural model is as credible as its weakest assumption. The ranking concerns *internal* validity. An experiment on the wrong population can be less useful than a careful observational study of the right one. A regression discontinuity gives no information about units far from its cutoff.
+[Practice] This chapter ranks the designs by credibility for the effect each design identifies, assuming competent execution. Randomised experiments rank first, then regression discontinuity. Next come instrumental variables with a random instrument and difference-in-differences with a well-understood policy. Synthetic control and panel fixed effects follow. Selection on observables ranks last. A structural model is as credible as its weakest assumption. The ranking concerns *internal* validity. An experiment on the wrong population can be less useful than a careful observational study of the right one. A regression discontinuity gives no information about units far from its cutoff.
 
 > ### §7 Key takeaways
 >
 > 1. Every research design obtains an orthogonality condition by making assumptions. Ask which condition the design delivers, and whether its assumptions are worth accepting, before asking about estimators.
-> 2. IV estimates the effect for compliers, not for everyone. Weak instruments bias it toward OLS and make its $t$-test misleading. A true 5% test needs a first-stage $F$ near 105, not 10, and screening on $F > 10$ makes reported results worse, not better.
+> 2. Under the LATE assumptions, IV identifies the average effect for compliers. Weak instruments bias it toward OLS and make its $t$-test misleading. A true 5% test needs a first-stage $F$ near 105, not 10, and screening on $F > 10$ makes reported results worse, not better.
 > 3. Weak instruments turn small exclusion violations into large biases. Always report the reduced form.
 > 4. Fixed effects remove only time-invariant confounders, fail under feedback from outcomes to regressors, and amplify measurement error. Industry-adjusting the dependent variable is not a substitute.
 > 5. With staggered adoption and effects that change over time, two-way fixed effects can report a negative effect when every true effect is positive. Use estimators that compare treated units only with not-yet-treated or never-treated ones.
@@ -1855,9 +1847,9 @@ which equals 1 for uncorrelated returns and exceeds 1 under positive autocorrela
 
 Higher-order **autoregressions** add lags. **Moving-average** models, $y_t = \varepsilon_t + \theta_1\varepsilon_{t-1} + \dots$, model a shock whose effect lasts a fixed number of periods and then stops. **ARMA** models combine the two.
 
-**The Wold decomposition** explains why these simple models are so general. Every covariance-stationary process equals a deterministic component plus an infinite moving average of its own one-step-ahead linear forecast errors. **Linear ARMA models can reproduce the autocovariances of any stationary process, and they capture nothing beyond the autocovariances.** Volatility clustering, asymmetric responses, and any non-linear predictability do not appear in the autocovariances, so these models cannot detect them (§8.6).
+**The Wold decomposition** explains why these simple models are so general. Every covariance-stationary process equals a deterministic component plus an infinite moving average of its own one-step-ahead linear forecast errors. Linear ARMA models can reproduce the autocovariances of any stationary process, and they capture nothing beyond the autocovariances. Volatility clustering, asymmetric responses, and any non-linear predictability do not appear in the autocovariances, so these models cannot detect them (§8.6).
 
-**The Box–Jenkins workflow**, from Box and Jenkins's 1970 book, is still the right order of operations. Identify a candidate model from the sample autocorrelations and partial autocorrelations, estimate it, and check that its residuals look like white noise. Only then forecast. Choosing lag lengths by information criteria involves a trade-off. The **AIC** ([Akaike, 1974](https://doi.org/10.1109/tac.1974.1100705){target="_blank"}) targets forecast accuracy and tends to choose too many lags. The **BIC** ([Schwarz, 1978](https://doi.org/10.1214/aos/1176344136){target="_blank"}) penalises parameters more heavily. It picks the true order with probability approaching one when the true model is among the candidates. [Practice] **Recommendation: use AIC or cross-validation for forecasting, and BIC for describing the dynamics.** Historically, simple ARIMA models forecast US macroeconomic aggregates about as well as the large structural models of the 1960s (§13).
+**The Box–Jenkins workflow**, from Box and Jenkins's 1970 book, is still the right order of operations. Identify a candidate model from the sample autocorrelations and partial autocorrelations, estimate it, and check that its residuals look like white noise. Only then forecast. Choosing lag lengths by information criteria involves a trade-off. The **AIC** ([Akaike, 1974](https://doi.org/10.1109/tac.1974.1100705){target="_blank"}) targets forecast accuracy and tends to choose too many lags. The **BIC** ([Schwarz, 1978](https://doi.org/10.1214/aos/1176344136){target="_blank"}) penalises parameters more heavily. It picks the true order with probability approaching one when the true model is among the candidates. [Practice] Recommendation: use AIC or cross-validation for forecasting, and BIC for describing the dynamics. Historically, simple ARIMA models forecast US macroeconomic aggregates about as well as the large structural models of the 1960s (§13).
 
 ## 8.3 Unit roots and spurious regression
 
@@ -1882,7 +1874,7 @@ The figure shows how severe the problem is. [Simulated] With 100 observations of
      alt="Distribution of t-statistics for regressions of independent white noise and independent random walks, and false rejection rates against sample length">
 ```
 
-The problem has three remedies. Differencing both series answers a different question, about how *changes* relate. Including lagged levels of both variables restores standard inference for some coefficients. If the levels truly move together, one can model the relationship as cointegration. In finance, price levels, dividend–price ratios, interest rates, and volatility are all at or near unit roots. A regression of one price level on another is spurious until shown otherwise.
+The problem has three remedies. Differencing both series answers a different question, about how *changes* relate. Including lagged levels of both variables restores standard inference for some coefficients. If the levels move together, one can model the relationship as cointegration. In finance, price levels, dividend–price ratios, interest rates, and volatility are all at or near unit roots. A regression of one price level on another is spurious until shown otherwise.
 
 ## 8.4 Cointegration and error correction
 
@@ -1948,7 +1940,7 @@ where $\varepsilon_t = \sigma_t z_t$ and $z_t$ is an i.i.d. shock with unit vari
 
 - **The long-run variance** is $\omega/(1 - a - b)$, provided $a + b < 1$.
 - **Persistence** is $a + b$. A variance shock has a half-life of $\ln 0.5/\ln(a+b)$ periods. The half-life is 34 days at 0.98 and 69 days at 0.99. [Fact] Estimates for daily equity index returns typically give $a + b$ in the high 0.9s.
-- **GARCH(1,1) is an ARMA(1,1) in squared shocks.** Writing $v_t = \varepsilon_t^2 - \sigma_t^2$, which is a martingale difference, gives $\varepsilon_t^2 = \omega + (a+b)\varepsilon_{t-1}^2 + v_t - b\,v_{t-1}$. The results of §8.2 apply directly.
+- GARCH(1,1) is an ARMA(1,1) in squared shocks. Writing $v_t = \varepsilon_t^2 - \sigma_t^2$, which is a martingale difference, gives $\varepsilon_t^2 = \omega + (a+b)\varepsilon_{t-1}^2 + v_t - b\,v_{t-1}$. The results of §8.2 apply directly.
 
 Researchers estimate GARCH models by maximum likelihood. Gaussian quasi-maximum likelihood with sandwich standard errors is consistent even though returns are not normal (§5.4). **Asymmetric** versions let volatility respond more to negative returns than to positive ones, which fits equity data better ([Nelson, 1991](https://doi.org/10.2307/2938260){target="_blank"}; [Glosten, Jagannathan & Runkle, 1993](https://doi.org/10.1111/j.1540-6261.1993.tb05128.x){target="_blank"}).
 
@@ -1975,7 +1967,7 @@ A relationship estimated over a long sample assumes that the parameters were con
 
 **Choose the loss function first.** The conditional mean minimises the mean squared error. The conditional median minimises the absolute error. A conditional quantile minimises the asymmetric "tick" loss of quantile regression (§5.5). A forecast is good or bad *for a given loss*. Evaluating a forecast with a different loss from the one it targets gives misleading rankings.
 
-**Evaluate out of sample using only information available at the time.** A **pseudo-out-of-sample** exercise re-estimates the model at each forecast date using only data available at that date, with either a rolling or an expanding window. "Only data available at that date" is stricter than it sounds. It covers the choice of model, the choice of predictors, the tuning of hyperparameters, and the data themselves. Agencies revise macroeconomic data after release. A forecast evaluated with final revised data uses information nobody had ([Croushore & Stark, 2001](https://doi.org/10.1016/s0304-4076(01)00072-0){target="_blank"}). Accounting data become available only months after the period they describe. The out-of-sample $R^2$ of §3.8 is the standard summary.
+Evaluate out of sample using only information available at the time. A **pseudo-out-of-sample** exercise re-estimates the model at each forecast date using only data available at that date, with either a rolling or an expanding window. "Only data available at that date" is stricter than it sounds. It covers the choice of model, the choice of predictors, the tuning of hyperparameters, and the data themselves. Agencies revise macroeconomic data after release. A forecast evaluated with final revised data uses information nobody had ([Croushore & Stark, 2001](https://doi.org/10.1016/s0304-4076(01)00072-0){target="_blank"}). Accounting data become available only months after the period they describe. The out-of-sample $R^2$ of §3.8 is the standard summary.
 
 **Comparing two forecasts.** The **Diebold–Mariano** test takes the difference between two forecasts' losses at each date and tests whether its mean is zero, with a HAC standard error ([Diebold & Mariano, 1995](https://www.nber.org/papers/t0169){target="_blank"}). Diebold and Mariano designed it to compare *forecasts*. The test is invalid for comparing a model with a larger model that nests it when the researcher estimates both. Under the null that the extra predictors are useless, the larger model still incurs estimation error from estimating them. That error inflates its loss and makes the test too conservative, so the test misses real predictive content. [Clark & West (2007)](https://www.nber.org/papers/t0326){target="_blank"} adjust for exactly that estimation noise. [Giacomini & White (2006)](https://doi.org/10.1111/j.1468-0262.2006.00718.x){target="_blank"} reframe the question as a comparison of forecasting *methods*, estimation windows included.
 
@@ -1997,7 +1989,7 @@ A relationship estimated over a long sample assumes that the parameters were con
 
 The view taken here is that equity premium predictability is real, small, and unstable. The econometric problems of §9.2 make its in-sample strength look larger than it is.
 
-**Combine forecasts.** Averaging forecasts from different models is one of the most reliable improvements in forecasting ([Bates & Granger, 1969](https://doi.org/10.1057/jors.1969.103){target="_blank"}). [Fact] Simple equal weights usually beat weights estimated to be optimal. The error in estimating the weights explains this "forecast combination puzzle". That error outweighs the gain from optimising the weights ([Smith & Wallis, 2009](https://doi.org/10.1111/j.1468-0084.2008.00541.x){target="_blank"}). The logic is the same as for the shrinkage of §5.6.
+**Combine forecasts.** Averaging forecasts from different models can reduce forecast error ([Bates & Granger, 1969](https://doi.org/10.1057/jors.1969.103){target="_blank"}). [Fact] Simple equal weights usually beat weights estimated to be optimal. The error in estimating the weights explains this "forecast combination puzzle". That error outweighs the gain from optimising the weights ([Smith & Wallis, 2009](https://doi.org/10.1111/j.1468-0084.2008.00541.x){target="_blank"}). The logic is the same as for the shrinkage of §5.6.
 
 > ### §8 Key takeaways
 >
@@ -2007,7 +1999,7 @@ The view taken here is that equity premium predictability is real, small, and un
 > 4. Unit-root tests have non-standard critical values and low power. Decide whether to difference on economics as much as on tests.
 > 5. A regression of one random walk on an independent one rejects "no relationship" most of the time, and more data make the problem worse. Newey–West does not fix it.
 > 6. Cointegration makes levels regressions meaningful, and screening many pairs for it is a multiple-testing exercise.
-> 7. Granger causality is predictive precedence, not causation. Structural VARs need identifying restrictions, and high-frequency event windows are the most credible source of them for monetary shocks.
+> 7. Granger causality measures whether past values improve prediction conditional on the included information. It does not establish the effect of an intervention. Structural VARs need identifying restrictions, and high-frequency event windows are the most credible source of them for monetary shocks.
 > 8. Volatility is highly persistent and predictable. GARCH(1,1) is an ARMA(1,1) in squared shocks, and realised variance turns high-frequency data into precise measurements of variance.
 > 9. Choose the loss first. Evaluate out of sample with only the information available at the time, use Clark–West instead of Diebold–Mariano for nested models, and average forecasts.
 
@@ -2115,14 +2107,14 @@ A **factor model** says that a few common sources of risk, the **factors**, expl
 
 **Cross-sectional tests: Fama–MacBeth.** The two-pass procedure of [Fama & MacBeth (1973)](https://doi.org/10.1086/260061){target="_blank"} first estimates each asset's factor loadings from time-series regressions. Then, at every date $t$, it regresses the cross-section of returns on the estimated loadings, or on firm characteristics. This gives a slope $\hat\lambda_t$, the period's reward per unit of exposure. The estimate is the time-series average of $\hat\lambda_t$. Its standard error is the standard deviation of $\hat\lambda_t$ divided by $\sqrt T$.
 
-The logic of the standard error defines what the procedure fixes and what it does not. **Each date contributes one observation, so the procedure handles correlation across assets within a date automatically. It does not handle correlation of $\hat\lambda_t$ over time.** With persistent characteristics the slopes are serially correlated, and the time series of $\hat\lambda_t$ needs a Newey–West standard error. It also does not correct for firm-level persistence in the residuals (§9.5).
+The logic of the standard error defines what the procedure fixes and what it does not. Each date contributes one observation, so the procedure handles correlation across assets within a date automatically. It does not handle correlation of $\hat\lambda_t$ over time. With persistent characteristics the slopes are serially correlated, and the time series of $\hat\lambda_t$ needs a Newey–West standard error. It also does not correct for firm-level persistence in the residuals (§9.5).
 
 **Errors in variables.** The loadings used in the second pass are estimates. The second-pass slopes therefore suffer from the attenuation of §6.4, and their standard errors are too small. [Shanken (1992)](https://doi.org/10.1093/rfs/5.1.1){target="_blank"} derived the correction to the standard errors. Grouping stocks into portfolios reduces the noise in the loadings, but it also discards cross-sectional variation. [Ang, Liu & Schwarz (2020)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1106463){target="_blank"} therefore argue for individual stocks with an appropriate correction. [Jegadeesh, Noh, Pukthuanthong, Roll & Wang (2019)](https://doi.org/10.1016/j.jfineco.2019.02.010){target="_blank"} use loadings estimated in separate subsamples as instruments.
 
 **Two problems specific to these tests.**
 
 - **Useless factors look priced.** [Fact] [Kan & Zhang (1999)](http://www-2.rotman.utoronto.ca/~kan/3032/pdf/EmpiricalTestsOftheCAPMAndMulti-factorModels/Kan_Zhang_JF_1999.pdf){target="_blank"} show that a factor unrelated to returns can appear significantly priced in two-pass regressions, and that the problem gets *worse* with longer samples. This is the weak-instrument problem of §7.3 in asset-pricing form. A factor with near-zero loadings makes the second pass divide by a number near zero. Tests robust to this problem exist ([Kleibergen, 2009](https://doi.org/10.1016/j.jeconom.2009.01.013){target="_blank"}).
-- **The usual test assets are easy to fit.** Portfolios sorted on size and book-to-market have a strong factor structure. Almost any candidate factor correlated with the size and value factors therefore fits their average returns with a high cross-sectional $R^2$. [Lewellen, Nagel & Shanken (2010)](https://web.mit.edu/lewellen/www/Documents/AssetPricingTests.pdf){target="_blank"} recommend adding test portfolios unrelated to the sorting characteristics, such as industries. They also recommend reporting a GLS $R^2$, which is tied to the efficiency of the model's factor-mimicking portfolio and imposes a stricter test.
+- The usual test assets are easy to fit. Portfolios sorted on size and book-to-market have a strong factor structure. Almost any candidate factor correlated with the size and value factors therefore fits their average returns with a high cross-sectional $R^2$. [Lewellen, Nagel & Shanken (2010)](https://web.mit.edu/lewellen/www/Documents/AssetPricingTests.pdf){target="_blank"} recommend adding test portfolios unrelated to the sorting characteristics, such as industries. They also recommend reporting a GLS $R^2$, which is tied to the efficiency of the model's factor-mimicking portfolio and imposes a stricter test.
 
 **The SDF approach.** One can write any linear factor model as a stochastic discount factor that is linear in the factors, and estimate it by GMM from $\mathbb{E}[M_{t+1}R^e_{t+1}] = 0$ (§5.3). The [Hansen & Jagannathan (1997)](https://doi.org/10.1111/j.1540-6261.1997.tb04813.x){target="_blank"} distance then measures how far a misspecified model is from pricing the assets correctly, in units an investor can interpret.
 
@@ -2153,11 +2145,11 @@ Finance has run the multiple-testing experiment of §4.8 on a very large scale. 
   against the 35% implied by Hou, Xue & Zhang's criteria. The factors cluster into 13 themes and work out of sample and across
   countries. [Chen & Zimmermann (2022)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3604626){target="_blank"} reproduce
   nearly all of several hundred published predictors using the original papers' own methods, and publish the code.
-- **The case for higher hurdles is hard to identify.** [Chen (2025)](https://arxiv.org/abs/2204.10275){target="_blank"} argues that
+- The case for higher hurdles is hard to identify. [Chen (2025)](https://arxiv.org/abs/2204.10275){target="_blank"} argues that
   the data cannot determine how much higher the hurdle should be, because results that failed the old hurdle were never published.
   False-discovery rates for published findings can be estimated well, and they are modest.
 
-The view taken here is that these positions conflict less than their titles suggest. Hou, Xue & Zhang ask whether an anomaly survives an implementation that downweights microcaps, which is closer to asking whether the anomaly is economically important. Jensen, Kelly & Pedersen, and Chen & Zimmermann, ask whether the original statistical finding reproduces. Both camps find that many anomalies are concentrated in small, illiquid stocks and have weakened since publication. The practical implication is the same from either side. **Recommendation: before believing a new predictor, test it value-weighted, net of costs, out of sample, and against the existing factor themes.**
+The view taken here is that these positions conflict less than their titles suggest. Hou, Xue & Zhang ask whether an anomaly remains significant under an implementation that downweights microcaps, which is closer to asking whether the anomaly is economically important. Jensen, Kelly & Pedersen, and Chen & Zimmermann, ask whether the original statistical finding reproduces. Both camps find that many anomalies are concentrated in small, illiquid stocks and have weakened since publication. The practical implication is the same from either side. Recommendation: before believing a new predictor, test it value-weighted, net of costs, out of sample, and against the existing factor themes.
 
 **Data snooping in trading rules** is the same problem applied to whole trading rules instead of single predictors. [Sullivan, Timmermann & White (1999)](https://doi.org/10.1111/0022-1082.00163){target="_blank"} applied White's reality check (§4.8) to several thousand technical trading rules on a century of daily Dow Jones data. They adjusted for the full search that produced the best rule. In the ten years that followed their original sample, the best rules were not profitable. Earlier, [Lo & MacKinlay (1990)](https://www.nber.org/papers/w3001){target="_blank"} had shown that forming test portfolios on characteristics chosen *because* they are known to be related to returns biases asset-pricing tests toward rejection.
 
@@ -2202,7 +2194,7 @@ Machine learning has changed empirical finance more than any other development o
 
 [Breiman (2001)](https://doi.org/10.1214/ss/1009213726){target="_blank"} described "two cultures" of statistical modelling. One assumes a data-generating model and estimates its parameters. The other treats the mechanism as unknown and optimises predictive accuracy. [Shmueli (2010)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1351252){target="_blank"} put the same point as *explaining* versus *predicting*. [Mullainathan & Spiess (2017)](https://doi.org/10.1257/jep.31.2.87){target="_blank"} give the sharpest form for applied work. Some problems need $\hat Y$, a good prediction of the outcome. Others need $\hat\beta$, a good estimate of a parameter.
 
-Machine learning methods target $\hat Y$ problems and handle them very well. Their parameters serve prediction, not interpretation. When predictors are correlated, a LASSO fitted on two random halves of the same data can select quite different variables while producing nearly identical predictions. The predictions are stable, but the coefficients behind them are unstable. **Feature importances from a predictive model are statements about the model, not about the world.**
+Machine learning methods target $\hat Y$ problems and handle them very well. Their parameters optimise predictive performance and need not have a causal interpretation. When predictors are correlated, a LASSO fitted on two random halves of the same data can select quite different variables while producing nearly identical predictions. The predictions are stable, but the coefficients behind them are unstable. Feature importances from a predictive model are statements about the model, not about the world.
 
 Some decisions need only a prediction. [Kleinberg, Ludwig, Mullainathan & Obermeyer (2015)](https://doi.org/10.1257/aer.p20151023){target="_blank"} call them "prediction policy problems." Deciding whether to carry an umbrella requires a forecast of rain, not the causal effect of umbrellas on rain. In finance, return forecasting, risk models, and default prediction are $\hat Y$ problems. Two examples of $\hat\beta$ problems are evaluating whether a hedging programme reduced a firm's cost of capital and evaluating whether a regulation reduced liquidity.
 
@@ -2218,7 +2210,7 @@ $$
 R^2_{\text{OS}} \approx \rho^2 - \frac{k}{n}\,(1 - \rho^2) \approx \rho^2 - \frac{k}{n},
 $$
 
-which is positive only if $n > k/\rho^2$. With a true monthly $R^2$ of 1% and ten predictors, that threshold is 1,000 months, or 83 years. **An unrestricted regression of monthly returns on ten individually sensible predictors is expected to lose to the historical mean out of sample, even if every predictor is truly informative.** The calculation is this chapter's own, not a published result. It explains why shrinkage, sign restrictions, and forecast combination (§8.8) matter so much in this setting. Each one reduces the effective $k$.
+which is positive only if $n > k/\rho^2$. With a true monthly $R^2$ of 1% and ten predictors, that threshold is 1,000 months, or 83 years. An unrestricted regression of monthly returns on ten individually sensible predictors is expected to lose to the historical mean out of sample, even if every predictor is informative. The chapter supplies this illustrative calculation. It explains why shrinkage, sign restrictions, and forecast combination (§8.8) matter so much in this setting. Each one reduces the effective $k$.
 
 A current debate concerns this same logic. [Kelly, Malamud & Zhou (2024)](https://www.nber.org/papers/w30217){target="_blank"} argue that heavily over-parameterised models can predict returns *better* than parsimonious ones, a "virtue of complexity." Their models have far more parameters than observations and strong ridge shrinkage. [Contested] [Nagel (2025)](https://www.nber.org/papers/w34104){target="_blank"} shows that the method, trained in short rolling windows, reduces to a volatility-timed momentum strategy. That strategy happened to perform well historically. On artificial data in which returns reverse, the method constructs the same strategy. There it performs poorly.
 
@@ -2234,7 +2226,7 @@ Choosing among models trades fit against complexity. The three standard tools ta
 
 $L$ is the maximised likelihood, and $k$ is the number of estimated parameters.
 
-**Inference after selection is invalid.** Researchers often choose a model with the data and then report that model's standard errors as if the model had been fixed in advance. The resulting confidence intervals are too narrow. After data-driven selection, the distribution of an estimator is not normal. The distribution cannot be estimated uniformly well ([Leeb & Pötscher, 2005](https://doi.org/10.1017/s0266466605050036){target="_blank"}). [Fact] The most common instance in applied work is choosing control variables by their significance. The selection drops a control that is insignificant in the outcome equation but strongly correlated with the treatment. The omitted-variable bias of §3.5 then returns. §10.5 gives the fix.
+**Inference after selection is invalid.** Researchers often choose a model with the data and then report that model's standard errors as if the model had been fixed in advance. The resulting confidence intervals are too narrow. After data-driven selection, the distribution of an estimator is not normal. The distribution cannot be estimated uniformly well ([Leeb & Pötscher, 2005](https://doi.org/10.1017/s0266466605050036){target="_blank"}). [Fact] One instance in applied work is choosing control variables by their significance. The selection drops a control that is insignificant in the outcome equation but strongly correlated with the treatment. The omitted-variable bias of §3.5 then returns. §10.5 gives the fix.
 
 ## 10.4 Regularisation
 
@@ -2253,9 +2245,9 @@ Every penalty strength or architecture choice is a hyperparameter, and cross-val
 
 ## 10.5 Machine learning for causal parameters
 
-Machine learning is now used *inside* causal estimators. This is the most important recent development at the boundary between prediction and causal estimation. The problem it solves is common. The target is the effect $\theta$ of a treatment $D$ on $Y$, and $X$ contains many potential confounders. The confounders may outnumber what a regression can handle without overfitting, or they may enter in unknown non-linear ways.
+Machine learning is now used *inside* causal estimators. This method combines flexible prediction with inference on a causal parameter. The problem it solves is common. The target is the effect $\theta$ of a treatment $D$ on $Y$, and $X$ contains many potential confounders. The confounders may outnumber what a regression can handle without overfitting, or they may enter in unknown non-linear ways.
 
-**Why naive approaches fail.** A LASSO of $Y$ on $D$ and $X$ drops controls that are weakly related to $Y$, even when they are strongly related to $D$. The regularisation itself then creates omitted-variable bias.
+**Bias from direct substitution.** A LASSO of $Y$ on $D$ and $X$ drops controls that are weakly related to $Y$, even when they are strongly related to $D$. The regularisation itself then creates omitted-variable bias.
 
 **Post-double selection.** [Belloni, Chernozhukov & Hansen (2014)](https://arxiv.org/abs/1201.0224){target="_blank"} first select the controls that predict $Y$. They then select, separately, the controls that predict $D$. Finally, they regress $Y$ on $D$ and the *union* of the two sets. This keeps a confounder that is strongly related to either side. Inference on $\theta$ is valid under approximate sparsity.
 
@@ -2275,11 +2267,11 @@ This is Frisch–Waugh–Lovell (§3.4) with flexible first stages. It rests on 
 
 The result is a $\sqrt n$-consistent, approximately normal $\hat\theta$ with an ordinary sandwich standard error. It is the general moment-condition form of §1.5 with a carefully chosen $\psi$. For effects that vary with characteristics, **causal forests** estimate the conditional average treatment effect with valid confidence intervals ([Wager & Athey, 2018](https://arxiv.org/abs/1510.04342){target="_blank"}). [Athey & Imbens (2019)](https://arxiv.org/abs/1903.10075){target="_blank"} survey these methods.
 
-**Machine learning does not create identification.** DML still requires unconfoundedness given $X$ (§6.6). It makes adjusting for many controls feasible without bias. It does not make the controls sufficient. Machine learning is an estimator, not a research design.
+**Machine learning does not create identification.** DML still requires unconfoundedness given $X$ (§6.6). It makes adjusting for many controls feasible without bias. It does not make the controls sufficient. Machine-learning estimators still require a research design for causal interpretation.
 
 ## 10.6 Validation with dependent data
 
-Cross-validation estimates out-of-sample loss accurately only if the held-out data are truly unseen. Random $K$-fold cross-validation assumes that the observations are exchangeable. With time series, overlapping labels, or assets that share shocks, that assumption fails. Information then leaks from the training folds into the test folds. Leaks take three common forms:
+Cross-validation estimates out-of-sample loss accurately only if the held-out data are unseen. Random $K$-fold cross-validation assumes that the observations are exchangeable. With time series, overlapping labels, or assets that share shocks, that assumption fails. Information then leaks from the training folds into the test folds. Leaks take three common forms:
 
 - **Serial dependence.** A test observation's neighbours in time belong to the training set and carry information about it.
 - **Overlapping labels.** A 20-day forward return on Monday and one on Tuesday share 19 days. With one in training and one
@@ -2300,12 +2292,12 @@ The remedies follow from the leaks:
 
 > ### §10 Key takeaways
 >
-> 1. Machine learning answers $\hat Y$ questions, and econometric designs answer $\hat\beta$ questions. Feature importances describe a model, not the world.
+> 1. Machine learning answers $\hat Y$ questions, and econometric designs answer $\hat\beta$ questions. Feature importances describe how the fitted model uses its inputs. They do not identify causal effects.
 > 2. In-sample fit overstates out-of-sample fit by about $2\sigma^2k/n$. For return prediction, an unrestricted regression needs roughly $k/\rho^2$ observations just to beat the historical mean.
 > 3. AIC targets prediction, BIC targets the true model, and cross-validation targets out-of-sample loss directly. Standard errors after data-driven model selection are invalid.
 > 4. Shrinkage is the main defence against overfitting. Realistic out-of-sample monthly $R^2$ values for individual stocks are fractions of a percent, and they are economically meaningful.
 > 5. Selecting controls by significance recreates omitted-variable bias. Use double selection or double machine learning, whose orthogonal moments and cross-fitting deliver valid inference on a causal parameter.
-> 6. Machine learning is an estimator, not a research design. DML still needs unconfoundedness.
+> 6. Machine-learning estimators still require a research design for causal interpretation. DML still needs unconfoundedness.
 > 7. Random $K$-fold cross-validation leaks on time series, overlapping labels, and panels. Walk forward, purge, embargo, group by date, and treat hyperparameter search as multiple testing.
 
 ```{=latex}
@@ -2322,16 +2314,15 @@ The previous sections describe methods. This one describes the habits that decid
 
 1. **The question and the estimand.** This part fixes the decision that the answer will inform and the exact population quantity that would
    inform it. A wrong estimand makes everything downstream irrelevant.
-2. **The data.** This part covers how each variable was measured, when it was known, and who is missing. Data errors are the most
-   common cause of wrong results, and the least discussed.
+2. **The data.** This part covers how each variable was measured, when it was known, and who is missing. Errors in these fields can invalidate the estimated relationship.
 3. **The identification strategy**, or for a prediction problem, the validation design. Here the orthogonality
    condition holds or fails.
 4. **The specification**: functional form, controls, sample definition.
-5. **Inference**: the meat.
+5. **Inference**: the sampling assumptions and variance estimator.
 6. **The estimator.**
 7. **Software and computation.**
 
-Researchers usually allocate effort in close to the reverse order, because the interesting tools are at the bottom of the list and the tedious work is at the top. The allocation that works follows the list. The early stages are most of the analysis, not preliminaries to it.
+The recommended workflow follows this order. The early stages establish the target, sample and identifying assumptions that determine how later estimates can be interpreted.
 
 ## 11.2 A workflow
 
@@ -2355,7 +2346,7 @@ flowchart TD
     style K fill:#0b6e75,color:#fff
 ```
 
-Researchers most often skip two steps, so they deserve emphasis. **Step 3** separates choices from the data that evaluate them (§4.8). A note dated before the analyst examines the outcome data is enough for most internal research. **Step 5** catches problems that no estimator can catch. [Anscombe (1973)](https://doi.org/10.1080/00031305.1973.10478966){target="_blank"} constructed four datasets with identical means, variances, correlations, and regression lines. The four datasets look completely different when plotted. Binned scatter plots are the standard way to look at a conditional mean with many observations. They have their own pitfalls. One is residualising the controls in a way that distorts the plot ([Cattaneo, Crump, Farrell & Feng, 2024](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3344739){target="_blank"}).
+Two steps require explicit checks. **Step 3** separates choices from the data that evaluate them (§4.8). A note dated before the analyst examines the outcome data is enough for most internal research. **Step 5** catches problems that no estimator can catch. [Anscombe (1973)](https://doi.org/10.1080/00031305.1973.10478966){target="_blank"} constructed four datasets with identical means, variances, correlations, and regression lines. The four datasets look completely different when plotted. Binned scatter plots are the standard way to look at a conditional mean with many observations. They have their own pitfalls. One is residualising the controls in a way that distorts the plot ([Cattaneo, Crump, Farrell & Feng, 2024](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3344739){target="_blank"}).
 
 The dotted arrow matters as much as the solid ones. When a design diagnostic fails, return to the identification argument. Do not search for a specification in which the diagnostic passes.
 
@@ -2363,7 +2354,7 @@ The dotted arrow matters as much as the solid ones. When a design diagnostic fai
 
 [Practice] Data errors, not econometric errors, cause most wrong results in empirical finance. Six data errors recur:
 
-- **Joins.** Merges that silently duplicate or drop rows. Count rows before and after every join, and check key
+- **Joins.** Merges that duplicate or drop rows. Count rows before and after every join, and check key
   uniqueness on both sides.
 - **Units and scales.** Returns can be in percent in one table and decimals in another. Other mismatches are thousands versus millions, currencies,
   and share counts before and after splits.
@@ -2391,7 +2382,7 @@ The dotted arrow matters as much as the solid ones. When a design diagnostic fai
 ## 11.5 Reporting
 
 - **Report magnitudes with intervals**, in units a decision-maker understands (§4.10).
-- **Show the design, not just the estimate.** For IV, the first stage and the reduced form. For difference-in-differences,
+- Report the research design alongside the estimate. For IV, the first stage and the reduced form. For difference-in-differences,
   the event-study plot. For regression discontinuity, the binned outcome around the cutoff and the density test. For synthetic
   control, the pre-treatment fit and the placebo distribution. For selection on observables, the overlap of propensity scores.
 - **Report every analysis attempted.** State the number of specifications estimated, the choices made after seeing the data, and which
@@ -2501,7 +2492,7 @@ flowchart LR
     style R5 fill:#a8452b,color:#fff
 ```
 
-The shading runs from variation that is random by construction to variation that is random only by assumption. The diagram draws the meat separately because the meat is not a design. Every design needs one. Choosing it is a question about the data, not about identification.
+The shading runs from variation that is random by construction to variation that is random only by assumption. The diagram draws the meat separately because the meat is not a design. Every design needs one. Its choice depends on the dependence structure of the data and does not establish identification.
 
 ## 12.2 Equivalences
 
@@ -2579,10 +2570,10 @@ The table lists terms that carry more than one meaning, so that a reader can tel
 
 The four axes of the product space do not matter equally.
 
-- **For causal questions, the identifying variation dominates.** LaLonde's comparison (§1.1) and its successors show estimates on the same data varying by more than the effect itself when the source of variation changes. [Practice] Under a *fixed* identifying assumption with good overlap, different estimators tend to agree with each other ([Imbens & Xu, 2025](https://arxiv.org/abs/2406.00827){target="_blank"}). Their agreement with the truth depends on the assumption, not on the estimator.
+- For causal questions, the identifying variation dominates. LaLonde's comparison (§1.1) and its successors show estimates on the same data varying by more than the effect itself when the source of variation changes. [Practice] Under a *fixed* identifying assumption with good overlap, different estimators tend to agree with each other ([Imbens & Xu, 2025](https://arxiv.org/abs/2406.00827){target="_blank"}). Their agreement with the truth depends on the assumption, not on the estimator.
 - **For inference, the meat dominates.** Choosing the wrong dependence structure changes standard errors by factors of two to seven in realistic settings (§4.4, §4.5, §9.2). No estimator choice has an effect of that size on precision.
-- **For prediction, the effective number of parameters relative to the signal dominates.** With a low signal-to-noise ratio, the $k/n$ term of §10.2 decides whether a model beats a naive benchmark. That is why shrinkage and combination beat more complex models.
-- **The estimator is rarely the binding choice.** The exceptions are the weak-identification cases (weak instruments, many moments, near-unit roots), where the default estimator's approximations fail.
+- For prediction, the effective number of parameters relative to the signal dominates. With a low signal-to-noise ratio, the $k/n$ term of §10.2 decides whether a model beats a historical-mean benchmark. That is why shrinkage and combination beat more complex models.
+- The estimator is rarely the binding choice. The exceptions are the weak-identification cases (weak instruments, many moments, near-unit roots), where the default estimator's approximations fail.
 
 > ### §12 Key takeaways
 >
@@ -2598,7 +2589,7 @@ The four axes of the product space do not matter equally.
 
 # 13. How the field evolved {#13-history}
 
-The history explains why the field's concerns are what they are, so it merits a few thousand words. It explains why an econometrician's first concern is "identification". It also explains why researchers cluster standard errors as a matter of habit, and why a finance seminar asks about data mining before it asks about the model. This section summarises each era in four parts: its contribution, what changed as a result, its limitations, and what survives. The timeline shows the six eras.
+The history explains why the field's concerns are what they are, so it merits a few thousand words. It explains why an econometrician's first concern is "identification". It also explains why researchers cluster standard errors as a matter of habit, and why a finance seminar asks about data mining before it asks about the model. This section summarises each era in four parts: its contribution, what changed as a result, its limitations, and its continuing applications. The timeline shows the six eras.
 
 ```mermaid
 timeline
@@ -2633,7 +2624,7 @@ timeline
 
 **Limitations.** The identifying restrictions came from economic theory, and researchers accepted them without testing them. Computing power and data were too limited to test much. [Koopmans (1947)](https://doi.org/10.2307/1928627){target="_blank"} attacked the NBER's empirical business-cycle measurement as "measurement without theory." The attack opened an argument between theory-led and data-led empirical work that continues (§7.8).
 
-**Lasting influence.** The structural tradition and the language of identification survive from this era. Frisch and Tinbergen shared the first economics Nobel prize in 1969. Haavelmo received the prize in 1989.
+**Lasting influence.** The structural tradition and the language of identification remain in use from this era. Frisch and Tinbergen shared the first economics Nobel prize in 1969. Haavelmo received the prize in 1989.
 
 ## 13.3 Era III — Large models and their critics (1960–1980)
 
@@ -2657,17 +2648,17 @@ timeline
 
 **Limitations.** Robust inference did not address identification. The specification searches that Leamer was about to attack continued unchanged.
 
-**Lasting influence.** Nearly all of the standard-error practice of §4 survives from this era, as do GARCH, GMM in asset pricing, and cointegration. Heckman and McFadden shared the 2000 Nobel prize. Engle and Granger shared the 2003 prize. Hansen shared the 2013 prize with Fama and Shiller.
+**Lasting influence.** Nearly all of the standard-error practice of §4 remains in use from this era, as do GARCH, GMM in asset pricing, and cointegration. Heckman and McFadden shared the 2000 Nobel prize. Engle and Granger shared the 2003 prize. Hansen shared the 2013 prize with Fama and Shiller.
 
 ## 13.5 Era V — The credibility revolution (1983–2010)
 
-*Thesis: credible causal claims come from research design, not from modelling.*
+*Thesis: causal interpretation requires a research design that supports the identifying assumptions.*
 
 **Contribution.** [Leamer (1983)](https://pricetheory.uchicago.edu/levitt/Papers/Leamer1983.pdf){target="_blank"} argued that specification searches made most econometric conclusions fragile. [LaLonde (1986)](https://ideas.repec.org/a/aea/aecrev/v76y1986i4p604-20.html){target="_blank"} showed non-experimental estimators failing against an experimental benchmark (§1.1). The response was to look for variation that was random for reasons outside the model. Examples are a draft lottery ([Angrist, 1990](https://economics.mit.edu/sites/default/files/publications/Angrist%201990%20-%20Lifetime%20Earnings%20and%20the%20Vietname%20.pdf){target="_blank"}), quarter of birth ([Angrist & Krueger, 1991](https://www.nber.org/papers/w3572){target="_blank"}), and a minimum-wage increase in one state but not its neighbour ([Card & Krueger, 1994](https://www.nber.org/papers/w4509){target="_blank"}). The theory followed. It produced LATE ([Imbens & Angrist, 1994](https://www.nber.org/papers/t0118){target="_blank"}) and weak instruments ([Bound, Jaeger & Baker, 1995](https://doi.org/10.2307/2291055){target="_blank"}; [Staiger & Stock, 1997](https://www.nber.org/papers/t0151){target="_blank"}). It also produced regression discontinuity ([Hahn, Todd & van der Klaauw, 2001](https://doi.org/10.1111/1468-0262.00183){target="_blank"}), synthetic control ([Abadie & Gardeazabal, 2003](https://www.nber.org/papers/w8478){target="_blank"}), and clustering in difference-in-differences ([Bertrand, Duflo & Mullainathan, 2004](https://www.nber.org/papers/w8841){target="_blank"}). Angrist and Pischke's *Mostly Harmless Econometrics* (2009) and their 2010 essay named the movement.
 
 **What changed.** "What is your identification strategy?" became the first question in applied microeconomics and in much of empirical corporate finance. Randomised field experiments spread through development economics. Banerjee, Duflo, and Kremer shared the 2019 Nobel prize for experiments. Card, Angrist, and Imbens shared the 2021 prize for natural experiments.
 
-**Limitations.** The designs produce local estimands and have limited external validity, as the structural side argued forcefully ([Keane, 2010](https://doi.org/10.1016/j.jeconom.2009.09.003){target="_blank"}; [Deaton, 2010](https://doi.org/10.1257/jel.48.2.424){target="_blank"}; [Heckman, 2010](https://www.nber.org/papers/w16110){target="_blank"}). The later evidence on p-hacking shows that designs constrain researcher discretion without removing it (§11.5).
+**Limitations.** The designs produce local estimands and have limited external validity, as structural researchers argued ([Keane, 2010](https://doi.org/10.1016/j.jeconom.2009.09.003){target="_blank"}; [Deaton, 2010](https://doi.org/10.1257/jel.48.2.424){target="_blank"}; [Heckman, 2010](https://www.nber.org/papers/w16110){target="_blank"}). The later evidence on p-hacking shows that designs constrain researcher discretion without removing it (§11.5).
 
 **Lasting influence.** This approach is the dominant paradigm of applied microeconomics and of causal work in corporate finance.
 
@@ -2748,7 +2739,7 @@ flowchart TD
     Q0 --> C["Causal effect"]
     Q0 --> S["Structural parameter<br/>or counterfactual"]
     P --> P1{"Weak signal<br/>relative to noise?"}
-    P1 -->|"yes, as with returns"| P2["Few parameters, shrinkage,<br/>forecast combination;<br/>beat a naive benchmark"]
+    P1 -->|"yes, as with returns"| P2["Few parameters, shrinkage,<br/>forecast combination;<br/>beat a historical-mean benchmark"]
     P1 -->|"no"| P3["Flexible models<br/>with regularisation"]
     C --> C1{"Can treatment<br/>be randomised?"}
     C1 -->|"yes"| E["Randomised experiment"]
@@ -2789,24 +2780,24 @@ A reading order follows the same sequence. Start with *Mastering 'Metrics* for i
 
 These recommendations condense the chapter for a practitioner starting empirical work.
 
-1. **Write down the estimand before analysing the data.** If no population quantity can be named that would answer the question, no estimate will answer it.
+1. Write down the estimand before analysing the data. If no population quantity can be named that would answer the question, no estimate will answer it.
 2. **Ask which experiment the study approximates**, and where the approximation fails.
 3. **Count the independent units** before trusting a standard error: clusters, treated clusters, and non-overlapping periods. The rows do not matter.
-4. **Plot the raw data and the reduced form** before estimating anything more elaborate.
+4. Plot the raw data and the reduced form before estimating anything more elaborate.
 5. **Controls can introduce bias.** Draw the causal graph, and never control for anything the treatment could have caused.
-6. **Treat any $t$-statistic below about 3 that a search produced as a hypothesis**, not a finding.
+6. Treat any $t$-statistic below about 3 that a search produced as a hypothesis, not a finding.
 7. **Compute the minimum detectable effect first.** If the plausible effect is smaller, a significant result is more likely an exaggeration than a discovery.
-8. **A backtest estimates a mean from dependent data after a search.** Expect it to shrink out of sample, even when the analyst made no error.
-9. **Use the simplest estimator the design allows**, and spend the effort on data and diagnostics.
-10. **Simulate the method on data with a known answer**, including data where the answer is zero. Simulations produced every figure in this chapter, and each one found a failure that the textbook formula misses.
-11. **Keep a log of every analysis run.** A log is the only way to count the analyses attempted.
-12. **For prediction, the only valid test sample is one the model never saw. For causation, the nearest equivalent is a placebo test.**
+8. A backtest estimates a mean from dependent data after a search. Expect it to shrink out of sample, even when the analyst made no error.
+9. Use the simplest estimator the design allows, and spend the effort on data and diagnostics.
+10. Simulate the method on data with a known answer, including data where the answer is zero. Simulations produced every figure in this chapter, and each one found a failure that the textbook formula misses.
+11. Keep a log of every analysis run. A log is the only way to count the analyses attempted.
+12. For prediction, the only valid test sample is one the model never saw. For causation, the nearest equivalent is a placebo test.
 
 ## 14.5 What is and is not known
 
 **Settled.** The mathematics of estimation and inference is settled. It covers moment conditions, the sandwich, and the asymptotic theory behind both. The mechanisms of failure are also settled: omitted variables, measurement error, simultaneity, selection, colliders, spurious regression, and specification search. So is the need for inference that accounts for the dependence in the data. For causal questions, the source of variation matters far more than the choice of estimator, and this is settled as well.
 
-**Contested.** Four questions remain open. The first is how much weight local, design-based estimates should get relative to structural models (§7.8). The second is how many published return predictors reflect real, exploitable effects (§9.6). The third is whether heavily over-parameterised models really improve return prediction (§10.2). The fourth is how far pre-analysis plans and multiple-testing hurdles should go, given their cost in missed discoveries (§4.8, §9.6).
+**Contested.** Four questions remain open. The first is how much weight local, design-based estimates should get relative to structural models (§7.8). The second is how many published return predictors reflect real, exploitable effects (§9.6). The third is whether heavily over-parameterised models improve return prediction (§10.2). The fourth is how far pre-analysis plans and multiple-testing hurdles should go, given their cost in missed discoveries (§4.8, §9.6).
 
 **Open.** Three problems are both important and unsolved. The first is **inference with few independent episodes**. Finance has one history, a handful of crises, and a few regimes. No standard-error formula creates independence that the data lack. The second is **external validity**, which asks when an effect estimated in one market, period, or population transfers to another. Most of the field's tools do not address it. The third is **interference and reflexivity**. In markets, one participant's treatment changes the prices that the others face. This violates the no-interference assumption, a central assumption of causal inference. Publishing a finding also changes the process that produced it.
 
@@ -2858,7 +2849,7 @@ This section groups the references by kind, because readers read the kinds diffe
   Princeton University Press. — Asset pricing as GMM on the stochastic discount factor.
 - **Cattaneo, Idrobo & Titiunik (2020).** [*A Practical Introduction to Regression Discontinuity Designs: Foundations.*](https://arxiv.org/abs/1911.09511)
   Cambridge University Press. — The implementation guide to regression discontinuity, by the authors of its standard tools.
-- **Chernozhukov, Hansen, Kallus, Spindler & Syrgkanis (2024).** [*Applied Causal Inference Powered by ML and AI.*](https://causalml-book.org/)
+- Chernozhukov, Hansen, Kallus, Spindler & Syrgkanis (2024). [*Applied Causal Inference Powered by ML and AI.*](https://causalml-book.org/)
   Free online. — Double machine learning and related methods, from the authors who developed them.
 - **Hastie, Tibshirani & Friedman (2009).** [*The Elements of Statistical Learning*, 2nd ed.](https://hastie.su.domains/ElemStatLearn/)
   Springer; free online. — The machine-learning reference an econometrician can read.
@@ -2875,7 +2866,7 @@ This list links no stable free copies.
   See [Stock & Trebbi (2003)](https://doi.org/10.1257/089533003769204416) for the history.
 - **Tinbergen, J. (1939).** *Statistical Testing of Business-Cycle Theories.* League of Nations. — The first macroeconometric
   models. [Keynes (1939)](https://doi.org/10.1093/ej/49.195.558){target="_blank"} criticised them.
-- **Box, G. E. P. & Jenkins, G. M. (1970).** *Time Series Analysis: Forecasting and Control.* Holden-Day. — The ARIMA methodology
+- Box, G. E. P. & Jenkins, G. M. (1970). *Time Series Analysis: Forecasting and Control.* Holden-Day. — The ARIMA methodology
   of §8.2.
 - **Goldberger, A. S. (1991).** *A Course in Econometrics.* Harvard University Press. — Econometrics built from the conditional
   expectation function, and the origin of "micronumerosity."
@@ -3129,7 +3120,7 @@ This list links no stable free copies.
 
 **Regression discontinuity**
 
-- **Hahn, Todd & van der Klaauw (2001).** ["Identification and Estimation of Treatment Effects with a Regression-Discontinuity Design."](https://doi.org/10.1111/1468-0262.00183)
+- Hahn, Todd & van der Klaauw (2001). ["Identification and Estimation of Treatment Effects with a Regression-Discontinuity Design."](https://doi.org/10.1111/1468-0262.00183)
   *Econometrica* 69(1), 201–209. — Regression discontinuity formalised.
 - **McCrary (2008).** ["Manipulation of the Running Variable in the Regression Discontinuity Design: A Density Test."](https://www.nber.org/papers/t0334)
   *Journal of Econometrics* 142(2), 698–714. — The density test.
@@ -3160,7 +3151,7 @@ This list links no stable free copies.
   Analysis and Management* 39(2), 510–532. — Specification search in synthetic control.
 - **Abadie (2021).** ["Using Synthetic Controls: Feasibility, Data Requirements, and Methodological Aspects."](https://doi.org/10.1257/jel.20191450)
   *Journal of Economic Literature* 59(2), 391–425. — When synthetic control is appropriate.
-- **Arkhangelsky, Athey, Hirshberg, Imbens & Wager (2021).** ["Synthetic Difference-in-Differences."](https://arxiv.org/abs/1812.09970)
+- Arkhangelsky, Athey, Hirshberg, Imbens & Wager (2021). ["Synthetic Difference-in-Differences."](https://arxiv.org/abs/1812.09970)
   *American Economic Review* 111(12), 4088–4118. — Combining synthetic control and difference-in-differences.
 - **Berry, Levinsohn & Pakes (1995).** ["Automobile Prices in Market Equilibrium."](https://www.nber.org/papers/w4264) *Econometrica* 63(4),
   841–890. — Structural demand estimation with instruments.
@@ -3332,7 +3323,7 @@ This list links no stable free copies.
   Studies* 29(1), 5–68. — The many proposed factors and the $t > 3$ hurdle.
 - **McLean & Pontiff (2016).** ["Does Academic Research Destroy Stock Return Predictability?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2156623)
   *Journal of Finance* 71(1), 5–32. — Returns 26% lower out of sample and 58% lower after publication.
-- **Jegadeesh, Noh, Pukthuanthong, Roll & Wang (2019).** ["Empirical Tests of Asset Pricing Models with Individual Assets: Resolving the Errors-in-Variables Bias in Risk Premium Estimation."](https://doi.org/10.1016/j.jfineco.2019.02.010)
+- Jegadeesh, Noh, Pukthuanthong, Roll & Wang (2019). ["Empirical Tests of Asset Pricing Models with Individual Assets: Resolving the Errors-in-Variables Bias in Risk Premium Estimation."](https://doi.org/10.1016/j.jfineco.2019.02.010)
   *Journal of Financial Economics* 133(2), 273–298. — Instrumented betas for individual stocks.
 - **Ang, Liu & Schwarz (2020).** ["Using Stocks or Portfolios in Tests of Factor Models."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1106463)
   *Journal of Financial and Quantitative Analysis* 55(3), 709–750. — Portfolios discard information.
@@ -3363,7 +3354,7 @@ This list links no stable free copies.
   Economic Review* 105(5), 491–495. — Decisions that need only predictions.
 - **Mullainathan & Spiess (2017).** ["Machine Learning: An Applied Econometric Approach."](https://doi.org/10.1257/jep.31.2.87) *Journal of
   Economic Perspectives* 31(2), 87–106. — $\hat Y$ versus $\hat\beta$.
-- **Chernozhukov, Chetverikov, Demirer, Duflo, Hansen, Newey & Robins (2018).** ["Double/Debiased Machine Learning for Treatment and Structural Parameters."](https://arxiv.org/abs/1608.00060)
+- Chernozhukov, Chetverikov, Demirer, Duflo, Hansen, Newey & Robins (2018). ["Double/Debiased Machine Learning for Treatment and Structural Parameters."](https://arxiv.org/abs/1608.00060)
   *Econometrics Journal* 21(1), C1–C68. — DML.
 - **Wager & Athey (2018).** ["Estimation and Inference of Heterogeneous Treatment Effects Using Random Forests."](https://arxiv.org/abs/1510.04342)
   *Journal of the American Statistical Association* 113(523), 1228–1242. — Causal forests.
@@ -3411,7 +3402,7 @@ A bibliography that lists only a field's methods leaves out the criticism of the
 - **Mellon (2025).** ["Rain, Rain, Go Away: 194 Potential Exclusion-Restriction Violations for Studies Using Weather as an Instrumental Variable."](https://doi.org/10.1111/ajps.12894)
   *American Journal of Political Science* 69(3), 881–898. — One instrument, hundreds of channels.
 
-## 15.12 If you only read ten things
+## 15.12 Selected readings
 
 In this order:
 
@@ -3434,7 +3425,7 @@ In this order:
 
 This appendix explains the concepts that the main text uses without explaining them. The intended reader is comfortable with mathematics but does not do econometrics for a living. This reader meets "fixed-$b$ critical values" or "Neyman orthogonality" in the middle of an argument. The reader wants the idea, not a textbook chapter, and prefers not to leave the chapter to find it.
 
-The entries follow **dependency** order, not alphabetical order. Seven parts group them, and the parts also follow dependency order, so later entries build on earlier ones. Each entry gives the idea in words first. It then gives the formal definition, the reason the concept appears in this chapter, and a pointer to deeper reading. Notation follows the notation table of the main text. Where a standard formula from another literature uses conflicting letters, the entry says so and keeps those letters local to the entry.
+The entries follow dependency order. Seven parts group them, and the parts also follow dependency order, so later entries build on earlier ones. Each entry gives the idea in words first. It then gives the formal definition, the reason the concept appears in this chapter, and a pointer to deeper reading. Notation follows the notation table of the main text. Where a standard formula from another literature uses conflicting letters, the entry says so and keeps those letters local to the entry.
 
 The *argument* of the chapter does not depend on this material. Implementing the methods depends on much of it.
 
@@ -3551,7 +3542,7 @@ the long-run variance of §4.5. Kernel estimators such as Newey–West estimate 
 6 and 10.
 
 ## A.6 Fixed-$b$ asymptotics {#a6}
-**The idea.** Conventional theory for HAC standard errors assumes that the bandwidth is a vanishing fraction of the sample. Under that assumption, analysts can treat the estimated long-run variance as exact. In real samples the bandwidth is a noticeable fraction of $T$, and the variance estimate is itself noisy. A $t$-statistic that divides by it therefore has fatter tails than a normal. **Fixed-$b$** theory holds the ratio $b = L/T$ fixed as the sample grows. It derives the distribution that the $t$-statistic actually has. It gives critical values that account for the noise in the denominator.
+**The idea.** Conventional theory for HAC standard errors assumes that the bandwidth is a vanishing fraction of the sample. Under that assumption, analysts can treat the estimated long-run variance as exact. In real samples the bandwidth is a noticeable fraction of $T$, and the variance estimate is itself noisy. A $t$-statistic that divides by it therefore has fatter tails than a normal. **Fixed-$b$** theory holds the ratio $b = L/T$ fixed as the sample grows. It derives the distribution that the $t$-statistic has. It gives critical values that account for the noise in the denominator.
 
 **Formally.** With $b$ fixed, the HAC $t$-statistic converges to a nonstandard distribution that depends on the kernel and on $b$. Its critical values rise with $b$. For the equal-weighted cosine estimator with $\nu$ terms, the limit is exactly Student-$t$ with $\nu$ degrees of freedom, which makes the method easy to use. Larger bandwidths reduce the bias of the variance estimate. They also add noise, and fixed-$b$ critical values account for that noise. [Lazarus, Lewis, Stock & Watson (2018)](https://doi.org/10.1080/07350015.2018.1506926){target="_blank"} optimise this trade-off.
 
@@ -3562,10 +3553,10 @@ the long-run variance of §4.5. Kernel estimators such as Newey–West estimate 
 
 ---
 
-**Part II — Likelihood, information, and priors.** This part covers what maximum likelihood estimates when the model is wrong, why it is efficient when the model is right, and how priors become penalties.
+Part II — Likelihood, information, and priors. This part covers what maximum likelihood estimates under model misspecification, why it is efficient when the model is right, and how priors become penalties.
 
 ## A.7 Kullback–Leibler divergence and pseudo-true parameters {#a7}
-**The idea.** A misspecified model cannot match the true distribution of the data, but some parameter values bring it closer than others. **Kullback–Leibler divergence** measures "closer" as the average shortfall in log-likelihood from using the model instead of the truth. Maximum likelihood on a wrong model converges to the parameter that minimises this divergence. This value is the **pseudo-true** value. Whether it is the parameter of interest depends on which parts of the model are wrong.
+**The idea.** A misspecified model cannot match the true distribution of the data, but some parameter values bring it closer than others. **Kullback–Leibler divergence** measures "closer" as the average shortfall in log-likelihood from using the model instead of the truth. Maximum likelihood on a wrong model converges to the parameter that minimises this divergence. This value is the **pseudo-true** value. Whether it is the parameter of interest depends on which parts of the model are misspecified.
 
 **Formally.** For a true density $p$ and a model density $q_\theta$,
 
@@ -3630,7 +3621,7 @@ underlies the forecast-combination puzzle of §8.8 and the winner's curse of §4
 **Deeper.** [Efron & Morris (1977)](https://doi.org/10.1038/scientificamerican0577-119){target="_blank"}.
 
 ## A.11 The truncated normal and the inverse Mills ratio {#a11}
-**The idea.** Suppose an outcome is observed only when an unobserved index is high enough. A wage is observed only when someone chose to work. A fund's return is observed only when the fund survived. The observed errors then have a non-zero mean, because they belong to the units that selection favoured. The shift in their average depends on how likely selection was. For normal errors the shift has a closed form, the **inverse Mills ratio**. Heckman's selection correction adds it to the regression as the omitted variable.
+**The idea.** Suppose an outcome is observed only when an unobserved index is high enough. A wage is observed only when someone chose to work. A fund's return is observed only while the fund remains in the dataset. The observed errors then have a non-zero mean, because they belong to the units that selection favoured. The shift in their average depends on how likely selection was. For normal errors the shift has a closed form, the **inverse Mills ratio**. Heckman's selection correction adds it to the regression as the omitted variable.
 
 **Formally.** For $v \sim N(0,1)$, $\mathbb{E}[v \mid v > -a] = \varphi(a)/\Phi(a) \equiv \lambda(a)$, which is large when $a$ is small and near zero when $a$ is large. Selection is rare in the first case, and only large $v$ get through. In Heckman's model, $Y_i =
 X_i'\beta + u_i$ is observed only if $W_i'\gamma_s + v_i > 0$, with $(u_i, v_i)$ jointly normal, $\operatorname{Var}(v_i)
@@ -3832,7 +3823,7 @@ splits the sample into folds, fits $\hat\ell$ and $\hat\pi$ on all folds but one
 
 ---
 
-**Part V — Time series and volatility.**
+Part V — Time series and volatility.
 
 ## A.25 The Kalman filter {#a25}
 **The idea.** Many economic quantities are never observed directly. Examples are the true level of a trend, a factor that drives the yield curve, and an expected return. The **Kalman filter** estimates such an unobserved state from noisy observations. Each period it predicts the state and the next observation, compares the prediction with the actual observation, and corrects the predicted state in proportion to the difference. The correction is larger when the prediction was uncertain and smaller when the observation is noisy. The prediction errors also give the likelihood of the model, so maximum likelihood can estimate its parameters.
@@ -3965,7 +3956,7 @@ $$
 \alpha'\Sigma_e^{-1}\alpha = \mathrm{SR}^2(\text{factors and test assets}) - \mathrm{SR}^2(\text{factors}),
 $$
 
-which is what the GRS statistic scales and tests. A **GLS $R^2$** in a cross-sectional regression weights pricing errors by the inverse covariance matrix. It therefore measures errors on the portfolio combinations that matter for the maximum Sharpe ratio. It also depends on how close the model's **factor-mimicking portfolio** comes to the tangency portfolio. The factor-mimicking portfolio is the combination of test assets most correlated with the factor. In this entry $\mu$ and $\alpha$ are vectors over test assets.
+which is what the GRS statistic scales and tests. A GLS $R^2$ in a cross-sectional regression weights pricing errors by the inverse covariance matrix. It therefore measures errors on the portfolio combinations that matter for the maximum Sharpe ratio. It also depends on how close the model's factor-mimicking portfolio comes to the tangency portfolio. The factor-mimicking portfolio is the combination of test assets most correlated with the factor. In this entry $\mu$ and $\alpha$ are vectors over test assets.
 
 **Why it appears here.** These ideas underlie §9.4's reading of the GRS test and Lewellen, Nagel and Shanken's recommendation.
 

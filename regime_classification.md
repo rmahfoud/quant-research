@@ -22,13 +22,13 @@ lang: en
 \begin{chapterabstract}
 ```
 
-Classifying the market regime usually means forecasting part of the future. The regimes worth building are defined by how much the market will move, which can be forecast. Regimes defined by which way it will move cannot be forecast, according to a century of US data.
+In the US data studied here, volatility-based regime labels are more predictable than return-direction labels. Labels that depend on subsequent observations require forecasting; labels based entirely on current observations require measurement. A useful classification therefore specifies the decision, horizon and information available at the decision date.
 
-A regime definition is a choice. Eight reasonable definitions of a bad market agree only moderately over a century of US data. The definitions range from bear markets to recessions to volatile months ahead. Most regime vocabularies divide five quantities into a few states: risk, the compensation for risk, drift, the economy, and co-movement. Many labels use future data. A day counts as part of a bear market because prices fell 20% afterward. From 1927 to 2025, leaving the market during bear markets known in hindsight would have raised the Sharpe ratio from 0.45 to 1.54. Leaving when the 20% rule actually confirmed each bear market gave 0.46. The confirmation came a median of 70 trading days after the peak.
+A regime definition is a choice. Eight reasonable definitions of a bad market agree only moderately over a century of US data. The definitions range from bear markets to recessions to volatile months ahead. Most regime vocabularies divide five quantities into a few states: risk, the compensation for risk, drift, the economy, and co-movement. Many labels use future data. A day counts as part of a bear market because prices fell 20% afterward. From 1927 to 2025, leaving the market during bear markets known in hindsight would have raised the Sharpe ratio from 0.45 to 1.54. Leaving when the 20% rule confirmed each bear market gave 0.46. The confirmation came a median of 70 trading days after the peak.
 
 Risk persists, so it can be forecast. A simple model ranked a day before a volatile month above a day before a calm month 88% of the time. Last month's volatility alone did so 84% of the time. The same model forecast the sign of the next quarter's return slightly worse than a coin flip. The VIX, credit spreads, the yield curve and the volatility term structure largely repeat what recent price variation already shows. In the worked example they added almost nothing to seven price-based features, and 19 more years of history were worth more than any extra feed. Each label source has a reach: how far into the future it looks. The reach determines how to split the training data and how late any detection will be. Official recession dates arrive 7 to 15 months late on average.
 
-Because regimes persist, the most recent known label is a strong baseline, and a model must beat it, not a coin flip. A small, regularised model usually matches a complex one, because the data hold only a few dozen crises to learn from. A quarter-century of daily data holds nine bear markets, so evaluate per episode, with error bars that reflect the small count. The chapter recommends defining the regime by the risk a decision depends on over the next few weeks, and never training on a label before it could have been known.
+Persistent regimes make the most recent known label a necessary comparison baseline. The limited number of crises motivates starting with a small, regularised model. A quarter-century of daily data holds nine bear markets, so evaluate per episode, with error bars that reflect the small count. The chapter recommends defining the regime by the risk a decision depends on over the next few weeks, and never training on a label before it could have been known.
 
 ```{=latex}
 \end{chapterabstract}
@@ -64,7 +64,7 @@ before training on it. §6 covers what a causal classifier learns on public
 data, with labels over a century and classifiers since 1990. Appendix A defines the statistical and financial concepts that the
 main text uses without deriving them.
 
-**Relationship to the other notes.** [Market Regimes and Hidden Markov
+Relationship to the other notes. [Market Regimes and Hidden Markov
 Models](market_regimes.html) supplies three results used throughout. Regime
 models identify volatility and not expected returns. The choice between
 predicted, filtered and smoothed state estimates governs measured performance.
@@ -79,20 +79,20 @@ Information](edge_as_information.html) relates hit rates to information.
 stands alone.
 
 **Epistemic tags.** The text flags claims by status where the status changes what
-you should do:
+the interpretation or use of the claim:
 
 - **[Fact]** — replicated across independent datasets or implementations, with
   broad agreement among people who have looked.
 - **[Contested]** — documented, but with live disagreement about magnitude,
   robustness, or cause.
-- **[Hypothesis]** — a proposed mechanism, not decisively tested.
+- **[Hypothesis]** — a proposed mechanism without a decisive test.
 - **[Practice]** — practitioner convention. It may be right. The evidence is
   private or absent, and absent evidence is not evidence against it.
 
 Untagged sentences are definitions, derivations, or arithmetic. The numbers in §6
 and every number attributed to "the worked example" come from public data.
 [`figures/rc_common.py`](https://github.com/rmahfoud/quant-research/blob/master/figures/rc_common.py){target="_blank"}
-prints them, so you can change a parameter and rerun.
+prints them, so practitioners can change a parameter and rerun.
 
 ---
 
@@ -103,26 +103,26 @@ per year. $\mathcal{F}_t$ is the information available at the close of day $t$.
 It contains data *published* by then. It excludes data that describe day $t$ but
 appear later.
 
-$z_t$ is the vector of latent **state variables** (§1.3, §2.2). They are the
+$z_t$ is the vector of latent state variables (§1.3, §2.2). They are the
 quantity of risk, the price of risk, the direction of the market, the
-macroeconomic state and the structure of co-movement. $x_t \in \mathbb{R}^d$ is the vector of **inputs**
+macroeconomic state and the structure of co-movement. $x_t \in \mathbb{R}^d$ is the vector of inputs
 (features) known at $t$. The inputs relate to the state through
 $x_t = \phi(z_t) + \varepsilon_t$, where $\varepsilon_t$ is the measurement noise
-(§1.3). A **regime** $s_t \in \{1, \dots, K\}$ is a coarse partition of the
+(§1.3). A regime $s_t \in \{1, \dots, K\}$ is a coarse partition of the
 state, $s_t = c(z_t)$, into $K$ classes (coded $\{0, 1\}$ when $K = 2$, as for a
 label). Lowercase $s_t$ is the regime and uppercase $S_t$ the price. The two
 never appear in the same role. As in the companion chapter, the text sets vectors such as $x_t$
 and $z_t$ in plain type. $\Sigma$ denotes a covariance matrix.
 
-A **label** $y_t$ is the training target attached to day $t$, computed from the
+A label $y_t$ is the training target attached to day $t$, computed from the
 price path (or from other data) by a rule $L$:
-$y_t = L(S_{t-a}, \dots, S_t, \dots, S_{t+b})$. Its **lookback** is $a$ and its
-**reach** is $b$, the number of days after $t$ on which it depends (§1.4). For a
+$y_t = L(S_{t-a}, \dots, S_t, \dots, S_{t+b})$. Its lookback is $a$ and its
+reach is $b$, the number of days after $t$ on which it depends (§1.4). For a
 label defined over a forward window of fixed length, $b = h$, the horizon. Labels
 are binary unless stated, with $y_t = 1$ marking the class of interest (the bear
 market, the high-volatility month). $p_t = \Pr(y_t = 1 \mid \mathcal{F}_t)$ is the
 best possible probability forecast of the label, and $\hat p_t$ a classifier's
-estimate of it. An **episode** is a maximal run of consecutive days with
+estimate of it. An episode is a maximal run of consecutive days with
 $y_t = 1$. A label's episode count is the number of such runs, and an episode's
 length is the number of days in it.
 
@@ -142,7 +142,7 @@ are label probabilities. A symbol used in one subsection only is defined there.
 
 ---
 
-**What you will be able to do.** After this chapter you should be able to:
+**Objectives.** After this chapter, the reader should be able to:
 
 1. Turn "detect the regime" into a stated decision, a state variable, a label and
    a horizon, and say in advance how much of the label a classifier can learn.
@@ -163,28 +163,28 @@ are label probabilities. A symbol used in one subsection only is defined there.
 
 - [Abstract](#abstract)
 
-**Part I — What to classify**
+Part I — What to classify
 
 1. [What classifying a regime means](#1-what-classifying-means)
 2. [How practitioners carve up regimes](#2-practitioner-regimes)
 
-**Part II — Inputs and labels**
+Part II — Inputs and labels
 
 3. [Inputs: observing the state variables](#3-inputs)
 4. [Labels: where the training targets come from](#4-labels)
 
-**Part III — Models and evidence**
+Part III — Models and evidence
 
 5. [Classifiers](#5-classifiers)
 6. [A worked example on a century of data](#6-worked-example)
 7. [Evaluating a regime classifier](#7-evaluation)
 8. [Building a regime study](#8-building)
-**Synthesis and references**
+Synthesis and references
 
 9. [Synthesis](#9-synthesis)
 10. [References](#10-references)
 
-**Appendix**
+Appendix
 
 - [A. Concepts and prerequisites](#appendix-a-concepts-and-prerequisites)
 
@@ -192,29 +192,24 @@ are label probabilities. A symbol used in one subsection only is defined there.
 
 # 1. What classifying a regime means {#1-what-classifying-means}
 
-## 1.1 The wrong intuition
+## 1.1 Model-defined regimes and forecast targets {#the-wrong-intuition}
 
-Most people assume that the market is in some regime at any moment: a bull
-market or a bear market, risk-on or risk-off, calm or stressed. On this view the
-regime is a fact about the world. A good enough model with enough inputs reveals
-it, and the history of past regimes supplies the training labels. Under this view
-regime detection is fault detection: more sensors give earlier and surer
-detection.
+A regime classifier assigns observations to categories defined for a decision. Bull–bear, volatility and liquidity classifications answer different questions. Their histories therefore need not agree, and adding inputs does not resolve a mismatch between the label and the intended decision.
 
-The intuition fails in three ways.
+Three properties determine whether a classification can support a real-time decision.
 
-1. **A regime is a definition, not a fact.** Eight reasonable definitions of a
+1. A regime classification depends on its definition. Eight reasonable definitions of a
    "bad" regime on the same century of US data agree only moderately with one
    another. Their pairwise Cohen's kappa ranges from 0.03 to 0.58 for definitions
    in different families (§6.2). Kappa is a chance-corrected agreement score,
    with 1 for perfect agreement and 0 for agreement no better than chance. No
    single regime history exists to recover.
-2. **The definitions practitioners care about depend on the future.** In the
+2. The definitions practitioners care about depend on the future. In the
    usual sense, a day is in a bear market only if prices go on to fall 20% from
    the preceding peak. A classifier that must say so before that fall is complete
    must forecast the fall.
-3. **The parts of a regime that are knowable now need measurement, not
-   classification.** Today's volatility, drawdown and credit spread are
+3. The parts of a regime that are knowable now need measurement, not
+   classification. Today's volatility, drawdown and credit spread are
    observable. A rule computes them, so a model has nothing to learn.
 
 One number illustrates the second point. Over 1927–2025, a strategy held the US
@@ -228,21 +223,20 @@ yet be known.
 The right question is which property of the coming weeks or months matters to
 the decision. A second question is how well the property can be forecast from
 what is visible now. A third is whether a discrete regime is the best way to
-carry that forecast. The question "which regime are we in?" is the wrong one.
+carry that forecast. The useful regime definition depends on those decisions.
 
 ## 1.2 Three questions before any data
 
-A regime study should begin with a sentence, not a dataset. The sentence answers
-three questions.
+A regime study begins by specifying the classified object, the decision and the forecast horizon.
 
-1. **Regime of what?** This names the asset, portfolio or strategy whose
+1. Classified object. This names the asset, portfolio or strategy whose
    behaviour the study classifies. A regime of the S&P 500's volatility, a regime of a momentum
    strategy's returns and a regime of the stock–bond correlation are different
    objects with different inputs.
-2. **For which decision?** Sizing, hedging, choosing between strategies,
+2. Decision. Sizing, hedging, choosing between strategies,
    setting risk limits, or conditioning another model. The decision says which
    outcome the label must separate.
-3. **At what horizon?** The decision's holding period sets the label's horizon.
+3. Forecast horizon. The decision's holding period sets the label's horizon.
    A daily volatility-targeting rule needs next-week or next-month risk. A
    strategic allocation needs the next year's macroeconomic state.
 
@@ -281,10 +275,10 @@ y_t &= L\big(S_{t-a}, \dots, S_t, \dots, S_{t+b}\big) && \text{(a label is compu
 $$
 
 The state $z_t$ is continuous and unobserved. §2.2 argues that five state
-variables underlie every practitioner taxonomy. They are the **quantity of risk**
-(volatility) and the **price of risk** (risk premia and risk appetite). They also
-include the **direction** of the market (its conditional mean), the
-**macroeconomic state** (growth, inflation and policy), and the **structure** of
+variables underlie every practitioner taxonomy. They are the quantity of risk
+(volatility) and the price of risk (risk premia and risk appetite). They also
+include the direction of the market (its conditional mean), the
+macroeconomic state (growth, inflation and policy), and the structure of
 co-movement (correlation, dispersion and liquidity). The function $\phi$ says how inputs
 relate to these variables. The term $\varepsilon_t$ is measurement noise. For
 example, the VIX measures the quantity of risk plus a time-varying premium, and a
@@ -314,7 +308,7 @@ produce the labels that a supervised classifier then learns.
 
 ## 1.4 The reach of a label, and why detection is forecasting
 
-The **reach** $b$ of a label is the number of days after $t$ that the label of
+The reach $b$ of a label is the number of days after $t$ that the label of
 day $t$ depends on. The reach alone decides what a classifier can learn, how to
 build the training set, and how late any detection will be.
 
@@ -342,11 +336,11 @@ settles the label. It is largest when $p_t$ is near one half. In expectation, no
 model can do better than $\mathrm{BS}^{*}$. The size of $\mathrm{BS}^{*}$ depends
 on what drives the label's future part.
 
-This yields the chapter's first organising claim. **A supervised regime
+This yields the chapter's first organising claim. A supervised regime
 "detector" forecasts its label's future part. The drivers of that future part
-set what the detector can learn:**
+set what the detector can learn:
 
-- **If the future part is volatility**, the label is highly learnable, because
+- If the future part is volatility, the label is highly learnable, because
   volatility is persistent. The log VIX has a daily autocorrelation of 0.98 since
   1990, a half-life of about 35 trading days (a deviation with daily
   autocorrelation $\rho$ halves in $\ln 0.5 / \ln \rho$ days). Log 21-day
@@ -355,40 +349,40 @@ set what the detector can learn:**
   forecast of the label defined by next month's volatility reaches an AUC of
   0.88. (AUC is the probability that the classifier ranks a randomly chosen
   positive day above a randomly chosen negative one. An AUC of 0.5 is chance.)
-- **If the future part is direction**, the label is barely learnable. A
+- If the future part is direction, the label is barely learnable. A
   correlation (an information coefficient) of 0.05 between a forecast and the
   next period's return would be a good equity-timing signal. It corresponds to a
   hit rate of 51.6% ([Edge as Information](edge_as_information.html)). In
   §6.4, a label defined by the sign of the next quarter's return scores an AUC
   below 0.5 out of sample.
-- **If the future part is the macroeconomic state**, the label is learnable at
+- If the future part is the macroeconomic state, the label is learnable at
   low frequency from slow inputs such as the yield curve and credit spreads. Both
   the inputs and the labels have long publication lags and revisions.
 
-**Detection is forecasting.** Reach removes the usual distinction between "detecting the
+Detection is forecasting. Reach removes the usual distinction between "detecting the
 current regime" and "predicting the next one". Today's data can compute any part of today's regime that they settle.
 Any other part is a forecast. A study that claims to detect bear markets early
 claims to forecast falls in prices. Judge such a study against the evidence on
 forecasting returns, which is discouraging
 ([Welch & Goyal, 2008](https://www.nber.org/papers/w10483){target="_blank"}).
 
-**Random reach.** Some labels have no fixed reach. A bull–bear label built from
+Random reach. Some labels have no fixed reach. A bull–bear label built from
 turning points assigns day $t$ to a bear market if $t$ lies between a peak and
 the following trough. The rule confirms a peak only when the price has fallen
 $\delta = 20\%$ below it. The label of the days after a peak is therefore settled
-only on the confirmation date. Its reach is the **confirmation lag**, the
+only on the confirmation date. Its reach is the confirmation lag, the
 number of days from the turning point to its confirmation. On the US market since
 1926 the median confirmation lag was 70 trading days for bear markets
 (interquartile range 42–146) and 41 for bull markets (§6.3). For about a fifth of
 all days, the label could not have been known until weeks or months later.
 
-**The stale-label baseline.** Because labels persist, the most recent label that
-*is* fully known at $t$ is a strong forecast of the current one. For a label with
+The stale-label baseline. Because labels persist, the most recent label that
+is fully known at $t$ is a strong forecast of the current one. For a label with
 fixed reach $b$, that label is $y_{t-b}$. For a forward-volatility label with
 horizon $h$, $y_{t-h}$ uses the returns of $(t-h, t]$. It compares
 trailing realised volatility with a threshold that has barely moved in $h$ days,
 so it is a pure persistence forecast. For a turning-point label, the stale label
-is the **confirmed state**, the rule's own real-time classification. Judge a
+is the confirmed state, the rule's own real-time classification. Judge a
 classifier by its improvement over this stale label, not over the base rate. In
 §6.4 trailing volatility alone reaches an AUC of 0.84 on the forward-volatility
 label, and the full model adds 0.04.
@@ -407,9 +401,9 @@ so evaluate them differently.
 
 | Task | Information used | Example | Evaluated against | Typical error |
 |---|---|---|---|---|
-| **Dating** | the whole sample, before and after $t$ | NBER recession dates, the ex-post bull–bear label, smoothed HMM probabilities | historical judgement | treating dated labels as observable in real time |
-| **Nowcasting** | $\mathcal{F}_t$, for a label of day $t$ | "is today in a bear market?", this week's financial-conditions index before it is published | the label, once settled | reporting accuracy on days whose label was already settled |
-| **Forecasting** | $\mathcal{F}_t$, for a label of a later day | "will next month be high-volatility?" | the realised label | ignoring overlap between consecutive labels |
+| Dating | the whole sample, before and after $t$ | NBER recession dates, the ex-post bull–bear label, smoothed HMM probabilities | historical judgement | treating dated labels as observable in real time |
+| Nowcasting | $\mathcal{F}_t$, for a label of day $t$ | "is today in a bear market?", this week's financial-conditions index before it is published | the label, once settled | reporting accuracy on days whose label was already settled |
+| Forecasting | $\mathcal{F}_t$, for a label of a later day | "will next month be high-volatility?" | the realised label | ignoring overlap between consecutive labels |
 
 The three tasks correspond to the three information sets of the companion
 chapter (section 5 of [Market Regimes and Hidden Markov
@@ -463,7 +457,7 @@ on direction cannot. Macroeconomic families can be forecast slowly.
 
 ## 2.1 A short lineage
 
-The vocabulary accumulated over a century. Each stage added something that
+The terminology accumulated over a century. Each stage added something that
 practitioners still use:
 
 | Year | Development | What changed |
@@ -485,17 +479,17 @@ review the econometric strand of this history, from Hamilton's model onward.
 
 ## 2.2 Five state variables under every taxonomy
 
-The families below differ in vocabulary, but each one partitions one or two of
+The families below differ in terminology, but each one partitions one or two of
 five continuous state variables. Naming them is the first step to choosing
 inputs (§3), because inputs are measurements of state variables, not of regimes.
 
 | State variable | What it is | Typical observables | Persistence | Known at $t$? |
 |---|---|---|---|---|
-| **Quantity of risk** | the conditional volatility of returns | realised volatility, VIX, MOVE | high: half-life of one to two months | yes, with small error |
-| **Price of risk** | compensation demanded per unit of risk; risk appetite | credit spreads, variance risk premium, valuations | high | partly: a spread is observed, its split into expected loss and premium is not |
-| **Direction** | the conditional mean, or trend | trailing returns, distance from moving averages | low | no: the mean is not identified in short samples |
-| **Macroeconomic state** | growth, inflation, policy stance | activity data, inflation, the yield curve, the policy rate | very high | with publication lags and revisions |
-| **Structure** | how assets move together, and how easily they trade | correlations, dispersion, breadth, liquidity measures | moderate | yes, with estimation noise |
+| Quantity of risk | the conditional volatility of returns | realised volatility, VIX, MOVE | high: half-life of one to two months | yes, with small error |
+| Price of risk | compensation demanded per unit of risk; risk appetite | credit spreads, variance risk premium, valuations | high | partly: a spread is observed, its split into expected loss and premium is not |
+| Direction | the conditional mean, or trend | trailing returns, distance from moving averages | low | no: the mean is not identified in short samples |
+| Macroeconomic state | growth, inflation, policy stance | activity data, inflation, the yield curve, the policy rate | very high | with publication lags and revisions |
+| Structure | how assets move together, and how easily they trade | correlations, dispersion, breadth, liquidity measures | moderate | yes, with estimation noise |
 
 The last column, together with persistence, decides what a model can predict. The
 quantity of risk is observable and persistent, so a regime built on it can be
@@ -510,20 +504,19 @@ practitioner regimes combine the quantity of risk with direction or with the
 price of risk. Their observable part is therefore largely volatility.
 
 The following sections describe each family with the same fields. The fields are
-the **idea**, the **state variables**, the **definitions in use** and typical
-**durations and episodes**. They also include whether the regime is **observable
-at $t$**, the **decision** it serves, its **failure modes**, and **when to use
-it**.
+the idea, the state variables, the definitions in use and typical
+durations and episodes. They also include whether the regime is observable
+at $t$, the decision it serves, its failure modes, and when to use
+it.
 
 ## 2.3 Volatility regimes
 
-**Idea.** Classify the market by how much it moves.
+Idea. Classify the market by how much it moves.
 
-**State variables.** The quantity of risk.
+State variables. The quantity of risk.
 
-**Definitions in use.** Bands on the VIX are the commonest: below 15 "calm",
-15–25 "normal", 25–35 "elevated", above 35 or 40 "crisis". **[Practice]** These
-cut points are convention, not estimates. Since 1990 the VIX's median close has
+Definitions in use. Bands on the VIX are the commonest: below 15 "calm",
+15–25 "normal", 25–35 "elevated", above 35 or 40 "crisis". **[Practice]** These cut points are conventional thresholds rather than fitted parameters. Since 1990 the VIX's median close has
 been 17.6. It closed below 15 on 32.5% of days, above 30 on 8% and above 40 on
 2.3%. Other definitions use quantiles of realised volatility (the top fifth of
 the history so far) or bands on a GARCH volatility estimate. Others use the calm
@@ -531,15 +524,15 @@ and turbulent states of a two-state hidden Markov model fitted to returns. Other
 use composite scores that average standardised measures of the VIX level, its
 recent change and its own volatility.
 
-**Durations and episodes.** Long and numerous. In the worked example, the label
+Durations and episodes. Long and numerous. In the worked example, the label
 "next month's realised volatility falls in the top fifth of its history so far"
 has 166 episodes since 1930. The median episode length is 16 days.
 
-**Observable at $t$?** Yes for the current level. A sizing decision needs the
+Availability at $t$. Yes for the current level. A sizing decision needs the
 level over the coming month, and that level is forecastable with an AUC near 0.88
 (§6.4).
 
-**Decision.** Position sizing and volatility targeting, option strategy
+Decision. Position sizing and volatility targeting, option strategy
 selection, stop and limit widths, risk budgets.
 
 **Failure modes.**
@@ -563,19 +556,19 @@ selection, stop and limit widths, risk budgets.
   2017](https://www.nber.org/papers/w22208){target="_blank"}; [Cederburg et
   al., 2020](https://doi.org/10.1016/j.jfineco.2020.04.015){target="_blank"}).
 
-**When to use it.** Whenever the decision is about risk. It is the default
+When to use it. Whenever the decision is about risk. It is the default
 regime, and the only family for which forecasts are reliably better than the
 stale label.
 
 ## 2.4 Trend regimes: bull, bear, correction, rebound
 
-**Idea.** Classify the market by the direction and persistence of its price
+Idea. Classify the market by the direction and persistence of its price
 path.
 
-**State variables.** Direction, with the quantity of risk entering because bear
+State variables. Direction, with the quantity of risk entering because bear
 markets are volatile.
 
-**Definitions in use.** Five constructions are common.
+Definitions in use. Five constructions are common.
 
 1. *The ±20% rule.* A bear market runs from a peak to the following trough.
    A fall of at least 20% must follow the peak, and a rise of at least 20% must
@@ -607,21 +600,21 @@ markets are volatile.
    fit a four-state Markov-switching model with bull, bull-correction, bear and
    bear-rally states.
 
-**Durations and episodes.** Few. The ±20% rule finds 31 bear markets on the US
+Durations and episodes. Few. The ±20% rule finds 31 bear markets on the US
 total market since 1926. Nine of them occurred since 2000. The median length is
 about six months (128 trading days on the common sample of §6.2). §6.3 lists
 those since 2000. Longer histories add episodes:
 [Gonzalez, Powell, Shi and Wilson (2005)](https://doi.org/10.1016/j.iref.2004.02.003){target="_blank"}
 date two centuries of US bull and bear cycles.
 
-**Observable at $t$?** No for the ex-post definitions (1 and 2). Their reach is
+Availability at $t$. No for the ex-post definitions (1 and 2). Their reach is
 the confirmation lag, a median of 70 trading days for bear markets. Yes for the
 trailing definitions (3, 4 and 5), because they are rules with zero reach.
-They are trend signals, not forecasts. The trend-following literature assesses
+They describe the trailing trend; predictive value requires an out-of-sample test. The trend-following literature assesses
 their value ([Trend-Following in Financial
 Markets](trend_following.html)).
 
-**Decision.** Market exposure. The risk of momentum strategies, whose crashes
+Decision. Market exposure. The risk of momentum strategies, whose crashes
 cluster in bear states with high volatility, when the market rebounds ([Daniel &
 Moskowitz, 2016](https://www.nber.org/papers/w20439){target="_blank"}). The choice of trend speed ([Goulding, Harvey & Mazzoleni, 2023](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3489539){target="_blank"}).
 
@@ -643,18 +636,18 @@ Moskowitz, 2016](https://www.nber.org/papers/w20439){target="_blank"}). The choi
 - *Censoring.* The last phase of any sample is provisional because its end is
   unknown.
 
-**When to use it.** For describing history and for benchmarks. Use it as a
+When to use it. For describing history and for benchmarks. Use it as a
 training target only if the decision needs direction and the user accepts the
 limit on learning direction set out in §1.4.
 
 ## 2.5 Trending versus mean-reverting markets
 
-**Idea.** Classify the market by whether it extends moves or reverses them.
+Idea. Classify the market by whether it extends moves or reverses them.
 
-**State variables.** The persistence of direction: the autocorrelation of
+State variables. The persistence of direction: the autocorrelation of
 returns at the strategy's horizon.
 
-**Definitions in use.** Four kinds of statistic are common. The variance ratio
+Definitions in use. Four kinds of statistic are common. The variance ratio
 $\mathrm{VR}(q)$ is the variance of $q$-day returns divided by $q$ times the
 variance of one-day returns. It is above one for trending markets and below one
 for mean-reverting markets ([Lo & MacKinlay,
@@ -663,13 +656,13 @@ Hurst exponent and the autocorrelation of daily returns. **[Practice]**
 Practitioner indicators include the efficiency ratio (net move divided by path
 length) and the average directional index.
 
-**Durations and episodes.** Short and noisy.
+Durations and episodes. Short and noisy.
 
-**Observable at $t$?** Only with large error. An autocorrelation estimated from
+Availability at $t$. Only with large error. An autocorrelation estimated from
 63 days of returns has a standard error of about $1/\sqrt{63} \approx 0.13$,
 larger than the variation in autocorrelation that the regime should detect.
 
-**Decision.** Choosing between trend-following and mean-reversion strategies, and
+Decision. Choosing between trend-following and mean-reversion strategies, and
 placing stops and targets.
 
 **Failure modes.** Noise dominates. The P&L of a trend rule depends on the
@@ -678,21 +671,20 @@ autocorrelation is a forecast of direction's persistence, not a measurement of i
 ([Trend-Following
 in Financial Markets](trend_following.html)).
 
-**When to use it.** As a descriptive statistic over long windows.
+When to use it. As a descriptive statistic over long windows.
 **[Practice]** Little out-of-sample evidence supports switching strategies on
 short-window estimates.
 
 ## 2.6 Risk-on and risk-off
 
-**Idea.** On some days and in some periods, risky assets rise together while
+Idea. On some days and in some periods, risky assets rise together while
 havens fall (risk-on). In others the reverse happens (risk-off).
 
-**State variables.** The price of risk, at a global level, and structure.
+State variables. The price of risk, at a global level, and structure.
 
-**Definitions in use.** The sign or standardised size of a common factor in
+Definitions in use. The sign or standardised size of a common factor in
 cross-asset returns. The factor is usually the first principal component of
-returns. The principal component is the single weighted average of the returns
-that carries the most common variation. The returns are those of equities,
+returns. The first principal component is the unit-normalised linear combination of returns with maximum variance. The returns are those of equities,
 credit, emerging markets, commodities and carry currencies, against Treasuries,
 gold, the yen, the Swiss franc and the dollar. [Chari, Dilts Stedman and Lundblad
 (2023)](https://www.nber.org/papers/w31907){target="_blank"} build a
@@ -703,13 +695,13 @@ worldwide. [Bekaert, Hoerova and Lo Duca
 (2013)](https://www.nber.org/papers/w16397){target="_blank"} split the VIX into
 risk aversion and uncertainty.
 
-**Durations and episodes.** The daily sign flips often. The strength of the
+Durations and episodes. The daily sign flips often. The strength of the
 common factor persists for weeks to months. That strength is the factor's share
 of cross-asset variance over a rolling window.
 
-**Observable at $t$?** Yes. It describes today's co-movement.
+Availability at $t$. Yes. It describes today's co-movement.
 
-**Decision.** Cross-asset hedging, the risk of carry trades and of
+Decision. Cross-asset hedging, the risk of carry trades and of
 emerging-market exposure.
 
 **Failure modes.** The definition is close to circular, because a risk-off day is
@@ -717,43 +709,43 @@ a day on which risky assets fell. The set of havens changes. Treasuries hedged
 equities from about 2000 to 2021 and did not in 2022 (§2.9). A daily sign is not
 a regime. Use the rolling strength of the factor, or its smoothed level.
 
-**When to use it.** For multi-asset portfolios, as a structure measure rather than
+When to use it. For multi-asset portfolios, as a structure measure rather than
 a forecast.
 
 ## 2.7 Financial stress and liquidity
 
-**Idea.** Either the financial system functions normally, or funding and market
+Idea. Either the financial system functions normally, or funding and market
 liquidity are impaired and forced selling drives prices.
 
-**State variables.** The price of risk and structure. In stress, correlations
+State variables. The price of risk and structure. In stress, correlations
 rise and diversification fails.
 
-**Definitions in use.** Composite indices published by public institutions:
+Definitions in use. Composite indices published by public institutions:
 
-- The **St. Louis Fed Financial Stress Index** (STLFSI4) combines 18 weekly
+- The St. Louis Fed Financial Stress Index (STLFSI4) combines 18 weekly
   series (seven interest rates, six yield spreads and five other indicators)
   through their first principal component. Its average since late 1993 is zero,
   so positive values mean above-average stress ([Kliesen & Smith,
   2010](https://doi.org/10.20955/es.2010.2){target="_blank"}).
-- The **Chicago Fed National Financial Conditions Index** (NFCI) is a weighted
+- The Chicago Fed National Financial Conditions Index (NFCI) is a weighted
   average of 105 indicators of risk, credit and leverage, with weights from a
   dynamic factor model. It is scaled to mean zero and standard deviation one since
   1971. Positive values mean tighter-than-average conditions ([Brave &
   Butters, 2012](https://www.ijcb.org/journal/ijcb12q2a6.htm){target="_blank"}).
   An adjusted version (ANFCI) removes the part explained by economic activity
   and inflation.
-- The **OFR Financial Stress Index** combines 33 daily market indicators in five
+- The OFR Financial Stress Index combines 33 daily market indicators in five
   categories (credit, equity valuation, funding, safe assets and volatility). It
   is zero at normal stress. Its values do not change once estimated ([Monin,
   2019](https://doi.org/10.3390/risks7010025){target="_blank"}).
-- The ECB's **CISS** weights its sub-indices by their cross-correlations. Stress
+- The ECB's CISS weights its sub-indices by their cross-correlations. Stress
   therefore counts for more when it is systemic, meaning that it spreads across
   markets at once
   ([Hollo, Kremer & Lo Duca,
   2012](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2018792){target="_blank"}).
-- **Turbulence** is the squared Mahalanobis distance of today's cross-asset returns
+- Turbulence is the squared Mahalanobis distance of today's cross-asset returns
   from their historical mean (§5.3; [Kritzman & Li, 2010](https://doi.org/10.2469/faj.v66.n5.3){target="_blank"}).
-  The **absorption ratio** is the share of variance explained by the leading
+  The absorption ratio is the share of variance explained by the leading
   eigenvectors ([Kritzman, Li, Page & Rigobon,
   2011](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1633027){target="_blank"}).
   Both are market-only constructions of the same kind.
@@ -761,16 +753,16 @@ rise and diversification fails.
 **[Practice]** Common cut points are zero (above-average stress), and one and two
 standard deviations for "significant" and "severe" stress.
 
-**Durations and episodes.** Weeks to months, with few systemic episodes. In the
+Durations and episodes. Weeks to months, with few systemic episodes. In the
 US since 1990 these were roughly 1998, 2001–02, 2007–09, 2011, 2020 and a handful
 of shorter ones.
 
-**Observable at $t$?** Yes for the daily market-based indices, after a lag of a
+Availability at $t$. Yes for the daily market-based indices, after a lag of a
 day or two. The OFR index publishes two business days late. Yes, with a longer
 lag, for the weekly indices, whose readings for the week ending Friday appear the
 following Wednesday.
 
-**Decision.** Leverage, liquidity buffers, risk limits, and whether to trust a
+Decision. Leverage, liquidity buffers, risk limits, and whether to trust a
 diversification assumption.
 
 **Failure modes.**
@@ -793,17 +785,17 @@ Financial conditions forecast the lower tail of
 GDP growth much better than its median ([Adrian, Boyarchenko & Giannone,
 2019](https://doi.org/10.1257/aer.20161923){target="_blank"}).
 
-**When to use it.** For risk limits and leverage, and as a compact input that
+When to use it. For risk limits and leverage, and as a compact input that
 summarises dozens of series (§3.6).
 
 ## 2.8 Macroeconomic regimes
 
-**Idea.** Classify periods by the state of the economy, on the theory that asset
+Idea. Classify periods by the state of the economy, on the theory that asset
 classes respond to it in understandable ways.
 
-**State variables.** The macroeconomic state: growth, inflation and policy.
+State variables. The macroeconomic state: growth, inflation and policy.
 
-**Definitions in use.** Four variants.
+Definitions in use. Four variants.
 
 1. *The business cycle.* NBER expansions and recessions are the reference.
    Real-time alternatives include Markov-switching dynamic-factor models of
@@ -845,16 +837,16 @@ classes respond to it in understandable ways.
    the six- to twelve-month change in the policy rate or the two-year yield, and
    the zero-rate period as its own regime.
 
-**Durations and episodes.** Years, and very few. The US has had 12 recessions
+Durations and episodes. Years, and very few. The US has had 12 recessions
 since 1948. Inflation regimes number a handful.
 
-**Observable at $t$?** Only with publication lags and revisions. NBER dates are
+Availability at $t$. Only with publication lags and revisions. NBER dates are
 not observable in real time at all. Over the cycles since 1978, the committee
 announced peaks an average of 7.3 months after they occurred, and troughs 15
 months after ([NBER announcements](https://www.nber.org/research/business-cycle-dating/business-cycle-dating-committee-announcements){target="_blank"}).
 The committee announced the trough of March 1991 in December 1992.
 
-**Decision.** Strategic allocation, duration and inflation hedging, factor tilts.
+Decision. Strategic allocation, duration and inflation hedging, factor tilts.
 
 **Failure modes.**
 
@@ -871,18 +863,18 @@ The committee announced the trough of March 1991 in December 1992.
   from late October 2022 to mid-December 2024. This was the longest inversion on
   record. No NBER recession had followed at the time of writing.
 
-**When to use it.** For slow allocation decisions, with labels lagged by their
+When to use it. For slow allocation decisions, with labels lagged by their
 publication delay. Rarely for daily equity decisions, where macro data move too
 slowly to help except through surprises on release days (§3.10).
 
 ## 2.9 Correlation and dispersion regimes
 
-**Idea.** Classify periods by how assets move together, not by how much they
+Idea. Classify periods by how assets move together, not by how much they
 move.
 
-**State variables.** Structure.
+State variables. Structure.
 
-**Definitions in use.**
+Definitions in use.
 
 - *The stock–bond correlation.* Negative from the late 1990s to about 2020,
   positive before that and again from 2021–22. Its sign appears to track whether inflation
@@ -890,8 +882,7 @@ move.
   2017](https://www.nber.org/papers/w14701){target="_blank"}). Macroeconomic
   fundamentals explain little of its variation, and liquidity factors explain more
   ([Baele, Bekaert & Inghelbrecht,
-  2010](https://www.nber.org/papers/w15260){target="_blank"}). For a balanced
-  portfolio it is the most consequential regime of all (section 14 of [Bonds and
+  2010](https://www.nber.org/papers/w15260){target="_blank"}). Its sign determines whether bonds offset or reinforce equity fluctuations in a balanced portfolio (section 14 of [Bonds and
   Bond Markets](bond_markets.html#14-bonds-equities)).
 - *Equity correlation.* The average correlation among index members, or the
   implied correlation from index and single-stock options (Cboe's COR1M and COR3M
@@ -905,22 +896,22 @@ move.
   variation in the value and momentum premiums ([Stivers & Sun,
   2010](https://doi.org/10.1017/S0022109010000384){target="_blank"}).
 
-**Durations and episodes.** The stock–bond sign changes every decade or two, so
+Durations and episodes. The stock–bond sign changes every decade or two, so
 episodes are very few. Equity correlation regimes last weeks to months.
 
-**Observable at $t$?** Yes, with estimation noise. A correlation estimated over 63
+Availability at $t$. Yes, with estimation noise. A correlation estimated over 63
 days has a standard error of roughly $(1 - \rho^2)/\sqrt{63}$, about 0.11 at
 $\rho = 0.3$. Volatile periods also bias measured correlations upward
 for mechanical reasons ([Forbes & Rigobon,
 2002](https://www.nber.org/papers/w7267){target="_blank"}).
 
-**Decision.** Diversification and hedge ratios, dispersion trades, and factor
+Decision. Diversification and hedge ratios, dispersion trades, and factor
 exposure.
 
 **Failure modes.** Estimation noise and the volatility bias. For the stock–bond
 sign, the sample has two or three regimes in a century.
 
-**When to use it.** Whenever a portfolio relies on a correlation. It is the regime
+When to use it. Whenever a portfolio relies on a correlation. It is the regime
 most often ignored and most often decisive.
 
 ## 2.10 Calendar and event regimes
@@ -979,7 +970,7 @@ Each family is a point in the space of choices in the master form of §1.3. The 
 | Growth–inflation | macro | 4 | sign of changes | months | a handful | allocation |
 | Correlation | structure | 2 | rolling estimate | 0 (estimated) | 2–3 for stock–bond | diversification |
 
-**Which axis matters.** The choice of state variable determines what can be
+Which axis matters. The choice of state variable determines what can be
 forecast far more than the details of the definition. Within a family,
 thresholds change the episode count a great deal and the labels much less.
 Moving from ±20% to ±15% raises the number of bear markets from 31 to 47, yet
@@ -1028,33 +1019,33 @@ itself carries most of the information.
 
 Six properties, in rough order of importance:
 
-1. **Mechanism.** A reason the input moves with the state variable the label
+1. Mechanism. A reason the input moves with the state variable the label
    depends on. A credit spread widens with the price of default risk, and the VIX
    rises with expected volatility. An input with no mechanism leads to a
    specification search.
-2. **History.** Enough history to contain many episodes of the regime. An input
+2. History. Enough history to contain many episodes of the regime. An input
    that starts in 2009 has no data from 2008. In the worked example, a model that
    gained a new input but lost nineteen years of history did worse (§6.4).
-3. **Timeliness.** Published soon after the fact, at a frequency at least as high
+3. Timeliness. Published soon after the fact, at a frequency at least as high
    as the decision's. A monthly series cannot inform a daily decision except on
    release days.
-4. **Point-in-time integrity.** Never revised, or revised with stored vintages.
+4. Point-in-time integrity. Never revised, or revised with stored vintages.
    A revised series used at its latest vintage leaks future information into the
    past.
-5. **Stationarity, or a transform that delivers it.** Convert a level that drifts
+5. Stationarity, or a transform that delivers it. Convert a level that drifts
    across decades into something comparable over time (§3.12).
-6. **Non-redundancy.** Information beyond the inputs already present. Most
+6. Non-redundancy. Information beyond the inputs already present. Most
    candidate inputs are noisy measurements of the volatility factor (§3.13).
 
 **Recommendation.** Rank candidate inputs by these properties before testing any
 of them. Testing forty inputs against a label with thirty episodes always finds
-some apparent relationship. That relationship does not survive.
+some apparent relationship. That relationship does not hold in the later sample.
 
 ## 3.2 The price path itself
 
-**What it measures.** The quantity of risk and the direction, directly.
+What it measures. The quantity of risk and the direction, directly.
 
-**The inputs.** The inputs include realised volatility over several horizons (5,
+The inputs. The inputs include realised volatility over several horizons (5,
 21 and 63 days), the downside semivariance, and the drawdown from the running or
 one-year high. They also include trailing returns over one, three and twelve
 months, the distance from moving averages, realised skewness, and jump measures.
@@ -1066,7 +1057,7 @@ heterogeneous autoregression of daily, weekly and monthly realised variance is
 the standard forecasting model built on it ([Corsi,
 2009](https://doi.org/10.1093/jjfinec/nbp001){target="_blank"}).
 
-**Why they come first.** They are available for the longest history, they are
+Why they come first. They are available for the longest history, they are
 never revised, and they measure the two state variables most labels depend on.
 In the worked example, seven price-path features alone reached an AUC of 0.87
 for next month's volatility and 0.83 for the ex-post bear-market label. No
@@ -1080,18 +1071,18 @@ That effect has its own literature and its own crashes ([Moskowitz, Ooi & Peders
 
 ## 3.3 The implied-volatility complex
 
-**What it measures.** The quantity of risk expected by option buyers, plus the
+What it measures. The quantity of risk expected by option buyers, plus the
 premium they pay for it.
 
-**The inputs.**
+The inputs.
 
-- **The VIX**, the 30-day model-free implied volatility of the S&P 500, with
+- The VIX, the 30-day model-free implied volatility of the S&P 500, with
   history from 1990 ([Cboe VIX
   methodology](https://cdn.cboe.com/api/global/us_indices/governance/Volatility_Index_Methodology_Cboe_Volatility_Index.pdf){target="_blank"}).
   Its square is the risk-neutral expectation of the next month's variance,
   which equals the physical expectation plus the variance risk premium (sections
   5 and 6 of [Implied Volatility](implied_volatility.html#5-price-of-variance)).
-- **The VIX term structure.** Cboe publishes 9-day (VIX9D, from 2011), 3-month
+- The VIX term structure. Cboe publishes 9-day (VIX9D, from 2011), 3-month
   (VIX3M, whose free history file starts in September 2009) and 6-month (VIX6M,
   from 2008) indices. The ratio of the VIX to the VIX3M is normally below one.
   A ratio above one means the curve is inverted, which marks acute stress. It was
@@ -1101,7 +1092,7 @@ premium they pay for it.
   2017](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2548050){target="_blank"};
   [Simon & Campasano,
   2014](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2094510){target="_blank"}).
-- **The variance risk premium**: the VIX squared minus a forecast of realised
+- The variance risk premium: the VIX squared minus a forecast of realised
   variance. Analysts often proxy the forecast by trailing realised variance.
   **[Contested]** The premium predicts equity returns, most strongly at about a
   quarter's horizon ([Bollerslev, Tauchen &
@@ -1111,17 +1102,17 @@ premium they pay for it.
   instability ([Bekaert & Hoerova,
   2014](https://www.nber.org/papers/w18995){target="_blank"}). The disagreement
   concerns magnitude and stability.
-- **Volatility of volatility and tails.** The VVIX (the VIX of the VIX, from 2006)
+- Volatility of volatility and tails. The VVIX (the VIX of the VIX, from 2006)
   and the SKEW index (the price of S&P 500 tail protection, from 1990).
   **[Contested]** Evidence that the SKEW anticipates crashes is weak. It measures
   demand for protection, which is high in calm, complacent markets as well as
   before falls.
-- **Cross-asset implied volatility.** The MOVE index of Treasury implied
+- Cross-asset implied volatility. The MOVE index of Treasury implied
   volatility, crude oil (OVX), gold (GVZ), the Nasdaq-100 (VXN) and the Russell
   2000 (RVX), and implied volatility on credit ETFs. These measure the quantity of
   risk in other markets and help when the label is about those markets.
 
-**Why it matters.** The VIX is forward-looking where realised volatility is
+Why it matters. The VIX is forward-looking where realised volatility is
 backward-looking. In the worked example the VIX alone forecast next month's
 volatility better than trailing realised volatility alone, with an AUC of 0.87
 against 0.84 (§6.4).
@@ -1140,29 +1131,29 @@ against 0.84 (§6.4).
 
 ## 3.4 Credit
 
-**What it measures.** The price of default risk, and through it the price of
+What it measures. The price of default risk, and through it the price of
 risk in general.
 
-**The inputs.**
+The inputs.
 
-- **Moody's Baa yield minus the 10-year Treasury yield**, daily on FRED from
+- Moody's Baa yield minus the 10-year Treasury yield, daily on FRED from
   1986 (series BAA10Y). Long-history monthly versions extend the comparison back
   much further.
-- **Option-adjusted spreads of the ICE BofA high-yield and investment-grade
-  indices.** Since April 2026 FRED publishes only a rolling three-year window of
-  these, so you must store a long history as you fetch it, or buy it.
-- **The Gilchrist–Zakrajšek credit spread and the excess bond premium**, the part
+- Option-adjusted spreads of the ICE BofA high-yield and investment-grade
+  indices. Since April 2026 FRED publishes only a rolling three-year window of
+  these, so practitioners must store a long history as practitioners fetch it, or buy it.
+- The Gilchrist–Zakrajšek credit spread and the excess bond premium, the part
   of corporate spreads not explained by expected default. The premium predicts
   economic activity better than the spread itself ([Gilchrist & Zakrajšek,
   2012](https://www.nber.org/papers/w17021){target="_blank"}). The Federal
   Reserve publishes it monthly from 1973 ([Favara, Gilchrist, Lewis &
   Zakrajšek,
   2016](https://www.federalreserve.gov/econres/notes/feds-notes/updating-the-recession-risk-and-the-excess-bond-premium-20161006.html){target="_blank"}).
-- **Credit ETF prices and options**: high-yield and investment-grade bond funds,
+- Credit ETF prices and options: high-yield and investment-grade bond funds,
   the ratio of a high-yield fund to a Treasury fund, and implied volatility on
   the high-yield fund.
 
-**Mechanism.** A spread is expected default loss plus a risk premium plus a
+Mechanism. A spread is expected default loss plus a risk premium plus a
 liquidity premium (sections 8 and 9 of [Bonds and Bond
 Markets](bond_markets.html#8-spreads)). The
 premium component moves with the price of risk, so credit can lead
@@ -1176,9 +1167,9 @@ The Baa yield refers to long bonds, compared here with a 10-year Treasury.
 
 ## 3.5 Rates and the yield curve
 
-**What it measures.** The macroeconomic state and expected policy.
+What it measures. The macroeconomic state and expected policy.
 
-**The inputs.** The inputs include the 10-year minus 3-month Treasury spread
+The inputs. The inputs include the 10-year minus 3-month Treasury spread
 (daily from 1982), the 10-year minus 2-year spread and the near-term forward
 spread. They also include real yields and breakeven inflation rates from
 inflation-protected Treasuries, the 2-year yield as a proxy for expected policy,
@@ -1197,7 +1188,7 @@ the expected short rate six quarters ahead and the current short rate is a
 cleaner version of the signal ([Engstrom & Sharpe,
 2019](https://doi.org/10.17016/FEDS.2018.055r1){target="_blank"}).
 
-**For equity regimes.** The curve is slow. In the worked example the 10-year
+For equity regimes. The curve is slow. In the worked example the 10-year
 minus 3-month spread was nearly uncorrelated with the volatility inputs
 (correlation 0.05 with the log VIX) and added nothing to daily classifiers
 (§3.13, §6.4).
@@ -1211,15 +1202,15 @@ compressed. The zero lower bound held the short end of the curve near zero from
 
 ## 3.6 Composite stress and conditions indices
 
-**What they measure.** The price of risk and structure, summarised from dozens
+What they measure. The price of risk and structure, summarised from dozens
 of series.
 
-**The inputs.** The STLFSI4 and NFCI (weekly), the OFR Financial Stress Index
+The inputs. The STLFSI4 and NFCI (weekly), the OFR Financial Stress Index
 (daily), and the ECB's CISS for the euro area (§2.7). Each is a factor model that
 an outside institution maintains. It compresses many spreads, rates and
 volatilities into one number.
 
-**Use them with three precautions.** Lag each index to its publication date.
+Use them with three precautions. Lag each index to its publication date.
 The weekly indices release readings for the week ending Friday on the following
 Wednesday. Prefer indices that are not revised, such as the OFR index, or store
 the vintages of those that are, such as the NFCI (FRED's archival service, ALFRED,
@@ -1228,16 +1219,16 @@ index's early history partly hindsight.
 
 ## 3.7 Breadth and market internals
 
-**What they measure.** Structure: how many stocks take part in a move.
+What they measure. Structure: how many stocks take part in a move.
 
-**The inputs.** The share of index members above their 50- and 200-day moving
+The inputs. The share of index members above their 50- and 200-day moving
 averages, the advance–decline line, and new 52-week highs minus new lows. They
 also include up and down volume, the NYSE TICK (stocks trading on an uptick minus
 those on a downtick, intraday), and the Arms index or TRIN. The last group is
 ratios of equal-weight to cap-weight indices, small to large companies, and
 cyclical to defensive sectors.
 
-**Mechanism.** **[Practice]** Practitioners hold that narrowing participation
+Mechanism. **[Practice]** Practitioners hold that narrowing participation
 precedes market tops and that broad "breadth thrusts" follow bottoms.
 
 **Evidence.** Breadth and similar sentiment measures move strongly with
@@ -1259,9 +1250,9 @@ contemporaneous returns but have little power to predict near-term returns
 
 ## 3.8 Correlation, dispersion and cross-asset structure
 
-**What they measure.** Structure, and through it the price of risk.
+What they measure. Structure, and through it the price of risk.
 
-**The inputs.** The inputs include the average pairwise correlation of index
+The inputs. The inputs include the average pairwise correlation of index
 members, or each member's correlation with the index, over one to three months.
 They also include implied correlation (COR1M and COR3M), the cross-sectional
 dispersion of returns and the rolling stock–bond correlation. The last inputs
@@ -1282,10 +1273,10 @@ measures, as with breadth.
 
 ## 3.9 Sentiment and positioning
 
-**What they measure.** The price of risk as revealed by what investors pay for
+What they measure. The price of risk as revealed by what investors pay for
 protection or by their positioning.
 
-**The inputs.** Put/call volume ratios come in three forms. The *equity* ratio is
+The inputs. Put/call volume ratios come in three forms. The *equity* ratio is
 dominated by trading in single-stock options. The *index* ratio is dominated by
 institutional hedging and is structurally near or above one. The third is the
 total. Other inputs are survey sentiment (the American
@@ -1306,7 +1297,7 @@ carry it ([Pan & Poteshman,
 2006](https://www.nber.org/papers/w10925){target="_blank"}). **[Contested]** At
 best, the evidence for public sentiment measures as regime inputs is contested.
 
-**Structural breaks.** The composition of option volume has changed enough that
+Structural breaks. The composition of option volume has changed enough that
 put/call ratios are no longer comparable over time. Retail option trading grew
 sharply from 2020 ([Bryzgalova, Pavlova & Sikorskaya,
 2023](https://doi.org/10.1111/jofi.13285){target="_blank"}). Options expiring
@@ -1316,41 +1307,41 @@ ago to more than 60% in May 2025 ([Cboe,
 A level of the index put/call ratio in 2025 does not mean what the same level
 meant in 2015.
 
-**Recommendation.** If you use sentiment inputs, use them as residuals. Regress
+**Recommendation.** If practitioners use sentiment inputs, use them as residuals. Regress
 each on recent returns and volatility, and keep what those do not explain. Then
 test the residual against the price-path baseline. Expect little.
 
 ## 3.10 Macroeconomic data
 
-**What it measures.** The macroeconomic state.
+What it measures. The macroeconomic state.
 
-**The inputs.** The inputs include weekly initial unemployment claims, and
+The inputs. The inputs include weekly initial unemployment claims, and
 monthly payrolls, purchasing managers' indices, industrial production and retail
 sales. They include composite activity indices such as the Chicago Fed National
 Activity Index, and the daily business-conditions index of [Aruoba, Diebold and
 Scotti (2009)](https://www.nber.org/papers/w14349){target="_blank"}. They also
-include inflation measures and **surprise indices**. A surprise index
+include inflation measures and surprise indices. A surprise index
 standardises each release's deviation from the
 consensus forecast and aggregates across releases ([Scotti,
 2016](https://doi.org/10.1016/j.jmoneco.2016.06.002){target="_blank"}). Any
 economic calendar that records consensus forecasts alongside actual values
 supports a surprise index.
 
-**Real time.** Macro data are revised, sometimes heavily, and the vintage
+Real time. Macro data are revised, sometimes heavily, and the vintage
 available on a date differs from today's history ([Croushore & Stark, 2001](<https://doi.org/10.1016/S0304-4076(01)00072-0>){target="_blank"}). Daily
 nowcasting models update an estimate of the current quarter as each release
 arrives ([Giannone, Reichlin & Small,
 2008](https://doi.org/10.1016/j.jmoneco.2008.05.010){target="_blank"}).
 
-**For equity regimes.** Macro data move the slow regimes of §2.8. For daily
+For equity regimes. Macro data move the slow regimes of §2.8. For daily
 equity classification they matter mainly through surprises on release days.
 
 ## 3.11 Information timing
 
 A daily regime study joins series that are observed at different times, published
 with different lags, and revised on different schedules. Most regime studies leak
-future information at the join. The rule is to **align every input to the time
-it became available, not to the date it describes.**
+future information at the join. The rule is to align every input to the time
+it became available, not to the date it describes.
 
 | Input | Describes | Usable from | Revised? |
 |---|---|---|---|
@@ -1367,13 +1358,13 @@ it became available, not to the date it describes.**
 
 Four rules follow:
 
-1. **Lag to publication.** Shift each series by its release lag before joining it
+1. Lag to publication. Shift each series by its release lag before joining it
    to the price data.
-2. **Store what you fetched, when you fetched it.** A store that overwrites
-   history with the latest vintage destroys the evidence of what was known.
-3. **Forward-fill weekly and monthly series from their release date**, never
+2. Store what practitioners fetched, when practitioners fetched it. A store that overwrites
+   history with the latest vintage removes the record of what was available at the decision date.
+3. Forward-fill weekly and monthly series from their release date, never
    from their reference date.
-4. **Never normalise with full-sample statistics.** A z-score that uses the
+4. Never normalise with full-sample statistics. A z-score that uses the
    full-sample mean and standard deviation carries the future into every past
    value.
 
@@ -1383,27 +1374,27 @@ Raw levels rarely stay comparable across decades. A model trained when the VIX
 averaged 27 and applied when it averages 11 extrapolates. Transforms make inputs
 comparable across time:
 
-- **Logs** for volatilities and ratios of volatilities. The log VIX is closer to
+- Logs for volatilities and ratios of volatilities. The log VIX is closer to
   symmetric and mean-reverting than the VIX itself.
-- **Ratios and differences** for term structures (VIX/VIX3M) and for the gap
+- Ratios and differences for term structures (VIX/VIX3M) and for the gap
   between implied and realised volatility.
-- **Changes** over one to three months for slow-moving levels such as spreads
+- Changes over one to three months for slow-moving levels such as spreads
   and the curve.
-- **Percentiles or z-scores against an expanding window** for levels whose
+- Percentiles or z-scores against an expanding window for levels whose
   meaning should be absolute. A VIX in the top decile of all history is high,
   whatever the last year was like.
-- **Z-scores against a rolling window** only for inputs whose meaning is relative
+- Z-scores against a rolling window only for inputs whose meaning is relative
   to recent experience. A rolling z-score measures surprise. Applied to a
   persistent level, it removes the level. A regime score built that way
   classifies changes in risk, not risk (§2.3).
-- **Clipping** at four or five standard deviations. This stops one crisis from
+- Clipping at four or five standard deviations. This stops one crisis from
   dominating the fit. It also stops a new crisis from producing an absurd
   extrapolation.
 
 Every transform must be causal. It may use data up to $t$ only. An expanding
 quantile threshold is causal. A full-sample quantile is not.
 
-## 3.13 How many independent inputs are there?
+## 3.13 Dependence among inputs {#how-many-independent-inputs-are-there}
 
 The inputs carry fewer independent dimensions than the list suggests. Take daily
 data from September 2009 to 2025 and seven standardised inputs. The inputs are
@@ -1424,9 +1415,9 @@ structure:
 | drawdown | 0.74 | 0.75 | 0.57 | 0.22 | −0.12 | 1.00 | |
 | trend | −0.52 | −0.60 | −0.48 | −0.28 | 0.05 | −0.85 | 1.00 |
 
-The correlations form two clusters. The first is a fast **volatility and
-drawdown** factor (VIX, realised volatility, term structure, drawdown, trend).
-The second is a slow **credit and curve** factor. A twentieth series usually adds
+The correlations form two clusters. The first is a fast volatility and
+drawdown factor (VIX, realised volatility, term structure, drawdown, trend).
+The second is a slow credit and curve factor. A twentieth series usually adds
 a noisier measurement of the first factor. It does not add a new dimension.
 
 **Recommendation.** Build one or two composite scores per state variable. Build
@@ -1471,7 +1462,7 @@ time.
 >
 > 1. Choose inputs by the state variable the label depends on. For risk labels,
 >    use volatility inputs first. For macro labels, use the curve and credit.
-> 2. Use the price path as the first input, not the last. It has the longest
+> 2. Use price-derived features as the initial benchmark. It has the longest
 >    history and is never revised. In the worked example, no other input set beat
 >    it by more than 0.01 of AUC.
 > 3. The VIX is the best single forward-looking volatility input. The term
@@ -1484,7 +1475,7 @@ time.
 >    out.
 > 6. Align every input to its publication time, store vintages, forward-fill
 >    from release dates, and never normalise with full-sample statistics.
-> 7. Rolling z-scores measure surprise, not level. Use expanding percentiles for
+> 7. Rolling z-scores measure deviations from a recent mean relative to recent variability. Use expanding percentiles for
 >    inputs whose level matters.
 > 8. The input space has about two dimensions. They are a fast volatility factor
 >    and a slow credit-and-curve factor. Five to ten well-chosen inputs are
@@ -1513,12 +1504,12 @@ The past part is observable when the decision is made. The future part is not.
 Three properties of every label follow from its reach $b$. Compute them first for
 a new label:
 
-1. **The purge.** At a refit date $\tau$, the labels of the last $b$ days before
+1. The purge. At a refit date $\tau$, the labels of the last $b$ days before
    $\tau$ are not yet known. Training on them uses information from after $\tau$.
-2. **The detection floor.** A classifier can know the future part only by
+2. The detection floor. A classifier can know the future part only by
    forecasting it. For labels whose future part is direction, that forecast is
    weak, so detection lags by roughly the reach.
-3. **Censoring.** The last $b$ days of any sample have no label, or a
+3. Censoring. The last $b$ days of any sample have no label, or a
    provisional one. In a live system, these days are the present, and the labels
    there are always missing.
 
@@ -1529,34 +1520,34 @@ episodes to learn from. Its reach leaves something to learn. §4.9 turns these
 conditions into tests.
 these into tests.
 
-The six sources below use the same fields. The fields are the **idea**, the
-**definition**, the **reach** and the **parameters**. Next are the **episodes**
-and **persistence** the source typically produces and its **stability**. The
-last fields are its **decision relevance**, its **failure modes**, and **when to
-use it**.
+The six sources below use the same fields. The fields are the idea, the
+definition, the reach and the parameters. Next are the episodes
+and persistence the source typically produces and its stability. The
+last fields are its decision relevance, its failure modes, and when to
+use it.
 
 ## 4.2 Contemporaneous rules
 
-**Idea.** Label a day by a condition on data observed that day.
+Idea. Label a day by a condition on data observed that day.
 
 **Definition.** Examples are "the VIX closed above 30", "the market closed at
 least 10% below its high" and "the NFCI is above zero". Others are "the price is
 below its 200-day average" and "trailing 21-day realised volatility is in the
 top fifth of its history".
 
-**Reach.** Zero. The label is in $\mathcal{F}_t$.
+Reach. Zero. The label is in $\mathcal{F}_t$.
 
-**Parameters.** A threshold, sometimes a window.
+Parameters. A threshold, sometimes a window.
 
-**Episodes and persistence.** A contemporaneous rule produces many episodes,
+Episodes and persistence. A contemporaneous rule produces many episodes,
 often too many. It flickers when its input stays near the threshold. In the
 worked example, the rule "10% below the high" produced 132 episodes since 1930,
 with a median length of three days (§6.2). Hysteresis removes most of the
 flicker (§5.2). Hysteresis uses separate thresholds for entering and leaving.
 
-**Stability.** Usually moderate. The threshold matters.
+Stability. Usually moderate. The threshold matters.
 
-**Decision relevance.** Direct when the decision itself is defined by the
+Decision relevance. Direct when the decision itself is defined by the
 condition, as with a risk limit that binds when the VIX exceeds 30.
 
 **Failure modes.** A model trained to predict a label with zero reach learns
@@ -1567,32 +1558,32 @@ estimating the monthly Sahm indicator from weekly claims. The second is
 *forecasting the rule $h$ days ahead*. This turns the rule into a forward-outcome
 label (§4.5).
 
-**When to use it.** Use it as a regime when the decision needs only the current
+When to use it. Use it as a regime when the decision needs only the current
 state. Use it also as a feature and as a baseline for everything else.
 
 ## 4.3 Official and expert dating
 
-**Idea.** Use the turning points published by an authority.
+Idea. Use the turning points published by an authority.
 
 **Definition.** Sources are NBER business-cycle peaks and troughs and the OECD's
 turning points in its composite leading indicators. Others are crisis
 chronologies and the bear-market dates reported by the financial press.
 reported by the financial press.
 
-**Reach.** The reach is long and variable. It equals the announcement lag. Over
+Reach. The reach is long and variable. It equals the announcement lag. Over
 the cycles since 1978, the NBER announced peaks an average of 7.3 months after
 they occurred and troughs 15 months after. The longest wait was 21 months, for
 the trough of March 1991.
 
-**Parameters.** The user controls none. The committee's judgement is the
+Parameters. The user controls none. The committee's judgement is the
 parameter.
 
-**Episodes and persistence.** Episodes are very few and very persistent. The US
+Episodes and persistence. Episodes are very few and very persistent. The US
 has had 12 recessions since 1948, each lasting months.
 
-**Stability.** High. The NBER rarely revises dates.
+Stability. High. The NBER rarely revises dates.
 
-**Decision relevance.** High when a mandate or a contract depends on the
+Decision relevance. High when a mandate or a contract depends on the
 official event. Otherwise indirect.
 
 **Failure modes.** The dates are set with hindsight. A classifier trained on them
@@ -1602,12 +1593,12 @@ the label is a look-ahead. A backtest that conditions on it reports unattainable
 results (section 1.5 of [Market Regimes and Hidden Markov
 Models](market_regimes.html#1-what-a-market-regime-is)).
 
-**When to use it.** Use it as a benchmark. Use it as a target only for slow macro
+When to use it. Use it as a benchmark. Use it as a target only for slow macro
 decisions, and lag it by the real announcement delay.
 
 ## 4.4 Turning-point rules on the price path
 
-**Idea.** Date peaks and troughs from the price path itself, by rule.
+Idea. Date peaks and troughs from the price path itself, by rule.
 
 **Definition.** The ±$\delta$ rule of §2.4 confirms a peak when the price falls
 $\delta$ below its running high. It confirms a trough when the price rises
@@ -1623,7 +1614,7 @@ reversal of a fixed size, so it measures time in price moves rather than days
 Tao, Serguieva & Ma, 2017](https://doi.org/10.1080/14697688.2016.1164887){target="_blank"}).
 **[Practice]** Another variant is the zigzag indicator of charting software.
 
-**Reach.** The reach is random. It equals the confirmation lag. For the ±20%
+Reach. The reach is random. It equals the confirmation lag. For the ±20%
 rule on the US market since 1926, the median lag was 70 trading days for bear
 markets (interquartile range 42–146). For bull markets it was 41 (16–76). For ±15%, the
 medians were 48 and 25 days.
@@ -1640,17 +1631,17 @@ filter and band-pass filters. The smoothed value at $t$ depends on data after
 $t$. Values near the end of the sample are revised as data arrive ([Hamilton,
 2018](https://www.nber.org/papers/w23429){target="_blank"}).
 
-**Parameters.** The threshold $\delta$, or the window and minimum durations of a
+Parameters. The threshold $\delta$, or the window and minimum durations of a
 dating algorithm.
 
-**Episodes and persistence.** Episodes are few and persistent. The US market had
+Episodes and persistence. Episodes are few and persistent. The US market had
 31 bear markets at ±20% since 1926, 47 at ±15%, and nine at ±20% since 2000.
 
-**Stability.** Agreement is high, but counts are unstable. The ±20% and ±15%
+Stability. Agreement is high, but counts are unstable. The ±20% and ±15%
 labels agree with $\kappa = 0.88$, but the second has 50% more episodes and
 shorter confirmation lags.
 
-**Decision relevance.** High for exposure decisions in principle. In practice the
+Decision relevance. High for exposure decisions in principle. In practice the
 valuable part of the label is the unknowable part (§6.3).
 
 **Failure modes.** Borderline episodes flip with the index and the threshold
@@ -1659,7 +1650,7 @@ any date, the labels after the most recent running extreme are unknown, and
 training on them leaks information. A model scores well on this label only by
 forecasting turning points, which is forecasting direction.
 
-**When to use it.** Use it to describe history and to benchmark. Use it as a
+When to use it. Use it to describe history and to benchmark. Use it as a
 training target only with the purge of §4.10 applied. Expect the classifier to
 mostly learn to read the drawdown. The literature compares two ways of defining
 bull and bear markets. It reaches a consistent split. Rule-based dating describes
@@ -1670,7 +1661,7 @@ markets' returns jointly helps both ([Liu, Maheu & Song,
 
 ## 4.5 Forward-outcome labels
 
-**Idea.** Define the regime by what happens over a fixed window after $t$, chosen
+Idea. Define the regime by what happens over a fixed window after $t$, chosen
 to match the decision.
 
 **Definition.** Several forms are common.
@@ -1691,21 +1682,21 @@ to match the decision.
   label by the sign of the slope with the largest $t$-statistic ([López de Prado,
   2020](https://www.cambridge.org/core/books/machine-learning-for-asset-managers/6D9211305EA2E425D33A9F38D0AE3545){target="_blank"}).
 
-**Reach.** Fixed at $h$, or bounded by the time limit.
+Reach. Fixed at $h$, or bounded by the time limit.
 
-**Parameters.** The horizon and the threshold. Compute the threshold causally,
+Parameters. The horizon and the threshold. Compute the threshold causally,
 with an expanding quantile rather than a quantile of the full sample. A
 full-sample quantile carries information about the future into every label.
 
-**Episodes and persistence.** These depend on what the future part measures. In
+Episodes and persistence. These depend on what the future part measures. In
 the worked example, the forward-volatility label had 166 episodes since 1930
 (median length 16 days). The forward-drawdown label had 71 (median 60 days). The
 forward-return label had 501, with a median length of four days. A direction
 label flickers because direction does not persist.
 
-**Stability.** Good for volatility labels. Poor for return labels.
+Stability. Good for volatility labels. Poor for return labels.
 
-**Decision relevance.** The highest of any source, because the label is the
+Decision relevance. The highest of any source, because the label is the
 decision's outcome by construction.
 
 **Failure modes.**
@@ -1721,19 +1712,19 @@ decision's outcome by construction.
 - *Horizon mismatch.* The label has a one-month horizon, but the decision is held
   for a week.
 
-**When to use it.** Use it whenever the decision can be written as a forward
+When to use it. Use it whenever the decision can be written as a forward
 event. This chapter recommends it by default.
 
 ## 4.6 Labels from a fitted model
 
-**Idea.** Fit an unsupervised regime model to the history, and use its state
+Idea. Fit an unsupervised regime model to the history, and use its state
 sequence as the label.
 
 **Definition.** Several models can supply the label. One is the smoothed state
 probabilities of a hidden Markov model, computed by the backward smoother of [Kim
 (1994)](https://doi.org/10.1016/0304-4076(94)90036-1){target="_blank"} and used
 as soft labels. Another is the most likely state path. A third is the state
-sequence of a **statistical jump model**. The jump model minimises the distance
+sequence of a statistical jump model. The jump model minimises the distance
 of each day's features from its state's centroid. It also adds a penalty
 $\lambda$ for every switch ([Bemporad, Breschi, Piga &
 Boyd, 2018](https://arxiv.org/abs/1711.09220){target="_blank"}; [Nystrup,
@@ -1745,7 +1736,7 @@ clustering of whole return distributions with the Wasserstein distance
 ([Horvath, Issa & Muguruza, 2024](https://arxiv.org/abs/2110.11848){target="_blank"}).
 The last is the segments of a change-point method.
 
-**Reach.** Formally the reach is the whole sample, because a two-sided fit lets
+Reach. Formally the reach is the whole sample, because a two-sided fit lets
 every observation influence every label. In practice, the data within a few
 persistence lengths of $t$ settle the label of day $t$. The worked example
 measures the reach for a two-state jump model. The model uses exponentially
@@ -1759,18 +1750,18 @@ The parameters leak a second way. A model fitted to the whole sample defines its
 states using data from after $t$, even when its state assignment is causal.
 Refit the labelling model on data up to each refit date.
 
-**Parameters.** The number of states, the features, and the persistence penalty
+Parameters. The number of states, the features, and the persistence penalty
 or transition prior. The penalty sets the episode count directly. Setting
 $\lambda$ to 10, 40 and 100 gave 112, 54 and 29 high-risk episodes on the century
 of data. Their median lengths were 30, 68 and 132 trading days.
 
-**Episodes and persistence.** The penalty sets them.
+Episodes and persistence. The penalty sets them.
 
-**Stability.** Moderate. Labels near the end of a fitting window are revised as
+Stability. Moderate. Labels near the end of a fitting window are revised as
 data arrive, and states can swap identities between refits. Identify each state
 by a fixed property, such as the lower mean return or the higher volatility.
 
-**Decision relevance.** Indirect. The model defines the regime. A likelihood or a
+Decision relevance. Indirect. The model defines the regime. A likelihood or a
 clustering objective usually makes that definition volatility. That suits risk
 decisions and not much else.
 
@@ -1778,38 +1769,38 @@ decisions and not much else.
 definition instead of the decision. Persistent labels also make a classifier's
 accuracy look high, because yesterday's label predicts today's.
 
-**When to use it.** Use it when no decision-defined label exists and a persistent
+When to use it. Use it when no decision-defined label exists and a persistent
 summary of many features is wanted. Use it also as the teacher in a
 teacher–student pipeline (§5.8).
 
 ## 4.7 Strategy-outcome labels
 
-**Idea.** Label a day by which of several actions would have done best after it.
+Idea. Label a day by which of several actions would have done best after it.
 
 **Definition.** The label can record which of a set of strategies earned the
 highest risk-adjusted return over $(t, t+h]$. It can record whether a base
-strategy's trade opened at $t$ made money, which is the **meta-label** of [López
+strategy's trade opened at $t$ made money, which is the meta-label of [López
 de Prado (2018)](https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086){target="_blank"}.
 It can also record whether a risky asset beat a haven over the next month.
 
-**Reach.** $h$.
+Reach. $h$.
 
-**Parameters.** The set of strategies, the horizon, and the scoring rule.
+Parameters. The set of strategies, the horizon, and the scoring rule.
 
-**Episodes and persistence.** As noisy as the return differences they compare.
+Episodes and persistence. As noisy as the return differences they compare.
 
-**Stability.** Low when strategies' returns are close.
+Stability. Low when strategies' returns are close.
 
-**Decision relevance.** Maximal for strategy selection, because the label is the
+Decision relevance. Maximal for strategy selection, because the label is the
 decision.
 
 **Failure modes.** A strategy-outcome label is a direction label, because it
 depends on future returns. Choosing among many strategies inflates the apparent
 skill of the selector. Make the comparison net of costs.
 
-**When to use it.** Use it when the regime study exists to switch between
+When to use it. Use it when the regime study exists to switch between
 strategies. The meta-label is the better-behaved form. It asks only whether to
-act on a signal you already have. That question is narrower than which strategy
+act on a signal practitioners already have. That question is narrower than which strategy
 is best.
 
 ```{=latex}
@@ -1837,25 +1828,24 @@ are this chapter's assessment, informed by the worked example.
 Five checks follow, each with a number to compute. A better model cannot rescue a
 label that fails one of them.
 
-1. **Decision relevance.** Compare the outcome the decision depends on across the
+1. Decision relevance. Compare the outcome the decision depends on across the
    label's classes. Examples are the strategy's forward Sharpe ratio, the forward
-   volatility and the forward drawdown. If the classes do not separate the
-   outcome, the label is wrong for this decision. A volatility label that
+   volatility and the forward drawdown. If the classes do not separate the outcome, the label does not support this decision. A volatility label that
    separates forward volatility but not the strategy's returns serves a sizing
    decision, not a timing one.
-2. **Episodes and persistence.** Count the episodes and their median length. The
+2. Episodes and persistence. Count the episodes and their median length. The
    median length should exceed the decision's holding period. The training set
    should have at least a few dozen episodes. **[Practice]** Fewer than about
    twenty training episodes leave too little to learn from. The test period needs
    its own episodes as well (§4.10).
-3. **Stability.** Recompute the label with its parameters moved by a fifth to a
+3. Stability. Recompute the label with its parameters moved by a fifth to a
    half. For example, move the threshold from 20% to 15%, or the horizon from 21
    to 15 or 30 days. Measure Cohen's kappa against the original. **[Practice]** A
    kappa below about 0.7 means the parameters determine most of the label.
-4. **Reach and censoring.** Compute the reach, either fixed or as the
+4. Reach and censoring. Compute the reach, either fixed or as the
    distribution of confirmation lags. The reach sets the purge, the embargo and
    the expected detection lag.
-5. **The value of knowing it, and when.** Compute what the decision would earn
+5. The value of knowing it, and when. Compute what the decision would earn
    with the label known one day ahead (the oracle). Compute it also with the label
    known when it becomes known (the stale label). The oracle sets the upper
    bound. The stale label sets the lower bound that any classifier must beat. The
@@ -1870,41 +1860,41 @@ label that fails one of them.
 The procedure below prevents the leaks specific to regime labels. Each step names
 the leak it closes.
 
-1. **Point-in-time features.** Align every input to its publication time and use
+1. Point-in-time features. Align every input to its publication time and use
    stored vintages for revised series (§3.11). *Closes: look-ahead in the inputs.*
-2. **Causal label parameters.** Compute thresholds with expanding windows. The
+2. Causal label parameters. Compute thresholds with expanding windows. The
    outcome of a forward label lies in the future by design. Its threshold must
    not. *Closes: look-ahead in the definition.*
-3. **Train only on labels final at the refit date.** At refit date $\tau$,
+3. Train only on labels final at the refit date. At refit date $\tau$,
    include day $t$ only if its label was settled by $\tau$. For a fixed reach,
    require $t \le \tau - b$. For a turning-point label, allow $t$ up to the
    current running extreme (the latest high in a bull phase, the latest low in a
    bear phase). For a model-derived label, refit the labelling model on data up
    to $\tau$ and use only labels older than its effective reach. *Closes: the
    purge.*
-4. **Walk forward.** Refit on an expanding or rolling window at a fixed cadence
+4. Walk forward. Refit on an expanding or rolling window at a fixed cadence
    (quarterly or yearly) and predict the next period. When data are too scarce
    for that, use purged $k$-fold cross-validation with an embargo of at least the
    reach. *Closes: evaluation on the training period.*
-5. **Keep episodes whole.** Never let one episode contribute rows to both the
+5. Keep episodes whole. Never let one episode contribute rows to both the
    training and the test side of a split. With overlapping labels, a split in the
    middle of an episode puts nearly identical rows on both sides. *Closes:
    memorisation scored as skill.*
-6. **Weight for overlap.** Down-weight rows whose labels share outcomes, using the
+6. Weight for overlap. Down-weight rows whose labels share outcomes, using the
    average uniqueness of each label (López de Prado, 2018), or keep every $b$-th
    row. This changes the point estimates of a well-specified model little.
    Without it, the effective sample size is overstated by a factor of $b$.
-7. **Leave class balance alone if you need probabilities.** Oversampling the rare
+7. Leave class balance alone if practitioners need probabilities. Oversampling the rare
    class distorts predicted probabilities. Use class weights only if the decision
    uses ranks rather than probabilities, and recalibrate afterwards.
-8. **Size the test set by episodes.** A test period should contain at least ten
+8. Size the test set by episodes. A test period should contain at least ten
 episodes of the minority class. Report results per episode as well as per day.
-9. **Prefer soft labels where they exist.** Smoothed state probabilities carry the
+9. Prefer soft labels where they exist. Smoothed state probabilities carry the
    labelling model's own uncertainty. Training against them wastes less
    information than training against their rounded values. This is knowledge
    distillation ([Hinton, Vinyals & Dean,
    2015](https://arxiv.org/abs/1503.02531){target="_blank"}).
-10. **Know where the label noise is.** Classifiers tolerate label noise that is
+10. Know where the label noise is. Classifiers tolerate label noise that is
     unrelated to the features ([Frénay & Verleysen,
     2014](https://doi.org/10.1109/TNNLS.2013.2292894){target="_blank"}). Regime
     label noise is related to the features. It concentrates at transitions,
@@ -1941,9 +1931,9 @@ model matters less than the two earlier choices. In the worked example, going
 from a one-input to a twelve-input model added 0.04 of AUC on the volatility
 label (0.84 to 0.88). Moving from the volatility label to a direction label cost
 0.44 (0.88 to 0.44), eleven times as much (§6.4). This section surveys the models
-with a fixed set of fields. The fields are the **idea**, the **definition**, the
-**assumptions** (and which are false in practice), **strengths**, **weaknesses**,
-**cost**, **robustness**, **failure modes** and **when to reach for it**. The
+with a fixed set of fields. The fields are the idea, the definition, the
+assumptions (and which are false in practice), strengths, weaknesses,
+cost, robustness, failure modes and when to reach for it. The
 section begins with the baselines, because a classifier is only as good as its
 margin over them. It ends with the post-processing that turns a flickering
 probability into a usable regime.
@@ -1952,12 +1942,12 @@ probability into a usable regime.
 
 Two baselines matter. Score a classifier against both.
 
-**Climatology** predicts the base rate of the label in the training data, the
+Climatology predicts the base rate of the label in the training data, the
 same probability every day. Its skill is zero by definition. The Brier skill
 score (§7.1) measures improvement over it:
 $\mathrm{BSS} = 1 - \mathrm{BS}_{\text{model}} / \mathrm{BS}_{\text{climatology}}$.
 
-**The stale label** predicts the current label from the most recent label already
+The stale label predicts the current label from the most recent label already
 known (§1.4). For a forward-volatility label, it is trailing realised
 volatility. For a turning-point label, it is the confirmed state. It captures
 persistence, and persistence is most of what any regime classifier exploits. In
@@ -1970,7 +1960,7 @@ not beat the stale label only reproduces it, more slowly.
 
 ## 5.2 Threshold rules with hysteresis
 
-**Idea.** Switch regime when an observable crosses a threshold, with a gap
+Idea. Switch regime when an observable crosses a threshold, with a gap
 between the entry and exit thresholds so the regime does not flicker.
 
 **Definition.** For a single input $x_t$ and thresholds
@@ -2003,17 +1993,17 @@ input's level drifts (§2.3).
 
 **Cost.** Negligible.
 
-**Robustness.** High to noise, given hysteresis. Low to level drift.
+Robustness. High to noise, given hysteresis. Low to level drift.
 
 **Failure modes.** Thresholds set on the full sample leak. Thresholds that are
 never revisited misclassify whole decades. Without hysteresis, the rule flickers.
 
-**When to reach for it.** Use it when the regime *is* the observable, as with
+When to reach for it. Use it when the regime is the observable, as with
 "VIX above 30". Use it also as the baseline for every other model.
 
 ## 5.3 Composite indices
 
-**Idea.** Combine several standardised inputs into one score, then threshold the
+Idea. Combine several standardised inputs into one score, then threshold the
 score.
 
 **Definition.** Let $\tilde x_{j,t}$ be the causally standardised $j$-th input,
@@ -2045,7 +2035,7 @@ the outcome a decision depends on. So check its relationship to the label.
 
 **Cost.** Low.
 
-**Robustness.** **[Practice]** Equal weights are more robust than estimated
+Robustness. **[Practice]** Equal weights are more robust than estimated
 weights when episodes are few.
 
 **Failure modes.** Three failures occur. Weights or normalisations are estimated
@@ -2053,12 +2043,12 @@ on the full sample. An input changes its behaviour (the put/call ratio, §3.9) a
 changes the index without notice. Rolling standardisation turns the index into a
 surprise measure.
 
-**When to reach for it.** Use it to build the state scores of §3.13 that a
+When to reach for it. Use it to build the state scores of §3.13 that a
 classifier then uses. Use it as the regime itself when no label is available.
 
 ## 5.4 Logistic and probit models
 
-**Idea.** Model the probability of the label as a smooth, monotone function of a
+Idea. Model the probability of the label as a smooth, monotone function of a
 weighted sum of inputs.
 
 **Definition.** For a binary label, the model is
@@ -2080,7 +2070,7 @@ The model has three variants. The probit model replaces $\Lambda$ with the norma
 distribution function and behaves almost identically. For ordered regimes (low,
 normal, high, crisis), the ordered logit uses one coefficient vector and $K - 1$
 increasing cut points $\gamma_k$. It gives
-$\Pr(s_t \le k \mid x_t) = \Lambda(\gamma_k - \beta^\top x_t)$. **Dynamic** binary
+$\Pr(s_t \le k \mid x_t) = \Lambda(\gamma_k - \beta^\top x_t)$. Dynamic binary
 models add the lagged label or a lagged latent index to the right-hand side. They
 are the standard tools for recession and bear-market forecasting ([Kauppi &
 Saikkonen, 2008](https://doi.org/10.1162/rest.90.4.777){target="_blank"};
@@ -2089,7 +2079,6 @@ Saikkonen, 2008](https://doi.org/10.1162/rest.90.4.777){target="_blank"};
 
 **Assumptions.** The log-odds of the label are linear in the inputs. The
 assumption is false at the extremes. So the inputs are logged, clipped and
-standardised first.
 standardised first.
 
 **Strengths.** It gives calibrated probabilities when the model is roughly right.
@@ -2101,7 +2090,7 @@ each input.
 
 **Cost.** Negligible.
 
-**Robustness.** Good with shrinkage, poor without it. In the worked example, a
+Robustness. Good with shrinkage, poor without it. In the worked example, a
 penalty of $\alpha = 0.001$ per training row gave the twelve-input model an AUC
 of 0.51 on the drawdown label. A one-input model fitted the same way scored
 0.66. With $\alpha = 0.1$ the twelve-input model scored 0.64. Shrinkage matters
@@ -2112,13 +2101,13 @@ lagging it by its reach and publication delay. A lagged NBER indicator is not
 known at $t - 1$. A linear model also fails at extrapolation. An input outside
 its training range produces extreme probabilities.
 
-**When to reach for it.** Use it by default. **Recommendation:** start every
+When to reach for it. Use it by default. Recommendation: start every
 supervised regime study with a regularised logistic model on five to ten
 transformed inputs. Require any more complex model to beat it out of sample.
 
 ## 5.5 Tree ensembles
 
-**Idea.** Combine many decision trees, each splitting the input space at
+Idea. Combine many decision trees, each splitting the input space at
 thresholds, to capture non-linear effects and interactions.
 
 **Definition.** Random forests average deep trees fitted to bootstrap samples.
@@ -2139,20 +2128,20 @@ treats a VIX of 80 like the highest VIX in its training data.
 
 **Cost.** Moderate. Trivial at daily frequency.
 
-**Robustness.** Sensitive to the depth, the learning rate and the number of
+Robustness. Sensitive to the depth, the learning rate and the number of
 trees. Tune them with purged validation.
 
 **Failure modes.** Trees overfit to a handful of crises that dominate the
 high-volatility region of the input space. Their stepwise response flips the
 regime at an arbitrary split.
 
-**When to reach for it.** Use it for labels with a hundred or more episodes, such
+When to reach for it. Use it for labels with a hundred or more episodes, such
 as volatility labels, and for heterogeneous inputs. The best-known
 teacher–student study uses it as its classifier (§5.8).
 
 ## 5.6 Sequence models
 
-**Idea.** Let a recurrent or attention-based network learn its own features from
+Idea. Let a recurrent or attention-based network learn its own features from
 the raw history of the inputs.
 
 **Definition.** Recurrent networks, temporal convolutional networks and
@@ -2167,12 +2156,12 @@ episodes. They are opaque. They are unstable across training runs.
 
 **Cost.** High.
 
-**Robustness.** Low with small samples.
+Robustness. Low with small samples.
 
 **Failure modes.** They memorise the few crises in the training data.
 Normalisation layers fitted on the full sample leak information.
 
-**When to reach for it.** Use it rarely for regime labels. The most convincing
+When to reach for it. Use it rarely for regime labels. The most convincing
 use of learned macroeconomic states is inside a larger asset-pricing objective,
 not as a standalone regime classifier ([Chen, Pelger & Zhu,
 2024](https://arxiv.org/abs/1904.00745){target="_blank"}). **[Practice]** A
@@ -2181,7 +2170,7 @@ expected outcome.
 
 ## 5.7 Latent-state models with observable drivers
 
-**Idea.** Skip the labels. Let a hidden Markov model or Markov-switching model
+Idea. Skip the labels. Let a hidden Markov model or Markov-switching model
 infer the regime from the inputs, with persistence built in.
 
 **Definition.** Candidates are a hidden Markov model whose emissions are the
@@ -2207,20 +2196,20 @@ transitions in the sample.
 
 **Cost.** Moderate.
 
-**Robustness.** Heavy-tailed emissions and persistence priors improve it (section
+Robustness. Heavy-tailed emissions and persistence priors improve it (section
 6 of [Market Regimes and Hidden Markov
 Models](market_regimes.html#6-hidden-markov-models-in-practice)).
 
 **Failure modes.** Smoothed probabilities fail when used as real-time signals.
 States can change meaning between refits.
 
-**When to reach for it.** Use it when no external label suits the decision and a
+When to reach for it. Use it when no external label suits the decision and a
 probabilistic, persistent state is wanted. Its filter is also the post-processor
 of §5.11, where it smooths another model's output.
 
 ## 5.8 Teacher–student pipelines
 
-**Idea.** Use an unsupervised model to define the regimes (the teacher), then
+Idea. Use an unsupervised model to define the regimes (the teacher), then
 train a supervised classifier on causal inputs to predict them (the student).
 
 **Definition.** Fit a statistical jump model or hidden Markov model to features of
@@ -2256,19 +2245,18 @@ supervised methods become available. The student can use inputs the teacher coul
 not model.
 
 **Weaknesses.** The pipeline inherits two leaks from model-derived labels
-(§4.6): two-sided state assignment and full-sample parameters. The student learns
-to predict the teacher, not the outcome. If the teacher's states are volatility
+(§4.6): two-sided state assignment and full-sample parameters. The student learns the teacher's labels; its performance on the eventual outcome requires a separate test. If the teacher's states are volatility
 states, the student is a volatility forecaster with a more complicated pipeline.
 
 **Cost.** Moderate.
 
-**Robustness.** Depends on the teacher's stability across refits.
+Robustness. Depends on the teacher's stability across refits.
 
 **Failure modes.** Scoring a student against labels from a teacher fitted on the
 whole sample overstates its accuracy near transitions. The next refit also
 revises labels near each refit date.
 
-**When to reach for it.** Use it when a persistent regime definition is wanted and
+When to reach for it. Use it when a persistent regime definition is wanted and
 a source of labels is needed. Follow this procedure. Refit the teacher at each
 refit date on data up to that date. Train the student only on labels older than
 the teacher's effective reach. Score the student against the teacher's own causal
@@ -2279,7 +2267,7 @@ keeps the teacher's uncertainty.
 
 ## 5.9 Change-point alarms
 
-**Idea.** Detect that the data-generating process has changed, without saying
+Idea. Detect that the data-generating process has changed, without saying
 which of $K$ known regimes it changed to.
 
 **Definition.** Cumulative-sum (CUSUM) detectors accumulate evidence of a shift in
@@ -2298,19 +2286,19 @@ design.
 
 **Cost.** Low to moderate.
 
-**Robustness.** Sensitive to the assumed size of the change and to the prior on
+Robustness. Sensitive to the assumed size of the change and to the prior on
 run length.
 
 **Failure modes.** It alarms on every volatility burst in fat-tailed data unless
 the observation model has heavy tails.
 
-**When to reach for it.** Use it as a monitoring layer beside a classifier. An
+When to reach for it. Use it as a monitoring layer beside a classifier. An
 alarm signals that the inputs' behaviour has shifted and prompts a review or a
 reduction in size.
 
 ## 5.10 Skipping the regime
 
-**Idea.** Forecast the quantity the decision needs directly, and discretise only
+Idea. Forecast the quantity the decision needs directly, and discretise only
 for communication, if at all.
 
 **Definition.** For a sizing decision, regress next month's volatility on
@@ -2331,11 +2319,11 @@ still need a threshold somewhere.
 
 **Cost.** Low.
 
-**Robustness.** High.
+Robustness. High.
 
 **Failure modes.** The same input-timing leaks as everything else.
 
-**When to reach for it.** Use it first. **Recommendation:** build the continuous
+When to reach for it. Use it first. Recommendation: build the continuous
 forecast before the regime classifier. Adopt a discrete regime only where it
 improves the decision over the forecast it coarsens. The companion chapter
 reaches the same conclusion from the latent-state side. It says to size
@@ -2348,18 +2336,18 @@ A classifier's daily probability is noisy, and a regime should not change every
 time the probability crosses one half. Four post-processing steps follow, in
 increasing order of structure:
 
-1. **Calibration.** Map raw scores to probabilities that match observed
+1. Calibration. Map raw scores to probabilities that match observed
    frequencies. Fit a logistic curve to the scores (Platt scaling) or a monotone
    step function (isotonic regression). Fit it on training-period data only. For
    a flexible model, fit it on out-of-fold scores, because such a model's scores
    on its own training rows are too confident. Tree ensembles need calibration
    most ([Niculescu-Mizil & Caruana,
    2005](https://doi.org/10.1145/1102351.1102430){target="_blank"}).
-2. **Smoothing.** An exponentially weighted average of the probability trades a
+2. Smoothing. An exponentially weighted average of the probability trades a
    few days of delay for stability.
-3. **Hysteresis.** Enter the regime when the probability exceeds, say, 0.6, and
+3. Hysteresis. Enter the regime when the probability exceeds, say, 0.6, and
    leave when it falls below 0.4 (§5.2).
-4. **A Markov filter over the classifier.** Treat the classifier's output as
+4. A Markov filter over the classifier. Treat the classifier's output as
    evidence and run it through a persistent Markov chain. Let $\pi_k$ be the share
    of class $k$ in the classifier's training data. Let $p_{jk}$ be the probability
    of moving from class $j$ to class $k$ in a day. The filtered belief
@@ -2439,7 +2427,7 @@ draw the figures.
 
 ## 6.1 Data and protocol
 
-**Data.** The price path is the daily total return of the value-weighted US stock
+Data. The price path is the daily total return of the value-weighted US stock
 market from the Kenneth French data library, July 1926 to December 2025, 26,151
 trading days. Until 1952 the library includes Saturday sessions, so the early years
 have up to about 300 trading days a year, and a 252-day "year" is shorter there.
@@ -2449,7 +2437,7 @@ Cboe's public history files. The Baa–Treasury spread (BAA10Y, from 1986), the
 indicator (USREC) come from FRED. The analysis lags the two FRED spreads by one
 day, to match their publication time.
 
-**Labels.** The study uses nine labels, each marking a "bad" class. They are
+Labels. The study uses nine labels, each marking a "bad" class. They are
 eight definitions and the ±15% variant of the first.
 
 1. *Bear, ±20% rule, ex post*: days from a peak to the following trough. Moves of
@@ -2472,7 +2460,7 @@ eight definitions and the ±15% variant of the first.
 9. *NBER recession*: months the NBER dates as recession, without any
    announcement lag. The study uses it only to compare with the others.
 
-**Classifiers.** The classifiers are logistic regressions (§5.4) with a ridge
+Classifiers. The classifiers are logistic regressions (§5.4) with a ridge
 penalty of $\alpha = 0.1$ per training row on standardised inputs. The study
 refits them every January from 2000 to 2025. Each refit uses all rows since January
 1990 whose label was final by the refit date. For forward labels, these are the
@@ -2487,7 +2475,7 @@ the full model, adds five more. These are the log VIX, a variance-risk-premium
 proxy, the Baa spread, its 21-day change, and the 10-year minus 3-month spread.
 The proxy is the log VIX minus log realised volatility.
 
-**Scores.** The study reports AUC and the Brier skill score (§5.1, §7.1, §7.3) on
+Scores. The study reports AUC and the Brier skill score (§5.1, §7.1, §7.3) on
 the 2000–2025 test predictions. Climatology is the base rate in each refit's
 training data. An AUC of 0.5 is chance. A Brier skill of 0 is no better than
 climatology. Differences between models carry 90% intervals from a bootstrap that
@@ -2541,19 +2529,19 @@ A kappa of 0 is no better than chance.
 
 Four readings:
 
-1. **Definitions in different families agree only moderately.** Apart from the
+1. Definitions in different families agree only moderately. Apart from the
    ±20% and ±15% versions of the ex-post bear label, no pair reaches 0.6.
    Reasonable definitions do not converge on a single regime history.
-2. **Thresholds matter less than hindsight.** The ±20% and ±15% ex-post labels
+2. Thresholds matter less than hindsight. The ±20% and ±15% ex-post labels
    agree at 0.88. The ±20% ex-post label and its own real-time version agree at
    0.27.
-3. **The ex-post bear label is mostly about the future.** It agrees better with
+3. The ex-post bear label is mostly about the future. It agrees better with
    *future* outcomes than with any rule that uses only the past. The kappa is 0.58
    with a 10% drawdown in the next quarter, 0.38 with a negative next quarter and
    0.35 with high volatility next month. It is 0.27 with its own real-time
    version and 0.33 with 10% below the high. The real-time version agrees with a
    negative next quarter at 0.03, which means no agreement.
-4. **The jump model agrees with most labels at a middling level.** It agrees at
+4. The jump model agrees with most labels at a middling level. It agrees at
    about 0.5 with almost every label. It agrees with the direction label at 0.11,
    as a volatility state should.
 
@@ -2600,14 +2588,14 @@ weeks, where forward labels are not yet defined.*
 The ±20% rule is the most widely quoted regime definition. The comparison
 between its real-time version and its ex-post version is exact.
 
-**Confirmation lags.** Since 1926, the rule confirmed a bear market a median of 70
+Confirmation lags. Since 1926, the rule confirmed a bear market a median of 70
 trading days after its peak (interquartile range 42–146). It confirmed a bull
 market a median of 41 trading days after its trough (16–76). With 15%
 thresholds, the medians fall to 48 and 25. On 20% of all days since 1927, the
 confirmed state and the ex-post label disagree. On 12.7% of days the label is
 bear while the confirmed state still says bull. On 7.4% the reverse holds.
 
-**The bear markets since 2000** show the range of confirmation lags:
+The bear markets since 2000 show the range of confirmation lags:
 
 | Peak | Confirmed | Trading days to confirmation | Fall at confirmation |
 |---|---|---:|---:|
@@ -2625,7 +2613,7 @@ In 2011 and 2018, the rule confirmed the bear market on the day of its trough. S
 it recognised the bear market on the day it ended. The 2020 bear market fell
 27.5% in the sixteen days the rule needed.
 
-**The label's value, and its timing.** The table compares three ways to hold the
+The label's value, and its timing. The table compares three ways to hold the
 US market or cash (the risk-free rate) from 1927 to 2025. The Sharpe ratio uses
 daily returns in excess of the risk-free rate. The maximum drawdown is the
 largest peak-to-trough fall in wealth:
@@ -2681,25 +2669,24 @@ is [+0.023, +0.056] in AUC and [+0.10, +0.17] in Brier skill.
 
 Five findings:
 
-1. **Volatility labels are learnable, and mostly from persistence.** Trailing
+1. Volatility labels are learnable, and mostly from persistence. Trailing
    realised volatility alone forecasts next month's volatility regime with an AUC
    of 0.84. The VIX does better (0.87), as a forward-looking input should, and the
    full model adds about another 0.01.
-2. **Direction labels are not learnable.** Every input set scores below 0.5 on the
+2. Direction labels are not learnable. Every input set scores below 0.5 on the
    negative-next-quarter label, and none beats climatology on the Brier score.
 An AUC below 0.5 means that a loss followed the model's riskier days *less*
 often than its safer days. The link that the models learned between volatility
    and the next quarter's direction did not hold in the next period. The
    recoveries of 2009 and 2020 began near the peak of measured risk.
-3. **Drawdown labels are partly learnable, through volatility.** A 10% drawdown is
-   more likely when volatility is high, simply because a large fall is easier
-   when the market moves more. The skill is real but small (Brier skill about
+3. Drawdown labels are partly learnable, through volatility. A 10% drawdown is
+   more likely when volatility is high, because higher volatility increases the probability of a fall of that size. The skill is real but small (Brier skill about
    0.1), and the cross-asset inputs make it worse.
-4. **The ex-post bear label is nowcastable, but only as far as the drawdown has
-   already happened.** Price features reach an AUC of 0.83. The model largely
+4. The ex-post bear label is nowcastable, but only as far as the drawdown has
+   already happened. Price features reach an AUC of 0.83. The model largely
    detects the drawdown and the volatility that accompany a bear market already
    under way (§6.5).
-5. **The cross-asset inputs add almost nothing on these targets.** The VIX, the
+5. The cross-asset inputs add almost nothing on these targets. The VIX, the
    variance risk premium, the credit spread and the yield curve improve the
    volatility forecast over trailing volatility alone. Over the seven price
    features, they add at most 0.01 of AUC on the volatility target. The 90%
@@ -2777,18 +2764,18 @@ collapsed to the information already in the price path.
 The example does not show that cross-asset inputs are useless. It has four
 limits:
 
-1. **One market and one kind of label.** All the targets are about US equities.
+1. One market and one kind of label. All the targets are about US equities.
    Labels about credit, the stock–bond correlation or a multi-asset
    portfolio would give credit spreads and the curve a direct role. The
    episodes of 2007 suggest that credit can lead (§2.11).
-2. **A linear model.** The model included no interactions, such as high volatility
+2. A linear model. The model included no interactions, such as high volatility
    together with widening spreads. A tree ensemble could find them, but then the
    few-episode problem applies.
-3. **A short cross-asset history.** The cross-asset inputs enter in 1990, so the
+3. A short cross-asset history. The cross-asset inputs enter in 1990, so the
    classifier's first refit, in January 2000, had seen two bear markets. The
    term-structure ratio starts in September 2009, so the first refit that used it,
    in January 2015, had seen one.
-4. **Nine bear onsets.** Every statement about detection in §6.5 rests on nine
+4. Nine bear onsets. Every statement about detection in §6.5 rests on nine
    episodes. The bootstrap intervals in §6.4 resample years, not episodes. They
    therefore understate the uncertainty about bear-market detection.
 
@@ -2832,11 +2819,11 @@ is specific to classifiers.
 
 ## 7.1 Proper scores and skill
 
-A **proper scoring rule** has its best expected value when the forecast
+A proper scoring rule has its best expected value when the forecast
 probability equals the true probability. Shading forecasts toward 0 or 1
 therefore cannot improve the score ([Gneiting & Raftery,
 2007](https://doi.org/10.1198/016214506000001437){target="_blank"}). Two proper
-rules are standard. The **Brier score** is the mean squared error of the probability over the
+rules are standard. The Brier score is the mean squared error of the probability over the
 $n$ scored days,
 
 $$
@@ -2844,12 +2831,12 @@ $$
 $$
 
 ([Brier, 1950](https://doi.org/10.1175/1520-0493(1950)078%3C0001:VOFEIT%3E2.0.CO;2){target="_blank"}).
-The **log loss**, $-\frac{1}{n}\sum_t \big[y_t \log \hat p_t + (1 - y_t)\log(1 -
+The log loss, $-\frac{1}{n}\sum_t \big[y_t \log \hat p_t + (1 - y_t)\log(1 -
 \hat p_t)\big]$, punishes confident errors far more heavily. The Brier score is
 the better default for regime work. A single confident miss in a crisis should
 count but should not dominate.
 
-Raw scores depend on the base rate, so report **skill** against a reference
+Raw scores depend on the base rate, so report skill against a reference
 forecast:
 
 $$
@@ -2857,15 +2844,15 @@ $$
 $$
 
 A score of 0 means no better than the reference, 1 means perfect, and negative
-values mean worse. Use two references (§5.1). **Climatology** is for comparison with
-other studies. The **stale label** is for the decision. In §6.4, with the best
+values mean worse. Use two references (§5.1). Climatology is for comparison with
+other studies. The stale label is for the decision. In §6.4, with the best
 input set for each label, the next-month volatility label reached a Brier skill
 of 0.47 over climatology. The drawdown label reached 0.10, and the direction
 label had a negative skill.
 
 ## 7.2 Calibration
 
-A probability is **calibrated** if the label is positive on about 30% of the days
+A probability is calibrated if the label is positive on about 30% of the days
 on which the forecast is 30%. Check it with a reliability table. Group the
 forecasts into bins and compare each bin's average forecast with its observed
 frequency. The Brier score splits into three parts, reliability minus resolution
@@ -2897,7 +2884,7 @@ average and badly miscalibrated in exactly the periods that matter.
 
 ## 7.3 Discrimination when the class is rare
 
-The **AUC** is the area under the receiver operating characteristic curve. The
+The AUC is the area under the receiver operating characteristic curve. The
 curve plots the share of positive days flagged against the share of negative days
 flagged as the threshold moves. The AUC equals the probability that a randomly
 chosen positive day receives a higher score than a randomly chosen negative day.
@@ -2911,29 +2898,29 @@ distribution function. An AUC of 0.84 means $\Delta$ is about 1.4. An AUC of
 0.6 means about 0.36.
 
 When the class of interest is rare, as crisis regimes are, the AUC can look
-high while most of the alarms are false. In that case the **precision–recall
-curve** is more informative ([Saito & Rehmsmeier,
+high while most of the alarms are false. In that case the precision–recall
+curve is more informative ([Saito & Rehmsmeier,
 2015](https://doi.org/10.1371/journal.pone.0118432){target="_blank"}). It plots
 the share of alarms that are correct against the share of positives caught.
-Report precision at the threshold the decision will actually use.
+Report precision at the threshold the decision will use.
 
 ## 7.4 Event metrics: delay, false alarms and flicker
 
 Scores averaged over days ignore the main job of a regime classifier, which is
 catching changes. Compute four event metrics per episode:
 
-1. **Detection delay.** Days from the start of each positive episode to the first
+1. Detection delay. Days from the start of each positive episode to the first
    day the probability crosses the decision threshold. Report the median and the
    worst case. Compare them with the stale label's delay. For the ex-post bear
    label in §6.5, the price-feature classifier's delay ranged from 1 to 117
    trading days. The shortest delays are crossings that never reset after the
    previous bear market, as in 2009. The confirmation rule's delay ranged from 16
    to 192 trading days.
-2. **False alarms.** Runs of at least $m$ days above the threshold while the label
+2. False alarms. Runs of at least $m$ days above the threshold while the label
    is negative, per year. Set $m$ by the decision. A sizing rule may tolerate
    one-day blips that a strategy switch cannot.
-3. **Missed episodes.** Positive episodes never detected before they end.
-4. **Flips per year.** The number of regime changes the post-processed output
+3. Missed episodes. Positive episodes never detected before they end.
+4. Flips per year. The number of regime changes the post-processed output
    makes. Each flip has a trading cost. The companion chapter's cube-root rule
    for hysteresis bands applies (section 12 of [Market Regimes and Hidden Markov
    Models](market_regimes.html#12-trading-a-regime-aware-model)).
@@ -2961,18 +2948,18 @@ the Sharpe ratio and maximum drawdown with those of the two alternatives.
 
 Three tools measure uncertainty. They are listed in increasing order of strength:
 
-1. **Block bootstrap.** Resample blocks of the test period. Make each block long enough to
+1. Block bootstrap. Resample blocks of the test period. Make each block long enough to
    contain whole episodes, a year or more for bear markets. §6.4 gives an
    example. The stationary bootstrap is a variant with random block lengths
    ([Politis & Romano,
    1994](https://doi.org/10.1080/01621459.1994.10476870){target="_blank"}).
    Intervals from day-level resampling are far too narrow.
-2. **A persistence-preserving permutation test.** Break the link between the
+2. A persistence-preserving permutation test. Break the link between the
    features and the label while keeping the persistence of each. Circularly shift
    the label sequence against the features by random offsets of at least a year.
    Refit and score. The distribution of scores under this null shows how much
    skill persistence and overlap alone produce.
-3. **A synthetic null.** Simulate price paths from a model with no regimes, such
+3. A synthetic null. Simulate price paths from a model with no regimes, such
    as a GARCH process fitted to the same data. Compute the same labels and run
    the whole pipeline. Any "skill" it finds in direction labels is an artefact of
    the pipeline.
@@ -3006,7 +2993,7 @@ Prado, 2014](https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf){target=
 >    over climatology and over the stale label.
 > 2. Check calibration in calm and stressed periods separately.
 > 3. AUC measures ranking only. For rare crisis classes, report precision at the
->    threshold you will use.
+>    threshold practitioners will use.
 > 4. Score events, not just days: detection delay, false alarms, misses and flips,
 >    per episode.
 > 5. The decision test compares the classifier with the stale-label rule and with
@@ -3056,24 +3043,24 @@ flowchart TB
     style U fill:#A8452B,color:#fff
 ```
 
-**The data store** holds every input with the time it became available and, for
+The data store holds every input with the time it became available and, for
 revised series, every vintage (§3.11). Studies read only what was available at
 each date.
 
-**The state scores** are a few continuous, causally standardised composites,
+The state scores are a few continuous, causally standardised composites,
 with one or two per state variable (§3.13). One example is a quantity-of-risk
 score built from realised volatility at several horizons and the VIX. Another is
 a price-of-risk score built from credit spreads and the variance risk premium.
 The scores are also useful outputs on their own.
 
-**The regime models** are of two kinds. Rules and composite indices need no labels
+The regime models are of two kinds. Rules and composite indices need no labels
 and produce regimes with zero reach. The study trains one classifier per vetted label
 and horizon. Each classifier produces probabilities.
 
-**Post-processing** calibrates the probabilities and smooths them into regimes
+Post-processing calibrates the probabilities and smooths them into regimes
 (§5.11).
 
-**The outputs** go to consumers. Each consumer uses the output that suits it.
+The outputs go to consumers. Each consumer uses the output that suits it.
 Sizing uses the risk score or the volatility probability. A strategy switch uses
 a smoothed regime. A risk limit uses a rule.
 
@@ -3081,16 +3068,16 @@ a smoothed regime. A risk limit uses a rule.
 
 For each date, a regime study should publish:
 
-1. **The state scores**, as continuous values.
-2. **A calibrated probability for each label**, tagged with the label's definition
+1. The state scores, as continuous values.
+2. A calibrated probability for each label, tagged with the label's definition
    and horizon. "P = 0.7" is meaningless without "that next month's realised
    volatility exceeds its historical 80th percentile".
-3. **The stale label or confirmed state**, so that consumers and monitors can see
+3. The stale label or confirmed state, so that consumers and monitors can see
    the baseline the model is supposed to beat.
-4. **The discrete regime**, derived from the probability by a stated rule, never as
+4. The discrete regime, derived from the probability by a stated rule, never as
    the only output.
-5. **Data-quality flags**: which inputs were stale, missing or filled.
-6. **The model version and training window**, so that anyone can reproduce
+5. Data-quality flags: which inputs were stale, missing or filled.
+6. The model version and training window, so that anyone can reproduce
    any output.
 
 A study that outputs only a regime label discards the probability, the
@@ -3118,26 +3105,26 @@ a model can close.
 
 ## 8.4 Failure modes in production
 
-- **Stale or missing inputs.** A source stops updating, or a holiday calendar
-  differs between sources. The study then silently forward-fills an old value.
+- Stale or missing inputs. A source stops updating, or a holiday calendar
+  differs between sources. The study then forward-fills an old value.
   Flag inputs older than their expected publication lag. Degrade to rules that do
   not use them.
-- **Revisions and backfills.** A vendor revises history. The next retraining then
+- Revisions and backfills. A vendor revises history. The next retraining then
   learns from data that were never available live. Store each value as fetched,
   with its fetch time.
-- **Structural breaks in an input.** The composition of option volume changed the
+- Structural breaks in an input. The composition of option volume changed the
   meaning of put/call ratios (§3.9). An index methodology change shifts a level.
   Monitor each input's distribution against its own history.
-- **Label drift.** The base rate of a label changes, for example because an
+- Label drift. The base rate of a label changes, for example because an
   expanding threshold adapts only slowly. The volatility label of §6.2 marks 17% of
   days over the century but 32% of the days since 2000 (§6.4). Report the base rate
   in each training window.
-- **Calibration decay.** Probabilities calibrated in training drift over time.
+- Calibration decay. Probabilities calibrated in training drift over time.
   Recheck the reliability table at every retraining.
-- **Regimes that change meaning.** A retrained latent-state model or jump model
+- Regimes that change meaning. A retrained latent-state model or jump model
   swaps or redefines its states. Identify states by a fixed property and alarm on
   large label revisions.
-- **Crowding.** **[Hypothesis]** Many funds cutting risk on the same VIX threshold may
+- Crowding. **[Hypothesis]** Many funds cutting risk on the same VIX threshold may
   amplify the moves they respond to. Prefer continuous sizing to hard
   thresholds. Continuous sizing also reduces the study's own trading.
 
@@ -3208,30 +3195,29 @@ publication time. Count episodes rather than days.
 
 1. Write the decision, the label, the horizon and the reach in one sentence before
    loading any data.
-2. Prefer labels whose future part is volatility. They can be forecast. Direction
-   cannot.
+2. Prefer labels whose future part is volatility. They can be forecast. Directional labels require separate evidence of predictability.
 3. Compute the label's reach and purge accordingly. A label with zero reach is a
    rule, so compute it instead of learning it.
-4. Beat the stale label, not the base rate.
+4. Compare forecasts with the most recently available label as well as the unconditional base rate.
 5. Start with the price path and the VIX. Add any other input only when it beats
    that baseline out of sample on a decision-specific label.
 6. Align every input to its publication time and store vintages of revised series.
 7. Use expanding percentiles for levels. Keep rolling z-scores for surprises.
 8. Use a regularised logistic model on five to ten inputs before anything more
-   complex, and calibrate whatever you use.
+   complex, and calibrate whatever practitioners use.
 9. Output continuous scores and calibrated probabilities. Derive regimes from them
    with hysteresis.
-10. Count episodes, not days. Resample episodes, test against nulls that keep
+10. Use the number of independent episodes when assessing statistical precision. Resample episodes, test against nulls that keep
     persistence, and count every trial.
 
 ## 9.4 What is known, and what is not
 
-**Established.** **[Fact]** Volatility is persistent and forecastable from its
+Established. **[Fact]** Volatility is persistent and forecastable from its
 own history and from implied volatility. So regimes defined by future risk can be
 forecast with real skill. **[Fact]** Official macroeconomic regime labels arrive
 months to years late and are not observable in real time.
 
-**Contested.** Researchers disagree on three questions. The first is whether regimes
+Contested. Researchers disagree on three questions. The first is whether regimes
 defined by future direction can be forecast with useful skill from public market
 data. Most proposed predictors of the equity premium fail out of sample
 ([Welch & Goyal,
@@ -3250,7 +3236,7 @@ teacher–student studies report gains for multi-asset allocation. Both sides re
 on few episodes. The third question is whether volatility timing improves
 returns, rather than only risk, out of sample ([Moreira & Muir, 2017](https://www.nber.org/papers/w22208){target="_blank"}; [Cederburg et al., 2020](https://doi.org/10.1016/j.jfineco.2020.04.015){target="_blank"}).
 
-**Open.** Three questions are open. The first is whether labels defined directly
+Open. Three questions are open. The first is whether labels defined directly
 on multi-asset outcomes, such as the stock–bond correlation or a stress event, are
 forecastable from structure inputs with useful skill. The second is how to share
 episodes across markets. A classifier trained on many countries' bear
@@ -3275,133 +3261,133 @@ publisher.
 
 ## 10.1 Regime definitions and dating
 
-- **Hamilton, W. P. (1922).** *The Stock Market Barometer.* Harper & Brothers. —
+- Hamilton, W. P. (1922). *The Stock Market Barometer.* Harper & Brothers. —
   Dow theory's primary bull and bear markets, confirmed by two averages. This is the
   origin of the lagging bull–bear definition. No stable free copy located.
-- **Burns, A. F. & Mitchell, W. C. (1946).** [*Measuring Business
+- Burns, A. F. & Mitchell, W. C. (1946). [*Measuring Business
   Cycles.*](https://www.nber.org/books-and-chapters/measuring-business-cycles)
   NBER. — The reference-cycle method behind official recession dates.
-- **Bry, G. & Boschan, C. (1971).** [*Cyclical Analysis of Time Series: Selected
+- Bry, G. & Boschan, C. (1971). [*Cyclical Analysis of Time Series: Selected
   Procedures and Computer Programs.*](https://www.nber.org/books/bry_71-1) NBER
   Technical Paper 20. — The turning-point algorithm that made dating
   reproducible, still used by the OECD.
-- **Hamilton, J. D. (1989).** ["A New Approach to the Economic Analysis of
+- Hamilton, J. D. (1989). ["A New Approach to the Economic Analysis of
   Nonstationary Time Series and the Business
   Cycle."](https://www.econometricsociety.org/publications/econometrica/1989/03/01/new-approach-economic-analysis-nonstationary-time-series-and)
   *Econometrica* 57(2), 357–384. — The regime as a latent Markov state. This is the
   companion chapter's subject.
-- **Harding, D. & Pagan, A. (2002).** ["Dissecting the Cycle: A Methodological
+- Harding, D. & Pagan, A. (2002). ["Dissecting the Cycle: A Methodological
   Investigation."](https://doi.org/10.1016/S0304-3932(01)00108-8) *Journal of
   Monetary Economics* 49(2), 365–381. [publisher — paywalled] — The general
   framework for describing cycles by their turning points.
-- **Pagan, A. R. & Sossounov, K. A. (2003).** ["A Simple Framework for Analysing
+- Pagan, A. R. & Sossounov, K. A. (2003). ["A Simple Framework for Analysing
   Bull and Bear Markets."](https://eprints.qut.edu.au/8045)
   *Journal of Applied Econometrics* 18(1), 23–46.
   [[DOI]](https://doi.org/10.1002/jae.664) — Bry–Boschan adapted to monthly stock
   prices, with minimum phase and cycle lengths.
-- **Lunde, A. & Timmermann, A. (2004).** ["Duration Dependence in Stock Prices:
+- Lunde, A. & Timmermann, A. (2004). ["Duration Dependence in Stock Prices:
   An Analysis of Bull and Bear
   Markets."](https://doi.org/10.1198/073500104000000136) *Journal of Business &
   Economic Statistics* 22(3), 253–273. [publisher — paywalled] — The threshold
   rule with separate up and down thresholds, and the duration dependence of the
   phases it dates.
-- **Gonzalez, L., Powell, J. G., Shi, J. & Wilson, A. (2005).** ["Two Centuries
+- Gonzalez, L., Powell, J. G., Shi, J. & Wilson, A. (2005). ["Two Centuries
   of Bull and Bear Market Cycles."](https://doi.org/10.1016/j.iref.2004.02.003)
   *International Review of Economics & Finance* 14(4), 469–486. [publisher —
   paywalled] — Dating over the longest US history, for more episodes.
-- **Maheu, J. M., McCurdy, T. H. & Song, Y. (2012).** ["Components of Bull and
+- Maheu, J. M., McCurdy, T. H. & Song, Y. (2012). ["Components of Bull and
   Bear Markets: Bull Corrections and Bear
   Rallies."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1939486)
   *Journal of Business & Economic Statistics* 30(3), 391–403. — Four states,
   separating corrections and rallies from the phases they interrupt.
-- **Kole, E. & van Dijk, D. (2017).** ["How to Identify and Forecast Bull and
+- Kole, E. & van Dijk, D. (2017). ["How to Identify and Forecast Bull and
   Bear Markets?"](https://doi.org/10.1002/jae.2511) *Journal of Applied
   Econometrics* 32(1), 120–139. [publisher — paywalled] — Rules date better in
   sample. Switching models forecast better.
-- **Liu, J., Maheu, J. M. & Song, Y. (2024).** ["Identification and Forecasting of
+- Liu, J., Maheu, J. M. & Song, Y. (2024). ["Identification and Forecasting of
   Bull and Bear Markets Using Multivariate
   Returns."](https://doi.org/10.1002/jae.3048) *Journal of Applied Econometrics*
   39(5), 723–745. [publisher — paywalled] — Several markets' returns jointly
   sharpen both dating and forecasting.
-- **Cooper, M. J., Gutierrez, R. C. & Hameed, A. (2004).** ["Market States and
+- Cooper, M. J., Gutierrez, R. C. & Hameed, A. (2004). ["Market States and
   Momentum."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=299927)
   *Journal of Finance* 59(3), 1345–1365. — The UP/DOWN market state from the
   trailing 36-month return, and momentum's dependence on it.
-- **Daniel, K. & Moskowitz, T. J. (2016).** ["Momentum
+- Daniel, K. & Moskowitz, T. J. (2016). ["Momentum
   Crashes."](https://www.nber.org/papers/w20439) *Journal of Financial Economics*
   122(2), 221–247. — The bear-state indicator, and why momentum crashes when the
   market rebounds from it.
-- **Goulding, C. L., Harvey, C. R. & Mazzoleni, M. G. (2023).** ["Momentum
+- Goulding, C. L., Harvey, C. R. & Mazzoleni, M. G. (2023). ["Momentum
   Turning Points."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3489539)
   *Journal of Financial Economics* 149(3), 378–406. — Bull, Correction, Bear and
   Rebound from slow and fast momentum signs.
-- **Lo, A. W. & MacKinlay, A. C. (1988).** ["Stock Market Prices Do Not Follow
+- Lo, A. W. & MacKinlay, A. C. (1988). ["Stock Market Prices Do Not Follow
   Random Walks: Evidence from a Simple Specification
   Test."](https://www.nber.org/papers/w2168) *Review of Financial Studies* 1(1),
   41–66. — The variance ratio, the standard measure behind trending and
   mean-reverting regimes.
-- **Chari, A., Dilts Stedman, K. & Lundblad, C. (2023).** ["Risk-On Risk-Off: A
+- Chari, A., Dilts Stedman, K. & Lundblad, C. (2023). ["Risk-On Risk-Off: A
   Multifaceted Approach to Measuring Global Investor Risk
   Aversion."](https://www.nber.org/papers/w31907) NBER Working Paper 31907. — A
   risk-on/risk-off index from several market measures.
-- **Miranda-Agrippino, S. & Rey, H. (2020).** ["U.S. Monetary Policy and the
+- Miranda-Agrippino, S. & Rey, H. (2020). ["U.S. Monetary Policy and the
   Global Financial Cycle."](https://www.nber.org/papers/w21722) *Review of
   Economic Studies* 87(6), 2754–2776. — One global factor behind risky-asset
   prices, moved by US monetary policy.
-- **Bekaert, G., Hoerova, M. & Lo Duca, M. (2013).** ["Risk, Uncertainty and
+- Bekaert, G., Hoerova, M. & Lo Duca, M. (2013). ["Risk, Uncertainty and
   Monetary Policy."](https://www.nber.org/papers/w16397) *Journal of Monetary
   Economics* 60(7), 771–788. — The VIX split into risk aversion and
   uncertainty.
-- **Chauvet, M. & Piger, J. (2008).** ["A Comparison of the Real-Time Performance
+- Chauvet, M. & Piger, J. (2008). ["A Comparison of the Real-Time Performance
   of Business Cycle Dating
   Methods."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=760966)
   *Journal of Business & Economic Statistics* 26(1), 42–49. — Turning points
   called in real time, against the NBER's later dates.
-- **Hamilton, J. D. (2011).** ["Calling Recessions in Real
+- Hamilton, J. D. (2011). ["Calling Recessions in Real
   Time."](https://www.nber.org/papers/w16162) *International Journal of
   Forecasting* 27(4), 1006–1026. — A survey of real-time recession dating and its
   record.
-- **Giusto, A. & Piger, J. (2017).** ["Identifying Business Cycle Turning Points
+- Giusto, A. & Piger, J. (2017). ["Identifying Business Cycle Turning Points
   in Real Time with Vector
   Quantization."](https://doi.org/10.1016/j.ijforecast.2016.04.006)
   *International Journal of Forecasting* 33(1), 174–184. [publisher — paywalled]
   — A simple classifier for real-time turning points.
-- **Sahm, C. (2019).** ["Direct Stimulus Payments to
+- Sahm, C. (2019). ["Direct Stimulus Payments to
   Individuals."](https://www.hamiltonproject.org/papers/direct-stimulus-payments-to-individuals)
   In *Recession Ready*, The Hamilton Project and the Washington Center for
   Equitable Growth. — The Sahm rule, a real-time recession signal from
   unemployment.
-- **NBER (various years).** [Business Cycle Dating Committee
+- NBER (various years). [Business Cycle Dating Committee
   announcements.](https://www.nber.org/research/business-cycle-dating/business-cycle-dating-committee-announcements)
   — The dates of each announcement, from which the label lags of §2.8 follow.
-- **OECD (2012).** [*OECD System of Composite Leading
+- OECD (2012). [*OECD System of Composite Leading
   Indicators.*](https://oecd.org/content/dam/oecd/en/data/methods/OECD-System-of-Composite-Leading-Indicators.pdf)
   Prepared by G. Gyomai and E. Guidetti. — How to build the composite leading indicators, including the Hodrick–Prescott detrending and Bry–Boschan dating.
-- **Guidolin, M. & Timmermann, A. (2007).** ["Asset Allocation under Multivariate
+- Guidolin, M. & Timmermann, A. (2007). ["Asset Allocation under Multivariate
   Regime Switching."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=940652)
   *Journal of Economic Dynamics and Control* 31(11), 3503–3544. — Four joint
   states for stocks and bonds: crash, slow growth, bull, recovery.
-- **Ang, A. & Timmermann, A. (2012).** ["Regime Changes and Financial
+- Ang, A. & Timmermann, A. (2012). ["Regime Changes and Financial
   Markets."](https://www.nber.org/papers/w17182) *Annual Review of Financial
   Economics* 4, 313–337. — The best single review of regime models in finance.
-- **Campbell, J. Y., Sunderam, A. & Viceira, L. M. (2017).** ["Inflation Bets or
+- Campbell, J. Y., Sunderam, A. & Viceira, L. M. (2017). ["Inflation Bets or
   Deflation Hedges? The Changing Risks of Nominal
   Bonds."](https://www.nber.org/papers/w14701) *Critical Finance Review* 6(2),
   263–301. — Why the stock–bond correlation changes sign.
-- **Baele, L., Bekaert, G. & Inghelbrecht, K. (2010).** ["The Determinants of
+- Baele, L., Bekaert, G. & Inghelbrecht, K. (2010). ["The Determinants of
   Stock and Bond Return Comovements."](https://www.nber.org/papers/w15260)
   *Review of Financial Studies* 23(6), 2374–2428. — Macroeconomic fundamentals
   explain little of the stock–bond correlation. Liquidity factors explain more.
-- **Pollet, J. M. & Wilson, M. (2010).** ["Average Correlation and Stock Market
+- Pollet, J. M. & Wilson, M. (2010). ["Average Correlation and Stock Market
   Returns."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=965354)
   *Journal of Financial Economics* 96(3), 364–380. — Average correlation predicts
   market returns. Average variance does not.
-- **Driessen, J., Maenhout, P. J. & Vilkov, G. (2009).** ["The Price of
+- Driessen, J., Maenhout, P. J. & Vilkov, G. (2009). ["The Price of
   Correlation Risk: Evidence from Equity
   Options."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=673425)
   *Journal of Finance* 64(3), 1377–1406. — Correlation risk is priced in index
   options. This is the basis of implied-correlation inputs.
-- **Stivers, C. & Sun, L. (2010).** ["Cross-Sectional Return Dispersion and Time
+- Stivers, C. & Sun, L. (2010). ["Cross-Sectional Return Dispersion and Time
   Variation in Value and Momentum
   Premiums."](https://doi.org/10.1017/S0022109010000384) *Journal of Financial
   and Quantitative Analysis* 45(4), 987–1014. [publisher — paywalled] —
@@ -3409,125 +3395,125 @@ publisher.
 
 ## 10.2 Inputs
 
-- **Andersen, T. G., Bollerslev, T., Diebold, F. X. & Labys, P. (2003).**
+- Andersen, T. G., Bollerslev, T., Diebold, F. X. & Labys, P. (2003).
   ["Modeling and Forecasting Realized
   Volatility."](https://www.nber.org/papers/w8160) *Econometrica* 71(2),
   579–625. — Realised variance from intraday returns as a precise volatility
   measurement.
-- **Corsi, F. (2009).** ["A Simple Approximate Long-Memory Model of Realized
+- Corsi, F. (2009). ["A Simple Approximate Long-Memory Model of Realized
   Volatility."](https://doi.org/10.1093/jjfinec/nbp001) *Journal of Financial
   Econometrics* 7(2), 174–196. [publisher — paywalled] — The HAR model, the
   standard direct forecast of volatility.
-- **Moskowitz, T. J., Ooi, Y. H. & Pedersen, L. H. (2012).** ["Time Series
+- Moskowitz, T. J., Ooi, Y. H. & Pedersen, L. H. (2012). ["Time Series
   Momentum."](https://doi.org/10.1016/j.jfineco.2011.11.003) *Journal of
   Financial Economics* 104(2), 228–250. [publisher — paywalled] — What trailing
   returns forecast, across asset classes.
-- **Cboe (current).** [*Cboe Volatility Index
+- Cboe (current). [*Cboe Volatility Index
   Methodology.*](https://cdn.cboe.com/api/global/us_indices/governance/Volatility_Index_Methodology_Cboe_Volatility_Index.pdf)
   — How to compute the VIX from S&P 500 option prices.
-- **Johnson, T. L. (2017).** ["Risk Premia and the VIX Term
+- Johnson, T. L. (2017). ["Risk Premia and the VIX Term
   Structure."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2548050)
   *Journal of Financial and Quantitative Analysis* 52(6), 2461–2490. — The slope
   of the VIX term structure and the returns of volatility assets.
-- **Simon, D. P. & Campasano, J. (2014).** ["The VIX Futures Basis: Evidence and
+- Simon, D. P. & Campasano, J. (2014). ["The VIX Futures Basis: Evidence and
   Trading Strategies."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2094510)
   *Journal of Derivatives* 21(3), 54–69. — What the futures term structure indicates
   about subsequent VIX futures returns.
-- **Bollerslev, T., Tauchen, G. & Zhou, H. (2009).** ["Expected Stock Returns and
+- Bollerslev, T., Tauchen, G. & Zhou, H. (2009). ["Expected Stock Returns and
   Variance Risk Premia."](https://doi.org/10.1093/rfs/hhp008) *Review of
   Financial Studies* 22(11), 4463–4492. [publisher — paywalled] — The variance
   risk premium as a predictor of equity returns.
-- **Bekaert, G. & Hoerova, M. (2014).** ["The VIX, the Variance Premium and Stock
+- Bekaert, G. & Hoerova, M. (2014). ["The VIX, the Variance Premium and Stock
   Market Volatility."](https://www.nber.org/papers/w18995) *Journal of
   Econometrics* 183(2), 181–192. — The VIX split into expected variance and the
   premium, with different predictive roles.
-- **Gilchrist, S. & Zakrajšek, E. (2012).** ["Credit Spreads and Business Cycle
+- Gilchrist, S. & Zakrajšek, E. (2012). ["Credit Spreads and Business Cycle
   Fluctuations."](https://www.nber.org/papers/w17021) *American Economic Review*
   102(4), 1692–1720. — The excess bond premium.
-- **Favara, G., Gilchrist, S., Lewis, K. F. & Zakrajšek, E. (2016).** ["Updating
+- Favara, G., Gilchrist, S., Lewis, K. F. & Zakrajšek, E. (2016). ["Updating
   the Recession Risk and the Excess Bond
   Premium."](https://www.federalreserve.gov/econres/notes/feds-notes/updating-the-recession-risk-and-the-excess-bond-premium-20161006.html)
   FEDS Notes. — The Federal Reserve's maintained version of the series.
-- **Estrella, A. & Hardouvelis, G. A. (1991).** ["The Term Structure as a Predictor
+- Estrella, A. & Hardouvelis, G. A. (1991). ["The Term Structure as a Predictor
   of Real Economic
   Activity."](https://doi.org/10.1111/j.1540-6261.1991.tb02674.x) *Journal of
   Finance* 46(2), 555–576. [publisher — paywalled] — The yield curve as a
   leading indicator.
-- **Estrella, A. & Mishkin, F. S. (1998).** ["Predicting U.S. Recessions:
+- Estrella, A. & Mishkin, F. S. (1998). ["Predicting U.S. Recessions:
   Financial Variables as Leading
   Indicators."](https://www.nber.org/papers/w5379) *Review of Economics and
   Statistics* 80(1), 45–61. — The term spread beats other financial variables
   beyond one quarter.
-- **Engstrom, E. C. & Sharpe, S. A. (2019).** ["The Near-Term Forward Yield Spread
+- Engstrom, E. C. & Sharpe, S. A. (2019). ["The Near-Term Forward Yield Spread
   as a Leading Indicator: A Less Distorted
   Mirror."](https://doi.org/10.17016/FEDS.2018.055r1) *Financial Analysts
   Journal* 75(4), 37–49. — A cleaner curve signal than long-minus-short spreads.
-- **Liu, W. & Moench, E. (2016).** ["What Predicts US
+- Liu, W. & Moench, E. (2016). ["What Predicts US
   Recessions?"](https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr691.pdf)
   *International Journal of Forecasting* 32(4), 1138–1150. — A systematic
   comparison of leading indicators.
-- **Kliesen, K. L. & Smith, D. C. (2010).** ["Measuring Financial Market
+- Kliesen, K. L. & Smith, D. C. (2010). ["Measuring Financial Market
   Stress."](https://doi.org/10.20955/es.2010.2) *Economic Synopses* 2010(2),
   Federal Reserve Bank of St. Louis. — The St. Louis Fed stress index.
-- **Brave, S. & Butters, R. A. (2012).** ["Diagnosing the Financial System:
+- Brave, S. & Butters, R. A. (2012). ["Diagnosing the Financial System:
   Financial Conditions and Financial
   Stress."](https://www.ijcb.org/journal/ijcb12q2a6.htm) *International Journal
   of Central Banking* 8(2), 191–239. — The NFCI, and its record in predicting
   stress.
-- **Hollo, D., Kremer, M. & Lo Duca, M. (2012).** ["CISS — A Composite Indicator
+- Hollo, D., Kremer, M. & Lo Duca, M. (2012). ["CISS — A Composite Indicator
   of Systemic Stress in the Financial
   System."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2018792) ECB
   Working Paper 1426. — Aggregation that weights stress by how systemic it is.
-- **Monin, P. J. (2019).** ["The OFR Financial Stress
+- Monin, P. J. (2019). ["The OFR Financial Stress
   Index."](https://doi.org/10.3390/risks7010025) *Risks* 7(1), 25. — A daily,
   unrevised stress index from 33 market variables.
-- **Kritzman, M. & Li, Y. (2010).** ["Skulls, Financial Turbulence, and Risk
+- Kritzman, M. & Li, Y. (2010). ["Skulls, Financial Turbulence, and Risk
   Management."](https://doi.org/10.2469/faj.v66.n5.3) *Financial Analysts
   Journal* 66(5), 30–41. [publisher — paywalled] — The turbulence index.
   **[Contested]**: the authors' firm sells analytics built on it.
-- **Kritzman, M., Li, Y., Page, S. & Rigobon, R. (2011).** ["Principal Components
+- Kritzman, M., Li, Y., Page, S. & Rigobon, R. (2011). ["Principal Components
   as a Measure of Systemic
   Risk."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1633027) *Journal of
   Portfolio Management* 37(4), 112–126. — The absorption ratio. Same interest as
   above.
-- **Adrian, T., Boyarchenko, N. & Giannone, D. (2019).** ["Vulnerable
+- Adrian, T., Boyarchenko, N. & Giannone, D. (2019). ["Vulnerable
   Growth."](https://doi.org/10.1257/aer.20161923) *American Economic Review*
   109(4), 1263–1289. — Financial conditions forecast the lower tail of growth, not
   its median.
-- **Baker, M. & Wurgler, J. (2006).** ["Investor Sentiment and the Cross-Section
+- Baker, M. & Wurgler, J. (2006). ["Investor Sentiment and the Cross-Section
   of Stock Returns."](https://www.nber.org/papers/w10449) *Journal of Finance*
   61(4), 1645–1680. — The composite sentiment index.
-- **Simon, D. P. & Wiggins, R. A. (2001).** ["S&P Futures Returns and Contrary
+- Simon, D. P. & Wiggins, R. A. (2001). ["S&P Futures Returns and Contrary
   Sentiment Indicators."](https://doi.org/10.1002/fut.4) *Journal of Futures
   Markets* 21(5), 447–462. [publisher — paywalled] — The VIX, put/call and TRIN
   as contrarian signals.
-- **Pan, J. & Poteshman, A. M. (2006).** ["The Information in Option Volume for
+- Pan, J. & Poteshman, A. M. (2006). ["The Information in Option Volume for
   Future Stock Prices."](https://www.nber.org/papers/w10925) *Review of Financial
   Studies* 19(3), 871–908. — Option volume predicts returns through non-public
   open-buy volume, not the public ratios.
-- **Bryzgalova, S., Pavlova, A. & Sikorskaya, T. (2023).** ["Retail Trading in
+- Bryzgalova, S., Pavlova, A. & Sikorskaya, T. (2023). ["Retail Trading in
   Options and the Rise of the Big Three
   Wholesalers."](https://doi.org/10.1111/jofi.13285) *Journal of Finance* 78(6),
   3465–3514. [publisher — paywalled] — The retail option boom that changed what
   option-volume ratios measure.
-- **Cboe (2025).** ["SPX 0DTE Options Jump to 61% Share on Retail
+- Cboe (2025). ["SPX 0DTE Options Jump to 61% Share on Retail
   Resurgence."](https://www.cboe.com/insights/posts/spx-0-dte-options-jump-to-61-share-on-retail-resurgence)
   Cboe Insights. — The share of same-day expiries in S&P 500 option volume. The
   exchange profits from this volume.
-- **Aruoba, S. B., Diebold, F. X. & Scotti, C. (2009).** ["Real-Time Measurement
+- Aruoba, S. B., Diebold, F. X. & Scotti, C. (2009). ["Real-Time Measurement
   of Business Conditions."](https://www.nber.org/papers/w14349) *Journal of
   Business & Economic Statistics* 27(4), 417–427. — A daily business-conditions
   index from mixed-frequency data.
-- **Scotti, C. (2016).** ["Surprise and Uncertainty Indexes: Real-Time
+- Scotti, C. (2016). ["Surprise and Uncertainty Indexes: Real-Time
   Aggregation of Real-Activity
   Macro-Surprises."](https://doi.org/10.1016/j.jmoneco.2016.06.002) *Journal of
   Monetary Economics* 82, 1–19. [publisher — paywalled] — How to build a
   macroeconomic surprise index.
-- **Croushore, D. & Stark, T. (2001).** ["A Real-Time Data Set for
+- Croushore, D. & Stark, T. (2001). ["A Real-Time Data Set for
   Macroeconomists."](https://doi.org/10.1016/S0304-4076(01)00072-0) *Journal of
   Econometrics* 105(1), 111–130. [publisher — paywalled] — Why vintages matter,
   and the data set that makes them available.
-- **Giannone, D., Reichlin, L. & Small, D. (2008).** ["Nowcasting: The Real-Time
+- Giannone, D., Reichlin, L. & Small, D. (2008). ["Nowcasting: The Real-Time
   Informational Content of Macroeconomic
   Data."](https://doi.org/10.1016/j.jmoneco.2008.05.010) *Journal of Monetary
   Economics* 55(4), 665–676. [publisher — paywalled] — Updating an estimate of
@@ -3535,217 +3521,217 @@ publisher.
 
 ## 10.3 Labels, classifiers and machine learning
 
-- **López de Prado, M. (2018).** [*Advances in Financial Machine
+- López de Prado, M. (2018). [*Advances in Financial Machine
   Learning.*](https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086)
   Wiley. — Triple-barrier labels, meta-labels, sample uniqueness, and purged and
   embargoed cross-validation.
-- **López de Prado, M. (2020).** [*Machine Learning for Asset
+- López de Prado, M. (2020). [*Machine Learning for Asset
   Managers.*](https://www.cambridge.org/core/books/machine-learning-for-asset-managers/6D9211305EA2E425D33A9F38D0AE3545)
   Cambridge Elements in Quantitative Finance. — Trend-scanning labels (chapter 5).
-- **Glattfelder, J. B., Dupuis, A. & Olsen, R. B. (2011).** ["Patterns in
+- Glattfelder, J. B., Dupuis, A. & Olsen, R. B. (2011). ["Patterns in
   High-Frequency FX Data: Discovery of 12 Empirical Scaling
   Laws."](https://doi.org/10.1080/14697688.2010.481632) *Quantitative Finance*
   11(4), 599–614. [publisher — paywalled] — Directional-change event series.
-- **Tsang, E. P. K., Tao, R., Serguieva, A. & Ma, S. (2017).** ["Profiling
+- Tsang, E. P. K., Tao, R., Serguieva, A. & Ma, S. (2017). ["Profiling
   High-Frequency Equity Price Movements in Directional
   Changes."](https://doi.org/10.1080/14697688.2016.1164887) *Quantitative
   Finance* 17(2), 217–225. [publisher — paywalled] — Directional changes as
   regime descriptors.
-- **Kim, C.-J. (1994).** ["Dynamic Linear Models with
+- Kim, C.-J. (1994). ["Dynamic Linear Models with
   Markov-Switching."](https://doi.org/10.1016/0304-4076(94)90036-1) *Journal of
   Econometrics* 60(1–2), 1–22. [publisher — paywalled] — The smoother whose output becomes a soft label.
   Used as a signal, it leaks future data.
-- **Bemporad, A., Breschi, V., Piga, D. & Boyd, S. (2018).** ["Fitting Jump
+- Bemporad, A., Breschi, V., Piga, D. & Boyd, S. (2018). ["Fitting Jump
   Models."](https://arxiv.org/abs/1711.09220) *Automatica* 96, 11–21. — The jump
   model and its fitting algorithm.
-- **Nystrup, P., Lindström, E. & Madsen, H. (2020).** ["Learning Hidden Markov
+- Nystrup, P., Lindström, E. & Madsen, H. (2020). ["Learning Hidden Markov
   Models with Persistent States by Penalizing
   Jumps."](https://doi.org/10.1016/j.eswa.2020.113307) *Expert Systems with
   Applications* 150, 113307. [publisher — paywalled] — Jump models for financial
   regimes.
-- **Aydınhan, A. O., Kolm, P. N., Mulvey, J. M. & Shu, Y. (2024).** ["Identifying
+- Aydınhan, A. O., Kolm, P. N., Mulvey, J. M. & Shu, Y. (2024). ["Identifying
   Patterns in Financial Markets: Extending the Statistical Jump Model for Regime
   Identification."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4556048)
   *Annals of Operations Research*. [[DOI]](https://doi.org/10.1007/s10479-024-06035-z)
   — Continuous and probabilistic extensions of the jump model.
-- **Horvath, B., Issa, Z. & Muguruza, A. (2024).** ["Clustering Market Regimes
+- Horvath, B., Issa, Z. & Muguruza, A. (2024). ["Clustering Market Regimes
   Using the Wasserstein Distance."](https://arxiv.org/abs/2110.11848) *Journal of
   Computational Finance*. — Clustering whole return distributions rather than
   feature vectors.
-- **Botte, A. & Bao, D. (2021).** ["A Machine Learning Approach to Regime
+- Botte, A. & Bao, D. (2021). ["A Machine Learning Approach to Regime
   Modeling."](https://www.twosigma.com/articles/a-machine-learning-approach-to-regime-modeling)
   Two Sigma. — A Gaussian mixture on factor returns with four named conditions.
   The authors' firm sells factor analytics.
-- **Shu, Y., Yu, C. & Mulvey, J. M. (2024a).** ["Downside Risk Reduction Using
+- Shu, Y., Yu, C. & Mulvey, J. M. (2024a). ["Downside Risk Reduction Using
   Regime-Switching Signals: A Statistical Jump Model
   Approach."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4719989)
   *Journal of Asset Management* 25(5), 493–507. — Jump-model regimes for
   drawdown control.
-- **Shu, Y., Yu, C. & Mulvey, J. M. (2024b).** ["Dynamic Asset Allocation with
+- Shu, Y., Yu, C. & Mulvey, J. M. (2024b). ["Dynamic Asset Allocation with
   Asset-Specific Regime
   Forecasts."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4864358)
   *Annals of Operations Research* 346(1), 285–318. — The teacher–student design:
   jump-model labels forecast by gradient-boosted trees.
-- **Shu, Y. & Mulvey, J. M. (2024).** ["Dynamic Factor Allocation Leveraging
+- Shu, Y. & Mulvey, J. M. (2024). ["Dynamic Factor Allocation Leveraging
   Regime-Switching
   Signals."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4960484)
   *Journal of Portfolio Management* 51(3), 50–72. — The same design for factor
   allocation.
-- **Hauptmann, J., Hoppenkamps, A., Min, A., Ramsauer, F. & Zagst, R. (2014).**
+- Hauptmann, J., Hoppenkamps, A., Min, A., Ramsauer, F. & Zagst, R. (2014).
   ["Forecasting Market Turbulence Using Regime-Switching
   Models."](https://doi.org/10.1007/s11408-014-0226-0) *Financial Markets and
   Portfolio Management* 28(2), 139–164. [publisher — paywalled] — An early
   teacher–student system: logistic regressions forecasting Markov-switching
   probabilities.
-- **Uysal, A. S. & Mulvey, J. M. (2021).** ["A Machine Learning Approach in
+- Uysal, A. S. & Mulvey, J. M. (2021). ["A Machine Learning Approach in
   Regime-Switching Risk Parity
   Portfolios."](https://doi.org/10.3905/jfds.2021.1.057) *Journal of Financial
   Data Science* 3(2), 87–108. [publisher — paywalled] — Random forests on macro
   data for recession and contraction probabilities.
-- **Kauppi, H. & Saikkonen, P. (2008).** ["Predicting U.S. Recessions with
+- Kauppi, H. & Saikkonen, P. (2008). ["Predicting U.S. Recessions with
   Dynamic Binary Response Models."](https://doi.org/10.1162/rest.90.4.777)
   *Review of Economics and Statistics* 90(4), 777–791. [publisher — paywalled] —
   Dynamic probit models for recessions.
-- **Nyberg, H. (2013).** ["Predicting Bear and Bull Stock Markets with Dynamic
+- Nyberg, H. (2013). ["Predicting Bear and Bull Stock Markets with Dynamic
   Binary Time Series Models."](https://doi.org/10.1016/j.jbankfin.2013.05.008)
   *Journal of Banking & Finance* 37(9), 3351–3363. [publisher — paywalled] — The
   same models for bull and bear markets.
-- **Chen, S.-S. (2009).** ["Predicting the Bear Stock Market: Macroeconomic
+- Chen, S.-S. (2009). ["Predicting the Bear Stock Market: Macroeconomic
   Variables as Leading
   Indicators."](https://doi.org/10.1016/j.jbankfin.2008.07.013) *Journal of
   Banking & Finance* 33(2), 211–223. [publisher — paywalled] — Which macro
   variables help predict bear markets.
-- **Diebold, F. X., Lee, J.-H. & Weinbach, G. C. (1994).** ["Regime Switching
+- Diebold, F. X., Lee, J.-H. & Weinbach, G. C. (1994). ["Regime Switching
   with Time-Varying Transition
   Probabilities."](https://doi.org/10.1093/oso/9780198773917.003.0010) In C. P.
   Hargreaves, ed., *Nonstationary Time Series Analysis and Cointegration*, Oxford
   University Press, 283–302. [publisher — paywalled] — Transitions driven by
   observables.
-- **Filardo, A. J. (1994).** ["Business-Cycle Phases and Their Transitional
+- Filardo, A. J. (1994). ["Business-Cycle Phases and Their Transitional
   Dynamics."](https://doi.org/10.1080/07350015.1994.10524545) *Journal of
   Business & Economic Statistics* 12(3), 299–308. [publisher — paywalled] — The
   applied template for time-varying transitions.
-- **Grinsztajn, L., Oyallon, E. & Varoquaux, G. (2022).** ["Why Do Tree-Based
+- Grinsztajn, L., Oyallon, E. & Varoquaux, G. (2022). ["Why Do Tree-Based
   Models Still Outperform Deep Learning on Typical Tabular
   Data?"](https://arxiv.org/abs/2207.08815) NeurIPS Datasets and Benchmarks. —
   Why trees suit irregular targets and uninformative inputs.
-- **Chen, L., Pelger, M. & Zhu, J. (2024).** ["Deep Learning in Asset
+- Chen, L., Pelger, M. & Zhu, J. (2024). ["Deep Learning in Asset
   Pricing."](https://arxiv.org/abs/1904.00745) *Management Science* 70(2),
   714–750. — Learned macroeconomic states inside an asset-pricing objective.
-- **Hinton, G., Vinyals, O. & Dean, J. (2015).** ["Distilling the Knowledge in a
+- Hinton, G., Vinyals, O. & Dean, J. (2015). ["Distilling the Knowledge in a
   Neural Network."](https://arxiv.org/abs/1503.02531) arXiv:1503.02531. — Training
   a student on a teacher's soft outputs.
-- **Frénay, B. & Verleysen, M. (2014).** ["Classification in the Presence of Label
+- Frénay, B. & Verleysen, M. (2014). ["Classification in the Presence of Label
   Noise: A Survey."](https://doi.org/10.1109/TNNLS.2013.2292894) *IEEE
   Transactions on Neural Networks and Learning Systems* 25(5), 845–869.
   [publisher — paywalled] — Which kinds of label noise classifiers tolerate.
-- **Adams, R. P. & MacKay, D. J. C. (2007).** ["Bayesian Online Changepoint
+- Adams, R. P. & MacKay, D. J. C. (2007). ["Bayesian Online Changepoint
   Detection."](https://arxiv.org/abs/0710.3742) arXiv:0710.3742. — The run-length
   posterior.
-- **Breiman, L. (2001).** ["Random Forests."](https://doi.org/10.1023/A:1010933404324)
+- Breiman, L. (2001). ["Random Forests."](https://doi.org/10.1023/A:1010933404324)
   *Machine Learning* 45(1), 5–32. [publisher — paywalled] — Averaged trees grown
   on bootstrap samples.
-- **Friedman, J. H. (2001).** ["Greedy Function Approximation: A Gradient Boosting
+- Friedman, J. H. (2001). ["Greedy Function Approximation: A Gradient Boosting
   Machine."](https://doi.org/10.1214/aos/1013203451) *Annals of Statistics* 29(5),
   1189–1232. — Gradient boosting.
-- **Koenker, R. & Bassett, G. (1978).** ["Regression
+- Koenker, R. & Bassett, G. (1978). ["Regression
   Quantiles."](https://doi.org/10.2307/1913643) *Econometrica* 46(1), 33–50.
   [publisher — paywalled] — Quantile regression, the basis of growth-at-risk.
-- **Page, E. S. (1954).** ["Continuous Inspection
+- Page, E. S. (1954). ["Continuous Inspection
   Schemes."](https://doi.org/10.1093/biomet/41.1-2.100) *Biometrika* 41(1–2),
   100–115. [publisher — paywalled] — The CUSUM change detector.
-- **Bourlard, H. & Morgan, N. (1994).** [*Connectionist Speech Recognition: A
+- Bourlard, H. & Morgan, N. (1994). [*Connectionist Speech Recognition: A
   Hybrid Approach.*](https://doi.org/10.1007/978-1-4615-3210-1) Kluwer. [publisher
   — paywalled] — Neural
   classifiers inside a hidden Markov model, the template for §5.11.
-- **Niculescu-Mizil, A. & Caruana, R. (2005).** ["Predicting Good Probabilities
+- Niculescu-Mizil, A. & Caruana, R. (2005). ["Predicting Good Probabilities
   with Supervised Learning."](https://doi.org/10.1145/1102351.1102430)
   *Proceedings of the 22nd International Conference on Machine Learning*,
   625–632. — Which classifiers need calibration, and how.
-- **Cohen, J. (1960).** ["A Coefficient of Agreement for Nominal
+- Cohen, J. (1960). ["A Coefficient of Agreement for Nominal
   Scales."](https://doi.org/10.1177/001316446002000104) *Educational and
   Psychological Measurement* 20(1), 37–46. [publisher — paywalled] — Kappa.
 
 ## 10.4 Evaluation
 
-- **Brier, G. W. (1950).** ["Verification of Forecasts Expressed in Terms of
+- Brier, G. W. (1950). ["Verification of Forecasts Expressed in Terms of
   Probability."](https://doi.org/10.1175/1520-0493(1950)078%3C0001:VOFEIT%3E2.0.CO;2)
   *Monthly Weather Review* 78(1), 1–3. — The Brier score.
-- **Murphy, A. H. (1973).** ["A New Vector Partition of the Probability
+- Murphy, A. H. (1973). ["A New Vector Partition of the Probability
   Score."](https://doi.org/10.1175/1520-0450(1973)012%3C0595:ANVPOT%3E2.0.CO;2)
   *Journal of Applied Meteorology* 12(4), 595–600. — Reliability, resolution and
   uncertainty.
-- **Gneiting, T. & Raftery, A. E. (2007).** ["Strictly Proper Scoring Rules,
+- Gneiting, T. & Raftery, A. E. (2007). ["Strictly Proper Scoring Rules,
   Prediction, and Estimation."](https://doi.org/10.1198/016214506000001437)
   *Journal of the American Statistical Association* 102(477), 359–378.
   [publisher — paywalled] — The theory of proper scores.
-- **Saito, T. & Rehmsmeier, M. (2015).** ["The Precision-Recall Plot Is More
+- Saito, T. & Rehmsmeier, M. (2015). ["The Precision-Recall Plot Is More
   Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced
   Datasets."](https://doi.org/10.1371/journal.pone.0118432) *PLOS ONE* 10(3),
   e0118432. — Why rare crisis classes need precision and recall.
-- **Fawcett, T. (2006).** ["An Introduction to ROC
+- Fawcett, T. (2006). ["An Introduction to ROC
   Analysis."](https://doi.org/10.1016/j.patrec.2005.10.010) *Pattern Recognition
   Letters* 27(8), 861–874. [publisher — paywalled] — The standard tutorial on ROC
   curves and AUC.
-- **Fawcett, T. & Provost, F. (1999).** ["Activity Monitoring: Noticing
+- Fawcett, T. & Provost, F. (1999). ["Activity Monitoring: Noticing
   Interesting Changes in Behavior."](https://doi.org/10.1145/312129.312195)
   *Proceedings of the Fifth ACM SIGKDD International Conference on Knowledge
   Discovery and Data Mining*, 53–62. — Evaluating detectors of change by delay
   and false alarms.
-- **Politis, D. N. & Romano, J. P. (1994).** ["The Stationary
+- Politis, D. N. & Romano, J. P. (1994). ["The Stationary
   Bootstrap."](https://doi.org/10.1080/01621459.1994.10476870) *Journal of the
   American Statistical Association* 89(428), 1303–1313. [publisher — paywalled]
   — Resampling dependent data in blocks.
-- **Bailey, D. H. & López de Prado, M. (2014).** ["The Deflated Sharpe
+- Bailey, D. H. & López de Prado, M. (2014). ["The Deflated Sharpe
   Ratio."](https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf) *Journal of
   Portfolio Management* 40(5), 94–107. — Adjusting for the number of trials.
-- **Harvey, C. R., Liu, Y. & Zhu, H. (2016).** ["…and the Cross-Section of
+- Harvey, C. R., Liu, Y. & Zhu, H. (2016). ["…and the Cross-Section of
   Expected Returns."](https://doi.org/10.1093/rfs/hhv059) *Review of Financial
   Studies* 29(1), 5–68. [publisher — paywalled] — Multiple testing in finance.
 
 ## 10.5 Critiques and cautions
 
-- **Welch, I. & Goyal, A. (2008).** ["A Comprehensive Look at the Empirical
+- Welch, I. & Goyal, A. (2008). ["A Comprehensive Look at the Empirical
   Performance of Equity Premium
   Prediction."](https://www.nber.org/papers/w10483) *Review of Financial Studies*
   21(4), 1455–1508. — Most return predictors fail out of sample.
   This is the evidence behind "direction is not learnable".
-- **Campbell, J. Y. & Thompson, S. B. (2008).** ["Predicting Excess Stock Returns
+- Campbell, J. Y. & Thompson, S. B. (2008). ["Predicting Excess Stock Returns
   Out of Sample: Can Anything Beat the Historical
   Average?"](https://www.nber.org/papers/w11468) *Review of Financial Studies*
   21(4), 1509–1531. — The reply to Welch and Goyal. With simple restrictions,
   out-of-sample gains are small but positive.
-- **Rapach, D. E., Strauss, J. K. & Zhou, G. (2010).** ["Out-of-Sample Equity
+- Rapach, D. E., Strauss, J. K. & Zhou, G. (2010). ["Out-of-Sample Equity
   Premium Prediction: Combination Forecasts and Links to the Real
   Economy."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1257858) *Review
   of Financial Studies* 23(2), 821–862. — Combining many weak predictors recovers
   a little out-of-sample skill.
-- **Cederburg, S., O'Doherty, M. S., Wang, F. & Yan, X. S. (2020).** ["On the
+- Cederburg, S., O'Doherty, M. S., Wang, F. & Yan, X. S. (2020). ["On the
   Performance of Volatility-Managed
   Portfolios."](https://doi.org/10.1016/j.jfineco.2020.04.015) *Journal of
   Financial Economics* 138(1), 95–117. [publisher — paywalled] — Out of sample,
   volatility management rarely beats the unmanaged strategy.
-- **Moreira, A. & Muir, T. (2017).** ["Volatility-Managed
+- Moreira, A. & Muir, T. (2017). ["Volatility-Managed
   Portfolios."](https://www.nber.org/papers/w22208) *Journal of Finance* 72(4),
   1611–1644. — The case for volatility timing. Read it with Cederburg et al.
-- **Brown, G. W. & Cliff, M. T. (2004).** ["Investor Sentiment and the Near-Term
+- Brown, G. W. & Cliff, M. T. (2004). ["Investor Sentiment and the Near-Term
   Stock Market."](https://doi.org/10.1016/j.jempfin.2002.12.001) *Journal of
   Empirical Finance* 11(1), 1–27. [publisher — paywalled] — Sentiment and breadth
   move with returns but predict little.
-- **Wang, Y.-H., Keswani, A. & Taylor, S. J. (2006).** ["The Relationships between
+- Wang, Y.-H., Keswani, A. & Taylor, S. J. (2006). ["The Relationships between
   Sentiment, Returns and
   Volatility."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=499502)
   *International Journal of Forecasting* 22(1), 109–123. — Returns and volatility
   cause sentiment measures.
-- **Hamilton, J. D. (2018).** ["Why You Should Never Use the Hodrick-Prescott
+- Hamilton, J. D. (2018). ["Why You Should Never Use the Hodrick-Prescott
   Filter."](https://www.nber.org/papers/w23429) *Review of Economics and
   Statistics* 100(5), 831–843. — Two-sided filters and their end-point revisions.
-- **Forbes, K. J. & Rigobon, R. (2002).** ["No Contagion, Only Interdependence:
+- Forbes, K. J. & Rigobon, R. (2002). ["No Contagion, Only Interdependence:
   Measuring Stock Market Comovements."](https://www.nber.org/papers/w7267)
   *Journal of Finance* 57(5), 2223–2261. — Correlation rises mechanically with
   volatility.
 
-- **Brown, S. J., Goetzmann, W. N., Ibbotson, R. G. & Ross, S. A. (1992).**
+- Brown, S. J., Goetzmann, W. N., Ibbotson, R. G. & Ross, S. A. (1992).
   ["Survivorship Bias in Performance
   Studies."](https://doi.org/10.1093/rfs/5.4.553) *Review of Financial Studies*
   5(4), 553–580. [publisher — paywalled] — How conditioning on survivors distorts
@@ -3753,16 +3739,16 @@ publisher.
 
 ## 10.6 Books
 
-- **Williams, D. (1991).** [*Probability with
+- Williams, D. (1991). [*Probability with
   Martingales.*](https://doi.org/10.1017/CBO9780511813658) Cambridge University
   Press. — Conditional expectation and filtrations, rigorously.
-- **Hamilton, J. D. (1994).** *Time Series Analysis.* Princeton University Press.
+- Hamilton, J. D. (1994). *Time Series Analysis.* Princeton University Press.
   — Autoregressions, persistence and regime-switching models.
-- **Hastie, T., Tibshirani, R. & Friedman, J. (2009).** [*The Elements of
+- Hastie, T., Tibshirani, R. & Friedman, J. (2009). [*The Elements of
   Statistical Learning*](https://hastie.su.domains/ElemStatLearn/), 2nd ed.
   Springer. — Logistic regression, shrinkage, clustering, trees and boosting.
   Free from the authors.
-- **Jolliffe, I. T. (2002).** [*Principal Component
+- Jolliffe, I. T. (2002). [*Principal Component
   Analysis*](https://doi.org/10.1007/b98835), 2nd ed. Springer. — The reference on
   principal components.
 
@@ -3771,13 +3757,13 @@ publisher.
 Practitioner frameworks are often the clearest statement of how regimes are used.
 They come from firms that sell products built on them.
 
-- **Podolsky, P., Johnson, R. & Jennings, O. (2012).** ["The All Weather
+- Podolsky, P., Johnson, R. & Jennings, O. (2012). ["The All Weather
   Story."](https://www.bridgewater.com/research-and-insights/the-all-weather-story)
   Bridgewater Associates. — Four growth–inflation environments and risk balance
   across them. The firm manages All Weather portfolios.
-- **Greetham, T. and colleagues (2004).** *The Investment Clock.* Merrill Lynch.
+- Greetham, T. and colleagues (2004). *The Investment Clock.* Merrill Lynch.
   — Reflation, recovery, overheat and stagflation. No public copy located.
-- **Faber, M. T. (2007).** ["A Quantitative Approach to Tactical Asset
+- Faber, M. T. (2007). ["A Quantitative Approach to Tactical Asset
   Allocation."](https://doi.org/10.3905/jwm.2007.674809) *Journal of Wealth
   Management* 9(4), 69–79. [publisher — paywalled] — The ten-month moving-average
   rule. The author's firm runs trend-following funds.
@@ -3796,26 +3782,26 @@ They come from firms that sell products built on them.
 - [OFR Financial Stress Index](https://www.financialresearch.gov/financial-stress-index/)
   — daily, with category and regional contributions.
 
-## 10.9 If you only read eight things
+## 10.9 Eight starting references {#if-you-only-read-eight-things}
 
-1. **[Ang & Timmermann (2012)](https://www.nber.org/papers/w17182){target="_blank"}** — the review of regime models in finance.
-2. **[Kole & van Dijk (2017)](https://doi.org/10.1002/jae.2511){target="_blank"}** — rules against models for bull and bear markets.
-3. **[Lunde & Timmermann (2004)](https://doi.org/10.1198/073500104000000136){target="_blank"}** — what a turning-point label is and how it
+1. [Ang & Timmermann (2012)](https://www.nber.org/papers/w17182){target="_blank"} — the review of regime models in finance.
+2. [Kole & van Dijk (2017)](https://doi.org/10.1002/jae.2511){target="_blank"} — rules against models for bull and bear markets.
+3. [Lunde & Timmermann (2004)](https://doi.org/10.1198/073500104000000136){target="_blank"} — what a turning-point label is and how it
    behaves.
-4. **[López de Prado (2018)](https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086){target="_blank"}** — labels with reach, and validation that respects
+4. [López de Prado (2018)](https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086){target="_blank"} — labels with reach, and validation that respects
    it.
-5. **[Bekaert & Hoerova (2014)](https://www.nber.org/papers/w18995){target="_blank"}** — what the VIX contains.
-6. **[Adrian, Boyarchenko & Giannone (2019)](https://doi.org/10.1257/aer.20161923){target="_blank"}** — what financial conditions forecast,
+5. [Bekaert & Hoerova (2014)](https://www.nber.org/papers/w18995){target="_blank"} — what the VIX contains.
+6. [Adrian, Boyarchenko & Giannone (2019)](https://doi.org/10.1257/aer.20161923){target="_blank"} — what financial conditions forecast,
    and what they do not.
-7. **[Welch & Goyal (2008)](https://www.nber.org/papers/w10483){target="_blank"}** — why direction labels forecast poorly.
-8. **[Gneiting & Raftery (2007)](https://doi.org/10.1198/016214506000001437){target="_blank"}** — how to score a probability.
+7. [Welch & Goyal (2008)](https://www.nber.org/papers/w10483){target="_blank"} — why direction labels forecast poorly.
+8. [Gneiting & Raftery (2007)](https://doi.org/10.1198/016214506000001437){target="_blank"} — how to score a probability.
 
 ---
 
 # Appendix A. Concepts and prerequisites {#appendix-a-concepts-and-prerequisites}
 
 This appendix covers the concepts the main text uses without explaining them.
-The entries follow **dependency** order, not alphabetical order, so later entries
+The entries follow dependency order, not alphabetical order, so later entries
 build on earlier ones. Each entry gives the idea in words first, then the formal
 definition, then why it appears here, then where to read more. Several entries
 summarise material that the companion chapter, [Market Regimes and Hidden Markov
@@ -3973,8 +3959,7 @@ it depends on the base rate.
 
 ## A.7 Cohen's kappa {#a7}
 
-**The idea.** Two labels can agree on most days simply because both say "calm"
-most of the time. Kappa corrects for that, measuring agreement beyond what the
+**The idea.** Two labels can agree on most days because both classify most days as calm. Kappa corrects for that, measuring agreement beyond what the
 two base rates would produce by chance.
 
 **Formally.** Let $p_o$ be the observed share of days on which two binary labels
@@ -4137,8 +4122,7 @@ chapter and its Appendix A.39.
 
 ## A.16 Block bootstrap and permutation nulls {#a16}
 
-**The idea.** The ordinary bootstrap resamples days independently. This destroys
-the persistence that makes neighbouring days alike. Resampling blocks of
+**The idea.** The ordinary bootstrap resamples days independently. This removes the serial dependence between neighbouring days. Resampling blocks of
 consecutive days keeps the persistence and gives valid error bars for dependent
 data. A permutation null shows what score the same pipeline would get if features
 and labels were unrelated but each kept its own persistence.
@@ -4303,7 +4287,7 @@ stationary distribution gives the long-run share of time in each state.
 
 **The idea.** A hidden Markov model treats the regime as an unobserved Markov
 state and infers it from data. Inference comes in three forms that use different
-information: *predicted* (data up to yesterday), *filtered* (up to today) and
+information: predicted (data up to yesterday), *filtered* (up to today) and
 *smoothed* (the whole sample).
 
 **Formally.** The filter alternates two steps. First it carries yesterday's belief through

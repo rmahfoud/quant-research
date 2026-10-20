@@ -8,7 +8,7 @@ lang: en
 
 # Value at Risk
 
-### A quantile of tomorrow's profit and loss: how it is computed, what it omits, and the smallest version worth running
+### A quantile of portfolio loss: computation, limitations, validation, and implementation
 
 ---
 
@@ -22,15 +22,13 @@ lang: en
 \begin{chapterabstract}
 ```
 
-Value at risk is a loss level that the portfolio should exceed on a stated small fraction of days, such as one day in 20. It measures an ordinary bad day well. It gives no information about the size of a disaster.
+Value at risk is a quantile of a portfolio's loss distribution over a specified horizon. A one-day 95% value at risk of 1,600 dollars predicts that losses will exceed that amount on about one day in 20. It does not describe the size of those exceedances. A position with rare losses can therefore have a low reported value at risk despite substantial exposure beyond the quantile.
 
-A one-day 95% value at risk of 1,600 dollars means that losses should exceed 1,600 on about one day in 20. It states how often losses cross the threshold. It does not state how large they are. Nothing beyond the threshold changes it. A position that earns a little most days and rarely loses a fortune can report a value at risk of zero.
+For approximately linear portfolios under a location-scale return model, value at risk depends on a volatility forecast and a distributional quantile. At 95%, the models examined in this chapter produce similar quantile multipliers, so differences in volatility estimates account for much of their variation. Filtered historical simulation standardises past returns by their contemporaneous volatility and rescales them by current volatility. In the chapter's US-data comparison, it was the only one of seven methods whose breach rate matched the target at both 95% and 99%. Plain one-year historical simulation reacted later to rising volatility. Its breach rate was about three times the target during 2007–2009.
 
-For an ordinary portfolio, value at risk is roughly current volatility times a fixed multiplier. At 95% the multiplier barely depends on the model, while volatility changes a great deal. A good volatility forecast therefore supplies most of the answer. Every method simulates or replays possible next days for current holdings and reads the loss at the cutoff. On almost a century of US data, filtered historical simulation worked best. It standardises each past return by the volatility at the time, then rescales it by today's volatility. It was the only one of seven methods whose breach rate matched its target at both 95% and 99%. Plain one-year historical simulation reacted late. Losses breached its value at risk three times too often in 2007–2009.
+Backtesting examines both the number and timing of exceedances. A calibrated 95% model predicts about 25 breaches in 500 days. A 99% test has less statistical power: in the chapter's calculation, one year of observations detects a doubled breach rate only about four times in 10. Dependence and changing volatility also limit square-root-of-time scaling. In the calmest starting conditions of the historical study, losses exceeded the projected 10-day 99% threshold nearly six times in 100.
 
-Counting breaches checks value at risk. Over 500 days a 95% model should have about 25 breaches, spread out in time. At 99% the test is weak. A year of data catches a model that breaches twice as often as claimed only about four times in 10. The measure fails in known ways. It ignores losses beyond the threshold, so strategies that sell disaster insurance look safe. Breaches cluster when markets turn. The square-root-of-time rule fails worst in calm markets. From the calmest starting points, losses breached the 10-day 99% figure nearly six times in 100. Once value at risk sets limits and pay, people manage the number.
-
-For an individual, value at risk measures all holdings in one unit of risk. In the worked account, technology was 40% of the capital and 55% of the risk. The chapter recommends a 95% one-day figure built on current volatility, regular breach counts, and stress replays of historical crash days. The worked account had a one-day figure near 1%. It would have lost 18% in the 1987 crash.
+For an individual account, value at risk permits comparison and decomposition of holdings in a common risk unit. In the worked example, technology accounted for 40% of capital and 55% of measured risk. The chapter recommends combining a 95% one-day estimate based on current volatility with breach monitoring, expected shortfall and historical stress scenarios. These describe different aspects of the loss distribution: the worked account's one-day value at risk was near 1%, while its estimated loss under the 1987 scenario was 18%.
 
 ```{=latex}
 \end{chapterabstract}
@@ -42,7 +40,7 @@ For an individual, value at risk measures all holdings in one unit of risk. In t
 
 ---
 
-**What this is.** Value at risk is the most widely used number in financial risk management, and the most widely misread. It sets trading limits, determines bank capital, caps the leverage of mutual funds and sizes the margin that a clearing house demands. Critics have blamed it, with some justice, for every market disaster since 1998. This chapter builds it from first principles. It covers what the number is, the dozen ways of computing it, what those ways have in common, and the related measures built on it. It covers how institutions use and display VaR, where it breaks and how to test it. The last third is for a reader who runs their own money. It covers which of this material applies to an individual account and what the smallest worthwhile implementation looks like.
+**What this is.** Value at risk summarises a quantile of portfolio losses. It sets trading limits, determines bank capital, caps the leverage of mutual funds and sizes the margin that a clearing house demands. Its use in crises has prompted criticism of its treatment of tail losses and liquidity. This chapter builds it from first principles. It covers what the number is, the dozen ways of computing it, what those ways have in common, and the related measures built on it. It covers how institutions use and display VaR, where it breaks and how to test it. The last third is for a reader who runs their own money. It covers which of this material applies to an individual account and what the smallest worthwhile implementation looks like.
 
 **How to read this chapter.** §1 and §2 are the conceptual core. They give the definition, the three ideas that the rest of the chapter builds on, and what a VaR number does and does not say. §3 is history and §4 is the bibliography. §5 is the mathematics. §6 and §7 are two surveys, one of ways to compute VaR and one of variations on it. §8 shows that most of §6 and §7 is one calculation with seven choices. §9 and §10 cover practice: who uses VaR for what, and how it is displayed. §11 is the critique and §12 covers testing. §13 and §14 are for the individual investor, and §15 is the synthesis.
 
@@ -54,7 +52,7 @@ Different readers can start in different places.
 
 Appendix A defines the statistical, market and regulatory terms that the main text uses. It presents them in dependency order, for a reader who wants a term explained.
 
-**Objectives.** After this chapter, you should be able to:
+**Objectives.** After this chapter, the reader should be able to:
 
 - define VaR as a quantile of a forecast loss distribution, and read a VaR number as a frequency rather than a worst case.
 - decompose VaR into a volatility forecast, a tail multiplier and a horizon multiplier, and convert between levels and horizons.
@@ -73,10 +71,10 @@ Appendix A defines the statistical, market and regulatory terms that the main te
 
 - **[Fact]** — replicated across independent datasets or implementations, with broad agreement.
 - **[Contested]** — documented, but with continuing disagreement about magnitude, robustness, or cause.
-- **[Hypothesis]** — a proposed mechanism, not decisively tested.
+- **[Hypothesis]** — a proposed mechanism that still needs decisive testing.
 - **[Practice]** — practitioner convention. The evidence may be private or absent. A [Practice] claim has not been debunked.
 
-Tags appear only where the status changes what a reader should do. A tag governs the sentence or clause it opens. Untagged sentences are definitions, derivations or arithmetic. They are true by construction, not by evidence.
+Tags appear only where the status changes what a reader should do. A tag governs the sentence or clause it opens. Untagged sentences are definitions, derivations or arithmetic. They follow from the definitions and assumptions.
 
 ---
 
@@ -151,7 +149,7 @@ Several conventions carry a qualification:
 
 Every risk measure answers a question. Most confusion about value at risk comes from attaching its answer to the wrong question. VaR answers this question:
 
-> **Over the next $h$ days, with the positions left as they are, what loss will be exceeded only with probability $p$?**
+> For positions held unchanged over the next $h$ days, VaR specifies a loss threshold with exceedance probability $p$ under a continuous loss model.
 
 Suppose $h$ = 1 day and $p$ = 5%. A VaR of \$1,600 then says that on about one trading day in 20 the loss should exceed \$1,600. On the other 19 days the loss should be smaller, or the portfolio should make money. VaR states a *frequency*. It contains only a dollar amount, a time span and a probability.
 
@@ -169,31 +167,31 @@ In words, VaR is the smallest loss level $\ell$ such that the probability of los
 
 That definition contains three choices. Two VaR numbers can differ at each choice without any visible sign.
 
-**The confidence level $\alpha$.** The standard choices are 95% and 99%, with 97.5% and 99.9% in some regulatory uses. The level is a convention. Nobody estimates it from data. It trades relevance against measurability. A higher level reaches further into the tail. The losses that matter most occur there, and almost no data exist there.
+**The confidence level $\alpha$.** The standard choices are 95% and 99%, with 97.5% and 99.9% in some regulatory uses. The level is a convention. Nobody estimates it from data. It trades relevance against measurability. A higher level refers to more extreme losses, for which the sample contains fewer observations.
 
 **The horizon $h$.** Trading desks use one day. The original bank capital rules used 10 days, fund regulation uses 20 days, and credit and insurance use a year. The horizon is also a convention. It should reflect how long exiting the position would take.
 
-**The distribution $F_L$.** This is a *forecast*, not a convention. All of the modelling effort goes into it. All of the differences between methods, and nearly all of the failures, arise here. Nobody observes the distribution of tomorrow's P&L. Every VaR number is the output of a model of that distribution.
+**The distribution $F_L$.** The model forecasts this distribution. All of the modelling effort goes into it. All of the differences between methods, and nearly all of the failures, arise here. Nobody observes the distribution of tomorrow's P&L. Every VaR number is the output of a model of that distribution.
 
 A fourth assumption is easy to miss. **The portfolio is frozen.** $L$ is the loss on today's positions held unchanged for $h$ days. The same formula applies to a desk that turns its book over three times a day and to a pension fund that never trades. For the desk, the 10-day number describes a portfolio that will not exist.
 
-## 1.3 The wrong intuition
+## 1.3 Quantiles and maximum losses {#the-wrong-intuition}
 
-The most damaging misreading treats VaR as **the most that can be lost**. The phrase "value at risk" invites this reading. So does the usual report, a single dollar figure with the probability in small print.
+A common misreading treats VaR as a maximum possible loss. Reports should display the confidence level and horizon alongside the loss amount.
 
-VaR is closer to a minimum than to a maximum. Take the worst 5% of days. The 95% VaR is the *best* of them: the mildest outcome that still counts as a bad day. A more accurate name would be **the minimum loss on a bad day**. Read "our 95% VaR is \$1,600" as "on our bad days we lose *at least* \$1,600". VaR does not answer how much more than \$1,600 the loss can be.
+VaR is closer to a minimum than to a maximum. Take the worst 5% of days. The 95% VaR is the *best* of them: the mildest outcome that still counts as a bad day. A more accurate name would be the minimum loss on a bad day. Read "our 95% VaR is \$1,600" as "on our bad days we lose *at least* \$1,600". VaR does not answer how much more than \$1,600 the loss can be.
 
 Three further misreadings follow from the first.
 
-- **"99% confidence means it is almost certain."** If the model is right, losses exceed a 99% daily VaR two or three times a year. Over a 252-day year, the chance of at least one exceedance is $1 - 0.99^{252} = 92\%$. An exceedance does not show that the model has failed. *No* exceedances in three years would show it.
-- **"A VaR of \$1,600 means risk of \$1,600."** The number is meaningless without its level and horizon. Suppose returns were normal and independent from day to day. A portfolio with a one-day 95% VaR of \$1,600 would then have a one-day 99% VaR of about \$2,300 and a 10-day 99% VaR of about \$7,200 (§2.2). All three numbers describe the same risk.
+- "99% confidence means it is almost certain." If the model is right, losses exceed a 99% daily VaR two or three times a year. Over a 252-day year, the chance of at least one exceedance is $1 - 0.99^{252} = 92\%$. An exceedance does not show that the model has failed. *No* exceedances in three years would show it.
+- "A VaR of \$1,600 means risk of \$1,600." The number is meaningless without its level and horizon. Suppose returns were normal and independent from day to day. A portfolio with a one-day 95% VaR of \$1,600 would then have a one-day 99% VaR of about \$2,300 and a 10-day 99% VaR of about \$7,200 (§2.2). All three numbers describe the same risk.
 - **"It is a measurement."** No instrument measures VaR. VaR estimates a quantile of a distribution that the analyst must model, from data that contain very few tail observations. Two competent teams given the same portfolio routinely differ by tens of percent (§11.3).
 
-## 1.4 The right reading
+## 1.4 Interpreting quantile exceedances {#the-right-reading}
 
-A VaR number is a boundary. Every day's P&L falls on one side of it or the other. Most days fall on the near side, and outcomes there are ordinary. Outcomes on the far side are not ordinary.
+A VaR threshold separates exceedances from the remaining observations. A backtest compares the frequency and timing of those exceedances with the model's predictions.
 
-VaR is the position of that line. It gives no information about the far side except how often the portfolio will reach it. Used that way, VaR is extremely useful, because a risk model works on the near side. Data about ordinary days are plentiful. Position limits and hedges behave as designed. Markets are liquid enough that "hold the portfolio fixed for a day" is a fair description. [Practice] Aaron Brown ran risk at a large hedge fund and has defended VaR in print more capably than most. In *Red-Blooded Risk* (2011) he argues something close to this. VaR separates the days managed with statistics from the days managed with scenarios, contingency plans and capital. On this view the main output of a VaR system is a daily check. The check shows which kind of day it was, and whether the count of bad days matches the stated probability.
+The threshold gives no information about the severity of an exceedance. In liquid markets, a fixed-position one-day forecast can approximate the exposure being monitored. Stress scenarios and liquidity analysis address risks outside that approximation. [Practice] Aaron Brown ran risk at a large hedge fund and has written in support of VaR. In *Red-Blooded Risk* (2011) he argues something close to this. VaR separates the days managed with statistics from the days managed with scenarios, contingency plans and capital. On this view the main output of a VaR system is a daily check. The check shows which kind of day it was, and whether the count of bad days matches the stated probability.
 
 A VaR number therefore does two jobs. First, it gives the **scale of an ordinary bad day**. Sizing positions requires this scale, and it shows whether today's loss was routine. Second, it makes a **claim that anyone can check**. A stated 5% implies about 25 exceedances over 500 days, spread out rather than bunched. No other common risk number is as cheap to falsify, and §12 shows how to do it.
 
@@ -230,11 +228,11 @@ where $\mu_p$ is the expected daily P&L. At short horizons this term is small en
 
 The rest of this chapter follows from three ideas. They recur throughout the chapter.
 
-**Idea 1. VaR is a quantile of a forecast distribution.** It is not a property of the portfolio, and it is not a measurement. Every method is the pipeline of §1.5 with different choices at each stage. Every difference between two VaR numbers for the same book comes from a difference in the forecast distribution, almost always in stage 2.
+Idea 1. VaR is a quantile of a forecast distribution. It is not a property of the portfolio, and it is not a measurement. Every method is the pipeline of §1.5 with different choices at each stage. Every difference between two VaR numbers for the same book comes from a difference in the forecast distribution, almost always in stage 2.
 
-**Idea 2. At short horizons VaR is a volatility forecast multiplied by a constant.** For anything close to a linear portfolio, $\operatorname{VaR}_\alpha = k_\alpha\,\sigma_t\,V$. The multiplier $k_\alpha$ encodes the shape of the tail. Across every reasonable distribution it varies little: at 95%, between about 1.5 and 1.7. The volatility $\sigma_t$ varies far more. An EWMA estimate of US equity market volatility, computed for this chapter, was 0.43% a day in February 2007 and 4.80% in October 2008, a factor of 11. An analyst who forecasts volatility well therefore computes VaR well. At 95%, the arguments about distributional shape are second-order by comparison. At 99% and beyond they are no longer second-order, because $k_\alpha$ is the uncertain part (§2.2, §5.8).
+Idea 2. At short horizons VaR is a volatility forecast multiplied by a constant. For anything close to a linear portfolio, $\operatorname{VaR}_\alpha = k_\alpha\,\sigma_t\,V$. The multiplier $k_\alpha$ encodes the shape of the tail. Across every reasonable distribution it varies little: at 95%, between about 1.5 and 1.7. The volatility $\sigma_t$ varies far more. An EWMA estimate of US equity market volatility, computed for this chapter, was 0.43% a day in February 2007 and 4.80% in October 2008, a factor of 11. An analyst who forecasts volatility well therefore computes VaR well. At 95%, the arguments about distributional shape are second-order by comparison. At 99% and beyond they are no longer second-order, because $k_\alpha$ is the uncertain part (§2.2, §5.8).
 
-**Idea 3. A quantile is a threshold, not a tail, and the hit sequence audits it.** VaR says how often the loss will cross the line. It gives no information about how far. Expected shortfall, stress tests and the whole of §11 exist to cover what lies beyond the line, which VaR ignores. In exchange, VaR makes the one claim in risk management that anyone can test directly. Define the hit sequence $I_1, I_2, \dots$ as one on each day the loss exceeded the forecast, and zero otherwise. A correct forecast makes it resemble independent coin flips that come up heads with probability $p$. The frequency should be right, and the hits should not cluster. Every evaluation method in §12 tests one or both of those properties.
+Idea 3. A quantile is a threshold, not a tail, and the hit sequence audits it. VaR says how often the loss will cross the line. It gives no information about how far. Expected shortfall, stress tests and the whole of §11 exist to cover what lies beyond the line, which VaR ignores. In exchange, VaR makes the one claim in risk management that anyone can test directly. Define the hit sequence $I_1, I_2, \dots$ as one on each day the loss exceeded the forecast, and zero otherwise. A correct forecast makes it resemble independent coin flips that come up heads with probability $p$. The frequency should be right, and the hits should not cluster. Every evaluation method in §12 tests one or both of those properties.
 
 ## 1.7 What VaR is not
 
@@ -269,8 +267,8 @@ The table compares the two methods.
 
 Three lessons are already visible. Later sections develop each one.
 
-1. **The two methods disagree, and in opposite directions at the two levels.** The historical 95% VaR is 7% *below* the normal figure, and the historical 99% VaR is 19% *above* it. This pattern is typical of fat tails. Compared with a normal curve, the sample has more days near zero and more days far out, and fewer days in between. At 95% the normal assumption overstates the loss. At 99% it understates the loss (§2.2).
-2. **The worst day was more than twice the 99% VaR**, and 3.7 times the 95% VaR. Neither VaR figure gave any hint of it. This illustrates Idea 3.
+1. The two methods disagree, and in opposite directions at the two levels. The historical 95% VaR is 7% *below* the normal figure, and the historical 99% VaR is 19% *above* it. This pattern is typical of fat tails. Compared with a normal curve, the sample has more days near zero and more days far out, and fewer days in between. At 95% the normal assumption overstates the loss. At 99% it understates the loss (§2.2).
+2. The worst day was more than twice the 99% VaR, and 3.7 times the 95% VaR. Neither VaR figure gave any hint of it. This illustrates Idea 3.
 3. **Neither figure describes today's risk.** Both describe an average over two years. If the last month has been calm, the right number for tomorrow is lower. If it has been violent, the right number is higher. §2.4 and §6 cover how to make the estimate conditional.
 
 > ### §1 Key takeaways
@@ -304,7 +302,7 @@ Readers misjudge a confidence level more easily than a frequency. The table conv
 
 The last three rows are the regulatory conventions of §9: the original Basel market-risk rule, the European and US fund rules, and European insurance solvency. These levels look extremely conservative. They would be conservative if the models behind them were right. §11 and §12 explain why the models are not right.
 
-Remember the first row for personal use. **A 95% one-day VaR is a monthly event.** Suppose an account's 95% VaR is \$1,500. If the account has not lost more than that in three months, the model is probably too pessimistic. If it has lost more than that four times in a month, the model is probably too optimistic, or the world has changed. For practical purposes the two causes are equivalent.
+Remember the first row for personal use. A 95% one-day VaR is a monthly event. Suppose an account's 95% VaR is \$1,500. If the account has not lost more than that in three months, the model is probably too pessimistic. If it has lost more than that four times in a month, the model is probably too optimistic, or the world has changed. For practical purposes the two causes are equivalent.
 
 ## 2.2 VaR is a multiple of volatility
 
@@ -328,7 +326,7 @@ Here $\sigma$ and $\mu$ are the daily volatility and mean, and $k_\alpha$ is the
 
 An all-equity account with annual volatility of 16% therefore has a daily volatility of about 1%. Its one-day 95% VaR is about 1.65% of its value, and its one-day 99% VaR about 2.3%. A conventional 60/40 mix of stocks and bonds, at about 10% annual volatility, has a one-day 95% VaR of about 1%. Use these numbers to sanity-check any system.
 
-**How much the tail multiplier can move.** The previous table assumed a normal distribution. Fatter tails change $k_\alpha$ much less than most readers expect at 95%, and much more at 99%. The next table shows a Student $t$ distribution rescaled to unit variance, with the US market's own figures alongside.
+How much the tail multiplier can move. The previous table assumed a normal distribution. Fatter tails change $k_\alpha$ much less than most readers expect at 95%, and much more at 99%. The next table shows a Student $t$ distribution rescaled to unit variance, with the US market's own figures alongside.
 
 | Distribution of the standardised return | $k_{0.95}$ | $k_{0.99}$ |
 |---|---|---|
@@ -342,7 +340,7 @@ An all-equity account with annual volatility of 16% therefore has a daily volati
 
 Two facts matter here. First, at 95% every plausible choice lies within about 15% of the normal value, or 17% for the extreme $t$ with three degrees of freedom. Fattening a symmetric tail, as the $t$ rows do, *lowers* the multiplier. A fat-tailed distribution with the same variance moves probability out of the intermediate range, where the 95% point sits, into the centre and the far tail. Real returns need not follow the $t$ here, and the US market's conditional figure is above the normal one (§6.4). Second, at 99% the plausible range is 2.3 to 2.9. This is a 25% spread, and all of it lies on the high side of the normal. Meanwhile the volatility that multiplies these numbers changed elevenfold in 20 months. These figures illustrate Idea 2. At 95% the forecast of $\sigma_t$ dominates. At 99% the shape of the tail competes with it.
 
-## 2.3 What the number does not tell you
+## 2.3 Information beyond the quantile {#what-the-number-does-not-tell-you}
 
 The figure plots the worked instance of §1.8. Every introduction to VaR contains a figure like this one. Study what it leaves out.
 
@@ -415,7 +413,7 @@ Most of this apparent fat-tailedness comes from time-varying volatility. Volatil
 
 The kurtosis of the standardised series falls from 19 to 8.5. The days in March 2020 and December 2008 look like impossible 11-sigma and 8-sigma events. Given the volatility that everyone could already see, they were three-sigma and two-sigma days. October 1987 remains a genuine outlier on any measure.
 
-[Fact] **Most of the apparent fat-tailedness of daily returns is time-varying volatility. The remainder is real, and it is concentrated in the far tail, from about the 99th percentile out.** The standardised series still has a 99% quantile of 2.90 against the normal's 2.33, and a 99.9% quantile of 5.33 against 3.09. Studies have documented this ordering of causes on many markets since at least the GARCH literature of the 1980s. It is the most practically important fact about VaR methodology. It dictates the ranking of methods in §6.13: model the volatility first, then the shape of the tail.
+[Fact] Most of the apparent fat-tailedness of daily returns is time-varying volatility. The remainder is real, and it is concentrated in the far tail, from about the 99th percentile out. The standardised series still has a 99% quantile of 2.90 against the normal's 2.33, and a 99.9% quantile of 5.33 against 3.09. Studies have documented this ordering of causes on many markets since at least the GARCH literature of the 1980s. It is the most practically important fact about VaR methodology. It dictates the ranking of methods in §6.13: model the volatility first, then the shape of the tail.
 
 A remark attributed to the chief financial officer of Goldman Sachs in August 2007 is the classic illustration. He said the firm had seen "25-standard deviation moves, several days in a row". Under a normal distribution, a 25-sigma day should not happen once in the life of the universe. A plainer explanation is that analysts measured the sigma in a calm period and measured the moves in a violent one. A 25-sigma move in yesterday's volatility can be a four-sigma move in today's.
 
@@ -424,7 +422,7 @@ A remark attributed to the chief financial officer of Goldman Sachs in August 20
 > 1. Losses exceed a 95% one-day VaR about once a month, and a 99% one-day VaR two or three times a year. Losses exceed even a correct 99% model's VaR in 92% of years.
 > 2. VaR is volatility times a tail multiplier times a horizon multiplier. An all-equity account has a one-day 95% VaR of about 1.65% of its value, and a 60/40 mix about 1%.
 > 3. At 95% the tail multiplier barely depends on the distribution. Plausible choices lie within 15% of 1.645, and fatter symmetric tails *lower* it. At 99% the plausible range is 2.3 to 2.9, all above the normal value.
-> 4. VaR ignores everything past its own threshold. A short position in deep out-of-the-money options can have a negative 95% VaR and a catastrophic tail.
+> 4. VaR ignores everything past its own threshold. A short position in deep out-of-the-money options can have a negative 95% VaR and losses beyond the quantile that can exceed the initial capital.
 > 5. Conditional VaR, given today's volatility, and unconditional VaR, an average over a window, answer different questions. On the worked account they differed by 39%. Check which one a report shows.
 > 6. Standardising by a volatility forecast cuts the kurtosis of US daily returns from 19 to 8.5, and it turns the "11-sigma" day of March 2020 into a three-sigma day. Model volatility first. The shape of the tail is the second-order correction.
 
@@ -495,7 +493,7 @@ The name entered wide use through the Group of Thirty's 1993 report on derivativ
 
 ## 3.5 Crisis and repair (2007–2019): from one number to a dashboard
 
-*Thesis: the financial crisis showed less that VaR was wrong than that institutions had given it jobs it was never designed for.*
+*Thesis: the financial crisis illustrated the limits of using a quantile estimate to control liquidity risk and losses beyond that quantile.*
 
 [Fact] In 2007–2009 bank VaR models produced exceedances far above their stated frequencies, and the exceedances came in clusters. O'Brien and Szerszeń (2017) document both in US bank data. The pattern matches the one that [Berkowitz and O'Brien (2002)](https://www.federalreserve.gov/pubs/feds/2001/200131/200131pap.pdf){target="_blank"} had found for the 1998 crisis. A backtest of the US market run for this chapter (§6.13, §10.2) reproduces it. Across 2007–2009, losses breached a 99% historical-simulation VaR over a one-year window 24 times, where 7.6 breaches were expected.
 
@@ -513,7 +511,7 @@ European fund guidelines ([CESR, 2010](https://www.esma.europa.eu/sites/default/
 > 2. Banks built VaR to express the risk of desks with incomparable risk measures in a common unit, and that remains its most defensible use.
 > 3. Two events made it universal. J.P. Morgan gave RiskMetrics away in 1994. The 1996 Basel amendment based capital on internal VaR models, with a multiplier of three that nobody derived.
 > 4. The critique began almost immediately: Taleb in 1997, LTCM in 1998, coherence in 1999 and expected shortfall by 2002. None of it displaced VaR, because none of it offered an alternative as cheap to compute and check.
-> 5. The crisis produced clusters of exceedances, not a single bad number. Regulators added stressed VaR, expected shortfall and liquidity horizons to VaR instead of dropping it.
+> 5. Exceedances clustered during the crisis. Regulators added stressed VaR, expected shortfall and liquidity horizons to VaR instead of dropping it.
 > 6. The London Whale is the standard case of managing the measure instead of the risk. A model change halved the reported VaR overnight.
 > 7. VaR has since spread to fund regulation and margin, where a simple, auditable number matters more than theoretical elegance.
 
@@ -533,7 +531,7 @@ The references fall into groups by kind, because readers use each kind different
 - **Markowitz, H. (1952).** ["Portfolio Selection."](https://www.jstor.org/stable/2975974) *Journal of Finance* 7(1), 77–91. — Portfolio variance through a covariance matrix, which every parametric VaR uses.
 - **Holton, G. A. (2002).** ["History of Value-at-Risk: 1922–1998."](https://econpapers.repec.org/RePEc:wpa:wuwpmh:0207001) Working paper. — The history, with sources. Most of §3.1–§3.2 relies on it.
 - **J.P. Morgan/Reuters (1996).** [*RiskMetrics — Technical Document*, 4th ed.](https://www.msci.com/documents/10199/5915b101-4206-4ba0-aee2-3449d5c7e95a) New York: Morgan Guaranty Trust. — The document that standardised VaR practice. It covers risk-factor mapping, the conditional-normal model and the EWMA estimator with decay 0.94. It is still clear, and it is the source of more defaults than practitioners remember.
-- **Mina, J. & Xiao, J. Y. (2001).** ["Return to RiskMetrics: The Evolution of a Standard."](https://www.dofin.ase.ro/acodirlasu/lect/riskmgdofin/rrmfinal.pdf) RiskMetrics Group. — The update: historical simulation and Monte Carlo alongside the parametric method, and a better treatment of options.
+- Mina, J. & Xiao, J. Y. (2001). ["Return to RiskMetrics: The Evolution of a Standard."](https://www.dofin.ase.ro/acodirlasu/lect/riskmgdofin/rrmfinal.pdf) RiskMetrics Group. — The update: historical simulation and Monte Carlo alongside the parametric method, and a better treatment of options.
 - **Basel Committee on Banking Supervision (1996a).** ["Amendment to the Capital Accord to Incorporate Market Risks."](https://www.bis.org/publ/bcbs24.pdf) — The rule that made VaR the basis of bank capital. It required 99%, 10 days and a multiplier of at least three.
 - **Basel Committee on Banking Supervision (1996b).** ["Supervisory Framework for the Use of 'Backtesting' in Conjunction with the Internal Models Approach to Market Risk Capital Requirements."](https://www.bis.org/publ/bcbs22.pdf) — The traffic light (§12.4). The document is short. It shows how to write a statistical rule for non-statisticians, and it includes an honest table of the rule's own error rates.
 - **Basel Committee on Banking Supervision (2009).** ["Revisions to the Basel II Market Risk Framework."](https://www.bis.org/publ/bcbs158.pdf) — Basel 2.5: stressed VaR added to the ordinary charge.
@@ -545,87 +543,87 @@ The references fall into groups by kind, because readers use each kind different
 
 - **Engle, R. F. (1982).** ["Autoregressive Conditional Heteroscedasticity with Estimates of the Variance of United Kingdom Inflation."](https://www.jstor.org/stable/1912773) *Econometrica* 50(4). — ARCH treats volatility as a quantity to forecast. Every conditional VaR derives from it.
 - **Bollerslev, T. (1986).** ["Generalized Autoregressive Conditional Heteroskedasticity."](https://public.econ.duke.edu/~boller/Published_Papers/joe_86.pdf) *Journal of Econometrics* 31(3), 307–327. — GARCH(1,1), the model used most often in §6.4.
-- **Boudoukh, J., Richardson, M. & Whitelaw, R. F. (1998).** ["The Best of Both Worlds."](https://pages.stern.nyu.edu/~rwhitela/papers/hybrid%20risk98.pdf) *Risk* 11(5), 64–67. — Age-weighted historical simulation (§6.7), in four pages.
+- Boudoukh, J., Richardson, M. & Whitelaw, R. F. (1998). ["The Best of Both Worlds."](https://pages.stern.nyu.edu/~rwhitela/papers/hybrid%20risk98.pdf) *Risk* 11(5), 64–67. — Age-weighted historical simulation (§6.7), in four pages.
 - **Hull, J. & White, A. (1998).** ["Incorporating Volatility Updating into the Historical Simulation Method for Value-at-Risk."](https://www.risk.net/journal-of-risk/2161156/incorporating-volatility-updating-into-the-historical-simulation-method-for-value-at-risk) *Journal of Risk* 1(1), 5–19. [[paywalled]] — Volatility-weighted historical simulation: rescale each past return by the ratio of today's volatility to the volatility at the time.
-- **Barone-Adesi, G., Giannopoulos, K. & Vosper, L. (1999).** ["VaR without Correlations for Portfolios of Derivative Securities."](https://econpapers.repec.org/RePEc:wly:jfutmk:v:19:y:1999:i:5:p:583-602) *Journal of Futures Markets* 19(5), 583–602. — Filtered historical simulation, the method that performs best in §6.13. Together with Hull and White, it forms the most useful pair of papers in this list for an implementer.
-- **McNeil, A. J. & Frey, R. (2000).** ["Estimation of Tail-Related Risk Measures for Heteroscedastic Financial Time Series: An Extreme Value Approach."](https://doi.org/10.1016/S0927-5398(00)00012-8) *Journal of Empirical Finance* 7(3–4), 271–300. [[paywalled]] — A GARCH filter plus extreme value theory for the residual tail (§6.11). It shows how to "model volatility first, then the tail".
-- **Engle, R. F. & Manganelli, S. (2004).** ["CAViaR: Conditional Autoregressive Value at Risk by Regression Quantiles."](https://www.nber.org/papers/w7341) *Journal of Business & Economic Statistics* 22(4), 367–381. — Models the quantile directly, with no distribution at all (§6.12). The link is the NBER working paper.
-- **Britten-Jones, M. & Schaefer, S. M. (1999).** ["Non-Linear Value-at-Risk."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=275836) *European Finance Review* 2(2), 161–187. — Delta-gamma VaR for option books, and why the linear approximation fails (§6.10).
-- **Glasserman, P., Heidelberger, P. & Shahabuddin, P. (2000).** ["Variance Reduction Techniques for Estimating Value-at-Risk."](https://doi.org/10.1287/mnsc.46.10.1349.12274) *Management Science* 46(10), 1349–1364. [[paywalled]] — How to make Monte Carlo VaR for option books fast enough to run overnight.
+- Barone-Adesi, G., Giannopoulos, K. & Vosper, L. (1999). ["VaR without Correlations for Portfolios of Derivative Securities."](https://econpapers.repec.org/RePEc:wly:jfutmk:v:19:y:1999:i:5:p:583-602) *Journal of Futures Markets* 19(5), 583–602. — Filtered historical simulation, the method that performs best in §6.13. Together with Hull and White, it describes methods that an implementer can compare.
+- McNeil, A. J. & Frey, R. (2000). ["Estimation of Tail-Related Risk Measures for Heteroscedastic Financial Time Series: An Extreme Value Approach."](https://doi.org/10.1016/S0927-5398(00)00012-8) *Journal of Empirical Finance* 7(3–4), 271–300. [[paywalled]] — A GARCH filter plus extreme value theory for the residual tail (§6.11). It shows how to "model volatility first, then the tail".
+- Engle, R. F. & Manganelli, S. (2004). ["CAViaR: Conditional Autoregressive Value at Risk by Regression Quantiles."](https://www.nber.org/papers/w7341) *Journal of Business & Economic Statistics* 22(4), 367–381. — Models the quantile directly, with no distribution at all (§6.12). The link is the NBER working paper.
+- Britten-Jones, M. & Schaefer, S. M. (1999). ["Non-Linear Value-at-Risk."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=275836) *European Finance Review* 2(2), 161–187. — Delta-gamma VaR for option books, and why the linear approximation fails (§6.10).
+- Glasserman, P., Heidelberger, P. & Shahabuddin, P. (2000). ["Variance Reduction Techniques for Estimating Value-at-Risk."](https://doi.org/10.1287/mnsc.46.10.1349.12274) *Management Science* 46(10), 1349–1364. [[paywalled]] — How to make Monte Carlo VaR for option books fast enough to run overnight.
 - **Duffie, D. & Pan, J. (1997).** ["An Overview of Value at Risk."](https://www.pm-research.com/content/iijderiv/4/3/7) *Journal of Derivatives* 4(3), 7–49. [[paywalled]] — The best early survey, strong on jumps, stochastic volatility and options.
-- **Linsmeier, T. J. & Pearson, N. D. (2000).** ["Value at Risk."](https://rpc.cfainstitute.org/research/financial-analysts-journal/2000/value-at-risk) *Financial Analysts Journal* 56(2). — The clearest short introduction to the three classic methods, worked through on one portfolio.
+- Linsmeier, T. J. & Pearson, N. D. (2000). ["Value at Risk."](https://rpc.cfainstitute.org/research/financial-analysts-journal/2000/value-at-risk) *Financial Analysts Journal* 56(2). — The clearest short introduction to the three classic methods, worked through on one portfolio.
 - **Litterman, R. (1996).** ["Hot Spots and Hedges."](https://jpm.pm-research.com/content/23/5/52) *Journal of Portfolio Management* 23(5), 52–75. [[paywalled]] — Risk decomposition by marginal contribution, written for portfolio managers. It is the origin of the "hot spots" display in §10.4.
 - **Garman, M. (1996).** "Improving on VaR." *Risk* 9(5), 61–63. — Marginal and component VaR, and the property that the components sum to the total (§5.5).
 - **Tasche, D. (2008).** ["Capital Allocation to Business Units and Sub-Portfolios: the Euler Principle."](https://arxiv.org/abs/0708.2542) arXiv:0708.2542. — Why Euler (gradient) allocation is the only allocation consistent with performance measurement, for VaR and ES alike.
 
 ## 4.3 Coherence, expected shortfall and scoring
 
-- **Artzner, P., Delbaen, F., Eber, J.-M. & Heath, D. (1999).** ["Coherent Measures of Risk."](https://people.math.ethz.ch/~delbaen/ftp/preprints/CoherentMF.pdf) *Mathematical Finance* 9(3), 203–228. [[DOI]](https://doi.org/10.1111/1467-9965.00068) — The four axioms, and the proof that VaR fails sub-additivity. The paper is foundational, and it reads more easily than its reputation suggests.
-- **Rockafellar, R. T. & Uryasev, S. (2000).** ["Optimization of Conditional Value-at-Risk."](https://sites.math.washington.edu/~rtr/papers/rtr179-CVaR1.pdf) *Journal of Risk* 2(3), 21–41. — The formula that computes ES and VaR in a single minimisation, and turns the minimisation of portfolio ES into a linear program (§5.6).
-- **Rockafellar, R. T. & Uryasev, S. (2002).** "Conditional Value-at-Risk for General Loss Distributions." *Journal of Banking & Finance* 26(7), 1443–1471. — The extension to discrete distributions, where VaR and ES behave badly.
-- **Acerbi, C. & Tasche, D. (2002).** ["On the Coherence of Expected Shortfall."](https://arxiv.org/abs/cond-mat/0104295) *Journal of Banking & Finance* 26(7), 1487–1503. — The definition of ES that is coherent for every distribution, and why the naive "average beyond VaR" is not coherent.
-- **Embrechts, P., McNeil, A. J. & Straumann, D. (2002).** ["Correlation and Dependence in Risk Management: Properties and Pitfalls."](https://people.math.ethz.ch/~embrecht/ftp/pitfalls.pdf) In *Risk Management: Value at Risk and Beyond*, ed. M. Dempster, Cambridge University Press. — When correlation is the right summary of dependence, and when it misleads. It is right for elliptical distributions, where VaR is also sub-additive.
+- Artzner, P., Delbaen, F., Eber, J.-M. & Heath, D. (1999). ["Coherent Measures of Risk."](https://people.math.ethz.ch/~delbaen/ftp/preprints/CoherentMF.pdf) *Mathematical Finance* 9(3), 203–228. [[DOI]](https://doi.org/10.1111/1467-9965.00068) — The four axioms, and the proof that VaR fails sub-additivity. The paper is foundational, and it reads more easily than its reputation suggests.
+- Rockafellar, R. T. & Uryasev, S. (2000). ["Optimization of Conditional Value-at-Risk."](https://sites.math.washington.edu/~rtr/papers/rtr179-CVaR1.pdf) *Journal of Risk* 2(3), 21–41. — The formula that computes ES and VaR in a single minimisation, and turns the minimisation of portfolio ES into a linear program (§5.6).
+- Rockafellar, R. T. & Uryasev, S. (2002). "Conditional Value-at-Risk for General Loss Distributions." *Journal of Banking & Finance* 26(7), 1443–1471. — The extension to discrete distributions, where VaR and ES behave badly.
+- **Acerbi, C. & Tasche, D. (2002).** ["On the Coherence of Expected Shortfall."](https://arxiv.org/abs/cond-mat/0104295) *Journal of Banking & Finance* 26(7), 1487–1503. — The definition of ES that is coherent for every distribution, and why the unadjusted "average beyond VaR" is not coherent.
+- Embrechts, P., McNeil, A. J. & Straumann, D. (2002). ["Correlation and Dependence in Risk Management: Properties and Pitfalls."](https://people.math.ethz.ch/~embrecht/ftp/pitfalls.pdf) In *Risk Management: Value at Risk and Beyond*, ed. M. Dempster, Cambridge University Press. — When correlation is the right summary of dependence, and when it misleads. It is right for elliptical distributions, where VaR is also sub-additive.
 - **Yamai, Y. & Yoshiba, T. (2005).** ["Value-at-Risk versus Expected Shortfall: A Practical Perspective."](https://ideas.repec.org/a/eee/jbfina/v29y2005i4p997-1015.html) *Journal of Banking & Finance* 29(4), 997–1015. — The practitioner's case for ES, including its cost. Under fat tails, ES needs more data for the same precision.
 - **Gneiting, T. (2011).** ["Making and Evaluating Point Forecasts."](https://arxiv.org/abs/0912.0902) *Journal of the American Statistical Association* 106(494), 746–762. — Shows that ES is not elicitable. No scoring function ranks ES forecasts correctly on its own (§5.9).
-- **Fissler, T. & Ziegel, J. F. (2016).** ["Higher Order Elicitability and Osband's Principle."](https://arxiv.org/abs/1503.08123) *Annals of Statistics* 44(4), 1680–1707. — The pair (VaR, ES) is jointly elicitable, which is the basis of modern comparison of ES forecasts.
-- **Emmer, S., Kratz, M. & Tasche, D. (2015).** ["What Is the Best Risk Measure in Practice? A Comparison of Standard Measures."](https://arxiv.org/abs/1312.1645) *Journal of Risk* 18(2), 31–60. — Compares coherence, robustness, elicitability and allocation side by side, and concludes in favour of ES on balance. It is the most efficient entry point to the whole debate.
-- **Danielsson, J., Jorgensen, B. N., Samorodnitsky, G., Sarma, M. & de Vries, C. G. (2013).** ["Fat Tails, VaR and Subadditivity."](https://repub.eur.nl/pub/37654/) *Journal of Econometrics* 172(2), 283–291. — VaR is sub-additive in the tail for most fat-tailed asset returns. The failures of §5.7 need extremely heavy tails or lumpy payoffs.
+- Fissler, T. & Ziegel, J. F. (2016). ["Higher Order Elicitability and Osband's Principle."](https://arxiv.org/abs/1503.08123) *Annals of Statistics* 44(4), 1680–1707. — The pair (VaR, ES) is jointly elicitable, which is the basis of modern comparison of ES forecasts.
+- Emmer, S., Kratz, M. & Tasche, D. (2015). ["What Is the Best Risk Measure in Practice? A Comparison of Standard Measures."](https://arxiv.org/abs/1312.1645) *Journal of Risk* 18(2), 31–60. — Compares coherence, robustness, elicitability and allocation side by side, and concludes in favour of ES on balance. It is the most efficient entry point to the whole debate.
+- Danielsson, J., Jorgensen, B. N., Samorodnitsky, G., Sarma, M. & de Vries, C. G. (2013). ["Fat Tails, VaR and Subadditivity."](https://repub.eur.nl/pub/37654/) *Journal of Econometrics* 172(2), 283–291. — VaR is sub-additive in the tail for most fat-tailed asset returns. The failures of §5.7 need extremely heavy tails or lumpy payoffs.
 
 ## 4.4 Backtesting and the empirical record
 
 - **Kupiec, P. H. (1995).** ["Techniques for Verifying the Accuracy of Risk Measurement Models."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7065) *Journal of Derivatives* 3(2), 73–84. — The unconditional coverage test. Kupiec also warned that the test has almost no power at 99% on one year of data. Practitioners still ignore this warning.
 - **Christoffersen, P. F. (1998).** ["Evaluating Interval Forecasts."](https://econpapers.repec.org/RePEc:ier:iecrev:v:39:y:1998:i:4:p:841-62) *International Economic Review* 39(4), 841–862. — Independence and conditional coverage. Losses must breach a correct VaR at the right rate, and the breaches must be unpredictable.
-- **Christoffersen, P. F. & Pelletier, D. (2004).** ["Backtesting Value-at-Risk: A Duration-Based Approach."](https://doi.org/10.1093/jjfinec/nbh004) *Journal of Financial Econometrics* 2(1), 84–108. [[paywalled]] — Tests based on the time between exceedances.
+- Christoffersen, P. F. & Pelletier, D. (2004). ["Backtesting Value-at-Risk: A Duration-Based Approach."](https://doi.org/10.1093/jjfinec/nbh004) *Journal of Financial Econometrics* 2(1), 84–108. [[paywalled]] — Tests based on the time between exceedances.
 - **Jorion, P. (1996).** ["Risk²: Measuring the Risk in Value at Risk."](https://rpc.cfainstitute.org/research/financial-analysts-journal/1996/risk2-measuring-the-risk-in-value-at-risk) *Financial Analysts Journal* 52(6), 47–56. — Standard errors for VaR, and the argument that analysts should report a VaR with one.
 - **Hendricks, D. (1996).** ["Evaluation of Value-at-Risk Models Using Historical Data."](https://www.newyorkfed.org/medialibrary/media/research/epr/96v02n1/9604hend.pdf) Federal Reserve Bank of New York *Economic Policy Review* 2(1). — Twelve VaR methods on foreign-exchange portfolios. It was the first large comparison, and its main findings have held up.
 - **Berkowitz, J. & O'Brien, J. (2002).** ["How Accurate Are Value-at-Risk Models at Commercial Banks?"](https://www.federalreserve.gov/pubs/feds/2001/200131/200131pap.pdf) *Journal of Finance* 57(3), 1093–1111. — Banks' own VaR forecasts against their P&L. The forecasts were conservative on average and had clustered exceedances in 1998. A simple GARCH model on the P&L itself beat them.
 - **O'Brien, J. & Szerszeń, P. (2017).** ["An Evaluation of Bank Measures for Market Risk Before, During and After the Financial Crisis."](https://www.federalreserve.gov/pubs/feds/2014/201421/201421pap.pdf) *Journal of Banking & Finance* 80, 215–234. — The same exercise for 2007–2009. Bank VaR was conservative before the crisis. During the crisis its exceedances were excessive and clustered.
-- **Berkowitz, J., Christoffersen, P. F. & Pelletier, D. (2011).** ["Evaluating Value-at-Risk Models with Desk-Level Data."](https://doi.org/10.1287/mnsc.1080.0964) *Management Science* 57(12), 2213–2227. [[paywalled]] — Backtests on desk data. The duration and regression tests have the most power.
-- **Kuester, K., Mittnik, S. & Paolella, M. S. (2006).** ["Value-at-Risk Prediction: A Comparison of Alternative Strategies."](https://doi.org/10.1093/jjfinec/nbj002) *Journal of Financial Econometrics* 4(1), 53–89. [[paywalled]] — A large out-of-sample comparison. Volatility-filtered methods with fat-tailed residuals win. Plain historical simulation and normal models do worst.
-- **Pérignon, C. & Smith, D. R. (2010).** ["The Level and Quality of Value-at-Risk Disclosure by Commercial Banks."](https://doi.org/10.1016/j.jbankfin.2009.08.009) *Journal of Banking & Finance* 34(2), 362–377. [[paywalled]] — What banks disclose and which methods they use. Historical simulation is the most used method, by a wide margin.
+- Berkowitz, J., Christoffersen, P. F. & Pelletier, D. (2011). ["Evaluating Value-at-Risk Models with Desk-Level Data."](https://doi.org/10.1287/mnsc.1080.0964) *Management Science* 57(12), 2213–2227. [[paywalled]] — Backtests on desk data. The duration and regression tests have the most power.
+- Kuester, K., Mittnik, S. & Paolella, M. S. (2006). ["Value-at-Risk Prediction: A Comparison of Alternative Strategies."](https://doi.org/10.1093/jjfinec/nbj002) *Journal of Financial Econometrics* 4(1), 53–89. [[paywalled]] — A large out-of-sample comparison. Volatility-filtered methods with fat-tailed residuals win. Plain historical simulation and normal models do worst.
+- Pérignon, C. & Smith, D. R. (2010). ["The Level and Quality of Value-at-Risk Disclosure by Commercial Banks."](https://doi.org/10.1016/j.jbankfin.2009.08.009) *Journal of Banking & Finance* 34(2), 362–377. [[paywalled]] — What banks disclose and which methods they use. Historical simulation is the most used method, by a wide margin.
 - **Acerbi, C. & Szekely, B. (2014).** "Back-Testing Expected Shortfall." *Risk*, December, 76–81. — Shows that ES can be backtested despite not being elicitable.
-- **Nolde, N. & Ziegel, J. F. (2017).** ["Elicitability and Backtesting: Perspectives for Banking Regulation."](https://arxiv.org/abs/1608.05498) *Annals of Applied Statistics* 11(4). — The modern synthesis of backtesting and forecast comparison for VaR and ES.
+- Nolde, N. & Ziegel, J. F. (2017). ["Elicitability and Backtesting: Perspectives for Banking Regulation."](https://arxiv.org/abs/1608.05498) *Annals of Applied Statistics* 11(4). — The modern synthesis of backtesting and forecast comparison for VaR and ES.
 
 ## 4.5 The critiques
 
 - **Beder, T. S. (1995).** ["VAR: Seductive but Dangerous."](https://doi.org/10.2469/faj.v51.n5.1932) *Financial Analysts Journal* 51(5), 12–24. [[paywalled]] — Eight reasonable combinations of method and parameters, applied to three portfolios, gave VaR estimates that differed by up to 14 times. This was the first demonstration of model risk, and it is still the starkest.
 - **Marshall, C. & Siegel, M. (1997).** ["Value at Risk: Implementing a Risk Measurement Standard."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1212) *Journal of Derivatives* 4(3), 91–111. The link is the working paper. — Software vendors given the same portfolio and the same RiskMetrics method returned materially different numbers. This is implementation risk.
-- **Taleb, N. N. & Jorion, P. (1997).** ["The Jorion–Taleb Debate."](https://www.blackswanreport.com/blog/2009/12/derivatives-strategy-april97-the-jorion-taleb-debate/) *Derivatives Strategy*, April. — Both sides, at the moment of VaR's adoption. The link is a reprint.
+- Taleb, N. N. & Jorion, P. (1997). ["The Jorion–Taleb Debate."](https://www.blackswanreport.com/blog/2009/12/derivatives-strategy-april97-the-jorion-taleb-debate/) *Derivatives Strategy*, April. — Both sides, at the moment of VaR's adoption. The link is a reprint.
 - **Danielsson, J. (2002).** ["The Emperor Has No Clothes: Limits to Risk Modelling."](https://www.riskresearch.org/papers/Danielsson2002/) *Journal of Banking & Finance* 26(7), 1273–1296. — Risk is endogenous. A model estimated in calm markets gives little information about crises, and a regulatory VaR can increase the risk it measures.
-- **Danielsson, J., Embrechts, P., Goodhart, C., Keating, C., Muennich, F., Renault, O. & Shin, H. S. (2001).** "An Academic Response to Basel II." LSE Financial Markets Group Special Paper 130. — The paper predicted procyclicality and herding from VaR-based regulation before the crisis demonstrated them.
-- **Basak, S. & Shapiro, A. (2001).** ["Value-at-Risk-Based Risk Management: Optimal Policies and Asset Prices."](https://www.ssrn.com/abstract=204390) *Review of Financial Studies* 14(2), 371–405. — A manager facing a VaR limit rationally concentrates losses in the states beyond the VaR, so the worst outcomes get *worse* (§11.1).
-- **Adrian, T. & Shin, H. S. (2014).** ["Procyclical Leverage and Value-at-Risk."](https://www.nber.org/papers/w18943) *Review of Financial Studies* 27(2), 373–403. — Dealers manage to a roughly constant VaR, which makes their leverage procyclical (§11.6).
-- **Danielsson, J. & Zigrand, J.-P. (2006).** ["On Time-Scaling of Risk and the Square-Root-of-Time Rule."](https://ideas.repec.org/p/fmg/fmgdps/dp439.html) *Journal of Banking & Finance* 30(10), 2701–2713. — When $\sqrt{h}$ scaling is wrong. With jumps, it understates long-horizon risk.
-- **Diebold, F. X., Hickman, A., Inoue, A. & Schuermann, T. (1997).** ["Converting 1-Day Volatility to h-Day Volatility: Scaling by √h Is Worse than You Think."](https://econpapers.repec.org/RePEc:wop:pennin:97-34) Wharton Financial Institutions Center Working Paper 97-34. — Under GARCH, $\sqrt{h}$ scaling gets the level wrong in a predictable direction (§5.4, §11.5).
+- Danielsson, J., Embrechts, P., Goodhart, C., Keating, C., Muennich, F., Renault, O. & Shin, H. S. (2001). "An Academic Response to Basel II." LSE Financial Markets Group Special Paper 130. — The paper predicted procyclicality and herding from VaR-based regulation before the crisis demonstrated them.
+- **Basak, S. & Shapiro, A. (2001).** ["Value-at-Risk-Based Risk Management: Optimal Policies and Asset Prices."](https://www.ssrn.com/abstract=204390) *Review of Financial Studies* 14(2), 371–405. — A manager facing a VaR limit rationally concentrates losses in the states beyond the VaR, so the losses beyond the threshold increase (§11.1).
+- Adrian, T. & Shin, H. S. (2014). ["Procyclical Leverage and Value-at-Risk."](https://www.nber.org/papers/w18943) *Review of Financial Studies* 27(2), 373–403. — Dealers manage to a roughly constant VaR, which makes their leverage procyclical (§11.6).
+- **Danielsson, J. & Zigrand, J.-P. (2006).** ["On Time-Scaling of Risk and the Square-Root-of-Time Rule."](https://ideas.repec.org/p/fmg/fmgdps/dp439.html) *Journal of Banking & Finance* 30(10), 2701–2713. — Limitations of $\sqrt{h}$ scaling. With jumps, it understates long-horizon risk.
+- Diebold, F. X., Hickman, A., Inoue, A. & Schuermann, T. (1997). ["Converting 1-Day Volatility to h-Day Volatility: Scaling by √h Is Worse than You Think."](https://econpapers.repec.org/RePEc:wop:pennin:97-34) Wharton Financial Institutions Center Working Paper 97-34. — Under GARCH, $\sqrt{h}$ scaling gets the level wrong in a predictable direction (§5.4, §11.5).
 - **Pritsker, M. (2006).** ["The Hidden Dangers of Historical Simulation."](https://www.federalreserve.gov/pubs/feds/2001/200127/200127pap.pdf) *Journal of Banking & Finance* 30(2), 561–582. — Historical simulation reacts late to rising risk, and asymmetrically to gains and losses. The link is the FEDS working paper.
-- **Cont, R., Deguest, R. & Scandolo, G. (2010).** ["Robustness and Sensitivity Analysis of Risk Measurement Procedures."](https://hal.science/hal-00413729) *Quantitative Finance* 10(6), 593–606. — The counter-critique. Historical VaR is statistically robust and ES is not. Robustness and coherence conflict.
+- Cont, R., Deguest, R. & Scandolo, G. (2010). ["Robustness and Sensitivity Analysis of Risk Measurement Procedures."](https://hal.science/hal-00413729) *Quantitative Finance* 10(6), 593–606. — The counter-critique. Historical VaR is statistically robust and ES is not. Robustness and coherence conflict.
 - **Jorion, P. (2000).** ["Risk Management Lessons from Long-Term Capital Management."](https://onlinelibrary.wiley.com/doi/abs/10.1111/1468-036X.00125) *European Financial Management* 6(3), 277–300. [[paywalled]] — The LTCM post-mortem in VaR terms.
-- **Permanent Subcommittee on Investigations, US Senate (2013).** ["JPMorgan Chase Whale Trades: A Case History of Derivatives Risks and Abuses."](https://www.hsgac.senate.gov/wp-content/uploads/imo/media/doc/REPORT%20-%20JPMorgan%20Chase%20Whale%20Trades%20(4-12-13).pdf) — The London Whale, including the VaR model change, from the primary documents.
+- Permanent Subcommittee on Investigations, US Senate (2013). ["JPMorgan Chase Whale Trades: A Case History of Derivatives Risks and Abuses."](https://www.hsgac.senate.gov/wp-content/uploads/imo/media/doc/REPORT%20-%20JPMorgan%20Chase%20Whale%20Trades%20(4-12-13).pdf) — The London Whale, including the VaR model change, from the primary documents.
 - **Nocera, J. (2009).** ["Risk Mismanagement."](https://www.nytimes.com/2009/01/04/magazine/04risk-t.html) *New York Times Magazine*, 4 January. — The journalistic case against VaR after 2008, with interviews on both sides. It is not a primary source, but it is the best record of how practitioners talked about VaR at the time.
 
 ## 4.6 Volatility management, drawdowns and forecast comparison
 
 - **Moreira, A. & Muir, T. (2017).** ["Volatility-Managed Portfolios."](https://www.nber.org/papers/w22208) *Journal of Finance* 72(4), 1611–1644. — Scaling exposure inversely to recent variance raised Sharpe ratios for the market and many factors. The paper provides evidence that de-risking as VaR rises need not cost return (§11.6).
-- **Cederburg, S., O'Doherty, M. S., Wang, F. & Yan, X. (2020).** ["On the Performance of Volatility-Managed Portfolios."](https://www.lehigh.edu/~xuy219/research/COWY.pdf) *Journal of Financial Economics* 138(1), 95–117. [[DOI]](https://doi.org/10.1016/j.jfineco.2020.04.015) — The out-of-sample challenge to Moreira and Muir. For many strategies the gains disappear.
-- **Magdon-Ismail, M., Atiya, A. F., Pratap, A. & Abu-Mostafa, Y. S. (2004).** ["On the Maximum Drawdown of a Brownian Motion."](https://doi.org/10.1239/jap/1077134674) *Journal of Applied Probability* 41(1), 147–161. [[paywalled]] — The expected maximum drawdown of a random walk, used in §13.5.
-- **Chekhlov, A., Uryasev, S. & Zabarankin, M. (2005).** ["Drawdown Measure in Portfolio Optimization."](https://www.math.columbia.edu/~chekhlov/ChekhlovUryasevZabarankin--03-2004.pdf) *International Journal of Theoretical and Applied Finance* 8(1), 13–58. — Conditional drawdown at risk: ES applied to drawdowns (§7.7).
-- **Adrian, T. & Brunnermeier, M. K. (2016).** ["CoVaR."](https://www.aeaweb.org/articles?id=10.1257/aer.20120555) *American Economic Review* 106(7), 1705–1741. — The VaR of the system conditional on one institution's distress (§7.6).
-- **Kou, S., Peng, X. & Heyde, C. C. (2013).** ["External Risk Measures and Basel Accords."](https://doi.org/10.1287/moor.1120.0577) *Mathematics of Operations Research* 38(3), 393–417. [[paywalled]] — The case for robustness over coherence in regulatory risk measures.
-- **Diebold, F. X. & Mariano, R. S. (1995).** ["Comparing Predictive Accuracy."](https://doi.org/10.1080/07350015.1995.10524599) *Journal of Business & Economic Statistics* 13(3), 253–263. [[paywalled]] — The standard test of whether one forecast's average loss is significantly lower than another's (§12.6).
+- Cederburg, S., O'Doherty, M. S., Wang, F. & Yan, X. (2020). ["On the Performance of Volatility-Managed Portfolios."](https://www.lehigh.edu/~xuy219/research/COWY.pdf) *Journal of Financial Economics* 138(1), 95–117. [[DOI]](https://doi.org/10.1016/j.jfineco.2020.04.015) — The out-of-sample challenge to Moreira and Muir. For many strategies the gains disappear.
+- Magdon-Ismail, M., Atiya, A. F., Pratap, A. & Abu-Mostafa, Y. S. (2004). ["On the Maximum Drawdown of a Brownian Motion."](https://doi.org/10.1239/jap/1077134674) *Journal of Applied Probability* 41(1), 147–161. [[paywalled]] — The expected maximum drawdown of a random walk, used in §13.5.
+- Chekhlov, A., Uryasev, S. & Zabarankin, M. (2005). ["Drawdown Measure in Portfolio Optimization."](https://www.math.columbia.edu/~chekhlov/ChekhlovUryasevZabarankin--03-2004.pdf) *International Journal of Theoretical and Applied Finance* 8(1), 13–58. — Conditional drawdown at risk: ES applied to drawdowns (§7.7).
+- Adrian, T. & Brunnermeier, M. K. (2016). ["CoVaR."](https://www.aeaweb.org/articles?id=10.1257/aer.20120555) *American Economic Review* 106(7), 1705–1741. — The VaR of the system conditional on one institution's distress (§7.6).
+- Kou, S., Peng, X. & Heyde, C. C. (2013). ["External Risk Measures and Basel Accords."](https://doi.org/10.1287/moor.1120.0577) *Mathematics of Operations Research* 38(3), 393–417. [[paywalled]] — The case for robustness over coherence in regulatory risk measures.
+- Diebold, F. X. & Mariano, R. S. (1995). ["Comparing Predictive Accuracy."](https://doi.org/10.1080/07350015.1995.10524599) *Journal of Business & Economic Statistics* 13(3), 253–263. [[paywalled]] — The standard test of whether one forecast's average loss is significantly lower than another's (§12.6).
 
 ## 4.7 Books
 
 - **Jorion, P. (2006).** *Value at Risk: The New Benchmark for Managing Financial Risk*, 3rd ed. McGraw-Hill. — The standard practitioner text, by the person who did most to defend VaR. It is strong on regulation and bank practice.
-- **McNeil, A. J., Frey, R. & Embrechts, P. (2015).** *Quantitative Risk Management: Concepts, Techniques and Tools*, revised ed. Princeton University Press. — The rigorous treatment: risk measures, extreme value theory, copulas and backtesting. The reference for §5.
+- McNeil, A. J., Frey, R. & Embrechts, P. (2015). *Quantitative Risk Management: Concepts, Techniques and Tools*, revised ed. Princeton University Press. — The rigorous treatment: risk measures, extreme value theory, copulas and backtesting. The reference for §5.
 - **Christoffersen, P. F. (2012).** *Elements of Financial Risk Management*, 2nd ed. Academic Press. — The best book for an implementer. It centres on filtered historical simulation and backtesting, and it includes exercises.
 - **Danielsson, J. (2011).** *Financial Risk Forecasting.* Wiley. — Short and practical, with code, and sceptical in the right places.
 - **Dowd, K. (2005).** *Measuring Market Risk*, 2nd ed. Wiley. — Comprehensive on methods, including how to estimate the precision of VaR estimates.
 - **Holton, G. A. (2014).** [*Value-at-Risk: Theory and Practice*, 2nd ed.](https://www.value-at-risk.net/) Published free online. — Thorough on the engineering: mapping, revaluation, Monte Carlo, and the implementation choices that the academic books skip.
 - **Alexander, C. (2008).** *Market Risk Analysis, Volume IV: Value-at-Risk Models.* Wiley. — Detailed, with worked spreadsheet examples.
 - **Brown, A. (2011).** *Red-Blooded Risk: The Secret History of Wall Street.* Wiley. — A risk manager's defence of VaR. Brown presents it as a tool for finding the boundary of normal markets, not for predicting the abnormal ones. Opinionated and useful.
-- **Taleb, N. N. (2007).** *The Black Swan.* Random House. — The case against relying on any probability model of the tail. Read it for the argument, not for the tone.
+- **Taleb, N. N. (2007).** *The Black Swan.* Random House. — The case against relying on any probability model of the tail. It presents a practitioner argument about the scope of VaR.
 
-## 4.8 If you only read six things
+## 4.8 Selected readings
 
 Read them in this order:
 
@@ -702,7 +700,7 @@ $$
 
 This is the **square-root-of-time rule**. Both of its assumptions fail. Daily volatility changes over time, and the shape of the tail differs across horizons.
 
-**Volatility changes over time and reverts to a long-run level.** In a GARCH(1,1) model (§6.4), the recursion $\sigma^2_{t+1} = \omega + a\,r_t^2 + b\,\sigma_t^2$ gives tomorrow's variance each evening. When $a + b < 1$, the recursion moves variance toward the long-run level $\bar\sigma^2 = \omega/(1 - a - b)$. A day's expected squared return is its variance. Taking expectations of the recursion therefore shows that the gap between the forecast and $\bar\sigma^2$ shrinks by the factor $a + b$ for each day ahead:
+Volatility changes over time and reverts to a long-run level. In a GARCH(1,1) model (§6.4), the recursion $\sigma^2_{t+1} = \omega + a\,r_t^2 + b\,\sigma_t^2$ gives tomorrow's variance each evening. When $a + b < 1$, the recursion moves variance toward the long-run level $\bar\sigma^2 = \omega/(1 - a - b)$. A day's expected squared return is its variance. Taking expectations of the recursion therefore shows that the gap between the forecast and $\bar\sigma^2$ shrinks by the factor $a + b$ for each day ahead:
 
 $$
 E_t\big[\sigma^2_{t+j}\big] = \bar\sigma^2 + (a+b)^{j-1}\big(\sigma^2_{t+1} - \bar\sigma^2\big).
@@ -710,7 +708,7 @@ $$
 
 The $h$-day variance is therefore $\sum_{j=1}^h E_t[\sigma_{t+j}^2]$, not $h\,\sigma^2_{t+1}$. When today's volatility is below its long-run level, the future variances drift *up*, and $\sqrt h$ scaling understates the risk. When volatility is high, the scaling overstates it. [Diebold, Hickman, Inoue and Schuermann (1997)](https://econpapers.repec.org/RePEc:wop:pennin:97-34){target="_blank"} build their critique on this point. §11.5 measures the effect on a century of US data. From the calmest fifth of starting points, losses breached a 10-day 99% VaR built by $\sqrt{10}$ scaling of the RiskMetrics one-day figure 5.7% of the time rather than 1%. Part of that excess comes from the thin tail of the normal distribution. §11.5 discusses both causes.
 
-**The tail shape changes with the horizon.** Sums of independent fat-tailed variables become more normal as $h$ grows, by the central limit theorem. The $h$-day multiplier therefore drifts back toward the normal one. At 99%, a fat tail raises the one-day multiplier. That effect alone would make $\sqrt h$ scaling of the one-day quantile *overstate* the $h$-day quantile. But volatility clustering pushes in the opposite direction, because a few consecutive bad days are more likely than independence implies. Jumps also push in the opposite direction, for a different reason. A rare jump almost never falls inside a one-day quantile but often falls inside a multi-day one. [Danielsson and Zigrand (2006)](https://ideas.repec.org/p/fmg/fmgdps/dp439.html){target="_blank"} show that with jumps the rule understates long-horizon risk. On the US data of §11.5, the unconditional one-day 99% loss quantile times $\sqrt{10}$ was 9.68%, and the actual 10-day quantile was 10.07%. The rule was close on average and wrong in each state. Its error lies in its timing, not its average level.
+The tail shape changes with the horizon. Sums of independent fat-tailed variables become more normal as $h$ grows, by the central limit theorem. The $h$-day multiplier therefore drifts back toward the normal one. At 99%, a fat tail raises the one-day multiplier. That effect alone would make $\sqrt h$ scaling of the one-day quantile *overstate* the $h$-day quantile. But volatility clustering pushes in the opposite direction, because a few consecutive bad days are more likely than independence implies. Jumps also push in the opposite direction, for a different reason. A rare jump almost never falls inside a one-day quantile but often falls inside a multi-day one. [Danielsson and Zigrand (2006)](https://ideas.repec.org/p/fmg/fmgdps/dp439.html){target="_blank"} show that with jumps the rule understates long-horizon risk. On the US data of §11.5, the unconditional one-day 99% loss quantile times $\sqrt{10}$ was 9.68%, and the actual 10-day quantile was 10.07%. The rule was close on average and wrong in each state. Its average calibration does not capture errors in the timing of exceedances.
 
 ## 5.5 Decomposition: marginal, component and incremental VaR
 
@@ -732,7 +730,7 @@ $$
 
 The fraction on the right is position $i$'s **share of portfolio variance**. It is the position's dollar size times its covariance with the whole portfolio, divided by the portfolio's variance. Equivalently, it is the position's beta to the portfolio times its weight. A position that is uncorrelated with the rest contributes only through its own variance. A position that hedges the rest has a negative component.
 
-The same logic carries over to historical simulation and to ES, with a cleaner interpretation. The marginal VaR of position $i$ equals minus its expected return *on a day the portfolio loses exactly its VaR*. The marginal ES equals minus its average return *over the days the portfolio loses more than its VaR*. An extra dollar in position $i$ changes the loss in every scenario by $-r_i$. The quantile moves by that change, averaged over the scenarios exactly at the quantile. The tail average moves by that change averaged over the tail. The component ES of a position is therefore **its average dollar loss on the portfolio's bad days**, which a spreadsheet filter can compute. [Tasche (2008)](https://arxiv.org/abs/0708.2542){target="_blank"} shows that the Euler allocation is the only one consistent with measuring risk-adjusted performance, This is why it is used universally.
+The same logic carries over to historical simulation and to ES, with a cleaner interpretation. The marginal VaR of position $i$ equals minus its expected return *on a day the portfolio loses exactly its VaR*. The marginal ES equals minus its average return *over the days the portfolio loses more than its VaR*. An extra dollar in position $i$ changes the loss in every scenario by $-r_i$. The quantile moves by that change, averaged over the scenarios exactly at the quantile. The tail average moves by that change averaged over the tail. The component ES of a position is therefore its average dollar loss on the portfolio's bad days, which a spreadsheet filter can compute. [Tasche (2008)](https://arxiv.org/abs/0708.2542){target="_blank"} shows that the Euler allocation is the only one consistent with measuring risk-adjusted performance, This is why it is used universally.
 
 **Incremental VaR** is the actual change in portfolio VaR from a finite trade: $\operatorname{VaR}(x + \Delta x) - \operatorname{VaR}(x)$. For small trades it is approximately $\Delta x'\nabla\operatorname{VaR}$, the marginal VaRs applied to the trade. For large trades it is not, because the derivative itself changes. On the worked account of §10.4, technology had a component VaR of \$599 out of \$1,092. Removing the technology position entirely lowered VaR by only \$468. Once technology is gone, the remaining positions lose the diversification that technology gave them. Component VaR says where the risk is. Only a full recomputation says what a trade will do to it.
 
@@ -744,7 +742,7 @@ $$
 \operatorname{ES}_\alpha(L) = \frac{1}{1-\alpha}\int_\alpha^1 \operatorname{VaR}_u(L)\,du .
 $$
 
-For a continuous loss distribution, this equals the conditional expectation $E[L \mid L \ge \operatorname{VaR}_\alpha]$: the average loss on the days that breach the VaR. The integral form is the general definition. [Acerbi and Tasche (2002)](https://arxiv.org/abs/cond-mat/0104295){target="_blank"} show that it remains coherent when the distribution has jumps, where the naive conditional expectation does not.
+For a continuous loss distribution, this equals the conditional expectation $E[L \mid L \ge \operatorname{VaR}_\alpha]$: the average loss on the days that breach the VaR. The integral form is the general definition. [Acerbi and Tasche (2002)](https://arxiv.org/abs/cond-mat/0104295){target="_blank"} show that it remains coherent when the distribution has jumps, where the unadjusted conditional expectation does not.
 
 For a normal loss with mean zero and standard deviation $\sigma$, the integral has a closed form. Because $\int_{z}^{\infty} u\,\varphi(u)\,du = \varphi(z)$, the average of a standard normal beyond $z_\alpha$ is $\varphi(z_\alpha)/(1-\alpha)$. Hence
 
@@ -779,7 +777,7 @@ Two independent bonds each lose 100 with probability 4% and nothing otherwise. E
 
 Expected shortfall is sub-additive in this example. Each bond's worst 5% of outcomes consists of its 4% chance of a loss of 100 plus 1% of outcomes with no loss. Its 95% ES is therefore $0.04 \times 100 / 0.05 = 80$. The portfolio's worst 5% contains both defaults together (probability 0.16%, loss 200), plus enough of the single-default outcomes (loss 100) to fill the remaining 4.84%. That gives an ES of $(0.0016 \times 200 + 0.0484 \times 100)/0.05 = 103.2$, comfortably below $80 + 80$.
 
-**Researchers contest how much this matters in practice.** The evidence has three parts.
+Researchers contest how much this matters in practice. The evidence has three parts.
 
 - VaR is provably sub-additive, at any confidence level above 50%, whenever the joint distribution is elliptical ([Embrechts, McNeil and Straumann, 2002](https://people.math.ethz.ch/~embrecht/ftp/pitfalls.pdf){target="_blank"}). That covers the normal and Student $t$ models of most linear portfolios.
 - [Fact] [Danielsson and co-authors (2013)](https://repub.eur.nl/pub/37654/){target="_blank"} show that VaR is sub-additive far enough into the tail for fat-tailed returns with a finite mean. This covers essentially all traded asset returns. The counterexamples need either extremely heavy tails, with no finite mean, or lumpy, discrete payoffs.
@@ -793,7 +791,7 @@ $$
 \operatorname{se}(\hat q) \approx \frac{1}{f(q)}\sqrt{\frac{p(1-p)}{n}} .
 $$
 
-The numerator is the binomial uncertainty in the fraction of observations that fall beyond the true quantile. Dividing by the density converts that uncertainty into a distance. The density is small in the tail, which makes the error large. For normal data with $n$ = 250 days, the formula gives a standard error of 10% of the 99% VaR and 8% of the 95% VaR. The normal formula estimates only $\sigma$, and under its own assumptions it has a smaller error. When the data really are normal, $\operatorname{se}(\hat\sigma)/\sigma \approx 1/\sqrt{2n}$, or 4.5% for $n$ = 250. With fat tails, the volatility estimate is itself noisier. At the US market's kurtosis of 19 (A.12), it is about three times as noisy. The formula is then precise, but its model is wrong.
+The numerator is the binomial uncertainty in the fraction of observations that fall beyond the true quantile. Dividing by the density converts that uncertainty into a distance. The density is small in the tail, which makes the error large. For normal data with $n$ = 250 days, the formula gives a standard error of 10% of the 99% VaR and 8% of the 95% VaR. The normal formula estimates only $\sigma$, and under its own assumptions it has a smaller error. When the data are normal, $\operatorname{se}(\hat\sigma)/\sigma \approx 1/\sqrt{2n}$, or 4.5% for $n$ = 250. With fat tails, the volatility estimate is itself noisier. At the US market's kurtosis of 19 (A.12), it is about three times as noisy. The formula remains exact for its model, but the model no longer represents the assumed portfolio losses.
 
 The figure shows the trade-off by simulation. Returns are independent Student $t$ with four degrees of freedom. They are fat-tailed, but nothing changes over time. Every estimator's assumptions therefore hold except the normal formula's, and the only problem is sample size.
 
@@ -821,10 +819,10 @@ The table gives the central range of the estimates for four lengths of history.
 
 The table supports four conclusions.
 
-1. **A 99% VaR from one year of data is uncertain by about ±28%** at 90% confidence, *with every assumption satisfied*. Two honest analysts with different years of data will often disagree by a fifth, and sometimes by a third.
-2. **The 95% VaR is much more precise than the 99% VaR** from the same data. One year gives ±18% against ±28%. The 99% figure needs two to four times the history to match it. One year gives 0.82–1.18 at 95%, while at 99% two years give 0.79–1.22 and four years give 0.85–1.16. This is the main argument for using 95% in personal and internal work, and for backtesting at 99% only on several years of data (§12.5).
-3. **The normal formula is tighter and reliably wrong.** Its median estimate is 14% too low at every sample size, because the tails are fat. More data only narrow the interval around the wrong number.
-4. **Precision of ±10% at 99% needs about 10 years of data**, under independence. Real volatility changes by a factor of 10 over 10 years. A 10-year window therefore estimates an average volatility that never applies. No window is long enough to estimate the tail and short enough to be current. Filtered historical simulation (§6.8) solves this. It uses a short window for volatility and a long window for the shape of the tail.
+1. A 99% VaR from one year of data is uncertain by about ±28% at 90% confidence, *with every assumption satisfied*. Two honest analysts with different years of data will often disagree by a fifth, and sometimes by a third.
+2. The 95% VaR is much more precise than the 99% VaR from the same data. One year gives ±18% against ±28%. The 99% figure needs two to four times the history to match it. One year gives 0.82–1.18 at 95%, while at 99% two years give 0.79–1.22 and four years give 0.85–1.16. This is the main argument for using 95% in personal and internal work, and for backtesting at 99% only on several years of data (§12.5).
+3. The normal formula is tighter and reliably wrong. Its median estimate is 14% too low at every sample size, because the tails are fat. More data only narrow the interval around the wrong number.
+4. Precision of ±10% at 99% needs about 10 years of data, under independence. Real volatility changes by a factor of 10 over 10 years. A 10-year window therefore estimates an average volatility that never applies. No window is long enough to estimate the tail and short enough to be current. Filtered historical simulation (§6.8) solves this. It uses a short window for volatility and a long window for the shape of the tail.
 
 [Jorion (1996)](https://rpc.cfainstitute.org/research/financial-analysts-journal/1996/risk2-measuring-the-risk-in-value-at-risk){target="_blank"} argued for exactly this reason that analysts should report VaR with a standard error. Almost nobody does so.
 
@@ -840,13 +838,13 @@ $$
 
 and $E[\psi]$ reaches its minimum at the true $p$-quantile. The loss charges $p$ per unit of distance for every day the return lands above the forecast quantile, and $1 - p$ per unit for every day it lands below. At 99%, a breach costs 99 times as much per unit as a quiet day. Raising the forecast a little saves $p$ on each day above it and costs $1 - p$ on each day below. The expected score therefore stops improving exactly where a fraction $p$ of returns lie below the forecast, which is the $p$-quantile. Averaging $\psi$ over a backtest ranks models consistently, and §6.13 uses it for its comparison.
 
-Expected shortfall is not elicitable on its own ([Gneiting, 2011](https://arxiv.org/abs/0912.0902){target="_blank"}): no scoring function has ES as its unique minimiser. Some briefly took this to mean that ES cannot be backtested, but that is wrong. The pair (VaR, ES) is jointly elicitable ([Fissler and Ziegel, 2016](https://arxiv.org/abs/1503.08123){target="_blank"}). Scoring can therefore rank ES forecasts that come with their VaR forecasts, and Acerbi and Szekely (2014) give direct backtests of ES. The real cost of ES appears in §5.8. ES depends on the few largest losses, so it is noisier to estimate and to test than a 95% VaR. It is about as noisy as the 99% VaR it replaced.
+Expected shortfall is not elicitable on its own ([Gneiting, 2011](https://arxiv.org/abs/0912.0902){target="_blank"}): no scoring function has ES as its unique minimiser. ES admits backtests even though it is not elicitable on its own. The pair (VaR, ES) is jointly elicitable ([Fissler and Ziegel, 2016](https://arxiv.org/abs/1503.08123){target="_blank"}). Scoring can therefore rank ES forecasts that come with their VaR forecasts, and Acerbi and Szekely (2014) give direct backtests of ES. The estimation uncertainty of ES appears in §5.8. ES depends on the few largest losses, so it is noisier to estimate and to test than a 95% VaR. It is about as noisy as the 99% VaR it replaced.
 
 > ### §5 Key takeaways
 >
 > 1. VaR is a generalised inverse. With lumpy losses or small samples, the infimum in the definition matters. Conventions for interpolating a sample quantile can move a 99% historical VaR by 10%.
 > 2. For any location-scale return model, VaR equals $(k_\alpha\sigma - \mu)V$. The tail enters through one number. Drop the mean at short horizons, but at long horizons confirm which convention a report uses.
-> 3. Square-root-of-time scaling assumes away the mean reversion of volatility and the change in tail shape. Its error lies in its timing, not its average.
+> 3. Square-root-of-time scaling assumes away the mean reversion of volatility and the change in tail shape. Its average calibration does not capture errors in the timing of exceedances.
 > 4. Euler's theorem makes component VaRs add up to the total. Component ES is each position's average loss on the portfolio's worst days. Components say where risk is. Only a recomputation says what a trade does.
 > 5. Under normality, ES at 97.5% matches VaR at 99% to within half a percent. Under realistic fat tails it exceeds VaR by roughly 7–11%. ES and VaR come out of one convex minimisation, which makes ES the measure to optimise.
 > 6. VaR is not sub-additive in general. The failure matters on books that sell tail risk, such as credit and short options. For linear portfolios of traded assets it is rarely the binding problem.
@@ -986,7 +984,7 @@ The VaR multiplier is $k_\alpha = -\tilde z$. Negative skewness pushes the lower
 
 **Definition.** For each of the past days $s = t-n, \dots, t-1$, compute the P&L that today's positions would have had. This is either $\Delta V_s = \sum_i x_i r_{i,s}$ or a full repricing of every instrument under day $s$'s factor moves. The VaR is the empirical $\alpha$-quantile of the losses $-\Delta V_s$ (§5.1).
 
-The phrase "today's positions" is the core of the method. Readers most often misunderstand it. The method is a **replay** of today's book through the markets of past days. It does not use the P&L the portfolio actually earned in the past, because the portfolio was different then.
+The phrase "today's positions" is the core of the method. Readers most often misunderstand it. The method is a **replay** of today's book through the markets of past days. It does not use the P&L the portfolio earned in the past, because the portfolio was different then.
 
 **Assumptions.** The last $n$ days are an IID sample from tomorrow's distribution. The window is long enough to contain the tail and short enough to be relevant.
 
@@ -999,7 +997,7 @@ The phrase "today's positions" is the core of the method. Readers most often mis
 **Failure modes.** The method has three, all visible in the backtest chart of §10.2.
 
 1. **Slow reaction.** In a calm year followed by a crisis, the window is full of calm days. On this chapter's backtest, losses breached the 250-day historical 99% VaR 24 times in 2007–2009, where 7.6 breaches were expected. Ten of them came in September and October 2008, while the VaR climbed in steps.
-2. **Stale spikes (the "ghost effect").** A large loss enters the window and VaR jumps. VaR then stays high for exactly $n$ days and drops sharply on the day the loss leaves the window, regardless of what markets are doing. The 250-day 99% VaR reached 7.8% of value in December 2008. It stayed within 10% of that level until late September 2009. By then EWMA volatility had fallen by four-fifths, from its October 2008 peak of 4.8% a day to under 1%.
+2. Stale spikes from observations leaving the estimation window. A large loss enters the window and VaR jumps. VaR then stays high for exactly $n$ days and drops sharply on the day the loss leaves the window, regardless of what markets are doing. The 250-day 99% VaR reached 7.8% of value in December 2008. It stayed within 10% of that level until late September 2009. By then EWMA volatility had fallen by four-fifths, from its October 2008 peak of 4.8% a day to under 1%.
 3. **Clustered breaches.** Because the scale is stale, breaches come together. Given a breach of the 95% VaR yesterday, losses breached the 250-day historical VaR again today 15.1% of the time, three times the stated rate. [Pritsker (2006)](https://www.federalreserve.gov/pubs/feds/2001/200127/200127pap.pdf){target="_blank"} analyses these effects and shows that they follow from equal weighting.
 
 **When preferred.** When positions are non-linear and a parametric model of them is unreliable. Also when the explainability of the number to a board or a regulator matters more than its accuracy. Also as an unconditional (§2.4) or stressed (§7.4) measure, where slow reaction is by design.
@@ -1165,8 +1163,8 @@ The table gives the full backtest of the seven methods, run for this chapter on 
 The table supports four conclusions.
 
 - **The conditional column wins.** Every method that updates volatility daily has roughly half the breach clustering of its equal-weighted counterpart, and a lower pinball loss.
-- **At 95%, almost every method is roughly calibrated on average.** The differences that matter at 95% lie in timing, not level.
-- **At 99%, only filtered historical simulation is calibrated.** Normal tails double the breach rate. An assumed $t$ tail helps at 99% and hurts at 95%. Plain historical simulation over a long window is better on average. It is the worst of all in a crisis, with 41 breaches in 2007–2009, because its volatility is four years stale.
+- At 95%, almost every method is roughly calibrated on average. At 95%, the methods differ more in exceedance timing than in average breach rates.
+- At 99%, only filtered historical simulation is calibrated. Normal tails double the breach rate. An assumed $t$ tail helps at 99% and hurts at 95%. Plain historical simulation over a long window is better on average. It is the worst of all in a crisis, with 41 breaches in 2007–2009, because its volatility is four years stale.
 - **No method is perfect.** Every method's breaches cluster more than independence allows, and Christoffersen's test (§12.3) rejects all seven. No model anticipates the first day of a volatility shock.
 
 [Fact] The broader evidence agrees. [Hendricks (1996)](https://www.newyorkfed.org/medialibrary/media/research/epr/96v02n1/9604hend.pdf){target="_blank"} found the 95% VaRs from most methods acceptably calibrated, and the 99% normal VaRs too low. [Kuester, Mittnik and Paolella (2006)](https://doi.org/10.1093/jjfinec/nbj002){target="_blank"} rank filtered methods with fat-tailed residuals first. [Berkowitz and O'Brien (2002)](https://www.federalreserve.gov/pubs/feds/2001/200131/200131pap.pdf){target="_blank"} and O'Brien and Szerszeń (2017) found this about a GARCH model fitted to a bank's own P&L. It forecast as well as the banks' elaborate position-level VaR systems. It sometimes forecast better, especially in a crisis.
@@ -1198,7 +1196,7 @@ The table supports four conclusions.
 
 **The question.** It asks for the average loss, given a bad day.
 
-**The measure.** $\operatorname{ES}_\alpha$, the average loss beyond the $\alpha$-quantile (§5.6). It has many names: conditional value at risk (CVaR), average value at risk (AVaR), expected tail loss (ETL), tail VaR and tail conditional expectation. For continuous distributions they coincide. For discrete ones they can differ a great deal, and only the definition of Acerbi and Tasche is coherent. In the two-bond example of §5.7, the naive average of losses at or beyond the VaR is 4 per bond and 102 for the pair. The naive average therefore fails sub-additivity, as VaR does. ES gives 80 per bond and 103.2 for the pair (A.28).
+**The measure.** $\operatorname{ES}_\alpha$, the average loss beyond the $\alpha$-quantile (§5.6). It has many names: conditional value at risk (CVaR), average value at risk (AVaR), expected tail loss (ETL), tail VaR and tail conditional expectation. For continuous distributions they coincide. For discrete ones they can differ a great deal, and only the definition of Acerbi and Tasche is coherent. In the two-bond example of §5.7, the unadjusted average of losses at or beyond the VaR is 4 per bond and 102 for the pair. The unadjusted average therefore fails sub-additivity, as VaR does. ES gives 80 per bond and 103.2 for the pair (A.28).
 
 **Computing it.** Every method of §6 that yields a distribution also yields ES. Average the losses beyond the VaR in a historical or simulated sample, or use a closed form. The normal case is $\sigma V\varphi(z_\alpha)/(1-\alpha)$, and §6.11 gives the generalised Pareto case. On the worked account at the end of 2025, filtered historical simulation gave a 97.5% ES of \$2,080 against a 99% VaR of \$1,991. Plain historical simulation over 500 days gave an ES of \$3,209 against a VaR of \$2,849.
 
@@ -1296,7 +1294,7 @@ VaR is a one-step measure. It describes the next $h$ days from today's value. In
 > 4. Stressed VaR and stress tests cover what ordinary VaR ignores by design. Replaying 1987 on the worked account cost 16.7 times its current normal EWMA 95% VaR in one day. A bad month since 2000 cost 38% of the account.
 > 5. Liquidity adjustments matter for anything that cannot be sold in size at the quoted price, and they matter most when VaR is breached.
 > 6. The idea of a quantile of loss applies to credit capital, corporate treasury, systemic risk, macroeconomic forecasting and margin.
-> 7. Drawdown is the path-dependent risk that investors actually experience, and VaR does not describe it directly.
+> 7. Drawdown is the path-dependent risk that investors experience, and VaR does not describe it directly.
 
 ---
 
@@ -1351,13 +1349,13 @@ Several things that look different are the same, and several things with the sam
 
 The second row shows that two communities do the same thing under different names. A trader who sizes positions to a one-day 95% VaR of 1% of the account runs a **volatility target** of about 9.65% a year. A quantitative fund running a 10% volatility target has a one-day 95% VaR budget of about 1.04%. Each community can keep its own terms. Using both does not diversify across two methods, because they are one method.
 
-## 8.3 Which slot actually matters
+## 8.3 Which slot matters
 
 For a linear portfolio at one day, the empirical ranking of the slots by importance is as follows.
 
 1. **The scale model.** Volatility moved elevenfold between February 2007 and October 2008, and again between January and March 2020. Moving from an equal-weighted window to EWMA halved the breach clustering in §6.13.
-2. **The positions and the data.** A VaR computed on the wrong positions, on stale prices or with a missing account has an error that no model can repair. [Practice] In institutional practice, this is the most common source of large VaR errors. For an individual with several accounts, it is the most likely source.
-3. **The level and horizon conventions.** These change the number by factors of 1.4 (95% to 99%) and 3.2 (one day to 10). The analyst chooses them and does not estimate them. Their effect therefore concerns consistency, not accuracy.
+2. **The positions and the data.** A VaR computed on the wrong positions, on stale prices or with a missing account has an error that no model can repair. [Practice] In institutional reporting, this can cause substantial VaR errors. For an individual with several accounts, it is the most likely source.
+3. **The level and horizon conventions.** These change the number by factors of 1.4 (95% to 99%) and 3.2 (one day to 10). The analyst chooses them and does not estimate them. They improve consistency across calculations without establishing forecast accuracy.
 4. **The shape model.** It changes the number by about 15% at 95% and by up to 25% at 99% (§2.2). It decides the result only at 99% and beyond.
 5. **Everything else** covers interpolation conventions, the exact decay, and the window length within reason. Each changes the number by a few percent at 95%, inside the sampling error of §5.8. Interpolation can change a 99% historical VaR by up to 10% (§5.1).
 
@@ -1461,13 +1459,13 @@ Initial margin is collateral posted against the risk that a counterparty default
 
 [Practice] For decades, fixed scenario grids set the margin on exchange-traded derivatives. CME's SPAN system, introduced in 1988, revalues each portfolio under a standard set of price and volatility moves and charges the worst loss. Several large clearing houses now compute initial margin as a filtered historical-simulation VaR or ES over a multi-day close-out horizon, at 99% or higher. They often add a floor based on a stress period, against procyclicality. For uncleared derivatives between dealers, the industry's standard initial margin model (ISDA's SIMM) is a calculation based on sensitivities and calibrated to a 99% 10-day loss.
 
-For an individual, the relevant fact is that **a broker's margin requirement is somebody else's risk model of the account**. A US Regulation T margin account applies fixed percentages. A portfolio-margin account revalues the positions under a grid of price moves and charges the worst. The moves are about ±15% for an individual stock, and narrower for broad index products. Neither margin rule reflects the account holder's risk tolerance. The second can expand sharply on the day the market falls, because the grid revalues options at higher volatility. An investor who knows the account's own VaR and stress losses does not need to find out the broker's figure when the broker acts on it.
+For an individual, the relevant fact is that a broker's margin requirement is somebody else's risk model of the account. A US Regulation T margin account applies fixed percentages. A portfolio-margin account revalues the positions under a grid of price moves and charges the worst. The moves are about ±15% for an individual stock, and narrower for broad index products. Neither margin rule reflects the account holder's risk tolerance. The second can expand sharply on the day the market falls, because the grid revalues options at higher volatility. An investor who knows the account's own VaR and stress losses does not need to find out the broker's figure when the broker acts on it.
 
 ## 9.5 Corporates and the public record
 
 Non-financial companies with material market exposure report it in their annual filings. In the US the formats are tabular exposure, sensitivity to a hypothetical move, or VaR. Treasury functions use cash-flow-at-risk (§7.6) to set hedging policy. [Practice] The VaR format is uncommon outside financial companies. Sensitivities are easier to explain to shareholders whose concern is a move in one specific price.
 
-## 9.6 What VaR is actually good for
+## 9.6 What VaR is good for
 
 The table gives this chapter's assessment, drawing on §3, §11 and §12.
 
@@ -1480,7 +1478,7 @@ The table gives this chapter's assessment, drawing on §3, §11 and §12.
 | Decomposing risk into contributions | Governing a firm as a single number to be managed |
 | Communicating risk to non-specialists, with care | Being trusted when the model's inputs are someone's incentive |
 
-The left column explains why the number has survived 30 years of deserved criticism. The right column explains why it has never been enough. The institutions that used VaR well treated it as one measure among several. They read it alongside stress tests, sensitivities, and measures of concentration and liquidity, and they kept looking at the backtest. The institutions that used it badly relied on it alone.
+The left column lists applications that account for the continued use of VaR despite its limitations. The right column explains why it has never been enough. The institutions that used VaR well treated it as one measure among several. They read it alongside stress tests, sensitivities, and measures of concentration and liquidity, and they kept looking at the backtest. The institutions that used it badly relied on it alone.
 
 > ### §9 Key takeaways
 >
@@ -1505,13 +1503,13 @@ A VaR system produces a handful of standard displays. Each answers a different q
 
 *Shows how a bad day compares with a normal day.*
 
-The standard display is the histogram of §2.3. It shows P&L outcomes, historical or simulated, with the VaR drawn as a vertical line and the tail beyond it shaded. A well-made version also marks the ES and the worst outcome. It also overlays the normal curve with the same standard deviation, so the reader can see how far the tails depart from it. The version without those three additions is the most common display in risk reporting. It also misleads most often, because it draws the reader's attention to the line and away from the tail.
+The standard display is the histogram of §2.3. It shows P&L outcomes, historical or simulated, with the VaR drawn as a vertical line and the tail beyond it shaded. A well-made version also marks the ES and the worst outcome. It also overlays the normal curve with the same standard deviation, so the reader can see how far the tails depart from it. Risk reports also use the version without those three additions. Omitting these additions leaves the magnitude and shape of losses beyond VaR unspecified.
 
 ## 10.2 The backtest chart
 
 *Shows whether the model's forecasts match what happened.*
 
-The single most informative VaR display plots the daily P&L against the previous day's VaR forecast, and marks the days on which the loss exceeded it. Banks publish this chart in their regulatory disclosures. Anyone running a VaR should draw it before trusting the number. The figure shows the US market through 2007–2009, under three methods.
+A VaR backtest display plots the daily P&L against the previous day's VaR forecast, and marks the days on which the loss exceeded it. Banks publish this chart in their regulatory disclosures. Anyone running a VaR should draw it before trusting the number. The figure shows the US market through 2007–2009, under three methods.
 
 ```{=latex}
 \newpage
@@ -1556,8 +1554,8 @@ Read the table with four points in mind.
 
 - **The category rows are stand-alone VaRs.** Each row treats the other positions as absent. The rows sum to more than the total.
 - **The diversification line is a plug**: the total minus the sum of the categories. It is negative because the positions partly offset one another. Its size measures how diversified the book is, and here it averages a quarter of the stand-alone sum. A diversification benefit that shrinks suddenly means that correlations rose.
-- **Highs and lows do not add across rows**, because they happened on different days. The total's high, \$5,474, came on 11 April 2025, days after the tariff announcement. Its low, \$918, came on 25 September. The ratio of six between them, for a portfolio that never traded, illustrates Idea 2 again. The volatility moved and the positions did not.
-- **Only the count of breaches shows whether the model was right.** Losses exceeded this VaR on 14 of 250 days in 2025, against an expected 12.5.
+- Highs and lows do not add across rows, because they happened on different days. The total's high, \$5,474, came on 11 April 2025, days after the tariff announcement. Its low, \$918, came on 25 September. The ratio of six between them, for a portfolio that never traded, illustrates Idea 2 again. The volatility moved and the positions did not.
+- Only the count of breaches shows whether the model was right. Losses exceeded this VaR on 14 of 250 days in 2025, against an expected 12.5.
 
 ## 10.4 The decomposition
 
@@ -1612,7 +1610,7 @@ Stress results usually appear as a matrix. Positions or risk factors form the ro
 | Autos and durables | −1,798 | −934 | −1,449 | −842 | −399 |
 | **Total** | **−18,270** | **−8,944** | **−12,382** | **−6,591** | **−3,962** |
 
-Compare the columns with the decomposition. In the replays every position loses. Energy carried 5% of the VaR, yet it lost 2,000–3,000 on three of the five days. The VaR reflects energy's low correlation with the rest of the account in 2025. In a crash, measured correlations rise toward one, and the scenario matrix captures that. The rise is partly a real change in how assets move together. It is partly selection, because the sample contains only violent days (A.32). **The decomposition shows the risk on an ordinary bad day, and the scenario matrix shows it on an extraordinary one. The two rank the positions differently.**
+Compare the columns with the decomposition. In the replays every position loses. Energy carried 5% of the VaR, yet it lost 2,000–3,000 on three of the five days. The VaR reflects energy's low correlation with the rest of the account in 2025. In a crash, measured correlations rise toward one, and the scenario matrix captures that. The rise is partly a real change in how assets move together. It is partly selection, because the sample contains only violent days (A.32). The decomposition shows the risk on an ordinary bad day, and the scenario matrix shows it on an extraordinary one. The two rank the positions differently.
 
 ## 10.7 A one-page report for one account
 
@@ -1641,7 +1639,7 @@ The report holds 12 numbers. A human adds the budget and the two arrows, using t
 > ### §10 Key takeaways
 >
 > 1. The histogram shows where the VaR line is. Add the ES, the worst day and a normal overlay, or it misleads.
-> 2. The backtest chart is the most important display. Count the breaches, look for bunching, check whether the VaR line moves with the market, and see how far breaches exceed the VaR.
+> 2. The backtest chart compares realised losses with the forecast thresholds. Count the breaches, look for bunching, check whether the VaR line moves with the market, and see how far breaches exceed the VaR.
 > 3. In a disclosure table, the category rows are stand-alone, the diversification row is a plug, and highs and lows do not add. On the worked account, the total's high was six times its low in a year without a trade.
 > 4. The decomposition finds hot spots: a 10% position carried 21% of the risk. Compare the covariance-based and tail-based shares. Disagreement means that the tail behaves differently from the average.
 > 5. Utilisation of a fixed VaR limit swung from 73% to 438% with no trades. Decide in advance what a breach driven by the market means.
@@ -1662,9 +1660,9 @@ Earlier sections refer ahead to this section. Each limitation comes with its mec
 
 This is the structural limitation, and several others follow from it. VaR is a quantile, and no event beyond the quantile changes it (§2.3). It has two consequences.
 
-**It misses the size of the disaster.** On the full backtest of §6.13, a breach of a 99% VaR went on average 33–43% beyond the VaR, depending on the method. That is tolerable. The average, however, does not show the cases that matter. The worst day in the sample was 10 times its conditional volatility (§2.5), several times any 99% VaR.
+VaR does not specify the magnitude of losses beyond its quantile. On the full backtest of §6.13, a breach of a 99% VaR went on average 33–43% beyond the VaR, depending on the method. The average exceedance does not describe the largest losses. The worst day in the sample was 10 times its conditional volatility (§2.5), several times any 99% VaR.
 
-**Traders can exploit it.** Some strategies earn a small, steady income and occasionally lose a great deal. Examples are selling out-of-the-money options, selling credit protection, carry trades in pegged or managed currencies, and short volatility products. A trader can build such a strategy to have a low or even negative VaR at any chosen level, as long as the probability of disaster is below $p$. Its ordinary days look excellent and its VaR looks small. That profile attracts exactly the trader with a VaR limit or the investor who screens on VaR. [Basak and Shapiro (2001)](https://www.ssrn.com/abstract=204390){target="_blank"} prove the general version, in a model of a utility-maximising investor. A manager subject to a VaR constraint chooses to take *larger* losses in the worst states, beyond the VaR, than an unconstrained manager. The reason is that the constraint penalises only the probability of a large loss, not its size.
+**Traders can exploit it.** Some strategies earn a small, steady income and occasionally lose a great deal. Examples are selling out-of-the-money options, selling credit protection, carry trades in pegged or managed currencies, and short volatility products. A trader can build such a strategy to have a low or even negative VaR at any chosen level, as long as the probability of the loss is below $p$. The low reported VaR can allow the strategy to meet a VaR limit despite its large conditional tail losses. [Basak and Shapiro (2001)](https://www.ssrn.com/abstract=204390){target="_blank"} prove the general version, in a model of a utility-maximising investor. A manager subject to a VaR constraint chooses to take *larger* losses in the worst states, beyond the VaR, than an unconstrained manager. The reason is that the constraint penalises only the probability of a large loss, not its size.
 
 **The remedy** is to look past the VaR line deliberately, using expected shortfall (§7.1), stress tests (§7.4) and, for option books, the scenario rows of §6.10. A cheap early warning is the ratio of ES to VaR, which rises as the tail gets heavier. On the worked account, filtered historical simulation gave a ratio of 1.045 (ES at 97.5% against VaR at 99%), where a normal distribution gives 1.005 (§5.6). For a book that sells the tail, the ratio has no upper bound. Position B of §2.3 has a 95% VaR that is a gain, and a 95% ES of 11,920.
 
@@ -1680,17 +1678,17 @@ Every VaR number carries two kinds of error.
 
 **Model error.** Different reasonable methods give different numbers for the same portfolio on the same day. [Beder (1995)](https://doi.org/10.2469/faj.v51.n5.1932){target="_blank"} found differences of up to 14 times across methods and parameter choices on simple portfolios. [Marshall and Siegel (1997)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1212){target="_blank"} found that vendors implementing the *same* methodology on the same portfolio returned materially different numbers. On the worked account at the end of 2025, three methods gave different one-day 99% VaRs. The normal EWMA method gave \$1,545, filtered historical simulation gave \$1,991, and plain historical simulation over two years gave \$2,849. That is a range of 1.8 to 1, from three methods that a textbook would each call standard.
 
-Responsible practice reports the number with its uncertainty, or at least reports it from two methods. It treats differences smaller than the sampling error as noise. Almost nobody does either.
+Reporting uncertainty or estimates from two methods helps distinguish material differences from sampling variation.
 
-## 11.4 It is accurate on average and wrong when it matters
+## 11.4 Average calibration and clustered exceedances {#it-is-accurate-on-average-and-wrong-when-it-matters}
 
 A VaR model can pass a long backtest and still fail exactly when it is needed. Its breaches bunch in the periods of rising volatility and do not spread evenly. On the full backtest of §6.13, every one of the seven methods failed the independence test of §12.3. In 2020, the year of the pandemic crash, losses exceeded the RiskMetrics 99% VaR 12 times, where 2.5 breaches were expected. Even filtered historical simulation, the best method on the full sample, had four breaches. In 2017, a calm year, the seven methods had between zero and four breaches at 99%, against 2.5 expected.
 
-The mechanism is that volatility rises in jumps, while every model estimates it from past data. The first days of a shock are breaches for every model. A model with a slow volatility estimate keeps producing breaches for weeks. The figure in §10.2 shows the pattern for 2007–2009. [Fact] [Berkowitz and O'Brien (2002)](https://www.federalreserve.gov/pubs/feds/2001/200131/200131pap.pdf){target="_blank"} and O'Brien and Szerszeń (2017) found the same clustering in banks' own VaR models, in 1998 and in 2007–2009 respectively. Before the crisis the models were conservative. During it they had excessive and clustered exceedances.
+The mechanism is that volatility rises in jumps, while every model estimates it from past data. The first days of a sufficiently large volatility increase can produce breaches across several models. A model with a slow volatility estimate keeps producing breaches for weeks. The figure in §10.2 shows the pattern for 2007–2009. [Fact] [Berkowitz and O'Brien (2002)](https://www.federalreserve.gov/pubs/feds/2001/200131/200131pap.pdf){target="_blank"} and O'Brien and Szerszeń (2017) found the same clustering in banks' own VaR models, in 1998 and in 2007–2009 respectively. Before the crisis the models were conservative. During it they had excessive and clustered exceedances.
 
-A VaR is most likely to be wrong on exactly the days when the user most needs to rely on it.
+A volatility estimate based on past observations can understate risk during a rapid increase in volatility.
 
-## 11.5 The horizon is usually wrong
+## 11.5 Errors in horizon scaling {#the-horizon-is-usually-wrong}
 
 Practitioners compute most VaR at one day and scale it to longer horizons by $\sqrt h$ (§5.4). Averaged across a century of US data, the rule gets the level about right. The unconditional 10-day 99% loss quantile was 10.07%, against a scaled one-day figure of 9.68%. The rule gets the level wrong in each state, however, and the error has a predictable direction, as the figure shows.
 
@@ -1707,9 +1705,9 @@ Practitioners compute most VaR at one day and scale it to longer horizons by $\s
 
 Consider a 10-day 99% VaR built as $\sqrt{10}$ times the RiskMetrics one-day figure. Starting from the calmest fifth of days, losses exceeded it 5.7% of the time, nearly six times its stated rate. Starting from the most turbulent fifth, losses exceeded it 1.5% of the time. Two effects explain the pattern. First, volatility mean-reverts. From a calm start the next 10 days are likely to be more volatile than today, and from a turbulent start less volatile. Second, the normal tail is too thin, which by itself produced a one-day breach rate of 2.1% (§6.3). From calm starts the two effects add. From turbulent ones they offset, but not fully, so even there the rate stays above 1%.
 
-Scaled VaR errs in the dangerous direction. It is lowest, and most wrong, in exactly the calm periods when adding leverage is most tempting. [Practice] **Recommendation: for any horizon longer than a day, compute the multi-day risk directly rather than scaling.** Use a mean-reverting volatility forecast, or historical or filtered-historical returns over the multi-day horizon.
+In this comparison, scaled VaR understated subsequent losses most strongly from calm starting conditions. [Practice] Recommendation: for any horizon longer than a day, compute the multi-day risk directly rather than scaling. Use a mean-reverting volatility forecast, or historical or filtered-historical returns over the multi-day horizon.
 
-## 11.6 It assumes the holder can get out, and that nobody else is trying to
+## 11.6 Liquidity, procyclicality and endogenous risk {#it-assumes-the-holder-can-get-out-and-that-nobody-else-is-trying-to}
 
 VaR treats the market as exogenous. In this model, prices move, the portfolio's value follows, and the holder's own actions affect nothing. For a small account this holds. For the financial system it does not.
 
@@ -1719,7 +1717,7 @@ VaR treats the market as exogenous. In this model, prices move, the portfolio's 
 
 **Endogenous risk.** When many institutions use similar models, they respond to a rise in VaR in the same way, by selling the same assets at the same time. The selling raises volatility further. Higher volatility raises VaR, which forces more selling. [Hypothesis] Before the crisis, [Danielsson (2002)](https://www.riskresearch.org/papers/Danielsson2002/){target="_blank"} and Danielsson and co-authors (2001) argued that VaR-based regulation would amplify crises through this mechanism. The dynamics of 2008 were consistent with it, though one crisis cannot separate cause from coincidence.
 
-**For an individual**, the systemic channel does not apply, because the individual's selling moves nothing. The procyclicality does apply. A VaR budget mechanically reduces exposure after volatility rises, which usually means after losses. [Contested] Researchers dispute whether that helps. [Moreira and Muir (2017)](https://www.nber.org/papers/w22208){target="_blank"} find that scaling exposure inversely to recent variance raised the Sharpe ratio of the market and of many factor portfolios. Returns have not risen proportionally after volatility spikes. [Cederburg and co-authors (2020)](https://www.lehigh.edu/~xuy219/research/COWY.pdf){target="_blank"} find that the gains are fragile out of sample for many of the strategies. For the broad market, the view taken here is that de-risking when volatility rises has not hurt on average and has cut the worst drawdowns. That is all a risk rule needs to do.
+**For an individual**, the systemic channel does not apply, because the individual's selling moves nothing. The procyclicality does apply. A VaR budget mechanically reduces exposure after volatility rises, which usually means after losses. [Contested] Researchers dispute whether that helps. [Moreira and Muir (2017)](https://www.nber.org/papers/w22208){target="_blank"} find that scaling exposure inversely to recent variance raised the Sharpe ratio of the market and of many factor portfolios. Returns have not risen proportionally after volatility spikes. [Cederburg and co-authors (2020)](https://www.lehigh.edu/~xuy219/research/COWY.pdf){target="_blank"} find that the gains are fragile out of sample for many of the strategies. For the broad market, the view taken here is that de-risking when volatility rises has not hurt on average and has cut the worst drawdowns. The assessment depends on drawdown reduction and out-of-sample performance after trading costs.
 
 ## 11.7 It can be managed instead of the risk
 
@@ -1729,13 +1727,13 @@ Once an institution uses a number to set limits, capital and bonuses, the number
 - **Hold positions the model measures poorly.** Positions in instruments with short or calm price histories, or mapped to proxies that do not move like them, carry a low measured VaR. Highly rated structured credit before 2007 is the standard example. Its history contained no stress, so its measured risk was small.
 - **Sell the tail.** As §11.1 showed, the optimal response to a VaR limit includes shifting losses past the quantile.
 
-The defence is institutional, not statistical. It consists of independent model validation, limits on stress losses and concentrations alongside VaR, and scepticism toward any position whose VaR seems low for its expected return.
+Governance measures include independent model validation, limits on stress losses and concentrations alongside VaR, and scepticism toward any position whose VaR seems low for its expected return.
 
 ## 11.8 Case studies
 
 The table summarises five episodes.
 
-| Episode | What the VaR said | What happened | The limitation |
+| Episode | Reported VaR | What happened | The limitation |
 |---|---|---|---|
 | LTCM, 1998 | Daily VaR estimated from a short, calm history, small relative to capital | Lost most of its capital in about five weeks | Correlation and liquidity in a stress absent from the data (§11.6). Leverage made the horizon wrong |
 | Banks, 2007–2009 | Conservative in 2006. Exceedances ran far above stated rates from mid-2007 | Clustered exceedances. Large write-downs on positions the models treated as low-risk | Slow volatility estimates (§11.4). Positions the model could not measure (§11.7) |
@@ -1751,7 +1749,7 @@ The arguments have changed little since Taleb and Jorion exchanged them in 1997.
 
 **The case for** comes from Jorion and Brown. On this view, VaR never aimed to describe crises. It describes ordinary risk, gives a common unit, and makes an explicit claim that anyone can check every day. Its failures in crises belong to the people who treated it as a worst-case measure and to the institutions that allowed traders to game it. The alternative is not a better number but no number.
 
-**The view taken here** is that both sides are right about different questions. As a description of ordinary daily risk, conditional VaR from a reasonable volatility model is accurate, cheap and falsifiable. §6.13 shows that one can calibrate its breach rate to within sampling error over a century. As a measure of capital adequacy or of the possibility of ruin, it is the wrong tool. The tail beyond 99% has too little data, and models there disagree by factors rather than percentages. Errors in practice have come from using the first kind of number to answer the second kind of question. An individual investor can avoid this more easily, because no regulator or incentive scheme forces the confusion. [Practice] **Recommendation: use VaR to size and monitor the ordinary, and use stress scenarios and a written plan for the extraordinary.**
+**The view taken here** is that both sides are right about different questions. As a description of ordinary daily risk, conditional VaR from a reasonable volatility model is accurate, cheap and falsifiable. §6.13 shows that one can calibrate its breach rate to within sampling error over a century. As a measure of capital adequacy or of the possibility of ruin, it is the wrong tool. The tail beyond 99% has too little data, and models there disagree by factors rather than percentages. Errors in practice have come from using the first kind of number to answer the second kind of question. An individual investor can avoid this more easily, because no regulator or incentive scheme forces the confusion. [Practice] Recommendation: use VaR to size and monitor the ordinary, and use stress scenarios and a written plan for the extraordinary.
 
 > ### §11 Key takeaways
 >
@@ -1762,7 +1760,7 @@ The arguments have changed little since Taleb and Jorion exchanged them in 1997.
 > 5. Square-root-of-time scaling is right on average and wrong in each state. From calm starting points, losses exceeded a scaled 10-day 99% VaR 5.7% of the time. Compute multi-day risk directly.
 > 6. A constant-VaR book had to cut equity exposure to 9% of its starting size in both 2008 and 2020. For institutions this may amplify crises. For an individual in the broad market, de-risking as volatility rises has, on contested evidence, done little harm and cut the worst drawdowns.
 > 7. Staff will manage a number that serves as a target. A change of model halved the London Whale's VaR overnight.
-> 8. Use VaR for the ordinary and stress scenarios for the extraordinary. Most VaR disasters came from the first kind of number answering the second kind of question.
+> 8. Use VaR to monitor quantile exceedances and stress scenarios to assess specified losses beyond the quantile.
 
 ---
 
@@ -1782,7 +1780,7 @@ $$
 I_t = \mathbf{1}\{L_t > \operatorname{VaR}_{\alpha,t}\} .
 $$
 
-Suppose the model is correct, so that $\operatorname{VaR}_{\alpha,t}$ really is the $\alpha$-quantile of the loss given everything known at $t-1$. Then each $I_t$ is a Bernoulli variable with probability $p = 1-\alpha$, *and it is independent of everything known at $t-1$*, including all earlier hits. This is Idea 3 of §1.6. It splits into two properties, and every test checks them.
+Suppose the model is correct, so that $\operatorname{VaR}_{\alpha,t}$ is the $\alpha$-quantile of the loss given everything known at $t-1$. Then each $I_t$ is a Bernoulli variable with probability $p = 1-\alpha$, *and it is independent of everything known at $t-1$*, including all earlier hits. This is Idea 3 of §1.6. It splits into two properties, and every test checks them.
 
 - **Unconditional coverage:** the hit rate is $p$.
 - **Independence:** hits are unpredictable. They do not cluster, and they do not depend on the level of VaR or on anything else observable.
@@ -1842,7 +1840,7 @@ A correct model falls in the yellow zone more than one year in 10. A model with 
 
 ## 12.5 How much a backtest can reveal
 
-The traffic-light table illustrates a general fact: **backtests of 99% VaR have very little power on the sample sizes anyone has.** The table below quantifies it.
+The traffic-light table illustrates a general fact: backtests of 99% VaR have very little power on the sample sizes anyone has. The table below quantifies it.
 
 | Test | Sample | Reject at 5% if hits ≥ | Power against a true rate twice the stated one |
 |---|---|---|---|
@@ -1874,7 +1872,7 @@ ES is not elicitable alone (§5.9), but a backtest can still check it. The simpl
 - **Overlapping horizons.** Backtest one-day forecasts. Ten-day hits overlap and so cluster by construction.
 - **Too short a sample at 99%.** See §12.5. A year of backtesting at 99% cannot distinguish a good model from a bad one.
 - **Ignoring the size of breaches.** Coverage tests count hits. They do not distinguish a breach of 1.1 times the VaR from one of 5 times. Track the ratio.
-- **Changing positions.** For an individual, the simplest honest backtest replays *today's* positions through history (§14). That tests the model on the book actually held. It does not test how well past forecasts matched past books.
+- **Changing positions.** For an individual, the simplest honest backtest replays *today's* positions through history (§14). That tests the model on the book held. It does not test how well past forecasts matched past books.
 
 > ### §12 Key takeaways
 >
@@ -1908,7 +1906,7 @@ The table sorts the institutional tools by how well they transfer.
 | The backtest discipline: count the breaches | Capital allocation across business lines |
 | Historical replays of bad days on today's holdings | Liquidity horizons, for anyone in liquid instruments |
 
-An individual also has three structural advantages over an institution. First, an individual is too small to move prices, so the problems of liquidity and endogeneity in §11.6 do not apply. Second, nobody's bonus depends on the individual's VaR, so the gaming of §11.7 is limited to self-deception. Third, an individual chooses the horizon and the conventions. The individual can choose 95% at one day, where VaR is precise and testable, rather than 99% at 10 days, where it is neither.
+An individual also has three structural advantages over an institution. First, an individual is too small to move prices, so the problems of liquidity and endogeneity in §11.6 do not apply. Second, nobody's bonus depends on the individual's VaR, so the gaming of §11.7 is limited to biased self-assessment. Third, an individual chooses the horizon and the conventions. The individual can choose 95% at one day, where VaR is precise and testable, rather than 99% at 10 days, where it is neither.
 
 An individual also has three disadvantages. Personal portfolios are more **concentrated**, so a single position's idiosyncratic risk matters, unlike at a bank. Retail **leverage and options**, such as margin, short puts and leveraged funds, create the non-linear, tail-selling exposures that VaR handles worst. And the person who reads the number is also the person whose behaviour the number should constrain.
 
@@ -1935,7 +1933,7 @@ flowchart TB
     style Q fill:#a8452b,color:#fff
 ```
 
-VaR does not generate ideas, time entries and exits, or say whether a position is a good one. It is a constraint and a measurement, not a signal.
+VaR does not generate ideas, time entries and exits, or say whether a position is a good one. It measures risk and can define an exposure constraint. It does not forecast expected returns.
 
 ## 13.3 Sizing: three rules that are one rule
 
@@ -1955,17 +1953,17 @@ With $B_i$ = 0.25% of a \$100,000 account and a stock whose daily volatility is 
 - **Correlation.** If ten positions that each risk 1% at their stops are all technology stocks, they are one 10% bet with 10 exits, not 10 separate 1% risks. Summing per-trade risk, called "portfolio heat", ignores correlation. It charges 10 technology stocks and 10 unrelated positions the same 10%, and it counts a hedge as added risk. Account-level VaR distinguishes these cases.
 - **Instruments without stops.** The VaR budget sizes funds held for years, options, and anything not managed with stops, all on the same scale.
 
-**When the market, not the trader, breaches the budget.** A rise in volatility breaches a VaR budget more often than a trade does (§10.5). Decide in advance what that means. Scaling exposure back to budget every time is a pure volatility target. It sells after volatility rises, generates turnover and, in a taxable account, realises gains. [Practice] A common compromise is a **band**. Act only when utilisation exceeds, say, 125% of budget, and then scale back to 100%. Take the 2025 numbers of §10.3, with the budget set at the year's average VaR. Utilisation would have exceeded the 125% band once, continuously from 4 April to 10 June, two months, and at no other time. §11.6 summarises the evidence that such de-risking has not hurt broad-market returns on average.
+When the market, not the trader, breaches the budget. A rise in volatility breaches a VaR budget more often than a trade does (§10.5). Decide in advance what that means. Scaling exposure back to budget every time is a pure volatility target. It sells after volatility rises, generates turnover and, in a taxable account, realises gains. [Practice] A common compromise is a **band**. Act only when utilisation exceeds, say, 125% of budget, and then scale back to 100%. Take the 2025 numbers of §10.3, with the budget set at the year's average VaR. Utilisation would have exceeded the 125% band once, continuously from 4 April to 10 June, two months, and at no other time. §11.6 summarises the evidence that such de-risking has not hurt broad-market returns on average.
 
 **How to choose the budget.** Derive the budget from the loss that the investor can tolerate, using the relation between daily VaR and drawdowns in §13.5. Roughly, in US equities, a one-day 95% VaR budget of 1% of equity has corresponded to a typical year's worst drawdown of about 9%. It has corresponded to a one-year-in-10 drawdown of about 16%. If a 16% drawdown in a bad year is the limit, 1% is about right. If the limit is 25%, the budget is about 1.5%. Choose the drawdown first, and derive the budget from it.
 
 ## 13.4 Seeing the portfolio
 
-For most individuals, the decomposition of §10.4 is the single most useful output of a VaR system. It shows **which holdings carry the risk**, which brokerage statements do not.
+For individual accounts, the decomposition of §10.4 identifies which holdings contribute to measured risk. It shows **which holdings carry the risk**, which brokerage statements do not.
 
 - **Hot spots.** On the worked account, technology was 55% of the risk and autos and durables 21%, on 40% and 10% of the capital. A position whose share of risk is far above its share of capital is either a deliberate high-conviction bet or an accident. The decomposition requires a decision about which.
 - **False diversification.** Five funds with different names can be one bet. Component VaR shows it, because highly correlated positions each carry a large share of the total.
-- **Real diversification.** Energy was 15% of the capital and 5% of the risk, because its correlation with the rest was near zero in 2025. That is a fact about the recent past, not a law. In the scenario matrix of §10.6, energy lost 2,000–3,000 on three of the five replayed crash days.
+- **Real diversification.** Energy was 15% of the capital and 5% of the risk, because its correlation with the rest was near zero in 2025. That estimate describes the recent sample and need not persist. In the scenario matrix of §10.6, energy lost 2,000–3,000 on three of the five replayed crash days.
 - **Before a trade,** compute the incremental VaR (§5.5). Compute the account VaR with and without the proposed position, and compare the difference with the position's stand-alone VaR. Under the normal model the difference can never exceed the stand-alone figure, because VaR is then sub-additive (§5.7). The useful measure is how close the difference comes to that figure. A trade that adds nearly its whole stand-alone VaR is concentrating, because it moves with what the account already holds. One that adds much less is diversifying, and one that lowers the account VaR is a hedge. For a small trade, the ratio of the two is roughly the position's correlation with the account.
 
 ## 13.5 Calibrating expectations
@@ -1989,13 +1987,13 @@ For an individual, VaR's most underrated use is psychological. It states in adva
 
 An account run at a daily 95% VaR of 1% of equity should therefore expect a worst peak-to-trough decline of about 9% in a typical year. In one year in 10, it should expect about 16%. These figures count only drawdowns within a calendar year. Multi-year declines, such as 2000–2002, are larger. [Hypothesis] The ratio for other assets will differ with their autocorrelation and the persistence of their volatility. For trend-following or mean-reverting strategies it can differ a great deal. Treat the table as a starting point for equity-like risk, not a constant. For a random walk, the theory gives a similar order of magnitude. The expected maximum drawdown of a driftless Brownian motion over a period is about 1.25 times its standard deviation over that period. The exact factor is $\sqrt{\pi/2}$ ([Magdon-Ismail and co-authors, 2004](https://doi.org/10.1239/jap/1077134674){target="_blank"}). A year's standard deviation is $\sqrt{252} \approx 15.9$ daily ones. The expected drawdown is therefore about $1.25 \times 15.9 \approx 20$ daily standard deviations, or $20/1.645 \approx 12$ daily 95% VaRs. Positive drift lowers it.
 
-**Rules from the expectations.** Write the rules down. Examples are "a loss of up to 2.5 VaRs in a day is ordinary" and "a drawdown of nine VaRs is a normal year". Another is "eight or more 95% breaches in 60 trading days, against three expected, happens by chance about 1% of the time, so investigate". That 1% applies to one window. If the investor checks the rule every week on a rolling window, it fires on a correct model in about one year in eight. With seven as the threshold, it fires in about one year in three. The rule is therefore a prompt to look, not a verdict. The purpose is to make the response to a loss a decision taken before the loss.
+**Rules from the expectations.** Write the rules down. Examples are "a loss of up to 2.5 VaRs in a day is ordinary" and "a drawdown of nine VaRs is a normal year". Another is "eight or more 95% breaches in 60 trading days, against three expected, happens by chance about 1% of the time, so investigate". That 1% applies to one window. If the investor checks the rule every week on a rolling window, it fires on a correct model in about one year in eight. With seven as the threshold, it fires in about one year in three. The rule therefore identifies observations for further review. The purpose is to make the response to a loss a decision taken before the loss.
 
 ## 13.6 Leverage, margin and options
 
-**Leverage** scales VaR linearly. At 1.5 times leverage, the VaR as a fraction of equity is 1.5 times the unlevered figure. Leverage changes the consequence non-linearly, because a margin call forces a sale at the worst moment. The useful measure is **the market move that triggers a margin call**, not the VaR. Compute that move from the broker's rules, express it in units of daily volatility, and compare it with the replays of §7.4. If a day like 1987 or March 2020 would breach margin, the account runs a risk that VaR does not show.
+**Leverage** scales VaR linearly. At 1.5 times leverage, the VaR as a fraction of equity is 1.5 times the unlevered figure. Leverage changes the consequence non-linearly, because a margin call forces a sale at the worst moment. The useful measure is the market move that triggers a margin call, not the VaR. Compute that move from the broker's rules, express it in units of daily volatility, and compare it with the replays of §7.4. If a day like 1987 or March 2020 would breach margin, the account runs a risk that VaR does not show.
 
-**Long options** have a loss bounded by the premium, and the delta approximation overstates their risk (§6.10). Value them by full revaluation, or simply count them at premium value as a worst case.
+**Long options** have a loss bounded by the premium, and the delta approximation overstates their risk (§6.10). Value them by full revaluation, or count them at premium value as a worst case.
 
 **Short options** are where VaR is least trustworthy. A short out-of-the-money put can show a VaR of the same order as the premium it collects, and a crash loss dozens of times larger. In §6.10, 10 such contracts collect \$71 and show a delta-normal 99% VaR of \$91. They lose \$3,975 on a day when the stock falls 10% and implied volatility doubles. [Practice] **Recommendation: for any short-option position, limit the *stress loss*, not the VaR.** The stress loss is the loss under a 10% or 20% move in the underlying, with implied volatility doubled or tripled. Size the position so that the stress loss is survivable without a forced liquidation.
 
@@ -2009,12 +2007,12 @@ An account run at a daily 95% VaR of 1% of equity should therefore expect a wors
 > ### §13 Key takeaways
 >
 > 1. The common unit, risk-based sizing, decomposition, the backtest habit and stress replays transfer to an individual. The regulatory conventions do not. Use 95% at one day.
-> 2. VaR belongs at four points: sizing, the pre-trade check, monitoring and periodic review. It is a constraint and a measurement, not a signal.
+> 2. VaR belongs at four points: sizing, the pre-trade check, monitoring and periodic review. It measures risk and can define an exposure constraint. It does not forecast expected returns.
 > 3. A VaR budget, a volatility target and volatility-scaled stop sizing are one rule. VaR adds what stops lack. It does not rely on the exit working, and it accounts for correlation across positions.
 > 4. Decide in advance how to respond when volatility, not a trade, breaches the budget. A band that acts above 125% and scales back to 100% avoids churn.
 > 5. Derive the budget from a tolerable drawdown. In US equities, a 1% daily 95% VaR has gone with a typical-year drawdown of about 9% and a one-in-10-year drawdown of about 16%.
-> 6. The decomposition is the most useful single output. It finds the hot spots and false diversification that a brokerage statement does not show.
-> 7. With leverage, ask what move triggers a margin call. With short options, limit the stress loss, not the VaR.
+> 6. The decomposition identifies contributions to measured portfolio risk. It finds the hot spots and false diversification that a brokerage statement does not show.
+> 7. With leverage, ask what move triggers a margin call. For short options, supplement VaR with a limit on stress losses.
 
 ---
 
@@ -2036,7 +2034,7 @@ The table records each design decision and its reason.
 | Horizon | One day | Measured directly, not scaled. Multi-day risk comes from replays (§11.5) |
 | Volatility | EWMA, decay 0.94 | Reacts within days. Needs no estimation. The best simple method (§6.3) |
 | Tail shape | Empirical, from 500 days of volatility-standardised P&L | Filtered historical simulation. It performed best in §6.13, there with a 1,000-day window |
-| Positions | Today's dollar holdings, replayed through history | Needs no history of past positions. Tests the book actually held |
+| Positions | Today's dollar holdings, replayed through history | Needs no history of past positions. Tests the book held |
 | Decomposition | EWMA covariance, Euler components | Components sum to the total. Identifies the largest risk contributors (§5.5) |
 | Validation | Replay backtest over the last 500 days | Expected 25 breaches at 95%. Any count between about 16 and 33 is consistent with a correct model |
 | Stress | Replays of a few named days and the worst 20-day window | Covers what the VaR ignores (§7.4) |
@@ -2151,7 +2149,7 @@ Write the **standing rules** down in advance. An example set follows.
 
 Run four checks. Each takes minutes.
 
-1. **A single index fund.** Its 95% VaR should be about 1.6–1.7 times its recent daily volatility times its value. If it is not, the returns are wrong. The causes include unadjusted prices, a missing day, or a percentage where a fraction was expected.
+1. **A single index fund.** Its 95% VaR should be about 1.6–1.7 times its recent daily volatility times its value. Otherwise, the calculated returns contain a data error. The causes include unadjusted prices, a missing day, or a percentage where a fraction was expected.
 2. **Components add up.** The components should sum to $1.645\sigma_p$ exactly.
 3. **Sign conventions.** Add to the book a long position and an equal short position in the same fund. The VaR should not move, and the pair's two components should cancel. On the pair alone, the code would divide zero by zero.
 4. **The backtest is in range** at 95% on the last 500 days. If it is not, look at the dates of the breaches before changing anything. A cluster in one episode is a different problem from a steady excess.
@@ -2188,11 +2186,11 @@ Monte Carlo, extreme value theory and copulas are not on the list. For a persona
 
 The chapter rests on three central ideas.
 
-**VaR is a quantile of a forecast distribution.** Every method follows the same pipeline: exposure, distribution, revaluation and quantile. Methods differ only in their forecast of tomorrow's distribution. The difference lies in the scale model, the shape model or the revaluation.
+VaR is a quantile of a forecast distribution. Every method follows the same pipeline: exposure, distribution, revaluation and quantile. Methods differ only in their forecast of tomorrow's distribution. The difference lies in the scale model, the shape model or the revaluation.
 
-**At short horizons it is a volatility forecast times a tail constant.** The volatility moves by factors of 10. The constant moves by about 15% at 95% and 25% at 99%. Forecast volatility well from recent data, and take the tail shape from a long history of standardised returns. The method is then nearly as good as any other.
+At short horizons it is a volatility forecast times a tail constant. The volatility moves by factors of 10. The constant moves by about 15% at 95% and 25% at 99%. Forecast volatility well from recent data, and take the tail shape from a long history of standardised returns. The method is then nearly as good as any other.
 
-**It is a threshold, audited by its hits.** VaR says how often losses exceed it, never how much. Its main strength is that anyone can check the "how often". The hits should come at the stated rate and without clustering. The user must add everything beyond the threshold on purpose: ES, stress tests and plans.
+It is a threshold, audited by its hits. VaR says how often losses exceed it, never how much. Its main strength is that anyone can check the "how often". The hits should come at the stated rate and without clustering. The user must add everything beyond the threshold on purpose: ES, stress tests and plans.
 
 The diagram combines the three ideas into one framework.
 
@@ -2252,23 +2250,23 @@ Stages 0 and 1 are infrastructure. Most of the errors a VaR system ever produces
 
 ## 15.4 Advice for someone starting today
 
-1. **Read VaR as the minimum loss on a bad day**, never as the maximum possible loss.
-2. **Use 95% at one day.** It is precise and testable within a year. It describes a monthly event that the investor will actually experience.
-3. **Spend the effort on the volatility forecast.** EWMA with decay 0.94 captures most of the benefit. Filtering history by it captures the rest.
+1. Read VaR as the minimum loss on a bad day, never as the maximum possible loss.
+2. **Use 95% at one day.** It is precise and testable within a year. It describes a monthly event that the investor will experience.
+3. Spend the effort on the volatility forecast. EWMA with decay 0.94 captures most of the benefit. Filtering history by it captures the rest.
 4. **Count the breaches.** Expect 12 or 13 a year at 95%, spread out. If they cluster, the model reacts too slowly. If none occur, the model is too cautious.
 5. **Look at the decomposition every time.** It will reveal a concentration that nobody knew existed.
-6. **Replay the bad days.** A one-day VaR of about 1% of the account and a replayed 1987 of 18% are both true. Only the second shows whether the account can survive.
+6. **Replay the bad days.** A one-day VaR of about 1% of the account and a replayed 1987 of 18% are both true. Only the second assesses whether the account can meet the specified loss without exhausting its capital.
 7. **Size from the tolerable drawdown.** In a typical year, the worst drawdown has been about nine times the average daily 95% VaR. In one year in 10, it has been about 16 times.
-8. **Never scale a calm-period VaR to a longer horizon.** The scaled number is lowest at the moments when it is most wrong.
-9. **Distrust a low VaR on a high-yielding position.** A high yield with a low VaR indicates that the position sells tail risk.
+8. Never scale a calm-period VaR to a longer horizon. The scaled number is lowest at the moments when it is most wrong.
+9. Distrust a low VaR on a high-yielding position. A high yield with a low VaR indicates that the position sells tail risk.
 
 ## 15.5 What is and is not known
 
 Several things about VaR are settled. Its definition and its mathematical properties are settled. Conditional volatility models beat unconditional windows. Filtering history by volatility is the best simple method for linear books. [Fact] Researchers have replicated the empirical regularities of this chapter across markets and decades. They include the clustering of breaches in crises, the failure of square-root-of-time scaling from calm states, and the inadequacy of normal tails at 99%.
 
-Other things are not settled. Researchers still disagree on whether the coherence of expected shortfall is worth its loss of robustness. Any realistic sample leaves the tail shape beyond the 99th percentile genuinely uncertain. No method avoids this limit. Above 99%, every estimate is partly assumption. The claim that VaR-based regulation amplifies crises has strong theoretical support and suggestive but not decisive evidence. Whether de-risking when VaR rises improves an individual investor's outcomes depends on the asset and the period. The literature has not resolved how.
+Other things are not settled. Researchers still disagree on whether the coherence of expected shortfall is worth its loss of robustness. Any realistic sample leaves the tail shape beyond the 99th percentile uncertain. No method avoids this limit. Above 99%, every estimate is partly assumption. The claim that VaR-based regulation amplifies crises has strong theoretical support and suggestive but not decisive evidence. Whether de-risking when VaR rises improves an individual investor's outcomes depends on the asset and the period. The literature has not resolved how.
 
-VaR and stress analysis have separate jobs. A VaR describes ordinary days honestly and checkably, which is valuable. Scenarios and a plan must examine extraordinary events directly. No better estimate of a quantile will change that.
+VaR and stress analysis have separate jobs. A VaR forecast gives a testable loss quantile for a specified horizon and probability. Scenarios and a plan must examine extraordinary events directly. No better estimate of a quantile will change that.
 
 > ### §15 Key takeaways
 >
@@ -2286,7 +2284,7 @@ VaR and stress analysis have separate jobs. A VaR describes ordinary days honest
 
 This appendix covers every concept that the main text uses without explaining. It targets a reader who is comfortable with mathematics but does not work in finance. Such a reader meets "selling credit protection" in §11.1, "the traffic light" in §12.4 and a likelihood-ratio statistic in §12.2. This reader wants the idea rather than a citation, and prefers to get it without leaving the chapter.
 
-The entries follow **dependency** order, not alphabetical order. Later entries use earlier ones. Five parts group the entries, and the parts also follow dependency order, so the appendix builds up step by step. Each entry gives the idea in words first, then the formal definition, then why it appears here, then where to go deeper. The statistics entries are brief, because most of that material is standard. The finance and regulation entries get more room, because that material is not standard for this reader. The notation follows the main text's notation block exactly. Symbols that an entry introduces are local to it. Where a field's standard symbol conflicts with the notation block, the entry flags the conflict and does not invent new symbols.
+The entries follow dependency order. Later entries use earlier ones. Five parts group the entries, and the parts also follow dependency order, so the appendix builds up step by step. Each entry gives the idea in words first, then the formal definition, then why it appears here, then where to go deeper. The statistics entries are brief, because most of that material is standard. The finance and regulation entries get more room, because that material is not standard for this reader. The notation follows the main text's notation block exactly. Symbols that an entry introduces are local to it. Where a field's standard symbol conflicts with the notation block, the entry flags the conflict and does not invent new symbols.
 
 The chapter's *argument* does not depend on this appendix. Much of it is needed to check the argument or to implement it.
 
@@ -2358,7 +2356,7 @@ The gap $D$ between successive hits is geometric, $P(D = d) = (1-p)^{d-1}p$ for 
 **Deeper.** Feller, *An Introduction to Probability Theory and Its Applications*, vol. 1, 3rd ed. (Wiley, 1968), chapter VI.
 
 ## A.3 Sample quantiles, order statistics and interpolation {#a3}
-**The idea.** A historical VaR is a quantile of a finite list of numbers, and a finite list has no unique "5% point". Sort 500 daily losses. The 95% quantile should have 25 losses above it. Depending on the convention, the quantile is the 26th largest loss, the 25th, or a point between them. The sorted values are the order statistics. Every package's quantile function is a rule for picking one of them or interpolating between two. None of the rules is wrong. They differ by an amount that is negligible in the middle of a sample and material in its tail, where neighbouring order statistics lie far apart.
+**The idea.** A historical VaR is a quantile of a finite list of numbers, and a finite list has no unique "5% point". Sort 500 daily losses. The 95% quantile should have 25 losses above it. Depending on the convention, the quantile is the 26th largest loss, the 25th, or a point between them. The sorted values are the order statistics. Every package's quantile function is a rule for picking one of them or interpolating between two. Each rule defines a different sample quantile convention. They differ by an amount that is negligible in the middle of a sample and material in its tail, where neighbouring order statistics lie far apart.
 
 **Formally.** The empirical distribution function of losses $L_1, \dots, L_n$ is the step function $\hat F_n(\ell) = n^{-1}\sum_i \mathbf{1}\{L_i \le \ell\}$. Its generalised inverse (A.1) is an order statistic. With the sample sorted as $L_{(1)} \le \dots \le L_{(n)}$,
 
@@ -2545,7 +2543,7 @@ $$
 - \ln\sigma_t(\vartheta)\Big],
 $$
 
-Software maximises it numerically. Under regularity, $\hat\vartheta$ is approximately normal with covariance $\mathcal{I}(\vartheta)^{-1}/n$, where $\mathcal{I}$ is the Fisher information per observation. When the fit takes $g$ to be normal but the true shocks are not, the estimator is quasi-maximum likelihood. It is still consistent for the volatility parameters, with a "sandwich" covariance in place of $\mathcal{I}^{-1}$. For Bernoulli hits, the maximum-likelihood estimate of the hit probability is simply $\hat\pi = X/T$.
+Software maximises it numerically. Under regularity, $\hat\vartheta$ is approximately normal with covariance $\mathcal{I}(\vartheta)^{-1}/n$, where $\mathcal{I}$ is the Fisher information per observation. When the fit takes $g$ to be normal but the true shocks are not, the estimator is quasi-maximum likelihood. It is still consistent for the volatility parameters, with a "sandwich" covariance in place of $\mathcal{I}^{-1}$. For Bernoulli hits, the maximum-likelihood estimate of the hit probability is $\hat\pi = X/T$.
 
 **Why it appears here.** §6.4 estimates the GARCH parameters and the $t$ degrees of freedom "jointly with the recursion by maximum likelihood". It warns that the optimisation can be unstable on short samples. §6.11 fits the generalised Pareto shape and scale the same way. The $\hat\pi = X/T$ of §12.2 is the Bernoulli estimate, and every likelihood-ratio test in §12 compares two maximised likelihoods (A.15).
 
@@ -2554,7 +2552,7 @@ Software maximises it numerically. Under regularity, $\hat\vartheta$ is approxim
 ## A.14 Hypothesis tests: size, power and p-values {#a14}
 **The idea.** A test checks whether data are consistent with a claim, the null hypothesis. It measures how surprising the data would be if the claim were true. A test can err in two ways. It can reject a true claim, a Type I error. Or it can fail to reject a false claim, a Type II error. The size of a test is its Type I error rate, fixed in advance at, say, 5%. Its power is the probability of rejecting a false claim. Power depends on how false the claim is and on how much data there is. A p-value is the probability, under the null, of a result at least as extreme as the one observed. A one-sided test looks for departures in one direction only. This gives more power when only that direction matters. For VaR backtests, power is the binding constraint. With a year of data, no test can reliably tell a 1% breach rate from a 2% one.
 
-**Formally.** A test rejects $H_0$ when a statistic falls in a rejection region. Its size is $P(\text{reject} \mid H_0)$. Its power against an alternative $H_1$ is $P(\text{reject} \mid H_1)$, and the Type II error rate is one minus the power. For a backtest, $H_0$ is $X \sim \text{Binomial}(T, p)$. The one-sided rule "reject if $X \ge c$" has size $P(X \ge c \mid p)$ and power $P(X \ge c \mid p_1)$ against a true rate $p_1 > p$. The one-sided p-value of an observed count $x$ is $P(X \ge x \mid p)$. Because $X$ is discrete, only certain sizes are available. At $T = 250$ and $p = 0.01$, the rule $X \ge 6$ has size 4.1%, and the rule $X \ge 5$ has size 10.8%. A nominal 5% test is therefore really a 4.1% test. Testing repeatedly inflates the size. A rule with a 1% false-alarm rate per look, applied every week, rejects a correct model far more often than 1% of the time over a year.
+**Formally.** A test rejects $H_0$ when a statistic falls in a rejection region. Its size is $P(\text{reject} \mid H_0)$. Its power against an alternative $H_1$ is $P(\text{reject} \mid H_1)$, and the Type II error rate is one minus the power. For a backtest, $H_0$ is $X \sim \text{Binomial}(T, p)$. The one-sided rule "reject if $X \ge c$" has size $P(X \ge c \mid p)$ and power $P(X \ge c \mid p_1)$ against a true rate $p_1 > p$. The one-sided p-value of an observed count $x$ is $P(X \ge x \mid p)$. Because $X$ is discrete, only certain sizes are available. At $T = 250$ and $p = 0.01$, the rule $X \ge 6$ has size 4.1%, and the rule $X \ge 5$ has size 10.8%. A nominal 5% test is therefore a 4.1% test. Testing repeatedly inflates the size. A rule with a 1% false-alarm rate per look, applied every week, rejects a correct model far more often than 1% of the time over a year.
 
 **Why it appears here.** §12.2–§12.5 use these pieces. They use Kupiec's statistic and its p-values. They use the traffic light, whose zone probabilities in §12.4 are a size and a Type II error rate. Of correct models, 10.8% leave green. Of models with a doubled breach rate, 44% stay green. They use the power table of §12.5, which is the reason §12 recommends backtesting at 95%. §6.8 and §6.13 report which methods the coverage and independence tests reject. The rule in §13.5 of eight breaches in 60 days is a one-sided test at about 1%. Used weekly, it rejects a correct model in about one year in eight.
 
@@ -2622,7 +2620,7 @@ with a truncation lag $m$ and declining weights that keep $\hat\Omega$ non-negat
 **Part II — Returns and volatility.** Idea 2 of §1.6 says that at short horizons VaR is a volatility forecast times a constant. These five entries concern the forecast. They cover what the forecast measures, why volatility moves, the two recursions the chapter uses to track it, and the moves that no recursion predicts.
 
 ## A.18 Simple and log returns, annualisation and basis points {#a18}
-**The idea.** Two measures of return exist, and each is exact for a different job. The simple return, the fractional change in price, is what a position actually earns. It adds across positions. A portfolio's simple return is the weighted sum of its holdings' returns. The log return, the change in the logarithm of price, adds across time. A week's log return is the sum of its days' log returns. No single measure does both. VaR uses each where it is exact: simple returns to turn positions into P&L, and log returns to aggregate over days. At daily horizons the two are close. Over long horizons and in crashes they differ. Annualising a daily volatility by $\sqrt{252}$ uses the same aggregation argument, and it holds only if days are independent.
+**The idea.** Two measures of return exist, and each is exact for a different job. The simple return, the fractional change in price, is what a position earns. It adds across positions. A portfolio's simple return is the weighted sum of its holdings' returns. The log return, the change in the logarithm of price, adds across time. A week's log return is the sum of its days' log returns. No single measure does both. VaR uses each where it is exact: simple returns to turn positions into P&L, and log returns to aggregate over days. At daily horizons the two are close. Over long horizons and in crashes they differ. Annualising a daily volatility by $\sqrt{252}$ uses the same aggregation argument, and it holds only if days are independent.
 
 **Formally.** For a price $S_t$ adjusted for dividends and splits (A.51), the simple return is $r_t = S_t/S_{t-1} - 1$, and the log return is $\ln(1 + r_t) = \ln S_t - \ln S_{t-1}$. A book's one-day P&L is exactly $\sum_i x_i r_{i,t}$ in simple returns, and an $h$-day log return is exactly the sum of the daily ones. Since $\ln(1+r) = r - r^2/2 + \dots$, the two differ by about half the squared return. The difference is 0.5 basis points on a 1% day and about 2 percentage points on a 20% day. Under IID returns, variances add across days, so an annual volatility is $\sqrt{252} = 15.87$ times a daily one. A **basis point** is $10^{-4}$, a hundredth of a percentage point. The $r_t$ of the notation block denotes both kinds of return. §5.3 and §14.2 use simple returns, and §5.4 uses log returns.
 
@@ -2631,7 +2629,7 @@ with a truncation lag $m$ and declining weights that keep $\hat\Omega$ non-negat
 **Deeper.** The companion chapter [Simple and Log Returns](log_returns.html) covers this choice in full.
 
 ## A.19 Volatility clustering and conditional heteroskedasticity {#a19}
-**The idea.** Large moves tend to follow large moves, of either sign, and quiet days follow quiet days. These are the calm and violent periods of §2.5. A volatility model uses this pattern. It forecasts the size of tomorrow's move, not its direction. A series whose conditional variance changes over time in this way is conditionally heteroskedastic. The consequence for tails is the most important fact behind §2.5. Mixing calm normal days with violent normal days produces a sample with far more extreme days, and more near-zero days, than any single normal would. The result is high kurtosis, although no fat-tailed law generated any individual day. Dividing each day by its own volatility removes the mixing.
+**The idea.** Large moves tend to follow large moves, of either sign, and quiet days follow quiet days. These are the calm and violent periods of §2.5. A volatility model uses this pattern. It forecasts the dispersion of tomorrow's return without specifying its direction. A series whose conditional variance changes over time in this way is conditionally heteroskedastic. The resulting tail behaviour explains the comparison in §2.5. Mixing calm normal days with violent normal days produces a sample with far more extreme days, and more near-zero days, than any single normal would. The result is high kurtosis, although no fat-tailed law generated any individual day. Dividing each day by its own volatility removes the mixing.
 
 **Formally.** Write $r_t = \sigma_t\varepsilon_t$, with the $\varepsilon_t$ IID, mean zero and variance one, and with $\sigma_t$ known on the evening of day $t-1$. Then $r_t$ is uncorrelated over time but $r_t^2$ is not, and the conditional variance $\operatorname{Var}_{t-1}(r_t) = \sigma_t^2$ changes over time. Unconditionally, $r_t$ is a scale mixture. Because $\varepsilon_t$ is independent of $\sigma_t$, its kurtosis (A.7) is
 
@@ -2693,7 +2691,7 @@ The model is covariance-stationary when $a + b < 1$, with long-run variance $\ba
 \newpage
 ```
 
-**Part III — Tails and risk measures.** Part I treated VaR as a quantile to estimate. This part treats it as one of many ways to turn a loss distribution into a single number. It covers the shape of the far tail and how to extrapolate into it. It covers the properties such a number should have. It covers what expected shortfall gains and what it costs. These 11 entries supply the mathematics behind §5.5–§5.9, §6.5, §6.9 and §6.11.
+Part III — Tails and risk measures. Part I treated VaR as a quantile to estimate. This part treats it as one of many ways to turn a loss distribution into a single number. It covers the shape of the far tail and how to extrapolate into it. It covers the properties such a number should have. It covers what expected shortfall gains and what it costs. These 11 entries supply the mathematics behind §5.5–§5.9, §6.5, §6.9 and §6.11.
 
 ## A.23 Power-law tails and the tail index {#a23}
 **The idea.** Normal tails decay faster than exponentially. Power-law tails decay as a power of the loss. The difference is qualitative. Under a power law, the chance that a loss beyond some large level also exceeds twice that level is a fixed fraction. That fraction stays the same however large the level. Big losses do not become relatively rarer as they get bigger, as they do under a normal. One number, the tail index, measures how heavy the tail is and decides which moments exist. A heavy enough tail has no finite variance. A heavier one still has no finite mean. At that point expected shortfall is infinite, and diversifying can raise VaR.
@@ -2750,7 +2748,7 @@ For $\tilde z$ to be a valid quantile, it must increase with $z$. With $\gamma =
 **Deeper.** Cornish & Fisher, "Moments and Cumulants in the Specification of Distributions," *Revue de l'Institut International de Statistique* 5(4) (1938), 307–320. Jaschke, "The Cornish–Fisher Expansion in the Context of Delta-Gamma-Normal Approximations," *Journal of Risk* 4(4) (2002), on the expansion applied to option books and the limits of its accuracy.
 
 ## A.26 Coherent and convex risk measures {#a26}
-**The idea.** A risk measure maps a loss distribution to an amount of money. The most useful reading of that amount is as capital, the cash a holder would add to make the position acceptable. Four properties follow naturally from that reading. Artzner and co-authors called a measure with all four coherent. Three are uncontroversial. A position that always loses less is less risky. Adding cash reduces the requirement one for one. Doubling a position doubles the requirement. The fourth, sub-additivity, says that merging two positions cannot need more capital than holding them separately. So diversification never hurts. VaR fails it. A later relaxation, convexity, keeps the idea of diversification but drops proportional scaling. That lets a measure treat a very large position as more than proportionally risky, which is closer to how liquidity behaves.
+**The idea.** A risk measure maps a loss distribution to an amount of money. That amount has a capital interpretation: the cash a holder would add to make the position acceptable. Four properties follow naturally from that reading. Artzner and co-authors called a measure with all four coherent. Three are uncontroversial. A position that always loses less is less risky. Adding cash reduces the requirement one for one. Doubling a position doubles the requirement. The fourth, sub-additivity, says that merging two positions cannot need more capital than holding them separately. So diversification never hurts. VaR fails it. A later relaxation, convexity, keeps the idea of diversification but drops proportional scaling. That lets a measure treat a very large position as more than proportionally risky, which is closer to how liquidity behaves.
 
 **Formally.** For losses $L_1$ and $L_2$, a risk measure $\rho$ is coherent if it has four properties. Monotonicity means that $L_1 \le L_2$ almost surely implies $\rho(L_1) \le \rho(L_2)$. Translation invariance means that $\rho(L + m) = \rho(L) + m$ for constants $m$. Positive homogeneity means that $\rho(cL) = c\rho(L)$ for $c > 0$. Sub-additivity means that $\rho(L_1 + L_2) \le \rho(L_1) + \rho(L_2)$. Papers working with payoffs $X = -L$ write translation invariance as $\rho(X + m) = \rho(X) - m$, which is the same axiom. A measure is **convex** if $\rho(\tau L_1 + (1-\tau)L_2) \le \tau\rho(L_1) + (1-\tau)\rho(L_2)$ for $\tau \in [0,1]$. Positive homogeneity together with sub-additivity implies convexity, but the converse does not hold. Convexity of $\rho$ in the positions makes minimising risk a convex optimisation problem, with no local minimum other than the global one. VaR is monotone, translation invariant and positively homogeneous, but it is neither sub-additive (§5.7) nor convex. ES is coherent (A.28).
 
@@ -2774,7 +2772,7 @@ For $f = \sigma_p$, the partial derivatives are $(\Sigma x)_i/\sigma_p$ (A.9). V
 **Deeper.** [Tasche (2008)](https://arxiv.org/abs/0708.2542){target="_blank"}, in §4.2. [Litterman (1996)](https://jpm.pm-research.com/content/23/5/52){target="_blank"} and Garman (1996), also in §4.2, for the practitioner versions.
 
 ## A.28 Expected shortfall, and its careful definition {#a28}
-**The idea.** VaR is the threshold of the worst $p$ of outcomes, and expected shortfall is their average. For a continuous distribution the definition is unambiguous. Average the losses beyond the VaR. Now suppose the distribution has an atom at the VaR, as for a bond that defaults or not, or a small sample. "The losses beyond the VaR" can then carry less or more than a fraction $p$ of probability. A naive conditional average then covers the wrong amount of probability. The careful definition averages the quantiles beyond $\alpha$. That fixes the tail mass at exactly $p$, taking from the atom whatever share is needed. That version is coherent for every distribution. The naive one, the tail conditional expectation, is not.
+**The idea.** VaR is the threshold of the worst $p$ of outcomes, and expected shortfall is their average. For a continuous distribution the definition is unambiguous. Average the losses beyond the VaR. Now suppose the distribution has an atom at the VaR, as for a bond that defaults or not, or a small sample. "The losses beyond the VaR" can then carry less or more than a fraction $p$ of probability. An unadjusted conditional average then covers a probability mass different from the specified tail probability. The careful definition averages the quantiles beyond $\alpha$. That fixes the tail mass at exactly $p$, taking from the atom whatever share is needed. That version is coherent for every distribution. The unadjusted tail conditional expectation need not be coherent.
 
 **Formally.** Acerbi and Tasche's expected shortfall is
 
@@ -2788,7 +2786,7 @@ where the second term adds the share of the atom at $q_\alpha$ needed to make th
 
 **Why it appears here.** §1.7 introduces ES as the average loss in the worst $p$ of outcomes. §5.6 gives the integral definition and the normal closed form. It attributes to Acerbi and Tasche the definition that "remains coherent when the distribution has jumps". Here jumps mean jumps of $F_L$ in the sense of A.1. §7.1 lists ES's many names, and says that the careful definitions differ for discrete distributions.
 
-**Deeper.** [Acerbi & Tasche (2002)](https://arxiv.org/abs/cond-mat/0104295){target="_blank"}, in §4.3, which proves coherence and shows where the naive version fails. Rockafellar & Uryasev (2002), also in §4.3, for the same object reached through optimisation.
+**Deeper.** [Acerbi & Tasche (2002)](https://arxiv.org/abs/cond-mat/0104295){target="_blank"}, in §4.3, which proves coherence and shows where the unadjusted version fails. Rockafellar & Uryasev (2002), also in §4.3, for the same object reached through optimisation.
 
 ## A.29 The Rockafellar–Uryasev formula and linear programming {#a29}
 **The idea.** Expected shortfall equals the minimum, over a single number $c$, of a simple expression, and the minimising $c$ is the VaR. That has two consequences. Computationally, one optimisation yields both VaR and ES. Practically, the expression involves only an average of the positive parts of losses that are linear in the positions. Minimising a portfolio's ES therefore becomes a linear program once each scenario's shortfall has an auxiliary variable of its own. Linear programs are among the most thoroughly solved problems in numerical mathematics. Minimising VaR has no such structure, and it is a hard non-convex problem.
@@ -2814,7 +2812,7 @@ plus the constraints on $x$. At the optimum, each $\zeta_m$ equals $(-x'r^{(m)} 
 **Deeper.** [Rockafellar & Uryasev](https://sites.math.washington.edu/~rtr/papers/rtr179-CVaR1.pdf){target="_blank"} (2000, 2002), in §4.3. Boyd & Vandenberghe, *Convex Optimization* (CUP, 2004), chapter 4, for linear programs and the auxiliary-variable trick, free at [web.stanford.edu/~boyd/cvxbook](https://web.stanford.edu/~boyd/cvxbook/).
 
 ## A.30 Elicitability, the pinball loss and quantile regression {#a30}
-**The idea.** Ranking two forecasters needs a score that rewards honest reports. Its expected value is lowest when the forecaster reports the true value of the statistic being forecast. Such a score is consistent for that statistic, and a statistic that has one is elicitable. Squared error is consistent for the mean, and absolute error for the median. The pinball loss, an asymmetric absolute error, is consistent for any quantile. Expected shortfall has no consistent score of its own, but the pair (VaR, ES) does. Minimising the average pinball loss over the parameters of a model, rather than merely scoring its forecasts, is quantile regression. It fits a conditional quantile directly, with no model of the rest of the distribution.
+**The idea.** Ranking two forecasters needs a score that rewards honest reports. Its expected value is lowest when the forecaster reports the true value of the statistic being forecast. Such a score is consistent for that statistic, and a statistic that has one is elicitable. Squared error is consistent for the mean, and absolute error for the median. The pinball loss, an asymmetric absolute error, is consistent for any quantile. Expected shortfall has no consistent score of its own, but the pair (VaR, ES) does. Minimising the average pinball loss over the parameters of a model, rather than scoring its forecasts, is quantile regression. It fits a conditional quantile directly, with no model of the rest of the distribution.
 
 **Formally.** A scoring function $\psi(\hat y, y)$ is consistent for a statistic $T$ if $E_F[\psi(T(F), Y)] \le E_F[\psi(\hat y, Y)]$ for every forecast $\hat y$ and every distribution $F$ in a class. $T$ is elicitable if a strictly consistent $\psi$ exists. For the $p$-quantile of returns, the pinball loss of §5.9 is
 
@@ -2884,7 +2882,7 @@ which exceeds $\varrho$ whenever $v > 1$. Selecting the volatile days raises the
 **Part IV — Instruments and markets.** The main text applies VaR to bonds, options, credit and leveraged accounts without defining them. These nine entries define the terms, ordered so that each builds on the earlier ones. They cover two instruments, the sensitivities that describe them and the mapping that turns any book into factor exposures. They then cover the products and arrangements whose risk VaR handles worst.
 
 ## A.34 Bonds: yield, duration and modified duration {#a34}
-**The idea.** A bond is a schedule of fixed payments, coupons and then the principal. Its price is those payments discounted at market interest rates, so when rates rise its price falls. The yield is the single discount rate that reproduces the price. It compares bonds with different schedules by one number. Duration measures how sensitive the price is to the yield. It equals the average time until the payments arrive, weighted by present value. A 10-year zero-coupon bond has a duration of 10 years. It loses roughly 10% of its value when its yield rises by one percentage point. That sensitivity matters for risk, not the bond's face value. That is why a bond desk in the 1980s measured its risk in duration and could not add it to an options desk's delta.
+**The idea.** A bond is a schedule of fixed payments, coupons and then the principal. Its price is those payments discounted at market interest rates, so when rates rise its price falls. The yield is the single discount rate that reproduces the price. It compares bonds with different schedules by one number. Duration measures how sensitive the price is to the yield. It equals the average time until the payments arrive, weighted by present value. A 10-year zero-coupon bond has a duration of 10 years. It loses roughly 10% of its value when its yield rises by one percentage point. That sensitivity determines the price response to a yield change. That is why a bond desk in the 1980s measured its risk in duration and could not add it to an options desk's delta.
 
 **Formally.** For cash flows $\mathrm{CF}_k$ at times $t_k$ years and an annually compounded yield $y$, the price is $V(y) = \sum_k \mathrm{CF}_k(1+y)^{-t_k}$. Macaulay duration is $D = \sum_k t_k\,\mathrm{CF}_k(1+y)^{-t_k}/V$, and modified duration is
 
@@ -2982,7 +2980,7 @@ as a fraction of exposure, with LGD the loss given default. The Basel formula ev
 ## A.41 Liquidity: spreads, market impact and liquidation horizons {#a41}
 **The idea.** A quote contains two prices. One is the highest bid that a buyer will pay. The other is the lowest offer that a seller will accept. The gap between them is the bid-ask spread. The midpoint is the mid price, the number that most valuations and risk systems use. Turning a position into cash costs at least half the spread. A large position costs more, because selling it pushes the price down as it goes. That is market impact. Both costs rise in a crisis, when spreads widen and buyers withdraw. The liquidation horizon is how long it would take to exit a position without moving the price much. It is the natural choice of VaR horizon. A position that takes a month to sell carries a month's risk, regardless of its one-day VaR.
 
-**Formally.** With bid $b$ and ask $a$, the mid is $(a + b)/2$, and the proportional spread is $s = (a - b)/\text{mid}$. Selling at the bid costs $s/2$ of the position's mid value. Summed over positions, that is the add-on $\tfrac12\sum_i |x_i|\,s_i$ of §7.5. The most common model of impact makes the cost per share grow with the square root of the fraction of daily volume traded:
+**Formally.** With bid $b$ and ask $a$, the mid is $(a + b)/2$, and the proportional spread is $s = (a - b)/\text{mid}$. Selling at the bid costs $s/2$ of the position's mid value. Summed over positions, that is the add-on $\tfrac12\sum_i |x_i|\,s_i$ of §7.5. A widely used model of impact makes the cost per share grow with the square root of the fraction of daily volume traded:
 
 $$
 \text{cost per share} \;\approx\; \text{const} \times \sigma \times
@@ -3016,7 +3014,7 @@ That is one third for the common US combination of half the purchase borrowed, t
 \newpage
 ```
 
-**Part V — Practice, regulation and evaluation.** The last part covers how practitioners use and evaluate VaR. It defines the terms of sizing and performance in §8 and §13, the rules of §9, and the practices that make a backtest reliable. Several entries concern institutions, not mathematics, so their formal parts state rules, not theorems.
+Part V — Practice, regulation and evaluation. The last part covers how practitioners use and evaluate VaR. It defines the terms of sizing and performance in §8 and §13, the rules of §9, and the practices that make a backtest reliable. Several entries concern institutions, not mathematics, so their formal parts state rules, not theorems.
 
 ## A.43 Stops, gaps, average true range and sizing rules {#a43}
 **The idea.** Many traders control risk trade by trade. They decide in advance the price at which they will exit a losing position. They then size the position so that the loss at that price is a fixed fraction of equity. The exit is usually a stop order, an instruction to sell once the market trades at or through a given price. A stop does not guarantee that price. Once the market reaches the stop, it becomes an order to sell at the next available price. A market gaps when it opens far below the previous close or trades through the level in a halt or a rush. Then the fill can land well beyond the stop. The difference is slippage. Volatility-scaled stops set the exit at a multiple of a recent range measure, most often the average true range. That makes the rule equivalent to a volatility-based sizing rule. A rebalancing band is the analogous device for a risk budget. It acts only when a quantity drifts outside a band, and then trades back toward the target.
@@ -3044,7 +3042,7 @@ which counts an overnight gap as part of the day's range. The average true range
 **Deeper.** [Moreira & Muir (2017)](https://www.nber.org/papers/w22208){target="_blank"} and [Cederburg, O'Doherty, Wang & Yan (2020)](https://www.lehigh.edu/~xuy219/research/COWY.pdf){target="_blank"}, in §4.6. Sharpe, "The Sharpe Ratio," *Journal of Portfolio Management* 21(1) (1994), 49–58. The [Kenneth R. French data library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html), and [Trend-Following in Financial Markets](trend_following.html), section 11.2, on volatility targeting.
 
 ## A.45 Benchmarks, active return and tracking error {#a45}
-**The idea.** Investors judge an active manager against a benchmark, usually an index. The relevant risk is trailing the benchmark, not losing money. Active return is the portfolio's return minus the benchmark's, and tracking error is its volatility. Take a manager with 3% tracking error and normal active returns. The manager can expect to finish within three percentage points of the index in about two years out of three. Because tracking error is a volatility, a VaR of the active return is a multiple of it. An active manager's risk budget is therefore a tracking-error budget. The information ratio, mean active return divided by tracking error, is the active manager's Sharpe ratio.
+**The idea.** Investors judge an active manager against a benchmark, usually an index. The relevant risk is underperformance relative to the benchmark. Active return is the portfolio's return minus the benchmark's, and tracking error is its volatility. Take a manager with 3% tracking error and normal active returns. The manager can expect to finish within three percentage points of the index in about two years out of three. Because tracking error is a volatility, a VaR of the active return is a multiple of it. An active manager's risk budget is therefore a tracking-error budget. The information ratio, mean active return divided by tracking error, is the active manager's Sharpe ratio.
 
 **Formally.** With portfolio weights $w$ and benchmark weights $w_b$, the active weights are $w - w_b$. The ex-ante tracking error is $\sqrt{(w - w_b)'\Sigma(w - w_b)}$, annualised by $\sqrt{252}$ from a daily $\Sigma$. Under normality, with the mean dropped, the relative VaR of §7.3 is $z_\alpha$ times the tracking error times $V$. The information ratio is $E[r_p - r_b]/\operatorname{sd}(r_p - r_b)$ for portfolio and benchmark returns $r_p$ and $r_b$.
 
@@ -3077,7 +3075,7 @@ $$
 + \max\big(\operatorname{sVaR}_{t-1},\ m_s\,\overline{\operatorname{sVaR}}_{60}\big).
 $$
 
-$m_c$ is three plus a plus factor set by the traffic light (§12.4). The plus factor is 0 for four or fewer exceptions in 250 days, and rises to 1 for 10 or more. $m_s$ is also at least three. The backtest compares each day's VaR with that day's P&L in two forms. **Hypothetical** P&L is the change in value of the previous evening's positions held fixed, which is what the VaR forecasts. **Actual** P&L is the result actually booked, which also reflects intraday trading and new positions.
+$m_c$ is three plus a plus factor set by the traffic light (§12.4). The plus factor is 0 for four or fewer exceptions in 250 days, and rises to 1 for 10 or more. $m_s$ is also at least three. The backtest compares each day's VaR with that day's P&L in two forms. **Hypothetical** P&L is the change in value of the previous evening's positions held fixed, which is what the VaR forecasts. **Actual** P&L is the result booked, which also reflects intraday trading and new positions.
 
 **Why it appears here.** §1.7 says that regulators set capital "as a multiple of VaR". The 10-day 99% row of §2.1 is this rule's convention. §3.3 and §9.1 describe the 1996 amendment and its capital formula. §12.4 sets out the traffic light and its error rates. §3.5, §7.4 and §9.1 describe stressed VaR. §10.2 and §12.8 distinguish hypothetical from actual P&L. The economic capital of §6.11 is the internal counterpart.
 
@@ -3110,7 +3108,7 @@ Here, at the 97.5% level, $\operatorname{ES}_{10}(P)$ is the 10-day ES of the po
 **Deeper.** [CESR (2010)](https://www.esma.europa.eu/sites/default/files/library/2015/11/10_788.pdf){target="_blank"} and [Securities and Exchange Commission (2020)](https://www.sec.gov/rules/final/2020/ic-34084.pdf){target="_blank"}, in §4.1. Directive 2009/138/EC (Solvency II), article 101, for the 99.5% calibration.
 
 ## A.50 Model risk and independent model validation {#a50}
-**The idea.** Model risk is the risk of loss from decisions based on a model that is wrong or misused. A model can be wrong in its specification or in its implementation, or right but used outside the conditions its builders designed it for. VaR has all three. Reasonable methods disagree by large factors on the same book. Implementations of the same method disagree. Users apply a model calibrated on calm data to a crisis. Once a number drives limits and pay, a further form appears. People have an incentive to change the model rather than the risk. That is an instance of Goodhart's law, which says that a measure made into a target stops measuring what it measured. The institutional answer is independent validation. People with no stake in the model's output review its design, test its implementation and its outcomes, and can stop its use.
+**The idea.** Model risk is the risk of loss from decisions based on a misspecified model or a model used outside its intended scope. A model can be wrong in its specification or in its implementation, or right but used outside the conditions its builders designed it for. VaR has all three. Reasonable methods disagree by large factors on the same book. Implementations of the same method disagree. Users apply a model calibrated on calm data to a crisis. Once a number drives limits and pay, a further form appears. People have an incentive to change the model rather than the risk. That is an instance of Goodhart's law, which says that a measure made into a target stops measuring what it measured. The institutional answer is independent validation. People with no stake in the model's output review its design, test its implementation and its outcomes, and can stop its use.
 
 **Formally.** US supervisory guidance (SR 11-7) defines a model as a quantitative method that turns input data into estimates, using statistical, economic, financial or mathematical theory. It defines model risk as the potential for adverse consequences from decisions based on incorrect or misused model outputs. It asks for effective challenge, and sets out three elements of validation: evaluation of conceptual soundness, ongoing monitoring, and outcomes analysis. Backtesting is the main instance of outcomes analysis for VaR. Implementation risk, the same specification coded differently, is part of model risk. Independent reimplementation tests it, and so do invariance checks such as those of §14.5.
 

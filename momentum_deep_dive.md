@@ -1,6 +1,6 @@
 ---
 pagetitle: "Momentum in Financial Markets"
-description: "A first-principles tutorial on momentum: how it is measured, the taxonomy of signals, what implementation costs, and how to evaluate it honestly."
+description: "A first-principles tutorial on momentum: how it is measured, the taxonomy of signals, what implementation costs, and how to evaluate out-of-sample performance."
 keywords: ["momentum", "cross-sectional momentum", "time-series momentum", "trading signals", "factor investing"]
 author: "Robert Mahfoud"
 lang: en
@@ -22,13 +22,13 @@ lang: en
 \begin{chapterabstract}
 ```
 
-Prices absorb news slowly, so an asset that has risen for several months tends to rise a little further. This chapter explains why momentum exists, how to measure it, which signals capture it, and how to test it so that chance results are not mistaken for real ones.
+Momentum is positive return predictability from past returns over a specified horizon. Evidence across countries and asset classes supports intermediate-horizon continuation, although its causes and net profitability remain contested. This chapter relates that evidence to signal construction, implementation and statistical testing.
 
-Momentum has no physical cause. Good news raises an asset's value, and the price reaches that value in steps. Investors learn the news at different times, and large funds take weeks to trade. If investors as a group overshoot, the price reverses later. One mechanism explains both continuation and reversal. Part of the profit may compensate for crash risk, and the size of that part is unknown. Researchers have established the effect itself across two centuries of data, dozens of countries and every major asset class. The horizon sets the sign. Returns over days to a month tend to reverse. Returns over 2 to 12 months tend to continue. Returns over 3 to 5 years tend to reverse again. The standard stock signal therefore uses the past 12 months and skips the most recent one. The variance ratio measures whether a market trends at a given horizon. A trend follower's profit is roughly proportional to it.
+Gradual price adjustment can produce momentum because investors receive information at different times and institutions execute large orders over several days. In the chapter's model, overshooting can also produce later reversal. These mechanisms do not establish how much of the observed return compensates for risk. In equities, returns over days to a month tend to reverse, returns over 2 to 12 months tend to continue, and returns over 3 to 5 years tend to reverse again. The standard stock signal therefore uses the past 12 months while skipping the most recent month. The variance ratio summarizes net autocorrelation across horizons and relates to the profit of specified linear trend rules.
 
-Most trend indicators are the same kind of quantity. Moving averages, crossovers, MACD and regression slopes are all weighted sums of past returns. At matched look-backs they agree closely. Three choices matter more than the formula: the look-back, the benchmark (zero, peers or a factor model), and scaling by volatility. Trend following wins only 30–45% of the time. It pays off in crises. Cross-sectional momentum crashes when markets rebound after a collapse. It lost about 90% in two months in 1932 and about 70% in 2009. Scaling positions down when volatility is high is the most effective protection against this.
+Moving averages, crossovers, MACD and regression slopes are weighted sums of past returns. At matched lookbacks they often give similar signals. Their interpretation depends on the lookback, the benchmark and volatility normalization. Time-series trend following and cross-sectional momentum have different risk profiles. Trend following can benefit from sustained crisis moves but loses during reversals. Cross-sectional momentum can lose heavily when markets rebound after a decline. Historical long–short portfolios lost about 90% over two months in 1932 and about 70% in 2009. Volatility scaling can reduce this exposure, with results depending on turnover and the estimation method.
 
-The main risk in research is self-deception. The best of a thousand worthless strategies shows a Sharpe ratio near 1.2 by chance. A 10-year Sharpe ratio of 1.0 is consistent with any true value from 0.35 to 1.65. A hit rate of 51.6% is good, and 70% signals a bug, usually look-ahead. A random walk crosses its starting level only about 13 times in 250 days, so random prices look like trends. The chapter concludes that a realistic, fully costed program earns a Sharpe ratio of 0.4–0.8. A backtest above 2 indicates an error. Diversify across many markets, scale down when volatility rises, and count every configuration tested.
+Validation must account for selection, dependence and trading costs. Under the chapter's null calculation, selecting the best of a thousand strategies over ten years can produce a Sharpe ratio near 1.2 without predictive skill. A 10-year Sharpe estimate of 1.0 has substantial sampling uncertainty. A 51.6% hit rate corresponds to an information coefficient of about 0.05 under the stated normal model; hit rate alone does not measure profitability. The chapter recommends diversified markets, volatility-aware sizing, prospective validation and a record of every configuration tested. Its expected net Sharpe range of 0.4–0.8 is a practitioner assessment, not a guaranteed outcome.
 
 ```{=latex}
 \end{chapterabstract}
@@ -50,23 +50,23 @@ Different readers can start in different places.
 
 Appendix A defines every advanced concept that the main text uses briefly, starting from first principles. A.11 is the full glossary of symbols. Appendix B lists the works cited in the text beyond the reading list of §3.
 
-**Objectives.** After this chapter, you should be able to:
+**Objectives.** This chapter develops the following skills:
 
 - explain momentum as incomplete price adjustment, and derive momentum and reversal from one impulse response
 - read a variance-ratio profile, and use it to say whether and at what horizon a market trends
 - write any common momentum measure as a kernel, benchmark, normalizer and transform, and say which choices matter most
 - separate momentum from trend, drift and volatility, and specify tests that do not confuse them
 - normalize, size and combine momentum signals, and track the powers of volatility correctly
-- evaluate a momentum backtest honestly, with corrections for overlapping data, multiple testing and costs.
+- evaluate a momentum backtest with corrections for overlapping data, multiple testing and costs.
 
 **Epistemic tags.** The chapters in this collection flag claims by status:
 
 - **[Fact]** — replicated across independent datasets or implementations, with broad agreement.
 - **[Contested]** — documented, but with active disagreement about magnitude, robustness, or cause.
-- **[Hypothesis]** — a proposed mechanism, not decisively tested.
+- **[Hypothesis]** — a proposed mechanism that requires further testing.
 - **[Practice]** — practitioner convention. The evidence may be private or absent. A [Practice] claim is not a debunked claim.
 
-Tags appear only where the status changes what a reader should do. A tag governs the sentence, list item or heading it opens. A few claims carry a qualified or compound tag, such as **[Fact, single study]** or **[Fact for the mechanism, Hypothesis for the magnitude]**, where a single tag would mislead.
+Tags appear only where the status changes what a reader should do. A tag governs the sentence, list item or heading it opens. A few claims carry a qualified or compound tag, such as **[Fact, single study]** or [Fact for the mechanism, Hypothesis for the magnitude], where a single tag would mislead.
 
 **Notation.** The table lists the symbols that recur in the chapter, with the section that defines or first uses each. Symbols used in a single section are defined where they appear. [Appendix A.11](#a11-glossary-of-symbols) gives the full glossary. Bold symbols are cross-sectional vectors over $N$ assets.
 
@@ -128,22 +128,20 @@ Appendix A is a self-contained reference for every advanced concept the main tex
 
 # 1. What momentum is {#1-what-is-momentum}
 
-## 1.1 The wrong intuition, and why it matters
+## 1.1 Return predictability {#the-wrong-intuition-and-why-it-matters}
 
-The word "momentum" comes from mechanics, and the physical meaning misleads. A physical body in motion has a conserved quantity, mass times velocity, which persists unless a force acts on it. Prices have no such conserved quantity. They have no mass and no inertia. Nothing makes a price that rose yesterday keep rising today. Models built on the physical analogy assume persistence, and they fail at the first regime change.
-
-The correct starting point is informational. Momentum reduces to one condition:
+Momentum describes positive return predictability from past returns over a specified horizon. Return predictability requires the following condition:
 
 > **The conditional expectation of the next return is a function of past returns.**
 > $$\mathbb{E}[r_{t+1} \mid r_t, r_{t-1}, \ldots] \ne \mathbb{E}[r_{t+1}]$$
 
-Momentum is the claim that this function *increases* with past returns over some horizon. The claim concerns only the **joint distribution of returns at different lags**. It makes no claim about a force acting on price.
+Momentum is the claim that this function *increases* with past returns over some horizon. The claim concerns only the joint distribution of returns at different lags. Its presence and sign can change across horizons and market conditions.
 
 Two clarifications about that claim matter later. First, the claim concerns a *conditional first* moment, which is an expected return. Second, the *second*-moment structure of the process makes that conditional mean vary. The best linear forecast from one lag is $\mu + \rho_1\,(r_t - \mu)$, so the autocovariances carry the predictability. Every estimator in §4 reads autocovariances to infer a conditional mean. Keeping the two moments distinct prevents a common error. The error is testing for one moment and claiming the other.
 
 ## 1.2 The conceptual model: incomplete adjustment
 
-The model below generates almost all of momentum's observed behavior from one assumption. This chapter treats it as the right model to use throughout.
+The model below relates gradual price adjustment to return autocorrelation. It provides a framework for interpreting continuation and reversal without establishing their empirical cause.
 
 Work in logs throughout, so that returns add. Let $v_t$ be the log of the "true" value of an asset. The true value is the price that would hold if every participant instantly knew everything and could trade at scale without friction. Suppose $v$ follows a random walk with innovations $\delta_t$:
 
@@ -153,7 +151,7 @@ Under the strict Efficient Market Hypothesis, $p_t = v_t$, and returns are unpre
 
 $$p_t \;=\; c \;+\; \sum_{j \ge 0} \Psi_j \, \delta_{t-j}, \qquad \lim_{j\to\infty}\Psi_j = 1$$
 
-Here $c$ is a constant of integration, the level from which the innovations accumulate. The terminal condition $\Psi_\infty = 1$ says the price *eventually* reaches value, so no mispricing is permanent. If $\Psi_0 < 1$, the price reaches value gradually. The value process has the same form, $v_t = c + \sum_{j\ge0}\delta_{t-j}$, with the same constant. That gives an equivalent and more intuitive form for the price:
+Here $c$ is a constant of integration, the level from which the innovations accumulate. The terminal condition $\Psi_\infty = 1$ says the price eventually reaches value, so no mispricing is permanent. If $\Psi_0 < 1$, the price reaches value gradually. The value process has the same form, $v_t = c + \sum_{j\ge0}\delta_{t-j}$, with the same constant. That gives an equivalent and more intuitive form for the price:
 
 $$p_t \;=\; \underbrace{v_t}_{\text{fundamental value}} \;-\; \underbrace{\sum_{j\ge0}\left(1-\Psi_j\right)\delta_{t-j}}_{\text{news not yet impounded}}$$
 
@@ -165,17 +163,17 @@ This is an MA($\infty$) process in $\delta$, so its autocorrelations follow dire
 
 $$\rho_k \;=\; \frac{\sum_{j\ge0}\psi_j\,\psi_{j+k}}{\sum_{j\ge0}\psi_j^2}$$
 
-The *sign pattern* of $\psi$ determines the result. Pure under-reaction means the price only ever moves toward value and never past it, so $\psi_j \ge 0$ for all $j$. Every term in the numerator above is then non-negative. So $\rho_k \ge 0$ at every lag, and $\rho_k = 0$ beyond the adjustment period. The inequality is strict at every lag inside the adjustment window whenever $\psi$ has contiguous support, which is the realistic case. A $\psi$ with gaps, such as $(\tfrac12, 0, \tfrac12)$, gives $\rho_1 = 0$ with $\rho_2 = \tfrac12$. **A single serially uncorrelated shock to value, impounded gradually, produces autocorrelated returns.** Momentum is the *autocorrelation that incomplete adjustment produces*.
+The *sign pattern* of $\psi$ determines the result. Pure under-reaction means the price only ever moves toward value and never past it, so $\psi_j \ge 0$ for all $j$. Every term in the numerator above is then non-negative. So $\rho_k \ge 0$ at every lag, and $\rho_k = 0$ beyond the adjustment period. The inequality is strict at every lag inside the adjustment window whenever $\psi$ has contiguous support, which is the realistic case. A $\psi$ with gaps, such as $(\tfrac12, 0, \tfrac12)$, gives $\rho_1 = 0$ with $\rho_2 = \tfrac12$. A single serially uncorrelated shock to value, impounded gradually, produces autocorrelated returns. Momentum is the *autocorrelation that incomplete adjustment produces*.
 
-The mapping between adjustment and autocorrelation is exact. If adjustment is instantaneous ($\psi_0 = 1$, all other $\psi_j = 0$), then $\rho_k = 0$ for all $k$, and there is no momentum. Suppose instead that half the shock arrives immediately and half the next period ($\psi_0 = \psi_1 = \tfrac12$). Then $\sum_j\psi_j^2 = \tfrac12$ and $\sum_j \psi_j\psi_{j+1} = \tfrac14$, which gives $\rho_1 = 0.5$ and $\rho_k = 0$ for $k \ge 2$. **The speed of adjustment and the return autocorrelation describe the same fact.** The mapping holds in general, but the matching numbers do not. The shock share and the first-lag autocorrelation coincide here only because $\psi_0 = \psi_1$ is exactly the configuration that maximizes $\rho_1$ for an MA(1). If 70% of the shock arrives immediately and 30% the next period, then $\rho_1 = 0.21/0.58 \approx 0.36$, not $0.7$.
+The mapping between adjustment and autocorrelation is exact. If adjustment is instantaneous ($\psi_0 = 1$, all other $\psi_j = 0$), then $\rho_k = 0$ for all $k$, and there is no momentum. Suppose instead that half the shock arrives immediately and half the next period ($\psi_0 = \psi_1 = \tfrac12$). Then $\sum_j\psi_j^2 = \tfrac12$ and $\sum_j \psi_j\psi_{j+1} = \tfrac14$, which gives $\rho_1 = 0.5$ and $\rho_k = 0$ for $k \ge 2$. The speed of adjustment and the return autocorrelation describe the same fact. The mapping holds in general, but the matching numbers do not. The shock share and the first-lag autocorrelation coincide here only because $\psi_0 = \psi_1$ is exactly the configuration that maximizes $\rho_1$ for an MA(1). If 70% of the shock arrives immediately and 30% the next period, then $\rho_1 = 0.21/0.58 \approx 0.36$, not $0.7$.
 
-Two corollaries follow that most intuitions miss.
+Two corollaries describe the horizon dependence.
 
-1. **Momentum must decay, but reversal needs more than that.** One might argue that the terminal condition $\Psi_\infty = 1$ forces reversal. It does not. It only forces momentum to be *transient*. If $\psi_j \ge 0$ throughout, the price rises toward value and never passes it. Then $\rho_k \ge 0$ out to the adjustment window and zero beyond, with no reversal at any horizon. Reversal requires a separate, empirically relevant assumption: **overshoot**, $\Psi_K > 1$ for some intermediate $K$. The terminal condition then forces the price back down, which puts $\psi_j < 0$ at longer lags. Overshoot explains less than it seems to, for two reasons. First, it does not make $\rho_k$ negative lag by lag. Each $\rho_k$ is a *sum of products* $\sum_j \psi_j\psi_{j+k}$, so weights of mixed sign can still leave $\rho_k > 0$ at the very lags where the negative $\psi$'s occur. Second, overshoot is necessary but not sufficient for *net* reversal. The variance-ratio identity in the next subsection makes this exact: net reversal means $\sum_j\psi_j^2 > 1$, and mild overshoot does not reach that level. Momentum and long-horizon reversal are two features of one impulse-response function. **[Fact]** Datasets that show 3–12 month momentum in equities generally also show 3–5 year reversal ([De Bondt & Thaler, 1985](https://doi.org/10.1111/j.1540-6261.1985.tb05004.x){target="_blank"}).
+1. Momentum must decay, but reversal needs more than that. One might argue that the terminal condition $\Psi_\infty = 1$ forces reversal. It does not. It only forces momentum to be *transient*. If $\psi_j \ge 0$ throughout, the price rises toward value and never passes it. Then $\rho_k \ge 0$ out to the adjustment window and zero beyond, with no reversal at any horizon. Reversal requires a separate, empirically relevant assumption: **overshoot**, $\Psi_K > 1$ for some intermediate $K$. The terminal condition then forces the price back down, which puts $\psi_j < 0$ at longer lags. Overshoot explains less than it seems to, for two reasons. First, it does not make $\rho_k$ negative lag by lag. Each $\rho_k$ is a *sum of products* $\sum_j \psi_j\psi_{j+k}$, so weights of mixed sign can still leave $\rho_k > 0$ at the very lags where the negative $\psi$'s occur. Second, overshoot is necessary but not sufficient for *net* reversal. The variance-ratio identity in the next subsection makes this exact: net reversal means $\sum_j\psi_j^2 > 1$, and mild overshoot does not reach that level. Momentum and long-horizon reversal are two features of one impulse-response function. **[Fact]** Datasets that show 3–12 month momentum in equities generally also show 3–5 year reversal ([De Bondt & Thaler, 1985](https://doi.org/10.1111/j.1540-6261.1985.tb05004.x){target="_blank"}).
 
 2. **Momentum is horizon-specific by construction.** The sign of the autocorrelation depends on the horizon at which one samples the impulse response. So the same asset can be mean-reverting at 1 day, trending at 6 months, and mean-reverting at 4 years, with no contradiction.
 
-### The one diagnostic that unifies the chapter: the variance ratio
+### The variance ratio {#the-one-diagnostic-that-unifies-the-chapter-the-variance-ratio}
 
 Every estimator in Section 4 ultimately estimates this quantity. Define the $q$-period **variance ratio** ([Lo & MacKinlay, 1988](https://www.nber.org/papers/w2168){target="_blank"}):
 
@@ -185,14 +183,14 @@ The second equality is the usual Bartlett-weighted expansion. The impulse respon
 
 $$\mathrm{VR}(q) \;=\; \frac{\sum_{j\ge0}\left(\Psi_j - \Psi_{j-q}\right)^2}{q\,\sum_{j\ge0}\psi_j^2}, \qquad\qquad \mathrm{VR}(\infty) \;=\; \frac{1}{\sum_{j\ge0}\psi_j^2}$$
 
-The variance-ratio profile summarizes $\Psi$. The limiting case settles corollary 1 above. Under pure under-reaction, $\psi_j \ge 0$ and $\sum_j \psi_j = 1$. Together these give $\sum_j \psi_j^2 \le \left(\max_j \psi_j\right)\sum_j\psi_j \le 1$, hence $\mathrm{VR}(\infty) \ge 1$. **No amount of merely gradual adjustment can produce net reversal.** Only overshoot severe enough to push $\sum_j\psi_j^2$ above 1 can. The equality case $\sum_j\psi_j^2 = 1$ forces $\psi$ to have a single nonzero value. The whole shock arrives in one period, possibly after a lag. That case is the random walk.
+The variance-ratio profile summarizes $\Psi$. The limiting case settles corollary 1 above. Under pure under-reaction, $\psi_j \ge 0$ and $\sum_j \psi_j = 1$. Together these give $\sum_j \psi_j^2 \le \left(\max_j \psi_j\right)\sum_j\psi_j \le 1$, hence $\mathrm{VR}(\infty) \ge 1$. No amount of gradual adjustment can produce net reversal. Only overshoot severe enough to push $\sum_j\psi_j^2$ above 1 can. The equality case $\sum_j\psi_j^2 = 1$ forces $\psi$ to have a single nonzero value. The whole shock arrives in one period, possibly after a lag. That case is the random walk.
 
 Under a random walk, $\mathrm{VR}(q) = 1$ for all $q$, because variance scales linearly with time. Departures from 1 have these meanings:
 
 - $\mathrm{VR}(q) > 1$: the $q$-scale is **trending**. Prices diffuse faster than a random walk, and the net autocorrelation out to lag $q-1$ is positive.
 - $\mathrm{VR}(q) < 1$: the $q$-scale is **mean-reverting**.
 
-The function $q \mapsto \mathrm{VR}(q)$, the *variance-ratio profile*, is the single most informative descriptive statistic about momentum in a series. It shows *at what horizon* the asset trends, and that horizon directly sets the lookback. [Practice] **Recommendation: when evaluating an unfamiliar market, study its variance-ratio profile before any backtest equity curve.** The figure shows a schematic profile.
+The function $q \mapsto \mathrm{VR}(q)$, the *variance-ratio profile*, summarizes return autocorrelation across horizons. It shows *at what horizon* the asset trends, and that horizon directly sets the lookback. [Practice] Recommendation: when evaluating an unfamiliar market, study its variance-ratio profile before any backtest equity curve. The figure shows a schematic profile.
 
 ```{=latex}
 \newpage
@@ -235,13 +233,13 @@ $$\mathbb{E}[\text{trend P\&L}] \;\propto\; \underbrace{\sigma^2_{\text{long hor
 
 Both variances here are **per unit of time**: $\sigma^2_{\text{long horizon}} = \operatorname{Var}(p_t - p_{t-q})/q$ and $\sigma^2_{\text{short horizon}} = \operatorname{Var}(p_t - p_{t-1})$. Written this way, the link to the variance ratio is immediate, since $\mathrm{VR}(q) - 1 = (\sigma^2_{\text{long horizon}} - \sigma^2_{\text{short horizon}})/\sigma^2_{\text{short horizon}}$. Comparing raw, unnormalized variances at two horizons would be uninformative, because the longer one is mechanically larger.
 
-The underbrace needs care. Rearranging the identity gives $\sigma^2_{\text{long horizon}} - \sigma^2_{\text{short horizon}} = \sigma^2_{\text{short horizon}}\left(\mathrm{VR}(q) - 1\right)$. So the P&L of a *raw* trend rule tracks $\mathrm{VR}(q)-1$ only at fixed $\sigma^2_{\text{short horizon}}$. The proportionality fails across assets, and across time for one asset whose volatility changes. The normalization that every practitioner already applies removes the extra factor. The raw rule carries two powers of $\sigma_{\text{short horizon}}$. One is in the signal, which is a past return. The other is in the return that the signal multiplies. Standardizing the signal by its own volatility *and* sizing the position at $1/\sigma_{\text{short horizon}}$ divides out both powers. The result is $\mathbb{E}[\text{P\&L}] \propto \mathrm{VR}(q) - 1$ itself. So the **fully volatility-scaled** trend rule, not the raw rule, is long the variance ratio with no extra factor. That is the version of the statement to use.
+The underbrace needs care. Rearranging the identity gives $\sigma^2_{\text{long horizon}} - \sigma^2_{\text{short horizon}} = \sigma^2_{\text{short horizon}}\left(\mathrm{VR}(q) - 1\right)$. So the P&L of a *raw* trend rule tracks $\mathrm{VR}(q)-1$ only at fixed $\sigma^2_{\text{short horizon}}$. The proportionality fails across assets, and across time for one asset whose volatility changes. The normalization that every practitioner already applies removes the extra factor. The raw rule carries two powers of $\sigma_{\text{short horizon}}$. One is in the signal, which is a past return. The other is in the return that the signal multiplies. Standardizing the signal by its own volatility and sizing the position at $1/\sigma_{\text{short horizon}}$ divides out both powers. The result is $\mathbb{E}[\text{P\&L}] \propto \mathrm{VR}(q) - 1$ itself. So the **fully volatility-scaled** trend rule, not the raw rule, is long the variance ratio with no extra factor. That is the version of the statement to use.
 
-**A trend follower is structurally long the variance ratio.** This sentence explains three facts. It explains the convexity of CTA returns. It explains why trend does well in dispersive crises and badly in choppy ranges. It also explains why "trend following is a long straddle" ([Fung & Hsieh, 2001](https://doi.org/10.1093/rfs/14.2.313){target="_blank"}) is more than an analogy.
+A trend follower is structurally long the variance ratio. This sentence explains three facts. It explains the convexity of CTA returns. It explains why trend does well in dispersive crises and badly in choppy ranges. It also explains why "trend following is a long straddle" ([Fung & Hsieh, 2001](https://doi.org/10.1093/rfs/14.2.313){target="_blank"}) is more than an analogy.
 
 ## 1.3 Why momentum exists despite the Efficient Market Hypothesis
 
-A first clarification resolves much of the confusion in this debate. [Fama (1970)](https://doi.org/10.2307/2325486){target="_blank"} states the EMH as the claim that prices reflect information *given a model of equilibrium expected returns*. He does not state it as the claim that returns are unpredictable. Any test of efficiency is therefore a **joint test** of (a) efficiency and (b) the assumed asset-pricing model. If momentum earns positive average returns, either markets are inefficient or the model of risk is wrong. Return data alone cannot tell which. This is the **joint hypothesis problem**. It explains why the momentum debate has run for 30 years without resolution.
+A first clarification resolves much of the confusion in this debate. [Fama (1970)](https://doi.org/10.2307/2325486){target="_blank"} states the EMH as the claim that prices reflect information *given a model of equilibrium expected returns*. He does not state it as the claim that returns are unpredictable. Any test of efficiency is therefore a **joint test** of (a) efficiency and (b) the assumed asset-pricing model. If momentum earns returns beyond those predicted by the risk model, the joint hypothesis of efficiency and that model fails. Return data alone cannot tell which. This is the **joint hypothesis problem**. It explains why the momentum debate has run for 30 years without resolution.
 
 A second clarification concerns the version of the EMH that says no one earns excess returns without bearing risk or cost. That version says competition should eliminate risk-adjusted excess returns net of costs. It never claimed that they vanish *instantly* or *completely*. The claim concerns limits. [Grossman & Stiglitz (1980)](https://www.aeaweb.org/aer/top20/70.3.393-408.pdf){target="_blank"} made this precise. If prices were fully revealing, no one would pay to gather information. So in equilibrium, prices must be *slightly* inefficient, by exactly enough to compensate information gathering. Momentum is one form of that inefficiency.
 
@@ -263,7 +261,7 @@ Three canonical models, all published in 1998–1999, produce momentum and rever
 
 The standard critique of behavioral explanations is fair. They are flexible enough to explain almost any pattern after the fact, and the profession has not agreed on which bias dominates.
 
-### (C) Order flow and market microstructure — **[Fact for the mechanism, Hypothesis for the magnitude]**
+### (C) Order flow and market microstructure — [Fact for the mechanism, Hypothesis for the magnitude]
 
 This explanation appeals most to engineers, because it needs no psychology at all, only the mechanics of execution.
 
@@ -272,7 +270,7 @@ Institutions cannot execute a large position instantaneously without paying ruin
 1. **Order flow has long memory.** The sign sequence of market orders is positively autocorrelated. Its autocorrelation function decays slowly, as a power law, out to thousands of trades ([Lillo & Farmer, 2004](https://doi.org/10.2202/1558-3708.1226){target="_blank"}; [Bouchaud, Gefen, Potters & Wyart, 2004](https://doi.org/10.2139/ssrn.507322){target="_blank"}). This is direct evidence of order splitting.
 2. **The square-root law of impact.** Consider a metaorder of size $Q$ in a market with daily volume $V$ and volatility $\sigma$. Its expected price impact is approximately
    $$\Delta p \;\approx\; Y \sigma \sqrt{Q/V}, \qquad Y = O(1)$$
-   The units are easy to get wrong. $Q$ and $V$ use the *same* units, both in shares or both in currency, so $Q/V$ is the dimensionless participation fraction. $\sigma$ is the *daily* return volatility. So $\Delta p$ is a **relative** price move, not a currency amount. Empirically, $Y \approx 0.5$–$1$. This concave, roughly universal relation holds across markets, asset classes and decades. Bouchaud, Bonart, Donier & Gould (2018) give the synthesis. The relation reappears in §6.8 as the binding constraint on capacity.
+   The units are easy to get wrong. $Q$ and $V$ use the same units, both in shares or both in currency, so $Q/V$ is the dimensionless participation fraction. $\sigma$ is the *daily* return volatility. So $\Delta p$ is a **relative** price move, not a currency amount. Empirically, $Y \approx 0.5$–$1$. This concave, roughly universal relation holds across markets, asset classes and decades. Bouchaud, Bonart, Donier & Gould (2018) give the synthesis. The relation reappears in §6.8 as the binding constraint on capacity.
 
 Together, these facts produce momentum. A persistent, one-directional flow that takes weeks to complete pushes the price persistently in one direction. Anyone who detects that flow earns momentum returns. Part of the impact also **decays** after the metaorder finishes. This again produces momentum followed by partial reversal.
 
@@ -280,15 +278,15 @@ A second microstructure channel is *mechanical flow*. Index inclusion, the rebal
 
 ### (D) Risk-based / rational explanations — **[Contested, and improving]**
 
-If momentum portfolios are riskier in a way that standard models miss, momentum is not a puzzle. Early versions of this argument were weak. Momentum's CAPM beta is near zero, and momentum survives the Fama–French three-factor adjustment. That is why Carhart (1997) added momentum as a fourth factor rather than explaining it with existing factors. The modern versions are much stronger:
+If momentum portfolios are riskier in a way that standard models miss, momentum is not a puzzle. Early versions of this argument were weak. Momentum's CAPM beta is near zero, and momentum has a positive residual return after the Fama–French three-factor adjustment. That is why Carhart (1997) added momentum as a fourth factor rather than explaining it with existing factors. The modern versions are much stronger:
 
 - **Conditional betas.** [Kelly, Moskowitz & Pruitt](https://doi.org/10.1016/j.jfineco.2020.06.024){target="_blank"} (2021, *JFE* 140) use instrumented principal components. They show that past-return characteristics predict future *realized betas*, and that time-varying conditional risk exposures explain a sizable fraction of momentum and long-term reversal returns. This is currently the most serious rational challenge.
 - **Momentum's dynamic beta.** [Daniel & Moskowitz (2016)](https://doi.org/10.3386/w20439){target="_blank"} and [Geczy & Samonov (2016)](https://doi.org/10.2469/faj.v72.n5.1){target="_blank"} document that the momentum portfolio's market beta varies systematically with the market state. It turns sharply negative after bear markets. The momentum premium therefore partly compensates for a *conditional* crash exposure, not an unconditional one.
 - **Real options / growth-rate risk.** [Berk, Green & Naik (1999)](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/0022-1082.00161){target="_blank"} and [Johnson (2002)](https://doi.org/10.2139/ssrn.250760){target="_blank"} show that firms whose expected growth rate has risen mechanically have both higher past returns and higher risk. That combination generates momentum in equilibrium.
 
-### The honest summary
+### Evidence and interpretation {#the-honest-summary}
 
-**[Fact]** Momentum returns exist out of sample, across asset classes, countries and two centuries. **[Contested]** Researchers have not settled why they exist. [Practice] **Recommendation: treat the microstructure and flow explanation as the primary mechanism, because it is directly observable.** Treat slow diffusion and the disposition effect as strong secondary channels. Treat the risk-based explanations as a warning that some apparent "alpha" is a conditional beta that has not been measured. The unmeasured conditional beta is the reason momentum crashes.
+**[Fact]** Momentum returns exist out of sample, across asset classes, countries and two centuries. **[Contested]** Researchers have not settled why they exist. [Practice] Recommendation: treat the microstructure and flow explanation as the primary mechanism, because it is directly observable. Treat slow diffusion and the disposition effect as strong secondary channels. Treat the risk-based explanations as a warning that some apparent "alpha" is a conditional beta that has not been measured. The unmeasured conditional beta is the reason momentum crashes.
 
 ## 1.4 Momentum is not: trend, drift, volatility, mean reversion, acceleration, or regime
 
@@ -302,15 +300,15 @@ Writers conflate these concepts constantly, including in published work. The tab
 |---|---|---|---|
 | **Momentum** | $\mathbb{E}[r_{t+1}\mid r_{t-L:t}]$ increasing in past returns; for a linear forecast this is $\rho_k > 0$ | *Conditional first moment*, driven by second-moment (autocovariance) structure | — |
 | **Trend** | A low-frequency component $\tau_t$ in a decomposition $p_t = \tau_t + c_t + \varepsilon_t$ | A property of the *price path*, an unobserved state | Trend-followers profit from both, and the P&L does not distinguish them |
-| **Drift** | $\mu = \mathbb{E}[r_t]$, unconditional | A constant, not a prediction | A positive $\mu$ makes naive momentum tests look significant |
+| **Drift** | $\mu = \mathbb{E}[r_t]$, unconditional | A constant, not a prediction | A positive $\mu$ makes unadjusted momentum tests look significant |
 | **Volatility** | $\sigma_t^2 = \operatorname{Var}(r_t \mid \mathcal{F}_{t-1})$ | *Conditional second moment* | Both are persistent, and volatility clustering is far stronger than return autocorrelation |
 | **Mean reversion** | $\rho_k < 0$ at the relevant $k$ | Same object, opposite sign | Literally the same statistic at a different horizon |
 | **Acceleration** | $\partial^2 p/\partial t^2$; change in momentum | Second derivative of the level | "Momentum of momentum"; very low signal-to-noise |
 | **Regime** | Latent state $S_t \in \{1..K\}$ modulating parameters | A *parameter* of the above, not a quantity | Regimes make momentum appear and disappear |
 
-Three of these distinctions deserve more space, because confusing them causes real losses.
+Three distinctions affect signal interpretation and position sizing.
 
-### Trend vs. momentum: the sharpest distinction in this document
+### Trend and momentum {#trend-vs.-momentum-the-sharpest-distinction-in-this-document}
 
 Consider a price process that is a deterministic upward line plus iid noise:
 
@@ -318,22 +316,22 @@ $$p_t = \mu t + \varepsilon_t, \qquad \varepsilon_t \sim \text{iid}(0,\sigma^2_\
 
 This series has a **perfect trend** and **negative** return autocorrelation. The return is $r_t = \mu + \varepsilon_t - \varepsilon_{t-1}$, an MA(1) with a unit negative coefficient. Its autocorrelation is $\rho_1 = -\sigma^2_\varepsilon / 2\sigma^2_\varepsilon = -1/2$, with $\rho_k = 0$ beyond. So the series has a trend and *anti*-momentum: an up move predicts a down move. Conversely, a process $r_t = \phi r_{t-1} + u_t$ with $\phi > 0$ and zero mean has momentum but no trend in the level sense. Its level has no systematic direction.
 
-**Trend concerns the level, and momentum concerns the returns.** A trend-following *rule*, such as "long when $P_t > \mathrm{MA}_L(P)_t$", does not distinguish them. It profits from drift, trend *and* return autocorrelation alike. That is fine for making money and bad for research. A profitable trend backtest does not show which of the three is present, and the three have completely different stability properties. Drift is stable and carries little information. Return autocorrelation is fragile and carries a lot.
+Trend concerns the level, and momentum concerns the returns. A trend-following *rule*, such as "long when $P_t > \mathrm{MA}_L(P)_t$", does not distinguish them. It profits from drift, trend and return autocorrelation alike. That is fine for making money and bad for research. A profitable trend backtest does not show which of the three is present, and the three have completely different stability properties. Drift is stable and carries little information. Return autocorrelation is fragile and carries a lot.
 
-This distinction has a precise consequence in Section 7. **[Contested]** [Huang, Li, Wang & Zhou](https://doi.org/10.2139/ssrn.3165284){target="_blank"} (2020, *JFE* 135) argue that the unconditional mean confounds the canonical time-series momentum test. The test regresses $r_{t+1}$ on $\operatorname{sign}(r_{t-12:t})$. But $\mathbb{E}[r_{t+1}\cdot\operatorname{sign}(r_{t-12:t})]$ is positive whenever $\mu > 0$, even with *zero* predictability. After controlling for the unconditional mean, they find little evidence of an absolute time-series momentum effect in their sample. [Moskowitz, Ooi & Pedersen (2012)](https://doi.org/10.2139/ssrn.2089463){target="_blank"} and later replications dispute the strength of this critique. **The disagreement is active and important. It determines how researchers must specify any new test.**
+This distinction has a precise consequence in Section 7. **[Contested]** [Huang, Li, Wang & Zhou](https://doi.org/10.2139/ssrn.3165284){target="_blank"} (2020, *JFE* 135) argue that the unconditional mean confounds the canonical time-series momentum test. The test regresses $r_{t+1}$ on $\operatorname{sign}(r_{t-12:t})$. But $\mathbb{E}[r_{t+1}\cdot\operatorname{sign}(r_{t-12:t})]$ is positive whenever $\mu > 0$, even with *zero* predictability. After controlling for the unconditional mean, they find little evidence of an absolute time-series momentum effect in their sample. [Moskowitz, Ooi & Pedersen (2012)](https://doi.org/10.2139/ssrn.2089463){target="_blank"} and later replications dispute the strength of this critique. The disagreement is active and important. It determines how researchers must specify any new test.
 
 ### Volatility vs. momentum
 
 Decompose $r_t = \mu_t + \sigma_t \epsilon_t$, with $\epsilon_t$ standardized. Momentum is a claim about $\mu_t$. Volatility clustering is a claim about $\sigma_t$. Empirically, **[Fact]** the persistence in $\sigma_t$ is an order of magnitude stronger and more reliable than the persistence in $\mu_t$. Daily $\lvert r_t\rvert$ has an autocorrelation of 0.2–0.4 at lag 1, decaying slowly, while daily $r_t$ has an autocorrelation near zero. Two consequences follow:
 
 1. Volatility is the *easy* prediction problem. Every momentum measure that divides by an estimate of $\sigma$ uses the easy problem to improve the hard one.
-2. A raw return signal mixes direction with volatility. A large past return may indicate direction, which is momentum, or merely high volatility. Normalizing separates the two. This is the single highest-value transformation in Section 4.
+2. A raw return signal mixes direction with volatility. A large past return may indicate direction, which is momentum, or high volatility. Normalizing separates the two. Section 4 compares the resulting normalization methods.
 
-### Regime as a parameter, not a phenomenon
+### Regime-dependent parameters {#regime-as-a-parameter-not-a-phenomenon}
 
-"Momentum works in trending regimes" is nearly a tautology. The useful version says that the *parameters* are state-dependent: the sign and size of $\rho_k$, the optimal lookback, and the level of volatility. [Cooper, Gutierrez & Hameed (2004)](https://doi.org/10.2139/ssrn.299927){target="_blank"} show **[Fact]** that momentum profits in US equities are concentrated after positive market states, and are near zero or negative after negative ones. [Daniel & Moskowitz (2016)](https://doi.org/10.3386/w20439){target="_blank"} refine this: momentum crashes occur in panic states, with high volatility and a rebounding market.
+"Momentum works in trending regimes" is nearly a tautology. The useful version says that the *parameters* are state-dependent: the sign and size of $\rho_k$, the optimal lookback, and the level of volatility. **[Fact]** [Cooper, Gutierrez & Hameed (2004)](https://doi.org/10.2139/ssrn.299927){target="_blank"} show that momentum profits in US equities are concentrated after positive market states, and are near zero or negative after negative ones. [Daniel & Moskowitz (2016)](https://doi.org/10.3386/w20439){target="_blank"} refine this: momentum crashes occur in panic states, with high volatility and a rebounding market.
 
-In practice, regime conditioning is not optional. It separates a strategy with a −70% drawdown from one without.
+Regime conditioning can reduce drawdowns, but its benefit depends on identifying the state using information available before the trade.
 
 ## 1.5 Momentum across time scales
 
@@ -354,9 +352,9 @@ Momentum takes different forms at different horizons. Each horizon has its own s
 
 Two refinements matter.
 
-**Intermediate-horizon momentum, or "echo". [Contested]** [Novy-Marx](https://doi.org/10.1016/j.jfineco.2011.05.003){target="_blank"} (2012, *JFE* 103) shows that in US equities, returns from $t-12$ to $t-7$ predict future returns *better* than returns from $t-6$ to $t-2$. On this evidence, momentum is an "echo" and does not decay smoothly. The finding fits poorly with any simple under-reaction explanation, and it is not uniformly robust across markets and later samples. Treat it as a real feature of US equity data. Its generality is unsettled.
+Intermediate-horizon momentum, or "echo". [Contested] [Novy-Marx](https://doi.org/10.1016/j.jfineco.2011.05.003){target="_blank"} (2012, *JFE* 103) shows that in US equities, returns from $t-12$ to $t-7$ predict future returns *better* than returns from $t-6$ to $t-2$. In this sample, predictive strength peaks at intermediate lags rather than declining smoothly. The finding fits poorly with any simple under-reaction explanation, and it is not uniformly robust across markets and later samples. Treat it as a real feature of US equity data. Its generality is unsettled.
 
-**The time scale depends on the asset class. [Fact]** Futures trend following works well at lookbacks of 1–12 months ([Moskowitz, Ooi & Pedersen, 2012](https://doi.org/10.2139/ssrn.2089463){target="_blank"}; [Hurst, Ooi & Pedersen, 2017](https://doi.org/10.2139/ssrn.2993026){target="_blank"}). Currency momentum is weaker and more prone to crashes ([Menkhoff, Sarno, Schmeling & Schrimpf, 2012](https://doi.org/10.2139/ssrn.1773543){target="_blank"}). Commodity momentum interacts strongly with the term structure and carry ([Erb & Harvey, 2006](https://doi.org/10.3386/w11222){target="_blank"}). Do not port an equity lookback to a futures book without re-deriving it.
+The time scale depends on the asset class. [Fact] Futures trend following works well at lookbacks of 1–12 months ([Moskowitz, Ooi & Pedersen, 2012](https://doi.org/10.2139/ssrn.2089463){target="_blank"}; [Hurst, Ooi & Pedersen, 2017](https://doi.org/10.2139/ssrn.2993026){target="_blank"}). Currency momentum is weaker and more prone to crashes ([Menkhoff, Sarno, Schmeling & Schrimpf, 2012](https://doi.org/10.2139/ssrn.1773543){target="_blank"}). Commodity momentum interacts strongly with the term structure and carry ([Erb & Harvey, 2006](https://doi.org/10.3386/w11222){target="_blank"}). Do not port an equity lookback to a futures book without re-deriving it.
 
 ## 1.6 The life cycle of a trend
 
@@ -397,7 +395,7 @@ This section carries the label **[Practice / Hypothesis]** on purpose. The four-
 
 None of these is a robust standalone signal in the published evidence. Treat exhaustion detection as risk *reduction*, not as a reversal trade.
 
-**Reversal.** Momentum's losses are not symmetric with its gains. **[Fact]** [Daniel & Moskowitz (2016)](https://doi.org/10.3386/w20439){target="_blank"} document "momentum crashes". In panic states, following market declines and with high volatility, the momentum portfolio's conditional beta turns sharply negative. The "loser" leg concentrates in high-beta distressed names. When the market rebounds, the prices of the short leg rise sharply. The canonical episodes are July–August 1932, when the momentum strategy lost roughly 90% in two months, and March–May 2009, when US equity momentum lost roughly 70% or more. The payoff structure resembles being **short a call option on the market, conditional on being in a panic state**.
+**Reversal.** Momentum's losses are not symmetric with its gains. **[Fact]** [Daniel & Moskowitz (2016)](https://doi.org/10.3386/w20439){target="_blank"} document "momentum crashes". In panic states, following market declines and with high volatility, the momentum portfolio's conditional beta turns sharply negative. The "loser" leg concentrates in high-beta distressed names. When the market rebounds, the prices of the short leg rise sharply. The canonical episodes are July–August 1932, when the momentum strategy lost roughly 90% in two months, and March–May 2009, when US equity momentum lost roughly 70% or more. The payoff structure resembles being short a call option on the market, conditional on being in a panic state.
 
 This is why the modern treatment of momentum cannot separate it from risk management. Risk management is part of the strategy, and it changes the strategy's fundamental character.
 
@@ -456,7 +454,7 @@ timeline
 
 **What changed.** They established the discipline of an *asymmetric* payoff, in which rare, large gains pay for small, frequent losses. That asymmetry later became the defining statistical property of trend following. It is the practitioners' discovery of positive skew, 40 years before anyone measured it.
 
-**Limitations.** The evidence is anecdotal and survivorship-biased. Livermore's own record ended in catastrophe, and the book is a novelization.
+**Limitations.** The evidence is anecdotal and survivorship-biased. Livermore’s later record included bankruptcy, and the book is a novelization.
 
 **Lasting influence.** The cultural influence is enormous. The rules for cutting losses and pyramiding are essentially a discrete approximation to volatility-scaled position sizing.
 
@@ -466,7 +464,7 @@ timeline
 
 **What changed.** It made technical analysis *teachable*, and so scalable to a profession.
 
-**Limitations.** It has no statistical validation. The pattern definitions are a clear case of fitting patterns after the fact, with enormous researcher degrees of freedom. Most of the specific patterns have never survived rigorous testing.
+**Limitations.** It has no statistical validation. The pattern definitions are a clear case of fitting patterns after the fact, with enormous researcher degrees of freedom. Rigorous tests have not established profitability for most of these patterns.
 
 **Lasting influence.** The influence is mixed. Researchers have largely discredited the *pattern catalogue* as a source of edge. Some of the *concepts* have partial modern support: support and resistance as reference-price effects, consolidation followed by breakout, and volume confirmation. These connect to the disposition effect and to the liquidity structure of the order book. [Lo, Mamaysky & Wang](https://www.nber.org/papers/w7613){target="_blank"} (2000, *JF*) later gave the pattern-recognition program its only serious statistical treatment (see §2.4).
 
@@ -496,7 +494,7 @@ timeline
 
 **Contribution.** Fama introduced the weak, semi-strong and strong taxonomy. More importantly, he stated the **joint hypothesis** problem.
 
-**Lasting influence.** The paper still defines the terms of the argument. Any claim that "momentum is an anomaly" really says that "momentum is unexplained by the models tried so far."
+**Lasting influence.** The paper still defines the terms of the argument. Any claim that "momentum is an anomaly" means that "momentum is unexplained by the models tried so far."
 
 ## 2.3 Era III — Trend following becomes an industry (1950–1990)
 
@@ -530,7 +528,7 @@ This strand developed almost entirely outside the academy, in commodity futures.
 
 **Limitations.** Wilder and Appel chose all parameters by inspection, with no validation. The smoothing constants, such as Wilder's 14 periods and MACD's 12/26/9, are arbitrary, and two generations of retail traders have overfit them. Wilder's own theoretical justifications are ad hoc.
 
-**Lasting influence.** Academics underrate these tools, and retail traders overrate them. Without the folklore around them, several are respectable statistics. ADX is a normalized measure of directional consistency. ATR is a range-based volatility estimator, and range estimators are genuinely more efficient than close-to-close ones (Parkinson, 1980; [Garman & Klass, 1980](https://doi.org/10.1086/296072){target="_blank"}; [Yang & Zhang, 2000](https://doi.org/10.1086/209650){target="_blank"}). MACD is a band-pass filter. See §4.
+**Lasting influence.** Academics underrate these tools, and retail traders overrate them. Without the folklore around them, several are respectable statistics. ADX is a normalized measure of directional consistency. ATR is a range-based volatility estimator, and range estimators can be more efficient than close-to-close ones (Parkinson, 1980; [Garman & Klass, 1980](https://doi.org/10.1086/296072){target="_blank"}; [Yang & Zhang, 2000](https://doi.org/10.1086/209650){target="_blank"}). MACD is a band-pass filter. See §4.
 
 ### Fung & Hsieh (2001), "The Risk in Hedge Fund Strategies: Theory and Evidence from Trend Followers"
 
@@ -556,13 +554,13 @@ This strand developed almost entirely outside the academy, in commodity futures.
 
 > *"Returns to Buying Winners and Selling Losers: Implications for Stock Market Efficiency," Journal of Finance 48(1), 65–91.*
 
-**Contribution.** Jegadeesh and Titman sorted US stocks on past 3–12 month returns. Buying the top decile and shorting the bottom decile earned roughly 1% per month over 1965–1989. Market risk, size and the systematic risk exposures known at the time did *not* explain the effect. They also documented that the profits partly reverse over the following two years.
+**Contribution.** Jegadeesh and Titman sorted US stocks on past 3–12 month returns. Buying the top decile and shorting the bottom decile earned roughly 1% per month over 1965–1989. Market risk, size and the systematic risk exposures known at the time did not explain the effect. They also documented that the profits partly reverse over the following two years.
 
 **What changed.** This paper changed the field. Momentum quickly went from "chartist superstition" to "the most robust anomaly in asset pricing". The paper legitimized past-price predictors as an object of research.
 
 **Limitations.** It covers a single market and a single sample, with no transaction costs. As the authors carefully noted, the strategy's short leg concentrates in small, illiquid names, where costs are largest.
 
-**Lasting influence.** It defines the standard construction still in use. Rank on cumulative return from $t{-}12$ to $t{-}2$, skipping the most recent month to avoid short-term reversal and bid-ask bounce. Hold for 1–6 months, use decile or tercile sorts, and rebalance monthly. [Jegadeesh & Titman (2001)](https://doi.org/10.3386/w7159){target="_blank"} confirmed that the effect persisted out of sample in the 1990s. [Practice] **Recommendation: if reading only one paper, read this one.**
+**Lasting influence.** It defines the standard construction still in use. Rank on cumulative return from $t{-}12$ to $t{-}2$, skipping the most recent month to avoid short-term reversal and bid-ask bounce. Hold for 1–6 months, use decile or tercile sorts, and rebalance monthly. [Jegadeesh & Titman (2001)](https://doi.org/10.3386/w7159){target="_blank"} confirmed that the effect persisted out of sample in the 1990s. [Practice] Recommendation: if reading only one paper, read this one.
 
 ### Carhart (1997), "On Persistence in Mutual Fund Performance"
 
@@ -594,9 +592,9 @@ This strand developed almost entirely outside the academy, in commodity futures.
 
 ### The data-snooping counter-attack: Brock, Lakonishok & LeBaron (1992) → Sullivan, Timmermann & White (1999)
 
-**Contribution.** Brock, Lakonishok and LeBaron tested 26 classic moving-average and trading-range-breakout rules on the Dow from 1897–1986, and found significant predictive power. Sullivan, Timmermann and White re-examined the *same* rules with [White's (2000)](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/1468-0262.00152){target="_blank"} Reality Check. The Reality Check corrects for selection, because those 26 rules survived decades of collective search. The test evaluated a universe of about 8,000 rules. The best rules were still significant in the original sample, but the effect had largely disappeared in data after 1986.
+**Contribution.** Brock, Lakonishok and LeBaron tested 26 classic moving-average and trading-range-breakout rules on the Dow from 1897–1986, and found significant predictive power. Sullivan, Timmermann and White re-examined the same rules with [White's (2000)](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/1468-0262.00152){target="_blank"} Reality Check. The Reality Check corrects for selection, because researchers selected those 26 rules over decades of collective search. The test evaluated a universe of about 8,000 rules. The best rules were still significant in the original sample, but the effect had largely disappeared in data after 1986.
 
-**What changed.** This exchange teaches the most important methodological lesson in the field. **The universe of rules searched, not the rule reported, determines significance.** All of §7.6 builds on it.
+**What changed.** This exchange shows why inference must account for rule selection. The universe of rules searched, not the rule reported, determines significance. All of §7.6 builds on it.
 
 **Lasting influence.** The influence is decisive. Treat a momentum backtest presented today without a multiple-testing adjustment as uninformative.
 
@@ -604,7 +602,7 @@ This strand developed almost entirely outside the academy, in commodity futures.
 
 **Contribution.** The authors used nonparametric kernel regression to define chart patterns, such as head-and-shoulders, by algorithm. They then tested whether the conditional return distribution differs from the unconditional one. For several patterns it does, with statistical significance.
 
-**What changed.** The paper gave the *only* rigorous treatment of the Edwards–Magee program, and its conclusion was mixed. The patterns carry incremental information, but not obviously enough to be profitable after costs.
+**What changed.** The paper gave the only rigorous treatment of the Edwards–Magee program, and its conclusion was mixed. The patterns carry incremental information, but not obviously enough to be profitable after costs.
 
 **Lasting influence.** It serves as a methodological template for testing shape-based signals. In practice, it showed that the question is legitimate without endorsing a particular answer.
 
@@ -638,11 +636,11 @@ This strand developed almost entirely outside the academy, in commodity futures.
 
 ### Barroso & Santa-Clara (2015); Daniel & Moskowitz (2016) — momentum crashes
 
-**Contribution.** Both papers address momentum's catastrophic tail. Daniel and Moskowitz characterize the option-like conditional beta (see §1.6) and propose a dynamically hedged and scaled momentum. Barroso and Santa-Clara scale momentum exposure by the *inverse of its own recent realized volatility*. This "risk-managed momentum" nearly doubles the Sharpe ratio and greatly reduces the crash.
+**Contribution.** Both papers address momentum’s extreme losses. Daniel and Moskowitz characterize the option-like conditional beta (see §1.6) and propose a dynamically hedged and scaled momentum. Barroso and Santa-Clara scale momentum exposure by the *inverse of its own recent realized volatility*. This "risk-managed momentum" nearly doubles the Sharpe ratio and greatly reduces the crash.
 
-**What changed.** Volatility scaling of the *strategy*, not just of the assets, became standard. This is arguably the most valuable practical result of the last 15 years, and it generalizes. [Moreira & Muir](https://doi.org/10.3386/w22208){target="_blank"} (2017, *JF*) show that volatility management improves the Sharpe ratio of many factors.
+**What changed.** Volatility scaling of the *strategy*, not just of the assets, became standard. Volatility scaling also applies to other strategies. [Moreira & Muir](https://doi.org/10.3386/w22208){target="_blank"} (2017, *JF*) show that volatility management improves the Sharpe ratio of many factors.
 
-**Limitations. [Contested]** [Cederburg, O'Doherty, Wang & Yan (2020)](https://www.lehigh.edu/~xuy219/research/COWY.pdf){target="_blank"} and others question how much of the improvement from volatility management survives out of sample and after realistic costs, given the high turnover. The improvement is largest exactly where turnover is largest.
+**Limitations. [Contested]** [Cederburg, O'Doherty, Wang & Yan (2020)](https://www.lehigh.edu/~xuy219/research/COWY.pdf){target="_blank"} and others question how much of the improvement from volatility management holds out of sample and after realistic costs, given the high turnover. The improvement is largest exactly where turnover is largest.
 
 **Lasting influence.** The influence was very large and immediate. Almost every practitioner momentum book now scales by volatility.
 
@@ -666,9 +664,9 @@ This strand ran in parallel and only recently merged with the momentum literatur
 
 **[Lillo & Farmer (2004)](https://doi.org/10.2202/1558-3708.1226){target="_blank"}; [Bouchaud, Gefen, Potters & Wyart (2004)](https://doi.org/10.2139/ssrn.507322){target="_blank"}.** Contribution: the empirical discovery that the signs of order flow have **long memory**, while prices remain close to a martingale. The autocorrelation follows a power law, with a Hurst exponent typically around 0.6–0.8. The **propagator model** of Bouchaud et al. resolves the apparent paradox. The impact of each trade decays over time in exactly the way needed to offset the predictable flow. So the market is "statistically efficient" despite predictable order flow. What changed: the predictability of *flow* differs from the predictability of *price*, and the response of liquidity providers enforces efficiency. Limitations: the model is descriptive and needs heavy calibration. Lasting influence: it is the theoretical basis of modern execution and of high-frequency momentum.
 
-**The square-root law of market impact.** Contribution: the empirical regularity $\Delta p \approx Y\sigma\sqrt{Q/V}$, with $Y \approx 0.5{-}1$, documented across markets and decades. What changed: it makes momentum's *capacity* computable rather than a matter of opinion. It also makes the causal link between institutional metaorders and multi-day price drift quantitative. Limitations: the exponent is not exactly 1/2 in all datasets, and researchers still debate the theoretical justification, latent liquidity or a locally linear order book. Lasting influence: it is the single most important formula for anyone sizing a momentum strategy.
+**The square-root law of market impact.** Contribution: the empirical regularity $\Delta p \approx Y\sigma\sqrt{Q/V}$, with $Y \approx 0.5{-}1$, documented across markets and decades. What changed: it makes momentum's *capacity* computable rather than a matter of opinion. It also makes the causal link between institutional metaorders and multi-day price drift quantitative. Limitations: the exponent is not exactly 1/2 in all datasets, and researchers still debate the theoretical justification, latent liquidity or a locally linear order book. Lasting influence: it relates trade size to expected market impact.
 
-**Order-flow imbalance at high frequency ([Cont, Kukanov & Stoikov, 2014](https://doi.org/10.2139/ssrn.1712822){target="_blank"}; [Sirignano & Cont, 2019](https://doi.org/10.2139/ssrn.3141294){target="_blank"}).** Contribution: *order-flow imbalance* explains short-horizon price changes overwhelmingly, through a linear relation with a high $R^2$ at the sub-minute scale. A deep network trained on limit-order-book data learns a nearly universal mapping from flow to price that transfers across stocks. What changed: intraday "momentum" was correctly re-identified as *flow prediction*. Lasting influence: this is what high-frequency momentum actually is, and it has little to do with the 12-month effect.
+**Order-flow imbalance at high frequency ([Cont, Kukanov & Stoikov, 2014](https://doi.org/10.2139/ssrn.1712822){target="_blank"}; [Sirignano & Cont, 2019](https://doi.org/10.2139/ssrn.3141294){target="_blank"}).** Contribution: *order-flow imbalance* explains short-horizon price changes overwhelmingly, through a linear relation with a high $R^2$ at the sub-minute scale. A deep network trained on limit-order-book data learns a nearly universal mapping from flow to price that transfers across stocks. What changed: intraday "momentum" was correctly re-identified as *flow prediction*. Lasting influence: this is what high-frequency momentum measures, and it has little to do with the 12-month effect.
 
 **The synthesis reference** for this strand is Bouchaud, Bonart, Donier & Gould, *Trades, Quotes and Prices* (2018).
 
@@ -678,21 +676,21 @@ This strand ran in parallel and only recently merged with the momentum literatur
 
 **[Harvey, Liu & Zhu (2016)](https://doi.org/10.3386/w20592){target="_blank"}, "…and the Cross-Section of Expected Returns" (*RFS*)** catalogued more than 300 published factors. They argued that, given the intensity of the search, a newly claimed factor needs a $t$-statistic of at least about **3.0**, not 2.0. [Harvey & Liu](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2695101){target="_blank"} (2015, 2020) developed procedures for reducing reported backtest performance and for multiple testing. [Hou, Xue & Zhang](https://doi.org/10.1093/rfs/hhy131){target="_blank"} (2020, *RFS*) replicated about 450 anomalies and found most of them insignificant under equal weighting with microcap controls.
 
-**Momentum's record in the replication crisis is unusually good. [Fact]** It is among the small set of anomalies that survive essentially every replication protocol, across countries, asset classes and centuries. That is the strongest argument for building on it.
+Momentum's record in the replication crisis is unusually good. [Fact] Replications document momentum across countries, asset classes and long historical samples. That is the strongest argument for building on it.
 
 ### Factor momentum
 
-Three studies independently established that **factors themselves exhibit momentum**. They are **Gupta & Kelly (2019, *JPM* 45(3), 13–36)**, **Ehsani & Linnainmaa (2022, *JF* 77(3), 1877–1919)** and **Arnott, Clements, Kalesnik & Linnainmaa (2023, *RFS* 36(8), 3034–3070)**. A factor's own recent return predicts its next return. These studies also suggest that individual-stock momentum may result from factor momentum rather than being an independent phenomenon. Ehsani and Linnainmaa argue that the momentum factor is essentially the aggregate of the autocorrelation in other factors' returns.
+Three studies independently established that **factors themselves exhibit momentum**. They are Gupta & Kelly (2019, *JPM* 45(3), 13–36), Ehsani & Linnainmaa (2022, *JF* 77(3), 1877–1919) and Arnott, Clements, Kalesnik & Linnainmaa (2023, *RFS* 36(8), 3034–3070). A factor's own recent return predicts its next return. These studies also suggest that individual-stock momentum may result from factor momentum rather than being an independent phenomenon. Ehsani and Linnainmaa argue that the momentum factor is essentially the aggregate of the autocorrelation in other factors' returns.
 
 **What changed.** This work reframes momentum as a property of *risk-factor time series* rather than of individual securities. It connects momentum to the older industry-momentum result of Moskowitz and Grinblatt. **[Contested]** Researchers dispute how completely factor momentum subsumes stock momentum.
 
 ### Machine learning
 
-**[Gu, Kelly & Xiu](https://doi.org/10.3386/w25398){target="_blank"} (2020, *RFS*)** benchmarked machine-learning methods for return prediction. Tree ensembles and neural networks materially outperformed linear models, and **predictors from the momentum family were consistently among the most important features**. **[Lim, Zohren & Roberts (2019)](https://doi.org/10.2139/ssrn.3369195){target="_blank"}** introduced "Deep Momentum Networks", which optimize the Sharpe ratio directly with LSTMs over trend features. **[Wood, Giegerich, Roberts & Zohren (2021)](https://arxiv.org/abs/2112.08534){target="_blank"}** extended this with attention and Transformers. **[López de Prado (2018)](https://openlibrary.org/isbn/9781119482086){target="_blank"}** contributed the essential methods: triple-barrier labeling, meta-labeling, purged and embargoed cross-validation, and the Deflated Sharpe Ratio.
+**[Gu, Kelly & Xiu](https://doi.org/10.3386/w25398){target="_blank"} (2020, *RFS*)** benchmarked machine-learning methods for return prediction. Tree ensembles and neural networks materially outperformed linear models, and predictors from the momentum family were consistently among the most important features. **[Lim, Zohren & Roberts (2019)](https://doi.org/10.2139/ssrn.3369195){target="_blank"}** introduced "Deep Momentum Networks", which optimize the Sharpe ratio directly with LSTMs over trend features. **[Wood, Giegerich, Roberts & Zohren (2021)](https://arxiv.org/abs/2112.08534){target="_blank"}** extended this with attention and Transformers. **[López de Prado (2018)](https://openlibrary.org/isbn/9781119482086){target="_blank"}** contributed the essential methods: triple-barrier labeling, meta-labeling, purged and embargoed cross-validation, and the Deflated Sharpe Ratio.
 
 **[Kelly, Malamud & Zhou](https://doi.org/10.3386/w30217){target="_blank"} (2024, *JF*), "The Virtue of Complexity in Return Prediction"** argues against decades of orthodoxy that favored parsimony. It argues that heavily over-parameterized models with appropriate ridge regularization can outperform and exhibit "double descent". **[Contested]** The claim is important if true.
 
-**Limitations.** Machine learning has improved momentum's *combination and conditioning* far more than its *core prediction*. The improvements concern how to blend horizons, when to turn the signal off, and how to size. **[Practice]** Among people who have actually deployed these models, the consensus is that raw ML alpha over a well-built, volatility-scaled, multi-horizon trend baseline is real but modest. The risk of overfitting is severe.
+**Limitations.** Machine learning has improved momentum's *combination and conditioning* far more than its *core prediction*. The improvements concern how to blend horizons, when to turn the signal off, and how to size. **[Practice]** Among people who have deployed these models, the consensus is that raw ML alpha over a well-built, volatility-scaled, multi-horizon trend baseline is real but modest. The risk of overfitting is severe.
 
 ---
 
@@ -704,7 +702,7 @@ Three studies independently established that **factors themselves exhibit moment
 > 4. **[Moskowitz, Ooi & Pedersen (2012)](https://doi.org/10.2139/ssrn.2089463){target="_blank"}** legitimized time-series momentum and connected the academy to the CTA industry. **[Huang et al. (2020)](https://doi.org/10.2139/ssrn.3165284){target="_blank"}** issued the most serious challenge to it. Read both.
 > 5. **[Daniel & Moskowitz (2016)](https://doi.org/10.3386/w20439){target="_blank"}** and **[Barroso & Santa-Clara (2015)](https://doi.org/10.1016/j.jfineco.2014.11.010){target="_blank"}** established that momentum's tail is a conditional-beta phenomenon and that volatility scaling largely fixes it. This is the highest-value practical result of the modern era.
 > 6. Microstructure has supplied the most *mechanistic* explanation: metaorder splitting plus square-root impact produces multi-day persistent drift. It also supplies the capacity formula.
-> 7. Momentum is one of the few anomalies that **survived the replication crisis** cleanly.
+> 7. Several independent replication studies document momentum returns.
 > 8. The current frontier has three parts. The first is momentum as a property of *factors* rather than securities. The second is conditional-risk explanations. The third is machine learning used for conditioning and combination rather than for raw prediction.
 
 ---
@@ -733,7 +731,7 @@ This section is a curated reading list rather than a bibliography. Each category
 | ★ López de Prado, M. (2018). [*Advances in Financial Machine Learning.*](https://openlibrary.org/isbn/9781119482086) | Purged and embargoed cross-validation, triple-barrier labeling, meta-labeling, fractional differentiation, backtest overfitting. Opinionated and occasionally overreaching, but the cross-validation methodology alone justifies it |
 | Ilmanen, A. (2011). [*Expected Returns.*](https://doi.org/10.1002/9781118467190) | The best single synthesis of the empirical evidence on all major return sources, momentum included. Encyclopedic and even-handed |
 | Antonacci, G. (2014). [*Dual Momentum Investing.*](https://openlibrary.org/isbn/9780071849449) | The clearest practitioner account of combining absolute (time-series) and relative (cross-sectional) momentum. Simple by design |
-| Clenow, A. (2013). [*Following the Trend.*](https://doi.org/10.1002/9781394320516) | An honest, implementable account of how a diversified futures trend program is actually built: universe, sizing, rebalancing, and realistic expectations |
+| Clenow, A. (2013). [*Following the Trend.*](https://doi.org/10.1002/9781394320516) | An implementation account of how a diversified futures trend program is built: universe, sizing, rebalancing, and realistic expectations |
 | Chan, E. (2013). [*Algorithmic Trading: Winning Strategies and Their Rationale.*](https://doi.org/10.1002/9781118676998) | A practical treatment of momentum versus mean reversion, with runnable code and a sensible discussion of regime |
 | Harvey, C. R., Rattray, S. & Van Hemert, O. (2021). [*Strategic Risk Management.*](https://openlibrary.org/isbn/9781119773917) | A modern treatment of defensive strategies, drawdown control, and where trend fits in a portfolio |
 | Satchell, S. & Grant, A., eds. (2020). [*Market Momentum: Theory and Practice.*](https://doi.org/10.1002/9781119599364) | Edited volume; includes the published version of Baltas & Kosowski's TSMOM implementation study |
@@ -756,7 +754,7 @@ This section is a curated reading list rather than a bibliography. Each category
 **Statistical foundations:**
 
 9. ★ **Lo, A. W. & MacKinlay, A. C. (1988).** "[Stock Market Prices Do Not Follow Random Walks: Evidence from a Simple Specification Test](https://www.nber.org/papers/w2168)." *Review of Financial Studies* 1(1), 41–66. — The variance ratio.
-10. ★ **Lo, A. W. & MacKinlay, A. C. (1990).** "[When Are Contrarian Profits Due to Stock Market Overreaction](https://doi.org/10.3386/w2977)?" *Review of Financial Studies* 3(2), 175–205. — Decomposes cross-sectional profits into autocovariance, cross-serial covariance and dispersion in means. It shows which of these terms a strategy actually earns.
+10. ★ **Lo, A. W. & MacKinlay, A. C. (1990).** "[When Are Contrarian Profits Due to Stock Market Overreaction](https://doi.org/10.3386/w2977)?" *Review of Financial Studies* 3(2), 175–205. — Decomposes cross-sectional profits into autocovariance, cross-serial covariance and dispersion in means. It shows which of these terms a strategy earns.
 11. **Lewellen, J. (2002).** "[Momentum and Autocorrelation in Stock Returns](https://doi.org/10.1093/rfs/15.2.533)." *Review of Financial Studies* 15(2), 533–564. — Shows that momentum in size and book-to-market portfolios arises largely from negative cross-serial correlation rather than own-autocorrelation.
 12. **Jegadeesh, N. (1990).** "[Evidence of Predictable Behavior of Security Returns](https://doi.org/10.1111/j.1540-6261.1990.tb05110.x)." *Journal of Finance* 45(3), 881–898; and **Lehmann, B. (1990),** "Fads, Martingales, and Market Efficiency," *QJE* 105(1), 1–28. — Short-horizon reversal, and the reason momentum signals skip the last month.
 
@@ -828,7 +826,7 @@ These are white papers and practitioner-journal articles. They are less rigorous
 - ★ **Fung, W. & Hsieh, D. (2001).** "[The Risk in Hedge Fund Strategies: Theory and Evidence from Trend Followers](https://doi.org/10.1093/rfs/14.2.313)." *RFS* 14(2), 313–341. — Lookback straddles. The paper is academic, and practitioners use it as the model of the CTA payoff.
 - **Geczy, C. & Samonov, M. (2016).** "[Two Centuries of Price Return Momentum](https://doi.org/10.2469/faj.v72.n5.1)." *Financial Analysts Journal* 72(5), 32–56.
 - **Levine, A. & Pedersen, L. H. (2016).** "[Which Trend Is Your Friend](https://doi.org/10.2139/ssrn.2603731)?" *Financial Analysts Journal* 72(3), 51–66. — Shows that time-series regression, moving-average crossovers and other trend rules are nearly equivalent when their horizons match. The practical lesson is to stop tuning indicator forms and tune horizons instead.
-- ★ **Baltas, N. & Kosowski, R. (2020).** "[Demystifying Time-Series Momentum Strategies: Volatility Estimators, Trading Rules and Pairwise Correlations](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2140091)." In Satchell & Grant, eds., *Market Momentum.* (SSRN 2140091.) — The most useful implementation study. It covers which volatility estimator and which trading rule to use, and how correlation structure affects diversification and turnover.
+- ★ **Baltas, N. & Kosowski, R. (2020).** "[Demystifying Time-Series Momentum Strategies: Volatility Estimators, Trading Rules and Pairwise Correlations](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2140091)." In Satchell & Grant, eds., *Market Momentum.* (SSRN 2140091.) — An implementation study using institutional trading data. It covers which volatility estimator and which trading rule to use, and how correlation structure affects diversification and turnover.
 - **Bruder, B., Dao, T.-L., Richard, J.-C. & Roncalli, T. (2013).** "[Trend Filtering Methods for Momentum Strategies](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2289097)." SSRN 2289097. (Lyxor.) — Treats moving averages, L1 and L2 trend filtering, and Kalman filters explicitly as signal extraction.
 - **Moreira, A. & Muir, T. (2017).** "[Volatility-Managed Portfolios](https://doi.org/10.3386/w22208)." *Journal of Finance* 72(4), 1611–1644.
 - **Harvey, C., Hoyle, E., Korgaonkar, R., Rattray, S., Sargaison, M. & Van Hemert, O. (2018).** "[The Impact of Volatility Targeting](https://doi.org/10.2139/ssrn.3175538)." *Journal of Portfolio Management* 45(1), 14–33. (Man Group.)
@@ -837,14 +835,14 @@ These are white papers and practitioner-journal articles. They are less rigorous
 - **Clarke, R., de Silva, H. & Thorley, S. (2002).** "[Portfolio Constraints and the Fundamental Law of Active Management](https://doi.org/10.2469/faj.v58.n5.2468)." *Financial Analysts Journal* 58(5), 48–66. — Adds the transfer coefficient, which explains why real portfolios capture far less than the theoretical IR.
 - **Lim, B., Zohren, S. & Roberts, S. (2019).** "[Enhancing Time-Series Momentum Strategies Using Deep Neural Networks](https://doi.org/10.2139/ssrn.3369195)." *Journal of Financial Data Science* 1(4), 19–38.
 
-## 3.6 If you only read six things
+## 3.6 Selected references {#if-you-only-read-six-things}
 
 1. [Jegadeesh & Titman (1993)](https://doi.org/10.1111/j.1540-6261.1993.tb04702.x){target="_blank"} — the effect.
-2. [Lo & MacKinlay](https://www.nber.org/papers/w2168){target="_blank"} (1988, 1990) — what is actually being measured.
+2. [Lo & MacKinlay](https://www.nber.org/papers/w2168){target="_blank"} (1988, 1990) — the quantity being measured.
 3. [Moskowitz, Ooi & Pedersen (2012)](https://doi.org/10.2139/ssrn.2089463){target="_blank"} **with** [Huang, Li, Wang & Zhou (2020)](https://doi.org/10.2139/ssrn.3165284){target="_blank"} — the effect and its most serious critique, together.
 4. [Daniel & Moskowitz (2016)](https://doi.org/10.3386/w20439){target="_blank"} — the tail, and why risk management is intrinsic.
 5. [Grinold & Kahn (1999)](https://archive.org/details/activeportfoliom0000grin){target="_blank"} — how to turn a signal into a portfolio.
-6. [Sullivan, Timmermann & White (1999)](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/0022-1082.00163){target="_blank"} — why most backtests are probably wrong.
+6. [Sullivan, Timmermann & White (1999)](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/0022-1082.00163){target="_blank"} — how rule selection affects backtest inference.
 
 ---
 
@@ -863,7 +861,7 @@ These are white papers and practitioner-journal articles. They are less rigorous
 
 ### What all of these estimate
 
-Every measure below estimates a functional of one object, the **conditional mean of future returns given the recent price path**. Write the target as
+Every measure below estimates a functional of one object, the conditional mean of future returns given the recent price path. Write the target as
 
 $$m_t(H) \;=\; \mathbb{E}\!\left[\textstyle\sum_{h=1}^{H} r_{t+h} \;\middle|\; \mathcal{F}_t\right]$$
 
@@ -875,7 +873,7 @@ This view explains the taxonomy in §5. It also explains the empirical fact that
 
 ### A warning about the estimand
 
-Every measure also needs a second choice of target: **the conditional mean or the conditional Sharpe ratio.** These are different objects with different units. Confusing them produces position sizes that are wrong by a factor of volatility:
+Every measure also needs a second choice of target: the conditional mean or the conditional Sharpe ratio. These are different objects with different units. Confusing them produces position sizes that differ by a factor of volatility:
 
 - $\mathbb{E}[r_{t+1}\mid\mathcal{F}_t]$ is an **expected return**. It is in return units.
 - $\mathbb{E}[r_{t+1}\mid\mathcal{F}_t]/\sigma_t$ is an **expected Sharpe ratio**. It is dimensionless.
@@ -884,7 +882,7 @@ To keep these straight, *count the powers of $\sigma$ in the final weight*. Do n
 
 $$w_t \;=\; \frac{1}{\gamma}\cdot\frac{\mathbb{E}[r_{t+1}\mid\mathcal{F}_t]}{\sigma_t^2} \;=\; \frac{1}{\gamma}\cdot\frac{\text{expected Sharpe}}{\sigma_t}$$
 
-with $\gamma$ a risk-aversion constant. So the denominator of the weight should contain **two powers of $\sigma$ in total if the signal estimates an expected return, and one if it estimates an expected Sharpe ratio.** The division can happen in the signal or in the sizing step. Only the total matters. The table shows three common designs that are internally consistent.
+with $\gamma$ a risk-aversion constant. So the denominator of the weight should contain two powers of $\sigma$ in total if the signal estimates an expected return, and one if it estimates an expected Sharpe ratio. The division can happen in the signal or in the sizing step. Only the total matters. The table shows three common designs that are internally consistent.
 
 | Signal $s_t$ | Sizing rule | Total $\sigma$ power | Implied belief |
 |---|---|:--:|---|
@@ -896,11 +894,11 @@ with $\gamma$ a risk-aversion constant. So the denominator of the weight should 
 
 ### Notation for computational cost
 
-This chapter gives costs in two forms. The **naive** cost is the per-bar cost of recomputing from scratch. The **streaming** cost is the per-bar cost with incremental state. For live systems, only the streaming cost matters. For research backtests over $T$ bars and $N$ assets, the naive cost applies unless the code uses vectorized operations.
+This chapter gives costs in two forms. The **direct-computation** cost is the per-bar cost of recomputing from scratch. The **streaming** cost is the per-bar cost with incremental state. For live systems, only the streaming cost matters. For research backtests over $T$ bars and $N$ assets, the direct-computation cost applies unless the code uses vectorized operations.
 
 ### The generic template used below
 
-Each measure gets the same fields, in the same order: **Intuition → Definition → Assumptions → Strengths → Weaknesses → Cost → Robustness → Failure modes → When professionals prefer it.**
+Each measure gets the same fields, in the same order: Intuition → Definition → Assumptions → Strengths → Weaknesses → Cost → Robustness → Failure modes → When professionals prefer it.
 
 ---
 
@@ -929,14 +927,14 @@ The two are the same quantity when the returns are total returns of a single ass
 - (c) **It depends on scale across assets.** A 20% move in a utility and a 20% move in a biotech are not comparable.
 - (d) **It jumps at window edges.** The signal changes discretely when a large return leaves the window.
 
-**Computational cost.** Naive $O(1)$, two price lookups. It is the cheapest measure.
+**Computational cost.** Direct computation $O(1)$, two price lookups. It is the cheapest measure.
 
 **Robustness.** Moderate. **[Fact]** It is robust to specification, because any $L$ in 6–12 months works in equities. It is fragile to bad data at the endpoints.
 
 **Failure modes.**
 
-- **Endpoint contamination:** a stale, erroneous or unadjusted price at $t-L$ silently sets the signal for the whole window.
-- **Corporate-action leakage:** unadjusted splits and dividends produce enormous spurious momentum. In practice, this is the most common source of fake momentum alpha.
+- **Endpoint contamination:** a stale, erroneous or unadjusted price at $t-L$ sets the signal for the whole window.
+- **Corporate-action leakage:** unadjusted splits and dividends produce enormous spurious momentum. This can create apparent momentum returns from data errors.
 - **Window-edge discontinuity:** in the "drop-off effect", a single large old return leaves the window and flips the signal with no new information. This creates turnover uncorrelated with information.
 - **Survivorship:** if the data drops delisted names, past losers disappear from the sample, and momentum looks better than it was.
 
@@ -990,7 +988,7 @@ The **effective lookback** of an EWMA is its centre of mass, the average lag of 
 
 $$\text{COM} \;=\; \sum_{k\ge0} k\,\lambda^k(1-\lambda) \;=\; \frac{\lambda}{1-\lambda} \;=\; \frac{1-\alpha}{\alpha} \;=\; \frac{n-1}{2}$$
 
-Use the centre of mass to match the horizon of an EWMA to a simple window. A simple window of length $L$ has centre of mass $(L-1)/2$. So set $\lambda/(1-\lambda) = (L-1)/2$, which means span $n = L$. The last equality above explains the span convention. **Failing to match horizons is the most common reason two "equivalent" trend measures give different answers.**
+Use the centre of mass to match the horizon of an EWMA to a simple window. A simple window of length $L$ has centre of mass $(L-1)/2$. So set $\lambda/(1-\lambda) = (L-1)/2$, which means span $n = L$. The last equality above explains the span convention. Two equivalent trend measures can give different answers if their effective horizons differ.
 
 **Assumptions.** The relevance of past information decays geometrically. This weighting is correct if the underlying state follows a random walk observed with noise, because the steady-state Kalman filter for a local-level model *is* an EWMA (see §4.7.1). This is a theoretical justification. It is not an argument from convenience.
 
@@ -998,11 +996,11 @@ Use the centre of mass to match the horizon of an EWMA to a simple window. A sim
 
 **Weaknesses.** The memory is infinite, so old shocks decay but never leave the estimate completely. The effective window is harder to state. The first few $1/(1-\lambda)$ bars contain initialization bias.
 
-**Cost.** Streaming $O(1)$ time and $O(1)$ memory. A naive backtest is a single $O(T)$ pass. It is the cheapest of all filters.
+**Cost.** Streaming $O(1)$ time and $O(1)$ memory. A direct backtest is a single $O(T)$ pass. It is the cheapest of all filters.
 
-**Robustness.** High. The signal degrades smoothly when the parameter is wrong. **[Fact]** [Levine & Pedersen (2016)](https://doi.org/10.2139/ssrn.2603731){target="_blank"} show that trend signals based on EWMAs, MA crossovers and regressions produce very similar portfolios when horizons match. The functional form matters much less than the horizon.
+**Robustness.** High. Performance changes smoothly as the parameter departs from its optimum. **[Fact]** [Levine & Pedersen (2016)](https://doi.org/10.2139/ssrn.2603731){target="_blank"} show that trend signals based on EWMAs, MA crossovers and regressions produce very similar portfolios when horizons match. The functional form matters much less than the horizon.
 
-**Failure modes.** Initialization bias: burn in for at least 5 half-lives before trusting the output. On data with gaps, a mismatch between calendar decay and bar decay quietly changes the horizon. A single outlier *never* leaves the estimate completely.
+**Failure modes.** Initialization bias: burn in for at least 5 half-lives before trusting the output. On data with gaps, a mismatch between calendar decay and bar decay changes the horizon. A single outlier *never* leaves the estimate completely.
 
 **When preferred.** Use it in live systems with latency or memory constraints, in high-frequency contexts, and whenever turnover matters. It is also the base primitive for MACD, ADX and volatility estimation. **[Practice]** It is by a wide margin the most-used smoother in production trading systems.
 
@@ -1023,7 +1021,7 @@ $$\mathrm{MA}_{n_f}(p)_t - \mathrm{MA}_{n_s}(p)_t \;=\; \sum_{k\ge 0} w_k\, r_{t
 
 where $(x)^+ = \max(x,0)$. Both identities apply to *simple* moving averages. The exponential case has the same structure, with geometric rather than linear decay: $p_t - \mathrm{EMA}_\alpha(p)_t = \sum_k (1-\alpha)^{k+1}r_{t-k}$. The first kernel is a **descending ramp**. It puts the most weight on the most recent return and decays linearly to zero at lag $n-1$. The second kernel is **non-negative and hump-shaped**. It rises linearly to a peak at lag $n_f - 1$ and falls linearly to zero at lag $n_s - 1$. This shape is a band-pass, as claimed.
 
-**Every price-difference measure is a weighted sum of past returns, and the measures differ only in the kernel.** The lookback return uses a rectangular kernel, the EWMA an exponential one, MA displacement a descending ramp, a crossover a hump, and the regression slope of §4.2.1 a centred parabola. *All of them are the same estimator with different weights.* This is the single most clarifying fact in Section 4. It explains why the measures correlate so highly. The figure plots the five kernels.
+Every price-difference measure is a weighted sum of past returns, and the measures differ only in the kernel. The lookback return uses a rectangular kernel, the EWMA an exponential one, MA displacement a descending ramp, a crossover a hump, and the regression slope of §4.2.1 a centred parabola. *All of them are the same estimator with different weights.* This is the single most clarifying fact in Section 4. It explains why the measures correlate so highly. The figure plots the five kernels.
 
 ```{=html}
 <img class="mdd-fig" src="quant-research/figures/kernel_weights.svg"
@@ -1038,17 +1036,17 @@ where $(x)^+ = \max(x,0)$. Both identities apply to *simple* moving averages. Th
 
 *Kernel weights $w_k$ applied to the return $r_{t-k}$, all normalized to unit sum.*
 
-**Assumptions.** A low-pass-filtered price is a usable estimate of an unobserved trend level. The deviation of price from that level is informative about direction, not about mean-reverting noise. The *opposite* assumption, that the deviation reverts to the mean, gives Bollinger-band contrarian trading from the identical statistic. **The same number is a momentum signal or a reversion signal, and the horizon determines which.**
+**Assumptions.** A low-pass-filtered price is a usable estimate of an unobserved trend level. The deviation of price from that level is informative about direction, not about mean-reverting noise. The *opposite* assumption, that the deviation reverts to the mean, gives Bollinger-band contrarian trading from the identical statistic. The same number is a momentum signal or a reversion signal, and the horizon determines which.
 
 **Strengths.** These measures are smooth and, unlike endpoint measures, use the whole path. They have low turnover, are extremely well understood, and are cheap. The displacement form measures the excess of price above a fair recent level.
 
 **Weaknesses.** They lag. An $\mathrm{MA}_n$ lags price by roughly $(n-1)/2$ bars for an SMA, or $1/\alpha - 1$ bars for an EMA. Crossovers whipsaw in ranging markets. In that case the crossover passes a frequency band where the variance ratio is below 1. Crossovers also have two parameters instead of one.
 
-**Cost.** SMA: $O(1)$ streaming with a ring buffer. EMA: $O(1)$ with a scalar. Naive: $O(n)$ per bar.
+**Cost.** SMA: $O(1)$ streaming with a ring buffer. EMA: $O(1)$ with a scalar. Direct computation: $O(n)$ per bar.
 
 **Robustness.** High for the displacement form and moderate for crossovers. For crossovers, the ratio $n_s/n_f$ matters more than either level. **[Practice]** Ratios of 3:1 to 4:1 are conventional, and roughly optimal in the sense of maximizing band-pass gain per unit of turnover.
 
-**Failure modes.** Choppy, ranging markets produce a rapid sequence of small losses, the typical loss pattern of a trend follower. Formally, crossover P&L is $\propto \mathrm{VR}(q)-1$ at the band's centre frequency $q$. So if that band is mean-reverting, the losses are systematic, not random. Gaps make the MA and the price diverge discontinuously. On assets with strong seasonality, the band-pass may coincide with the seasonal frequency and pick up pure noise.
+**Failure modes.** Choppy, ranging markets produce a rapid sequence of small losses, the typical loss pattern of a trend follower. Formally, crossover P&L is $\propto \mathrm{VR}(q)-1$ at the band's centre frequency $q$. Mean reversion in that band gives the rule a negative expected return. Gaps make the MA and the price diverge discontinuously. On assets with strong seasonality, the band-pass may coincide with the seasonal frequency and pick up pure noise.
 
 **When preferred.** Use these measures whenever turnover matters and the signal should use the whole path. **[Practice]** Ensembles of crossovers at several horizons are close to the industry standard for futures trend. An example is spans 8/24, 16/48 and 32/96, following the Baz et al. / Man AHL convention. Averaging across horizons is far more robust than choosing one.
 
@@ -1061,7 +1059,7 @@ where $(x)^+ = \max(x,0)$. Both identities apply to *simple* moving averages. Th
 $$\text{MACD}_t = \mathrm{EMA}_{12}(P)_t - \mathrm{EMA}_{26}(P)_t$$
 $$\text{Signal}_t = \mathrm{EMA}_9(\text{MACD})_t, \qquad \text{Histogram}_t = \text{MACD}_t - \text{Signal}_t$$
 
-A **volatility-normalized MACD** is far more useful, and it is what a professional would actually build. The construction follows Baz et al. (2015):
+A **volatility-normalized MACD** is far more useful, and it is what a professional would build. The construction follows Baz et al. (2015):
 
 $$y_t = \frac{\mathrm{EMA}_{n_f}(P)_t - \mathrm{EMA}_{n_s}(P)_t}{\text{std}_{63}(P)_t}, \qquad z_t = \frac{y_t}{\text{std}_{252}(y)_t}, \qquad u_t = \frac{z_t \exp(-z_t^2/4)}{0.89}$$
 
@@ -1083,7 +1081,7 @@ So the transform boosts moderate signals and *attenuates extreme ones*. It refle
 
 **Robustness.** The *normalized* version is robust. The raw version is not, and the 12/26/9 parameters carry no special status.
 
-**Failure modes.** Rules based on divergence ("price makes a new high, MACD does not") are the classic MACD application. They are notoriously prone to hindsight bias. Divergences are obvious after the fact. In real time they are frequent but unreliable. **[Practice]** **Recommendation: do not build a strategy on divergence signals without an unusually careful out-of-sample study.**
+**Failure modes.** Rules based on divergence ("price makes a new high, MACD does not") are the classic MACD application. They are notoriously prone to hindsight bias. Divergences are obvious after the fact. In real time they are frequent but unreliable. **[Practice]** Recommendation: do not build a strategy on divergence signals without an unusually careful out-of-sample study.
 
 **When preferred.** Use the volatility-normalized form as one member of a multi-horizon trend ensemble. Raw MACD is a legacy artifact.
 
@@ -1115,7 +1113,7 @@ The weights form a downward parabola, zero at both ends of the window and larges
 
 **Weaknesses.** It assumes a linear trend in log space, so it under-responds to accelerating trends and misspecifies curved paths. It is more expensive than a difference. It is still sensitive to the window edges, though less so than to endpoints.
 
-**Cost.** Naive: $O(L)$ per bar per asset. **Streaming: $O(1)$.** Maintain running sums $\sum p$, $\sum \tau p$ and $\sum p^2$, with a ring buffer to subtract the departing observation. $\sum \tau$ and $\sum\tau^2$ are constants. The streaming version is worth implementing, because the naive version is a real bottleneck at $N \times L$ scale. Beware catastrophic cancellation in long-running sums. Use Welford-style updates, or recompute periodically in float64.
+**Cost.** Direct computation: $O(L)$ per bar per asset. **Streaming: $O(1)$.** Maintain running sums $\sum p$, $\sum \tau p$ and $\sum p^2$, with a ring buffer to subtract the departing observation. $\sum \tau$ and $\sum\tau^2$ are constants. The streaming version is worth implementing, because the unadjusted version is a real bottleneck at $N \times L$ scale. Beware catastrophic cancellation in long-running sums. Use Welford-style updates, or recompute periodically in float64.
 
 **Robustness.** Good. It is notably more robust than the lookback return to single-bar data errors, because a bad point in the middle of the window has bounded leverage.
 
@@ -1135,14 +1133,14 @@ Since $\sum_\tau(\tau-\bar\tau)^2 = L(L^2-1)/12$, this gives a useful scaling:
 
 $$t_t \;=\; \hat b_t\,\frac{\sqrt{L(L^2-1)/12}}{\hat\sigma_\varepsilon} \;\;\sim\;\; \frac{\hat b_t}{\hat\sigma_\varepsilon}\cdot \frac{L^{3/2}}{\sqrt{12}}$$
 
-At a fixed *per-bar* ratio of drift to noise, $b/\sigma_\varepsilon$, $t$ grows like $L^{3/2}$. **Longer windows mechanically produce larger $t$-statistics for the same underlying trend strength.** Ranking signals by $t$ across different lookbacks therefore systematically favors the longest one. Either fix $L$ across the comparison, or rescale explicitly. When rescaling, choose the quantity carefully, because the two natural choices differ:
+At a fixed *per-bar* ratio of drift to noise, $b/\sigma_\varepsilon$, $t$ grows like $L^{3/2}$. Longer windows mechanically produce larger $t$-statistics for the same underlying trend strength. Ranking signals by $t$ across different lookbacks therefore systematically favors the longest one. Either fix $L$ across the comparison, or rescale explicitly. When rescaling, choose the quantity carefully, because the two natural choices differ:
 
 $$\frac{\hat b_t}{\hat\sigma_\varepsilon} = t_t\cdot\frac{\sqrt{12}}{L^{3/2}} \quad\text{(drift per bar, in per-bar noise units)}$$
 $$\frac{\sqrt{L}\,\hat b_t}{\hat\sigma_\varepsilon} = t_t\cdot\frac{\sqrt{12}}{L} \quad\text{(drift over the whole window, in window-return units)}$$
 
 The first is a per-bar Sharpe ratio. The second is the regression analogue of the volatility-normalized momentum of §4.3.1, $r_{t-L:t}/(\hat\sigma\sqrt L)$. The second is usually the one to use when blending horizons in an ensemble. Analysts sometimes suggest rescaling by $t/\sqrt L$. This is neither of the two. It equals $\sqrt{12}\,L\,\hat b_t/\hat\sigma_\varepsilon$, which still grows linearly in $L$.
 
-**Assumptions.** All the OLS assumptions apply, *plus* correct standard errors, which require iid homoskedastic residuals. **This assumption fails badly on financial data.** Inference requires HAC standard errors ([Newey–West, 1987](https://doi.org/10.2307/1913610){target="_blank"}). For *signal construction*, the naive $t$ is still a usable monotone transform, but do not read its size as a p-value.
+**Assumptions.** All the OLS assumptions apply, *plus* correct standard errors, which require iid homoskedastic residuals. This assumption fails badly on financial data. Inference requires HAC standard errors ([Newey–West, 1987](https://doi.org/10.2307/1913610){target="_blank"}). For *signal construction*, the unadjusted $t$ is still a usable monotone transform, but do not read its size as a p-value.
 
 **Strengths.** It is automatically volatility-normalized by the $\hat\sigma_\varepsilon$ in the denominator, so it is directly comparable across assets. That is its main advantage over the raw slope. It combines strength and consistency in one dimensionless number.
 
@@ -1164,7 +1162,7 @@ $$\text{Composite:}\quad \hat b_t \cdot R^2_t \qquad\qquad \text{Filter:}\quad \
 
 The composite down-weights erratic trends smoothly, and the filter excludes them. **[Practice]** Both are common. The composite is preferable, because thresholds cause abrupt jumps in turnover.
 
-Since $t^2 = \frac{R^2}{1-R^2}(L-2)$, slope, $t$ and $R^2$ are three views of two underlying quantities, drift and noise. Using all three as separate ML features adds collinearity, not information.
+Since $t^2 = \frac{R^2}{1-R^2}(L-2)$, slope, $t$ and $R^2$ are three views of two underlying quantities, drift and noise. Using all three as separate ML features introduces redundant predictors.
 
 ### 4.2.4 The equivalence result to internalize
 
@@ -1189,11 +1187,11 @@ Normalization adds most of the practical value in momentum signal construction. 
 $$s_t = \frac{r_{t-L:t}}{\hat\sigma_t \sqrt{L}} \qquad\text{(window displacement, in standard deviations of the window)}$$
 $$s^{\text{bar}}_t = \frac{r_{t-L:t}/L}{\hat\sigma_t} \qquad\text{(drift per bar, in units of per-bar vol)}$$
 
-where $\hat\sigma_t$ is an estimate of per-bar return volatility. The two are **not interchangeable**. Since $s^{\text{bar}}_t = s_t/\sqrt L$, they agree only up to a factor that depends on the horizon. For a single fixed $L$, either is fine, since a constant absorbs the difference. Across horizons, only the first is right, and confusing them is a common, silent bug.
+where $\hat\sigma_t$ is an estimate of per-bar return volatility. The two are **not interchangeable**. Since $s^{\text{bar}}_t = s_t/\sqrt L$, they agree only up to a factor that depends on the horizon. For a single fixed $L$, either is fine, since a constant absorbs the difference. Across horizons, only the first is right, and confusing them is a source of inconsistent scaling.
 
 The $\sqrt L$ explains this. Under a random walk, the $L$-period return has standard deviation $\sigma\sqrt L$. Dividing by $\hat\sigma_t\sqrt L$ therefore makes $s_t$ approximately $N(0,1)$ *under the null of no momentum, at every $L$*. That common null scale lets an ensemble add signals from different lookbacks (§6.1). Dividing by $L$ instead gives the intuitive "average return per bar" but shrinks long-horizon signals by $\sqrt L$ relative to short ones. A 252-day signal then enters an equal-weighted ensemble with roughly a third of the weight of a 21-day signal, which no designer intends.
 
-**The choice of $\hat\sigma$ matters more than people expect.** The table lists the options in increasing order of statistical efficiency.
+The choice of $\hat\sigma$ matters more than people expect. The table lists the options in increasing order of statistical efficiency.
 
 | Estimator | Formula sketch | Notes |
 |---|---|---|
@@ -1209,9 +1207,9 @@ The $\sqrt L$ explains this. Under a random walk, the $L$-period return has stan
 
 **Assumptions.** Volatility is (a) persistent enough to be forecast from its recent history, and (b) the right scale for the signal. Both assumptions are well supported. A further implicit assumption is that expected return scales with volatility, so that dividing gives a stationary quantity.
 
-**Strengths.** Normalization makes signals comparable across assets and across time. It removes the mechanical bias toward high-volatility names, and it greatly improves the quality of cross-sectional signals. It also uses the *most* predictable feature of returns, volatility, to scale the signal for the *least* predictable one, direction.
+**Strengths.** Normalization makes signals comparable across assets and across time. It removes the mechanical bias toward high-volatility names, and it greatly improves the quality of cross-sectional signals. It also uses the most predictable feature of returns, volatility, to scale the signal for the *least* predictable one, direction.
 
-**Weaknesses.** It introduces a second estimation problem, with its own lookback parameter. In a volatility *collapse*, the denominator shrinks and the signal becomes very large, which is a real and dangerous failure mode. It also implicitly assumes the Sharpe-ratio target of §4.0. If the target is actually expected return, this is the wrong transform.
+**Weaknesses.** It introduces a second estimation problem, with its own lookback parameter. In a volatility *collapse*, the denominator shrinks and the signal becomes very large, which is a real and dangerous failure mode. It also implicitly assumes the Sharpe-ratio target of §4.0. If the target is expected return, this is the wrong transform.
 
 **Cost.** $O(1)$ streaming with EWMA volatility. $O(n)$ or more for GARCH refitting: fit infrequently and filter continuously.
 
@@ -1221,8 +1219,8 @@ The $\sqrt L$ explains this. Under a random walk, the $L$-period return has stan
 
 - **Denominator collapse:** floor $\hat\sigma$ at, say, its 10th historical percentile, or blend it with a long-run estimate.
 - **Mismatched volatility lookback:** if the volatility window is much shorter than the signal window, the signal carries the noise of the volatility window. **[Practice]** A volatility lookback of the same order as the signal lookback, or somewhat shorter, is conventional.
-- **Regime shift in volatility:** after a structural change in volatility, the normalization is wrong for as long as the volatility window.
-- **Stale volatility going into a crisis:** a backward-looking $\hat\sigma$ underestimates risk at the start of a shock. Signals *and* positions are then too large exactly when they should not be.
+- **Regime shift in volatility:** after a structural change in volatility, the normalization uses pre-change observations until they leave the volatility window.
+- **Stale volatility going into a crisis:** a backward-looking $\hat\sigma$ underestimates risk at the start of a shock. Signals and positions are then too large exactly when they should not be.
 
 **When preferred.** Nearly always. In particular: whenever combining assets, ranking cross-sectionally, or building a multi-horizon ensemble.
 
@@ -1234,21 +1232,21 @@ The $\sqrt L$ explains this. Under a random walk, the $L$-period return has stan
 
 $$\text{SharpeMOM}_t(L) = \frac{\bar r_{t-L:t}}{\hat\sigma_{t-L:t}}\sqrt{A}$$
 
-where $\bar r$ is the mean per-bar log return over the window and $\hat\sigma$ is its standard deviation over the *same* window. $A$ is the number of bars per year, used for annualization.
+where $\bar r$ is the mean per-bar log return over the window and $\hat\sigma$ is its standard deviation over the same window. $A$ is the number of bars per year, used for annualization.
 
 **Relationship to other measures.** $\text{SharpeMOM}$ is a rescaled $t$-statistic: $t = \bar r/(\hat\sigma/\sqrt L) = \text{SharpeMOM}\cdot\sqrt{L}/\sqrt A$. So Sharpe momentum, the $t$-statistic of a mean, and volatility-normalized momentum belong to one family. The regression $t$ of §4.2.2 differs only in fitting a time trend rather than a mean. Its kernel on returns is parabolic and weighted toward the centre, where the mean's kernel is rectangular.
 
-**Assumptions.** The Sharpe ratio inside the window predicts the Sharpe ratio after it. The *risk-adjusted* drift persists, not just the raw drift. A further assumption is that the in-window volatility is the right conditioning scale, rather than a forward-looking or longer-run estimate.
+**Assumptions.** The Sharpe ratio inside the window predicts the Sharpe ratio after it. The assumption is persistence in risk-adjusted drift. A further assumption is that the in-window volatility is the right conditioning scale, rather than a forward-looking or longer-run estimate.
 
 **Strengths.** It is dimensionless and directly comparable across assets. It ranks assets by exactly the quantity a mean–variance optimizer uses, and it penalizes erratic paths automatically.
 
-**Weaknesses.** Using the *same window* for numerator and denominator induces a subtle negative dependence, because a large return in the window raises both. This attenuates extreme signals. The attenuation is sometimes desirable, but it shrinks the signal unintentionally. The measure is also very noisy for short $L$. The standard error of a Sharpe estimate on $n$ observations is roughly $\sqrt{(1 + \text{SR}^2/2)/n}$ ([Lo, 2002](https://doi.org/10.2469/faj.v58.n4.2453){target="_blank"}). A six-month window of daily data has $n \approx 126$, which gives a standard error of about $1/\sqrt{126} \approx 0.09$ *in per-day units*. Annualizing multiplies by $\sqrt{252} \approx 15.9$. So the annualized Sharpe ratio estimated over six months has a standard error above **1.4**, wider than the entire plausible range of true Sharpe ratios. **Sharpe estimates from short windows are almost pure noise.** Too few practitioners appreciate this.
+**Weaknesses.** Using the *same window* for numerator and denominator induces a subtle negative dependence, because a large return in the window raises both. This attenuates extreme signals. The attenuation is sometimes desirable, but it shrinks the signal unintentionally. The measure is also very noisy for short $L$. The standard error of a Sharpe estimate on $n$ observations is roughly $\sqrt{(1 + \text{SR}^2/2)/n}$ ([Lo, 2002](https://doi.org/10.2469/faj.v58.n4.2453){target="_blank"}). A six-month window of daily data has $n \approx 126$, which gives a standard error of about $1/\sqrt{126} \approx 0.09$ *in per-day units*. Annualizing multiplies by $\sqrt{252} \approx 15.9$. So the annualized Sharpe ratio estimated over six months has a standard error above **1.4**, wider than the entire plausible range of true Sharpe ratios. Sharpe estimates from short windows are almost pure noise. Too few practitioners appreciate this.
 
 **Cost.** $O(1)$ streaming, with running mean and variance via Welford.
 
 **Robustness.** Moderate. Good for $L \ge$ 1 year of daily data, and poor below about 3 months.
 
-**Failure modes.** Assets with low-volatility drift produce enormous Sharpe momentum right up until they break. Examples are a pegged currency, a short-volatility strategy, and an illiquid asset with stale prices. **This measure systematically over-ranks assets with understated volatility, caused by stale or smoothed pricing.** Guard against it with a liquidity filter and a stale-price detector.
+**Failure modes.** Assets with low-volatility drift produce enormous Sharpe momentum right up until they break. Examples are a pegged currency, a short-volatility strategy, and an illiquid asset with stale prices. This measure systematically over-ranks assets with understated volatility, caused by stale or smoothed pricing. Guard against it with a liquidity filter and a stale-price detector.
 
 **When preferred.** Use it for cross-sectional ranking over long lookbacks, in multi-asset-class contexts where volatilities differ by an order of magnitude, and wherever the downstream consumer is a mean–variance optimizer.
 
@@ -1276,15 +1274,15 @@ $$\text{Cross-sectional z:}\quad z^{CS}_{i,t} = \frac{s_{i,t} - \frac{1}{N}\sum_
 **Failure modes.**
 
 - **Small $N$:** with $N < 30$, estimation noise in the cross-sectional moments dominates the cross-sectional z.
-- **Non-stationary cross-section:** in a crisis, cross-sectional dispersion rises sharply, so today's z-scores are not comparable to last month's. Sizing on z then lets gross exposure change silently with dispersion.
-- **Regime change in the signal's own distribution** invalidates TS-z.
+- **Non-stationary cross-section:** in a crisis, cross-sectional dispersion rises sharply, so today's z-scores are not comparable to last month's. Sizing on z then lets gross exposure change with dispersion.
+- Regime change in the signal's own distribution invalidates TS-z.
 - **Double normalization:** normalizing by volatility and *then* z-scoring over a window that also reflects volatility changes can over-shrink. Know what each step removes.
 
 **When preferred.** Use them whenever combining several signals. CS-z is the standard preprocessing for cross-sectional equity factors. **[Practice]** Equity work often prefers rank-based normalization to z-scoring, precisely because ranks are fully immune to outliers. Analysts can map ranks to $[-1,1]$ or convert them with a normal-score (Van der Waerden) transform. Ranking discards magnitude information, which matters if genuine signal strength varies.
 
 ### 4.3.4 Signal transforms: sign, rank, clip, and squash
 
-The final step from a normalized signal to a position deserves explicit thought. The table lists the common choices, each of which assumes something different about the signal.
+The mapping from a normalized signal to a position determines exposure. The table lists the common choices, each of which assumes something different about the signal.
 
 | Transform | Form | Encodes |
 |---|---|---|
@@ -1308,7 +1306,7 @@ Oscillators map the price path into a bounded range. They usually do so by compa
 - **As a momentum signal:** a high value means a strong uptrend, so go long. This is trend continuation.
 - **As a reversion signal:** a high value means overbought, so go short. This is mean reversion.
 
-These are opposite trades from the same number. **The horizon, and the variance ratio at that horizon, entirely determine which reading is right. The indicator does not.** A source that says "RSI > 70 means sell" without specifying a horizon or providing evidence states an unsupported rule.
+These are opposite trades from the same number. The horizon, and the variance ratio at that horizon, entirely determine which reading is right. The indicator does not. A source that says "RSI > 70 means sell" without specifying a horizon or providing evidence states an unsupported rule.
 
 ### 4.4.1 RSI (Relative Strength Index)
 
@@ -1319,7 +1317,7 @@ These are opposite trades from the same number. **The horizon, and the variance 
 $$\overline{U}_t = \frac{(n-1)\overline U_{t-1} + U_t}{n},\quad \overline D_t = \frac{(n-1)\overline D_{t-1} + D_t}{n}, \quad \mathrm{RS}_t = \frac{\overline U_t}{\overline D_t}$$
 $$\mathrm{RSI}_t = 100 - \frac{100}{1+\mathrm{RS}_t} = 100\cdot\frac{\overline U_t}{\overline U_t + \overline D_t}$$
 
-The last form is the most informative. **RSI is the smoothed share of up-moves in total absolute movement, rescaled to [0,100].** It is a normalized measure whose normalizer is total absolute movement, a robust proxy for volatility. A driftless symmetric series has an RSI of 50, and the signal is the deviation from 50.
+The last form is the most informative. RSI is the smoothed share of up-moves in total absolute movement, rescaled to [0,100]. It is a normalized measure whose normalizer is total absolute movement, a robust proxy for volatility. A driftless symmetric series has an RSI of 50, and the signal is the deviation from 50.
 
 Two practical notes apply. First, the name is a historical misnomer. RSI is a *single-asset* statistic, unrelated to cross-sectional relative strength (§4.6.3). Second, Wilder's smoothing is slower than its parameter suggests. With $\alpha = 1/n$, its centre of mass is $n-1$ bars. By the identity of §4.1.4, that corresponds to a conventional EMA **span of $2n-1$**. So the standard RSI(14) behaves like a 27-bar EMA, not a 14-bar one. Match horizons accordingly before comparing it with anything else.
 
@@ -1339,7 +1337,7 @@ Two practical notes apply. First, the name is a historical misnomer. RSI is a *s
 - **Implementation divergence** across libraries: Wilder, simple and exponential smoothing differ.
 - **Threshold overfitting:** the 30/70 levels are the single most data-snooped parameters in retail trading.
 
-**When preferred.** Its most defensible modern use is as a *bounded, self-normalizing feature* in an ML model or an ensemble. It also works as a short-horizon **mean-reversion** signal in the band from 1 day to 2 weeks, where the variance ratio is genuinely below 1. Equity data support this use. **[Practice]** Professionals rarely use RSI as a standalone momentum signal. They commonly use it as one feature among many.
+**When preferred.** Its most defensible modern use is as a *bounded, self-normalizing feature* in an ML model or an ensemble. It also works as a short-horizon **mean-reversion** signal in the band from 1 day to 2 weeks, where the variance ratio is below 1. Equity data support this use. **[Practice]** Professionals rarely use RSI as a standalone momentum signal. They commonly use it as one feature among many.
 
 ### 4.4.2 Stochastic oscillator
 
@@ -1357,7 +1355,7 @@ $$\%K_t = 100\cdot\frac{P_t - \min_{i\in[t-n+1,\,t]} \mathrm{Lo}_i}{\max_{i\in[t
 
 **Weaknesses.** Three numbers determine it entirely: the current close, the window maximum and the window minimum. So it discards the shape of the path. It is extremely sensitive to a single extreme high or low, which sets the denominator for $n$ bars. It saturates in trends, like RSI, and it is very noisy at small $n$.
 
-**Cost.** Naive $O(n)$. Streaming $O(1)$ amortized, using monotonic deques for the rolling minimum and maximum. That implementation is worthwhile for large $N\times T$.
+**Cost.** Direct computation $O(n)$. Streaming $O(1)$ amortized, using monotonic deques for the rolling minimum and maximum. That implementation is worthwhile for large $N\times T$.
 
 **Robustness.** Moderate. The rank-like construction is robust, and the dependence on the minimum and maximum is not.
 
@@ -1376,7 +1374,7 @@ $$\text{52-week high proximity:}\quad \Phi_t = \frac{P_t}{\max_{i \in [t-252,\,t
 
 The breakout rule excludes the current bar from its window. It compares today's price with the extremes of the previous $n$ bars. Channel position includes the current bar. Using the same window for both would make a breakout impossible by construction, since $P_t$ can never exceed a maximum it is part of.
 
-**Why this deserves separate treatment.** **[Fact, replicated]** [George & Hwang (2004)](https://doi.org/10.1111/j.1540-6261.2004.00695.x){target="_blank"} found that proximity to the 52-week high predicts returns *and largely subsumes* conventional cross-sectional momentum in their sample. The result is striking, because $\Phi_t$ uses only two prices and no return path at all. The interpretation is behavioral. The 52-week high is a psychologically salient **anchor**, and investors under-react to news that would push price through it. A behavioral mechanism makes a sharp prediction here, and the data confirm it. This is one of the cleanest such cases.
+**Interpretation.** **[Fact, replicated]** [George & Hwang (2004)](https://doi.org/10.1111/j.1540-6261.2004.00695.x){target="_blank"} found that proximity to the 52-week high predicts returns *and largely subsumes* conventional cross-sectional momentum in their sample. The result is striking, because $\Phi_t$ uses only two prices and no return path at all. The interpretation is behavioral. The 52-week high is a psychologically salient **anchor**, and investors under-react to news that would push price through it. A behavioral mechanism makes a sharp prediction here, and the data confirm it. This is one of the cleanest such cases.
 
 **Assumptions.** Extremes are salient reference points, and breaking one signals information not yet impounded. For the Donchian version, the distribution of future returns after a new $n$-bar extreme shifts favorably.
 
@@ -1384,7 +1382,7 @@ The breakout rule excludes the current bar from its window. It compares today's 
 
 **Weaknesses.** The binary (breakout) versions depend severely on the path at the threshold, and repeated marginal breaks produce whipsaw. The maximum and minimum are maximally sensitive to outliers. The breakout form carries no information about magnitude. It is discontinuous, and so has high turnover near thresholds.
 
-**Cost.** $O(1)$ amortized streaming with monotonic deques. $O(n)$ naive.
+**Cost.** $O(1)$ amortized streaming with monotonic deques. $O(n)$ by direct computation.
 
 **Robustness.** The continuous forms, channel position and 52-week high, are robust. The binary breakout form is much less robust, and its performance is sensitive to $n$.
 
@@ -1405,11 +1403,11 @@ with $-\mathrm{DM}_t$ defined symmetrically by swapping the roles of the two com
 $$+\mathrm{DI}_t = 100\frac{\widetilde{+\mathrm{DM}}_t}{\widetilde{\mathrm{TR}}_t},\qquad -\mathrm{DI}_t = 100\frac{\widetilde{-\mathrm{DM}}_t}{\widetilde{\mathrm{TR}}_t}$$
 $$\mathrm{DX}_t = 100\cdot\frac{|{+\mathrm{DI}_t} - {-\mathrm{DI}_t}|}{{+\mathrm{DI}_t} + {-\mathrm{DI}_t}}, \qquad \mathrm{ADX}_t = \widetilde{\mathrm{DX}}_t$$
 
-**How to read it.** DX is the *normalized absolute imbalance* between up-directional and down-directional movement: a directional-consistency ratio in $[0,100]$. ADX is its smoothed version. The absolute value makes it directionless by construction. **ADX is a conditioning variable, not a signal.**
+**How to read it.** DX is the *normalized absolute imbalance* between up-directional and down-directional movement: a directional-consistency ratio in $[0,100]$. ADX is its smoothed version. The absolute value makes it directionless by construction. ADX measures trend strength without specifying its direction.
 
 **Assumptions.** The directional consistency of high and low extensions measures trend strength, and TR is the right normalizer. Both assumptions are heuristic but reasonable.
 
-**Strengths.** It carries information genuinely orthogonal to direction, because it measures the *quality* of a trend. It is bounded, self-normalizing, and uses data from within the bar. Conceptually, it is a crude estimator of the same thing as the variance ratio and the efficiency ratio (§4.5): whether the market is trending or chopping.
+**Strengths.** It carries information orthogonal to direction, because it measures the *quality* of a trend. It is bounded, self-normalizing, and uses data from within the bar. Conceptually, it is a crude estimator of the same thing as the variance ratio and the efficiency ratio (§4.5): whether the market is trending or chopping.
 
 **Weaknesses.** The definition has many parts and several arbitrary choices, such as the DM rule and the default of 14. The double smoothing makes it **very laggy**, so ADX typically confirms a trend well after the trend starts. Vendor implementations differ. It has no probabilistic interpretation.
 
@@ -1417,9 +1415,9 @@ $$\mathrm{DX}_t = 100\cdot\frac{|{+\mathrm{DI}_t} - {-\mathrm{DI}_t}|}{{+\mathrm
 
 **Robustness.** Moderate. The concept is robust. The specific construction and the conventional threshold, ADX > 25 meaning "trending", are not.
 
-**Failure modes.** Because of the lag, ADX often peaks near trend exhaustion. Using "rising ADX" as an entry filter therefore systematically enters late. A high ADX simply means *consistent movement*, which occurs both in healthy trends and in blow-off tops. It cannot distinguish the two.
+**Failure modes.** Because of the lag, ADX often peaks near trend exhaustion. Using "rising ADX" as an entry filter therefore systematically enters late. A high ADX means *consistent movement*, which occurs both in healthy trends and in blow-off tops. It cannot distinguish the two.
 
-**When preferred.** Use it as a **regime filter**, turning trend signals on when ADX is high and off when it is low, or as a continuous weight. **[Practice]** It is common as a filter. **Recommendation: for the same job, prefer the efficiency ratio or a variance-ratio estimate (§4.5).** Both are simpler and have a clearer statistical meaning. ADX's enduring popularity is partly historical.
+**When preferred.** Use it as a **regime filter**, turning trend signals on when ADX is high and off when it is low, or as a continuous weight. **[Practice]** It is common as a filter. Recommendation: for the same job, prefer the efficiency ratio or a variance-ratio estimate (§4.5). Both are simpler and have a clearer statistical meaning. ADX's enduring popularity is partly historical.
 
 ---
 
@@ -1433,25 +1431,25 @@ These metrics say *whether the momentum hypothesis currently applies*. They do n
 
 $$\widehat{\mathrm{VR}}(q) = \frac{\hat\sigma^2_q}{q\,\hat\sigma^2_1},\qquad \hat\sigma^2_q = \frac{1}{m}\sum_{t=q}^{T}\left(\sum_{j=0}^{q-1} r_{t-j} - q\bar r\right)^2$$
 
-Here $\hat\sigma^2_q$ is the variance of the *overlapping* $q$-period return, and $\hat\sigma^2_1$ is the variance of the one-period return. So the ratio is dimensionless and equals 1 under a random walk. The divisor $m$ is $T-q+1$ for the simple estimator. Lo and MacKinlay's unbiased version uses $m = q(T-q+1)(1-q/T)$, which corrects the downward bias that comes from overlapping windows and from estimating $\bar r$. **Use the unbiased version for anything beyond a quick look.** The bias is largest exactly at the long horizons that matter most.
+Here $\hat\sigma^2_q$ is the variance of the *overlapping* $q$-period return, and $\hat\sigma^2_1$ is the variance of the one-period return. So the ratio is dimensionless and equals 1 under a random walk. The divisor $m$ is $T-q+1$ for the simple estimator. Lo and MacKinlay's unbiased version uses $m = q(T-q+1)(1-q/T)$, which corrects the downward bias that comes from overlapping windows and from estimating $\bar r$. Use the unbiased version for anything beyond a quick look. The bias is largest exactly at the long horizons that matter most.
 
-Under the random-walk null with heteroskedasticity, the standardized statistic $\sqrt{T}(\widehat{\mathrm{VR}}(q)-1)$ is asymptotically normal, with a computable variance. Lo and MacKinlay give both a homoskedastic version and a heteroskedasticity-robust version. **Use the robust version.** Financial returns are never homoskedastic, and under the naive version, volatility clustering alone produces apparent rejections of the random walk.
+Under the random-walk null with heteroskedasticity, the standardized statistic $\sqrt{T}(\widehat{\mathrm{VR}}(q)-1)$ is asymptotically normal, with a computable variance. Lo and MacKinlay give both a homoskedastic version and a heteroskedasticity-robust version. **Use the robust version.** Financial returns are never homoskedastic, and under the unadjusted version, volatility clustering alone produces apparent rejections of the random walk.
 
 **Strengths.** The variance ratio is the *definition* of momentum, with a proper inferential theory. It finds the horizon at which momentum exists rather than assuming one.
 
 **Weaknesses.** It needs a lot of data: estimating it precisely for $q$ = 12 months takes decades. Overlapping windows induce autocorrelation in the estimator. It cannot serve as a fast-moving live signal.
 
-**Cost.** $O(Tq)$ naive, and $O(T)$ with cumulative sums for each $q$.
+**Cost.** $O(Tq)$ by direct computation, and $O(T)$ with cumulative sums for each $q$.
 
-**When preferred.** Use it in *research*, as the first diagnostic on any new market. Practitioners rarely use it as a live signal. [Practice] **Recommendation: before designing a momentum signal for an unfamiliar instrument, compute its variance-ratio profile.** Of all the habits in this chapter, this one is the most valuable.
+**When preferred.** Use it in *research*, as the first diagnostic on any new market. Practitioners rarely use it as a live signal. [Practice] Recommendation: before designing a momentum signal for an unfamiliar instrument, compute its variance-ratio profile. The profile identifies the horizons with positive net autocorrelation.
 
 ### 4.5.2 Hurst exponent
 
 **Intuition.** A single exponent describes how the range or variance of a series scales with the observation window. $H = 0.5$ is a random walk. $H > 0.5$ is persistent, or trending. $H < 0.5$ is anti-persistent.
 
-**Definition.** For fractional Brownian motion, $\operatorname{Var}(p_{t+q}-p_t) \propto q^{2H}$. So regressing $\log \operatorname{Var}(p_{t+q}-p_t)$ on $\log q$ and halving the slope estimates $H$. The relation to the variance ratio is direct: $\mathrm{VR}(q) \propto q^{2H-1}$. **The Hurst exponent is a parametric summary of the variance-ratio profile.** It assumes the profile is a straight line in log-log space.
+**Definition.** For fractional Brownian motion, $\operatorname{Var}(p_{t+q}-p_t) \propto q^{2H}$. So regressing $\log \operatorname{Var}(p_{t+q}-p_t)$ on $\log q$ and halving the slope estimates $H$. The relation to the variance ratio is direct: $\mathrm{VR}(q) \propto q^{2H-1}$. The Hurst exponent is a parametric summary of the variance-ratio profile. It assumes the profile is a straight line in log-log space.
 
-**Strengths.** It is one interpretable number, and the mental model ($H>0.5$ means trend) is genuinely useful.
+**Strengths.** It is one interpretable number, and the mental model ($H>0.5$ means trend) is useful.
 
 **Weaknesses, which are severe.** Estimates of $H$ on financial data are notoriously unstable and depend on the estimator: rescaled range, detrended fluctuation analysis, wavelets and variance scaling all disagree. Short samples produce estimates of $H$ biased away from 0.5. Volatility clustering alone can produce an apparent $H \ne 0.5$ with no return predictability whatsoever. And the fBm model that gives $H$ its meaning describes returns poorly.
 
@@ -1459,7 +1457,7 @@ Under the random-walk null with heteroskedasticity, the standardized statistic $
 
 **Failure modes.** **The dominant failure is over-interpretation.** An estimated $H = 0.58$ on 500 observations is very often statistically indistinguishable from 0.5. Always bootstrap a confidence interval. It will usually include 0.5.
 
-**When preferred.** Use it for exploratory research on long histories. **[Practice]** **Recommendation: do not put a live Hurst estimate in a production signal without extraordinary evidence.** Treat published claims of regime switching based on the Hurst exponent skeptically.
+**When preferred.** Use it for exploratory research on long histories. **[Practice]** Recommendation: do not put a live Hurst estimate in a production signal without extraordinary evidence. Treat published claims of regime switching based on the Hurst exponent skeptically.
 
 ### 4.5.3 Efficiency ratio (Kaufman)
 
@@ -1471,11 +1469,11 @@ $$\mathrm{ER}_t(n) = \frac{|P_t - P_{t-n}|}{\sum_{i=t-n+1}^{t} |P_i - P_{i-1}|} 
 
 **Assessment.** This is the cleanest trend-quality statistic available. It has a one-line formula, has no parameters beyond $n$, is bounded, and has an immediate geometric reading: net displacement divided by path length. A more irregular path has a longer path length for the same net displacement. So ER falls as the roughness of the path, its discrete fractal dimension, rises.
 
-**Calibrate it before using it.** ER does *not* centre on a fixed value. Under a driftless random walk, the expected net displacement grows like $\sqrt n$, while the expected path length grows like $n$. So
+**Calibrate it before using it.** ER does not centre on a fixed value. Under a driftless random walk, the expected net displacement grows like $\sqrt n$, while the expected path length grows like $n$. So
 
 $$\mathbb{E}[\mathrm{ER}_t(n)] \;\approx\; \frac{1}{\sqrt n} \qquad\text{(random-walk benchmark)}$$
 
-That is 0.22 at $n=20$ and 0.10 at $n=100$. An ER of 0.3 is therefore evidence of trending at $n=100$ and no evidence at all at $n=10$. Any fixed threshold, such as "ER > 0.3 means trending", is silently a statement about one particular window length. The relation to the variance ratio is the same observation in a different form. The product $\mathrm{ER}_t(n)\sqrt n$ behaves like $\sqrt{\mathrm{VR}(n)}$, and ER itself does not. ER is an $L^1$ (absolute-deviation) analogue of the $L^2$ variance ratio. It is more robust to fat tails and has no inferential theory.
+That is 0.22 at $n=20$ and 0.10 at $n=100$. An ER of 0.3 is therefore evidence of trending at $n=100$ and no evidence at all at $n=10$. Any fixed threshold, such as "ER > 0.3 means trending", is a statement about one particular window length. The relation to the variance ratio is the same observation in a different form. The product $\mathrm{ER}_t(n)\sqrt n$ behaves like $\sqrt{\mathrm{VR}(n)}$, and ER itself does not. ER is an $L^1$ (absolute-deviation) analogue of the $L^2$ variance ratio. It is more robust to fat tails and has no inferential theory.
 
 Kaufman's **Adaptive Moving Average (KAMA)** uses ER to interpolate the EMA smoothing constant between a fast and a slow value: $\alpha_t = [\mathrm{ER}_t(\alpha_{\text{fast}} - \alpha_{\text{slow}}) + \alpha_{\text{slow}}]^2$. The filter is then fast in trends and slow in choppy markets. The idea is elegant, and it is a good template for adaptive smoothing in general.
 
@@ -1495,15 +1493,15 @@ Three direct persistence diagnostics are worth computing. The first is the rolli
 
 $$\text{Rolling autocorrelation:}\quad \hat\rho_k(t) = \frac{\sum (r_i - \bar r)(r_{i-k}-\bar r)}{\sum (r_i-\bar r)^2}$$
 
-It is very noisy. Under the null of independence, $\operatorname{SE}(\hat\rho_k) \approx 1/\sqrt{n}$. On 250 daily observations, the standard error is $\approx 0.063$. An estimate must exceed roughly twice that, about $\pm0.13$, before it is distinguishable from zero at the 5% level. True daily $\rho_1$ is typically well under 0.05, so a one-year rolling window cannot detect it even in principle. **Rolling autocorrelation is essentially unusable as a live signal.** Reserve it for research on long samples. Run this calculation before writing any code.
+It is very noisy. Under the null of independence, $\operatorname{SE}(\hat\rho_k) \approx 1/\sqrt{n}$. On 250 daily observations, the standard error is $\approx 0.063$. An estimate must exceed roughly twice that, about $\pm0.13$, before it is distinguishable from zero at the 5% level. True daily $\rho_1$ is typically well under 0.05, so a one-year rolling window cannot detect it even in principle. Rolling autocorrelation is essentially unusable as a live signal. Reserve it for research on long samples. Run this calculation before writing any code.
 
 The second is the decay of the signal's predictive power with horizon:
 
 $$\text{Signal decay / IC term structure:}\quad \mathrm{IC}(h) = \operatorname{Corr}\!\left(s_t,\; r_{t+1:t+h}\right)\ \text{ as a function of } h$$
 
-**This is the most useful of the three persistence metrics, and it belongs in every research workflow.** The IC term structure directly gives the optimal holding period: hold until the marginal IC no longer covers the marginal trading cost. It also reveals empirically where momentum turns to reversal, for the specific signal on the specific universe. That is far more actionable than any published horizon.
+This metric directly measures net autocorrelation at the specified horizon. The IC term structure directly gives the optimal holding period: hold until the marginal IC no longer covers the marginal trading cost. It also reveals empirically where momentum turns to reversal, for the specific signal on the specific universe. That is far more actionable than any published horizon.
 
-The third diagnostic uses **run statistics**, the distribution of the lengths of runs of same-sign returns, compared against a binomial null. This is a classic non-parametric test of independence. It is intuitive but weak, because it has low power against the small autocorrelations that actually generate momentum profits.
+The third diagnostic uses **run statistics**, the distribution of the lengths of runs of same-sign returns, compared against a binomial null. This is a classic non-parametric test of independence. It is intuitive but weak, because it has low power against the small autocorrelations that generate momentum profits.
 
 ---
 
@@ -1525,7 +1523,7 @@ with the portfolio return $\;R^{\text{TSMOM}}_{t+1} = \frac{1}{N}\sum_i w_{i,t}\
 
 $$\mathbb{E}\!\left[r_{i,t-L:t}\cdot r_{i,t+1}\right] \;=\; \underbrace{\sum_{k=1}^{L}\operatorname{Cov}(r_{i,t+1-k},\,r_{i,t+1})}_{\text{genuine predictability}} \;+\; \underbrace{L\,\mu_i^2}_{\text{just a positive mean}}$$
 
-**The second term is positive whenever the asset has any nonzero unconditional drift, even with zero predictability.** This is the core of the critique by [Huang, Li, Wang & Zhou (2020)](https://doi.org/10.2139/ssrn.3165284){target="_blank"}. A TSMOM test that does not remove the unconditional mean partly tests whether the assets go up. That is already well known.
+The second term is positive whenever the asset has any nonzero unconditional drift, even with zero predictability. This is the core of the critique by [Huang, Li, Wang & Zhou (2020)](https://doi.org/10.2139/ssrn.3165284){target="_blank"}. A TSMOM test that does not remove the unconditional mean partly tests whether the assets go up. That is already well known.
 
 For a sign-based rule the algebra differs, but the same logic holds. $\mathbb{E}[\operatorname{sign}(r_{t-L:t})r_{t+1}] > 0$ arises partly because $\Pr[\operatorname{sign}(r_{t-L:t}) = +1] > 1/2$ when $\mu > 0$. **[Practice]** The fix is to demean, and there are three ways to do it. Test on returns in excess of the asset's own long-run mean. Alternatively, include a constant-long benchmark in the comparison. The best option is to evaluate the strategy against a passive long-only benchmark with matched volatility. A TSMOM strategy that does not beat a volatility-matched buy-and-hold has measured drift, not momentum.
 
@@ -1562,10 +1560,10 @@ where $\sigma^2_\mu = \frac{1}{N}\sum_i(\mu_i-\bar\mu)^2$.
 The decomposition shows that cross-sectional momentum profits have **three completely different sources**:
 
 - **(A)** Genuine persistence in individual returns. This is what everyone assumes momentum is.
-- **(B)** Negative *lead-lag* structure. Suppose stock $i$'s move today predicts stock $j$'s move tomorrow *positively*, as when large caps lead small caps. Then term (B) *reduces* momentum profits. Contrarian profits come from that positive lead-lag. [Lewellen (2002)](https://doi.org/10.1093/rfs/15.2.533){target="_blank"} argues that momentum in size and book-to-market portfolios comes largely from this channel and not from (A). The result is genuinely surprising.
-- **(C)** Pure cross-sectional dispersion in *unconditional* expected returns. **This source requires no predictability whatsoever.** If some stocks simply have permanently higher expected returns, a strategy that buys past winners will overweight them and earn $\sigma^2_\mu > 0$. This profit comes from risk-premium exposure and resembles a timing signal.
+- **(B)** Negative *lead-lag* structure. Suppose stock $i$'s move today predicts stock $j$'s move tomorrow *positively*, as when large caps lead small caps. Then term (B) *reduces* momentum profits. Contrarian profits come from that positive lead-lag. [Lewellen (2002)](https://doi.org/10.1093/rfs/15.2.533){target="_blank"} argues that momentum in size and book-to-market portfolios comes largely from this channel and not from (A). The decomposition separates return persistence from dispersion in unconditional means.
+- **(C)** Pure cross-sectional dispersion in *unconditional* expected returns. **This source requires no predictability whatsoever.** If some stocks have permanently higher expected returns, a strategy that buys past winners will overweight them and earn $\sigma^2_\mu > 0$. This profit comes from risk-premium exposure and resembles a timing signal.
 
-**A profitable cross-sectional momentum backtest is not evidence of return persistence.** A claim of persistence must show that the profit survives the removal of (C). One method demeans each asset's returns by its own full-sample mean. That is an in-sample adjustment. It is usable for attribution and not for trading. Another method tests within groups of stocks with similar expected returns ex ante.
+A profitable cross-sectional momentum backtest is not evidence of return persistence. A claim of persistence must show that positive profit remains after removing (C). One method demeans each asset's returns by its own full-sample mean. That is an in-sample adjustment. It is usable for attribution and not for trading. Another method tests within groups of stocks with similar expected returns ex ante.
 
 **Assumptions.** The cross-section is comparable: same asset class, similar liquidity and risk. Relative ranking is the informative quantity. Shorting is feasible.
 
@@ -1596,11 +1594,11 @@ $$\mathrm{RS}_{i,t} = \frac{P_{i,t}/P_{i,t-L}}{P_{B,t}/P_{B,t-L}} \qquad\text{or
 
 This is momentum of the *ratio series* $P_i/P_B$, the relative price. It is the natural signal for sector, country and style rotation, and the "relative rotation graph" family visualizes it.
 
-**(b) Rank-based relative strength** is the cross-sectional percentile of the momentum signal, such as the IBD "RS rating", a percentile from 1 to 99. It is simply the signal of §4.6.2 expressed as a rank.
+**(b) Rank-based relative strength** is the cross-sectional percentile of the momentum signal, such as the IBD "RS rating", a percentile from 1 to 99. It is the signal of §4.6.2 expressed as a rank.
 
-**Assessment.** Form (a) is genuinely distinct and useful. It is a two-asset time-series momentum on a spread, and it inherits the properties of §4.6.1 applied to the ratio. Its main hazard is that the ratio's volatility differs from the asset's volatility. So re-estimate $\sigma$ on the ratio series, not on the legs. Form (b) is cross-sectional momentum. Treat it as such.
+**Assessment.** Form (a) is distinct and useful. It is a two-asset time-series momentum on a spread, and it inherits the properties of §4.6.1 applied to the ratio. Its main hazard is that the ratio's volatility differs from the asset's volatility. So re-estimate $\sigma$ on the ratio series, not on the legs. Form (b) is cross-sectional momentum. Treat it as such.
 
-**When preferred.** Use it for sector, country and style rotation. Use it for pairs and spread trading. Use it for benchmark-relative mandates whose objective genuinely is relative return.
+**When preferred.** Use it for sector, country and style rotation. Use it for pairs and spread trading. Use it for benchmark-relative mandates whose objective is relative return.
 
 ### 4.6.4 Residual (idiosyncratic) momentum
 
@@ -1616,9 +1614,9 @@ $$s^{\text{resid}}_{i,t} = \frac{\sum_{\tau=t-12}^{t-2}\hat\varepsilon_{i,\tau}}
 
 **Assumptions.** The factor model is correctly specified, and its betas are stable over the estimation window. The residual is the "true" idiosyncratic signal.
 
-**Strengths.** **[Fact]** Blitz, Huij and Martens report that residual momentum achieves risk-adjusted returns roughly comparable to or better than conventional momentum, with substantially lower volatility. It largely avoids the dynamic factor exposures that cause momentum crashes. This is the most important practical claim. Residual momentum has a much better crash profile because it does not accumulate the conditional beta that causes the crash losses.
+**Strengths.** **[Fact]** Blitz, Huij and Martens report that residual momentum achieves risk-adjusted returns roughly comparable to or better than conventional momentum, with substantially lower volatility. It largely avoids the dynamic factor exposures that cause momentum crashes. This separates the residual signal from changing factor exposure. Residual momentum has a much better crash profile because it does not accumulate the conditional beta that causes the crash losses.
 
-Residual momentum has further strengths. Its factor and industry concentration is much lower. The residual standardization is a natural volatility adjustment. It also makes the strategy's claim of alpha honest by construction.
+Residual momentum has further strengths. Its factor and industry concentration is much lower. The residual standardization is a natural volatility adjustment. It defines alpha relative to the chosen factor model, subject to model specification and estimation error.
 
 **Weaknesses.** It adds a factor-model estimation step. This step has its own specification risk, because the user must choose the factors and the window. Error in the estimated betas propagates into the signal, and turnover is higher. It also *removes* the industry-momentum component, which [Moskowitz & Grinblatt (1999)](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/0022-1082.00146){target="_blank"} showed is a real source of returns. The strategy deliberately gives up a profitable component to gain lower crash risk. Whether the exchange is worth it depends on the risk budget.
 
@@ -1644,7 +1642,7 @@ The measures above are estimators without explicit models. State-space methods m
 
 ### 4.7.1 Kalman filter / local linear trend
 
-**Intuition.** Posit an unobserved trend that evolves smoothly and is observed through a noisy price. Infer the trend and its slope optimally, updating recursively. The output is a trend estimate and a *posterior variance*. The posterior variance measures how much confidence the estimate deserves.
+**Intuition.** Posit an unobserved trend that evolves smoothly and is observed through a noisy price. Infer the trend and its slope optimally, updating recursively. The output is a trend estimate and a *posterior variance*. The posterior variance measures uncertainty in the estimate under the model.
 
 **Definition.** The **local linear trend** model has state $x_t = (\mu_t, \beta_t)'$, the level and the slope:
 
@@ -1652,11 +1650,11 @@ $$\begin{aligned} \mu_t &= \mu_{t-1} + \beta_{t-1} + \eta_t, & \eta_t &\sim N(0,
 
 In matrix form, $x_t = Fx_{t-1} + w_t$ and $p_t = Hx_t + \varepsilon_t$, with $F = \begin{pmatrix}1 & 1\\ 0 & 1\end{pmatrix}$ and $H = \begin{pmatrix}1 & 0\end{pmatrix}$. The Kalman recursion gives $\hat x_{t|t}$ and $P_{t|t}$. The **momentum signal is the filtered slope** $\hat\beta_{t|t}$, with a natural $t$-statistic $\hat\beta_{t|t}/\sqrt{[P_{t|t}]_{22}}$.
 
-**The result that connects this to everything else.** Take the simpler **local level** model, with $\beta \equiv 0$. Its steady-state Kalman filter is *exactly* an EWMA, with gain
+The result that connects this to everything else. Take the simpler **local level** model, with $\beta \equiv 0$. Its steady-state Kalman filter is exactly an EWMA, with gain
 
 $$K = \frac{\sqrt{q^2 + 4q} - q}{2}, \qquad q = \frac{\sigma^2_\eta}{\sigma^2_\varepsilon} \quad(\text{the signal-to-noise ratio})$$
 
-**The EWMA is the optimal filter for a random-walk signal in white noise, and its decay parameter states a signal-to-noise ratio. It is not an ad hoc smoother.** This justifies a century of practitioner smoothing after the fact. It also shows how to set $\lambda$. Estimate $q$ rather than guess it. In the same way, the local linear trend filter is a second-order generalization that corresponds to a double EMA. [Bruder, Dao, Richard & Roncalli (2013)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2289097){target="_blank"} work through these correspondences explicitly.
+The EWMA is the optimal filter for a random-walk signal in white noise, and its decay parameter states a signal-to-noise ratio. It is not an ad hoc smoother. This justifies a century of practitioner smoothing after the fact. It also shows how to set $\lambda$. Estimate $q$ rather than guess it. In the same way, the local linear trend filter is a second-order generalization that corresponds to a double EMA. [Bruder, Dao, Richard & Roncalli (2013)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2289097){target="_blank"} work through these correspondences explicitly.
 
 **Assumptions.** The dynamics are linear and Gaussian, the variances are known or estimated, and the state dimension is correct. Gaussianity is false for financial data. Even so, the Kalman filter remains the *minimum mean-squared-error linear* estimator whatever the distribution, which is a useful robustness property.
 
@@ -1684,7 +1682,7 @@ The forward filter gives $\Pr[S_t = k\mid \mathcal{F}_t]$. A natural signal is $
 
 **Strengths.** It directly models the regime dependence that §1.4 identified as first-order. It produces calibrated *probabilities* rather than scores. It can encode the empirical fact that high-volatility states differ in both their means and their persistence.
 
-**Weaknesses.** It is notoriously prone to overfitting in sample. With enough states it can fit anything, and the fitted states often lack meaning out of sample. EM suffers from label switching and local optima. **The most common practical failure is that the fitted regimes are only volatility regimes.** A rolling standard deviation would identify those at a fraction of the complexity. Regime identification is also inherently lagged. A new regime becomes visible only after enough evidence accumulates.
+**Weaknesses.** It is notoriously prone to overfitting in sample. With enough states it can fit anything, and the fitted states often lack meaning out of sample. EM suffers from label switching and local optima. A practical failure occurs when the fitted regimes are only volatility regimes. A rolling standard deviation would identify those at a fraction of the complexity. Regime identification is also inherently lagged. A new regime becomes visible only after enough evidence accumulates.
 
 **Cost.** EM (Baum–Welch) costs $O(TK^2)$ per iteration, and filtering costs $O(K^2)$ per step. Refit infrequently.
 
@@ -1698,7 +1696,7 @@ The forward filter gives $\Pr[S_t = k\mid \mathcal{F}_t]$. A natural signal is $
 
 **Reference.** [Adams & MacKay (2007)](https://arxiv.org/abs/0710.3742){target="_blank"}, "Bayesian Online Changepoint Detection" (arXiv:0710.3742).
 
-**Assessment.** Conceptually, this is the right tool for trend initiation and exhaustion (§1.6), because it represents the *detection* problem explicitly. It gives a posterior over run length, from which the expected age of the trend follows directly. Pruning low-probability run lengths reduces the naive cost of $O(t)$ per step. Performance depends heavily on the prior for the hazard rate and on the observation model.
+**Assessment.** Conceptually, this is the right tool for trend initiation and exhaustion (§1.6), because it represents the *detection* problem explicitly. It gives a posterior over run length, from which the expected age of the trend follows directly. Pruning low-probability run lengths reduces the direct-computation cost of $O(t)$ per step. Performance depends heavily on the prior for the hazard rate and on the observation model.
 
 **[Practice]** The method is elegant and occasionally used, but not mainstream. Its main practical value is as a *risk* signal rather than a directional one. A typical rule is "the probability that the regime just changed is high, so reduce size."
 
@@ -1714,20 +1712,20 @@ For a linear filter with impulse response $\{h_k\}$, the output is $y_t = \sum_k
 
 $$H(\omega) = \sum_k h_k e^{-i\omega k}, \qquad |H(\omega)| = \text{gain}, \quad -\frac{\arg H(\omega)}{\omega} = \text{phase lag at frequency }\omega$$
 
-The transfer function is genuinely useful. For any smoother, it gives exactly how much of each frequency the smoother passes. It also gives how many bars of lag the smoother introduces at that frequency. An SMA of length $n$ has $H(\omega) = \frac{1}{n}\frac{\sin(n\omega/2)}{\sin(\omega/2)}e^{-i\omega(n-1)/2}$. The lag is a constant $(n-1)/2$ bars. The gain has **sidelobes**, the sinc pattern. The sidelobes pass some high-frequency energy and can even invert its sign. An EMA has smoothly decaying gain and a lag that depends on frequency. The sidelobes explain why an SMA sometimes behaves strangely.
+The transfer function is useful. For any smoother, it gives exactly how much of each frequency the smoother passes. It also gives how many bars of lag the smoother introduces at that frequency. An SMA of length $n$ has $H(\omega) = \frac{1}{n}\frac{\sin(n\omega/2)}{\sin(\omega/2)}e^{-i\omega(n-1)/2}$. The lag is a constant $(n-1)/2$ bars. The gain has **sidelobes**, the sinc pattern. The sidelobes pass some high-frequency energy and can even invert its sign. An EMA has smoothly decaying gain and a lag that depends on frequency. The sidelobes explain why an SMA sometimes behaves strangely.
 
 **Spectral density and the variance ratio.** Let $f_r(\omega)$ be the spectral density of returns. Under a random walk, returns are white noise, and $f_r(\omega)$ is flat. Momentum means $f_r(0) > \sigma^2/2\pi$, which is excess power at zero frequency. The long-horizon variance ratio satisfies
 
 $$\lim_{q\to\infty}\mathrm{VR}(q) = \frac{2\pi f_r(0)}{\sigma_r^2}$$
 
-**The long-horizon variance ratio equals the normalized spectral density of returns at zero frequency.** This connects to §1.2 and gives the whole chapter one unifying quantity.
+The long-horizon variance ratio equals the normalized spectral density of returns at zero frequency. This connects to §1.2 and gives the whole chapter one unifying quantity.
 
 **Methods in use.** The table summarizes them.
 
 | Method | What it does | Assessment |
 |---|---|---|
 | Fourier / periodogram | Decompose into fixed sinusoids | Assumes stationarity, which is false. Useful for filter design and diagnosis. Poor for prediction. Genuine periodicity in returns is rare outside known seasonals |
-| Wavelet MRA | Time-*and*-frequency localized decomposition | Suited to non-stationary series. Gives multi-horizon momentum components that are orthogonal by construction. Boundary effects at the right edge (the current bar) are the main practical problem. Use only causal or undecimated variants with proper boundary handling |
+| Wavelet MRA | Time-and-frequency localized decomposition | Suited to non-stationary series. Gives multi-horizon momentum components that are orthogonal by construction. Boundary effects at the right edge (the current bar) are the main practical problem. Use only causal or undecimated variants with proper boundary handling |
 | Hodrick–Prescott filter | Penalized-smoothness trend extraction | **Do not use for signals.** It is two-sided, so it uses future data, which is an immediate look-ahead bug. Even its one-sided variant has documented artifacts. [Hamilton (2018)](https://doi.org/10.3386/w23429){target="_blank"}, "Why You Should Never Use the Hodrick-Prescott Filter," is the definitive critique |
 | $L^1$ trend filtering | Piecewise-linear trend via $\ell_1$ penalty on second differences | [Kim, Koh, Boyd & Gorinevsky (2009)](https://doi.org/10.1137/070690274){target="_blank"}. Produces exactly the "trend with kinks" structure practitioners draw by hand. It has the same two-sided problem unless run causally |
 | Empirical mode decomposition | Adaptive data-driven decomposition | Attractive in principle. It has no theory, has mode-mixing problems and is not causal. **[Practice]** Treat with skepticism |
@@ -1740,7 +1738,7 @@ $$\lim_{q\to\infty}\mathrm{VR}(q) = \frac{2\pi f_r(0)}{\sigma_r^2}$$
 
 **Cost.** FFT costs $O(T\log T)$. Wavelet MRA costs $O(T)$. $\ell_1$ trend filtering is a convex program that costs $O(T)$ with specialized solvers.
 
-**Failure modes.** **Look-ahead through two-sided filtering is the dominant failure, and it is very common.** Any filter that is symmetric in time uses future data. Examples include HP, a Butterworth filter applied with `filtfilt`, centered moving averages, and most `scipy.signal` defaults. Check whether any attractive "trend extraction" chart is causal. The second failure is spurious cycles. Finite samples of a random walk produce apparent periodicities. This is the Slutsky–Yule effect. Differencing and averaging *create* cycles from noise.
+**Failure modes.** Look-ahead through two-sided filtering is the dominant failure, and it is very common. Any filter that is symmetric in time uses future data. Examples include HP, a Butterworth filter applied with `filtfilt`, centered moving averages, and most `scipy.signal` defaults. Check whether any attractive "trend extraction" chart is causal. The second failure is spurious cycles. Finite samples of a random walk produce apparent periodicities. This is the Slutsky–Yule effect. Differencing and averaging *create* cycles from noise.
 
 **When preferred.** Use these methods for *diagnosis* and *filter design*, not for generating signals directly. **[Practice]** Understanding a smoother's transfer function is a useful and mostly neglected competence. It reveals the smoother's true lookback and lag, which are the quantities that matter. Direct spectral trading signals are a niche, with limited public evidence of success.
 
@@ -1760,7 +1758,7 @@ The table lists the common representations.
 | **Normalized MACD panel** | $u_t(n_f,n_s)$ for several span pairs | [Baz et al. (2015)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2695101){target="_blank"} construction. A smoothed, saturating basis over horizons |
 | **Indicator set** | RSI, ADX, stochastic, ER, channel position, … | Highly collinear. Adds multiple-testing risk more than information. Use only with strong regularization |
 | **Raw return sequence** | $(r_{t-k})_{k=0}^{K}$ into a CNN/LSTM/Transformer | Lets the model learn the kernel. Needs a lot of data and is prone to overfitting |
-| **Path signatures** | Iterated integrals of the price path (rough-path theory) | Lyons; [Levin, Lyons & Ni (2013)](https://arxiv.org/abs/1309.0260){target="_blank"}. A principled, order-truncated basis for *path-dependent* functionals. It genuinely captures order-of-events information that all §4.1 measures discard. Underused. Dimension grows fast with truncation order |
+| **Path signatures** | Iterated integrals of the price path (rough-path theory) | Lyons; [Levin, Lyons & Ni (2013)](https://arxiv.org/abs/1309.0260){target="_blank"}. A principled, order-truncated basis for *path-dependent* functionals. It captures order-of-events information that all §4.1 measures discard. Underused. Dimension grows fast with truncation order |
 | **Wavelet coefficients** | Causal MRA detail coefficients | Orthogonal multi-horizon basis, with boundary effects |
 | **Order-book tensors** | LOB levels and flows | For intraday only ([Zhang, Zohren & Roberts, 2019](https://arxiv.org/pdf/1808.03668){target="_blank"}; [Sirignano & Cont, 2019](https://doi.org/10.2139/ssrn.3141294){target="_blank"}) |
 | **Learned latents** | Autoencoder / self-supervised embeddings | Attractive but hard to validate. Opacity is a real operational cost |
@@ -1771,25 +1769,25 @@ The choice of *target* matters at least as much as the features. The four main c
 
 - **Fixed-horizon return** $r_{t+1:t+h}$. It is simple, but it ignores the path and the risk.
 - **Volatility-scaled return** $r_{t+1:t+h}/\hat\sigma_t$. It targets the Sharpe ratio rather than the return, and it usually behaves better.
-- **Triple-barrier labeling** ([López de Prado, 2018](https://openlibrary.org/isbn/9781119482086){target="_blank"}). Label each observation by the first of three barriers that the price reaches: a profit target, a stop loss or a time limit. This encodes the actual trading decision, including its dependence on the path. **[Practice]** It is valuable. *Meta-labeling* is a related idea. A primary model gives the direction, and a secondary model predicts whether to act. It is genuinely useful for separating the signal from the sizing.
+- **Triple-barrier labeling** ([López de Prado, 2018](https://openlibrary.org/isbn/9781119482086){target="_blank"}). Label each observation by the first of three barriers that the price reaches: a profit target, a stop loss or a time limit. This encodes the actual trading decision, including its dependence on the path. **[Practice]** It is valuable. *Meta-labeling* is a related idea. A primary model gives the direction, and a secondary model predicts whether to act. It separates the signal from the sizing.
 - **Direct Sharpe optimization** ([Lim, Zohren & Roberts, 2019](https://doi.org/10.2139/ssrn.3369195){target="_blank"}). Make the loss function the negative Sharpe ratio of the resulting position series. This is elegant, because it optimizes the actual objective and skips the mapping from prediction to position entirely.
 
 ### Assumptions, strengths, weaknesses
 
-**Assumptions.** The mapping from past to future is stable enough to learn, and the sample has enough effectively independent observations. The second assumption is the binding constraint, and data routinely violate it. Thirty years of daily data give about 7,500 observations. With overlapping labels and cross-sectional correlation, the *effective* sample size is one to two orders of magnitude smaller. **This is the central difficulty of machine learning in finance, and no amount of model sophistication fixes it.**
+**Assumptions.** The mapping from past to future is stable enough to learn, and the sample has enough effectively independent observations. The second assumption is the binding constraint, and data routinely violate it. Thirty years of daily data give about 7,500 observations. With overlapping labels and cross-sectional correlation, the *effective* sample size is one to two orders of magnitude smaller. This is the central difficulty of machine learning in finance, and no amount of model sophistication fixes it.
 
 **Strengths.** Machine learning captures interactions that hand-built signals miss, such as momentum conditional on volatility conditional on dispersion. It handles many horizons coherently. It can learn the nonlinear saturation that practitioners impose by hand. **[Fact]** [Gu, Kelly & Xiu (2020)](https://doi.org/10.3386/w25398){target="_blank"} show real out-of-sample gains from nonlinear methods, with momentum features consistently among the most important.
 
 **Weaknesses.** The risk of overfitting is severe, and the usual defense, i.i.d. cross-validation, is invalid. With a low signal-to-noise ratio, high-capacity models mostly fit noise. Non-stationarity makes the learned mapping less accurate over time. Opacity impedes risk management and post-mortems. When an opaque model loses money, it is impossible to tell whether the edge weakened or the pipeline failed.
 
-**Cost.** Feature construction costs $O(NT\cdot F)$. Training takes from minutes, for gradient-boosted models, to hours or days, for deep networks. Inference is trivial. The real cost is the time spent on *research iteration*, and the compute needed for honest nested cross-validation.
+**Cost.** Feature construction costs $O(NT\cdot F)$. Training takes from minutes, for gradient-boosted models, to hours or days, for deep networks. Inference is trivial. The real cost is the time spent on *research iteration*, and the compute needed for nested cross-validation.
 
 **Robustness.** **[Contested]** Tree ensembles with heavy regularization and few features are reasonably robust. The view taken here, from the public evidence, is that deep sequence models on raw returns are not robust. [Kelly, Malamud & Zhou (2024)](https://doi.org/10.3386/w30217){target="_blank"} argue that heavily over-parameterized, ridge-regularized models can be robust ("the virtue of complexity"). That argument contradicts the conventional preference for parsimony. The evidence does not settle the question.
 
 **Failure modes that matter in practice:**
 
-1. **Normalization leakage.** Computing z-scores, scalers or feature medians over the full sample before splitting it. This is the most common leak in practice, and it is silent.
-2. **Overlapping labels.** With $h$-day forward returns, adjacent samples share $h-1$ days of outcome. Naive $k$-fold cross-validation puts near-identical samples in training and test sets. The fix has two parts. **Purging** drops training samples whose label window overlaps the test set. An **embargo** drops a further buffer after the test set ([López de Prado, 2018](https://openlibrary.org/isbn/9781119482086){target="_blank"}).
+1. **Normalization leakage.** Computing z-scores, scalers or feature medians over the full sample before splitting it. This introduces information unavailable at the prediction time.
+2. **Overlapping labels.** With $h$-day forward returns, adjacent samples share $h-1$ days of outcome. Direct computation $k$-fold cross-validation puts near-identical samples in training and test sets. The fix has two parts. **Purging** drops training samples whose label window overlaps the test set. An **embargo** drops a further buffer after the test set ([López de Prado, 2018](https://openlibrary.org/isbn/9781119482086){target="_blank"}).
 3. **Survivorship and point-in-time errors.** Using today's index membership, restated fundamentals, or a universe free of delistings.
 4. **Cross-sectional correlation.** $N$ assets on the same day are not $N$ independent samples. Weighting samples by uniqueness helps, and a block bootstrap by date is better.
 5. **Hyperparameter search on the test set.** An out-of-sample period used for tuning is no longer out of sample. Nested cross-validation or a locked holdout is the only defense.
@@ -1837,7 +1835,7 @@ The table compares the measures on the attributes that discriminate between them
 | Wavelet components | Spectral | ✓ | ✗ | ✗ | $O(T)$ | ★★☆☆☆ | Multi-horizon research |
 | ML ensemble | ML | ✓ | ✓ | ~ | varies | ★★★☆☆ | Combination & conditioning |
 
-† $O(L)$ naive, $O(1)$ with running sums. ‡ $O(1)$ amortized with monotonic deques, $O(n)$ naive. § As a *diagnostic*, and not usable as a live signal. ¶ Via the posterior variance.
+† $O(L)$ by direct computation, $O(1)$ with running sums. ‡ $O(1)$ amortized with monotonic deques, $O(n)$ by direct computation. § As a *diagnostic*, and not usable as a live signal. ¶ Via the posterior variance.
 
 **[Fact]** At a matched horizon, most of these measures correlate at 0.80–0.95 with one another on the same data. The *large* differences in realized performance come from four sources. They are (i) horizon, (ii) normalization, (iii) the reference point (own past, peers or factors), and (iv) position sizing and cost control. Differences *between indicator formulas at a fixed horizon* are small. Budget research time in that order.
 
@@ -1849,9 +1847,9 @@ The table compares the measures on the attributes that discriminate between them
 > 2. **The kernel view unifies §4.1–4.2.** Applied to past returns, the lookback return is a rectangular kernel. The EWMA is an exponential kernel. MA displacement is a descending ramp, a crossover is a hump (band-pass), and the regression slope is a centred parabola. This is why the measures correlate so highly. It is also why Levine and Pedersen find them nearly equivalent once horizons match.
 > 3. **Normalize by volatility.** It is the highest-value transformation available. It uses the most predictable feature of returns, and it makes signals comparable across everything. Decide explicitly whether the estimand is expected return or expected Sharpe ratio.
 > 4. **The reference point is a first-order choice.** The asset's own past (TSMOM) gives convexity, net market exposure and viability on a single asset. Peers (XSMOM) give market neutrality, high breadth and crash exposure. Factor residuals give lower crash risk, at the cost of discarding industry momentum.
-> 5. **Know where the strategy's profit comes from.** The Lo–MacKinlay decomposition shows that cross-sectional momentum profits can come from own-autocovariance, from lead-lag structure, *or* from pure dispersion in unconditional means. The last requires no predictability at all. The analogous $L\mu^2$ term confounds naive TSMOM tests.
-> 6. **Oscillators are conditioners, not signals.** RSI, the stochastic oscillator and ADX are bounded and self-normalizing, which makes them good ML features and good regime filters. Their conventional thresholds are the most overfit numbers in finance.
-> 7. **Persistence metrics deserve more attention than they get.** The variance-ratio profile and the IC term structure answer whether momentum applies here, and at what horizon. That question is more valuable than which indicator to use.
+> 5. **Know where the strategy's profit comes from.** The Lo–MacKinlay decomposition shows that cross-sectional momentum profits can come from own-autocovariance, from lead-lag structure, *or* from pure dispersion in unconditional means. The last requires no predictability at all. The analogous $L\mu^2$ term confounds unadjusted TSMOM tests.
+> 6. **Oscillators can condition a directional signal.** RSI, the stochastic oscillator and ADX are bounded and self-normalizing, which makes them good ML features and good regime filters. Their conventional thresholds are the most overfit numbers in finance.
+> 7. **Persistence metrics help identify the relevant forecast horizon.** The variance-ratio profile and the IC term structure answer whether momentum applies here, and at what horizon. That question is more valuable than which indicator to use.
 > 8. **The EWMA is the steady-state Kalman filter** for a random walk in noise. Each smoothing constant implies a signal-to-noise ratio. Estimate the ratio instead of guessing it.
 > 9. **Spectral thinking is for diagnosis and filter design.** Its main practical use is to prevent look-ahead bias from two-sided filters, a very common bug.
 > 10. **The realistic contribution of machine learning is combination, conditioning and sizing**, not raw directional discovery. Its dominant risk is overfitting, because the effective sample size is much smaller than the nominal one.
@@ -1881,7 +1879,7 @@ The form has four independently chosen components, listed in the table.
 | $\mathcal{N}_{i,t}$ | **Normalizer** — the scale | $1$ (raw), $\hat\sigma_{i,t}\sqrt L$ (vol-normalized), in-window SD (Sharpe), total absolute movement (RSI, ER), window range (stochastic, channel), cross-sectional SD (XS z-score), residual SE (regression $t$) |
 | $g(\cdot)$ | **Transform** — signal to position | identity, $\operatorname{sign}$, clip, rank, $\tanh$, $z e^{-z^2/4}$, threshold |
 
-Two things follow immediately. First, **the design space is a product of choices and not a list.** The literature has hundreds of "indicators", but only a few dozen genuinely distinct points in this space. Second, **the axes are not equally important.** Empirically, $b$ and $\mathcal{N}$ drive results, and so does the kernel's *horizon*, though not its *shape*. $g$ matters for turnover and tails. The kernel's shape barely matters at all.
+Two things follow immediately. First, the design space is a product of choices and not a list. The literature has hundreds of "indicators", but only a few dozen distinct points in this space. Second, **the axes are not equally important.** Empirically, $b$ and $\mathcal{N}$ drive results, and so does the kernel's *horizon*, though not its *shape*. $g$ matters for turnover and tails. The kernel's shape barely matters at all.
 
 Three families fall partly outside the master form and need separate treatment:
 
@@ -1968,9 +1966,9 @@ The table lists the common benchmarks and what each one isolates.
 | $\hat\beta_i' f_t$ (factor model) | Residual momentum | Dollar- and factor-neutral | Pure idiosyncratic |
 | $\hat\beta_i'f_t$ with industry dummies | Industry-neutral momentum | Also industry-neutral | Within-industry idiosyncratic |
 
-Reading down the table, each row is a more aggressive projection. Each step removes a component of return, and with it both that component's risk and its expected return. **The choice of benchmark determines which risks earn the strategy a return.** Cross-sectional momentum earns a return for taking industry and factor bets. Residual momentum forgoes that return in exchange for a much better crash profile. Neither is right. They are different products.
+Reading down the table, each row is a more aggressive projection. Each step removes a component of return, and with it both that component's risk and its expected return. The choice of benchmark determines which risks earn the strategy a return. Cross-sectional momentum earns a return for taking industry and factor bets. Residual momentum forgoes that return in exchange for a much better crash profile. Neither is right. They are different products.
 
-An identity ties the first and fourth rows together. **Cross-sectional momentum is time-series momentum applied to market-relative returns.** The two are the same operator with different benchmarks, not different phenomena. [Goyal & Jegadeesh (2018)](https://doi.org/10.1093/rfs/hhx131){target="_blank"} make essentially this point formally. They show that the difference between the two is largely a time-varying net long position in the market.
+An identity ties the first and fourth rows together. Cross-sectional momentum is time-series momentum applied to market-relative returns. The two apply the same operator with different benchmarks. [Goyal & Jegadeesh (2018)](https://doi.org/10.1093/rfs/hhx131){target="_blank"} make essentially this point formally. They show that the difference between the two is largely a time-varying net long position in the market.
 
 ## 5.5 Relationships and equivalences
 
@@ -1996,7 +1994,7 @@ The table lists exact and approximate identities between the measures. Knowing t
 | Trend-following P&L $\propto \sigma^2_{\text{long}} - \sigma^2_{\text{short}} \propto \mathrm{VR}(q)-1$ | Leading order ([Dao et al., 2017](https://arxiv.org/abs/1607.02410){target="_blank"}) |
 | Trend-following payoff $\approx$ long lookback straddle | Empirical ([Fung & Hsieh, 2001](https://doi.org/10.1093/rfs/14.2.313){target="_blank"}) |
 
-The last three rows say that a trend follower's P&L, the variance ratio and an option payoff are three descriptions of one thing. Of all the connections in this chapter, this one is the most important to understand.
+The last three rows say that a trend follower's P&L, the variance ratio and an option payoff are three descriptions of one thing. This relation determines the effective lookback.
 
 ---
 
@@ -2012,15 +2010,15 @@ The last three rows say that a trend follower's P&L, the variance ratio and an o
 
 # 6. Practical implementation {#6-practical-implementation}
 
-This section covers the decisions that determine whether a correct signal becomes a profitable strategy. [Practice] The ordering of impact is roughly **look-ahead bias > costs and capacity > normalization and vol scaling > horizon > everything else.** The first two can turn a real edge into a fictitious one or an unimplementable one. Most people spend their time on the last item.
+This section covers the decisions that determine whether a correct signal becomes a profitable strategy. [Practice] The ordering of impact is roughly look-ahead bias > costs and capacity > normalization and vol scaling > horizon > everything else. The first two can turn a real edge into a fictitious one or an unimplementable one. Most people spend their time on the last item.
 
 ## 6.1 Lookback selection
 
 **Do not optimize a single lookback.** The parameter surface for momentum is noisy. The lookback that maximizes the in-sample Sharpe ratio is a heavily biased estimate of the best out-of-sample lookback. Instead, follow five steps:
 
-1. **Derive a prior from the structure of the data.** Compute the variance-ratio profile (§4.5.1) and the IC term structure (§4.5.4) on a *research* sample. These show which horizons carry momentum in this market, before any model fit.
-2. **Check that the parameter surface is a plateau, not a peak.** Plot the Sharpe ratio (or the IC) against the lookback. A broad region of similar performance is evidence of a real effect. An isolated spike is evidence of overfitting. **[Practice]** The diagnostic is cheap. **Recommendation: treat a spiky surface as disqualifying.**
-3. **Ensemble across horizons rather than choosing one.** Average the normalized signals from several lookbacks:
+1. Derive a prior from the structure of the data. Compute the variance-ratio profile (§4.5.1) and the IC term structure (§4.5.4) on a *research* sample. These show which horizons carry momentum in this market, before any model fit.
+2. Check that performance remains similar across a range of nearby parameter values. Plot the Sharpe ratio (or the IC) against the lookback. A broad region of similar performance is evidence of a real effect. An isolated spike is evidence of overfitting. **[Practice]** The diagnostic is cheap. Recommendation: treat a spiky surface as disqualifying.
+3. Ensemble across horizons rather than choosing one. Average the normalized signals from several lookbacks:
    $$s_t = \frac{1}{M}\sum_{m=1}^{M} \frac{r_{t-L_m:t}}{\hat\sigma_t\sqrt{L_m}}, \qquad L_m \in \{21, 63, 126, 252\}$$
    **[Fact]** Ensembling across horizons reliably improves out-of-sample robustness, at a small cost in in-sample Sharpe ratio. The mechanism is simple. Ensembling averages over parameter uncertainty, and the horizon at which momentum is strongest varies over time.
 4. **Space horizons geometrically**, not arithmetically. Lookbacks of 21, 63, 126 and 252 days span the space efficiently. Lookbacks of 60, 70, 80 and 90 do not span it efficiently, because those four signals are nearly the same signal.
@@ -2036,8 +2034,8 @@ A precise and underappreciated result applies here ([Merton, 1980](<https://doi.
 
 Take a diffusion with drift $\mu$ and volatility $\sigma$, observed over a calendar span $T$ with $n$ samples. Then $\operatorname{SE}(\hat\mu) = \sigma/\sqrt{T}$, *independent of $n$*. Meanwhile $\operatorname{SE}(\hat\sigma) \approx \sigma/\sqrt{2n}$, which shrinks with $n$. The consequences are direct:
 
-- **For the momentum signal, a drift-like quantity, the calendar span of the history matters.** Ten years of daily data contain roughly the same information about drift as 10 years of 5-minute data. This is why data fundamentally limit momentum research, and why histories spanning decades and broad cross-sections are so valuable.
-- **For volatility, the normalizer, use the highest frequency that the pipeline can handle cleanly.** Intraday realized volatility is far more precise than daily close-to-close volatility. It needs careful handling of microstructure noise. Use 5-minute sampling or a noise-robust estimator rather than tick-by-tick data.
+- For the momentum signal, a drift-like quantity, the calendar span of the history matters. Ten years of daily data contain roughly the same information about drift as 10 years of 5-minute data. This is why data fundamentally limit momentum research, and why histories spanning decades and broad cross-sections are so valuable.
+- For volatility, the normalizer, use the highest frequency that the pipeline can handle cleanly. Intraday realized volatility is far more precise than daily close-to-close volatility. It needs careful handling of microstructure noise. Use 5-minute sampling or a noise-robust estimator rather than tick-by-tick data.
 
 Three other considerations bear on frequency. First, match the bar frequency to the horizon. Daily bars suit multi-month momentum, and tick data for a 6-month signal adds considerable noise and no benefit. Second, intraday data carry intraday seasonality, the U-shaped pattern in volume and volatility. Remove it before any normalization. Third, for multi-market portfolios, decide explicitly what "daily" means. Each market's own close is non-synchronous and creates spurious lead-lag. A common snapshot time avoids that.
 
@@ -2045,8 +2043,8 @@ Three other considerations bear on frequency. First, match the bar frequency to 
 
 Monthly signals formed from 12-month lookbacks share 11 months of data between consecutive observations. This has three consequences:
 
-1. **Overlap inflates test statistics.** For $h$-period overlapping observations, the effective sample size is roughly $T/h$, not $T$. A naive $t$-statistic can exceed the correct value by a factor of $\sqrt h$ in the worst case.
-2. **The fix for inference** is HAC standard errors, using [Newey & West (1987)](https://doi.org/10.2307/1913610){target="_blank"} with a lag truncation of at least $h-1$ (Hansen & Hodrick, 1980, for the case of overlapping forecasts). Researchers know that even these are undersized in small samples. The honest approach reports both HAC-corrected statistics and a block-bootstrap distribution (§7.7.1).
+1. **Overlap inflates test statistics.** For $h$-period overlapping observations, the effective sample size is roughly $T/h$, not $T$. An unadjusted $t$-statistic can exceed the correct value by a factor of $\sqrt h$ in the worst case.
+2. **The fix for inference** is HAC standard errors, using [Newey & West (1987)](https://doi.org/10.2307/1913610){target="_blank"} with a lag truncation of at least $h-1$ (Hansen & Hodrick, 1980, for the case of overlapping forecasts). Researchers know that even these are undersized in small samples. A suitable inference procedure reports both HAC-corrected statistics and a block-bootstrap distribution (§7.7.1).
 3. **A cleaner alternative for strategy evaluation** forms overlapping portfolios properly. Jegadeesh and Titman's original approach holds $H$ sub-portfolios at once, each formed a month apart and each held for $H$ months. The aggregate portfolio then rebalances monthly, with $1/H$ turnover. This uses all the data without pretending the observations are independent. It also produces a return series that standard tools can evaluate.
 
 **[Practice]** Report the equivalent non-overlapping sample size prominently. "20 years of monthly data with a 12-month lookback" sounds like 240 observations and behaves more like 20.
@@ -2057,7 +2055,7 @@ Monthly signals formed from 12-month lookbacks share 11 months of data between c
 
 - **Always normalize before combining.** Simple averaging of signals on different scales weights them in effect by their variances and not by intent.
 - **Separate signal smoothing from position smoothing.** Smoothing the signal changes the prediction and adds lag. Smoothing the position changes only turnover. To reduce costs, smooth the *position*: $w_t = \theta w_t^{\text{target}} + (1-\theta)w_{t-1}$. This is more than a heuristic. It approximates the optimal policy under quadratic transaction costs ([Gârleanu & Pedersen, 2013](https://research.cbs.dk/en/publications/a781b731-1e3f-4875-b746-db13b3a88b9e){target="_blank"}). In that policy the optimal trade is a partial step toward an "aim" portfolio.
-- **No-trade bands** are the other standard cost control. Rebalance only when $|w^{\text{target}} - w^{\text{current}}|$ exceeds a threshold. Under proportional costs, the optimal policy genuinely has this form. Bands introduce path dependence into the backtest, so implement them in the simulator, not as a filter applied afterwards.
+- **No-trade bands** are the other standard cost control. Rebalance only when $|w^{\text{target}} - w^{\text{current}}|$ exceeds a threshold. Under proportional costs, the optimal policy has this form. Bands introduce path dependence into the backtest, so implement them in the simulator, not as a filter applied afterwards.
 - **Avoid double smoothing.** Almost certainly nobody has computed the effective lag of an EWMA of a moving average of a smoothed price. Compute the transfer function of the composition, or at least its centre of mass.
 
 ## 6.5 Handling gaps, holidays and non-synchronous data
@@ -2066,8 +2064,8 @@ These problems are practical and frequent:
 
 - **Overnight gaps.** Close-to-close returns include the overnight move, and open-to-close returns do not. Signals built on one and executed against the other are inconsistent. Decide once.
 - **Trading halts and limit moves.** A halted or limit-locked instrument has no tradable price. Carrying the last print forward creates artificial zero-return bars, which deflate volatility estimates and inflate the Sharpe ratio.
-- **Cross-market holidays.** In a global futures portfolio, markets close on different days. Forward-filling introduces artificial zero returns and spurious cross-market lead-lag. **[Practice]** Prefer computing returns only on days a market actually traded, and handle the resulting ragged panel explicitly. State-space methods have a genuine advantage here, because they handle missing observations natively.
-- **The futures roll.** This is the largest source of silent error in futures momentum research. Build a continuous series by one of two methods. Back-adjustment subtracts the roll gap from all history. It can produce negative prices in long histories, and it makes percentage returns meaningless before the adjustment point. Ratio adjustment multiplies instead. It preserves positive prices and the meaning of returns, and it is generally preferable. **Never compute returns across an unadjusted roll.** The resulting spurious jump is often larger than any real signal. Back-adjusted price *levels* are not real prices, so any measure that uses price levels, such as channel position or the 52-week high, needs careful computation.
+- **Cross-market holidays.** In a global futures portfolio, markets close on different days. Forward-filling introduces artificial zero returns and spurious cross-market lead-lag. **[Practice]** Prefer computing returns only on days a market traded, and handle the resulting ragged panel explicitly. State-space methods have a genuine advantage here, because they handle missing observations natively.
+- **The futures roll.** The continuous-series construction affects measured returns and signals. Build a continuous series by one of two methods. Back-adjustment subtracts the roll gap from all history. It can produce negative prices in long histories, and it makes percentage returns meaningless before the adjustment point. Ratio adjustment multiplies instead. It preserves positive prices and the meaning of returns, and it is generally preferable. Never compute returns across an unadjusted roll. The resulting spurious jump is often larger than any real signal. Back-adjusted price *levels* are not real prices, so any measure that uses price levels, such as channel position or the 52-week high, needs careful computation.
 - **Currency.** For international portfolios, decide whether signals use local-currency or base-currency returns. The two differ. Using base-currency returns unintentionally mixes FX momentum into equity momentum.
 
 ## 6.6 Outliers
@@ -2077,9 +2075,9 @@ Momentum signals are sums of returns, and sums are not robust. A single erroneou
 Two thresholds serve two different jobs. A loose threshold bounds values automatically. A tight threshold flags values for human attention.
 
 - **Winsorize, don't drop.** Clip every return at, say, ±5 standard deviations based on the median absolute deviation (§4.3.3). This preserves the observation count and the direction, while bounding the influence of any single bar on the signal. Dropping creates its own biases, because the dropped bars are not missing at random.
-- **Flag and inspect separately.** Raise an alert on the genuinely implausible. Examples are returns beyond about 10 robust standard deviations, price moves inconsistent with the bar's own high and low, and zero-volume bars with nonzero returns. These cases need a human, not a rule. Log and inspect them, and do not repair them silently.
-- **Distinguish errors from events.** A −40% day may be a bad tick or a real crash, and the two need opposite handling. Cross-check four things. Check whether the move appears in the high and low. Check whether there is corresponding volume. Check whether related instruments move. Check whether there was a corporate action. **[Practice]** In equity data, the most common cause of a "−40% day" is an unadjusted corporate action. The second most common is a real event.
-- **Use robust estimators where they are cheap.** Examples are median-based volatility (MAD), trimmed means, and the Theil–Sen regression slope instead of OLS. The loss of efficiency is small, and the gain in robustness is large.
+- **Flag and inspect separately.** Raise an alert on the implausible. Examples are returns beyond about 10 robust standard deviations, price moves inconsistent with the bar's own high and low, and zero-volume bars with nonzero returns. These cases require manual review. Log and inspect them, and record any repair.
+- **Distinguish errors from events.** A −40% day may be a bad tick or a real crash, and the two need opposite handling. Cross-check four things. Check whether the move appears in the high and low. Check whether there is corresponding volume. Check whether related instruments move. Check whether there was a corporate action. **[Practice]** In equity data, a possible cause of a "−40% day" is an unadjusted corporate action. The second most common is a real event.
+- Use robust estimators where they are cheap. Examples are median-based volatility (MAD), trimmed means, and the Theil–Sen regression slope instead of OLS. The loss of efficiency is small, and the gain in robustness is large.
 - **Always winsorize cross-sectionally before z-scoring** (§4.3.3).
 
 ## 6.7 Volatility scaling
@@ -2109,15 +2107,15 @@ Momentum is a *high-turnover* strategy, so costs are large. They decide whether 
 
 $$\text{cost per trade} \;=\; \underbrace{\tfrac{1}{2}\,\text{spread}}_{\text{immediate}} \;+\; \underbrace{Y\,\sigma\sqrt{Q/V}}_{\text{impact (square-root law)}} \;+\; \underbrace{\text{fees, borrow, financing}}_{\text{explicit}}$$
 
-Every term is a **fraction of the notional traded**. So the terms add, and they compare directly with an alpha also expressed in return units. The spread is the relative bid-ask spread, $\sigma$ is the daily return volatility, and $Q/V$ is the order as a fraction of daily volume (§1.3). The square-root term binds at scale, and its concavity is the key economic fact. **Doubling the size of a trade raises its cost per share by only $\sqrt2$.** Capacity therefore degrades gradually rather than catastrophically. It does degrade, however, and total cost still rises by $2\sqrt2$.
+Every term is a **fraction of the notional traded**. So the terms add, and they compare directly with an alpha also expressed in return units. The spread is the relative bid-ask spread, $\sigma$ is the daily return volatility, and $Q/V$ is the order as a fraction of daily volume (§1.3). The square-root term binds at scale, and its concavity is the key economic fact. Doubling the size of a trade raises its cost per share by only $\sqrt2$. Capacity therefore degrades gradually rather than catastrophically. It does degrade, however, and total cost still rises by $2\sqrt2$.
 
-**Capacity.** A rough but genuinely useful calculation follows. Suppose a strategy has expected gross alpha $\alpha$ per unit of turnover, and trades $Q$ against volume $V$. Net alpha goes to zero when $Y\sigma\sqrt{Q/V} = \alpha$, which gives
+**Capacity.** A rough but useful calculation follows. Suppose a strategy has expected gross alpha $\alpha$ per unit of turnover, and trades $Q$ against volume $V$. Net alpha goes to zero when $Y\sigma\sqrt{Q/V} = \alpha$, which gives
 
 $$Q^\ast \;\approx\; V\left(\frac{\alpha}{Y\sigma}\right)^{\!2}$$
 
 Run this calculation before building anything. It answers "how much money can this hold" in one line. Because capacity depends on the square of $\alpha/\sigma$, small differences in edge produce large differences in capacity.
 
-**The evidence conflicts.** **[Contested]** Academic estimates of costs use quoted spreads and effective-spread proxies ([Lesmond, Schill & Zhou, 2004](https://doi.org/10.2139/ssrn.256926){target="_blank"}; [Novy-Marx & Velikov, 2016](https://doi.org/10.3386/w20721){target="_blank"}). These estimates find that costs consume momentum's profits substantially or entirely, especially in the short leg and in small caps. [Frazzini, Israel & Moskowitz (2018)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3229719){target="_blank"} used about $1.7 trillion of AQR's own live executions. They find real-world costs roughly an order of magnitude lower than those proxies, and conclude that momentum remains implementable at very large scale. Both sides have a point. Quoted-spread proxies genuinely overstate the costs a patient, opportunistic trader pays. AQR's estimates come from a firm with best-in-class execution and an interest in the answer. **[Practice]** The view taken here is that costs are much lower than naive proxies suggest *if* the trader trades patiently and can shape participation. Otherwise they are much higher than AQR's numbers.
+**The evidence conflicts.** **[Contested]** Academic estimates of costs use quoted spreads and effective-spread proxies ([Lesmond, Schill & Zhou, 2004](https://doi.org/10.2139/ssrn.256926){target="_blank"}; [Novy-Marx & Velikov, 2016](https://doi.org/10.3386/w20721){target="_blank"}). These estimates find that costs consume momentum's profits substantially or entirely, especially in the short leg and in small caps. [Frazzini, Israel & Moskowitz (2018)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3229719){target="_blank"} used about $1.7 trillion of AQR's own live executions. They find real-world costs roughly an order of magnitude lower than those proxies, and conclude that momentum remains implementable at very large scale. Both sides have a point. Quoted-spread proxies can overstate the costs a patient, opportunistic trader pays. AQR's estimates come from a firm with best-in-class execution and an interest in the answer. **[Practice]** The view taken here is that costs are much lower than quoted-spread proxies suggest *if* the trader trades patiently and can shape participation. Otherwise they are much higher than AQR's numbers.
 
 **Turnover control.** The main methods, in order of effectiveness, are:
 
@@ -2132,7 +2130,7 @@ Run this calculation before building anything. It answers "how much money can th
 
 ## 6.9 Regime dependence and parameter sensitivity
 
-§1.4 established **regime conditioning** as first-order. The main practical approaches are listed below in increasing order of complexity. In the view taken here, the confidence they deserve decreases in the same order.
+§1.4 established **regime conditioning** as first-order. The main practical approaches are listed below in increasing order of complexity. In the view taken here, the strength of the supporting evidence decreases in the same order.
 
 1. **Volatility scaling** (§6.7). It conditions on regime implicitly and robustly, by reducing exposure in exactly the high-volatility states where momentum crashes occur. **[Fact]** It captures most of the available benefit, which is why the result of Barroso and Santa-Clara is so valuable.
 2. **Conditioning on the market state.** Reduce momentum exposure after market declines ([Cooper, Gutierrez & Hameed, 2004](https://doi.org/10.2139/ssrn.299927){target="_blank"}; [Daniel & Moskowitz, 2016](https://doi.org/10.3386/w20439){target="_blank"}). This is simple and well documented, and it has few parameters.
@@ -2143,26 +2141,26 @@ Run this calculation before building anything. It answers "how much money can th
 
 - **Plateau test.** Vary each parameter over a wide range and plot the performance surface. The aim is plateaus.
 - **Perturbation test.** Jitter all parameters at random by ±20% simultaneously, 1,000 times, and examine the *distribution* of outcomes. If the median is far below the tuned value, the strategy is overfit.
-- **Count the degrees of freedom.** Every threshold, window and filter is a parameter, including the ones chosen "obviously". Feed the honest count into the multiple-testing correction (§7.6).
-- **Prefer forms with few or no parameters** where performance is comparable. A signal with two parameters that performs 90% as well as one with eight is the better signal.
+- **Count the degrees of freedom.** Every threshold, window and filter is a parameter, including the ones chosen "obviously". Feed the recorded count into the multiple-testing correction (§7.6).
+- Prefer forms with few or no parameters where performance is comparable. A signal with two parameters that performs 90% as well as one with eight is the better signal.
 
 ## 6.10 Avoiding look-ahead bias
 
 Look-ahead bias invalidates many backtests. It is a family of bugs and not a single bug. Most instances are silent. They produce excellent results with no error message.
 
-**A checklist, ordered roughly by how often each item causes real damage in practice:**
+A checklist, ordered roughly by how often each item causes real damage in practice:
 
 1. **Retroactively adjusted prices.** Adjustment factors for splits and dividends apply to the *entire history* when the event occurs. If a database stores prices adjusted as of today, a backtest "on 2015-06-01" sees prices adjusted for a 2018 split. For total-return momentum, this is usually acceptable, because the adjusted series is the correct total-return series. For anything that uses price *levels*, such as a $5 minimum-price filter, channel position or the 52-week high, it is a genuine leak. Use point-in-time unadjusted prices with as-of adjustment factors.
 2. **Survivorship bias.** A universe built from securities listed today excludes every company whose price fell to zero. **[Fact]** This inflates momentum backtests substantially, because momentum's short leg consists precisely of the names that later fail. Use a point-in-time universe that includes delisted securities with proper delisting returns. CRSP provides these, and many vendors do not.
 3. **Look-ahead in index membership.** Using today's S&P 500 constituents for a 2005 backtest is a severe and very common leak. It selects companies that *became* large.
-4. **Timing from signal to execution.** If the signal uses the close of day $t$, the trade cannot happen at the close of day $t$. Trade at the open of $t+1$ or the close of $t+1$, or model a realistic execution window. **[Practice]** The "signal at close, fill at the same close" bug is the most common single cause of an implausibly good backtest. Its effect is largest for short-horizon signals.
+4. **Timing from signal to execution.** If the signal uses the close of day $t$, the trade cannot happen at the close of day $t$. Trade at the open of $t+1$ or the close of $t+1$, or model a realistic execution window. **[Practice]** The "signal at close, fill at the same close" bug can inflate backtested performance. Its effect is largest for short-horizon signals.
 5. **Two-sided filters.** Anything centred or applied with `filtfilt`, the HP filter, and smoothed (as opposed to filtered) state-space estimates. See §4.8.
 6. **Full-sample normalization.** Computing z-scores, winsorization thresholds, scalers or PCA loadings over the whole sample. Use expanding or rolling windows.
 7. **Restated fundamentals and macro data.** If the strategy conditions momentum on any fundamental or macro variable, use point-in-time vintages. GDP, earnings and index levels are all revised.
-8. **Mapping of corporate actions and identifiers.** Ticker reuse, where a new company takes over a delisted ticker, silently splices two unrelated price series. Map by permanent identifiers.
-9. **Parameter selection on the full sample.** This is the most consequential and least visible form. A lookback chosen by looking at full-sample results turns the "out-of-sample" test into an in-sample one. This is the subject of §7.
+8. **Mapping of corporate actions and identifiers.** Ticker reuse, where a new company takes over a delisted ticker, splices two unrelated price series. Map by permanent identifiers.
+9. **Parameter selection on the full sample.** This form also requires accounting for decisions made outside the recorded search. A lookback chosen by looking at full-sample results turns the "out-of-sample" test into an in-sample one. This is the subject of §7.
 
-[Practice] **Recommendation: shift every signal back by one extra bar and rerun the backtest.** If performance falls sharply, the edge comes from the last bar, and the timing assumptions need very close scrutiny. Legitimate multi-month momentum should be almost unaffected by a one-day delay.
+[Practice] Recommendation: shift every signal back by one extra bar and rerun the backtest. If performance falls sharply, the edge comes from the last bar, and the timing assumptions need very close scrutiny. Legitimate multi-month momentum should be almost unaffected by a one-day delay.
 
 ---
 
@@ -2172,7 +2170,7 @@ Look-ahead bias invalidates many backtests. It is a family of bugs and not a sin
 > 2. **Don't optimize a lookback. Ensemble lookbacks spaced geometrically**, and demand a plateau in the parameter surface, not a peak.
 > 3. **Higher sampling frequency helps volatility estimation, not drift estimation** ([Merton, 1980](<https://doi.org/10.1016/0304-405x(80)90007-0>){target="_blank"}). Calendar span limits momentum research. Use high-frequency data for the denominator only.
 > 4. Overlapping windows inflate $t$-statistics by up to $\sqrt h$. Use HAC errors, and report the effective sample size.
-> 5. **Futures roll adjustment and corporate-action adjustment are the two main silent sources of error** in price-based research. Ratio-adjust futures, and use point-in-time adjustment factors for equities.
+> 5. **Futures roll adjustment and corporate-action adjustment are the two main sources of measurement error** in price-based research. Ratio-adjust futures, and use point-in-time adjustment factors for equities.
 > 6. Volatility scaling applies in three places: signal, position and portfolio. Applying it more than once is fine, but it must be deliberate.
 > 7. **Compute capacity before building:** $Q^\ast \approx V(\alpha/Y\sigma)^2$. The square-root impact law makes this a one-line calculation.
 > 8. The evidence on costs conflicts. Quoted-spread proxies overstate them for patient traders. Live-execution studies from interested parties understate them for everyone else. Model them for the strategy at hand.
@@ -2189,7 +2187,7 @@ Look-ahead bias invalidates many backtests. It is a family of bugs and not a sin
 
 ## 7.1 The evaluation ladder
 
-The most common evaluation mistake is applying strategy-level metrics to a signal, or signal-level metrics to a deployment decision. Evaluation proceeds in stages. Each stage has its own question, its own metrics and its own failure modes, as the figure shows.
+An evaluation error is applying strategy-level metrics to a signal, or signal-level metrics to a deployment decision. Evaluation proceeds in stages. Each stage has its own question, its own metrics and its own failure modes, as the figure shows.
 
 ```{=html}
 <img class="mdd-fig" src="quant-research/figures/evaluation_ladder.svg"
@@ -2202,7 +2200,7 @@ The most common evaluation mistake is applying strategy-level metrics to a signa
 \end{center}
 ```
 
-**Fail fast at the top.** Stage 1 is cheap and rejects most ideas. Stage 5 is expensive. Running a full portfolio backtest on a signal whose IC has not been measured is the wrong order. Most people nonetheless follow that order, because backtests are more fun than correlations.
+**Recommendation.** Measure the signal’s information coefficient before constructing a full portfolio backtest. This checks predictive content before introducing sizing and execution assumptions.
 
 ## 7.2 Validation protocols
 
@@ -2210,9 +2208,9 @@ The most common evaluation mistake is applying strategy-level metrics to a signa
 
 The standard prescription is to develop on a training period and validate on a held-out period. This is necessary but *insufficient*, for the reason below:
 
-> **A held-out sample can be used only once.** As soon as a researcher looks at the out-of-sample results and goes back to modify the strategy, that sample becomes in-sample. Every later "out-of-sample" test on it is contaminated, and the contamination compounds silently.
+> **A held-out sample can be used only once.** As soon as a researcher looks at the out-of-sample results and goes back to modify the strategy, that sample becomes in-sample. Every later "out-of-sample" test on it is contaminated, and repeated reuse increases that contamination.
 
-In practice, researchers iterate dozens of times against the same "out-of-sample" period. The result is a strategy fitted to the full history through a slow, undocumented search. Because the search is undocumented, no one can correct for it. This is why the multiple-testing methods of §7.6 exist. It is also why the only genuinely clean out-of-sample test is **live paper trading on data that did not exist when the researcher built the model**.
+In practice, researchers iterate dozens of times against the same "out-of-sample" period. The result is a strategy fitted to the full history through a slow, undocumented search. Because the search is undocumented, no one can correct for it. This is why the multiple-testing methods of §7.6 exist. It is also why a prospective out-of-sample test is live paper trading on data that did not exist when the researcher built the model.
 
 **[Practice]** A workable discipline splits the data three ways. A *train* period allows free development. A *validation* period allows iteration, and the researcher counts every iteration. A **locked holdout** allows exactly one test, at the end, with a decision rule registered in advance. Record the number of configurations tried, because §7.6 needs it.
 
@@ -2244,7 +2242,7 @@ Walk-forward validation is the core protocol for developing time-series strategi
 \end{center}
 ```
 
-At each step, fit or select the parameters on the training window, apply them unchanged to the test window, record the results, and advance. Concatenating the test segments gives a single out-of-sample track record. The model predicted every observation genuinely from prior information alone.
+At each step, fit or select the parameters on the training window, apply them unchanged to the test window, record the results, and advance. Concatenating the test segments gives a single out-of-sample track record. The model predicted every observation from prior information alone.
 
 **Strengths.** It respects causality, and it simulates the actual process of research and redeployment. It produces a usable out-of-sample series. It also reveals parameter *instability* over time. Plot the selected parameters. If they change erratically, the optimization is fitting noise.
 
@@ -2275,15 +2273,15 @@ The figure shows a purged, embargoed split.
 
 **[Practice]** For cross-sectional equity work, also **group by date**. All assets on the same day must go to the same fold, because they are not independent observations.
 
-### 7.2.5 What good practice actually looks like
+### 7.2.5 What good practice looks like
 
 A defensible protocol has eight steps, in order:
 
-1. Fix the universe, the data pipeline and the cost model *before* looking at any performance.
+1. Fix the universe, the data pipeline and the cost model before looking at any performance.
 2. Explore on a training period, form hypotheses, and count the configurations tried.
 3. Validate walk-forward, with purging where labels overlap.
 4. Compute the full suite of metrics (§7.3–7.5) on the concatenated out-of-sample series.
-5. Apply a multiple-testing correction, using the honest trial count (§7.6).
+5. Apply a multiple-testing correction, using the recorded trial count (§7.6).
 6. Bootstrap for confidence intervals (§7.7).
 7. Touch the locked holdout once.
 8. Paper trade before allocating capital. **[Practice]** A paper-trading period of 6–12 months catches implementation bugs, differences between data vendors, and misestimated costs that no backtest will.
@@ -2296,9 +2294,9 @@ $$\mathrm{IC}_t = \operatorname{Corr}_{i}\!\left(s_{i,t},\; r_{i,t+1:t+h}\right)
 
 The IC is the main signal-quality metric. Report the full time series of $\mathrm{IC}_t$, not just its mean.
 
-**Calibration for what "good" means. [Fact]** A monthly cross-sectional IC of 0.02–0.05 is a useful equity signal, and 0.05–0.10 is excellent. Search for a bug or a leak when the IC stays above 0.15 over a large liquid universe. **Useful financial signals explain a tiny fraction of variance.**
+Calibration for what "good" means. [Fact] A monthly cross-sectional IC of 0.02–0.05 is a useful equity signal, and 0.05–0.10 is excellent. Search for a bug or a leak when the IC stays above 0.15 over a large liquid universe. Useful financial signals explain a tiny fraction of variance.
 
-**The IC-IR, the information ratio of the IC,** is
+The IC-IR, the information ratio of the IC, is
 
 $$\mathrm{IC\text{-}IR} = \frac{\overline{\mathrm{IC}}}{\operatorname{sd}(\mathrm{IC}_t)}, \qquad t\text{-stat} = \mathrm{IC\text{-}IR}\cdot\sqrt{T}$$
 
@@ -2312,13 +2310,13 @@ $$\mathrm{IR} \;\approx\; \mathrm{IC}\cdot\sqrt{\mathrm{breadth}}$$
 
 $$\mathrm{IR} \;\approx\; \mathrm{TC}\cdot\mathrm{IC}\cdot\sqrt{\mathrm{breadth}}$$
 
-**This is the most useful formula for deciding what to work on.** Raising the IC from 0.03 to 0.035 is hard. Raising the transfer coefficient from 0.5 to 0.58 has the same effect and is often much easier. To do it, relax a constraint, reduce a cost, or widen a band. **[Practice]** Most practitioners' realized TC is 0.3–0.6. So implementation, not prediction, loses most of the theoretical alpha. [Edge as Information](edge_as_information.html) develops this framework in full.
+This formula separates forecast accuracy, breadth and implementation constraints. Raising the IC from 0.03 to 0.035 is hard. Raising the transfer coefficient from 0.5 to 0.58 has the same effect and is often much easier. To do it, relax a constraint, reduce a cost, or widen a band. **[Practice]** Most practitioners' realized TC is 0.3–0.6. So implementation, not prediction, loses most of the theoretical alpha. [Edge as Information](edge_as_information.html) develops this framework in full.
 
 ### 7.3.2 Rank correlation (Spearman IC)
 
 $$\mathrm{IC}^{\text{rank}}_t = \operatorname{Corr}\!\left(\operatorname{rank}(s_{\cdot,t}),\; \operatorname{rank}(r_{\cdot,t+1})\right)$$
 
-**For cross-sectional work, strongly prefer the rank IC to the Pearson IC.** Financial returns have fat tails, and a single extreme return can dominate a Pearson correlation across hundreds of names. Consider a Pearson IC on a 500-stock universe in a month when one biotech stock rises 300%. It essentially measures that one stock. The Spearman correlation is immune to this.
+For cross-sectional work, strongly prefer the rank IC to the Pearson IC. Financial returns have fat tails, and a single extreme return can dominate a Pearson correlation across hundreds of names. Consider a Pearson IC on a 500-stock universe in a month when one biotech stock rises 300%. It essentially measures that one stock. The Spearman correlation is immune to this.
 
 **[Practice]** Report both. A large gap between the Pearson and Spearman ICs means the signal's apparent value is concentrated in the extremes. The cause may be real, because momentum has fat-tailed payoffs. It may also be one data error.
 
@@ -2326,7 +2324,7 @@ $$\mathrm{IC}^{\text{rank}}_t = \operatorname{Corr}\!\left(\operatorname{rank}(s
 
 For a univariate predictor, $R^2 \approx \mathrm{IC}^2$. An IC of 0.05 gives $R^2 = 0.25\%$.
 
-**This small number is no reason for discouragement and no argument against the signal.** [Campbell & Thompson (2008)](http://nrs.harvard.edu/urn-3:HUL.InstRepos:2622619){target="_blank"} show that a monthly out-of-sample $R^2$ of 0.5% is economically large for a mean-variance investor. Returns are almost all noise. Explaining a small fraction of a large variance is worth a great deal to an investor who can lever and diversify.
+This small number is no reason for discouragement and no argument against the signal. [Campbell & Thompson (2008)](http://nrs.harvard.edu/urn-3:HUL.InstRepos:2622619){target="_blank"} show that a monthly out-of-sample $R^2$ of 0.5% is economically large for a mean-variance investor. Returns are almost all noise. Explaining a small fraction of a large variance is worth a great deal to an investor who can lever and diversify.
 
 Use the **out-of-sample** $R^2$ against a benchmark forecast, usually the historical mean:
 
@@ -2338,21 +2336,21 @@ It can be negative, and for published predictors it frequently is. [Goyal & Welc
 
 **The hit rate** is the fraction of directional calls that are correct. Two cautions apply.
 
-**(a) The right benchmark is the hit rate that the IC implies, not 50%.** For a jointly normal signal and return, the orthant-probability identity gives
+(a) The right benchmark is the hit rate that the IC implies, not 50%. For a jointly normal signal and return, the orthant-probability identity gives
 
 $$\Pr[\operatorname{sign}(s) = \operatorname{sign}(r)] = \frac12 + \frac{\arcsin(\mathrm{IC})}{\pi}$$
 
-An IC of 0.05 corresponds to a hit rate of **51.6%**. A hit rate of 55% implies an IC near 0.16. For a liquid universe, that IC should prompt suspicion, not pleasure. A reported hit rate of 70% on liquid instruments indicates a bug, a tiny sample, or a strategy with catastrophic tail losses.
+An IC of 0.05 corresponds to a hit rate of **51.6%**. A hit rate of 55% implies an IC near 0.16. For a liquid universe, that IC warrants checks for leakage and selection bias. A reported hit rate of 70% on liquid instruments indicates a bug, a tiny sample, or a strategy with extreme tail losses.
 
-**(b) The hit rate is nearly irrelevant to profitability.** Expected value determines profitability:
+(b) The hit rate is nearly irrelevant to profitability. Expected value determines profitability:
 
 $$\mathbb{E}[\text{P\&L}] = p\cdot \mathbb{E}[\text{win}] - (1-p)\cdot \mathbb{E}[|\text{loss}|]$$
 
-**[Fact]** Trend-following strategies typically have hit rates of 30–45%. They are profitable because the ratio of win size to loss size exceeds 2:1. Optimizing for hit rate destroys trend strategies. It pushes the strategy to take profits early and let losses run, which is the opposite of what makes trend strategies work. **A high hit rate combined with a low payoff ratio is the pattern of a short-volatility strategy.** Such a strategy looks excellent until it fails.
+**[Fact]** Trend-following strategies typically have hit rates of 30–45%. They are profitable because the ratio of win size to loss size exceeds 2:1. Optimizing for hit rate can reduce trend returns by removing infrequent large gains. It pushes the strategy to take profits early and let losses run, which is the opposite of what makes trend strategies work. A high hit rate combined with a low payoff ratio is the pattern of a short-volatility strategy. Such a strategy looks excellent until it fails.
 
 **Confusion matrices, precision and recall** fit when the signal is a classifier. Examples are a meta-labeling model that decides whether to *act* on a primary signal, and a regime classifier. Precision is the fraction of trades taken that were profitable. Recall is the fraction of profitable opportunities that the strategy captured. This framing is natural and useful for meta-labeling specifically ([López de Prado, 2018](https://openlibrary.org/isbn/9781119482086){target="_blank"}), because the primary model sets the direction and the secondary model makes a binary decision.
 
-For a directional forecast of continuous returns, confusion matrices **discard magnitude information**, and the P&L depends on magnitude. Use them as diagnostics, not objectives. They can show whether the signal is asymmetric between longs and shorts, or fails in one direction only.
+For a directional forecast of continuous returns, confusion matrices **discard magnitude information**, and the P&L depends on magnitude. Use these statistics to diagnose the payoff distribution. They can show whether the signal is asymmetric between longs and shorts, or fails in one direction only.
 
 ### 7.3.5 IC term structure and decay
 
@@ -2362,7 +2360,7 @@ Plot $\mathrm{IC}(h)$ against the forecast horizon $h$. This one chart shows thr
 - The chart shows how fast the edge decays. Steep decay means high turnover, so costs dominate.
 - The chart shows where momentum turns into reversal *for this signal on this universe*. This is more reliable than any published horizon.
 
-**[Practice]** **Recommendation: make this chart mandatory in every review of a momentum signal.** It is more informative than the equity curve.
+**[Practice]** Recommendation: make this chart mandatory in every review of a momentum signal. It is more informative than the equity curve.
 
 ## 7.4 Stage 3 metrics: strategy performance
 
@@ -2370,11 +2368,11 @@ Plot $\mathrm{IC}(h)$ against the forecast horizon $h$. This one chart shows thr
 
 $$\mathrm{SR} = \frac{\mathbb{E}[R_p] - R_f}{\operatorname{sd}(R_p)}, \qquad \mathrm{SR}_{\text{ann}} = \mathrm{SR}_{\text{period}}\cdot\sqrt{A}$$
 
-**Annualizing by $\sqrt A$ assumes iid returns, and it is wrong when returns are autocorrelated.** [Lo (2002)](https://doi.org/10.2469/faj.v58.n4.2453){target="_blank"} gives the correction. For returns with autocorrelations $\rho_k$, the $q$-period Sharpe ratio is
+Annualizing by $\sqrt A$ assumes iid returns, and it is invalid when returns have nonzero serial correlation. [Lo (2002)](https://doi.org/10.2469/faj.v58.n4.2453){target="_blank"} gives the correction. For returns with autocorrelations $\rho_k$, the $q$-period Sharpe ratio is
 
 $$\mathrm{SR}(q) = \frac{q}{\sqrt{q + 2\sum_{k=1}^{q-1}(q-k)\rho_k}}\cdot\mathrm{SR}$$
 
-Positive autocorrelation in *strategy* returns is common in illiquid strategies and in strategies with smoothed prices. With such autocorrelation, naive annualization **overstates** the Sharpe ratio, sometimes by 50% or more. Check the strategy's own return autocorrelation before annualizing.
+Positive autocorrelation in *strategy* returns is common in illiquid strategies and in strategies with smoothed prices. With such autocorrelation, square-root-of-time annualization **overstates** the Sharpe ratio, sometimes by 50% or more. Check the strategy's own return autocorrelation before annualizing.
 
 **Standard error.** For iid returns ([Lo, 2002](https://doi.org/10.2469/faj.v58.n4.2453){target="_blank"}),
 
@@ -2382,7 +2380,7 @@ $$\operatorname{SE}(\widehat{\mathrm{SR}}) \approx \sqrt{\frac{1 + \mathrm{SR}^2
 
 The standard example shows how large the standard error is. Ten years of monthly data give $T = 120$ observations. An annual Sharpe ratio of 1.0 is a monthly Sharpe ratio of $1/\sqrt{12} \approx 0.29$. Then $\operatorname{SE}(\widehat{\mathrm{SR}}_{\text{monthly}}) = \sqrt{(1 + 0.29^2/2)/120} \approx 0.093$. Annualizing multiplies by $\sqrt{12}$. This gives a standard error for the *annualized* Sharpe ratio of roughly **0.33**.
 
-A backtest that reports an annualized Sharpe ratio of 1.0 over 10 years has a 95% confidence interval of about $1.0 \pm 1.96(0.33) = [0.35,\, 1.65]$. **A decade of data is consistent with a true Sharpe ratio anywhere from "barely worth trading" to "excellent."** Give any single backtest number weight in proportion to that width. The interval is this wide before accounting for the *selection* of this strategy from many. This is the strongest argument for the multiple-testing corrections of §7.6.
+A backtest that reports an annualized Sharpe ratio of 1.0 over 10 years has a 95% confidence interval of about $1.0 \pm 1.96(0.33) = [0.35,\, 1.65]$. A decade of data is consistent with a true Sharpe ratio anywhere from "barely worth trading" to "excellent." Give any single backtest number weight in proportion to that width. The interval is this wide before accounting for the *selection* of this strategy from many. This is the strongest argument for the multiple-testing corrections of §7.6.
 
 **Weaknesses.** The Sharpe ratio ignores skew and kurtosis. So it flatters short-volatility strategies and penalizes the positive skew of trend following. Sharpe ratios do not combine across strategies in an intuitive way. A strategy can also inflate its Sharpe ratio by smoothing returns.
 
@@ -2402,13 +2400,13 @@ $$\mathrm{DD}_t = 1 - \frac{W_t}{\max_{s\le t} W_s}, \qquad \mathrm{MDD} = \max_
 
 The normalization goes *inside* the maximum. Each drawdown is relative to the peak that preceded it, not to a single global peak.
 
-**The statistical properties of MDD are poor, and too few practitioners know it:**
+The statistical properties of MDD are poor, and too few practitioners know it:
 
 - It is a **single-realization extreme-value statistic**: one number from one path. Its sampling distribution is very wide.
 - It **increases mechanically with sample length.** A 30-year backtest shows a larger MDD than a 10-year one for the same process. Comparing MDDs across strategies with different histories is meaningless.
 - It is **highly sensitive to the start date**.
 
-**[Practice]** Use MDD for *operational* checks: whether the business can survive the drawdown, and whether it breaches a risk limit. Do not use it to compare strategies. For comparison, prefer the *distribution* of drawdowns from a block bootstrap (§7.7). That distribution shows what drawdowns the process generates, not which one happened to occur. Report the expected maximum drawdown and its 95th percentile, not the realized one.
+**[Practice]** Use MDD for *operational* checks: whether available capital covers the drawdown, and whether it breaches a risk limit. Do not use it to compare strategies. For comparison, prefer the *distribution* of drawdowns from a block bootstrap (§7.7). That distribution shows what drawdowns the process generates, not which one happened to occur. Report the expected maximum drawdown and its 95th percentile, not the realized one.
 
 The Calmar ratio inherits all of MDD's problems and adds the noise of the return estimate. It is popular with allocators. Treat it as a communication tool.
 
@@ -2420,23 +2418,23 @@ $$R_{p,t} - R_{f,t} = \alpha + \beta_{\mathrm{MKT}}\mathrm{MKT}_t + \beta_{\math
 
 For a momentum strategy, **including UMD is the essential test**. If a novel signal's alpha vanishes against UMD, the signal has rebuilt the momentum factor. That result still has value, because the signal may be a cheaper or higher-capacity implementation. It is a different claim, and the author should state it as such.
 
-**Two additions go beyond the standard regression:**
+Two additions go beyond the standard regression:
 
 1. **Conditional beta.** Given §1.6, estimate beta separately in up and down markets, and in high- and low-volatility states. Alternatively, use an interaction term $\beta_{\text{down}}\cdot\mathrm{MKT}_t\cdot\mathbb{1}\{\text{bear}\}$. **[Fact]** An unconditional beta near zero together with a strongly time-varying conditional beta is the characteristic pattern of momentum. Reporting only the unconditional number omits the crash risk.
 2. **Option-like exposure.** Regress on $\max(\mathrm{MKT},0)$ and $\min(\mathrm{MKT},0)$ separately, or include $\mathrm{MKT}^2$. Trend strategies show positive convexity, the payoff shape of a long straddle. Cross-sectional momentum shows negative convexity in panics.
 
 ## 7.5 Statistical significance done properly
 
-**The $t$-statistic has four problems specific to this domain:**
+The $t$-statistic has four problems specific to this domain:
 
-1. **Autocorrelation and overlapping data** inflate naive $t$-statistics. Use Newey–West with a lag of at least $h-1$.
+1. **Autocorrelation and overlapping data** inflate unadjusted $t$-statistics. Use Newey–West with a lag of at least $h-1$.
 2. **Fat tails** make the normal approximation poor in small samples. Bootstrap.
 3. **The threshold should be above 2.** [Harvey, Liu & Zhu (2016)](https://doi.org/10.3386/w20592){target="_blank"} argue for $t > 3.0$ for a *newly proposed* factor, because of the intensity of collective search. For a strategy found after trying 50 configurations, even 3.0 is too lenient.
 4. **Cross-sectional dependence.** $N$ stocks on the same day carry one observation's worth of macro information, not $N$. Cluster standard errors by date, or use Fama–MacBeth with appropriate corrections.
 
 ## 7.6 Multiple testing and data snooping
 
-This is the most important part of Section 7. The core problem is:
+This section accounts for selection across strategy variants. The core problem is:
 
 > Test $M$ independent strategies with no true edge. The expected maximum Sharpe ratio among them is roughly $\operatorname{SE}(\mathrm{SR})\cdot\sqrt{2\ln M}$. With $M = 1{,}000$ and a 10-year monthly backtest ($\operatorname{SE}\approx0.33$), the expected best Sharpe ratio from *pure noise* is about **1.2**.
 
@@ -2473,7 +2471,7 @@ where $\hat\gamma_3$ is the skewness and $\hat\gamma_4$ the kurtosis of the stra
 
 **Interpret the DSR precisely.** The DSR is the probability that the strategy's *true* Sharpe ratio exceeds $\mathrm{SR}_0$. The search process is expected to produce this level from strategies with **no skill at all**. The DSR is not the probability that the true Sharpe ratio exceeds zero. A DSR of 0.6 does not mean "60% likely to be profitable". It means the result is barely distinguishable from the best of $M$ coin flips. Conventional practice sets the bar at DSR > 0.95.
 
-**Strengths.** It is directly usable and handles non-normality. It also forces the researcher to state $M$, which is the main discipline it imposes. **Weaknesses.** It requires an honest $M$, which nobody has. It also assumes a specific distribution of trial Sharpe ratios.
+**Strengths.** It is directly usable and handles non-normality. It also forces the researcher to state $M$, which is the main discipline it imposes. **Weaknesses.** It requires a record of the number of trials, which is often incomplete. It also assumes a specific distribution of trial Sharpe ratios.
 
 **A related and useful tool** is the **Probability of Backtest Overfitting (PBO)**. Researchers compute it through combinatorially symmetric cross-validation (Bailey, Borwein, López de Prado & Zhu, 2017). Split the sample into $S$ blocks and form every split into train and test halves. In each split, select the best configuration in sample, and measure how often it ranks below the median out of sample. A PBO above about 0.5 means the selection procedure is worse than random.
 
@@ -2481,13 +2479,13 @@ where $\hat\gamma_3$ is the skewness and $\hat\gamma_4$ the kurtosis of the stra
 
 When testing many signals, the aim is sometimes to control the *proportion* of false positives among the discoveries, not the probability of any false positive. In that case use [Benjamini–Hochberg (1995)](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x){target="_blank"}. Sort the $p$-values in ascending order, find the largest $k$ with $p_{(k)} \le \frac{k}{M}q$, and reject all hypotheses up to $k$. The procedure is far less conservative than Bonferroni. It is generally the right choice when screening a library of signals.
 
-**[Practice]** The honest, simple version of all this is to **log every configuration tested, including the ones abandoned after five minutes.** The number in that log is $M$. Most researchers underestimate that number by an order of magnitude.
+**[Practice]** Recommendation: log every configuration tested, including the ones abandoned after five minutes. The number in that log is $M$. Unrecorded exploratory choices also contribute to selection bias.
 
 ## 7.7 Bootstrapping and Monte Carlo
 
 ### 7.7.1 Which bootstrap
 
-The plain iid bootstrap is **invalid** on financial time series. It destroys serial dependence, including volatility clustering and the autocorrelation that momentum depends on. Use one of these instead:
+The plain iid bootstrap is **invalid** on financial time series. It removes serial dependence, including volatility clustering and the autocorrelation that momentum depends on. Use one of these instead:
 
 - **Block bootstrap.** Resample contiguous blocks of length $b$. This preserves dependence within blocks. The choice of $b$ matters, and $b$ should exceed the signal's memory.
 - **Stationary bootstrap** ([Politis & Romano, 1994](https://doi.org/10.1080/01621459.1994.10476870){target="_blank"}). Use random block lengths drawn from a geometric distribution with mean $1/p$. This produces a stationary resampled series. The result is less sensitive to the choice of block length. **[Practice]** It is the default, and White's Reality Check assumes it.
@@ -2499,14 +2497,14 @@ The plain iid bootstrap is **invalid** on financial time series. It destroys ser
 
 These tests are useful and underused:
 
-- **Shuffle the signal, keep the returns.** This destroys any relation between signal and return, while preserving both marginal distributions and the dependence in the return series. Repeat 1,000 times to get the null distribution of the performance metric. If the real strategy falls inside that distribution, stop.
-- **Shuffle returns across assets within a date.** This preserves the cross-sectional distribution and the market factor, while destroying asset-specific predictability. It isolates whether the edge comes from asset selection or from market timing.
+- **Shuffle the signal, keep the returns.** This removes any relation between signal and return, while preserving both marginal distributions and the dependence in the return series. Repeat 1,000 times to get the null distribution of the performance metric. If the real strategy falls inside that distribution, stop.
+- Shuffle returns across assets within a date. This preserves the cross-sectional distribution and the market factor, while destroying asset-specific predictability. It isolates whether the edge comes from asset selection or from market timing.
 - **Randomize entry timing.** Keep position sizes and holding periods, and randomize when trades start. This tests whether the *timing* carries information, or only the exposure profile.
 
 ### 7.7.3 Monte Carlo
 
-- **Synthetic price paths.** Simulate from a fitted model, such as GARCH, a jump diffusion or regime switching, *with and without* a momentum component. Then verify that the pipeline detects the effect when it is present and does not detect it when it is absent. **This is the best way to validate a research pipeline, and almost nobody does it.** A pipeline that reports a Sharpe ratio of 1.5 on data generated as a pure random walk has a bug. This method finds such a bug much faster than reasoning about the code.
-- **Randomizing trade order.** Reshuffle the sequence of realized trade P&Ls to get a distribution of equity curves and drawdowns. This destroys serial dependence, so it *understates* drawdown risk. Treat the result as a lower bound.
+- **Synthetic price paths.** Simulate from a fitted model, such as GARCH, a jump diffusion or regime switching, *with and without* a momentum component. Then verify that the pipeline detects the effect when it is present and does not detect it when it is absent. This is the best way to validate a research pipeline, and almost nobody does it. A pipeline that reports a Sharpe ratio of 1.5 on data generated as a pure random walk has a bug. This method finds such a bug much faster than reasoning about the code.
+- **Randomizing trade order.** Reshuffle the sequence of realized trade P&Ls to get a distribution of equity curves and drawdowns. This removes serial dependence, so it *understates* drawdown risk. Treat the result as a lower bound.
 - **Parameter Monte Carlo.** Sample parameters from plausible priors instead of optimizing them, and report the resulting distribution of performance. This shows what the strategy would have earned without hindsight.
 
 ## 7.8 Which metrics matter for which purpose
@@ -2522,7 +2520,7 @@ The table matches metrics to the four purposes of evaluation.
 
 Two points apply across the table:
 
-- **Use only the metrics appropriate to the stage.** A signal with an excellent IC and a terrible standalone Sharpe ratio may be a superb *addition* to a portfolio. Judging it on its standalone Sharpe ratio rejects it wrongly. Conversely, a strategy with a great Sharpe ratio and 800% annual turnover is not deployable, however good its signal is.
+- Use only the metrics appropriate to the stage. A signal with an excellent IC and a terrible standalone Sharpe ratio may be a superb *addition* to a portfolio. Judging it on its standalone Sharpe ratio rejects it wrongly. Conversely, a strategy with a great Sharpe ratio and 800% annual turnover is not deployable, however good its signal is.
 - **Always report net of realistic costs.** A momentum backtest gross of costs measures a different and much less interesting quantity than the net result. **[Practice]** Report gross and net side by side. The *gap* is itself diagnostic. A strategy whose gap exceeds its net Sharpe ratio depends on the cost model, not on alpha.
 
 ---
@@ -2530,7 +2528,7 @@ Two points apply across the table:
 > ### §7 Key takeaways
 >
 > 1. **Evaluate in stages**, prediction → signal quality → strategy → statistical validity → deployability, and stop at the first stage that fails.
-> 2. **The IC is the core signal metric.** A monthly cross-sectional IC of 0.02–0.05 is genuinely good. Use the Spearman version for fat tails, and report the IC *series* and its IR, not just the mean.
+> 2. **The IC is the core signal metric.** A monthly cross-sectional IC of 0.02–0.05 is good. Use the Spearman version for fat tails, and report the IC *series* and its IR, not just the mean.
 > 3. **$\mathrm{IR}\approx\mathrm{TC}\cdot\mathrm{IC}\cdot\sqrt{\text{breadth}}$** shows where to spend effort. Implementation (TC), not prediction (IC), loses most alpha.
 > 4. **A hit rate of 51.6% corresponds to an IC of 0.05.** Anything much above that on liquid instruments is a bug. The hit rate is nearly irrelevant to profitability. Expected value determines profit, and trend strategies are profitable at hit rates of 30–45%.
 > 5. **A 10-year backtest showing a Sharpe ratio of 1.0 has a 95% interval of roughly [0.35, 1.65].** $\operatorname{SE}(\widehat{\mathrm{SR}})\approx\sqrt{(1+\mathrm{SR}^2/2)/T}$, about 0.33 annualized on monthly data. Account for this interval before trusting any single number.
@@ -2538,7 +2536,7 @@ Two points apply across the table:
 > 7. **Multiple testing is the largest threat.** The expected best Sharpe ratio from $M$ noise strategies is $\approx \operatorname{SE}(\mathrm{SR})\sqrt{2\ln M}$, about 1.2 for 1,000 trials on 10 years of monthly data. Use SPA (preferred over the plain Reality Check), the Deflated Sharpe Ratio and PBO, and keep an honest log of trials.
 > 8. **Use purged, embargoed, date-grouped cross-validation.** Standard $k$-fold leaks through overlapping labels and cross-sectional correlation.
 > 9. **Bootstrap with blocks, not iid.** And run the pipeline on synthetic random-walk data. If it finds alpha there, it has a bug.
-> 10. **Only one clean out-of-sample test exists.** Every test after the first look is in-sample. Paper trading on genuinely new data is the only fully honest validation.
+> 10. **Prospective testing avoids reuse of historical test data.** Every test after the first look is in-sample. Paper trading on new data provides prospective validation.
 
 ---
 
@@ -2548,31 +2546,31 @@ A caveat comes first. No one outside a firm knows exactly how it trades. The inf
 
 ## 8.1 The central shift: momentum is a building block, not a strategy
 
-**Essentially no sophisticated firm runs a standalone momentum strategy.** These firms treat momentum as:
+Essentially no sophisticated firm runs a standalone momentum strategy. These firms treat momentum as:
 
 - **a risk premium**, to be harvested cheaply and at scale alongside value, carry, quality and defensive;
 - **a source of convexity**, whose main role in a portfolio is to diversify and hedge the tail of a long-only book;
 - **one input among many** to a combined signal, rather than a decision rule.
 
-This view of momentum changes every design decision. If momentum is a portfolio component, the objective is its *marginal contribution* to the combined portfolio, not its *standalone* Sharpe ratio. If it is a source of convexity, the design must protect its positive skew, and optimizing its hit rate would destroy that skew. If it is a risk premium, fees, capacity and cost efficiency matter more than small improvements to the signal.
+This view of momentum changes every design decision. If momentum is a portfolio component, the objective is its *marginal contribution* to the combined portfolio, not its *standalone* Sharpe ratio. If it is a source of convexity, the design must protect its positive skew, and optimizing its hit rate can reduce that skew. If it is a risk premium, fees, capacity and cost efficiency matter more than small improvements to the signal.
 
 ## 8.2 What has stood the test of time
 
-**[Fact] 1. The effect itself.** Momentum survived the replication crisis better than almost any other anomaly. It works across 200 years, dozens of countries and every major asset class, and researchers documented it out of sample after publication. It is the most robust finding in the field.
+[Fact] 1. The effect itself. Several independent replication studies document momentum returns. It works across 200 years, dozens of countries and every major asset class, and researchers documented it out of sample after publication. It is the most robust finding in the field.
 
-**[Fact] 2. Diversification is the largest single improvement to the Sharpe ratio.** Diversified futures trend programs have historically achieved Sharpe ratios far above those of any individual market, because trend signals are only weakly correlated across markets most of the time. Nothing else in this chapter improves risk-adjusted return as much as adding uncorrelated markets. The century-long evidence of Hurst, Ooi and Pedersen depends on this effect.
+[Fact] 2. Diversification is the largest single improvement to the Sharpe ratio. Diversified futures trend programs have historically achieved Sharpe ratios far above those of any individual market, because trend signals are only weakly correlated across markets most of the time. Nothing else in this chapter improves risk-adjusted return as much as adding uncorrelated markets. The century-long evidence of Hurst, Ooi and Pedersen depends on this effect.
 
-**[Fact] 3. Volatility scaling.** It applies at the asset level (equal risk contribution), at the strategy level (the risk-managed momentum of Barroso and Santa-Clara), and at the portfolio level (volatility targeting). Practitioners now use it universally. It is the most valuable practical refinement of the last two decades.
+[Fact] 3. Volatility scaling. It applies at the asset level (equal risk contribution), at the strategy level (the risk-managed momentum of Barroso and Santa-Clara), and at the portfolio level (volatility targeting). Practitioners now use it universally. It reduces the concentration of risk in high-volatility periods.
 
-**[Fact] 4. Ensembling across horizons.** Averaging signals across geometrically spaced lookbacks is more robust out of sample than any single horizon. It is standard in production trend systems.
+[Fact] 4. Ensembling across horizons. Averaging signals across geometrically spaced lookbacks is more robust out of sample than any single horizon. It is standard in production trend systems.
 
-**[Fact] 5. Skipping the most recent period** in cross-sectional equity momentum, to avoid short-horizon reversal.
+[Fact] 5. Skipping the most recent period in cross-sectional equity momentum, to avoid short-horizon reversal.
 
-**[Fact] 6. Combining momentum with value.** The two are negatively correlated ([Asness, Moskowitz & Pedersen, 2013](https://doi.org/10.2139/ssrn.2174501){target="_blank"}), so the combination is materially better than either alone. The value/momentum pair is the basis of modern multi-factor investing.
+[Fact] 6. Combining momentum with value. The two are negatively correlated ([Asness, Moskowitz & Pedersen, 2013](https://doi.org/10.2139/ssrn.2174501){target="_blank"}), so the combination is materially better than either alone. The value/momentum pair is the basis of modern multi-factor investing.
 
-**[Fact] 7. Costs and turnover treated as first-class design constraints**, not as later adjustments. The tools are cost-aware portfolio optimization, no-trade bands, and partial adjustment toward an aim portfolio.
+[Fact] 7. Costs and turnover included in signal and portfolio design. The tools are cost-aware portfolio optimization, no-trade bands, and partial adjustment toward an aim portfolio.
 
-**[Practice] 8. Robust signal transforms.** Sign, rank, clipping and saturating response functions replace raw magnitudes. The evidence that magnitude adds much beyond direction is weak.
+[Practice] 8. Robust signal transforms. Sign, rank, clipping and saturating response functions replace raw magnitudes. The evidence that magnitude adds much beyond direction is weak.
 
 ## 8.3 What has been superseded or demoted
 
@@ -2584,11 +2582,11 @@ This view of momentum changes every design decision. If momentum is a portfolio 
 
 **Single-market trend following.** Diversified implementations dominate it, for the reason given in §8.2.
 
-**"Momentum is purely behavioral."** The conditional-risk literature ([Daniel & Moskowitz, 2016](https://doi.org/10.3386/w20439){target="_blank"}; [Kelly, Moskowitz & Pruitt, 2021](https://doi.org/10.1016/j.jfineco.2020.06.024){target="_blank"}) is serious enough that treating all momentum returns as riskless alpha is naïve. Some fraction is compensation for a conditional beta that appears at exactly the worst moment.
+"Momentum is purely behavioral." The conditional-risk literature ([Daniel & Moskowitz, 2016](https://doi.org/10.3386/w20439){target="_blank"}; [Kelly, Moskowitz & Pruitt, 2021](https://doi.org/10.1016/j.jfineco.2020.06.024){target="_blank"}) documents risks that rule out treating all momentum returns as riskless alpha. Some fraction is compensation for a conditional beta that appears at exactly the worst moment.
 
 **Grid-search parameter optimization.** Ensembling and regularization have replaced it. Where practitioners still optimize, they use walk-forward selection with explicit accounting for multiple testing.
 
-**Naive TSMOM tests.** Since [Huang et al. (2020)](https://doi.org/10.2139/ssrn.3165284){target="_blank"}, researchers do not take seriously a claim of time-series momentum that does not control for the unconditional mean.
+**Unadjusted TSMOM tests.** Since [Huang et al. (2020)](https://doi.org/10.2139/ssrn.3165284){target="_blank"}, researchers do not take seriously a claim of time-series momentum that does not control for the unconditional mean.
 
 **Chart-pattern recognition** as a primary signal. [Lo, Mamaysky & Wang (2000)](https://www.nber.org/papers/w7613){target="_blank"} tested it most rigorously. Their verdict was "some information, unclear profitability."
 
@@ -2620,33 +2618,33 @@ flowchart TD
 
 Three observations follow from the diagram:
 
-1. **The signal bank is a small part of the system.** Most of the diagram, and most of the headcount at a serious firm, deals with data, risk, portfolio construction and execution. This is the clearest indication of where the competitive edge now lies.
+1. The signal bank is a small part of the system. Most of the diagram, and most of the headcount at a serious firm, deals with data, risk, portfolio construction and execution. This is the clearest indication of where the competitive edge now lies.
 2. **Monitoring feeds back into conditioning.** Firms track realized IC and realized costs against expectations continuously. A material divergence triggers an investigation.
-3. **The risk model is separate from the signal.** Firms measure and control factor exposures explicitly, rather than accepting whatever exposures arise.
+3. The risk model is separate from the signal. Firms measure and control factor exposures explicitly, rather than accepting whatever exposures arise.
 
-**The competitive edge has moved from the signal to its implementation.** Everyone knows about 12-2 momentum, and nobody's edge comes from discovering it. The edge comes from trading it more cheaply, at greater capacity and with better crash management, and from combining it with signals that offset its weaknesses.
+The competitive edge has moved from the signal to its implementation. Everyone knows about 12-2 momentum, and nobody's edge comes from discovering it. The edge comes from trading it more cheaply, at greater capacity and with better crash management, and from combining it with signals that offset its weaknesses.
 
-## 8.5 An honest note on expected performance
+## 8.5 Expected performance {#an-honest-note-on-expected-performance}
 
 **[Fact]** Both diversified trend following and equity cross-sectional momentum were materially weaker in the 2010s than in the three decades before. Trend following faced a low-volatility, mean-reverting environment dominated by central banks. Equity momentum suffered severe reversals, among them March–May 2009 and November 2020, the rotation after the vaccine announcement.
 
-**[Contested]** Two explanations compete. One is alpha decay from crowding and lower fees. The other is an ordinary run of bad luck. A strategy with a Sharpe ratio around 0.5–1.0 has long drawdown-prone periods as a matter of arithmetic. Both explanations have reasonable arguments. For example, a strategy with a true Sharpe ratio of 0.7 has roughly a 1-in-4 chance of a negative 3-year period, and a meaningful chance of a flat decade. **A weak decade alone is not evidence of decay.**
+**[Contested]** Two explanations compete. One is alpha decay from crowding and lower fees. The other is an ordinary run of bad luck. A strategy with a Sharpe ratio around 0.5–1.0 has long drawdown-prone periods as a matter of arithmetic. Both explanations have reasonable arguments. For example, a strategy with a true Sharpe ratio of 0.7 has roughly a 1-in-4 chance of a negative 3-year period, and a meaningful chance of a flat decade. A weak decade alone is not evidence of decay.
 
-**[Practice]** **Recommendation: plan for a true Sharpe ratio of 0.4–0.8 for a well-built, realistically costed, diversified momentum program at meaningful scale.** Backtests showing 2.0 or more almost always measure overfitting, unrealistic costs, or capacity that does not exist.
+**[Practice]** Recommendation: plan for a true Sharpe ratio of 0.4–0.8 for a well-built, realistically costed, diversified momentum program at meaningful scale. Backtests showing 2.0 or more almost always measure overfitting, unrealistic costs, or capacity that does not exist.
 
 ## 8.6 Where active research is focused
 
-1. **Stock momentum may be derivative. [Contested]** The factor-momentum literature ([Gupta & Kelly, 2019](https://doi.org/10.2139/ssrn.3300728){target="_blank"}; [Ehsani & Linnainmaa, 2022](https://doi.org/10.1111/jofi.13131){target="_blank"}; [Arnott et al., 2023](https://doi.org/10.1093/rfs/hhad006){target="_blank"}) argues that momentum in individual stocks may be a *consequence* of autocorrelation in factor returns. If true, that changes both the explanation of the mechanism and the optimal implementation. Researchers are actively working on this question.
+1. Stock momentum may be derivative. [Contested] The factor-momentum literature ([Gupta & Kelly, 2019](https://doi.org/10.2139/ssrn.3300728){target="_blank"}; [Ehsani & Linnainmaa, 2022](https://doi.org/10.1111/jofi.13131){target="_blank"}; [Arnott et al., 2023](https://doi.org/10.1093/rfs/hhad006){target="_blank"}) argues that momentum in individual stocks may be a *consequence* of autocorrelation in factor returns. If true, that changes both the explanation of the mechanism and the optimal implementation. Researchers are actively working on this question.
 
-2. **The share of momentum returns that is conditional risk.** [Kelly, Moskowitz & Pruitt (2021)](https://doi.org/10.1016/j.jfineco.2020.06.024){target="_blank"} and the IPCA program address this question. If a large fraction of momentum returns compensates for time-varying beta, the "alpha" framing is wrong, and the implications for hedging follow directly.
+2. The share of momentum returns that is conditional risk. [Kelly, Moskowitz & Pruitt (2021)](https://doi.org/10.1016/j.jfineco.2020.06.024){target="_blank"} and the IPCA program address this question. If a large fraction of momentum returns compensates for time-varying beta, that component is compensation for risk, and the implications for hedging follow directly.
 
 3. **Crash prediction and dynamic hedging.** This work goes beyond volatility scaling. It predicts the conditional beta, hedges the option-like exposure explicitly, and uses options rather than dynamic replication.
 
-4. **Machine learning: where, and how much.** The claim of a "virtue of complexity" ([Kelly, Malamud & Zhou, 2024](https://doi.org/10.3386/w30217){target="_blank"}) contradicts decades of orthodoxy that favored parsimony. Whether heavily over-parameterized models help in low-signal financial settings is one of the most consequential open questions in the field.
+4. **Machine learning: where, and how much.** The claim of a "virtue of complexity" ([Kelly, Malamud & Zhou, 2024](https://doi.org/10.3386/w30217){target="_blank"}) contradicts decades of orthodoxy that favored parsimony. Whether heavily over-parameterized models help in low-signal financial settings remains an open research question.
 
 5. **Measuring crowding.** Positioning data, factor-return correlation, dealer gamma and short-interest metrics can serve as inputs to a momentum strategy aware of capacity and crowding. Momentum is unusual in that its own popularity plausibly changes its behavior. The feedback loop is real, and Vayanos and Woolley (2013) formalize one version of it.
 
-6. **Alternative data and momentum in information space.** News sentiment, revision momentum, flow and positioning data, and options-implied signals are candidates. The question is whether they are new sources of momentum or faster versions of the same one.
+6. Alternative data and momentum in information space. News sentiment, revision momentum, flow and positioning data, and options-implied signals are candidates. The question is whether they are new sources of momentum or faster versions of the same one.
 
 7. **Intraday and microstructure momentum.** This is prediction from order flow with deep learning ([Sirignano & Cont, 2019](https://doi.org/10.2139/ssrn.3141294){target="_blank"}; [Zhang, Zohren & Roberts, 2019](https://arxiv.org/pdf/1808.03668){target="_blank"}). Its capacity is tightly constrained, but the effect is real and growing.
 
@@ -2660,11 +2658,11 @@ Three observations follow from the diagram:
 
 > ### §8 Key takeaways
 >
-> 1. **Momentum is a component, not a product.** Firms harvest it as a risk premium, use it as a source of convexity, and combine it with offsetting signals, especially value.
-> 2. **What survived:** the effect itself, diversification, volatility scaling at three levels, ensembling across horizons, skipping a month, the value/momentum combination, cost-aware construction and robust transforms.
-> 3. **What was superseded:** single-indicator systems, fixed oscillator thresholds, unmanaged momentum, single-market trend, grid-search optimization, naive TSMOM tests and the purely behavioral framing.
+> 1. **Momentum commonly contributes to a diversified strategy portfolio.** Firms harvest it as a risk premium, use it as a source of convexity, and combine it with offsetting signals, especially value.
+> 2. **Practices supported by the evidence:** the effect itself, diversification, volatility scaling at three levels, ensembling across horizons, skipping a month, the value/momentum combination, cost-aware construction and robust transforms.
+> 3. **What was superseded:** single-indicator systems, fixed oscillator thresholds, unmanaged momentum, single-market trend, grid-search optimization, unadjusted TSMOM tests and the purely behavioral framing.
 > 4. **The edge has moved from the signal to its implementation.** Firms now differ in data quality, risk modeling, portfolio construction, execution and capacity management.
-> 5. **Calibrate expectations honestly:** a realistic Sharpe ratio at scale is 0.4–0.8, with decade-long weak periods that are statistically ordinary. A weak decade is not proof of decay.
+> 5. **Calibrate expected performance:** a realistic Sharpe ratio at scale is 0.4–0.8, with decade-long weak periods that are statistically ordinary. A weak decade is not proof of decay.
 > 6. **Open research questions:** factor momentum versus stock momentum; how much is conditional beta; the complexity of ML models; crowding; microstructure momentum; and the shape of the response function.
 
 ---
@@ -2685,7 +2683,7 @@ The impulse response is unobservable, but its integral is observable. The varian
 
 $$\mathrm{VR}(q) = \frac{\operatorname{Var}(p_t - p_{t-q})}{q\operatorname{Var}(p_t-p_{t-1})} = 1 + 2\sum_{k<q}\left(1-\tfrac{k}{q}\right)\rho_k \;\xrightarrow[q\to\infty]{}\; \frac{2\pi f_r(0)}{\sigma_r^2}$$
 
-shows, for each horizon $q$, whether prices diffuse faster (trend) or slower (reversion) than a random walk. The P&L of a trend follower is also, to leading order, proportional to $\mathrm{VR}(q)-1$ at the strategy's horizon ([Dao et al., 2017](https://arxiv.org/abs/1607.02410){target="_blank"}). **The quantity measured, the quantity traded and the quantity that pays are the same.**
+shows, for each horizon $q$, whether prices diffuse faster (trend) or slower (reversion) than a random walk. The P&L of a trend follower is also, to leading order, proportional to $\mathrm{VR}(q)-1$ at the strategy's horizon ([Dao et al., 2017](https://arxiv.org/abs/1607.02410){target="_blank"}). The quantity measured, the quantity traded and the quantity that pays are the same.
 
 The same quantity has three views:
 
@@ -2701,7 +2699,7 @@ $$s_{i,t} \;=\; g\!\left(\frac{\sum_{k\ge0}h_k\,(r_{i,t-k}-b_{i,t-k})}{\mathcal{
 
 the **kernel** $h$ (which horizon, which weighting), the **benchmark** $b$ (measured against what), the **normalizer** $\mathcal{N}$ (in what units) and the **transform** $g$ (how aggressively to act).
 
-The empirical ordering of importance is: **horizon > benchmark ≈ normalizer > transform > kernel shape.** The diagram links the three ideas to the payoff.
+The empirical ordering of importance is: horizon > benchmark ≈ normalizer > transform > kernel shape. The diagram links the three ideas to the payoff.
 
 ```mermaid
 flowchart LR
@@ -2716,7 +2714,7 @@ flowchart LR
     style D fill:#581c87,color:#fff
 ```
 
-The dashed feedback arrow shows that trend followers' own flows contribute to the impulse response they try to detect. This is why crowding is a continuing concern. It is also why the effect is self-limiting, not self-eliminating.
+The dashed feedback arrow shows that trend followers' own flows contribute to the impulse response they try to detect. This is why crowding is a continuing concern. Competition can reduce the effect without eliminating it when further trading becomes uneconomic.
 
 ## 9.2 A decision tree for choosing a momentum measure
 
@@ -2724,7 +2722,7 @@ The tree maps the trader's constraints to a choice of momentum measure.
 
 ```mermaid
 flowchart TD
-    Q0{"How many assets<br/>can you trade?"}
+    Q0{"Number of<br/>tradeable assets?"}
     Q0 -->|"One, or a few<br/>unrelated"| TS["<b>Time-series momentum</b><br/>benchmark = 0<br/>vol-scaled sign or clipped signal<br/>multi-horizon ensemble"]
     Q0 -->|"A large, comparable<br/>cross-section"| Q1
 
@@ -2758,18 +2756,18 @@ flowchart TD
     style H3 fill:#78350f,color:#fff
 ```
 
-**The tree assumes an answer to a prior question:** whether momentum exists in this market at this horizon at all. Compute a variance-ratio profile and an IC term structure before anything else. If $\mathrm{VR}(q) \le 1$ across the candidate horizons, and the IC term structure is flat or negative, no choice of indicator will help.
+The tree assumes an answer to a prior question: whether momentum exists in this market at this horizon at all. Compute a variance-ratio profile and an IC term structure before anything else. If $\mathrm{VR}(q) \le 1$ across the candidate horizons, and the IC term structure is flat or negative, no choice of indicator will help.
 
 ## 9.3 Recommendations for building a systematic momentum strategy from scratch
 
-The roadmap below has stages. **Do not skip stages. Do not proceed to the next stage until the current stage is clean.** Roughly half of the stages have nothing to do with momentum.
+The roadmap below has stages. Do not skip stages. Do not proceed to the next stage until the current stage is clean. Roughly half of the stages have nothing to do with momentum.
 
 ### Stage 0 — Infrastructure (takes weeks, and is worth the time)
 
 - Point-in-time data: prices, corporate actions as *as-of* adjustment factors, universe membership, delisting returns, and borrow availability.
 - A backtester with explicit, auditable timing: the signal is computed on bar $t$ and executed on $t+1$. Make the lag a parameter, so the delay test of §6.10 can be run.
 - A realistic cost model: half-spread + $Y\sigma\sqrt{Q/V}$ + fees + borrow.
-- **Validate the pipeline on synthetic data** (§7.7.3). A pure random walk must produce a Sharpe ratio near zero. A synthetic series with a known injected AR(1) must produce a detectable signal of the right sign and roughly the right size. This is the most valuable hour of the whole project.
+- **Validate the pipeline on synthetic data** (§7.7.3). A pure random walk must produce a Sharpe ratio near zero. A synthetic series with a known injected AR(1) must produce a detectable signal of the right sign and roughly the right size. This checks whether the pipeline generates false signals under the null.
 
 ### Stage 1 — Characterize the market before modeling it
 
@@ -2784,7 +2782,7 @@ The roadmap below has stages. **Do not skip stages. Do not proceed to the next s
 
 $$s_{i,t} = \frac{r_{i,t-252:t-21}}{\hat\sigma_{i,t}\sqrt{231}}, \qquad w_{i,t} = \text{clip}\!\left(\text{rank-}z(s_{i,t}),\,-2,\,2\right)\cdot\frac{\sigma^\ast}{\hat\sigma_{i,t}}$$
 
-Rebalance monthly, with no optimization, no filters and no regime conditioning. **This is the benchmark, and it is hard to beat.** Every later addition must beat it, net of costs and out of sample.
+Rebalance monthly, with no optimization, no filters and no regime conditioning. This is the benchmark, and it is hard to beat. Every later addition must beat it, net of costs and out of sample.
 
 ### Stage 3 — Add the refinements that are known to work, in order of evidence
 
@@ -2797,11 +2795,11 @@ Rebalance monthly, with no optimization, no filters and no regime conditioning. 
 
 Measure the marginal contribution of each addition separately, net of costs and out of sample. **[Practice]** Expect roughly half of them to add less than hoped, and the diversification step to add more.
 
-### Stage 4 — Validate honestly
+### Stage 4 — Validate out of sample {#stage-4-validate-honestly}
 
 - Walk-forward validation, with purged, embargoed, date-grouped splits.
 - A block bootstrap for all confidence intervals, including the distribution of drawdowns.
-- The Deflated Sharpe Ratio and PBO, using the honest trial count.
+- The Deflated Sharpe Ratio and PBO, using the recorded trial count.
 - A permutation test: shuffle the signal, and confirm that the real result falls outside the null distribution.
 - Stability across subsamples: by decade, volatility regime, market state, sector and size bucket. **[Practice]** Momentum that works only in one decade or one sector is not momentum.
 - The one-extra-bar delay test.
@@ -2811,22 +2809,22 @@ Measure the marginal contribution of each addition separately, net of costs and 
 - Paper trade for 6–12 months. Compare realized IC and realized costs with the backtest's expectations. The gap measures the model error.
 - Start at a fraction of the target size, and scale in as realized costs confirm the model.
 - Instrument everything: live IC, turnover, cost per trade against prediction, factor exposures, and drawdown against the bootstrapped distribution.
-- Commit to a shutdown rule *before* starting. Express it relative to the bootstrapped distribution of drawdowns, not as a round number. Decide in advance what evidence would show that the edge is gone. Otherwise the decision falls during a drawdown, the worst time to make it.
+- Commit to a shutdown rule before starting. Express it relative to the bootstrapped distribution of drawdowns, not as a round number. Decide in advance what evidence would show that the edge is gone. Otherwise the decision falls during a drawdown, the worst time to make it.
 
 ### Advice for someone starting today
 
-1. **Spend the first month on data and pipeline correctness, not on signals.** Most failed momentum research fails on data, and the failure is silent.
-2. **Beat the simple benchmark or use it.** Any added complexity must beat the benchmark, net of costs and out of sample.
-3. **Diversify across markets before optimizing within one.** It is the largest available improvement in the Sharpe ratio, and the least likely to be overfit.
+1. Validate data and pipeline timing before developing signals. Data errors can produce apparent predictability without causing execution errors.
+2. Beat the simple benchmark or use it. Any added complexity must beat the benchmark, net of costs and out of sample.
+3. Diversify across markets before optimizing within one. It is the largest available improvement in the Sharpe ratio, and the least likely to be overfit.
 4. **Scale everything by volatility:** signal, position and portfolio. It costs little, and it addresses momentum's single worst characteristic.
-5. **Count trials honestly and deflate accordingly.** The expected best Sharpe ratio from 1,000 noise strategies on a decade of monthly data is about 1.2. A result not clearly above that level shows nothing beyond noise.
-6. **Know which of the three sources the strategy harvests:** own-autocovariance, lead-lag structure, or dispersion in unconditional means. They have completely different stability and capacity, and only the first is what most people mean by "momentum."
+5. **Record all trials and adjust for selection.** The expected best Sharpe ratio from 1,000 noise strategies on a decade of monthly data is about 1.2. A result not clearly above that level shows nothing beyond noise.
+6. Know which of the three sources the strategy harvests: own-autocovariance, lead-lag structure, or dispersion in unconditional means. They have completely different stability and capacity, and only the first is what most people mean by "momentum."
 
 ## 9.4 Closing
 
 Momentum is the most durable empirical regularity in financial markets, and at the same time one of the least understood. It has persisted through two centuries of data, 30 years of academic scrutiny, a replication crisis that eliminated most other anomalies, and its own widespread adoption. Yet researchers have not reached a consensus on why it exists. The most serious modern explanations are conditional risk, order-flow mechanics and flows from delegated management. Each would imply meaningfully different implementations.
 
-The practical response is to build systems that work under any of the competing explanations, without waiting for the theory. Such systems diversify across markets, so that the result does not depend on a single mechanism. They scale positions by volatility, so that the crash exposure is bounded, whether it comes from behavioral over-extension or from a conditional beta. They account for costs, so that the edge survives implementation. They validate results honestly, so that the builder knows what the system does.
+The practical response is to build systems that work under any of the competing explanations, without waiting for the theory. Such systems diversify across markets, so that the result does not depend on a single mechanism. They scale positions by volatility, so that the crash exposure is bounded, whether it comes from behavioral over-extension or from a conditional beta. They account for costs, so that the expected return remains positive after implementation costs. They validate results out of sample to estimate performance on observations excluded from fitting.
 
 The variance-ratio profile remains the reference point. For a new momentum indicator, ask which horizon it operates at, what it is measured against, and what units it uses. Also ask whether that market trends at that horizon at all. The shape of its kernel matters little.
 
@@ -2838,14 +2836,14 @@ The variance-ratio profile remains the reference point. For a new momentum indic
 > 2. **One observable measure:** the variance-ratio profile. Equivalently, excess low-frequency spectral power. Equivalently again, long-horizon variance exceeding short-horizon variance. The measured quantity and the quantity that pays are the same.
 > 3. **One master form:** $s = g\big(\sum h_k(r-b)/\mathcal{N}\big)$. Choose the horizon first, the benchmark and normalizer second, the transform third and the kernel shape last.
 > 4. **The decision tree depends on two questions:** how many comparable assets are available, and whether market or factor neutrality is needed. The answers determine the benchmark, which is the choice that matters most.
-> 5. **Build in stages.** Half of the stages are not about momentum: infrastructure → characterization → the simplest thing → known refinements → honest validation → careful deployment.
-> 6. **Diversify, scale by volatility, and count trials.** If you do only three things, do those.
+> 5. **Build in stages.** Half of the stages are not about momentum: infrastructure → characterization → the simplest thing → known refinements → validation with selection adjustments → careful deployment.
+> 6. **Diversify, scale by volatility, and count trials.** These choices address diversification, risk concentration and selection bias.
 
 ---
 
 # Appendix A: Concepts from first principles {#appendix-a-concepts-from-first-principles}
 
-The main text uses many concepts in passing and assumes that a quantitative practitioner has met them before. This appendix does not make that assumption. Each entry has two parts. The first part gives **the idea** in plain language from first principles. The second part gives the **formal** version, with the definition to implement or cite. The entries are grouped by subject, not by order of appearance. Each entry says where the main text relies on it.
+The main text uses many concepts in passing and assumes that a quantitative practitioner has met them before. This appendix does not make that assumption. Each entry has two parts. The first part gives **the idea** in plain language from first principles. The second part gives the **formal** version, with the definition to implement or cite. The entries are grouped by subject. Each entry says where the main text relies on it.
 
 Following the *argument* of the chapter does not require any of this. *Implementing* the chapter requires most of it.
 
@@ -2853,9 +2851,9 @@ Following the *argument* of the chapter does not require any of this. *Implement
 
 ## A.1 Time series and stochastic processes
 
-**Stochastic process.** *Idea:* a model of the whole population of paths the market could have produced, not of the one observed price path. Every claim such as "returns are unpredictable" is a claim about that population. The data contain only one draw from it, which is the fundamental difficulty of the entire field. *Formally:* a family $\{X_t\}_{t\in\mathbb{Z}}$ of random variables on a common probability space. The observed data $(x_1,\dots,x_T)$ are a single realization.
+**Stochastic process.** *Idea:* a model of the whole population of paths the market could have produced, not of the one observed price path. Every claim such as "returns are unpredictable" is a claim about that population. The data contain only one draw from it, which limits inference about the process. *Formally:* a family $\{X_t\}_{t\in\mathbb{Z}}$ of random variables on a common probability space. The observed data $(x_1,\dots,x_T)$ are a single realization.
 
-**Stationarity.** *Idea:* the statistical behavior of the process does not depend on *when* it is observed. Learning from history at all requires some version of this property. Without it, an average over the past estimates nothing in particular, because the quantity being averaged changes during the averaging. *Formally:* **strict** stationarity requires the joint distribution of $(X_t,\dots,X_{t+k})$ to be invariant to time shifts. **Weak (covariance)** stationarity, the version actually used, requires only
+**Stationarity.** *Idea:* the statistical behavior of the process does not depend on *when* it is observed. Learning from history at all requires some version of this property. Without it, an average over the past estimates nothing in particular, because the quantity being averaged changes during the averaging. *Formally:* **strict** stationarity requires the joint distribution of $(X_t,\dots,X_{t+k})$ to be invariant to time shifts. **Weak (covariance)** stationarity, the version used, requires only
 
 $$\mathbb{E}[X_t] = \mu, \qquad \operatorname{Var}(X_t) = \sigma^2 < \infty, \qquad \operatorname{Cov}(X_t, X_{t-k}) = \gamma_k$$
 
@@ -2865,7 +2863,7 @@ with all three independent of $t$. Prices are not stationary, since their varian
 
 **Autocovariance and autocorrelation.** *Idea:* the extent to which a series correlates with its own value $k$ steps back. Momentum depends on this quantity, and it is the object that all of §4 estimates. *Formally:* $\gamma_k = \operatorname{Cov}(r_t, r_{t-k})$ and $\rho_k = \gamma_k/\gamma_0 \in [-1,1]$. The sequence $\{\rho_k\}$ is the autocorrelation function (ACF). Under independence, $\rho_k = 0$ for $k\neq0$, and the sample estimate has a standard error of $\approx 1/\sqrt{T}$ (§4.5.4).
 
-**White noise, martingale difference, and iid — the hierarchy.** *Idea:* three progressively stronger versions of "unpredictable". Researchers frequently conflate them. Most momentum studies test only the weakest. Only the strongest rules out volatility clustering. *Formally:*
+White noise, martingale difference, and iid — the hierarchy. *Idea:* three progressively stronger versions of "unpredictable". Researchers frequently conflate them. Most momentum studies test only the weakest. Only the strongest rules out volatility clustering. *Formally:*
 
 - **White noise:** $\mathbb{E}[r_t]=0$ and $\operatorname{Cov}(r_t,r_{t-k})=0$ for $k\ne0$. This rules out *linear* predictability only.
 - **Martingale difference sequence (MDS):** $\mathbb{E}[r_t \mid \mathcal{F}_{t-1}] = 0$. This rules out predictability of the *mean* by any function of the past, linear or not.
@@ -2885,7 +2883,7 @@ $$\rho_k = \frac{\sum_{j\ge0}\psi_j\psi_{j+k}}{\sum_{j\ge0}\psi_j^2}$$
 
 **Impulse response function.** *Idea:* suppose one unit of news arrives today and nothing else ever happens. The price path that follows is the impulse response. Its shape carries the whole content of the momentum explanation. A gradual rise means under-reaction. A rise followed by a fall means over-reaction and eventual reversal. *Formally:* the cumulative response $\Psi_j = \sum_{i\le j}\psi_i$ is the fraction of a shock impounded within $j$ periods, and $\psi_j$ is its per-period increment. $\Psi_j \uparrow 1$ monotonically is pure under-reaction. $\Psi_j$ overshooting 1 and coming back is over-reaction. *Used in:* §1.2; §2.6, where the propagator model is an estimated impulse response; §9.1.
 
-**Variance ratio, derived.** *Idea:* compare how far the price actually moves over $q$ periods with how far a random walk with the same one-period variance would move. A ratio greater than one means the steps reinforce each other (trend). A ratio less than one means they cancel (reversion). *Formally:* start from the variance of a sum,
+**Variance ratio, derived.** *Idea:* compare how far the price moves over $q$ periods with how far a random walk with the same one-period variance would move. A ratio greater than one means the steps reinforce each other (trend). A ratio less than one means they cancel (reversion). *Formally:* start from the variance of a sum,
 
 $$\operatorname{Var}\Big(\sum_{i=0}^{q-1} r_{t-i}\Big) = q\gamma_0 + 2\sum_{k=1}^{q-1}(q-k)\gamma_k$$
 
@@ -2897,7 +2895,7 @@ The triangular weights $(1-k/q)$ arise because a window of $q$ contains $q-k$ pa
 
 **Long memory.** *Idea:* dependence that decays so slowly that the sum of all the autocorrelations diverges. Short-memory processes decay geometrically. Long-memory processes decay as a power law, so events from long ago still matter. Order flow has long memory (§2.6), and returns do not. *Formally:* $\rho_k \sim c\,k^{-\alpha}$ with $0<\alpha<1$, so $\sum_k\rho_k = \infty$. Equivalently, the spectral density diverges at zero frequency.
 
-**Fractional Brownian motion and the Hurst exponent.** *Idea:* a one-parameter family of processes that interpolates between "reverting", "random walk" and "trending". The parameter sets how the range of the series grows with the length of the window. It is a clean idealization but a poor description of real returns, so §4.5.2 is skeptical of it. *Formally:* fBm $B_H(t)$ has $\operatorname{Var}(B_H(t+q)-B_H(t)) = \sigma^2 q^{2H}$, with $H\in(0,1)$. $H=\tfrac12$ is a standard random walk, $H>\tfrac12$ is persistent, and $H<\tfrac12$ is anti-persistent. Comparing with the definition of VR gives $\mathrm{VR}(q)\propto q^{2H-1}$. So **$H$ is the log-log slope of the variance-ratio profile, constrained to be a straight line.** The real profile is never a straight line, since real markets revert at short horizons and trend at intermediate ones. A single $H$ is then an average over incompatible regimes.
+Fractional Brownian motion and the Hurst exponent. *Idea:* a one-parameter family of processes that interpolates between "reverting", "random walk" and "trending". The parameter sets how the range of the series grows with the length of the window. It is a clean idealization but a poor description of real returns, so §4.5.2 is skeptical of it. *Formally:* fBm $B_H(t)$ has $\operatorname{Var}(B_H(t+q)-B_H(t)) = \sigma^2 q^{2H}$, with $H\in(0,1)$. $H=\tfrac12$ is a standard random walk, $H>\tfrac12$ is persistent, and $H<\tfrac12$ is anti-persistent. Comparing with the definition of VR gives $\mathrm{VR}(q)\propto q^{2H-1}$. So $H$ is the log-log slope of the variance-ratio profile, constrained to be a straight line. The real profile is never a straight line, since real markets revert at short horizons and trend at intermediate ones. A single $H$ is then an average over incompatible regimes.
 
 **Jensen's inequality and the arithmetic/geometric gap.** *Idea:* compounding lowers growth when volatility is high. Two assets with the same average return but different volatilities end at different wealth levels, and the more volatile one ends lower. Ranking assets on cumulative simple return therefore rewards volatility. *Formally:* for a concave function, $\mathbb{E}[f(X)]\le f(\mathbb{E}[X])$. With $f=\ln$ and a second-order expansion,
 
@@ -2909,11 +2907,11 @@ $$\underbrace{\mathbb{E}[\ln(1+R)]}_{\text{geometric, } \approx\, g} \;\approx\;
 
 ## A.2 The random walk in markets
 
-The random walk is the **null hypothesis against which every claim in this chapter is defined**. Momentum is a departure from it, mean reversion is the opposite departure, and the variance ratio measures the size of the departure. Understanding the random walk therefore matters for two reasons. First, it makes a claim about markets. Second, *a random walk creates a large amount of apparent structure on its own*, and most false discoveries in this field mistake that structure for signal.
+The random walk is the null hypothesis against which every claim in this chapter is defined. Momentum is a departure from it, mean reversion is the opposite departure, and the variance ratio measures the size of the departure. Understanding the random walk therefore matters for two reasons. First, it makes a claim about markets. Second, *a random walk creates a large amount of apparent structure on its own*, and most false discoveries in this field mistake that structure for signal.
 
 The model is older than everything in §2. Louis **Bachelier** (1900) modeled Paris bond prices as what is now called Brownian motion. Einstein used the same mathematics for suspended particles five years later. The finance profession rediscovered it 60 years after Bachelier.
 
-**The random walk, in three strengths.** *Idea:* "random walk" names three different claims of increasing severity, and conflating them is the most common confusion in this literature. Financial returns satisfy the weakest version, arguably satisfy the middle one, and clearly violate the strongest, because volatility is predictable even when direction is not. A test that rejects the strongest version may be detecting nothing but volatility clustering. *Formally:* write $p_t = \mu + p_{t-1} + \varepsilon_t$. The standard taxonomy ([Campbell, Lo & MacKinlay, 1997](https://doi.org/10.1515/9781400830213){target="_blank"}) appears in the table.
+**The random walk, in three strengths.** *Idea:* "random walk" names three different claims of increasing severity, and each imposes different restrictions. Financial returns satisfy the weakest version, arguably satisfy the middle one, and clearly violate the strongest, because volatility is predictable even when direction is not. A test that rejects the strongest version may be detecting nothing but volatility clustering. *Formally:* write $p_t = \mu + p_{t-1} + \varepsilon_t$. The standard taxonomy ([Campbell, Lo & MacKinlay, 1997](https://doi.org/10.1515/9781400830213){target="_blank"}) appears in the table.
 
 | | Assumption on $\{\varepsilon_t\}$ | Rules out | Consistent with markets? |
 |---|---|---|---|
@@ -2921,11 +2919,11 @@ The model is older than everything in §2. Louis **Bachelier** (1900) modeled Pa
 | **RW2** | Independent, not identically distributed | Any dependence, allows changing variance | Closer, but still strong |
 | **RW3** | Uncorrelated ($\operatorname{Cov}(\varepsilon_t,\varepsilon_{t-k})=0$) | Linear predictability only | **Approximately yes** |
 
-Momentum is the claim that even RW3 fails. This is why §4.5.1 requires the **heteroskedasticity-robust** variance-ratio statistic. The naive version tests RW1, so it rejects on volatility clustering alone, which does not indicate predictability. The taxonomy also maps onto the hierarchy in A.1: RW3 has white-noise increments, RW2 is close to an MDS, and RW1 is full independence. *Used in:* §1.4, §4.5.1.
+Momentum is the claim that even RW3 fails. This is why §4.5.1 requires the **heteroskedasticity-robust** variance-ratio statistic. The unadjusted version tests RW1, so it rejects on volatility clustering alone, which does not indicate predictability. The taxonomy also maps onto the hierarchy in A.1: RW3 has white-noise increments, RW2 is close to an MDS, and RW1 is full independence. *Used in:* §1.4, §4.5.1.
 
-**Why the random walk is the right null: Samuelson's argument.** *Idea:* unpredictability is a *consequence* of forecasting done well. It is not an assumption about investor psychology. If everyone's best estimate of tomorrow's price is already today's price, then whatever moves the price tomorrow must be something nobody could forecast. Otherwise it would already be in today's price. Competent anticipation makes price changes look random. *Formally:* if $p_t = \mathbb{E}[p_{t+1}\mid\mathcal{F}_t]$, then $\varepsilon_{t+1} = p_{t+1}-p_t$ satisfies $\mathbb{E}[\varepsilon_{t+1}\mid\mathcal{F}_t]=0$. The increment is a martingale difference sequence by construction ([Samuelson, 1965](https://doi.org/10.1142/9789814566926_0002){target="_blank"}). The general no-arbitrage version is the **First Fundamental Theorem of Asset Pricing**: absence of arbitrage is equivalent to the existence of a measure $\mathbb{Q}$ under which discounted prices are martingales.
+Why the random walk is the right null: Samuelson's argument. *Idea:* unpredictability is a *consequence* of forecasting done well. It is not an assumption about investor psychology. If everyone's best estimate of tomorrow's price is already today's price, then whatever moves the price tomorrow must be something nobody could forecast. Otherwise it would already be in today's price. Competent anticipation makes price changes look random. *Formally:* if $p_t = \mathbb{E}[p_{t+1}\mid\mathcal{F}_t]$, then $\varepsilon_{t+1} = p_{t+1}-p_t$ satisfies $\mathbb{E}[\varepsilon_{t+1}\mid\mathcal{F}_t]=0$. The increment is a martingale difference sequence by construction ([Samuelson, 1965](https://doi.org/10.1142/9789814566926_0002){target="_blank"}). The general no-arbitrage version is the **First Fundamental Theorem of Asset Pricing**: absence of arbitrage is equivalent to the existence of a measure $\mathbb{Q}$ under which discounted prices are martingales.
 
-**A random walk is neither necessary nor sufficient for efficiency.** *Idea:* much popular discussion errs on this point. Efficiency requires prices to be a martingale *after* adjusting for the equilibrium expected return. If that expected return varies over time, as risk premia demonstrably do, then prices are predictable, and the market may still be perfectly efficient. Conversely, a price could pass every random-walk test and still be wildly mispriced relative to fundamentals. *Formally:* efficiency asserts $\mathbb{E}[r_{t+1}\mid\mathcal{F}_t] = \mu_t$, where $\mu_t$ is the required return implied by a model. A random walk asserts that $\mu_t = \mu$ is constant. The gap between these two statements is the joint hypothesis problem (§1.3). For this reason, rejecting the random walk does not by itself demonstrate inefficiency. *Used in:* §1.3, §2.2.
+A random walk is neither necessary nor sufficient for efficiency. *Idea:* much popular discussion errs on this point. Efficiency requires prices to be a martingale *after* adjusting for the equilibrium expected return. If that expected return varies over time, as risk premia demonstrably do, then prices are predictable, and the market may still be perfectly efficient. Conversely, a price could pass every random-walk test and still be wildly mispriced relative to fundamentals. *Formally:* efficiency asserts $\mathbb{E}[r_{t+1}\mid\mathcal{F}_t] = \mu_t$, where $\mu_t$ is the required return implied by a model. A random walk asserts that $\mu_t = \mu$ is constant. The gap between these two statements is the joint hypothesis problem (§1.3). For this reason, rejecting the random walk does not by itself demonstrate inefficiency. *Used in:* §1.3, §2.2.
 
 **Moments and covariance structure.** *Idea:* this is the arithmetic behind every scaling rule in the chapter. The level of a random walk has a variance that grows without bound. So prices are not stationary, and the analysis must work with returns. The *increments* are well behaved. The correlation between the price now and the price later decays only as a square root. A random walk is therefore extremely persistent in levels and entirely unpredictable in changes. *Formally:* with $p_t = p_0 + \mu t + \sum_{i\le t}\varepsilon_i$ and $\operatorname{Var}(\varepsilon)=\sigma^2$,
 
@@ -2933,14 +2931,14 @@ $$\mathbb{E}[p_t] = p_0 + \mu t, \qquad \operatorname{Var}(p_t) = \sigma^2 t, \q
 
 for $s<t$. Increments over non-overlapping intervals are uncorrelated, and $\operatorname{Var}(p_{t+q}-p_t) = q\sigma^2$. The variance ratio tests for this linear growth of variance with the horizon.
 
-**The two scaling laws, and the most consequential piece of arithmetic here.** *Idea:* over a span of $T$ periods, the *drift* accumulates in proportion to $T$, while the *noise* accumulates only in proportion to $\sqrt{T}$. So signal grows faster than noise, but only slowly. The difficulty of this field follows from that one fact. It sets the annualization conventions. It sets how long a strategy must run before anyone knows whether it works. It also explains why more frequent sampling does not help. *Formally:* a signal of $\mu T$ against noise of $\sigma\sqrt T$ gives a $t$-statistic
+**Scaling laws for drift and volatility.** *Idea:* over a span of $T$ periods, the *drift* accumulates in proportion to $T$, while the *noise* accumulates only in proportion to $\sqrt{T}$. So signal grows faster than noise, but only slowly. The difficulty of this field follows from that one fact. It sets the annualization conventions. It sets how long a strategy must run before anyone knows whether it works. It also explains why more frequent sampling does not help. *Formally:* a signal of $\mu T$ against noise of $\sigma\sqrt T$ gives a $t$-statistic
 
 $$t = \frac{\mu T}{\sigma\sqrt T} = \frac{\mu}{\sigma}\sqrt{T} = \mathrm{SR}\cdot\sqrt{T}$$
 
 with $\mathrm{SR}$ the annualized Sharpe ratio and $T$ in **years**. Three direct consequences follow:
 
 - **Annualization.** Mean returns scale by $A$, volatilities by $\sqrt A$, and Sharpe ratios by $\sqrt A$ (§7.4.1).
-- **Detection time.** Reaching $t = 2$ requires $T = (2/\mathrm{SR})^2$ years: **4 years at a Sharpe ratio of 1.0, 16 years at 0.5, and 64 years at 0.25.** §8.5 puts a realistic momentum program at a Sharpe ratio of 0.4–0.8. So *a full career is barely enough to establish that such a program works*, and under the Harvey–Liu–Zhu threshold of $t>3$ it is not enough. This is the main reason the field relies so heavily on breadth, on centuries of data, and on the Fundamental Law.
+- **Detection time.** Reaching $t = 2$ requires $T = (2/\mathrm{SR})^2$ years: 4 years at a Sharpe ratio of 1.0, 16 years at 0.5, and 64 years at 0.25. §8.5 puts a realistic momentum program at a Sharpe ratio of 0.4–0.8. So *a full career is barely enough to establish that such a program works*, and under the Harvey–Liu–Zhu threshold of $t>3$ it is not enough. This is the main reason the field relies so heavily on breadth, on centuries of data, and on the Fundamental Law.
 - **Frequency does not help.** Both $\mu T$ and $\sigma\sqrt T$ depend on the calendar span, not on how finely it is sliced. Sampling 10 times more often within the same span leaves $\operatorname{SE}(\hat\mu) = \sigma/\sqrt T$ unchanged, while cutting $\operatorname{SE}(\hat\sigma)\approx\sigma/\sqrt{2n}$ by a factor of three. **[Merton (1980)](<https://doi.org/10.1016/0304-405x(80)90007-0>){target="_blank"}** derived this result: high-frequency data are valuable for the denominator of a signal and useless for the numerator. *Used in:* §6.2, §7.4.1.
 
 **Continuous-time limit: Brownian motion.** *Idea:* a random walk with tiny steps becomes a continuous process, and the shape of that process does not depend on the distribution of the individual steps. This universality is why the Gaussian appears throughout finance, although nobody believes returns are Gaussian. The universality concerns *sums*, not individual returns. It also shows when to distrust the Gaussian. The convergence needs finite variance and weak dependence. Fat-tailed, dependent financial returns approach the limit slowly, especially in the tails that matter most. *Formally:* **Donsker's theorem**, the functional CLT, says that for iid $\varepsilon_i$ with mean 0 and variance $\sigma^2$,
@@ -2949,7 +2947,7 @@ $$\frac{1}{\sigma\sqrt n}\sum_{i=1}^{\lfloor nt\rfloor}\varepsilon_i \;\Longrigh
 
 a standard Wiener process. It has $W_0=0$, independent increments, $W_t - W_s \sim N(0, t-s)$, and continuous paths that are nowhere differentiable. The non-differentiability is the formal statement that a price has no "velocity". It underlies the rejection of the physics metaphor in §1.1.
 
-**Geometric Brownian motion, and why the analysis works in logs.** *Idea:* a plain random walk in price levels allows negative prices. It also makes a \$1 move equally significant for a \$10 stock and a \$1,000 stock. Making the *log* price the random walk fixes both problems. Prices stay positive, and returns add across time. This also exposes **variance drag**: an asset with a positive expected return still has a lower expected *growth rate*, by exactly half its variance. *Formally:* $dP_t/P_t = \mu\,dt + \sigma\,dW_t$ makes $P_t$ lognormal, and Itô's lemma gives the log dynamics
+Geometric Brownian motion, and why the analysis works in logs. *Idea:* a plain random walk in price levels allows negative prices. It also makes a \$1 move equally significant for a \$10 stock and a \$1,000 stock. Making the *log* price the random walk fixes both problems. Prices stay positive, and returns add across time. This also exposes **variance drag**: an asset with a positive expected return still has a lower expected *growth rate*, by exactly half its variance. *Formally:* $dP_t/P_t = \mu\,dt + \sigma\,dW_t$ makes $P_t$ lognormal, and Itô's lemma gives the log dynamics
 
 $$d\ln P_t = \left(\mu - \tfrac{\sigma^2}{2}\right)dt + \sigma\,dW_t$$
 
@@ -2959,15 +2957,15 @@ So the median outcome grows at $\mu - \sigma^2/2$, while the mean grows at $\mu$
 \newpage
 ```
 
-**A random walk looks as if it trends, and this causes costly errors.** *Idea:* this is the most important practical point in the section. Human pattern recognition badly overestimates how much structure a random walk *should* show. So chart-based trend identification produces confident findings on data with no predictability whatsoever. Three results contradict the naive intuition, and each is worth knowing well:
+A random walk looks as if it trends, and this causes costly errors. *Idea:* random walks can produce paths that resemble trends. Human pattern recognition badly overestimates how much structure a random walk *should* show. So chart-based trend identification produces confident findings on data with no predictability whatsoever. Three results quantify this behavior:
 
-- **The arcsine law.** The fraction of time a driftless random walk spends above its starting point has the limiting density $f(x) = \frac{1}{\pi\sqrt{x(1-x)}}$ on $(0,1)$. The density is **U-shaped**, so the fraction does *not* concentrate near one half. The most likely outcomes are spending almost *all* the time above the starting point, or almost all of it below. A random walk typically looks as if it has a persistent bias. The same arcsine distribution governs the timing of the maximum and the time of the last visit to the origin.
+- **The arcsine law.** The fraction of time a driftless random walk spends above its starting point has the limiting density $f(x) = \frac{1}{\pi\sqrt{x(1-x)}}$ on $(0,1)$. The density is **U-shaped**, so the fraction does not concentrate near one half. The most likely outcomes are spending almost *all* the time above the starting point, or almost all of it below. A random walk typically looks as if it has a persistent bias. The same arcsine distribution governs the timing of the maximum and the time of the last visit to the origin.
 - **Sign changes are rare.** The expected number of sign changes in $n$ steps is asymptotically $\sqrt{2n/\pi}$: about **13 in 250 steps, not 125**. Long one-sided excursions are the norm. So "this market has been in an uptrend for months" is the *expected* appearance of a market with no trend at all.
 - **Drawdowns are large.** For driftless Brownian motion, the expected maximum drawdown over $[0,T]$ is $\mathbb{E}[\mathrm{MDD}] = \sqrt{\pi/2}\;\sigma\sqrt{T} \approx 1.25\,\sigma\sqrt T$, and it keeps growing with the observation window. Compare any observed drawdown with this benchmark before calling it evidence of anything (§7.4.3).
 
-The operational conclusion is to **compute what a random walk would have looked like before concluding that a market trends.** The synthetic-data check of §7.7.3 does this. For the same reason, the variance-ratio profile with confidence bands is more reliable than looking at a chart.
+The operational conclusion is to compute what a random walk would have looked like before concluding that a market trends. The synthetic-data check of §7.7.3 does this. For the same reason, the variance-ratio profile with confidence bands is more reliable than looking at a chart.
 
-**Barriers, first passage and the reflection principle.** *Idea:* the mathematics of stops and targets. Consider exiting a position at either a profit target or a stop loss. Even with *zero* edge, the placement of the two barriers alone determines the hit rate. A tight target with a wide stop wins most of the time and makes no money. This result is the formal basis for the statement in §7.3.4 that the hit rate is nearly irrelevant. Interpret triple-barrier labeling (A.10) against it. *Formally:* the **reflection principle** gives the distribution of the running maximum,
+Barriers, first passage and the reflection principle. *Idea:* the mathematics of stops and targets. Consider exiting a position at either a profit target or a stop loss. Even with *zero* edge, the placement of the two barriers alone determines the hit rate. A tight target with a wide stop wins most of the time and makes no money. This result is the formal basis for the statement in §7.3.4 that the hit rate is nearly irrelevant. Interpret triple-barrier labeling (A.10) against it. *Formally:* the **reflection principle** gives the distribution of the running maximum,
 
 $$\Pr\Big[\max_{s\le t}W_s \ge a\Big] = 2\Pr[W_t\ge a]$$
 
@@ -2977,11 +2975,11 @@ $$\Pr[\text{hit } +a \text{ before } -b] = \frac{b}{a+b}, \qquad \mathbb{E}[\tex
 
 The expected P&L is $\frac{b}{a+b}\cdot a - \frac{a}{a+b}\cdot b = 0$, however the barriers are set. The win rate and the win size trade off exactly, as they must. *Used in:* §7.3.4, §4.9.
 
-**Spurious regression between random walks.** *Idea:* regressing one random walk on another, completely independent one usually produces a "significant" coefficient and a high $R^2$. The problem gets *worse* with more data, not better. The regression residuals are themselves a random walk, so the standard errors rest on an assumption that is badly wrong. Treat any regression on price *levels* as spurious until shown otherwise. Examples are pairs relationships, "leading indicators", and macro variables regressed against prices. *Formally:* [Granger & Newbold (1974)](<https://doi.org/10.1016/0304-4076(74)90034-7>){target="_blank"} found $|t|>2$ in roughly three quarters of regressions between independent random walks at $T=100$. [Phillips (1986)](<https://doi.org/10.1016/0304-4076(86)90001-1>){target="_blank"} showed that the $t$-statistic diverges at rate $\sqrt T$, while $R^2$ converges to a non-degenerate random variable rather than to zero. The fixes are to regress differences rather than levels, or to establish cointegration first. This is also why the regression of price on time in §4.2.1 needs care. Fitting a trend line to an I(1) series reports a highly significant slope on data with no trend at all.
+**Spurious regression between random walks.** *Idea:* regressing one random walk on another, completely independent one usually produces a "significant" coefficient and a high $R^2$. Under these assumptions, the usual test statistic diverges as the sample grows. The regression residuals are themselves a random walk, so the standard errors rest on an assumption that is badly wrong. Treat any regression on price *levels* as spurious until shown otherwise. Examples are pairs relationships, "leading indicators", and macro variables regressed against prices. *Formally:* [Granger & Newbold (1974)](<https://doi.org/10.1016/0304-4076(74)90034-7>){target="_blank"} found $|t|>2$ in roughly three quarters of regressions between independent random walks at $T=100$. [Phillips (1986)](<https://doi.org/10.1016/0304-4076(86)90001-1>){target="_blank"} showed that the $t$-statistic diverges at rate $\sqrt T$, while $R^2$ converges to a non-degenerate random variable rather than to zero. The fixes are to regress differences rather than levels, or to establish cointegration first. This is also why the regression of price on time in §4.2.1 needs care. Fitting a trend line to an I(1) series reports a highly significant slope on data with no trend at all.
 
-**Unit roots, and why a test cannot settle this.** *Idea:* finite samples cannot decide whether a series is a random walk or a slowly mean-reverting series. A process that reverts with a coefficient of 0.99 per day is economically large: its half-life is about 69 days, so shocks fade out fully within a year. Yet over decades the coefficient is statistically almost indistinguishable from 1.00. The low power is intrinsic. It is not a defect of any particular test. *Formally:* the model $p_t = \phi p_{t-1}+\varepsilon_t$ has a **unit root** at $\phi=1$, where it is non-stationary and shocks are permanent. It is stationary for $|\phi|<1$, where shocks decay with half-life $\ln 2/\ln(1/\phi)$. The augmented Dickey–Fuller test tests $H_0:\phi=1$, and it has notoriously low power against local alternatives $\phi = 1 - c/T$. In practice, do not expect a hypothesis test to settle whether momentum exists. Estimate the variance-ratio profile and the IC term structure, and look at *magnitudes with confidence bands*.
+Unit roots, and why a test cannot settle this. *Idea:* finite samples cannot decide whether a series is a random walk or a slowly mean-reverting series. A process that reverts with a coefficient of 0.99 per day is economically large: its half-life is about 69 days, so shocks fade out fully within a year. Yet over decades the coefficient is statistically almost indistinguishable from 1.00. The low power is intrinsic. It is not a defect of any particular test. *Formally:* the model $p_t = \phi p_{t-1}+\varepsilon_t$ has a **unit root** at $\phi=1$, where it is non-stationary and shocks are permanent. It is stationary for $|\phi|<1$, where shocks decay with half-life $\ln 2/\ln(1/\phi)$. The augmented Dickey–Fuller test tests $H_0:\phi=1$, and it has notoriously low power against local alternatives $\phi = 1 - c/T$. In practice, do not expect a hypothesis test to settle whether momentum exists. Estimate the variance-ratio profile and the IC term structure, and look at *magnitudes with confidence bands*.
 
-**What actually breaks the random walk in real markets, and why most of it cannot be traded.** *Idea:* the first autocorrelation a naive study finds is almost always microstructure, not momentum. Two mechanisms dominate. They have opposite signs, and neither can be exploited after costs. So assume that any autocorrelation found at short horizons is an artifact until shown otherwise. *Formally:*
+What breaks the random walk in real markets, and why most of it cannot be traded. *Idea:* microstructure can generate autocorrelation unrelated to a tradeable momentum signal. Two mechanisms dominate. They have opposite signs, and neither can be exploited after costs. So assume that any autocorrelation found at short horizons is an artifact until shown otherwise. *Formally:*
 
 - **Bid-ask bounce** induces *negative* first-order autocorrelation in the returns of transaction prices. In the model of [Roll (1984)](https://doi.org/10.2307/2327617){target="_blank"}, with effective spread $s$ and no information flow, $\operatorname{Cov}(\Delta p_t,\Delta p_{t-1}) = -s^2/4$. The spread can therefore be recovered as $s = 2\sqrt{-\operatorname{Cov}}$. Prices oscillate between bid and ask with no change in value. This is the microstructure part of the reason the classic momentum signal skips the most recent month (§1.5).
 - **Stale and non-synchronous prices** induce *positive* autocorrelation, and spurious *cross*-autocorrelation that looks like a lead-lag effect. Suppose a large stock trades at 16:00:00 and a small stock last traded at 15:47. The index return then attributes part of today's news to the small stock tomorrow. [Lo & MacKinlay (1990b)](https://www.nber.org/papers/w2960){target="_blank"} show that this produces both index-level autocorrelation and an apparent pattern of large caps leading small caps, with no real lead-lag effect. This affects term (B) of the profit decomposition in §4.6.2 directly. It is also why illiquid or smoothed assets show inflated Sharpe ratios (§4.3.2). *Used in:* §1.5, §4.3.2, §4.6.2, §6.5.
@@ -2992,7 +2990,7 @@ The expected P&L is $\frac{b}{a+b}\cdot a - \frac{a}{a+b}\cdot b = 0$, however t
 
 **Ordinary least squares and leverage.** *Idea:* fit a line by minimizing squared vertical distances. The fitted slope is a *weighted average of the data*, with unequal weights. Points far from the centre of the $x$-range have the largest weights. So a bad print at the edge of a regression window does more damage than one in the middle. *Formally:* $\hat\beta = (X'X)^{-1}X'y$. The hat matrix $\mathbf{H} = X(X'X)^{-1}X'$ has diagonal entries $h_{ii}$, the **leverage** of observation $i$. The leverages sum to the number of parameters. For a regression on a time trend, $h_{ii}$ is largest at the two ends of the window. *Used in:* §4.2.1.
 
-**Heteroskedasticity and autocorrelation.** *Idea:* the *estimates* of OLS survive most violations of its assumptions, but its *standard errors* do not. If residuals cluster in volatility or are serially correlated, the usual formula counts each observation as fresh information when it is not. The resulting $t$-statistics are too large, often by a factor of two or three. *Formally:* Homoskedasticity means $\operatorname{Var}(\varepsilon_t\mid X)=\sigma^2$ is constant. No autocorrelation means $\operatorname{Cov}(\varepsilon_t,\varepsilon_{t-k})=0$. Financial residuals violate both.
+**Heteroskedasticity and autocorrelation.** *Idea:* OLS coefficients can remain consistent under heteroskedasticity or serial correlation when regressors remain exogenous, while conventional standard errors become invalid. If residuals cluster in volatility or are serially correlated, the usual formula counts each observation as fresh information when it is not. The resulting $t$-statistics are too large, often by a factor of two or three. *Formally:* Homoskedasticity means $\operatorname{Var}(\varepsilon_t\mid X)=\sigma^2$ is constant. No autocorrelation means $\operatorname{Cov}(\varepsilon_t,\varepsilon_{t-k})=0$. Financial residuals violate both.
 
 **HAC (Newey–West) standard errors.** *Idea:* rebuild the standard error so that correlated observations count only once. The method adds the estimated covariances between nearby residuals back into the variance. The weights taper to zero after a chosen number of lags. *Formally:* with $g_t = x_t\hat\varepsilon_t$,
 
@@ -3000,11 +2998,11 @@ $$\hat S = \hat\Gamma_0 + \sum_{k=1}^{K}\left(1 - \frac{k}{K+1}\right)\left(\hat
 
 and $\operatorname{Var}(\hat\beta) = (X'X)^{-1}\hat S(X'X)^{-1}$. The Bartlett weights $(1-k/(K+1))$ guarantee a positive semi-definite result. This is the contribution of [Newey & West (1987)](https://doi.org/10.2307/1913610){target="_blank"}. Choose $K \ge h-1$ for data whose observations overlap over $h$ periods. *Used in:* §6.3, §7.5.
 
-**Overlapping observations and effective sample size.** *Idea:* a 12-month return computed every month shares 11 months of data with its neighbor. The dataset then holds far fewer independent observations than rows. So every naive significance test is overconfident. *Formally:* with $h$-period overlap, the effective sample size is roughly $T/h$, and the overlap inflates a naive $t$-statistic by up to $\sqrt{h}$. [Hansen & Hodrick (1980)](https://doi.org/10.1086/260910){target="_blank"} give the correction for overlapping forecast horizons. *Used in:* §6.3.
+**Overlapping observations and effective sample size.** *Idea:* a 12-month return computed every month shares 11 months of data with its neighbor. The dataset then holds far fewer independent observations than rows. So every significance test that ignores dependence is overconfident. *Formally:* with $h$-period overlap, the effective sample size is roughly $T/h$, and the overlap inflates an unadjusted $t$-statistic by up to $\sqrt{h}$. [Hansen & Hodrick (1980)](https://doi.org/10.1086/260910){target="_blank"} give the correction for overlapping forecast horizons. *Used in:* §6.3.
 
-**Statistical power.** *Idea:* power is the probability that a test finds an effect that is genuinely there. Momentum research has low power, because real effects are small relative to noise. This produces two symmetric errors. One is believing that a null result means "no effect". The other is believing that a significant result means "real effect" after a wide search. *Formally:* power $= 1 - \Pr[\text{Type II error}]$. Power increases with the effect size, the sample size and the significance threshold. The random-walk tests of the 1950s (§2.2) had low power against exactly the alternatives that later proved real.
+**Statistical power.** *Idea:* power is the probability that a test finds an effect that is present. Momentum research has low power, because real effects are small relative to noise. This produces two symmetric errors. One is believing that a null result means "no effect". The other is believing that a significant result means "real effect" after a wide search. *Formally:* power $= 1 - \Pr[\text{Type II error}]$. Power increases with the effect size, the sample size and the significance threshold. The random-walk tests of the 1950s (§2.2) had low power against exactly the alternatives that later proved real.
 
-**Bootstrap.** *Idea:* instead of deriving the sampling distribution of a statistic mathematically, the bootstrap creates it by resampling the available data. Financial data require resampling *blocks* rather than individual observations. Shuffling single returns destroys the serial dependence that the strategy trades. *Formally:*
+**Bootstrap.** *Idea:* instead of deriving the sampling distribution of a statistic mathematically, the bootstrap creates it by resampling the available data. Financial data require resampling *blocks* rather than individual observations. Shuffling single returns removes the serial dependence that the strategy trades. *Formally:*
 
 - **iid bootstrap:** draw $T$ observations with replacement. It is invalid for time series.
 - **Block bootstrap:** draw contiguous blocks of length $b$. Choose $b$ larger than the memory of the signal.
@@ -3013,9 +3011,9 @@ and $\operatorname{Var}(\hat\beta) = (X'X)^{-1}\hat S(X'X)^{-1}$. The Bartlett w
 
 *Used in:* §7.7.1.
 
-**Permutation (randomization) test.** *Idea:* destroy exactly the relationship claimed, leave everything else intact, and count how often chance reproduces the result. This test makes the fewest assumptions of any available test, and researchers underuse it. *Formally:* under the null of no relation between signal and return, the labels are exchangeable. Compute the statistic on many random relabelings to obtain its null distribution. The $p$-value is the fraction of permuted statistics that exceed the observed one. *Used in:* §7.7.2.
+**Permutation (randomization) test.** *Idea:* remove the relationship under test, leave everything else intact, and count how often chance reproduces the result. This test makes the fewest assumptions of any available test, and researchers underuse it. *Formally:* under the null of no relation between signal and return, the labels are exchangeable. Compute the statistic on many random relabelings to obtain its null distribution. The $p$-value is the fraction of permuted statistics that exceed the observed one. *Used in:* §7.7.2.
 
-**Family-wise error rate vs. false discovery rate.** *Idea:* a researcher can control two different quantities when running many tests. FWER controls the chance of *even one* false positive. It suits cases where a single false discovery is costly. FDR controls the *expected proportion* of discoveries that are false. It suits screening a library of candidate signals, where a few false hits among many true ones are tolerable. *Formally:* with $M$ tests, FWER $=\Pr[\text{at least one false rejection}]$. Bonferroni controls it by testing each hypothesis at $q/M$, which is very conservative when the tests are correlated. FDR $= \mathbb{E}[V/R]$, false rejections over total rejections. The **[Benjamini–Hochberg (1995)](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x){target="_blank"}** procedure controls it. Sort the $p$-values in ascending order, and reject the largest $k$ satisfying $p_{(k)} \le \frac{k}{M}q$. *Used in:* §7.6.3.
+Family-wise error rate vs. false discovery rate. *Idea:* a researcher can control two different quantities when running many tests. FWER controls the chance of *even one* false positive. It suits cases where a single false discovery is costly. FDR controls the *expected proportion* of discoveries that are false. It suits screening a library of candidate signals, where a few false hits among many true ones are tolerable. *Formally:* with $M$ tests, FWER $=\Pr[\text{at least one false rejection}]$. Bonferroni controls it by testing each hypothesis at $q/M$, which is very conservative when the tests are correlated. FDR $= \mathbb{E}[V/R]$, false rejections over total rejections. The **[Benjamini–Hochberg (1995)](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x){target="_blank"}** procedure controls it. Sort the $p$-values in ascending order, and reject the largest $k$ satisfying $p_{(k)} \le \frac{k}{M}q$. *Used in:* §7.6.3.
 
 **Expected maximum of $M$ draws.** *Idea:* the best of many pure-noise strategies looks good, although none of it is real. The maximum of random variables grows predictably with the number of draws. The growth is logarithmic, which is slow, so intuition underweights it. A thousand trials are not 10 times worse than a hundred, only about 15% worse. *Formally:* for $M$ iid standard normals, $\mathbb{E}[\max_m Z_m] \approx \sqrt{2\ln M}$. So the expected best Sharpe ratio among $M$ skill-free backtests is $\approx \operatorname{SE}(\mathrm{SR})\sqrt{2\ln M}$. More precisely, the maximum follows a **Gumbel** distribution. The refined approximation that the Deflated Sharpe Ratio uses is
 
@@ -3023,7 +3021,7 @@ $$\mathbb{E}[\max_m \mathrm{SR}_m] \approx \sqrt{\operatorname{Var}(\mathrm{SR}_
 
 The formula uses the Euler–Mascheroni constant $\gamma \approx 0.5772$, the mean of the standard Gumbel distribution. *Used in:* §7.6.
 
-**White's Reality Check and Hansen's SPA.** *Idea:* a formal test of whether the best of $M$ strategies beats the benchmark, given that the researcher picked it *because* it was best. The test resamples all $M$ strategies *together*. It therefore accounts for the dependence among similar rules. A thousand similar momentum rules are nowhere near a thousand independent tests. *Formally:* let $f_{m,t}$ be the performance of model $m$ over the benchmark. Test $H_0: \max_m \mathbb{E}[f_m]\le0$ using $V=\max_m\sqrt T\bar f_m$, against a bootstrap distribution of $V^\ast = \max_m\sqrt T(\bar f_m^\ast - \bar f_m)$. **The SPA test of [Hansen (2005)](https://doi.org/10.2139/ssrn.264569){target="_blank"}** studentizes each $f_m$ and down-weights models that are clearly inferior. That removes the Reality Check's conservatism when the candidate set contains many bad models. **[Romano & Wolf (2005)](https://doi.org/10.2139/ssrn.563209){target="_blank"}** extend this to identify *which* models survive. *Used in:* §7.6.1.
+**White's Reality Check and Hansen's SPA.** *Idea:* a formal test of whether the best of $M$ strategies beats the benchmark, given that the researcher picked it *because* it was best. The test resamples all $M$ strategies *together*. It therefore accounts for the dependence among similar rules. A thousand similar momentum rules are nowhere near a thousand independent tests. *Formally:* let $f_{m,t}$ be the performance of model $m$ over the benchmark. Test $H_0: \max_m \mathbb{E}[f_m]\le0$ using $V=\max_m\sqrt T\bar f_m$, against a bootstrap distribution of $V^\ast = \max_m\sqrt T(\bar f_m^\ast - \bar f_m)$. **The SPA test of [Hansen (2005)](https://doi.org/10.2139/ssrn.264569){target="_blank"}** studentizes each $f_m$ and down-weights models that are clearly inferior. That removes the Reality Check's conservatism when the candidate set contains many bad models. **[Romano & Wolf (2005)](https://doi.org/10.2139/ssrn.563209){target="_blank"}** extend this to identify which models remain significant after adjustment. *Used in:* §7.6.1.
 
 **Probabilistic and Deflated Sharpe Ratio.** *Idea:* convert an observed Sharpe ratio into a probability that the true Sharpe ratio beats a stated benchmark. The conversion corrects for non-normal returns and for the selection of this strategy from many. The deflated version sets the benchmark to the level that selection alone would have produced. *Formally:* the Probabilistic Sharpe Ratio against a threshold $\mathrm{SR}_0$ is
 
@@ -3037,7 +3035,7 @@ with $\hat\gamma_3$ the skewness and $\hat\gamma_4$ the kurtosis. The **DSR** is
 
 **Clustered standard errors and Fama–MacBeth.** *Idea:* 500 stocks on the same day are not 500 independent observations, because they mostly move together. Treating them as independent inflates $t$-statistics enormously. Two standard fixes exist. One clusters the standard errors by date. The other runs one cross-sectional regression per period and draws inferences from the resulting time series of coefficients. *Formally:* Fama–MacBeth estimates $\hat\beta_t$ cross-sectionally at each $t$. It then reports $\bar\beta = \frac1T\sum_t\hat\beta_t$, with $\operatorname{SE} = \operatorname{sd}(\hat\beta_t)/\sqrt T$. Apply a HAC correction to the standard error if the $\hat\beta_t$ are autocorrelated, as they are with overlapping momentum windows. *Used in:* §7.5.
 
-**Robust statistics: MAD and winsorization.** *Idea:* one bad print should not be able to set the signal. The mean and the standard deviation have a breakdown point of zero. A single arbitrary observation can move them arbitrarily far. The median and the median absolute deviation tolerate bad values in up to half the sample. Winsorizing, which clips values to a percentile, keeps the observation and its direction while bounding its influence. Deleting the observation silently biases the sample. *Formally:* $\mathrm{MAD} = \operatorname{median}_i|x_i - \operatorname{median}(x)|$, and $1.4826\cdot\mathrm{MAD}$ is a consistent estimator of $\sigma$ for Gaussian data. The constant is $1/Z^{-1}(0.75)$. The robust $z$-score is $(x - \operatorname{median})/(1.4826\,\mathrm{MAD})$. *Used in:* §4.3.3, §6.6.
+**Robust statistics: MAD and winsorization.** *Idea:* one bad print should not be able to set the signal. The mean and the standard deviation have a breakdown point of zero. A single arbitrary observation can move them arbitrarily far. The median and the median absolute deviation tolerate bad values in up to half the sample. Winsorizing, which clips values to a percentile, keeps the observation and its direction while bounding its influence. Deleting the observation biases the sample. *Formally:* $\mathrm{MAD} = \operatorname{median}_i|x_i - \operatorname{median}(x)|$, and $1.4826\cdot\mathrm{MAD}$ is a consistent estimator of $\sigma$ for Gaussian data. The constant is $1/Z^{-1}(0.75)$. The robust $z$-score is $(x - \operatorname{median})/(1.4826\,\mathrm{MAD})$. *Used in:* §4.3.3, §6.6.
 
 **Orthant probability (the arcsine identity).** *Idea:* the exact translation between the correlation of a signal with returns and the frequency of getting the direction right. This explains why a hit rate of 51.6% indicates a good signal and a hit rate of 70% indicates a bug. *Formally:* for a bivariate normal pair with correlation $\rho$,
 
@@ -3045,19 +3043,19 @@ $$\Pr[\operatorname{sign}(X)=\operatorname{sign}(Y)] = \frac12 + \frac{\arcsin\r
 
 so the hit rate is $\approx \tfrac12 + \rho/\pi$ for small $\rho$. *Used in:* §7.3.4.
 
-**Welford's algorithm and catastrophic cancellation.** *Idea:* the textbook variance formula $\mathbb{E}[X^2]-\mathbb{E}[X]^2$ subtracts two large, nearly equal numbers. In floating point, that subtraction destroys precision. This is a real bug in long-running streaming code, where it can produce negative variances. Welford's update keeps a running mean and a running sum of squared deviations from it, and avoids the subtraction. *Formally:* with $\bar x_n$ the running mean and $M_{2,n}=\sum_{i\le n}(x_i-\bar x_n)^2$,
+**Welford's algorithm and catastrophic cancellation.** *Idea:* the textbook variance formula $\mathbb{E}[X^2]-\mathbb{E}[X]^2$ subtracts two large, nearly equal numbers. In floating point, that subtraction reduces numerical precision. This is a real bug in long-running streaming code, where it can produce negative variances. Welford's update keeps a running mean and a running sum of squared deviations from it, and avoids the subtraction. *Formally:* with $\bar x_n$ the running mean and $M_{2,n}=\sum_{i\le n}(x_i-\bar x_n)^2$,
 
 $$\bar x_n = \bar x_{n-1} + \frac{x_n - \bar x_{n-1}}{n}, \qquad M_{2,n} = M_{2,n-1} + (x_n - \bar x_{n-1})(x_n - \bar x_n)$$
 
 and $\hat\sigma^2 = M_{2,n}/(n-1)$. *Used in:* §4.2.1, §4.3.2.
 
-**Monotonic deque for rolling extremes.** *Idea:* a naive rolling maximum over a window of $n$ costs $O(n)$ per bar, but a queue reduces the cost to constant amortized time. Keep a queue of candidates in decreasing order, and discard any element that a newer, larger element makes irrelevant. The queue then pushes and pops each observation exactly once. This makes every channel, Donchian and stochastic indicator an $O(1)$ amortized computation. *Formally:* maintain a deque of indices whose values decrease monotonically. Pop from the back while the incoming value exceeds the back. Pop from the front when its index leaves the window. The front is always the window maximum. The total work is $O(T)$ over $T$ bars. *Used in:* §4.4.2, §4.4.3.
+**Monotonic deque for rolling extremes.** *Idea:* an unadjusted rolling maximum over a window of $n$ costs $O(n)$ per bar, but a queue reduces the cost to constant amortized time. Keep a queue of candidates in decreasing order, and discard any element that a newer, larger element makes irrelevant. The queue then pushes and pops each observation exactly once. This makes every channel, Donchian and stochastic indicator an $O(1)$ amortized computation. *Formally:* maintain a deque of indices whose values decrease monotonically. Pop from the back while the incoming value exceeds the back. Pop from the front when its index leaves the window. The front is always the window maximum. The total work is $O(T)$ over $T$ bars. *Used in:* §4.4.2, §4.4.3.
 
 ---
 
 ## A.4 Volatility and its estimation
 
-**Conditional variance and volatility clustering.** *Idea:* volatility is a state that moves, not a constant to estimate once. Unlike returns, it moves *predictably*. Turbulent days follow turbulent days. This is the most reliable regularity in financial data. Every normalization in §4.3 uses this predictability to help with the much harder problem of direction. *Formally:* $\sigma_t^2 = \operatorname{Var}(r_t\mid\mathcal{F}_{t-1})$. Empirically, $\operatorname{Corr}(|r_t|,|r_{t-1}|)\approx0.2$–$0.4$ and decays slowly, while $\operatorname{Corr}(r_t,r_{t-1})\approx0$. *Used in:* §1.4, §4.3.
+**Conditional variance and volatility clustering.** *Idea:* volatility is a state that moves, not a constant to estimate once. Unlike returns, it moves *predictably*. Turbulent days follow turbulent days. This regularity motivates time-varying volatility models. Every normalization in §4.3 uses this predictability to help with the much harder problem of direction. *Formally:* $\sigma_t^2 = \operatorname{Var}(r_t\mid\mathcal{F}_{t-1})$. Empirically, $\operatorname{Corr}(|r_t|,|r_{t-1}|)\approx0.2$–$0.4$ and decays slowly, while $\operatorname{Corr}(r_t,r_{t-1})\approx0$. *Used in:* §1.4, §4.3.
 
 **EWMA (RiskMetrics) volatility.** *Idea:* estimate today's variance as a decaying average of past squared returns. Recent observations get the largest weights, and old ones lose weight gradually instead of dropping out at once. The estimator has one parameter, $O(1)$ state and no fitting. *Formally:* $\hat\sigma^2_t = \lambda\hat\sigma^2_{t-1} + (1-\lambda)r_t^2$, with $\lambda = 0.94$ the RiskMetrics daily convention, a half-life of about 11 days. It is the GARCH model below with $\omega=0$ and $\alpha+\beta=1$. It is therefore an *integrated* process with no long-run level to revert to. *Used in:* §4.3.1.
 
@@ -3077,7 +3075,7 @@ with unconditional variance $\omega/(1-\alpha-\beta)$ and a shock half-life of $
 
 **Realized variance and microstructure noise.** *Idea:* with intraday data, summing squared intraday returns measures a day's volatility almost exactly. In theory, the estimate improves without limit as sampling gets faster. In practice, at very fine scales the sum measures bid-ask bounce rather than price, and the estimator diverges. Five-minute sampling is the standard compromise. *Formally:* $\mathrm{RV}_t = \sum_{i=1}^{n} r_{t,i}^2 \to \int_t^{t+1}\sigma^2_s\,ds$ as $n\to\infty$ under a pure diffusion. With additive noise $\tilde p = p + u$, $\mathbb{E}[\mathrm{RV}] = \mathrm{IV} + 2n\operatorname{Var}(u)$, so the bias grows linearly with the sampling frequency. Noise-robust alternatives include two-scale estimators and realized kernels. *Used in:* §4.3.1, §6.2.
 
-**Volatility targeting.** *Idea:* hold risk constant, not notional. If volatility doubles, halve the position. Volatility is persistent and forecastable, so this gives a much more stable risk profile than a fixed position size. It also reduces exposure in the states where momentum crashes. *Formally:* $w_t = w^{\text{signal}}_t\cdot\sigma^\ast/\hat\sigma_t$ at the asset level. At the portfolio level, $W_t = w_t\cdot\sigma^\ast_p/\hat\sigma_{p,t}$, using a forecast of portfolio volatility from the covariance matrix. It is a *feedback rule*. When many funds run it at once, volatility triggers correlated deleveraging. *Used in:* §6.7, §8.2.
+**Volatility targeting.** *Idea:* adjust notional exposure to target a constant level of risk. If volatility doubles, halve the position. Volatility is persistent and forecastable, so this gives a much more stable risk profile than a fixed position size. It also reduces exposure in the states where momentum crashes. *Formally:* $w_t = w^{\text{signal}}_t\cdot\sigma^\ast/\hat\sigma_t$ at the asset level. At the portfolio level, $W_t = w_t\cdot\sigma^\ast_p/\hat\sigma_{p,t}$, using a forecast of portfolio volatility from the covariance matrix. It is a *feedback rule*. When many funds run it at once, volatility triggers correlated deleveraging. *Used in:* §6.7, §8.2.
 
 ---
 
@@ -3097,9 +3095,9 @@ $$\hat x_{t|t} = \hat x_{t|t-1} + K_t\left(y_t - H\hat x_{t|t-1}\right), \qquad 
 
 The term $y_t - H\hat x_{t|t-1}$ is the **innovation**, the part of the new observation that the prediction could not anticipate. Winsorizing the innovation is the cheapest way to make the filter robust to jumps. *Used in:* §4.7.1.
 
-**Filtering, prediction and smoothing, and why the difference is a backtest bug.** *Idea:* three different questions about the same state. Filtering asks what the state is *now*, given everything up to now. A trader can act only on the filtered estimate. Smoothing asks what the state was *at an earlier time*, given all data, including what happened afterwards. It produces clean charts. In a backtest, it causes severe look-ahead bias. *Formally:* the filtered distribution is $\Pr[x_t\mid\mathcal{F}_t]$, the predicted one is $\Pr[x_{t+k}\mid\mathcal{F}_t]$, and the smoothed one is $\Pr[x_t\mid\mathcal{F}_T]$ with $T>t$. **Only filtered quantities are admissible in a signal.** *Used in:* §4.7.2, §6.10.
+Filtering, prediction and smoothing, and why the difference is a backtest bug. *Idea:* three different questions about the same state. Filtering asks what the state is *now*, given everything up to now. A trader can act only on the filtered estimate. Smoothing asks what the state was *at an earlier time*, given all data, including what happened afterwards. It produces clean charts. In a backtest, it causes severe look-ahead bias. *Formally:* the filtered distribution is $\Pr[x_t\mid\mathcal{F}_t]$, the predicted one is $\Pr[x_{t+k}\mid\mathcal{F}_t]$, and the smoothed one is $\Pr[x_t\mid\mathcal{F}_T]$ with $T>t$. Only filtered quantities are admissible in a signal. *Used in:* §4.7.2, §6.10.
 
-**Local level and local linear trend models.** *Idea:* these are the two simplest useful state-space models. The local level model says that a true price follows a random walk beneath the noisy observed price. The local linear trend model adds a slope that also follows a random walk. It therefore estimates both the price level and the speed at which it moves. This is a momentum signal with an uncertainty estimate attached. *Formally:* the local level model is $\mu_t=\mu_{t-1}+\eta_t$, $y_t=\mu_t+\varepsilon_t$. The local linear trend adds $\mu_t = \mu_{t-1}+\beta_{t-1}+\eta_t$ and $\beta_t=\beta_{t-1}+\zeta_t$, that is, $F = \left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ and $H=\left(\begin{smallmatrix}1&0\end{smallmatrix}\right)$. *Used in:* §4.7.1.
+Local level and local linear trend models. *Idea:* these are the two simplest useful state-space models. The local level model says that a true price follows a random walk beneath the noisy observed price. The local linear trend model adds a slope that also follows a random walk. It therefore estimates both the price level and the speed at which it moves. This is a momentum signal with an uncertainty estimate attached. *Formally:* the local level model is $\mu_t=\mu_{t-1}+\eta_t$, $y_t=\mu_t+\varepsilon_t$. The local linear trend adds $\mu_t = \mu_{t-1}+\beta_{t-1}+\eta_t$ and $\beta_t=\beta_{t-1}+\zeta_t$, that is, $F = \left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ and $H=\left(\begin{smallmatrix}1&0\end{smallmatrix}\right)$. *Used in:* §4.7.1.
 
 **Steady state and the EWMA equivalence.** *Idea:* on a time-invariant model, the Kalman gain stops changing after enough observations. The uncertainty settles at a level where the noise that the dynamics add balances the information that observations supply. For the local level model, the resulting fixed-gain recursion *is* an exponentially weighted moving average. This gives a theoretical justification for a century of practitioner smoothing. It also replaces the arbitrary choice of decay with an estimable quantity, the signal-to-noise ratio. *Formally:* let $q = \sigma^2_\eta/\sigma^2_\varepsilon$ be the **signal-to-noise ratio**. The steady-state prior variance $P^-$ is the positive root of $\left(P^-\right)^2 - \sigma^2_\eta P^- - \sigma^2_\eta\sigma^2_\varepsilon = 0$. The corresponding gain $K = P^-/(P^-+\sigma^2_\varepsilon)$ simplifies to
 
@@ -3125,7 +3123,7 @@ The cost is $O(t)$ per step unless the algorithm prunes low-probability run leng
 
 **Linear filter and convolution.** *Idea:* a filter produces an output series as a weighted sum of the input's recent past. Every moving average, crossover, EWMA and regression slope in §4 is a filter. They differ only in their weights. *Formally:* $y_t = \sum_{k\ge0}h_k x_{t-k}$, with $\{h_k\}$ the **impulse response**, the output produced by a single unit spike at the input. A filter is **causal** if $h_k = 0$ for $k<0$, so that it uses no future data. *Used in:* §4.1.5, §4.8.
 
-**Transfer function, gain and phase lag.** *Idea:* given a pure oscillation as input, a filter returns the same oscillation, scaled by a factor and shifted in time. Repeating this at every frequency characterizes the filter completely. The scale factor is the gain, and the shift is the lag. This shows what a smoother *actually* does, which can differ from what its parameter name suggests. *Formally:* the transfer function is the discrete-time Fourier transform of the impulse response,
+**Transfer function, gain and phase lag.** *Idea:* given a pure oscillation as input, a filter returns the same oscillation, scaled by a factor and shifted in time. Repeating this at every frequency characterizes the filter completely. The scale factor is the gain, and the shift is the lag. This shows what a smoother computes, which can differ from what its parameter name suggests. *Formally:* the transfer function is the discrete-time Fourier transform of the impulse response,
 
 $$H(\omega) = \sum_k h_k e^{-i\omega k}, \qquad \text{gain} = |H(\omega)|, \qquad \text{phase lag} = -\frac{\arg H(\omega)}{\omega}$$
 
@@ -3139,9 +3137,9 @@ $$\lim_{q\to\infty}\mathrm{VR}(q) = \frac{2\pi f_r(0)}{\sigma_r^2}$$
 
 Filtering multiplies spectra, so $f_y(\omega)=|H(\omega)|^2 f_x(\omega)$. Reasoning about filters is therefore much easier in the frequency domain than in the time domain. *Used in:* §4.8, §5.5.
 
-**Two-sided filters and look-ahead.** *Idea:* the smoothers with the cleanest output are symmetric in time. They use as much data after each point as before, so they have no lag. A trader cannot use them, because at time $t$ they require data from after $t$. This is the most common way a look-ahead bug enters a research pipeline. The code raises no error, and the chart looks good. *Formally:* any $h_k$ with support on $k<0$ is non-causal. This class includes `filtfilt`-style forward-backward filtering, centred moving averages, the Hodrick–Prescott filter, and Kalman *smoothed* states. *Used in:* §4.8, §6.10.
+**Two-sided filters and look-ahead.** *Idea:* the smoothers with the cleanest output are symmetric in time. They use as much data after each point as before, so they have no lag. A trader cannot use them, because at time $t$ they require data from after $t$. This introduces look-ahead bias into a research pipeline. The code raises no error, and the chart looks good. *Formally:* any $h_k$ with support on $k<0$ is non-causal. This class includes `filtfilt`-style forward-backward filtering, centred moving averages, the Hodrick–Prescott filter, and Kalman *smoothed* states. *Used in:* §4.8, §6.10.
 
-**Hodrick–Prescott and $\ell_1$ trend filtering.** *Idea:* extract a trend as the curve that stays close to the data while being as smooth as possible, with a parameter controlling the trade-off. Penalizing squared second differences (HP) gives a smoothly curving trend. Penalizing absolute second differences ($\ell_1$) gives a piecewise-linear trend with sharp kinks, which is closer to how practitioners actually draw trendlines. Both are two-sided as usually implemented. *Formally:*
+**Hodrick–Prescott and $\ell_1$ trend filtering.** *Idea:* extract a trend as the curve that stays close to the data while being as smooth as possible, with a parameter controlling the trade-off. Penalizing squared second differences (HP) gives a smoothly curving trend. Penalizing absolute second differences ($\ell_1$) gives a piecewise-linear trend with sharp kinks, which is closer to how practitioners draw trendlines. Both are two-sided as usually implemented. *Formally:*
 
 $$\text{HP:}\;\min_\tau \sum_t (p_t-\tau_t)^2 + \eta\sum_t\big[(\tau_{t+1}-\tau_t)-(\tau_t-\tau_{t-1})\big]^2$$
 $$\ell_1:\;\min_\tau \sum_t (p_t-\tau_t)^2 + \eta\sum_t\big|(\tau_{t+1}-\tau_t)-(\tau_t-\tau_{t-1})\big|$$
@@ -3158,11 +3156,11 @@ $$\ell_1:\;\min_\tau \sum_t (p_t-\tau_t)^2 + \eta\sum_t\big|(\tau_{t+1}-\tau_t)-
 
 **Mean–variance optimization.** *Idea:* an investor who cares about expected return, dislikes variance, and trades the two off linearly should hold a position in each asset. The position should equal the asset's expected return divided by its variance. All position sizing in this chapter is a special case of this rule. The formula also explains why the units of the signal matter so much. Expected return and expected Sharpe ratio imply different powers of volatility in the answer. *Formally:* maximizing $\mathbb{E}[w'r] - \frac{\gamma}{2}w'\Sigma w$ gives $w^\ast = \frac{1}{\gamma}\Sigma^{-1}\mathbb{E}[r]$. For a single asset, $w^\ast \propto \mu/\sigma^2 = \mathrm{SR}/\sigma$. *Used in:* §4.0, §6.7.
 
-**Sharpe ratio and its sampling distribution.** *Idea:* excess return per unit of volatility. It is the standard scale-free measure of a strategy's quality, and its *uncertainty* is far larger than most people assume. It also makes two assumptions that are wrong for trend following. One is that returns are iid, so that the ratio can be annualized by $\sqrt{A}$. The other is that upside and downside deviations are equally undesirable. *Formally:* $\mathrm{SR} = (\mathbb{E}[R_p]-R_f)/\operatorname{sd}(R_p)$, annualized as $\mathrm{SR}\sqrt{A}$ under iid returns, with
+**Sharpe ratio and its sampling distribution.** *Idea:* excess return per unit of volatility. It is the standard scale-free measure of a strategy's quality, and its *uncertainty* is far larger than most people assume. It also makes two assumptions that often fail for trend following. One is that returns are iid, so that the ratio can be annualized by $\sqrt{A}$. The other is that upside and downside deviations are equally undesirable. *Formally:* $\mathrm{SR} = (\mathbb{E}[R_p]-R_f)/\operatorname{sd}(R_p)$, annualized as $\mathrm{SR}\sqrt{A}$ under iid returns, with
 
 $$\operatorname{SE}(\widehat{\mathrm{SR}}) \approx \sqrt{\frac{1+\mathrm{SR}^2/2}{T}}$$
 
-([Lo, 2002](https://doi.org/10.2469/faj.v58.n4.2453){target="_blank"}). With autocorrelated returns, the correct multi-period scaling replaces $\sqrt q$ by $q/\sqrt{q+2\sum_{k=1}^{q-1}(q-k)\rho_k}$. This replacement is *smaller* than $\sqrt q$ when $\rho_k>0$. So smoothed or illiquid strategies overstate their Sharpe ratio under naive annualization. *Used in:* §7.4.1.
+([Lo, 2002](https://doi.org/10.2469/faj.v58.n4.2453){target="_blank"}). With autocorrelated returns, the correct multi-period scaling replaces $\sqrt q$ by $q/\sqrt{q+2\sum_{k=1}^{q-1}(q-k)\rho_k}$. This replacement is *smaller* than $\sqrt q$ when $\rho_k>0$. So smoothed or illiquid strategies overstate their Sharpe ratio under square-root-of-time annualization. *Used in:* §7.4.1.
 
 **Skewness and kurtosis.** *Idea:* the third and fourth moments describe the shape that the Sharpe ratio ignores. Positive skew means many small losses and rare large gains. Trend-following returns typically have positive skew. This is a *desirable* property, yet the Sharpe ratio penalizes it, because the large gains inflate the denominator. Excess kurtosis means fat tails in both directions. *Formally:* $\gamma_3 = \mathbb{E}[(X-\mu)^3]/\sigma^3$ and $\gamma_4 = \mathbb{E}[(X-\mu)^4]/\sigma^4$, which are 0 and 3 for a Gaussian. *Used in:* §7.4.2, §7.6.2.
 
@@ -3172,7 +3170,7 @@ $$\operatorname{SE}(\widehat{\mathrm{SR}}) \approx \sqrt{\frac{1+\mathrm{SR}^2/2
 
 **Information coefficient.** *Idea:* the correlation between predictions and outcomes. It is the cleanest measure of a signal's raw forecasting power. Its typical size in liquid markets is 0.02 to 0.05. Every practitioner should know this number, because it turns the intuition of "mostly noise" into a workable design target. *Formally:* $\mathrm{IC}_t = \operatorname{Corr}_i(s_{i,t}, r_{i,t+1:t+h})$, computed across assets each period. Prefer the Spearman (rank) version for fat-tailed data. The **IC-IR** is $\overline{\mathrm{IC}}/\operatorname{sd}(\mathrm{IC}_t)$, and its $t$-statistic is $\mathrm{IC\text{-}IR}\sqrt{T}$. *Used in:* §7.3.1.
 
-**Fundamental Law of Active Management.** *Idea:* skill and breadth substitute for each other. A weak signal applied independently to many assets can produce the same information ratio as a strong signal applied to a few. The key caveat is that the bets must be independent, since correlated bets do not count separately. The refinement adds a third term, the fraction of the theoretical edge that survives constraints and costs. *Formally:* $\mathrm{IR}\approx\mathrm{IC}\sqrt{\mathrm{breadth}}$ ([Grinold, 1989](https://doi.org/10.3905/jpm.1989.409211){target="_blank"}), refined to $\mathrm{IR}\approx\mathrm{TC}\cdot\mathrm{IC}\cdot\sqrt{\mathrm{breadth}}$ ([Clarke, de Silva & Thorley, 2002](https://doi.org/10.2469/faj.v58.n5.2468){target="_blank"}). The **transfer coefficient** TC is the correlation between the unconstrained optimal portfolio and the one actually held. Typical realized TC is 0.3–0.6, so implementation, not prediction, loses most theoretical alpha. *Used in:* §7.3.1.
+**Fundamental Law of Active Management.** *Idea:* skill and breadth substitute for each other. A weak signal applied independently to many assets can produce the same information ratio as a strong signal applied to a few. The key caveat is that the bets must be independent, since correlated bets do not count separately. The refinement adds a third term, the fraction of the theoretical edge retained after constraints and costs. *Formally:* $\mathrm{IR}\approx\mathrm{IC}\sqrt{\mathrm{breadth}}$ ([Grinold, 1989](https://doi.org/10.3905/jpm.1989.409211){target="_blank"}), refined to $\mathrm{IR}\approx\mathrm{TC}\cdot\mathrm{IC}\cdot\sqrt{\mathrm{breadth}}$ ([Clarke, de Silva & Thorley, 2002](https://doi.org/10.2469/faj.v58.n5.2468){target="_blank"}). The **transfer coefficient** TC is the correlation between the unconstrained optimal portfolio and the constrained portfolio. Typical realized TC is 0.3–0.6, so implementation, not prediction, loses most theoretical alpha. *Used in:* §7.3.1.
 
 **Factor models, alpha and beta.** *Idea:* decompose a return into the part that exposure to known common risks explains and the part it does not. Alpha is always defined *relative to a specified model*. So returns alone cannot resolve the momentum debate (§1.3). For the same reason, a researcher must regress any new momentum signal against UMD before claiming that it is novel. *Formally:* $R_{p,t}-R_{f,t} = \alpha + \sum_k\beta_k F_{k,t} + \varepsilon_t$. The standard factors are **MKT** (market excess return), **SMB** (small minus big), **HML** (high minus low book-to-market) and **UMD/WML** (winners minus losers, the momentum factor of Carhart, 1997). The Fama–French five-factor model adds RMW and CMA. *Used in:* §4.6.4, §7.4.4.
 
@@ -3202,13 +3200,13 @@ with $Q$ and $V$ in matching units, $\sigma$ the daily return volatility, and $\
 
 **Capacity.** *Idea:* capacity is the size at which a strategy's own impact consumes its entire edge. Impact is concave and edge is linear in size, so the two cross at a well-defined point. That point depends on the *square* of the ratio of edge to volatility. So a modestly better signal supports a disproportionately larger size. *Formally:* setting $Y\sigma\sqrt{Q/V} = \alpha$ gives $Q^\ast \approx V(\alpha/Y\sigma)^2$. *Used in:* §6.8.
 
-**Order-flow long memory and the propagator model.** *Idea:* order flow is predictable but prices are not, and the propagator model resolves this paradox. The signs of successive market orders are strongly and persistently autocorrelated, out to thousands of trades. Order splitting causes this autocorrelation. Yet prices remain nearly unpredictable. Each trade's impact *decays* over time in exactly the way that cancels the predictability of the flow. Liquidity providers thus enforce efficiency. The practical lesson is that **predictable flow does not imply predictable price**. *Formally:* the trade signs $\epsilon_t$ have $\operatorname{Corr}(\epsilon_t,\epsilon_{t-k}) \sim k^{-\alpha}$ with $\alpha<1$, which is long memory, with a Hurst exponent of about 0.6–0.8. The propagator model writes
+Order-flow long memory and the propagator model. *Idea:* order flow is predictable but prices are not, and the propagator model resolves this paradox. The signs of successive market orders are strongly and persistently autocorrelated, out to thousands of trades. Order splitting causes this autocorrelation. Yet prices remain nearly unpredictable. Each trade's impact *decays* over time in exactly the way that cancels the predictability of the flow. Liquidity providers thus enforce efficiency. The practical lesson is that predictable flow does not imply predictable price. *Formally:* the trade signs $\epsilon_t$ have $\operatorname{Corr}(\epsilon_t,\epsilon_{t-k}) \sim k^{-\alpha}$ with $\alpha<1$, which is long memory, with a Hurst exponent of about 0.6–0.8. The propagator model writes
 
 $$p_t = \sum_{k<t} G(t-k)\,\epsilon_k f(v_k) + \text{noise}$$
 
 with a decaying kernel $G$ that offsets the flow autocorrelation, so that prices remain close to a martingale ([Bouchaud, Gefen, Potters & Wyart, 2004](https://doi.org/10.2139/ssrn.507322){target="_blank"}). *Used in:* §1.3, §2.6.
 
-**Order flow imbalance.** *Idea:* at horizons under a minute, the net imbalance between buying and selling pressure at the top of the book explains almost all price changes. The effect called "intraday momentum" is really flow prediction, and it has little in common with the 12-month effect. *Formally:* $\mathrm{OFI}$ aggregates signed changes in the sizes of the bid and ask queues over an interval. The regression $\Delta p_t = \beta\,\mathrm{OFI}_t + \varepsilon_t$ achieves a high $R^2$ at short horizons ([Cont, Kukanov & Stoikov, 2014](https://doi.org/10.2139/ssrn.1712822){target="_blank"}). *Used in:* §2.6.
+**Order flow imbalance.** *Idea:* at horizons under a minute, the net imbalance between buying and selling pressure at the top of the book explains almost all price changes. The effect called "intraday momentum" is prediction from order flow, and it has little in common with the 12-month effect. *Formally:* $\mathrm{OFI}$ aggregates signed changes in the sizes of the bid and ask queues over an interval. The regression $\Delta p_t = \beta\,\mathrm{OFI}_t + \varepsilon_t$ achieves a high $R^2$ at short horizons ([Cont, Kukanov & Stoikov, 2014](https://doi.org/10.2139/ssrn.1712822){target="_blank"}). *Used in:* §2.6.
 
 **Cost decomposition.** *Idea:* the total cost of trading has three parts. The first is an unavoidable immediate component, crossing the spread. The second depends on size, which is impact. The third is explicit charges. Only impact is under the trader's control, through sizing and patience, and only impact binds at scale. *Formally:* cost per unit of notional $= \tfrac12\text{spread} + Y\sigma\sqrt{Q/V} + \text{fees, borrow, financing}$. **Implementation shortfall** measures the whole cost empirically, as the gap between the price at the decision and the average realized fill. *Used in:* §6.8.
 
@@ -3216,17 +3214,17 @@ with a decaying kernel $G$ that offsets the flow autocorrelation, so that prices
 
 ## A.9 Asset pricing and behavioral concepts
 
-**The three forms of the Efficient Market Hypothesis.** *Idea:* a graded claim about which information is already in the price. The weak form says prices reflect past prices. The semi-strong form says prices reflect all public information. The strong form says prices also reflect private information. Momentum uses past prices alone, so it challenges the weak form. That is why [Jegadeesh & Titman (1993)](https://doi.org/10.1111/j.1540-6261.1993.tb04702.x){target="_blank"} was so consequential. *Formally:* prices reflect an information set $\mathcal{I}$ if $\mathbb{E}[r_{t+1}\mid\mathcal{I}_t]$ equals the equilibrium expected return. $\mathcal{I}$ is past prices for the weak form, public information for the semi-strong form, and all information for the strong form. *Used in:* §1.3, §2.2.
+The three forms of the Efficient Market Hypothesis. *Idea:* a graded claim about which information is already in the price. The weak form says prices reflect past prices. The semi-strong form says prices reflect all public information. The strong form says prices also reflect private information. Momentum uses past prices alone, so it challenges the weak form. That is why [Jegadeesh & Titman (1993)](https://doi.org/10.1111/j.1540-6261.1993.tb04702.x){target="_blank"} was so consequential. *Formally:* prices reflect an information set $\mathcal{I}$ if $\mathbb{E}[r_{t+1}\mid\mathcal{I}_t]$ equals the equilibrium expected return. $\mathcal{I}$ is past prices for the weak form, public information for the semi-strong form, and all information for the strong form. *Used in:* §1.3, §2.2.
 
-**The joint hypothesis problem.** *Idea:* no test can examine market efficiency on its own. Efficiency says prices are right *given* the correct model of what returns should be. So any rejection applies to efficiency and the model jointly. Returns alone can never show whether the market or the risk model was wrong. The thirty-year momentum debate is an instance of this problem. *Formally:* a test of $\mathbb{E}[r_{t+1}\mid\mathcal{I}_t] = f(\text{risk}; \theta)$ jointly tests efficiency and the specification $f$ ([Fama, 1970](https://doi.org/10.2307/2325486){target="_blank"}). *Used in:* §1.3, §2.2.
+**The joint hypothesis problem.** *Idea:* no test can examine market efficiency on its own. Efficiency says prices are right *given* the correct model of what returns should be. So any rejection applies to efficiency and the model jointly. Return data alone cannot distinguish market inefficiency from misspecification of the risk model. The thirty-year momentum debate is an instance of this problem. *Formally:* a test of $\mathbb{E}[r_{t+1}\mid\mathcal{I}_t] = f(\text{risk}; \theta)$ jointly tests efficiency and the specification $f$ ([Fama, 1970](https://doi.org/10.2307/2325486){target="_blank"}). *Used in:* §1.3, §2.2.
 
 **Grossman–Stiglitz.** *Idea:* perfectly efficient prices cannot exist in equilibrium. If prices already revealed everything, nobody would pay to gather information, and then prices could not reveal anything. So equilibrium requires prices to be slightly inefficient, by just enough to pay for the research that keeps them nearly efficient. Momentum exists in that gap. The claim that "the anomaly should have been arbitraged away" is therefore not an argument on its own. *Formally:* in [Grossman & Stiglitz (1980)](https://www.aeaweb.org/aer/top20/70.3.393-408.pdf){target="_blank"}, no informationally efficient equilibrium exists when information is costly. The cost of acquiring information sets the equilibrium level of noise. *Used in:* §1.3.
 
-**Risk premium vs. alpha.** *Idea:* two economically opposite explanations of the same positive average return. A risk premium compensates for bearing an exposure that hurts at the worst times. It should persist, and an investor should not lever it carelessly. Alpha is a mispricing, and it should decay as investors exploit it. Momentum has candidate explanations of both kinds. So do not assume that momentum is all alpha. *Formally:* under a factor model, the premium is $\beta'\mathbb{E}[F]$ and the alpha is the intercept. The distinction depends entirely on which factors are in the model. *Used in:* §1.3, §8.3.
+Risk premium vs. alpha. *Idea:* two economically opposite explanations of the same positive average return. A risk premium compensates for bearing an exposure that hurts at the worst times. It should persist, and an investor should not lever it carelessly. Alpha is a mispricing, and it should decay as investors exploit it. Momentum has candidate explanations of both kinds. So do not assume that momentum is all alpha. *Formally:* under a factor model, the premium is $\beta'\mathbb{E}[F]$ and the alpha is the intercept. The distinction depends entirely on which factors are in the model. *Used in:* §1.3, §8.3.
 
 **Post-earnings-announcement drift.** *Idea:* this drift is the cleanest natural experiment in under-reaction. After an earnings surprise, which is public, dated and unambiguous news, prices keep drifting in the direction of the surprise for weeks. So prices demonstrably do not absorb information instantly. *Formally:* portfolios sorted on standardized unexpected earnings earn significant abnormal returns over the following 60 days (Bernard & Thomas, 1989, 1990). *Used in:* §1.3.
 
-**Prospect theory, mental accounting and the disposition effect.** *Idea:* investors evaluate outcomes as gains and losses relative to a reference point, rather than as levels of wealth. They are risk-averse over gains and risk-seeking over losses, and they track each position in a separate mental account. The behavioral consequence is the **disposition effect**, selling winners too early and holding losers too long. The market consequence is momentum. Selling pressure above the aggregate cost basis slows the price's adjustment to good news. This behavioral explanation has the strongest independent confirmation. It predicts something *other than returns*, the relation to unrealized capital gains, and that prediction holds. *Formally:* the value function $v(x)$ is concave for $x>0$, convex for $x<0$, and steeper for losses. [Grinblatt & Han (2005)](https://utoronto.scholaris.ca/bitstreams/3a09de05-9370-4e68-a03d-ccce917a5cb6/download){target="_blank"} build a turnover-weighted reference price and show that it subsumes much of momentum. *Used in:* §1.3, §2.5.
+Prospect theory, mental accounting and the disposition effect. *Idea:* investors evaluate outcomes as gains and losses relative to a reference point, rather than as levels of wealth. They are risk-averse over gains and risk-seeking over losses, and they track each position in a separate mental account. The behavioral consequence is the **disposition effect**, selling winners too early and holding losers too long. The market consequence is momentum. Selling pressure above the aggregate cost basis slows the price's adjustment to good news. This behavioral explanation has the strongest independent confirmation. It predicts something *other than returns*, the relation to unrealized capital gains, and that prediction holds. *Formally:* the value function $v(x)$ is concave for $x>0$, convex for $x<0$, and steeper for losses. [Grinblatt & Han (2005)](https://utoronto.scholaris.ca/bitstreams/3a09de05-9370-4e68-a03d-ccce917a5cb6/download){target="_blank"} build a turnover-weighted reference price and show that it subsumes much of momentum. *Used in:* §1.3, §2.5.
 
 **Conservatism and representativeness.** *Idea:* two opposed biases of judgement combine to generate momentum followed by reversal. Conservatism means updating too little on each new piece of evidence. It causes under-reaction at a short horizon. Representativeness means treating a short run of similar outcomes as evidence of a pattern. It causes over-extrapolation at a longer horizon. [Barberis, Shleifer & Vishny (1998)](https://doi.org/10.3386/w5926){target="_blank"} show that a regime-switching model of beliefs with both biases produces the observed impulse response. *Used in:* §1.3.
 
@@ -3234,13 +3232,13 @@ with a decaying kernel $G$ that offsets the flow autocorrelation, so that prices
 
 **Anchoring.** *Idea:* people judge a value by adjusting from a salient reference number, and they adjust too little. The 52-week high is such a reference. Near it, investors are reluctant to bid higher regardless of the news. So prices absorb good news slowly and drift through the anchor over time. This implies a specific prediction, which [George & Hwang (2004)](https://doi.org/10.1111/j.1540-6261.2004.00695.x){target="_blank"} confirmed. Proximity to the 52-week high predicts returns without using any return path. *Used in:* §4.4.3.
 
-**Limits to arbitrage and the flows of delegated management.** *Idea:* correcting even an obvious mispricing requires capital that is willing to bear interim losses. Delegated managers face redemptions exactly when their positions move against them. So capital flows *out* of underperforming strategies and *into* outperforming ones, which amplifies price moves instead of damping them. This produces momentum from fully rational agents who face an agency friction. *Formally:* [Vayanos & Woolley (2013)](https://doi.org/10.1093/rfs/hht014){target="_blank"} model fund flows that respond to past performance. The model generates momentum at short horizons and reversal at long ones. *Used in:* §1.3, §8.6.
+Limits to arbitrage and the flows of delegated management. *Idea:* correcting even an obvious mispricing requires capital that is willing to bear interim losses. Delegated managers face redemptions exactly when their positions move against them. So capital flows *out* of underperforming strategies and *into* outperforming ones, which amplifies price moves instead of damping them. This produces momentum from fully rational agents who face an agency friction. *Formally:* [Vayanos & Woolley (2013)](https://doi.org/10.1093/rfs/hht014){target="_blank"} model fund flows that respond to past performance. The model generates momentum at short horizons and reversal at long ones. *Used in:* §1.3, §8.6.
 
 **Instrumented PCA (IPCA).** *Idea:* instead of assuming that factor loadings are constant, let each asset's exposures be functions of its observable characteristics. A stock that has recently risen may thereby *become* a higher-beta stock. If past returns predict future betas, then part of what looks like momentum alpha compensates a risk exposure that the characteristic already signaled. This is currently the most serious rational challenge to momentum. *Formally:* $r_{i,t+1} = \beta(z_{i,t})'f_{t+1} + \varepsilon_{i,t+1}$, with $\beta(z) = \Gamma'z$ estimated jointly with the latent factors $f$ ([Kelly, Moskowitz & Pruitt, 2021](https://doi.org/10.1016/j.jfineco.2020.06.024){target="_blank"}). *Used in:* §1.3, §8.6.
 
-**Point-in-time data, survivorship and delisting returns.** *Idea:* researchers who tidy a database usually delete the past. A universe that contains only companies that still exist omits exactly the names that momentum's short leg would have held. Prices adjusted with today's split factors let a price-level filter use future information. Reconstructing what was *knowable at the time* is tedious work, and most silent backtest failures occur here. *Formally:* a point-in-time database stores each fact with the date it became known, so a query "as of $t$" returns the vintage available at $t$. **Delisting returns** record the terminal value received when a security stops trading, which is often large and negative. Omitting them biases every long-history study upward. *Used in:* §6.10.
+**Point-in-time data, survivorship and delisting returns.** *Idea:* a database of currently listed securities omits historical constituents. A universe that contains only companies that still exist omits exactly the names that momentum's short leg would have held. Prices adjusted with today's split factors let a price-level filter use future information. Reconstructing what was *knowable at the time* is tedious work, and errors here can bias backtests without causing execution failures. *Formally:* a point-in-time database stores each fact with the date it became known, so a query "as of $t$" returns the vintage available at $t$. **Delisting returns** record the terminal value received when a security stops trading, which is often large and negative. Omitting them biases every long-history study upward. *Used in:* §6.10.
 
-**Corporate-action adjustment and the futures roll.** *Idea:* a price series is a construction, not a natural object. Splits and dividends make the raw series discontinuous. Analysts must splice expiring futures contracts into a continuous series that does not exist in the market. Both operations can create fake momentum. *Formally:* **back-adjustment** subtracts each roll gap from all prior history. It preserves differences but destroys price levels, and over long histories it can produce negative prices. **Ratio adjustment** multiplies by the ratio at each gap, which preserves positive prices and percentage returns. It is generally preferable. Either way, **back-adjusted price levels are not real prices**, so any measure based on levels, such as channel position, the 52-week high or price filters, needs care. *Used in:* §6.5, §6.10.
+**Corporate-action adjustment and the futures roll.** *Idea:* a continuous futures price series depends on the contract-selection and adjustment rules. Splits and dividends make the raw series discontinuous. Analysts must splice expiring futures contracts into a continuous series that does not exist in the market. Both operations can create fake momentum. *Formally:* **back-adjustment** subtracts each roll gap from all prior history. It preserves differences but changes price levels, and over long histories it can produce negative prices. **Ratio adjustment** multiplies by the ratio at each gap, which preserves positive prices and percentage returns. It is generally preferable. Either way, back-adjusted price levels are not real prices, so any measure based on levels, such as channel position, the 52-week high or price filters, needs care. *Used in:* §6.5, §6.10.
 
 ---
 
@@ -3250,7 +3248,7 @@ with a decaying kernel $G$ that offsets the flow autocorrelation, so that prices
 
 **Regularization: ridge and lasso.** *Idea:* penalize the size of the fitted coefficients, so the model cannot fit noise. Ridge shrinks all coefficients smoothly toward zero. It is the right default when predictors are correlated, as momentum features always are. Lasso can set coefficients exactly to zero, which selects features. That is attractive, but the selection is unstable when predictors are collinear. *Formally:* ridge minimizes $\|y-X\beta\|^2 + \eta\|\beta\|_2^2$, with closed form $\hat\beta = (X'X+\eta I)^{-1}X'y$. Lasso uses $\eta\|\beta\|_1$ instead. *Used in:* §4.9, §2.7.
 
-**Double descent and the "virtue of complexity".** *Idea:* in the classical view, test error falls and then rises as the model gains parameters. The modern observation is that going *past* the point where the model fits the training data exactly can make test error fall again. Among the many perfect fits, the regularizer selects a well-behaved one. [Kelly, Malamud & Zhou (2024)](https://doi.org/10.3386/w30217){target="_blank"} argue that this holds in return prediction. That contradicts decades of orthodoxy that favored parsimony. The claim is **[Contested]**, and it is consequential if true. *Formally:* test error, as a function of the ratio of parameters to samples $P/T$, peaks near the interpolation threshold $P/T=1$. Under ridge regularization, it can decline for $P/T\gg1$. *Used in:* §2.7, §4.9.
+Double descent and the "virtue of complexity". *Idea:* in the classical view, test error falls and then rises as the model gains parameters. The modern observation is that going *past* the point where the model fits the training data exactly can make test error fall again. Among the many perfect fits, the regularizer selects a well-behaved one. [Kelly, Malamud & Zhou (2024)](https://doi.org/10.3386/w30217){target="_blank"} argue that this holds in return prediction. That contradicts decades of orthodoxy that favored parsimony. The claim is **[Contested]**, and it is consequential if true. *Formally:* test error, as a function of the ratio of parameters to samples $P/T$, peaks near the interpolation threshold $P/T=1$. Under ridge regularization, it can decline for $P/T\gg1$. *Used in:* §2.7, §4.9.
 
 **Tree ensembles.** *Idea:* a single decision tree is a set of nested if-then splits. It has high variance, but it captures interactions and nonlinearity automatically. Averaging many decorrelated trees, a random forest, reduces the variance. Fitting trees in sequence to the errors of the previous ensemble, gradient boosting, reduces the bias. Boosted trees on a modest set of well-motivated features are a standard model in applied return prediction. *Formally:* a random forest averages trees grown on bootstrap samples with random subsets of features. Gradient boosting fits $F_m = F_{m-1} + \nu h_m$, where $h_m$ approximates the negative gradient of the loss at $F_{m-1}$ and $\nu$ is a learning rate. *Used in:* §4.9.
 
@@ -3262,7 +3260,7 @@ with a decaying kernel $G$ that offsets the flow autocorrelation, so that prices
 
 **Path signatures.** *Idea:* the path signature is a principled basis for functions of a *path*, rather than of its endpoints. It collects iterated integrals along the path. Its low-order terms recover displacement, and the next terms capture the *order in which* moves happened. It is the natural formal answer to the weakness of §4.1.1, blindness to the path. Practitioners underuse it relative to its elegance. *Formally:* for a path $X:[0,T]\to\mathbb{R}^d$, the signature is the collection $S(X)^{i_1\dots i_k} = \int_{0<t_1<\dots<t_k<T} dX^{i_1}_{t_1}\cdots dX^{i_k}_{t_k}$, truncated at order $k$. Its dimension grows like $d^k$ (Lyons; [Levin, Lyons & Ni, 2013](https://arxiv.org/abs/1309.0260){target="_blank"}). *Used in:* §4.9.
 
-**Fractional differentiation.** *Idea:* differencing a price series to make it stationary destroys almost all of its memory, leaving returns, which have almost no memory. Fractional differencing takes a *non-integer* difference. It removes just enough non-stationarity to pass a statistical test while keeping as much memory as possible. *Formally:* Expand $(1-B)^d$ as a binomial series with $d\in(0,1)$, apply it to log prices, and truncate at a weight threshold. Choose the smallest $d$ that passes an ADF test ([López de Prado, 2018](https://openlibrary.org/isbn/9781119482086){target="_blank"}). *Used in:* §3.2.
+**Fractional differentiation.** *Idea:* differencing a price series to make it stationary removes much of its low-frequency variation, leaving returns, which have almost no memory. Fractional differencing takes a *non-integer* difference. It removes just enough non-stationarity to pass a statistical test while keeping as much memory as possible. *Formally:* Expand $(1-B)^d$ as a binomial series with $d\in(0,1)$, apply it to log prices, and truncate at a weight threshold. Choose the smallest $d$ that passes an ADF test ([López de Prado, 2018](https://openlibrary.org/isbn/9781119482086){target="_blank"}). *Used in:* §3.2.
 
 ---
 
@@ -3334,7 +3332,7 @@ The table lists every recurring symbol, with the sections where it is used.
 - Bruder, B., Dao, T.-L., Richard, J.-C. & Roncalli, T. (2013). "[Trend Filtering Methods for Momentum Strategies](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2289097)." SSRN 2289097.
 - Campbell, J. & Thompson, S. (2008). "[Predicting Excess Stock Returns Out of Sample: Can Anything Beat the Historical Average](http://nrs.harvard.edu/urn-3:HUL.InstRepos:2622619)?" *RFS* 21(4), 1509–1531.
 - Campbell, J. Y., Lo, A. W. & MacKinlay, A. C. (1997). [*The Econometrics of Financial Markets.*](https://doi.org/10.1515/9781400830213) Princeton University Press. *(Source of the RW1/RW2/RW3 taxonomy.)*
-- Chan, K. C. (1988). "[On the Contrarian Investment Strategy](https://ideas.repec.org/a/ucp/jnlbus/v61y1988i2p147-63.html)." *Journal of Business* 61(2), 147–163. *(Argues that De Bondt–Thaler reversal profits survive only without a time-varying risk adjustment.)*
+- Chan, K. C. (1988). "[On the Contrarian Investment Strategy](https://ideas.repec.org/a/ucp/jnlbus/v61y1988i2p147-63.html)." *Journal of Business* 61(2), 147–163. *(Argues that De Bondt–Thaler reversal profits remain positive only without a time-varying risk adjustment.)*
 - Chan, L., Jegadeesh, N. & Lakonishok, J. (1996). "[Momentum Strategies](https://doi.org/10.3386/w5375)." *Journal of Finance* 51(5), 1681–1713.
 - Cooper, M., Gutierrez, R. & Hameed, A. (2004). "[Market States and Momentum](https://doi.org/10.2139/ssrn.299927)." *Journal of Finance* 59(3), 1345–1365.
 - Dickey, D. & Fuller, W. (1979). "[Distribution of the Estimators for Autoregressive Time Series with a Unit Root](https://doi.org/10.2307/2286348)." *JASA* 74(366), 427–431.

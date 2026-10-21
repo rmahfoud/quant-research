@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://rmahfoud.github.io/quant-research/</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-10-21</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/bond_markets.html</loc>
@@ -47,6 +47,10 @@
   <url>
     <loc>https://rmahfoud.github.io/quant-research/portfolio_construction.html</loc>
     <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://rmahfoud.github.io/quant-research/public_company_valuation.html</loc>
+    <lastmod>2026-10-21</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/regime_classification.html</loc>

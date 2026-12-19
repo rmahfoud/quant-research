@@ -711,11 +711,11 @@ Each of these challenges a result used in this chapter. The text pairs each one 
 
 Books without a stable free source are listed without a link.
 
-- **Pedersen, L. H. (2015).** [*Efficiently Inefficient: How Smart Money Invests and Market Prices Are Determined.*](https://press.princeton.edu/books/hardcover/9780691166193/efficiently-inefficient) Princeton University Press. — The best single book on how the major systematic strategies make money, and why.
+- **Pedersen, L. H. (2015).** [📖](book-summaries/efficiently_inefficient.html "Book summary"){.book-summary} [*Efficiently Inefficient: How Smart Money Invests and Market Prices Are Determined.*](https://press.princeton.edu/books/hardcover/9780691166193/efficiently-inefficient) Princeton University Press. — The best single book on how the major systematic strategies make money, and why.
 - **Ilmanen, A. (2011).** [*Expected Returns: An Investor's Guide to Harvesting Market Rewards.*](https://doi.org/10.1002/9781118467190) Wiley. — A comprehensive reference on return sources. The author is a practitioner.
 - **Dimson, E., Marsh, P. & Staunton, M. (2002).** [*Triumph of the Optimists: 101 Years of Global Investment Returns.*](https://doi.org/10.1515/9781400829477) Princeton University Press. — The long-run evidence on the equity premium.
 - **López de Prado, M. (2018).** [*Advances in Financial Machine Learning.*](https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086) Wiley. — Backtest overfitting, purged cross-validation, and much else.
-- Grinold, R. C. & Kahn, R. N. (2000). *Active Portfolio Management*, 2nd ed. McGraw-Hill. — The fundamental law in full.
+- Grinold, R. C. & Kahn, R. N. (2000). [📖](book-summaries/active_portfolio_management.html "Book summary"){.book-summary} *Active Portfolio Management*, 2nd ed. McGraw-Hill. — The fundamental law in full.
 - Carver, R. (2015). *Systematic Trading.* Harriman House. — The most practical book on building and sizing a futures trading system as an individual.
 - Chan, E. P. (2021). *Quantitative Trading*, 2nd ed. Wiley. — Infrastructure for an individual's first systematic strategies.
 - Antonacci, G. (2014). *Dual Momentum Investing.* McGraw-Hill. — The relative-strength rotation of §7.10.

@@ -11,12 +11,15 @@
 -- which the book's title page replaces. The raw-HTML abstract card becomes a div.
 --
 -- Metadata in: epub-chapter (slug), epub-number, epub-chapters (all slugs,
--- comma-separated).
+-- comma-separated), epub-book-summaries (slugs of the Book Summaries appendix
+-- entries, comma-separated; a link to one of those pages becomes a link to
+-- its entry).
 
 local slug, title_id
--- Pages outside the book, such as book-summaries/<slug>.html, link to the site.
+-- Summary pages not in the appendix link to the site.
 local SITE = "https://rmahfoud.github.io/quant-research/"
 local chapters = {}
+local summaries = {}
 
 -- ASCII only: e-reader converters are stricter about identifiers than EPUB 3.
 local function anchor(doc, id)
@@ -35,6 +38,10 @@ local function retarget(target)
   local fragment = target:match("^#(.+)$")
   if fragment then
     return "#" .. prefix(fragment)
+  end
+  local summary = target:match("^book%-summaries/([%w_]+)%.html$")
+  if summary and summaries[summary] then
+    return "#book-summaries--" .. summary
   end
   if target:match("^book%-summaries/") then
     return SITE .. target
@@ -182,6 +189,9 @@ function Pandoc(doc)
   local number = pandoc.utils.stringify(doc.meta["epub-number"])
   for s in pandoc.utils.stringify(doc.meta["epub-chapters"]):gmatch("[^,]+") do
     chapters[s] = true
+  end
+  for s in pandoc.utils.stringify(doc.meta["epub-book-summaries"] or ""):gmatch("[^,]+") do
+    summaries[s] = true
   end
 
   local blocks = drop_footer(doc.blocks)

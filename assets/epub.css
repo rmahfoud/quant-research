@@ -142,3 +142,14 @@ nav#toc ol, nav#landmarks ol {
   margin-left: 1em;
   padding: 0;
 }
+
+img.book-cover {
+  display: block;
+  width: 30%;
+  height: auto;
+  margin: 0.8em 0;
+}
+div.book-rights p {
+  font-size: 0.85em;
+  font-style: italic;
+}

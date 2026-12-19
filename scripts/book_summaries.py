@@ -293,7 +293,7 @@ def _publish(summary: pathlib.Path) -> pathlib.Path:
     return out
 
 
-def _load_books() -> list[dict[str, object]]:
+def load_books() -> list[dict[str, object]]:
     books = []
     for path in sorted(_SOURCE_DIR.glob("*.md")):
         meta, body = _parse_front(path.read_text(encoding="utf-8"), path)
@@ -348,12 +348,12 @@ def _link_notes(books: list[dict[str, object]], check: bool) -> list[pathlib.Pat
 
 def _buy_link(book: dict[str, object]) -> str:
     return (
-        f'<a class="buy" href="{_a(_amazon(book))}" target="_blank" rel="sponsored noopener" '
+        f'<a class="buy" href="{_a(amazon_url(book))}" target="_blank" rel="sponsored noopener" '
         f'title="Find on Amazon" aria-label="Find {_a(book["title"])} on Amazon">{_CART_ICON}</a>'
     )
 
 
-def _amazon(book: dict[str, object]) -> str:
+def amazon_url(book: dict[str, object]) -> str:
     return f"https://www.amazon.com/dp/{book['asin']}?tag={_AFFILIATE_TAG}"
 
 
@@ -612,7 +612,7 @@ def _index_with_widget() -> str:
 
 
 def _render(check: bool) -> int:
-    books = _load_books()
+    books = load_books()
     pages = {_MAIN_INDEX: _index_with_widget(), _OUT_DIR / "index.html": _render_index(books)}
     pages.update({_OUT_DIR / f"{b['slug']}.html": _render_book(b) for b in books})
     stale = []
@@ -669,10 +669,10 @@ def main() -> int:
     if args.command == "publish":
         _publish(args.summary)
         status = _render(check=False)
-        _link_notes(_load_books(), check=False)
+        _link_notes(load_books(), check=False)
         return status
     if args.command == "link-notes":
-        return 1 if _link_notes(_load_books(), check=args.check) and args.check else 0
+        return 1 if _link_notes(load_books(), check=args.check) and args.check else 0
     return _render(check=args.check)
 
 

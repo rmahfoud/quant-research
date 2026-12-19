@@ -1390,7 +1390,7 @@ The main document's section 7 and its bibliography cover the other methods: the 
 ## 10.10 Books
 
 - **Harris, L. (2003).** [*Trading and Exchanges: Market Microstructure for Practitioners.*](https://global.oup.com/academic/product/trading-and-exchanges-9780195144703) Oxford University Press. — The practitioner's microstructure text: order types, auctions, dealers, and why intraday prices move as they do.
-- **Hasbrouck, J. (2007).** [*Empirical Market Microstructure: The Institutions, Economics, and Econometrics of Securities Trading.*](https://doi.org/10.1093/oso/9780195301649.001.0001) Oxford University Press. — The econometrics of trades and quotes: bounce, price impact, and measuring the information in order flow.
+- **Hasbrouck, J. (2007).** [📖](book-summaries/empirical_market_microstructure.html "Book summary"){.book-summary} [*Empirical Market Microstructure: The Institutions, Economics, and Econometrics of Securities Trading.*](https://doi.org/10.1093/oso/9780195301649.001.0001) Oxford University Press. — The econometrics of trades and quotes: bounce, price impact, and measuring the information in order flow.
 - **Bouchaud, J.-P., Bonart, J., Donier, J. & Gould, M. (2018).** [📖](book-summaries/trades_quotes_and_prices.html "Book summary"){.book-summary} [*Trades, Quotes and Prices: Financial Markets Under the Microscope.*](https://doi.org/10.1017/9781316659335) Cambridge University Press. — Order-flow long memory, propagators and the square-root law. It is the physics-based complement to Hasbrouck.
 
 ## 10.11 Background works cited in the appendix

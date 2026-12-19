@@ -606,7 +606,7 @@ A bibliography that lists only a field's successes misleads the reader. These wo
 
 - **Meucci, A. (2005).** *Risk and Asset Allocation.* Springer. — The most complete single treatment of estimation and allocation together. It is demanding and worth the effort.
 - **Roncalli, T. (2013).** *Introduction to Risk Parity and Budgeting.* Chapman and Hall. — The definitive treatment of risk budgeting, with the algorithms written out.
-- Grinold, R. C. & Kahn, R. N. (1999). *Active Portfolio Management*, 2nd ed. McGraw-Hill. — The practitioner's framework: the information ratio, breadth, the fundamental law, and the transfer coefficient, which measures how much of a signal is retained after construction (§11.4).
+- Grinold, R. C. & Kahn, R. N. (1999). [📖](book-summaries/active_portfolio_management.html "Book summary"){.book-summary} *Active Portfolio Management*, 2nd ed. McGraw-Hill. — The practitioner's framework: the information ratio, breadth, the fundamental law, and the transfer coefficient, which measures how much of a signal is retained after construction (§11.4).
 - Michaud, R. O. & Michaud, R. O. (2008). *Efficient Asset Management*, 2nd ed. Oxford. — Resampled efficiency (§7.9), by its inventors. [Contested] The authors patented the method and sell it. The diagnosis in the first chapters is excellent regardless.
 
 ## 4.9 Selected readings

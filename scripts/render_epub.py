@@ -16,9 +16,14 @@ sub/superscripts and Unicode symbols, so it reflows with the prose and follows
 the reader's night theme; everything else becomes an SVG image drawn by MathJax
 (tex_to_svg.mjs), the engine the site uses.
 
+An appendix after the last chapter collects the Book Summaries section
+(book_summaries/*.md, through book_summaries.py): each book's cover, byline
+and abstract. A chapter's 📖 link to a summary page becomes a link to its
+appendix entry.
+
 The book is written to docs/quant_research.epub, published beside the pages it
 collects. It is rebuilt only when one of its inputs (the chapters, the index,
-the figures or this build's own files) is newer than it, or with --force. The
+the figures, the book summaries and covers, or this build's own files) is newer than it, or with --force. The
 build is reproducible, timestamps pinned like the figure generators', so a
 rebuild from unchanged inputs (a fresh checkout reorders mtimes) leaves the
 committed file byte-identical.
@@ -44,16 +49,20 @@ import uuid
 from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
 
+import book_summaries
+
 QR_DIR = pathlib.Path(__file__).resolve().parent.parent
 RENDER_ROOT = QR_DIR.parent
 REL = QR_DIR.name
 INDEX = QR_DIR / "docs" / "index.html"
 EPUB = QR_DIR / "docs" / "quant_research.epub"
+_COVERS = QR_DIR / "docs" / "book-summaries" / "covers"
 BUILD_FILES = [
     "scripts/render_epub.py",
     "scripts/epub_chapter.lua",
     "scripts/drop_toc_section.lua",
     "scripts/tex_to_svg.mjs",
+    "scripts/book_summaries.py",
     "assets/epub.css",
 ]
 SOURCE_DATE_EPOCH = "1735689600"
@@ -110,10 +119,11 @@ def read_index() -> tuple[list[str], str]:
 def is_current(output: pathlib.Path, slugs: list[str]) -> bool:
     inputs = [QR_DIR / f"{slug}.md" for slug in slugs] + [INDEX] + sorted(QR_DIR.glob("figures/*.svg"))
     inputs += [QR_DIR / f for f in BUILD_FILES]
+    inputs += sorted((QR_DIR / "book_summaries").glob("*.md")) + sorted(_COVERS.glob("*.jpg"))
     return output.exists() and all(f.stat().st_mtime <= output.stat().st_mtime for f in inputs)
 
 
-def read_chapter(slug: str, number: int, slugs: list[str]) -> dict:
+def read_chapter(slug: str, number: int, slugs: list[str], summaries: list[str]) -> dict:
     src = QR_DIR / f"{slug}.md"
     args = ["pandoc", f"{REL}/{slug}.md", "-t", "json"]
     if re.search(r"^```mermaid", src.read_text(), re.MULTILINE):
@@ -124,6 +134,7 @@ def read_chapter(slug: str, number: int, slugs: list[str]) -> dict:
         f"--metadata=epub-chapter={slug}",
         f"--metadata=epub-number={number}",
         f"--metadata=epub-chapters={','.join(slugs)}",
+        f"--metadata=epub-book-summaries={','.join(summaries)}",
     ]
     env = os.environ | {"MERMAID_FILTER_FORMAT": "png", "MERMAID_FILTER_SCALE": "2"}
     result = subprocess.run(args, cwd=RENDER_ROOT, env=env, capture_output=True, text=True, check=False)
@@ -131,6 +142,43 @@ def read_chapter(slug: str, number: int, slugs: list[str]) -> dict:
     if result.returncode:
         sys.exit(f"pandoc failed on {slug}.md")
     return json.loads(result.stdout)
+
+
+def _read_book_summaries(books: list[dict[str, object]]) -> list:
+    """The Book Summaries appendix: each book's cover, byline and abstract, from book_summaries/*.md."""
+    parts = [
+        "# [Appendix]{.chapter-number} Book Summaries {#book-summaries}",
+        "",
+        "Abstracts of reference books, in alphabetical order. A 📖 beside a bibliography entry in a chapter "
+        f"links here. They are also on the site: [{SITE_URL}book-summaries/]({SITE_URL}book-summaries/).",
+    ]
+    for book in books:
+        slug = book["slug"]
+        parts += ["", f"## {book['title']} {{#book-summaries--{slug}}}"]
+        if book.get("subtitle"):
+            parts += ["", "::: subtitle", str(book["subtitle"]), ":::"]
+        cover = _COVERS / f"{slug}.jpg"
+        if cover.exists():
+            parts += ["", f"![]({cover.relative_to(RENDER_ROOT)}){{.book-cover}}"]
+        parts += [
+            "",
+            f"{book['author']} · {book['publisher']}, {book['year']} [🛒]({book_summaries.amazon_url(book)})",
+            *(f"\n{p}" for p in book["abstract"]),
+            "",
+            f"::: book-rights\n*{book['title']}* is {book['copyright']}, published by {book['publisher']}.\n:::",
+        ]
+    result = subprocess.run(
+        ["pandoc", "-f", "markdown", "-t", "json"],
+        cwd=RENDER_ROOT,
+        input="\n".join(parts),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    sys.stderr.write(result.stderr)
+    if result.returncode:
+        sys.exit("pandoc failed on the Book Summaries appendix")
+    return json.loads(result.stdout)["blocks"]
 
 
 def walk(node: object, visit: Callable[[dict], None]) -> None:
@@ -239,11 +287,16 @@ def main() -> int:
         print(f"{output} is up to date")
         return 0
 
+    books = book_summaries.load_books()
+    summaries = [str(b["slug"]) for b in books]
+    n = len(slugs)
     with ThreadPoolExecutor() as pool:
-        docs = list(pool.map(read_chapter, slugs, range(1, len(slugs) + 1), [slugs] * len(slugs)))
+        docs = list(pool.map(read_chapter, slugs, range(1, n + 1), [slugs] * n, [summaries] * n))
     (RENDER_ROOT / "mermaid-filter.err").unlink(missing_ok=True)
 
     blocks = [block for doc in docs for block in doc["blocks"]]
+    if books:
+        blocks += _read_book_summaries(books)
     check_links(blocks)
     book = {"pandoc-api-version": docs[0]["pandoc-api-version"], "meta": {}, "blocks": blocks}
     meta = {

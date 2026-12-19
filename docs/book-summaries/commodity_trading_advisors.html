@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Commodity Trading Advisors — Book Summaries</title>
+  <meta name="description" content="Summary of the edited volume Commodity Trading Advisors: managed futures diversification, CTA performance measures, persistence, fees and regulation.">
+  <link rel="canonical" href="https://rmahfoud.github.io/quant-research/book-summaries/commodity_trading_advisors.html">
+  <meta name="author" content="Robert Mahfoud">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Quant Research">
+  <meta property="og:title" content="Commodity Trading Advisors — Book Summaries">
+  <meta property="og:description" content="Summary of the edited volume Commodity Trading Advisors: managed futures diversification, CTA performance measures, persistence, fees and regulation.">
+  <meta property="og:url" content="https://rmahfoud.github.io/quant-research/book-summaries/commodity_trading_advisors.html">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Commodity Trading Advisors — Book Summaries">
+  <meta name="twitter:description" content="Summary of the edited volume Commodity Trading Advisors: managed futures diversification, CTA performance measures, persistence, fees and regulation.">
+  <meta property="og:image" content="https://rmahfoud.github.io/quant-research/book-summaries/covers/commodity_trading_advisors.jpg?v=686b58a5e7">
+  <meta name="twitter:image" content="https://rmahfoud.github.io/quant-research/book-summaries/covers/commodity_trading_advisors.jpg?v=686b58a5e7">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Commodity Trading Advisors — Book Summaries",
+  "description": "Summary of the edited volume Commodity Trading Advisors: managed futures diversification, CTA performance measures, persistence, fees and regulation.",
+  "url": "https://rmahfoud.github.io/quant-research/book-summaries/commodity_trading_advisors.html",
+  "inLanguage": "en",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "author": {
+    "@type": "Person",
+    "name": "Robert Mahfoud"
+  },
+  "about": {
+    "@type": "Book",
+    "name": "Commodity Trading Advisors",
+    "author": {
+      "@type": "Person",
+      "name": "Greg N. Gregoriou, Vassilios N. Karavas, François-Serge Lhabitant and Fabrice Rouah (editors)"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "John Wiley & Sons"
+    },
+    "datePublished": "2004",
+    "image": "https://rmahfoud.github.io/quant-research/book-summaries/covers/commodity_trading_advisors.jpg?v=686b58a5e7",
+    "isbn": "9780471681946"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Quant Research",
+      "item": "https://rmahfoud.github.io/quant-research/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Book Summaries",
+      "item": "https://rmahfoud.github.io/quant-research/book-summaries/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Commodity Trading Advisors",
+      "item": "https://rmahfoud.github.io/quant-research/book-summaries/commodity_trading_advisors.html"
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<!-- Reading widget: theme + text size control for rendered HTML documents.
+
+     Injected into <head> via pandoc --include-in-header (HTML output only).
+     Self-contained: no external fonts, icons, or scripts, so the page stays
+     usable offline under --embed-resources.
+
+     Class/variable prefix is "rdw-" to avoid colliding with the "rw-" prefix
+     used by the random-walk figure in stochastic_processes.md.
+-->
+
+<style>
+  :root {
+    --rdw-size: 17.5px;
+
+    --rdw-bg: #fdfdfd;
+    --rdw-fg: #1a1a1a;
+    --rdw-muted: #5c6570;
+    --rdw-rule: #d8dde3;
+    --rdw-link: #0b6e4f;
+    --rdw-surface: #f4f6f8;
+    --rdw-surface-2: #eceff3;
+    /* Figures are opaque images; they only need a backing plate in dark mode. */
+    --rdw-plate: transparent;
+    --rdw-plate-pad: 0;
+  }
+
+  :root[data-theme="dark"] {
+    --rdw-bg: #14181d;
+    --rdw-fg: #d5dbe2;
+    --rdw-muted: #98a3ae;
+    --rdw-rule: #2b323a;
+    --rdw-link: #5cb995;
+    --rdw-surface: #1b2027;
+    --rdw-surface-2: #232a32;
+    --rdw-plate: #f2f4f7;
+    --rdw-plate-pad: 0.85rem 1rem;
+  }
+
+  /* Without JS, still honour the OS preference. */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      --rdw-bg: #14181d;
+      --rdw-fg: #d5dbe2;
+      --rdw-muted: #98a3ae;
+      --rdw-rule: #2b323a;
+      --rdw-link: #5cb995;
+      --rdw-surface: #1b2027;
+      --rdw-surface-2: #232a32;
+      --rdw-plate: #f2f4f7;
+      --rdw-plate-pad: 0.85rem 1rem;
+    }
+  }
+
+  /* ---- document theming ------------------------------------------------ */
+  /* Pandoc's default stylesheet sets html{color,background-color} and does not
+     set font-size, so owning font-size here is uncontested. */
+
+  html {
+    font-size: var(--rdw-size, 17.5px);
+    color: var(--rdw-fg);
+    background-color: var(--rdw-bg);
+  }
+
+  body { color: var(--rdw-fg); }
+
+  h1, h2, h3, h4, h5, h6 { color: var(--rdw-fg); }
+
+  a, a:visited { color: var(--rdw-link); }
+
+  hr { border-color: var(--rdw-rule); background-color: var(--rdw-rule); }
+
+  blockquote {
+    color: var(--rdw-muted);
+    border-left-color: var(--rdw-rule);
+  }
+
+  th, td { border-color: var(--rdw-rule); }
+  thead tr, tr.header { border-color: var(--rdw-rule); }
+
+  code { color: inherit; }
+
+  pre, pre > code.sourceCode {
+    background-color: var(--rdw-surface);
+    border-radius: 4px;
+  }
+
+  :root[data-theme="dark"] pre { color: var(--rdw-fg); }
+
+  /* Inline code needs a surface to stay legible once the page is dark. */
+  :root[data-theme="dark"] p > code,
+  :root[data-theme="dark"] li > code,
+  :root[data-theme="dark"] td > code {
+    background-color: var(--rdw-surface-2);
+    padding: 0.05em 0.3em;
+    border-radius: 3px;
+  }
+
+  /* Display equations are typeset at their natural width and can run wider
+     than the text column — much wider on a phone, which would otherwise widen
+     the whole page and push the fixed controls out of reach. Give each one its
+     own horizontal scroll instead. Overflow clips at the padding box, so the
+     vertical padding leaves room for what tall constructs (stretchy braces,
+     overlines) draw beyond MathJax's own 0.3em. MathJax injects its stylesheet
+     after this one, so the `body` prefix is what wins the padding against it. */
+  body mjx-container[display="true"] {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-top: 0.7em;
+    padding-bottom: 0.7em;
+  }
+
+  /* Figures are baked-in SVG/PNG images (mermaid diagrams, matplotlib plots)
+     with dark ink on transparent backgrounds. CSS cannot recolour their
+     interiors, so in dark mode they sit on a light plate and read as printed
+     figures rather than inverting into mud. */
+  :root[data-theme="dark"] img[src^="data:image/"],
+  :root[data-theme="dark"] .rw-fig {
+    background: var(--rdw-plate);
+    padding: var(--rdw-plate-pad);
+    border-radius: 6px;
+  }
+
+  /* ---- the widget ------------------------------------------------------ */
+
+  .rdw {
+    position: fixed;
+    top: 0.9rem;
+    right: 0.9rem;
+    z-index: 999;
+    font-size: 13px;
+    line-height: 1.2;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    opacity: 0.22;
+    transition: opacity 0.3s ease;
+  }
+
+  .rdw:hover,
+  .rdw:focus-within,
+  .rdw[data-open="true"],
+  .rdw[data-intro="true"] { opacity: 1; }
+
+  .rdw-toggle {
+    display: block;
+    margin-left: auto;
+    width: 2.1rem;
+    height: 2.1rem;
+    border: 1px solid var(--rdw-rule);
+    border-radius: 50%;
+    background: var(--rdw-bg);
+    color: var(--rdw-muted);
+    font: inherit;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+
+  .rdw-toggle:hover { color: var(--rdw-fg); }
+
+  .rdw-panel {
+    margin-top: 0.4rem;
+    padding: 0.7rem 0.8rem;
+    min-width: 11.5rem;
+    border: 1px solid var(--rdw-rule);
+    border-radius: 7px;
+    background: var(--rdw-bg);
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.13);
+  }
+
+  .rdw-panel[hidden] { display: none; }
+
+  .rdw-row + .rdw-row { margin-top: 0.65rem; }
+
+  .rdw-label {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: var(--rdw-muted);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .rdw-seg {
+    display: flex;
+    border: 1px solid var(--rdw-rule);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+
+  .rdw-seg button {
+    flex: 1;
+    padding: 0.32rem 0.2rem;
+    border: 0;
+    border-left: 1px solid var(--rdw-rule);
+    background: var(--rdw-bg);
+    color: var(--rdw-muted);
+    font: inherit;
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .rdw-seg button:first-child { border-left: 0; }
+  .rdw-seg button:hover { background: var(--rdw-surface); color: var(--rdw-fg); }
+
+  .rdw-seg button[aria-checked="true"] {
+    background: var(--rdw-surface-2);
+    color: var(--rdw-fg);
+    font-weight: 600;
+  }
+
+  .rdw-seg button:focus-visible {
+    outline: 2px solid var(--rdw-link);
+    outline-offset: -2px;
+  }
+
+  .rdw-a { font-family: Georgia, "Times New Roman", serif; }
+  .rdw-a1 { font-size: 9px; }
+  .rdw-a2 { font-size: 11px; }
+  .rdw-a3 { font-size: 13px; }
+  .rdw-a4 { font-size: 15px; }
+
+  @media print { .rdw { display: none !important; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdw, .rdw * { transition: none !important; }
+  }
+</style>
+
+<script>
+  // Runs in <head>, before first paint, so a dark-mode reader never sees a
+  // white flash. Only <html> is needed, which already exists at this point.
+  (function () {
+    var THEME_KEY = "qr-theme";
+    var SIZE_KEY = "qr-size";
+    var SIZES = ["15.5", "17.5", "19.5", "22"];
+    var DEFAULT_SIZE = "17.5";
+
+    var root = document.documentElement;
+    var store = null;
+    try { store = window.localStorage; } catch (e) { /* private mode */ }
+
+    function read(key, fallback) {
+      try { return (store && store.getItem(key)) || fallback; }
+      catch (e) { return fallback; }
+    }
+    function write(key, value) {
+      try { store && store.setItem(key, value); } catch (e) { /* ignore */ }
+    }
+
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    var pref = read(THEME_KEY, "auto");
+    if (["auto", "light", "dark"].indexOf(pref) === -1) pref = "auto";
+
+    var size = read(SIZE_KEY, DEFAULT_SIZE);
+    if (SIZES.indexOf(size) === -1) size = DEFAULT_SIZE;
+
+    function resolve(p) {
+      return p === "auto" ? (mq.matches ? "dark" : "light") : p;
+    }
+
+    function applyTheme() {
+      root.setAttribute("data-theme", resolve(pref));
+      root.setAttribute("data-theme-pref", pref);
+    }
+
+    function applySize() {
+      root.style.setProperty("--rdw-size", size + "px");
+    }
+
+    applyTheme();
+    applySize();
+
+    // Track OS changes while the preference is "auto".
+    var onChange = function () { if (pref === "auto") applyTheme(); };
+    if (mq.addEventListener) mq.addEventListener("change", onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+
+    function seg(labelText, groupLabel, items, current, onPick) {
+      var row = document.createElement("div");
+      row.className = "rdw-row";
+
+      var label = document.createElement("span");
+      label.className = "rdw-label";
+      label.textContent = labelText;
+      row.appendChild(label);
+
+      var group = document.createElement("div");
+      group.className = "rdw-seg";
+      group.setAttribute("role", "radiogroup");
+      group.setAttribute("aria-label", groupLabel);
+
+      items.forEach(function (item) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("role", "radio");
+        b.setAttribute("aria-label", item.label);
+        b.setAttribute("aria-checked", String(item.value === current));
+        b.innerHTML = item.html;
+        b.addEventListener("click", function () {
+          Array.prototype.forEach.call(group.children, function (c) {
+            c.setAttribute("aria-checked", "false");
+          });
+          b.setAttribute("aria-checked", "true");
+          onPick(item.value);
+        });
+        group.appendChild(b);
+      });
+
+      row.appendChild(group);
+      return row;
+    }
+
+    function build() {
+      var wrap = document.createElement("div");
+      wrap.className = "rdw";
+      wrap.setAttribute("data-open", "false");
+
+      var toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "rdw-toggle";
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Reading settings");
+      toggle.title = "Reading settings";
+      toggle.innerHTML = '<span class="rdw-a">Aa</span>';
+
+      var panel = document.createElement("div");
+      panel.className = "rdw-panel";
+      panel.hidden = true;
+
+      panel.appendChild(seg("Theme", "Colour theme", [
+        { value: "auto", label: "Match system", html: "Auto" },
+        { value: "light", label: "Light", html: "Light" },
+        { value: "dark", label: "Dark", html: "Dark" }
+      ], pref, function (v) {
+        pref = v;
+        write(THEME_KEY, v);
+        applyTheme();
+      }));
+
+      panel.appendChild(seg("Text size", "Text size", [
+        { value: SIZES[0], label: "Small", html: '<span class="rdw-a rdw-a1">A</span>' },
+        { value: SIZES[1], label: "Medium", html: '<span class="rdw-a rdw-a2">A</span>' },
+        { value: SIZES[2], label: "Large", html: '<span class="rdw-a rdw-a3">A</span>' },
+        { value: SIZES[3], label: "Extra large", html: '<span class="rdw-a rdw-a4">A</span>' }
+      ], size, function (v) {
+        size = v;
+        write(SIZE_KEY, v);
+        applySize();
+      }));
+
+      function setOpen(open) {
+        panel.hidden = !open;
+        wrap.setAttribute("data-open", String(open));
+        toggle.setAttribute("aria-expanded", String(open));
+      }
+
+      toggle.addEventListener("click", function () {
+        setOpen(panel.hidden);
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !panel.hidden) {
+          setOpen(false);
+          toggle.focus();
+        }
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!panel.hidden && !wrap.contains(e.target)) setOpen(false);
+      });
+
+      wrap.appendChild(toggle);
+      wrap.appendChild(panel);
+      document.body.appendChild(wrap);
+
+      // Show at full opacity briefly so the control is discoverable, then let
+      // it settle back to the faint resting state.
+      wrap.setAttribute("data-intro", "true");
+      setTimeout(function () { wrap.removeAttribute("data-intro"); }, 2600);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", build);
+    } else {
+      build();
+    }
+  })();
+</script>
+  <style>
+    :root {
+      --ink: #1a2332;
+      --muted: #5a6578;
+      --line: #d5dbe6;
+      --bg: #f0f3f8;
+      --accent: #0b6e4f;
+      --accent-hover: #095c42;
+    }
+
+    /* Dark theme, set by the reading widget (data-theme) or by the OS without JS. */
+    :root[data-theme="dark"] {
+      --ink: #d5dbe2;
+      --muted: #98a3ae;
+      --line: #2b323a;
+      --bg: #14181d;
+      --accent: #5cb995;
+      --accent-hover: #7fcbad;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        --ink: #d5dbe2;
+        --muted: #98a3ae;
+        --line: #2b323a;
+        --bg: #14181d;
+        --accent: #5cb995;
+        --accent-hover: #7fcbad;
+      }
+    }
+
+    /* The reading widget's panel and base rules use the page's palette. */
+    :root,
+    :root[data-theme] {
+      --rdw-fg: var(--ink);
+      --rdw-bg: var(--bg);
+      --rdw-muted: var(--muted);
+      --rdw-rule: var(--line);
+      --rdw-link: var(--accent);
+    }
+
+    /* The widget's text sizes are tuned for the documents (17.5px medium);
+       scale them so medium is this page's 16px. */
+    html {
+      font-size: calc(var(--rdw-size, 17.5px) * 16 / 17.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: "Source Sans 3", Georgia, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 80% 50% at 10% -10%, #dce6f5 0%, transparent 55%),
+        radial-gradient(ellipse 60% 40% at 100% 0%, #d8ebe3 0%, transparent 50%),
+        var(--bg);
+      line-height: 1.55;
+    }
+
+    :root[data-theme="dark"] body {
+      background:
+        radial-gradient(ellipse 80% 50% at 10% -10%, #1c2633 0%, transparent 55%),
+        radial-gradient(ellipse 60% 40% at 100% 0%, #18292a 0%, transparent 50%),
+        var(--bg);
+    }
+
+    main {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 5rem;
+    }
+
+    header {
+      margin-bottom: 2.75rem;
+      animation: rise 0.7s ease-out both;
+    }
+
+    h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2.6rem, 7vw, 3.5rem);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 0.85rem;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 32rem;
+    }
+
+    nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border-top: 1px solid var(--line);
+      animation: rise 0.7s ease-out 0.12s both;
+    }
+
+    .doc {
+      padding: 1.35rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .chapter {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.1rem;
+    }
+
+    .title {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 0.35rem;
+    }
+
+    .desc {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .formats {
+      display: flex;
+      gap: 1.1rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    header p.book {
+      margin-top: 1rem;
+      font-size: 1rem;
+    }
+
+    .formats a,
+    .book a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .book a {
+      font-weight: 600;
+    }
+
+    .formats a:hover,
+    .formats a:focus-visible,
+    .book a:hover,
+    .book a:focus-visible {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    footer {
+      margin-top: 2.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.92rem;
+      animation: rise 0.7s ease-out 0.2s both;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover,
+    footer a:focus-visible {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* book-summaries: added by scripts/book_summaries.py */
+    .crumbs {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 1.6rem;
+    }
+
+    .crumbs a,
+    .title a,
+    .byline a,
+    .intro a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .title a {
+      color: var(--ink);
+    }
+
+    .crumbs a:hover,
+    .crumbs a:focus-visible,
+    .title a:hover,
+    .title a:focus-visible,
+    .intro a:hover,
+    .intro a:focus-visible {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .entry {
+      display: grid;
+      grid-template-columns: 5.5rem 1fr;
+      gap: 1.15rem;
+      align-items: start;
+    }
+
+    .entry .thumb img,
+    .book-head .cover {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      box-shadow: 0 2px 8px rgba(26, 35, 50, 0.12);
+    }
+
+    .byline {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .book-head {
+      display: grid;
+      grid-template-columns: 9rem 1fr;
+      gap: 1.5rem;
+      align-items: start;
+      margin-bottom: 2.25rem;
+    }
+
+    .book-head h1 {
+      font-size: clamp(2rem, 5.5vw, 2.6rem);
+      margin-bottom: 0.4rem;
+    }
+
+    .book-head .subtitle {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.3rem;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+      max-width: none;
+    }
+
+    .byline .buy {
+      margin-left: 0.35rem;
+      text-decoration: none;
+    }
+
+    .abstract {
+      border-top: 1px solid var(--line);
+      padding-top: 1.4rem;
+      animation: rise 0.7s ease-out 0.12s both;
+    }
+
+    .abstract h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: 1.55rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .abstract p {
+      margin-bottom: 0.95rem;
+      font-size: 1.05rem;
+    }
+
+    footer p + p {
+      margin-top: 0.6rem;
+    }
+
+    @media (max-width: 34rem) {
+      .entry { grid-template-columns: 4.25rem 1fr; gap: 0.9rem; }
+      .book-head { grid-template-columns: 6.5rem 1fr; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="crumbs"><a href="../index.html">Quant Research</a> › <a href="index.html">Book Summaries</a></div>
+    <header class="book-head">
+      <img class="cover" src="covers/commodity_trading_advisors.jpg?v=686b58a5e7" alt="Cover of Commodity Trading Advisors" width="144">
+      <div>
+        <h1>Commodity Trading Advisors</h1>
+        <p class="subtitle">Risk, Performance Analysis, and Selection</p>
+        <p class="byline">Greg N. Gregoriou, Vassilios N. Karavas, François-Serge Lhabitant and Fabrice Rouah (editors) · John Wiley &amp; Sons, 2004<a class="buy" href="https://www.amazon.com/dp/0471681946?tag=quantresearch-20" target="_blank" rel="sponsored noopener" title="Find on Amazon" aria-label="Find Commodity Trading Advisors on Amazon">🛒</a></p>
+      </div>
+    </header>
+
+    <section class="abstract" aria-labelledby="abstract">
+      <h2 id="abstract">Abstract</h2>
+      <p>The book argues that managed futures, the futures and options programs run by commodity trading advisors, are useful diversifiers for portfolios of stocks, bonds and hedge funds, and that their skewed, option-like returns call for evaluation methods beyond the mean and variance. Its 23 chapters, by many contributors, test these claims mostly with index and fund data from the 1990s to 2003.</p>
+      <p>Several chapters find that managed futures correlate weakly with equities over full samples and negatively in the worst equity months, with positive skewness where hedge funds show negative skewness. One study finds that holding about half of an alternatives allocation in managed futures removes the skewness cost of hedge funds; another finds that trend-following indexes behave like a long put on the stock market; a third finds that, from 1994 to 2003, no holding period of 45 months or more lost money in the CSFB/Tremont managed futures index, although the shortfall against a positive return target grows with the horizon. Other chapters replace the Sharpe ratio with tools suited to non-normal returns: data envelopment analysis, the Omega ratio, option-based replicating portfolios, and value at risk adjusted for skewness and kurtosis, which in one pension example shows that normal value at risk understates risk by about 14 percent. In one 1994 sample, trading by large hedge funds and CTAs raised futures volatility only slightly and showed no sign of destabilizing prices.</p>
+      <p>The evidence on selecting individual advisors is weaker. Performance persistence is small relative to noise, survivorship bias averages about five percent a year in one database, poorly performing funds often stop reporting, and standard factor models explain little of CTA returns. Higher incentive fees go with higher net returns and higher volatility, while management fees show no relation. Several authors conclude that managed futures belong in portfolios mainly as diversifiers, that the benefit varies over time and depends on weight constraints, and that investors should judge advisors on long track records and risk measures that account for fat tails.</p>
+    </section>
+
+    <footer>
+      <p>These summaries were generated in whole or in part with the help of a large language model. The summary text is dedicated to the public domain under the <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal Public Domain Dedication</a>.</p>
+      <p><em>Commodity Trading Advisors</em> is © 2004 by Greg N. Gregoriou, Vassilios N. Karavas, François-Serge Lhabitant, and Fabrice Rouah, published by John Wiley &amp; Sons. The cover image is shown to identify the book.</p>
+      <p><a href="index.html">Book Summaries</a> · <a href="../index.html">Quant Research index</a> · <a href="https://github.com/rmahfoud/quant-research">Source</a></p>
+    </footer>
+  </main>
+</body>
+</html>

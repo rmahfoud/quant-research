@@ -17,6 +17,7 @@
 #
 # Run standalone:  uv run --no-project --with matplotlib,numpy python <path>
 
+# ruff: noqa: E402
 import math
 import os
 
@@ -86,8 +87,8 @@ def main() -> None:
     for h in HORIZONS:
         csum = np.concatenate([[0.0], np.cumsum(ret**2)])
         rv = 100 * np.sqrt(252 / h * (csum[h:] - csum[:-h]))
-        for q in pct:
-            pct[q].append(np.percentile(rv, q))
+        for q, band in pct.items():
+            band.append(np.percentile(rv, q))
         lows.append(rv.min())
         highs.append(rv.max())
 

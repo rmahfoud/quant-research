@@ -14,6 +14,8 @@
 -- comma-separated).
 
 local slug, title_id
+-- Pages outside the book, such as book-summaries/<slug>.html, link to the site.
+local SITE = "https://rmahfoud.github.io/quant-research/"
 local chapters = {}
 
 -- ASCII only: e-reader converters are stricter about identifiers than EPUB 3.
@@ -33,6 +35,9 @@ local function retarget(target)
   local fragment = target:match("^#(.+)$")
   if fragment then
     return "#" .. prefix(fragment)
+  end
+  if target:match("^book%-summaries/") then
+    return SITE .. target
   end
   local doc, rest = target:match("^([%w_]+)%.html(.*)$")
   if not doc then

@@ -3249,7 +3249,7 @@ This list groups references by kind. Where a free copy exists, it is the link. T
   2nd ed., Wiley. — Hedging, the variance premium and trade evaluation, for traders.
 - Natenberg, S. (2015). ["Option Volatility and Pricing."](https://www.mheducation.com/highered/mhp/product/option-volatility-pricing-advanced-trading-strategies-techniques-2nd-edition.html)
   2nd ed., McGraw-Hill. — The book trading firms give new options traders.
-- Bouchaud, J.-P., Bonart, J., Donier, J. & Gould, M. (2018). ["Trades, Quotes and Prices: Financial Markets Under the Microscope."](https://www.cambridgebookshop.co.uk/products/trades-quotes-and-prices)
+- Bouchaud, J.-P., Bonart, J., Donier, J. & Gould, M. (2018). [📖](book-summaries/trades_quotes_and_prices.html "Book summary"){.book-summary} ["Trades, Quotes and Prices: Financial Markets Under the Microscope."](https://www.cambridgebookshop.co.uk/products/trades-quotes-and-prices)
   Cambridge University Press. — Market impact and liquidity, analysed from the data (§7.3).
 - Hull, J. C. (2021). ["Options, Futures, and Other Derivatives."](https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938)
   11th ed., Pearson. — The standard textbook reference for contract mechanics and pricing.

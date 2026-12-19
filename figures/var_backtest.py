@@ -5,6 +5,7 @@
 #
 # Run standalone:  uv run --no-project --with matplotlib,numpy python <path>
 
+# ruff: noqa: E402
 import os
 
 os.environ.setdefault("SOURCE_DATE_EPOCH", "1735689600")
@@ -19,7 +20,6 @@ matplotlib.rcParams["font.family"] = ["Helvetica", "Arial", "DejaVu Sans"]
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-import numpy as np
 from var_common import (
     GREY,
     INK,

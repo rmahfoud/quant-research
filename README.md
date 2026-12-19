@@ -49,6 +49,14 @@ Output lands in `docs/quant_research.epub`. It is rebuilt only when a chapter, t
 
 Each document opens with a YAML front-matter block (`pagetitle`, `description`, `keywords`, `author`, `lang`). Pandoc turns it into the page title, meta description and PDF document properties. [`scripts/og_cards.py`](https://github.com/rmahfoud/quant-research/blob/master/scripts/og_cards.py) then draws the document's share card (`docs/og/<doc>.png`, the image a pasted link previews with) from its title and subtitle, and [`scripts/inject_seo.py`](https://github.com/rmahfoud/quant-research/blob/master/scripts/inject_seo.py) adds the canonical URL, Open Graph tags, JSON-LD and `docs/sitemap.xml`.
 
+## Book summaries
+
+[`docs/book-summaries/`](https://rmahfoud.github.io/quant-research/book-summaries/) lists abstracts of reference books, in alphabetical order, each with its cover, a short description and an Amazon link. The sources are [`book_summaries/*.md`](https://github.com/rmahfoud/quant-research/tree/master/book_summaries); [`scripts/book_summaries.py`](https://github.com/rmahfoud/quant-research/blob/master/scripts/book_summaries.py) renders them:
+
+```bash
+python3 scripts/book_summaries.py render
+```
+
 ## Documents
 
 Every document opens with an **abstract** — a short summary of the chapter's key

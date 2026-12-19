@@ -6,6 +6,7 @@
 #
 # Run standalone:  uv run --no-project --with matplotlib,numpy python <path>
 
+# ruff: noqa: E402
 import os
 
 os.environ.setdefault("SOURCE_DATE_EPOCH", "1735689600")
@@ -98,7 +99,7 @@ def main() -> None:
         )
     )
 
-    for ax, (title, sub, curve, colour, xs) in zip(axes.flat, panels):
+    for ax, (title, sub, curve, colour, xs) in zip(axes.flat, panels, strict=True):
         ax.plot(xs, curve, "o-", color=colour, lw=1.8, ms=3.8)
         ax.axhline(100, color=FAINT, lw=1.0, zorder=0)
         ax.set_title(title, fontsize=10.2, color=INK, loc="left")

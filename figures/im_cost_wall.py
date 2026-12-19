@@ -21,6 +21,7 @@
 #
 # Run standalone:  uv run --no-project --with matplotlib,numpy python <path>
 
+# ruff: noqa: E402
 import os
 
 os.environ.setdefault("SOURCE_DATE_EPOCH", "1735689600")
@@ -123,7 +124,7 @@ def main() -> None:
     for name, minutes in rows:
         print(f"{name:>8}" + "".join(f"{breakeven(r, np.array(minutes)):>14.3f}" for r, _, _ in CASES))
     print(f"ratio of break-even IC, 30 min vs 1 month: {np.sqrt(MONTH / 30):.1f}")
-    for tag, label, ic in PUBLISHED:
+    for _tag, label, ic in PUBLISHED:
         print(f"published IC {ic:.3f}: {label}")
 
 

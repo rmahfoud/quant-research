@@ -51,9 +51,9 @@ def curve_equivalence() -> None:
     par = {}
     for t in z:
         par[t] = (1 - disc[t]) / sum(disc[k] for k in range(1, t + 1))
-    for t in z:
-        fwd = (1 + z[t]) ** t / (1 + z[t - 1]) ** (t - 1) - 1 if t > 1 else z[1]
-        print(f"  year {t}: spot {z[t] * 100:.3f}%  Z {disc[t]:.5f}  forward {fwd * 100:.3f}%  par {par[t] * 100:.3f}%")
+    for t, spot in z.items():
+        fwd = (1 + spot) ** t / (1 + z[t - 1]) ** (t - 1) - 1 if t > 1 else spot
+        print(f"  year {t}: spot {spot * 100:.3f}%  Z {disc[t]:.5f}  forward {fwd * 100:.3f}%  par {par[t] * 100:.3f}%")
     cf = {1: 5.0, 2: 5.0, 3: 105.0}
     p = sum(cf[t] * disc[t] for t in cf)
     lo, hi = 0.0, 0.2

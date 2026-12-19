@@ -17,6 +17,7 @@
 #
 # Run standalone:  uv run --no-project --with matplotlib,numpy python <path>
 
+# ruff: noqa: E402
 import os
 
 os.environ.setdefault("SOURCE_DATE_EPOCH", "1735689600")

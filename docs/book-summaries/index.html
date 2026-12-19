@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Summaries — Quant Research</title>
+  <meta name="description" content="Abstracts of books on quantitative finance, portfolio management and trading, with what each book covers and concludes.">
+  <link rel="canonical" href="https://rmahfoud.github.io/quant-research/book-summaries/">
+  <meta name="author" content="Robert Mahfoud">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Quant Research">
+  <meta property="og:title" content="Book Summaries — Quant Research">
+  <meta property="og:description" content="Abstracts of books on quantitative finance, portfolio management and trading, with what each book covers and concludes.">
+  <meta property="og:url" content="https://rmahfoud.github.io/quant-research/book-summaries/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Book Summaries — Quant Research">
+  <meta name="twitter:description" content="Abstracts of books on quantitative finance, portfolio management and trading, with what each book covers and concludes.">
+  <meta property="og:image" content="https://rmahfoud.github.io/quant-research/og/default.png">
+  <meta name="twitter:image" content="https://rmahfoud.github.io/quant-research/og/default.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Book Summaries — Quant Research",
+  "description": "Abstracts of books on quantitative finance, portfolio management and trading, with what each book covers and concludes.",
+  "url": "https://rmahfoud.github.io/quant-research/book-summaries/",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Quant Research",
+    "url": "https://rmahfoud.github.io/quant-research/"
+  },
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": 5,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Advanced Portfolio Management",
+        "url": "https://rmahfoud.github.io/quant-research/book-summaries/advanced_portfolio_management.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Following the Trend",
+        "url": "https://rmahfoud.github.io/quant-research/book-summaries/following_the_trend.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Quantitative Finance with Python",
+        "url": "https://rmahfoud.github.io/quant-research/book-summaries/quantitative_finance_with_python.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Quantitative Momentum",
+        "url": "https://rmahfoud.github.io/quant-research/book-summaries/quantitative_momentum.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "Trades, Quotes and Prices",
+        "url": "https://rmahfoud.github.io/quant-research/book-summaries/trades_quotes_and_prices.html"
+      }
+    ]
+  }
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<!-- Reading widget: theme + text size control for rendered HTML documents.
+
+     Injected into <head> via pandoc --include-in-header (HTML output only).
+     Self-contained: no external fonts, icons, or scripts, so the page stays
+     usable offline under --embed-resources.
+
+     Class/variable prefix is "rdw-" to avoid colliding with the "rw-" prefix
+     used by the random-walk figure in stochastic_processes.md.
+-->
+
+<style>
+  :root {
+    --rdw-size: 17.5px;
+
+    --rdw-bg: #fdfdfd;
+    --rdw-fg: #1a1a1a;
+    --rdw-muted: #5c6570;
+    --rdw-rule: #d8dde3;
+    --rdw-link: #0b6e4f;
+    --rdw-surface: #f4f6f8;
+    --rdw-surface-2: #eceff3;
+    /* Figures are opaque images; they only need a backing plate in dark mode. */
+    --rdw-plate: transparent;
+    --rdw-plate-pad: 0;
+  }
+
+  :root[data-theme="dark"] {
+    --rdw-bg: #14181d;
+    --rdw-fg: #d5dbe2;
+    --rdw-muted: #98a3ae;
+    --rdw-rule: #2b323a;
+    --rdw-link: #5cb995;
+    --rdw-surface: #1b2027;
+    --rdw-surface-2: #232a32;
+    --rdw-plate: #f2f4f7;
+    --rdw-plate-pad: 0.85rem 1rem;
+  }
+
+  /* Without JS, still honour the OS preference. */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      --rdw-bg: #14181d;
+      --rdw-fg: #d5dbe2;
+      --rdw-muted: #98a3ae;
+      --rdw-rule: #2b323a;
+      --rdw-link: #5cb995;
+      --rdw-surface: #1b2027;
+      --rdw-surface-2: #232a32;
+      --rdw-plate: #f2f4f7;
+      --rdw-plate-pad: 0.85rem 1rem;
+    }
+  }
+
+  /* ---- document theming ------------------------------------------------ */
+  /* Pandoc's default stylesheet sets html{color,background-color} and does not
+     set font-size, so owning font-size here is uncontested. */
+
+  html {
+    font-size: var(--rdw-size, 17.5px);
+    color: var(--rdw-fg);
+    background-color: var(--rdw-bg);
+  }
+
+  body { color: var(--rdw-fg); }
+
+  h1, h2, h3, h4, h5, h6 { color: var(--rdw-fg); }
+
+  a, a:visited { color: var(--rdw-link); }
+
+  hr { border-color: var(--rdw-rule); background-color: var(--rdw-rule); }
+
+  blockquote {
+    color: var(--rdw-muted);
+    border-left-color: var(--rdw-rule);
+  }
+
+  th, td { border-color: var(--rdw-rule); }
+  thead tr, tr.header { border-color: var(--rdw-rule); }
+
+  code { color: inherit; }
+
+  pre, pre > code.sourceCode {
+    background-color: var(--rdw-surface);
+    border-radius: 4px;
+  }
+
+  :root[data-theme="dark"] pre { color: var(--rdw-fg); }
+
+  /* Inline code needs a surface to stay legible once the page is dark. */
+  :root[data-theme="dark"] p > code,
+  :root[data-theme="dark"] li > code,
+  :root[data-theme="dark"] td > code {
+    background-color: var(--rdw-surface-2);
+    padding: 0.05em 0.3em;
+    border-radius: 3px;
+  }
+
+  /* Display equations are typeset at their natural width and can run wider
+     than the text column — much wider on a phone, which would otherwise widen
+     the whole page and push the fixed controls out of reach. Give each one its
+     own horizontal scroll instead. Overflow clips at the padding box, so the
+     vertical padding leaves room for what tall constructs (stretchy braces,
+     overlines) draw beyond MathJax's own 0.3em. MathJax injects its stylesheet
+     after this one, so the `body` prefix is what wins the padding against it. */
+  body mjx-container[display="true"] {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-top: 0.7em;
+    padding-bottom: 0.7em;
+  }
+
+  /* Figures are baked-in SVG/PNG images (mermaid diagrams, matplotlib plots)
+     with dark ink on transparent backgrounds. CSS cannot recolour their
+     interiors, so in dark mode they sit on a light plate and read as printed
+     figures rather than inverting into mud. */
+  :root[data-theme="dark"] img[src^="data:image/"],
+  :root[data-theme="dark"] .rw-fig {
+    background: var(--rdw-plate);
+    padding: var(--rdw-plate-pad);
+    border-radius: 6px;
+  }
+
+  /* ---- the widget ------------------------------------------------------ */
+
+  .rdw {
+    position: fixed;
+    top: 0.9rem;
+    right: 0.9rem;
+    z-index: 999;
+    font-size: 13px;
+    line-height: 1.2;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    opacity: 0.22;
+    transition: opacity 0.3s ease;
+  }
+
+  .rdw:hover,
+  .rdw:focus-within,
+  .rdw[data-open="true"],
+  .rdw[data-intro="true"] { opacity: 1; }
+
+  .rdw-toggle {
+    display: block;
+    margin-left: auto;
+    width: 2.1rem;
+    height: 2.1rem;
+    border: 1px solid var(--rdw-rule);
+    border-radius: 50%;
+    background: var(--rdw-bg);
+    color: var(--rdw-muted);
+    font: inherit;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+
+  .rdw-toggle:hover { color: var(--rdw-fg); }
+
+  .rdw-panel {
+    margin-top: 0.4rem;
+    padding: 0.7rem 0.8rem;
+    min-width: 11.5rem;
+    border: 1px solid var(--rdw-rule);
+    border-radius: 7px;
+    background: var(--rdw-bg);
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.13);
+  }
+
+  .rdw-panel[hidden] { display: none; }
+
+  .rdw-row + .rdw-row { margin-top: 0.65rem; }
+
+  .rdw-label {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: var(--rdw-muted);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .rdw-seg {
+    display: flex;
+    border: 1px solid var(--rdw-rule);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+
+  .rdw-seg button {
+    flex: 1;
+    padding: 0.32rem 0.2rem;
+    border: 0;
+    border-left: 1px solid var(--rdw-rule);
+    background: var(--rdw-bg);
+    color: var(--rdw-muted);
+    font: inherit;
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .rdw-seg button:first-child { border-left: 0; }
+  .rdw-seg button:hover { background: var(--rdw-surface); color: var(--rdw-fg); }
+
+  .rdw-seg button[aria-checked="true"] {
+    background: var(--rdw-surface-2);
+    color: var(--rdw-fg);
+    font-weight: 600;
+  }
+
+  .rdw-seg button:focus-visible {
+    outline: 2px solid var(--rdw-link);
+    outline-offset: -2px;
+  }
+
+  .rdw-a { font-family: Georgia, "Times New Roman", serif; }
+  .rdw-a1 { font-size: 9px; }
+  .rdw-a2 { font-size: 11px; }
+  .rdw-a3 { font-size: 13px; }
+  .rdw-a4 { font-size: 15px; }
+
+  @media print { .rdw { display: none !important; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdw, .rdw * { transition: none !important; }
+  }
+</style>
+
+<script>
+  // Runs in <head>, before first paint, so a dark-mode reader never sees a
+  // white flash. Only <html> is needed, which already exists at this point.
+  (function () {
+    var THEME_KEY = "qr-theme";
+    var SIZE_KEY = "qr-size";
+    var SIZES = ["15.5", "17.5", "19.5", "22"];
+    var DEFAULT_SIZE = "17.5";
+
+    var root = document.documentElement;
+    var store = null;
+    try { store = window.localStorage; } catch (e) { /* private mode */ }
+
+    function read(key, fallback) {
+      try { return (store && store.getItem(key)) || fallback; }
+      catch (e) { return fallback; }
+    }
+    function write(key, value) {
+      try { store && store.setItem(key, value); } catch (e) { /* ignore */ }
+    }
+
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    var pref = read(THEME_KEY, "auto");
+    if (["auto", "light", "dark"].indexOf(pref) === -1) pref = "auto";
+
+    var size = read(SIZE_KEY, DEFAULT_SIZE);
+    if (SIZES.indexOf(size) === -1) size = DEFAULT_SIZE;
+
+    function resolve(p) {
+      return p === "auto" ? (mq.matches ? "dark" : "light") : p;
+    }
+
+    function applyTheme() {
+      root.setAttribute("data-theme", resolve(pref));
+      root.setAttribute("data-theme-pref", pref);
+    }
+
+    function applySize() {
+      root.style.setProperty("--rdw-size", size + "px");
+    }
+
+    applyTheme();
+    applySize();
+
+    // Track OS changes while the preference is "auto".
+    var onChange = function () { if (pref === "auto") applyTheme(); };
+    if (mq.addEventListener) mq.addEventListener("change", onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+
+    function seg(labelText, groupLabel, items, current, onPick) {
+      var row = document.createElement("div");
+      row.className = "rdw-row";
+
+      var label = document.createElement("span");
+      label.className = "rdw-label";
+      label.textContent = labelText;
+      row.appendChild(label);
+
+      var group = document.createElement("div");
+      group.className = "rdw-seg";
+      group.setAttribute("role", "radiogroup");
+      group.setAttribute("aria-label", groupLabel);
+
+      items.forEach(function (item) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("role", "radio");
+        b.setAttribute("aria-label", item.label);
+        b.setAttribute("aria-checked", String(item.value === current));
+        b.innerHTML = item.html;
+        b.addEventListener("click", function () {
+          Array.prototype.forEach.call(group.children, function (c) {
+            c.setAttribute("aria-checked", "false");
+          });
+          b.setAttribute("aria-checked", "true");
+          onPick(item.value);
+        });
+        group.appendChild(b);
+      });
+
+      row.appendChild(group);
+      return row;
+    }
+
+    function build() {
+      var wrap = document.createElement("div");
+      wrap.className = "rdw";
+      wrap.setAttribute("data-open", "false");
+
+      var toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "rdw-toggle";
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Reading settings");
+      toggle.title = "Reading settings";
+      toggle.innerHTML = '<span class="rdw-a">Aa</span>';
+
+      var panel = document.createElement("div");
+      panel.className = "rdw-panel";
+      panel.hidden = true;
+
+      panel.appendChild(seg("Theme", "Colour theme", [
+        { value: "auto", label: "Match system", html: "Auto" },
+        { value: "light", label: "Light", html: "Light" },
+        { value: "dark", label: "Dark", html: "Dark" }
+      ], pref, function (v) {
+        pref = v;
+        write(THEME_KEY, v);
+        applyTheme();
+      }));
+
+      panel.appendChild(seg("Text size", "Text size", [
+        { value: SIZES[0], label: "Small", html: '<span class="rdw-a rdw-a1">A</span>' },
+        { value: SIZES[1], label: "Medium", html: '<span class="rdw-a rdw-a2">A</span>' },
+        { value: SIZES[2], label: "Large", html: '<span class="rdw-a rdw-a3">A</span>' },
+        { value: SIZES[3], label: "Extra large", html: '<span class="rdw-a rdw-a4">A</span>' }
+      ], size, function (v) {
+        size = v;
+        write(SIZE_KEY, v);
+        applySize();
+      }));
+
+      function setOpen(open) {
+        panel.hidden = !open;
+        wrap.setAttribute("data-open", String(open));
+        toggle.setAttribute("aria-expanded", String(open));
+      }
+
+      toggle.addEventListener("click", function () {
+        setOpen(panel.hidden);
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !panel.hidden) {
+          setOpen(false);
+          toggle.focus();
+        }
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!panel.hidden && !wrap.contains(e.target)) setOpen(false);
+      });
+
+      wrap.appendChild(toggle);
+      wrap.appendChild(panel);
+      document.body.appendChild(wrap);
+
+      // Show at full opacity briefly so the control is discoverable, then let
+      // it settle back to the faint resting state.
+      wrap.setAttribute("data-intro", "true");
+      setTimeout(function () { wrap.removeAttribute("data-intro"); }, 2600);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", build);
+    } else {
+      build();
+    }
+  })();
+</script>
+  <style>
+    :root {
+      --ink: #1a2332;
+      --muted: #5a6578;
+      --line: #d5dbe6;
+      --bg: #f0f3f8;
+      --accent: #0b6e4f;
+      --accent-hover: #095c42;
+    }
+
+    /* Dark theme, set by the reading widget (data-theme) or by the OS without JS. */
+    :root[data-theme="dark"] {
+      --ink: #d5dbe2;
+      --muted: #98a3ae;
+      --line: #2b323a;
+      --bg: #14181d;
+      --accent: #5cb995;
+      --accent-hover: #7fcbad;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        --ink: #d5dbe2;
+        --muted: #98a3ae;
+        --line: #2b323a;
+        --bg: #14181d;
+        --accent: #5cb995;
+        --accent-hover: #7fcbad;
+      }
+    }
+
+    /* The reading widget's panel and base rules use the page's palette. */
+    :root,
+    :root[data-theme] {
+      --rdw-fg: var(--ink);
+      --rdw-bg: var(--bg);
+      --rdw-muted: var(--muted);
+      --rdw-rule: var(--line);
+      --rdw-link: var(--accent);
+    }
+
+    /* The widget's text sizes are tuned for the documents (17.5px medium);
+       scale them so medium is this page's 16px. */
+    html {
+      font-size: calc(var(--rdw-size, 17.5px) * 16 / 17.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: "Source Sans 3", Georgia, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 80% 50% at 10% -10%, #dce6f5 0%, transparent 55%),
+        radial-gradient(ellipse 60% 40% at 100% 0%, #d8ebe3 0%, transparent 50%),
+        var(--bg);
+      line-height: 1.55;
+    }
+
+    :root[data-theme="dark"] body {
+      background:
+        radial-gradient(ellipse 80% 50% at 10% -10%, #1c2633 0%, transparent 55%),
+        radial-gradient(ellipse 60% 40% at 100% 0%, #18292a 0%, transparent 50%),
+        var(--bg);
+    }
+
+    main {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 5rem;
+    }
+
+    header {
+      margin-bottom: 2.75rem;
+      animation: rise 0.7s ease-out both;
+    }
+
+    h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2.6rem, 7vw, 3.5rem);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 0.85rem;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 32rem;
+    }
+
+    nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border-top: 1px solid var(--line);
+      animation: rise 0.7s ease-out 0.12s both;
+    }
+
+    .doc {
+      padding: 1.35rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .chapter {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.1rem;
+    }
+
+    .title {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 0.35rem;
+    }
+
+    .desc {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .formats {
+      display: flex;
+      gap: 1.1rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    header p.book {
+      margin-top: 1rem;
+      font-size: 1rem;
+    }
+
+    .formats a,
+    .book a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .book a {
+      font-weight: 600;
+    }
+
+    .formats a:hover,
+    .formats a:focus-visible,
+    .book a:hover,
+    .book a:focus-visible {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    footer {
+      margin-top: 2.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.92rem;
+      animation: rise 0.7s ease-out 0.2s both;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover,
+    footer a:focus-visible {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* book-summaries: added by scripts/book_summaries.py */
+    .crumbs {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 1.6rem;
+    }
+
+    .crumbs a,
+    .title a,
+    .byline a,
+    .intro a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .title a {
+      color: var(--ink);
+    }
+
+    .crumbs a:hover,
+    .crumbs a:focus-visible,
+    .title a:hover,
+    .title a:focus-visible,
+    .intro a:hover,
+    .intro a:focus-visible {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .entry {
+      display: grid;
+      grid-template-columns: 5.5rem 1fr;
+      gap: 1.15rem;
+      align-items: start;
+    }
+
+    .entry .thumb img,
+    .book-head .cover {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      box-shadow: 0 2px 8px rgba(26, 35, 50, 0.12);
+    }
+
+    .byline {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .book-head {
+      display: grid;
+      grid-template-columns: 9rem 1fr;
+      gap: 1.5rem;
+      align-items: start;
+      margin-bottom: 2.25rem;
+    }
+
+    .book-head h1 {
+      font-size: clamp(2rem, 5.5vw, 2.6rem);
+      margin-bottom: 0.4rem;
+    }
+
+    .book-head .subtitle {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.3rem;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+      max-width: none;
+    }
+
+    .byline .buy {
+      margin-left: 0.35rem;
+      text-decoration: none;
+    }
+
+    .abstract {
+      border-top: 1px solid var(--line);
+      padding-top: 1.4rem;
+      animation: rise 0.7s ease-out 0.12s both;
+    }
+
+    .abstract h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: 1.55rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .abstract p {
+      margin-bottom: 0.95rem;
+      font-size: 1.05rem;
+    }
+
+    footer p + p {
+      margin-top: 0.6rem;
+    }
+
+    @media (max-width: 34rem) {
+      .entry { grid-template-columns: 4.25rem 1fr; gap: 0.9rem; }
+      .book-head { grid-template-columns: 6.5rem 1fr; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="crumbs"><a href="../index.html">Quant Research</a> › Book Summaries</div>
+      <h1>Book Summaries</h1>
+      <p class="intro">
+        Abstracts of books on quantitative finance, portfolio management and trading,
+        in alphabetical order. Each entry states what the book covers; its page gives
+        the abstract: the book's main ideas, results and conclusions.
+        The research notes are in the <a href="../index.html">Quant Research index</a>.
+      </p>
+    </header>
+
+    <nav aria-label="Book Summaries">
+      <article class="doc entry">
+        <a class="thumb" href="advanced_portfolio_management.html" tabindex="-1" aria-hidden="true"><img src="covers/advanced_portfolio_management.jpg?v=00a361d490" alt="" loading="lazy" width="88"></a>
+        <div>
+          <div class="title"><a href="advanced_portfolio_management.html">Advanced Portfolio Management</a></div>
+          <div class="byline">Giuseppe A. Paleologo · 2021<a class="buy" href="https://www.amazon.com/dp/1119789796?tag=quantresearch-20" target="_blank" rel="sponsored noopener" title="Find on Amazon" aria-label="Find Advanced Portfolio Management on Amazon">🛒</a></div>
+          <p class="desc">The book shows fundamental equity portfolio managers how to turn stock ideas into a portfolio with quantitative tools. It uses factor risk models to separate stock-specific return from market and style exposure, then derives simple rules for sizing positions, hedging, analyzing performance, setting stop-losses and choosing leverage. Simulations on US equity data support each rule, and an appendix gives the formulas.</p>
+          <div class="formats">
+            <a href="advanced_portfolio_management.html">Abstract</a>
+          </div>
+        </div>
+      </article>
+      <article class="doc entry">
+        <a class="thumb" href="following_the_trend.html" tabindex="-1" aria-hidden="true"><img src="covers/following_the_trend.jpg?v=03536164a5" alt="" loading="lazy" width="88"></a>
+        <div>
+          <div class="title"><a href="following_the_trend.html">Following the Trend</a></div>
+          <div class="byline">Andreas F. Clenow · 2023<a class="buy" href="https://www.amazon.com/dp/1119908981?tag=quantresearch-20" target="_blank" rel="sponsored noopener" title="Find on Amazon" aria-label="Find Following the Trend on Amazon">🛒</a></div>
+          <p class="desc">A practitioner's account of diversified trend following with futures, written by a hedge fund manager for readers who want to run it as a business. It builds a simple strategy that replicates most of what large trend-following funds earn, follows it through twenty years of client returns and fees, and adds counter-trend and term structure models for diversification.</p>
+          <div class="formats">
+            <a href="following_the_trend.html">Abstract</a>
+          </div>
+        </div>
+      </article>
+      <article class="doc entry">
+        <a class="thumb" href="quantitative_finance_with_python.html" tabindex="-1" aria-hidden="true"><img src="covers/quantitative_finance_with_python.jpg?v=fa5f7fe1b6" alt="" loading="lazy" width="88"></a>
+        <div>
+          <div class="title"><a href="quantitative_finance_with_python.html">Quantitative Finance with Python</a></div>
+          <div class="byline">Chris Kelliher · 2022<a class="buy" href="https://www.amazon.com/dp/1032014431?tag=quantresearch-20" target="_blank" rel="sponsored noopener" title="Find on Amazon" aria-label="Find Quantitative Finance with Python on Amazon">🛒</a></div>
+          <p class="desc">A graduate-level guide to the models quants use on both sides of the market: derivatives pricing and calibration, rates, credit, FX, equity and commodity markets, and portfolio construction, risk and systematic trading. Written by a Fidelity researcher and Boston University lecturer, it pairs each technique with Python code and with the traded structures and market episodes that show what the model is for.</p>
+          <div class="formats">
+            <a href="quantitative_finance_with_python.html">Abstract</a>
+          </div>
+        </div>
+      </article>
+      <article class="doc entry">
+        <a class="thumb" href="quantitative_momentum.html" tabindex="-1" aria-hidden="true"><img src="covers/quantitative_momentum.jpg?v=9381bf4fad" alt="" loading="lazy" width="88"></a>
+        <div>
+          <div class="title"><a href="quantitative_momentum.html">Quantitative Momentum</a></div>
+          <div class="byline">Wesley R. Gray and Jack R. Vogel · 2016<a class="buy" href="https://www.amazon.com/dp/111923719X?tag=quantresearch-20" target="_blank" rel="sponsored noopener" title="Find on Amazon" aria-label="Find Quantitative Momentum on Amazon">🛒</a></div>
+          <p class="desc">A practitioner's case for cross-sectional momentum in US stocks, and a step-by-step build of one long-only strategy. Gray and Vogel explain why buying recent winners keeps working and how the path and timing of past returns improve on plain momentum. They test the result over nearly ninety years of data and report its deep drawdowns and its pairing with value.</p>
+          <div class="formats">
+            <a href="quantitative_momentum.html">Abstract</a>
+          </div>
+        </div>
+      </article>
+      <article class="doc entry">
+        <a class="thumb" href="trades_quotes_and_prices.html" tabindex="-1" aria-hidden="true"><img src="covers/trades_quotes_and_prices.jpg?v=3824d66e9b" alt="" loading="lazy" width="88"></a>
+        <div>
+          <div class="title"><a href="trades_quotes_and_prices.html">Trades, Quotes and Prices</a></div>
+          <div class="byline">Jean-Philippe Bouchaud, Julius Bonart, Jonathan Donier and Martin Gould · 2018<a class="buy" href="https://www.amazon.com/dp/110715605X?tag=quantresearch-20" target="_blank" rel="sponsored noopener" title="Find on Amazon" aria-label="Find Trades, Quotes and Prices on Amazon">🛒</a></div>
+          <p class="desc">A data-driven account of how prices form in modern electronic markets, written by physicists and practitioners for researchers, traders and regulators. Using event-by-event NASDAQ order book data, it builds models of order book queues, order flow and market impact, and applies them to execution costs, market-making and market stability. It argues that trading itself, more than news, moves prices.</p>
+          <div class="formats">
+            <a href="trades_quotes_and_prices.html">Abstract</a>
+          </div>
+        </div>
+      </article>
+    </nav>
+
+    <footer>
+      <p>These summaries were generated in whole or in part with the help of a large language model. The summary text is dedicated to the public domain under the <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal Public Domain Dedication</a>.</p>
+      <p><a href="../index.html">Quant Research index</a> · <a href="https://github.com/rmahfoud/quant-research">Source</a></p>
+    </footer>
+  </main>
+</body>
+</html>

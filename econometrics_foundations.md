@@ -2855,7 +2855,7 @@ This section groups the references by kind, because readers read the kinds diffe
   Springer; free online. — The machine-learning reference an econometrician can read.
 - **Gelman, Hill & Vehtari (2020).** [*Regression and Other Stories.*](https://avehtari.github.io/ROS-Examples/) Cambridge University
   Press. — Applied regression with an emphasis on simulation and model checking.
-- **López de Prado (2018).** [*Advances in Financial Machine Learning.*](https://openlibrary.org/isbn/9781119482086) Wiley. — Purged
+- **López de Prado (2018).** [📖](book-summaries/advances_in_financial_machine_learning.html "Book abstract"){.book-summary} [*Advances in Financial Machine Learning.*](https://openlibrary.org/isbn/9781119482086) Wiley. — Purged
   and embargoed validation and backtest overfitting. The book is opinionated, and its validation chapters alone are useful.
 
 ## 15.2 Classic books

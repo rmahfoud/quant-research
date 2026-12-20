@@ -3521,7 +3521,7 @@ publisher.
 
 ## 10.3 Labels, classifiers and machine learning
 
-- López de Prado, M. (2018). [*Advances in Financial Machine
+- López de Prado, M. (2018). [📖](book-summaries/advances_in_financial_machine_learning.html "Book abstract"){.book-summary} [*Advances in Financial Machine
   Learning.*](https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086)
   Wiley. — Triple-barrier labels, meta-labels, sample uniqueness, and purged and
   embargoed cross-validation.

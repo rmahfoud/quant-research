@@ -1289,10 +1289,10 @@ Each group holds one kind of reference, because readers use each kind differentl
 
 ## 10.6 Books
 
-- Grinold, R. C. & Kahn, R. N. (1999). [📖](book-summaries/active_portfolio_management.html "Book summary"){.book-summary} [*Active Portfolio Management*, 2nd ed.](https://archive.org/details/activeportfoliom0000grin) McGraw-Hill. — The practitioner's framework: IC, breadth, the fundamental law, the alpha rule, and the calibration of what good looks like.
+- Grinold, R. C. & Kahn, R. N. (1999). [📖](book-summaries/active_portfolio_management.html "Book abstract"){.book-summary} [*Active Portfolio Management*, 2nd ed.](https://archive.org/details/activeportfoliom0000grin) McGraw-Hill. — The practitioner's framework: IC, breadth, the fundamental law, the alpha rule, and the calibration of what good looks like.
 - **Pav, S. E. (2021).** [*The Sharpe Ratio: Statistics and Applications*.](https://www.routledge.com/The-Sharpe-Ratio-Statistics-and-Applications/Pav/p/book/9781032019307) Chapman & Hall/CRC. — The sampling distribution of the Sharpe ratio, treated in full in one place.
 - **Isichenko, M. (2021).** [*Quantitative Portfolio Management: The Art and Science of Statistical Arbitrage*.](https://www.wiley.com/en-us/Quantitative+Portfolio+Management:+The+Art+and+Science+of+Statistical+Arbitrage-p-9781119821328) Wiley. — A practitioner's account of forecasting, combining forecasts and trading them, including the costs.
-- **Paleologo, G. A. (2021).** [📖](book-summaries/advanced_portfolio_management.html "Book summary"){.book-summary} [*Advanced Portfolio Management: A Quant's Guide for Fundamental Investors*.](https://openlibrary.org/books/OL33824468M/Advanced_Portfolio_Management) Wiley. — Factor models, risk and sizing for discretionary managers, with the same arithmetic in plainer language.
+- **Paleologo, G. A. (2021).** [📖](book-summaries/advanced_portfolio_management.html "Book abstract"){.book-summary} [*Advanced Portfolio Management: A Quant's Guide for Fundamental Investors*.](https://openlibrary.org/books/OL33824468M/Advanced_Portfolio_Management) Wiley. — Factor models, risk and sizing for discretionary managers, with the same arithmetic in plainer language.
 - Cover, T. M. & Thomas, J. A. (2006). *Elements of Information Theory*, listed in §10.1.
 
 ## 10.7 Further sources cited in the appendices

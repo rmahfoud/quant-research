@@ -798,7 +798,7 @@ Era IV — the mechanics under stress (2008–present). *Thesis: settlement, del
 - **Schwager, J. D. & Etzkorn, M. (2017).** *A Complete Guide to the Futures
   Market*, 2nd ed. Wiley. — Includes the classic practitioner treatment of
   continuous-contract construction.
-- **Carver, R. (2015).** *Systematic Trading.* Harriman House. — Volatility
+- **Carver, R. (2015).** [📖](book-summaries/systematic_trading.html "Book abstract"){.book-summary} *Systematic Trading.* Harriman House. — Volatility
   targeting, position rounding and buffering for futures portfolios.
 - **Carver, R. (2019).** [*Leveraged Trading.*](https://www.harriman-house.com/leveragedtrading)
   Harriman House. — Written for individuals using futures and other leveraged

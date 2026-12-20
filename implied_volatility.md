@@ -2546,7 +2546,7 @@ parties with a commercial interest in the conclusion.
   Wiley; 2nd edition (2004) retitled *Volatility and Correlation: The Perfect Hedger and the Fox*. — Source of the description of implied volatility quoted in §1.2, and a careful treatment of what the number does and does not mean.
 - Gatheral, J. (2006). ["The Volatility Surface: A Practitioner's Guide."](https://onlinelibrary.wiley.com/doi/book/10.1002/9781119202073)
   Wiley. — The single best book on this subject. It covers local volatility, the variance-swap formula of §5.3, and the surface's dynamics.
-- Sinclair, E. (2013). ["Volatility Trading."](https://onlinelibrary.wiley.com/doi/book/10.1002/9781118662724)
+- Sinclair, E. (2013). [📖](book-summaries/volatility_trading.html "Book abstract"){.book-summary} ["Volatility Trading."](https://onlinelibrary.wiley.com/doi/book/10.1002/9781118662724)
   2nd ed., Wiley. — The trading side: forecasting, position sizing, and evaluating volatility trades.
 - Natenberg, S. (2015). ["Option Volatility and Pricing."](https://www.mheducation.com/highered/mhp/product/option-volatility-pricing-advanced-trading-strategies-techniques-2nd-edition.html)
   2nd ed., McGraw-Hill. — The book that trading firms give new options traders.

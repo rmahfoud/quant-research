@@ -16,7 +16,7 @@ sub/superscripts and Unicode symbols, so it reflows with the prose and follows
 the reader's night theme; everything else becomes an SVG image drawn by MathJax
 (tex_to_svg.mjs), the engine the site uses.
 
-An appendix after the last chapter collects the Book Summaries section
+An appendix after the last chapter collects the Book Abstracts section
 (book_summaries/*.md, through book_summaries.py): each book's cover, byline
 and abstract. A chapter's 📖 link to a summary page becomes a link to its
 appendix entry.
@@ -145,9 +145,9 @@ def read_chapter(slug: str, number: int, slugs: list[str], summaries: list[str])
 
 
 def _read_book_summaries(books: list[dict[str, object]]) -> list:
-    """The Book Summaries appendix: each book's cover, byline and abstract, from book_summaries/*.md."""
+    """The Book Abstracts appendix: each book's cover, byline and abstract, from book_summaries/*.md."""
     parts = [
-        "# [Appendix]{.chapter-number} Book Summaries {#book-summaries}",
+        "# [Appendix]{.chapter-number} Book Abstracts {#book-summaries}",
         "",
         "Abstracts of reference books, in alphabetical order. A 📖 beside a bibliography entry in a chapter "
         f"links here. They are also on the site: [{SITE_URL}book-summaries/]({SITE_URL}book-summaries/).",
@@ -177,7 +177,7 @@ def _read_book_summaries(books: list[dict[str, object]]) -> list:
     )
     sys.stderr.write(result.stderr)
     if result.returncode:
-        sys.exit("pandoc failed on the Book Summaries appendix")
+        sys.exit("pandoc failed on the Book Abstracts appendix")
     return json.loads(result.stdout)["blocks"]
 
 

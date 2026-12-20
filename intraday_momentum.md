@@ -1389,9 +1389,9 @@ The main document's section 7 and its bibliography cover the other methods: the 
 
 ## 10.10 Books
 
-- **Harris, L. (2003).** [*Trading and Exchanges: Market Microstructure for Practitioners.*](https://global.oup.com/academic/product/trading-and-exchanges-9780195144703) Oxford University Press. — The practitioner's microstructure text: order types, auctions, dealers, and why intraday prices move as they do.
-- **Hasbrouck, J. (2007).** [📖](book-summaries/empirical_market_microstructure.html "Book summary"){.book-summary} [*Empirical Market Microstructure: The Institutions, Economics, and Econometrics of Securities Trading.*](https://doi.org/10.1093/oso/9780195301649.001.0001) Oxford University Press. — The econometrics of trades and quotes: bounce, price impact, and measuring the information in order flow.
-- **Bouchaud, J.-P., Bonart, J., Donier, J. & Gould, M. (2018).** [📖](book-summaries/trades_quotes_and_prices.html "Book summary"){.book-summary} [*Trades, Quotes and Prices: Financial Markets Under the Microscope.*](https://doi.org/10.1017/9781316659335) Cambridge University Press. — Order-flow long memory, propagators and the square-root law. It is the physics-based complement to Hasbrouck.
+- **Harris, L. (2003).** [📖](book-summaries/trading_and_exchanges.html "Book abstract"){.book-summary} [*Trading and Exchanges: Market Microstructure for Practitioners.*](https://global.oup.com/academic/product/trading-and-exchanges-9780195144703) Oxford University Press. — The practitioner's microstructure text: order types, auctions, dealers, and why intraday prices move as they do.
+- **Hasbrouck, J. (2007).** [📖](book-summaries/empirical_market_microstructure.html "Book abstract"){.book-summary} [*Empirical Market Microstructure: The Institutions, Economics, and Econometrics of Securities Trading.*](https://doi.org/10.1093/oso/9780195301649.001.0001) Oxford University Press. — The econometrics of trades and quotes: bounce, price impact, and measuring the information in order flow.
+- **Bouchaud, J.-P., Bonart, J., Donier, J. & Gould, M. (2018).** [📖](book-summaries/trades_quotes_and_prices.html "Book abstract"){.book-summary} [*Trades, Quotes and Prices: Financial Markets Under the Microscope.*](https://doi.org/10.1017/9781316659335) Cambridge University Press. — Order-flow long memory, propagators and the square-root law. It is the physics-based complement to Hasbrouck.
 
 ## 10.11 Background works cited in the appendix
 
@@ -1407,7 +1407,7 @@ The main document's section 7 and its bibliography cover the other methods: the 
 - **Cameron, A. C., Gelbach, J. B. & Miller, D. L. (2011).** ["Robust Inference with Multiway Clustering."](https://www.nber.org/papers/t0327) *Journal of Business & Economic Statistics* 29(2), 238–249. [[DOI]](https://doi.org/10.1198/jbes.2010.07136) — Two-way clustered standard errors (A.21).
 - **Grinold, R. C. (1989).** ["The Fundamental Law of Active Management."](https://doi.org/10.3905/jpm.1989.409211) *Journal of Portfolio Management* 15(3), 30–37. *Paywalled.* — IC times the square root of breadth (A.22).
 - **Hamilton, J. D. (1989).** ["A New Approach to the Economic Analysis of Nonstationary Time Series and the Business Cycle."](https://doi.org/10.2307/1912559) *Econometrica* 57(2), 357–384. *Paywalled.* — The Markov-switching filter (A.24).
-- **López de Prado, M. (2018).** [*Advances in Financial Machine Learning.*](https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086) Wiley. — Purged and embargoed cross-validation (A.25).
+- **López de Prado, M. (2018).** [📖](book-summaries/advances_in_financial_machine_learning.html "Book abstract"){.book-summary} [*Advances in Financial Machine Learning.*](https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086) Wiley. — Purged and embargoed cross-validation (A.25).
 
 ## 10.12 Selected references {#if-you-only-read-seven-things}
 

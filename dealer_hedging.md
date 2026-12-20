@@ -3241,15 +3241,15 @@ This list groups references by kind. Where a free copy exists, it is the link. T
 
 - Taleb, N. N. (1997). *Dynamic Hedging: Managing Vanilla and Exotic Options.* Wiley. — A practitioner's
   book on what hedging involves. Its products are dated. Its insight still holds.
-- Harris, L. (2003). ["Trading and Exchanges: Market Microstructure for Practitioners."](https://global.oup.com/academic/product/trading-and-exchanges-9780195144703)
+- Harris, L. (2003). [📖](book-summaries/trading_and_exchanges.html "Book abstract"){.book-summary} ["Trading and Exchanges: Market Microstructure for Practitioners."](https://global.oup.com/academic/product/trading-and-exchanges-9780195144703)
   Oxford University Press. — Who trades, why, and how markets organise trading.
 - Gatheral, J. (2006). ["The Volatility Surface: A Practitioner's Guide."](https://onlinelibrary.wiley.com/doi/book/10.1002/9781119202073)
   Wiley. — How to model the surface and why it moves.
-- Sinclair, E. (2013). ["Volatility Trading."](https://onlinelibrary.wiley.com/doi/book/10.1002/9781118662724)
+- Sinclair, E. (2013). [📖](book-summaries/volatility_trading.html "Book abstract"){.book-summary} ["Volatility Trading."](https://onlinelibrary.wiley.com/doi/book/10.1002/9781118662724)
   2nd ed., Wiley. — Hedging, the variance premium and trade evaluation, for traders.
 - Natenberg, S. (2015). ["Option Volatility and Pricing."](https://www.mheducation.com/highered/mhp/product/option-volatility-pricing-advanced-trading-strategies-techniques-2nd-edition.html)
   2nd ed., McGraw-Hill. — The book trading firms give new options traders.
-- Bouchaud, J.-P., Bonart, J., Donier, J. & Gould, M. (2018). [📖](book-summaries/trades_quotes_and_prices.html "Book summary"){.book-summary} ["Trades, Quotes and Prices: Financial Markets Under the Microscope."](https://www.cambridgebookshop.co.uk/products/trades-quotes-and-prices)
+- Bouchaud, J.-P., Bonart, J., Donier, J. & Gould, M. (2018). [📖](book-summaries/trades_quotes_and_prices.html "Book abstract"){.book-summary} ["Trades, Quotes and Prices: Financial Markets Under the Microscope."](https://www.cambridgebookshop.co.uk/products/trades-quotes-and-prices)
   Cambridge University Press. — Market impact and liquidity, analysed from the data (§7.3).
 - Hull, J. C. (2021). ["Options, Futures, and Other Derivatives."](https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938)
   11th ed., Pearson. — The standard textbook reference for contract mechanics and pricing.

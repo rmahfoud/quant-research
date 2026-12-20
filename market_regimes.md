@@ -1257,7 +1257,7 @@ product it describes. The entries note these interests.
   *Journal of Econometrics* 137(1), 134–161. — How much history to train on when
   the data-generating process changes. The formal version of the question every
   practitioner answers by guessing.
-- López de Prado, M. (2018). *Advances in Financial Machine Learning.*
+- López de Prado, M. (2018). [📖](book-summaries/advances_in_financial_machine_learning.html "Book abstract"){.book-summary} *Advances in Financial Machine Learning.*
   Wiley. — Purged and embargoed cross-validation, combinatorial purged CV,
   triple-barrier labelling. **[Contested]** in places, because the book
   asserts several claims without demonstrating them. But the cross-validation methods in chapters 7 and 12

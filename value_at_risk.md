@@ -619,7 +619,7 @@ The references fall into groups by kind, because readers use each kind different
 - **Danielsson, J. (2011).** *Financial Risk Forecasting.* Wiley. — Short and practical, with code, and sceptical in the right places.
 - **Dowd, K. (2005).** *Measuring Market Risk*, 2nd ed. Wiley. — Comprehensive on methods, including how to estimate the precision of VaR estimates.
 - **Holton, G. A. (2014).** [*Value-at-Risk: Theory and Practice*, 2nd ed.](https://www.value-at-risk.net/) Published free online. — Thorough on the engineering: mapping, revaluation, Monte Carlo, and the implementation choices that the academic books skip.
-- **Alexander, C. (2008).** *Market Risk Analysis, Volume IV: Value-at-Risk Models.* Wiley. — Detailed, with worked spreadsheet examples.
+- **Alexander, C. (2008).** [📖](book-summaries/market_risk_analysis_iv.html "Book abstract"){.book-summary} *Market Risk Analysis, Volume IV: Value-at-Risk Models.* Wiley. — Detailed, with worked spreadsheet examples.
 - **Brown, A. (2011).** *Red-Blooded Risk: The Secret History of Wall Street.* Wiley. — A risk manager's defence of VaR. Brown presents it as a tool for finding the boundary of normal markets, not for predicting the abnormal ones. Opinionated and useful.
 - **Taleb, N. N. (2007).** *The Black Swan.* Random House. — The case against relying on any probability model of the tail. It presents a practitioner argument about the scope of VaR.
 

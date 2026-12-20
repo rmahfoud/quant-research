@@ -11,7 +11,7 @@
 -- which the book's title page replaces. The raw-HTML abstract card becomes a div.
 --
 -- Metadata in: epub-chapter (slug), epub-number, epub-chapters (all slugs,
--- comma-separated), epub-book-summaries (slugs of the Book Summaries appendix
+-- comma-separated), epub-book-summaries (slugs of the Book Abstracts appendix
 -- entries, comma-separated; a link to one of those pages becomes a link to
 -- its entry).
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Builds the Book Summaries section of the site: docs/book-summaries/.
+Builds the Book Abstracts section of the site: docs/book-summaries/.
 
 Sources are book_summaries/<slug>.md, one per book: YAML front matter, the
 title, a subtitle line, a two-to-three-sentence blurb and the abstract. The
@@ -53,7 +53,7 @@ _SECTION = "book-summaries"
 _SECTION_URL = f"{_SITE_URL}{_SECTION}/"
 _REPO_URL = "https://github.com/rmahfoud/quant-research"
 _SITE_NAME = "Quant Research"
-_SECTION_NAME = "Book Summaries"
+_SECTION_NAME = "Book Abstracts"
 _AUTHOR = "Robert Mahfoud"
 _LICENSE_URL = "https://creativecommons.org/publicdomain/zero/1.0/"
 _AFFILIATE_TAG = "quantresearch-20"
@@ -331,7 +331,7 @@ def _link_notes(books: list[dict[str, object]], check: bool) -> list[pathlib.Pat
                     continue
                 if f" {_norm(str(book['title']))} " not in f" {_norm(line)} ":
                     continue
-                link = f'[{_NOTE_LINK_ICON}]({url} "Book summary"){{.book-summary}} '
+                link = f'[{_NOTE_LINK_ICON}]({url} "Book abstract"){{.book-summary}} '
                 lines[i] = line[: bold.end()] + link + line[bold.end() :]
                 edited = True
         if edited:
@@ -423,8 +423,8 @@ def _head(*, title: str, description: str, canonical: str, image: str | None, og
 def _footer(extra: list[str], links: list[tuple[str, str]]) -> str:
     nav = " · ".join(f'<a href="{_a(href)}">{html.escape(label)}</a>' for label, href in links)
     paragraphs = [
-        "These summaries were generated in whole or in part with the help of a large language model. "
-        "The summary text is dedicated to the public domain under the "
+        "These abstracts were generated in whole or in part with the help of a large language model. "
+        "The abstract text is dedicated to the public domain under the "
         f'<a href="{_LICENSE_URL}">CC0 1.0 Universal Public Domain Dedication</a>.',
         *extra,
         nav,
@@ -486,7 +486,7 @@ def _render_index(books: list[dict[str, object]]) -> str:
                 ]
             )
         )
-    listing = "\n".join(entries) if entries else '      <p class="desc">No book summaries yet.</p>'
+    listing = "\n".join(entries) if entries else '      <p class="desc">No book abstracts yet.</p>'
     body = [
         "<body>",
         "  <main>",
@@ -637,7 +637,7 @@ def _render(check: bool) -> int:
     for path in orphans:
         path.unlink()
         print(f"removed {path.relative_to(_QR_DIR)}")
-    print(f"✅ book summaries: {len(books)} book(s), {len(stale)} page(s) rewritten", flush=True)
+    print(f"✅ book abstracts: {len(books)} book(s), {len(stale)} page(s) rewritten", flush=True)
     if stale or orphans:
         # Refresh the sitemap, which lists the section's pages.
         subprocess.run(

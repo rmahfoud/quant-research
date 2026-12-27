@@ -13,9 +13,7 @@ copyright: "© 2015 by Gary Antonacci"
 
 # Dual Momentum Investing
 
-### An Innovative Strategy for Higher Returns with Lower Risk
-
-Gary Antonacci (McGraw-Hill Education, 2015)
+### An Innovative Strategy for Higher Returns with Lower Risk — Gary Antonacci (McGraw-Hill Education, 2015)
 
 Gary Antonacci combines two forms of momentum, picking the stronger market and stepping aside when its trend turns down, into a simple rule for switching among US stocks, non-US stocks and bonds. The book reviews two centuries of momentum evidence, argues against costly alternatives such as hedge funds, commodities and smart beta, and backtests the rule over 40 years. It suits individual investors and advisers who want a low-cost, rules-based strategy.
 

@@ -2,15 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://rmahfoud.github.io/quant-research/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/bond_markets.html</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/book-summaries/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/book-summaries/active_portfolio_management.html</loc>
@@ -22,11 +22,11 @@
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/book-summaries/advances_in_active_portfolio_management.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/book-summaries/advances_in_financial_machine_learning.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/book-summaries/commodity_trading_advisors.html</loc>
@@ -34,7 +34,7 @@
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/book-summaries/dual_momentum_investing.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/book-summaries/efficiently_inefficient.html</loc>
@@ -50,27 +50,47 @@
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/book-summaries/hedge_fund_secrets.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/book-summaries/inside_the_black_box.html</loc>
     <lastmod>2026-12-19</lastmod>
   </url>
   <url>
+    <loc>https://rmahfoud.github.io/quant-research/book-summaries/leverage_space_trading_model.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
     <loc>https://rmahfoud.github.io/quant-research/book-summaries/market_risk_analysis_iv.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/book-summaries/mathematics_of_money_management.html</loc>
-    <lastmod>2026-12-19</lastmod>
-  </url>
-  <url>
-    <loc>https://rmahfoud.github.io/quant-research/book-summaries/modern_portfolio_management.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
+    <loc>https://rmahfoud.github.io/quant-research/book-summaries/modern_portfolio_management.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://rmahfoud.github.io/quant-research/book-summaries/option_volatility_and_pricing.html</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://rmahfoud.github.io/quant-research/book-summaries/pioneering_portfolio_management.html</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
     <loc>https://rmahfoud.github.io/quant-research/book-summaries/portfolio_construction_and_risk_budgeting.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://rmahfoud.github.io/quant-research/book-summaries/quantitative_equity_investing.html</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://rmahfoud.github.io/quant-research/book-summaries/quantitative_equity_portfolio_management.html</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/book-summaries/quantitative_finance_with_python.html</loc>
@@ -81,20 +101,36 @@
     <lastmod>2026-12-19</lastmod>
   </url>
   <url>
+    <loc>https://rmahfoud.github.io/quant-research/book-summaries/quantitative_risk_management.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://rmahfoud.github.io/quant-research/book-summaries/quantitative_trading.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
     <loc>https://rmahfoud.github.io/quant-research/book-summaries/quantitative_value.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/book-summaries/risk_parity_fundamentals.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://rmahfoud.github.io/quant-research/book-summaries/stigums_money_market.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://rmahfoud.github.io/quant-research/book-summaries/stocks_on_the_move.html</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/book-summaries/systematic_trading.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/book-summaries/testing_and_tuning_market_trading_systems.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/book-summaries/trades_quotes_and_prices.html</loc>
@@ -102,19 +138,27 @@
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/book-summaries/trading_and_exchanges.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/book-summaries/trading_systems_and_methods.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/book-summaries/universal_tactics_of_successful_trend_trading.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://rmahfoud.github.io/quant-research/book-summaries/value_at_risk.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://rmahfoud.github.io/quant-research/book-summaries/volatility_surface.html</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/book-summaries/volatility_trading.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/credit_markets.html</loc>
@@ -122,43 +166,43 @@
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/dealer_hedging.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/econometrics_foundations.html</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/edge_as_information.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/futures_mechanics.html</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/implied_volatility.html</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/intraday_momentum.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/log_returns.html</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/market_regimes.html</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/momentum_deep_dive.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/portfolio_construction.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/public_company_valuation.html</loc>
@@ -166,7 +210,7 @@
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/regime_classification.html</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/stochastic_processes.html</loc>
@@ -174,14 +218,18 @@
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/systematic_strategies.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://rmahfoud.github.io/quant-research/technical_sentiment.html</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/trend_following.html</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://rmahfoud.github.io/quant-research/value_at_risk.html</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
 </urlset>

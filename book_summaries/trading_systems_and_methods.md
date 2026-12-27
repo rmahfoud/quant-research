@@ -13,9 +13,7 @@ copyright: "© 1998, published by John Wiley & Sons."
 
 # Trading Systems and Methods
 
-### Third Edition
-
-### Perry J. Kaufman (John Wiley & Sons, 1998)
+### Third Edition — Perry J. Kaufman (John Wiley & Sons, 1998)
 
 A reference on technical trading systems for futures and other markets. It explains how trend-following, momentum, cycle, charting, volume, spread, pattern and adaptive methods are calculated and traded, reports the author's tests of many of them with costs included, and gives practical guidance on testing, avoiding overfitting, price shocks, position sizing and risk control.
 

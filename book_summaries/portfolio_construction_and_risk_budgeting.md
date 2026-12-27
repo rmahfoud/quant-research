@@ -13,9 +13,7 @@ copyright: "© 2010 Incisive Media"
 
 # Portfolio Construction and Risk Budgeting
 
-### Fourth Edition
-
-### Bernd Scherer (Risk Books, 2010)
+### Fourth Edition — Bernd Scherer (Risk Books, 2010)
 
 A practitioner's survey of portfolio construction techniques, from mean–variance optimisation and risk budgeting to downside risk, estimation error, transaction costs, options and scenario optimisation. It treats portfolio construction and risk budgeting as one problem. It compares the competing methods with worked examples and out-of-sample tests. It extends to multi-manager allocation, performance fees, long-horizon investing and the risks of running an asset manager.
 

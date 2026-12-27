@@ -13,9 +13,7 @@ copyright: "Copyright © 2008 Carol Alexander"
 
 # Market Risk Analysis, Volume IV
 
-### Value-at-Risk Models
-
-### Carol Alexander (John Wiley & Sons, 2008)
+### Value-at-Risk Models — Carol Alexander (John Wiley & Sons, 2008)
 
 A graduate-level textbook on measuring market risk with value at risk and expected tail loss. It builds every model from the same three parts (the portfolio mapping, the risk factor returns model and the resolution method) and works each method through numerical examples with spreadsheets. It extends to option portfolios, backtesting, probability-based stress tests and the regulatory and economic capital that banks hold.
 

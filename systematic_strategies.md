@@ -717,7 +717,7 @@ Books without a stable free source are listed without a link.
 - **López de Prado, M. (2018).** [📖](book-summaries/advances_in_financial_machine_learning.html "Book abstract"){.book-summary} [*Advances in Financial Machine Learning.*](https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086) Wiley. — Backtest overfitting, purged cross-validation, and much else.
 - Grinold, R. C. & Kahn, R. N. (2000). [📖](book-summaries/active_portfolio_management.html "Book abstract"){.book-summary} *Active Portfolio Management*, 2nd ed. McGraw-Hill. — The fundamental law in full.
 - Carver, R. (2015). [📖](book-summaries/systematic_trading.html "Book abstract"){.book-summary} *Systematic Trading.* Harriman House. — The most practical book on building and sizing a futures trading system as an individual.
-- Chan, E. P. (2021). *Quantitative Trading*, 2nd ed. Wiley. — Infrastructure for an individual's first systematic strategies.
+- Chan, E. P. (2021). [📖](book-summaries/quantitative_trading.html "Book abstract"){.book-summary} *Quantitative Trading*, 2nd ed. Wiley. — Infrastructure for an individual's first systematic strategies.
 - Antonacci, G. (2014). [📖](book-summaries/dual_momentum_investing.html "Book abstract"){.book-summary} *Dual Momentum Investing.* McGraw-Hill. — The relative-strength rotation of §7.10.
 - Faith, C. (2007). *Way of the Turtle.* McGraw-Hill. — The Turtle experiment and its breakout rules.
 

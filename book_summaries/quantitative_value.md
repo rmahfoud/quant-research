@@ -13,9 +13,7 @@ copyright: "© 2013 by Wesley R. Gray and Tobias E. Carlisle"
 
 # Quantitative Value
 
-### A Practitioner's Guide to Automating Intelligent Investment and Eliminating Behavioral Errors
-
-Wesley R. Gray and Tobias E. Carlisle (John Wiley & Sons, 2013)
+### A Practitioner's Guide to Automating Intelligent Investment and Eliminating Behavioral Errors — Wesley R. Gray and Tobias E. Carlisle (John Wiley & Sons, 2013)
 
 Wesley Gray and Tobias Carlisle turn the value investing of Graham, Buffett and Greenblatt into a fully specified quantitative model and test each part on decades of US stock data. The book explains why investors and experts make predictable errors, how to screen out frauds and failing companies, and how to choose the price and quality measures that work. It suits investors and analysts who want a rules-based value strategy with its evidence.
 

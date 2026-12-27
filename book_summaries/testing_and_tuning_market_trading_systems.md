@@ -13,9 +13,7 @@ copyright: "© Timothy Masters 2018"
 
 # Testing and Tuning Market Trading Systems
 
-### Algorithms in C++
-
-Timothy Masters (Apress, 2018)
+### Algorithms in C++ — Timothy Masters (Apress, 2018)
 
 Timothy Masters gives developers of automated trading systems the statistical tools to tell real performance from luck and overfitting. With algorithms and C++ code, he covers indicator checks, regularized models, walkforward and cross-validation designs, confidence bounds on returns and drawdowns, and permutation tests. The book offers testing methods and leaves the trading ideas to the reader.
 

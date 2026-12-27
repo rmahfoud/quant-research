@@ -13,9 +13,7 @@ copyright: "© 2013 by Euan Sinclair"
 
 # Volatility Trading
 
-### Second Edition
-
-Euan Sinclair (John Wiley & Sons, 2013)
+### Second Edition — Euan Sinclair (John Wiley & Sons, 2013)
 
 Euan Sinclair, an option trader, explains how to trade volatility with listed options: measure and forecast realized volatility, compare it with implied volatility, hedge the position, and size it. The book combines the relevant academic research with practical rules, backtests and a worked trade. It suits option traders and quantitative analysts who know the basics of option pricing and want a process for finding and managing volatility trades.
 

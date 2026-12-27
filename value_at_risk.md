@@ -613,8 +613,8 @@ The references fall into groups by kind, because readers use each kind different
 
 ## 4.7 Books
 
-- **Jorion, P. (2006).** *Value at Risk: The New Benchmark for Managing Financial Risk*, 3rd ed. McGraw-Hill. — The standard practitioner text, by the person who did most to defend VaR. It is strong on regulation and bank practice.
-- McNeil, A. J., Frey, R. & Embrechts, P. (2015). *Quantitative Risk Management: Concepts, Techniques and Tools*, revised ed. Princeton University Press. — The rigorous treatment: risk measures, extreme value theory, copulas and backtesting. The reference for §5.
+- **Jorion, P. (2006).** [📖](book-summaries/value_at_risk.html "Book abstract"){.book-summary} *Value at Risk: The New Benchmark for Managing Financial Risk*, 3rd ed. McGraw-Hill. — The standard practitioner text, by the person who did most to defend VaR. It is strong on regulation and bank practice.
+- McNeil, A. J., Frey, R. & Embrechts, P. (2015). [📖](book-summaries/quantitative_risk_management.html "Book abstract"){.book-summary} *Quantitative Risk Management: Concepts, Techniques and Tools*, revised ed. Princeton University Press. — The rigorous treatment: risk measures, extreme value theory, copulas and backtesting. The reference for §5.
 - **Christoffersen, P. F. (2012).** *Elements of Financial Risk Management*, 2nd ed. Academic Press. — The best book for an implementer. It centres on filtered historical simulation and backtesting, and it includes exercises.
 - **Danielsson, J. (2011).** *Financial Risk Forecasting.* Wiley. — Short and practical, with code, and sceptical in the right places.
 - **Dowd, K. (2005).** *Measuring Market Risk*, 2nd ed. Wiley. — Comprehensive on methods, including how to estimate the precision of VaR estimates.

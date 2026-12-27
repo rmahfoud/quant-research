@@ -1119,7 +1119,7 @@ The weights form a downward parabola, zero at both ends of the window and larges
 
 **Failure modes.** A single extreme outlier at the *edge* of the window has maximum leverage on the slope, because regression leverage is highest at extreme $x$. Non-stationary volatility makes OLS over-weight the high-volatility part of the window. A log-linear fit badly misrepresents a parabolic blow-off.
 
-**When preferred.** Use it when an interpretable drift estimate and a confidence measure are needed together, when data quality is imperfect, and when comparing trends across assets with different price levels. **[Practice]** It is widely used in equity momentum screens. The "annualized exponential regression slope × $R^2$" construction, popularized in Clenow's books, is a composite of slope and confidence.
+**When preferred.** Use it when an interpretable drift estimate and a confidence measure are needed together, when data quality is imperfect, and when comparing trends across assets with different price levels. **[Practice]** It is widely used in equity momentum screens. The "annualized exponential regression slope × $R^2$" construction, popularized in Clenow's [📖](book-summaries/stocks_on_the_move.html "Book abstract"){.book-summary} *Stocks on the Move* (2015), is a composite of slope and confidence.
 
 ### 4.2.2 Regression $t$-statistic
 

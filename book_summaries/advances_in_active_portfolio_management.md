@@ -13,9 +13,7 @@ copyright: "© 2020 by McGraw-Hill Education"
 
 # Advances in Active Portfolio Management
 
-### New Developments in Quantitative Investing
-
-### Richard C. Grinold and Ronald N. Kahn (McGraw-Hill Education, 2020)
+### New Developments in Quantitative Investing — Richard C. Grinold and Ronald N. Kahn (McGraw-Hill Education, 2020)
 
 A collection of the authors' articles written after their standard text on quantitative active management, revised and introduced for this volume. It extends the information-ratio framework from one period to continuous trading with costs, builds a single method for attributing alpha, risk and return, and applies the framework to the equity premium, benchmark efficiency, smart beta, downside risk, leverage, capacity and fees.
 

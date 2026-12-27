@@ -13,9 +13,7 @@ copyright: "© 2022 by Todd E. Petzel"
 
 # Modern Portfolio Management
 
-### Moving Beyond Modern Portfolio Theory
-
-### Todd E. Petzel (Wiley, 2022)
+### Moving Beyond Modern Portfolio Theory — Todd E. Petzel (Wiley, 2022)
 
 A practitioner's guide to building and running portfolios when the textbook models are only approximately true. A former chief investment officer explains what modern portfolio theory gets right, where it fails in practice, and how investors can set objectives, hold enough liquidity, evaluate managers and products, avoid crowded and leveraged strategies, and ask the questions that expose hidden risks and fees.
 

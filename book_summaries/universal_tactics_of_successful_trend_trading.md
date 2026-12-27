@@ -13,9 +13,7 @@ copyright: "© 2021 John Wiley & Sons, Ltd"
 
 # The Universal Tactics of Successful Trend Trading
 
-### Finding Opportunity in Uncertainty
-
-### Brent Penfold (John Wiley & Sons, 2021)
+### Finding Opportunity in Uncertainty — Brent Penfold (John Wiley & Sons, 2021)
 
 A practitioner's guide to building a mechanical trend-following strategy that holds up after publication. A veteran futures trader backtests about twenty published trend rules, some dating back a century or more, on one fixed portfolio, and explains how to judge robustness, risk of ruin and drawdown pain. He ends with a parameter-free Dow Theory model.
 

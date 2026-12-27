@@ -13,9 +13,7 @@ copyright: "Copyright © Robert Carver"
 
 # Systematic Trading
 
-### A Unique New Method for Designing Trading and Investing Systems
-
-Robert Carver (Harriman House, 2015)
+### A Unique New Method for Designing Trading and Investing Systems — Robert Carver (Harriman House, 2015)
 
 Robert Carver, a former portfolio manager at a large systematic hedge fund, sets out a complete framework for designing trading and investing systems. It turns forecasts, whether discretionary views or fixed rules, into positions sized by a target level of risk, and shows how to combine rules and instruments, control trading costs, and avoid over-fitting. Worked examples cover a spread-bet trader, an ETF investor and a futures trader.
 

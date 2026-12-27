@@ -12,9 +12,9 @@ references/ folder and are not published.
     book_summaries.py link-notes [--check]   link the notes' citations of summarized books
 
 publish also runs link-notes: in every research note, a bibliography entry
-("- **Author, ...**") whose author surname and book title match a summarized
-book gets a small book-icon link to book-summaries/<slug>.html before its
-title. The link is relative; absolute_html_links.lua (PDF) and
+("- **Author, ...**") whose author surname matches a summarized book and whose
+cited title starts with that book's title gets a small book-icon link to
+book-summaries/<slug>.html before its title. The link is relative; absolute_html_links.lua (PDF) and
 epub_chapter.lua (e-book) point it at the published site. The notes it changes need a
 re-render; it prints the command. `link-notes --check` exits non-zero while an
 entry lacks its link; push_to_repo.sh runs it before mirroring.
@@ -80,6 +80,7 @@ _LEADING_ARTICLE_RE = re.compile(r"^(the|a|an)\s+", re.IGNORECASE)
 _BIB_ENTRY_RE = re.compile(r"^\s*[-*] \*\*(.+?)\*\* ")
 _NOT_NOTES = {"AGENTS.md", "README.md"}
 _NOTE_LINK_ICON = "\U0001f4d6"
+_NOTE_LINK_RE = re.compile(r"\[\U0001f4d6\]\([^)]*\)\{\.book-summary\} ")
 _CART_ICON = "\U0001f6d2"
 _WIDGET_BEGIN = "  <!-- reading-widget:begin (copied from assets/reading_widget.html by scripts/book_summaries.py) -->"
 _WIDGET_END = "  <!-- reading-widget:end -->"
@@ -329,7 +330,8 @@ def _link_notes(books: list[dict[str, object]], check: bool) -> list[pathlib.Pat
                 url = f"{_SECTION}/{book['slug']}.html"
                 if f"]({url}" in line or _surname(str(book["author"])) not in _norm(bold.group(1)):
                     continue
-                if f" {_norm(str(book['title']))} " not in f" {_norm(line)} ":
+                cited = _norm(_NOTE_LINK_RE.sub("", line[bold.end() :]))
+                if not f"{cited} ".startswith(f"{_norm(str(book['title']))} "):
                     continue
                 link = f'[{_NOTE_LINK_ICON}]({url} "Book abstract"){{.book-summary}} '
                 lines[i] = line[: bold.end()] + link + line[bold.end() :]

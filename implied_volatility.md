@@ -2544,11 +2544,11 @@ parties with a commercial interest in the conclusion.
 - Taleb, N. N. (1997). *Dynamic Hedging: Managing Vanilla and Exotic Options.* Wiley. — What hedging an option book involves, including the parts models omit.
 - Rebonato, R. (1999). ["Volatility and Correlation in the Pricing of Equity, FX and Interest-Rate Options."](https://www.wiley.com/en-us/Volatility+and+Correlation%3A+The+Perfect+Hedger+and+the+Fox%2C+2nd+Edition-p-9780470091395)
   Wiley; 2nd edition (2004) retitled *Volatility and Correlation: The Perfect Hedger and the Fox*. — Source of the description of implied volatility quoted in §1.2, and a careful treatment of what the number does and does not mean.
-- Gatheral, J. (2006). ["The Volatility Surface: A Practitioner's Guide."](https://onlinelibrary.wiley.com/doi/book/10.1002/9781119202073)
+- Gatheral, J. (2006). [📖](book-summaries/volatility_surface.html "Book abstract"){.book-summary} ["The Volatility Surface: A Practitioner's Guide."](https://onlinelibrary.wiley.com/doi/book/10.1002/9781119202073)
   Wiley. — The single best book on this subject. It covers local volatility, the variance-swap formula of §5.3, and the surface's dynamics.
 - Sinclair, E. (2013). [📖](book-summaries/volatility_trading.html "Book abstract"){.book-summary} ["Volatility Trading."](https://onlinelibrary.wiley.com/doi/book/10.1002/9781118662724)
   2nd ed., Wiley. — The trading side: forecasting, position sizing, and evaluating volatility trades.
-- Natenberg, S. (2015). ["Option Volatility and Pricing."](https://www.mheducation.com/highered/mhp/product/option-volatility-pricing-advanced-trading-strategies-techniques-2nd-edition.html)
+- Natenberg, S. (2015). [📖](book-summaries/option_volatility_and_pricing.html "Book abstract"){.book-summary} ["Option Volatility and Pricing."](https://www.mheducation.com/highered/mhp/product/option-volatility-pricing-advanced-trading-strategies-techniques-2nd-edition.html)
   2nd ed., McGraw-Hill. — The book that trading firms give new options traders.
 - Hull, J. C. (2021). ["Options, Futures, and Other Derivatives."](https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938)
   11th ed., Pearson. — The standard textbook for contract mechanics and pricing.

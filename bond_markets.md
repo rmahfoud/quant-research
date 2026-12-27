@@ -2524,7 +2524,7 @@ Historical and institutional
 
 - Homer, S. & Sylla, R. (2005). *A History of Interest Rates*, 4th ed. Wiley. — Four thousand years of interest rates. It shows that no particular rate level is normal.
 - Garbade, K. (2012). [*Birth of a Market: The U.S. Treasury Securities Market from the Great War to the Great Depression*.](https://direct.mit.edu/books/monograph/2195/Birth-of-a-MarketThe-U-S-Treasury-Securities) MIT Press. — How the US Treasury market developed.
-- Stigum, M. & Crescenzi, A. (2007). *Stigum's Money Market*, 4th ed. McGraw-Hill. — The reference on repo, bills and short-term funding mechanics.
+- Stigum, M. & Crescenzi, A. (2007). [📖](book-summaries/stigums_money_market.html "Book abstract"){.book-summary} *Stigum's Money Market*, 4th ed. McGraw-Hill. — The reference on repo, bills and short-term funding mechanics.
 - Reinhart, C. & Rogoff, K. (2009). [*This Time Is Different: Eight Centuries of Financial Folly*.](https://press.princeton.edu/books/paperback/9780691152646/this-time-is-different) Princeton University Press. — Sovereign default across centuries. **[Contested]** The authors' related debt-threshold work was the subject of a well-known replication dispute. The historical narrative is the durable contribution.
 - Sturzenegger, F. & Zettelmeyer, J. (2006). *Debt Defaults and Lessons from a Decade of Crises*. MIT Press. — An account of how sovereign restructurings work.
 - Cochrane, J. (2023). [*The Fiscal Theory of the Price Level*.](https://press.princeton.edu/books/hardcover/9780691242248/the-fiscal-theory-of-the-price-level) Princeton University Press. — **[Contested]** A complete alternative account of what determines inflation, and therefore nominal yields.

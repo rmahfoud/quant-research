@@ -13,9 +13,7 @@ copyright: "© 2003 by Oxford University Press, Inc."
 
 # Trading and Exchanges
 
-### Market Microstructure for Practitioners
-
-### Larry Harris (Oxford University Press, 2003)
+### Market Microstructure for Practitioners — Larry Harris (Oxford University Press, 2003)
 
 A practitioner's account of how securities markets work. It classifies traders by why they trade, explains how orders, brokers, dealers, exchanges and trading rules turn their interests into prices and liquidity, and uses that framework to explain transaction costs, performance evaluation, market structure competition, crashes and insider trading, with examples from US equity, futures and options markets around 2000.
 

@@ -52,7 +52,7 @@ The VIX approximates the cost of variance exposure using a strip of out-of-the-m
 - Part IV (§12) — visualising it. This part covers the standard charts, the question each one answers, and how each one misleads.
 - Part V (§13–§15) — using it. This part covers how each kind of practitioner uses the number. It also gives a consolidated list of failure modes and a synthesis.
 
-§16 is the reference list, grouped by kind. Appendix A collects every concept that the main text uses without fully explaining it. Appendix A orders the concepts so that each builds on the earlier ones.
+§16 says where the ideas come from and where researchers disagree. The body does not depend on it, so a reader can skip it. §17 lists the references. Appendix A collects every concept that the main text uses without fully explaining it. Appendix A orders the concepts so that each builds on the earlier ones.
 
 To read only four parts, read these. Read §1.4 (the three statements: a price, a rate and a shape). Read §4.3 (why implied variance is a gamma-weighted average of the variance priced in). Read §7.2–§7.4 (why a smile is a distribution, and the probability error that follows). Read §9.4 (the inputs that matter far more than the root-finder).
 
@@ -133,7 +133,8 @@ Part V — Using it
 13. [How practitioners use implied volatility](#13-uses)
 14. [Failure modes](#14-failure-modes)
 15. [Synthesis](#15-synthesis)
-16. [References](#16-references)
+16. [Literature](#literature)
+17. [References](#16-references)
 
 Appendix
 
@@ -186,7 +187,7 @@ Implied volatility is the same construction applied to options:
 | Variation across instruments | Yield curve, by maturity | Volatility surface, by strike and expiry |
 | What the variation measures | Expected rates plus term premium | Expected variance plus variance risk premium, and the shape of the distribution |
 
-The analogy is exact in structure. It also holds one level deeper. A yield contains a risk premium on top of expected future rates. An implied volatility contains a risk premium on top of expected future variance (§6). Riccardo Rebonato often describes implied volatility as the wrong number to put into the wrong formula in order to obtain the right price
+The analogy is exact in structure. It also holds one level deeper. A yield contains a risk premium on top of expected future rates. An implied volatility contains a risk premium on top of expected future variance (§6). A well-known description calls implied volatility the wrong number to put into the wrong formula in order to obtain the right price
 ([Rebonato, 1999](https://www.wiley.com/en-us/Volatility+and+Correlation%3A+The+Perfect+Hedger+and+the+Fox%2C+2nd+Edition-p-9780470091395){target="_blank"}). The remark works because both errors are deliberate and cancel exactly.
 
 The analogy fails in one respect. A bond's cash flows are fixed, so its yield is a statement about discounting alone. An option's payoff depends on the path, and in particular on how much variance the path delivers where the option is sensitive to it. So implied volatility has more readings than yield has.
@@ -271,62 +272,15 @@ The rest of Part II covers this diagram one reading per section. Each section fo
 
 ## 1.5 How the idea evolved
 
-| Year | Development | What changed |
-|---|---|---|
-| 1973 | Black–Scholes and Merton. Listed equity options begin trading in Chicago | An option has a price, and one input that cannot be observed |
-| 1976 | Implied standard deviations computed from option prices. Black's formula for options on futures | The number gets its name, and its first test as a forecast |
-| 1987 | The October crash | The index skew appears and persists |
-| 1993 | Cboe's first volatility index, on S&P 100 options. The Heston model | Volatility becomes something practitioners can quote, and something practitioners can model as a process |
-| 1994 | Local volatility, by Dupire and by Derman and Kani | One diffusion is shown to fit an entire surface |
-| 1999 | Variance swaps and the replicating strip | Volatility becomes tradable without delta hedging |
-| 2002 | SABR | A smile model built for hedging rather than only for fitting |
-| 2003 | The VIX is redefined as model-free variance on S&P 500 options | The index becomes a variance-swap rate |
-| 2004 | VIX futures list. The SVI parameterisation appears | Volatility becomes an asset class with its own term structure |
-| 2009 | The variance risk premium is shown to predict equity returns | The gap between implied and realised becomes a research object |
-| 2014 | Arbitrage-free SVI | Surface fitting acquires explicit no-arbitrage conditions |
-| 2018 | "Volatility is rough" | The shape of the short end becomes a research field |
-| 2022 | SPX options expire every trading day | Intraday implied volatility, and the clock behind it, become first-order |
+The readings of implied volatility in §1.4 arose one at a time, and each answers a problem that the earlier ones leave open.
 
-The history falls into four eras. Each has a one-line summary.
+The Black–Scholes formula gives a price that depends on one unobservable input. Inverting it turns an option price into an implied standard deviation. So volatility became something readers could read off a market instead of only estimating from history, and the first question was whether the number forecasts future volatility (§6.2). Black's formula extends the same conversion to options on futures (§2.2). At first, users treated the number as a single estimate of a single parameter. Index smiles were mild before 1987, so little seemed lost. The definition remains unchanged.
 
-1973–1986: implied volatility as a by-product. [Black and Scholes
-(1973)](https://www.journals.uchicago.edu/doi/10.1086/260062){target="_blank"} and [Merton
-(1973)](https://www.maths.tcd.ie/~dmcgowan/Merton.pdf){target="_blank"} gave a price that depended on one unobservable input. Within three years, [Latané and Rendleman
-(1976)](https://onlinelibrary.wiley.com/doi/10.1111/j.1540-6261.1976.tb01892.x){target="_blank"} were computing the "implied standard deviation" from option prices
-and asking whether it forecast future volatility. Volatility became
-something readers could read off a market instead of only estimating from history. The
-limitation was that users treated the number as a single estimate of a
-single parameter. Index smiles were mild before 1987, so little seemed lost. The definition remains unchanged.
+**[Fact]** After the October 1987 crash, S&P 500 options have priced downside strikes at persistently higher implied volatility than upside strikes. So practitioners stopped treating the smile as noise and started treating it as information, and they needed models that produce it. Stochastic volatility produces smiles (§8.4). A unique local volatility function is consistent with the whole surface (§8.1). SABR is a smile model built for hedging rather than only for fitting (§8.5). The limitation is that models that fit today's surface often predict tomorrow's surface badly (§8.5).
 
-1987–1999: the smile becomes permanent, and gets modelled. **[Fact]** After the October 1987
-crash, S&P 500 options have priced downside strikes at persistently higher implied
-volatility than upside strikes ([Rubinstein,
-1994](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1994.tb00079.x){target="_blank"}). Practitioners stopped treating the smile as noise and started
-treating it as information. [Heston (1993)](https://academic.oup.com/rfs/article-abstract/6/2/327/1574747){target="_blank"} produced smiles from stochastic volatility.
-[Dupire (1994)](https://www.risk.net/derivatives/equity-derivatives/1500211/pricing-with-a-smile){target="_blank"} and [Derman and Kani
-(1994)](https://emanuelderman.com/the-volatility-smile-and-its-implied-tree/){target="_blank"} showed how to recover the unique local volatility function consistent
-with the whole surface. At the end of the decade, [Carr and Madan
-(1998)](https://www.researchgate.net/publication/2852582_Towards_a_Theory_of_Volatility_Trading){target="_blank"} and [Demeterfi, Derman, Kamal and Zou
-(1999)](https://emanuelderman.com/wp-content/uploads/1999/02/gs-volatility_swaps.pdf){target="_blank"} showed that a strip of options replicates a contract on realised
-variance. This made volatility itself tradable without any delta hedging. The
-limitation was that models that fit today's surface often predict tomorrow's surface badly
-(§8.5). All of these methods remain standard practice.
+A strip of options replicates a contract on realised variance. This made volatility itself tradable without any delta hedging (§5.1). The same result changed the VIX. Cboe replaced an average of near-the-money implied volatilities with a model-free variance computed from S&P 500 options, so the index became a variance-swap rate (§5.2). Futures and options on the VIX followed, and volatility became an asset class with its own term structure. The gap between implied and realised variance is a risk premium, and it predicts equity returns (§6.3). Surface parameterisations became standardised, notably SVI, which later acquired explicit no-arbitrage conditions (§10.4). The limitation was that volatility products concentrated short-volatility risk, and few understood this risk until the products failed (February 2018, [Dealer Hedging](dealer_hedging.html), section 8.4). The VIX remains a widely used measure of option-implied equity volatility.
 
-2000–2014: implied volatility as an index, an asset and a risk factor. In 2003
-Cboe redefined the VIX as a model-free variance computed from S&P 500 options
-([Carr and Wu, 2006](https://engineering.nyu.edu/sites/default/files/2021-03/carrwutaleoftwoindices.pdf){target="_blank"}). Futures and options on the VIX followed. Academic
-work measured the gap between implied and realised variance as a risk premium
-([Carr and Wu, 2009](https://engineering.nyu.edu/sites/default/files/2019-01/CarrReviewofFinStudiesMarch2009-a.pdf){target="_blank"}). That work found that the gap predicts equity returns
-([Bollerslev, Tauchen and Zhou, 2009](https://public.econ.duke.edu/~boller/Published_Papers/rfs_09.pdf){target="_blank"}). Practitioners standardised how they parameterise surfaces, notably with SVI.
-[Gatheral and Jacquier (2014)](https://arxiv.org/abs/1204.0646){target="_blank"} later gave SVI explicit no-arbitrage conditions. The limitation was that volatility products concentrated
-short-volatility risk, and few understood this risk until the products failed (February
-2018, [Dealer Hedging](dealer_hedging.html), section 8.4). The VIX remains a widely used measure of option-implied equity volatility.
-
-2015 onward: every horizon, every hour. Options now expire daily. Traders compute implied
-volatility intraday for options with hours left to expiry. The shape of the
-short end of the surface has become a research field of its own. That field includes the
-**[Contested]** claim that the at-the-money skew follows a power law in maturity because
-volatility is "rough" ([Gatheral, Jaisson and Rosenbaum, 2018](https://arxiv.org/abs/1410.3394){target="_blank"}). §8.4 discusses this claim. The clock used to measure time to expiry was a minor detail for 30-day options. It has become first-order (§9.4).
+Options now expire daily. Traders compute implied volatility intraday for options with hours left to expiry. So the clock used to measure time to expiry, a minor detail for 30-day options, has become first-order (§9.4). The shape of the short end of the surface has also become a research field of its own. That field includes the **[Contested]** claim that the at-the-money skew follows a power law in maturity because volatility is "rough" (§8.4).
 
 > ### §1 Key takeaways
 >
@@ -361,7 +315,7 @@ returns, not simple returns, are the natural unit here.
 ## 2.2 Inputs to an option price
 
 The Black–Scholes price of a European call, written in terms of the forward $F$ and
-discount factor $D$ (the "Black" form, [Black, 1976a](https://ideas.repec.org/a/eee/jfinec/v3y1976i1-2p167-179.html){target="_blank"}), is
+discount factor $D$ (the "Black" form), is
 
 $$
 C = D\left[F\,N(d_1) - K\,N(d_2)\right], \qquad
@@ -446,8 +400,7 @@ C_{\text{ATM}} = DF\left[N\!\left(\tfrac12\sigma\sqrt{\tau}\right) - N\!\left(-\
 \;\approx\; DF\,\sigma\sqrt{\tau}\,\varphi(0) \;=\; \frac{DF\,\sigma\sqrt{\tau}}{\sqrt{2\pi}} \;\approx\; 0.4\, DF\,\sigma\sqrt{\tau} .
 $$
 
-This is the approximation of [Brenner and Subrahmanyam
-(1988)](https://www.tandfonline.com/doi/abs/10.2469/faj.v44.n5.80){target="_blank"}. It is remarkably accurate for the options people trade most. For the
+This is the Brenner–Subrahmanyam approximation. It is remarkably accurate for the options people trade most. For the
 running example it gives $0.4 \times 100 \times 0.20 \times 0.2867 = 2.293$ against an
 exact 2.287. Inverting it, a trader can read implied volatility off an
 at-the-money price without a computer: $\sigma_i \approx C/(0.4\,DF\sqrt{\tau}) =
@@ -493,8 +446,7 @@ Black–Scholes is one of several conversion models in use, and the choice of mo
 
 The choice of model matters because a surface that is flat under one model slopes under another. Suppose a market prices options exactly as the normal model with $\sigma_N = 20$
 price units a year on a forward of 100. Then the equivalent lognormal volatility at strike
-$K$ is approximately $\sigma_N \ln(F/K)/(F-K)$ ([Hagan, Kumar, Lesniewski and
-Woodward, 2002](https://www.researchgate.net/publication/235622441_Managing_Smile_Risk){target="_blank"}). It is 21.1% at a strike of 90 and 19.1% at 110. A "flat" normal smile is a
+$K$ is approximately $\sigma_N \ln(F/K)/(F-K)$. It is 21.1% at a strike of 90 and 19.1% at 110. A "flat" normal smile is a
 lognormal skew of about one vol point per ten points of strike. So part of any skew reflects
 which model the quote uses. Comparisons of skew across
 markets quoted under different conventions need conversion first.
@@ -580,7 +532,7 @@ comparable. Forgetting this causes four confusions.
 - The risk premium is part of the number. Comparing implied volatilities across
   underlyings compares risk premia and hedging demand as much as expected variance
   (§6.3). Single-stock options and index options carry systematically different
-  premia ([Driessen, Maenhout and Vilkov, 2009](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=673425){target="_blank"}).
+  premia.
 - Model errors enter the number. American exercise, discrete dividends, borrow costs and
   settlement conventions all distort the number if the inversion mishandles them
   (§9.4). A "high" implied volatility is sometimes just a wrong forward.
@@ -699,10 +651,7 @@ $$
 
 An option's implied variance is a weighted average of the variance the market prices in. The weights equal the option's own dollar gamma along the paths the underlying might take. The relation is exact given continuous paths and
 the usual integrability. It is implicit, because the weights depend on $\sigma_i$ itself. This does not weaken the reading, and the fixed point is unique in
-practice. The representation is standard. It underlies the delta-hedging P&L analysis
-of [Carr and Madan (1998)](https://www.researchgate.net/publication/2852582_Towards_a_Theory_of_Volatility_Trading){target="_blank"}, the local-volatility averaging results in
-[Gatheral (2006)](https://onlinelibrary.wiley.com/doi/book/10.1002/9781119202073){target="_blank"}, and the survey of probabilistic interpretations in
-[Lee (2005)](https://math.uchicago.edu/~rogerlee/impvol.pdf){target="_blank"}.
+practice. The representation is standard. It underlies the analysis of delta-hedging P&L, the rules that average local volatility and the probabilistic interpretations of implied volatility.
 
 Four special cases show how much the equation explains on its own.
 
@@ -857,13 +806,8 @@ $$
 
 (with zero rates). Here $\mathrm{OTM}(K)$ is the out-of-the-money option at strike $K$: a put
 below the forward and a call above. Equivalently, the strip replicates a log contract
-paying $-\tfrac{2}{T}\ln(S_T/F)$, whose dollar gamma is constant by inspection
-([Neuberger, 1994](https://jpm.iijournals.com/content/20/2/74){target="_blank"}). The spanning formula of
-[Carr and Madan (2001)](https://engineering.nyu.edu/sites/default/files/2019-01/CarrQuantFinance2001-a.pdf){target="_blank"} is the general statement that any payoff decomposes into a
-bond, a forward and a strip of options with weight $f''(K)$. [Demeterfi, Derman, Kamal and Zou (1999)](https://emanuelderman.com/wp-content/uploads/1999/02/gs-volatility_swaps.pdf){target="_blank"} is the practitioner reference that made this
-standard. [Britten-Jones and Neuberger
-(2000)](https://onlinelibrary.wiley.com/doi/abs/10.1111/0022-1082.00228){target="_blank"} give the theoretical
-statement that this strip gives the $\mathbb{Q}$-expected integrated variance for *any*
+paying $-\tfrac{2}{T}\ln(S_T/F)$, whose dollar gamma is constant by inspection.
+The general statement is the spanning formula: any payoff $f$ decomposes into a bond, a forward and a strip of options with weight $f''(K)$. This strip gives the $\mathbb{Q}$-expected integrated variance for *any*
 continuous process, with no model at all.
 
 Two intuitions are useful. Low strikes get more contracts. The $1/K^2$
@@ -902,8 +846,7 @@ The own calculation can diverge from the published number at each implementation
 | Term interpolation | Linear in total variance, by minutes, to a constant 30 days |
 
 The original 1993 VIX (now published as VXO) was an average of Black–Scholes implied volatilities of near-the-money S&P 100
-options ([Whaley, 1993](https://www.whaley.info/research-articles/1990-1999){target="_blank"}). This is a different object. [Carr and Wu
-(2006)](https://engineering.nyu.edu/sites/default/files/2021-03/carrwutaleoftwoindices.pdf){target="_blank"} show that the old index approximates a *volatility*-swap rate, while
+options. This is a different object. The old index approximates a *volatility*-swap rate, while
 the 2003 redefinition targets a *variance*-swap rate. The distinction has practical consequences.
 It is most of the content of §5.3.
 
@@ -919,7 +862,7 @@ $$
 \sigma_{\text{VS}}^2 \;=\; \int_{-\infty}^{\infty} \varphi(z)\,\sigma_i^2\big(k(z)\big)\, dz .
 $$
 
-[Gatheral (2006)](https://onlinelibrary.wiley.com/doi/book/10.1002/9781119202073){target="_blank"} gives this identity. It is exact when paths are continuous and the map
+This identity is exact when paths are continuous and the map
 from strike to $z$ is monotone. It is the cleanest statement of the relationship between
 "the VIX" and "the smile". **[Simulated]** I checked it numerically against the $1/K^2$ strip on three
 stylised 30-day smiles, all with a 20.0% at-the-money volatility:
@@ -945,7 +888,7 @@ by roughly $\operatorname{Var}(\text{realised variance}) / (8\,\sigma_{\text{VS}
 With a 20% variance-swap rate and a standard deviation of realised variance equal to
 half its mean, that convexity adjustment is about 0.6 volatility points. At-the-money
 implied volatility is much closer to the volatility-swap rate than to the
-variance-swap rate ([Carr and Lee, 2009](https://engineering.nyu.edu/sites/default/files/2021-03/annurev.financial.050808.114304.pdf){target="_blank"}). **[Practice]** This is the formal version of
+variance-swap rate. **[Practice]** This is the formal version of
 the rough practitioner statement that the VIX "sits above" 30-day at-the-money
 volatility.
 
@@ -1020,8 +963,7 @@ and an expected absolute move of 7.1%.
 
 This is the number quoted as "the options market is pricing a 7% move on earnings".
 §13.3 covers how traders use and misuse it. Two points apply now. First, it is a risk-neutral expectation, so it carries whatever premium sellers of
-event risk demand. Evidence shows that the market prices earnings-event volatility at a premium to the volatility that the stock realises. Evidence also shows that the implied event move is informative about the size of the move that follows ([Dubinsky, Johannes,
-Kaeck and Seeger, 2019](https://research.vu.nl/ws/portalfiles/portal/108247883/Option_Pricing_of_Earnings_Announcement_Risks.pdf){target="_blank"}). Second, the implied-volatility decline after the announcement follows from the removal of event variance. The announcement uses up the event variance, so the lump leaves the remaining total variance and implied volatility drops back to the base level.
+event risk demand. The market prices earnings-event volatility at a premium to the volatility that the stock realises. The implied event move is informative about the size of the move that follows ([Dubinsky et al., 2019](https://research.vu.nl/ws/portalfiles/portal/108247883/Option_Pricing_of_Earnings_Announcement_Risks.pdf){target="_blank"}). Second, the implied-volatility decline after the announcement follows from the removal of event variance. The announcement uses up the event variance, so the lump leaves the remaining total variance and implied volatility drops back to the base level.
 
 **[Practice]** The same decomposition explains why desks use a variance clock instead of a calendar.
 Weekends and holidays carry little variance, and event days carry a lot. Pricing a Friday-to-Monday option on calendar days overstates the variance the market
@@ -1036,20 +978,19 @@ The variance-swap replication is exact only under certain assumptions, and each 
   (a drop in price of about 18%) contributes $(\Delta \ln S)^2 = 0.04$ to realised
   variance but only $0.0375$ to the log contract. The strip captures 94% of it, and
   the error is third order in the jump size. Jump risk therefore creates a
-  small difference between a variance-swap rate and a VIX-style index. [Carr
-  and Wu (2009)](https://engineering.nyu.edu/sites/default/files/2019-01/CarrReviewofFinStudiesMarch2009-a.pdf){target="_blank"} and [Carr and Lee (2009)](https://engineering.nyu.edu/sites/default/files/2021-03/annurev.financial.050808.114304.pdf){target="_blank"} discuss this difference.
+  small difference between a variance-swap rate and a VIX-style index.
 - Truncation. The integral runs over all strikes. The market lists finitely many,
   and the VIX rule stops after two consecutive zero bids. Truncation always *understates*
   variance, and it understates it most when the tails are expensive, that is, in
-  stress. [Andersen, Bondarenko and Gonzalez-Perez (2015)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1787528){target="_blank"} show that the strike range
+  stress. The strike range
   used in the index varies over time and adds noise of its own.
 - Discretisation. Listed strikes have gaps between them, so the sum approximates the integral. Wider spacing biases the answer. This matters more for single stocks than for SPX.
 - Quote-based calculation. The index uses bid–ask midpoints. Anything that
   widens quotes lifts the index even if nothing trades. This was the mechanism behind the
-  August 2024 VIX spike ([Todorov and Vilkov, 2024](https://www.bis.org/publ/bisbull95.htm){target="_blank"}).
+  August 2024 VIX spike ([Todorov & Vilkov, 2024](https://www.bis.org/publ/bisbull95.htm){target="_blank"}).
 - Settlement. VIX derivatives settle against a special opening auction in the option
   strip. The mechanics of this auction have attracted a **[Contested]** literature on manipulation
-  ([Griffin and Shams, 2018](https://doi.org/10.2139/ssrn.2972979){target="_blank"}). Cboe disputes the interpretation.
+  ([Griffin & Shams, 2018](https://doi.org/10.2139/ssrn.2972979){target="_blank"}). Cboe disputes the interpretation.
 - Discrete monitoring. A contract computes realised variance from daily closing
   log returns, not from the continuous quadratic variation the replication assumes.
 
@@ -1094,35 +1035,35 @@ $$
 \;+\; \underbrace{\text{demand pressure and frictions}}_{\text{§6.4, mechanism 2}} .
 $$
 
-Two conventions apply before the evidence. First, prices alone cannot separate the last two terms, because both make options expensive relative to expected variance. This document follows the literature and bundles them. It defines the variance risk premium as implied minus expected realised variance, the whole gap. A positive premium means options are expensive relative to what happens. Much of the literature, including [Carr and Wu (2009)](https://engineering.nyu.edu/sites/default/files/2019-01/CarrReviewofFinStudiesMarch2009-a.pdf){target="_blank"}, defines it with the opposite sign, as realised minus implied. Second, compare premia in variance units. The volatility-point difference that practitioners quote mixes in the convexity of §5.3.
+Two conventions apply before the evidence. First, prices alone cannot separate the last two terms, because both make options expensive relative to expected variance. This document follows the literature and bundles them. It defines the variance risk premium as implied minus expected realised variance, the whole gap. A positive premium means options are expensive relative to what happens. Many papers define it with the opposite sign, as realised minus implied. Second, compare premia in variance units. The volatility-point difference that practitioners quote mixes in the convexity of §5.3.
 
 ## 6.2 Forecast performance of implied volatility
 
-The empirical literature on this question is unusually clean. It produced a famous disagreement, and later work resolved it.
+Early tests of this question disagreed, and better statistical treatment later resolved the disagreement.
 
-- [Latané and Rendleman (1976)](https://onlinelibrary.wiley.com/doi/10.1111/j.1540-6261.1976.tb01892.x){target="_blank"} opened the question within three years of the Black–Scholes paper. They found that implied standard deviations were related to subsequent realised volatility.
-- [Canina and Figlewski (1993)](https://academic.oup.com/rfs/article-abstract/6/3/659/1582244){target="_blank"} then found the opposite, and emphatically. For S&P 100 index options, implied volatility had "virtually no correlation" with subsequent realised volatility. It did not even subsume information in recent historical volatility.
-- [Christensen and Prabhala (1998)](https://www.researchgate.net/publication/222305915_The_relation_between_implied_and_realized_volatility){target="_blank"} revisited the same market over a longer sample with non-overlapping monthly observations. They instrumented implied volatility to deal with measurement error. They found the reverse: implied volatility outperforms past realised volatility and subsumes it in some specifications. They attribute the earlier result partly to a regime shift around the 1987 crash and partly to the statistical treatment.
-- [Jorion (1995)](https://ssrn.com/abstract=6117){target="_blank"} reached a similar conclusion in currency options. Implied volatility beats time-series models, *and* is a biased forecast.
-- [Jiang and Tian (2005)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=900697){target="_blank"} showed that the model-free (variance-swap) measure of §5
-  subsumes both Black–Scholes implied volatility and past realised volatility.
-- [Poon and Granger (2003)](https://www.aeaweb.org/articles?id=10.1257%2F002205103765762743){target="_blank"} reviewed 93 studies. They found option-implied forecasts generally the most accurate class of forecast among those compared.
+- The first tests found that implied standard deviations were related to subsequent realised volatility.
+- A test on S&P 100 index options then found the opposite. Implied volatility had "virtually no correlation" with subsequent realised volatility ([Canina & Figlewski, 1993](https://academic.oup.com/rfs/article-abstract/6/3/659/1582244){target="_blank"}). It did not even subsume information in recent historical volatility.
+- A longer sample of the same market, with non-overlapping monthly observations and an instrument for implied volatility to deal with measurement error, reverses that result ([Christensen & Prabhala, 1998](https://www.researchgate.net/publication/222305915_The_relation_between_implied_and_realized_volatility){target="_blank"}). Implied volatility outperforms past realised volatility and subsumes it in some specifications. Part of the earlier result comes from a regime shift around the 1987 crash and part from the statistical treatment.
+- In currency options, implied volatility also beats time-series models, *and* is a biased forecast.
+- The model-free (variance-swap) measure of §5 subsumes both Black–Scholes implied volatility and past realised volatility.
+
+A review of 93 studies found option-implied forecasts generally the most accurate class of forecast among those compared ([Poon & Granger, 2003](https://www.aeaweb.org/articles?id=10.1257%2F002205103765762743){target="_blank"}).
 
 **[Fact]** Implied volatility is an informative but biased forecast of subsequent realised volatility. It is informative because it beats or subsumes history-based forecasts at horizons of a month or so. It is biased because it sits above realised volatility on average.
 
-Two methodological points apply to empirical tests. Realised variance is a noisy proxy for the quantity being forecast. So forecast comparisons need a loss function that is robust to that noise ([Patton, 2011](https://public.econ.duke.edu/~ap172/Patton_vol_proxies_JoE_2011.pdf){target="_blank"}). Overlapping windows induce serial correlation that makes standard errors far too small. An example is regressing 30-day realised volatility on daily observations of 30-day implied volatility.
+Two methodological points apply to empirical tests. Realised variance is a noisy proxy for the quantity being forecast. So forecast comparisons need a loss function that is robust to that noise. Overlapping windows induce serial correlation that makes standard errors far too small. An example is regressing 30-day realised volatility on daily observations of 30-day implied volatility.
 
 ## 6.3 The variance risk premium
 
 The bias is the variance risk premium. Its sign and size are well documented.
 
-**[Fact]** For equity indices, implied variance exceeds subsequently realised variance on average, by a wide margin. The gap is one of the more robust facts in asset pricing. Over 1990–2024 the VIX averaged 19.6%. The S&P 500's subsequent 30-day realised volatility averaged about 15.5%. The gap is roughly four volatility points ([Horstmeyer, Handley and Manuel, 2024](https://rpc.cfainstitute.org/blogs/enterprising-investor/2024/how-well-does-the-market-predict-volatility){target="_blank"}, a practitioner piece whose methodology is not fully described). Treat the exact figure as indicative and the sign as settled. The academic measurements agree. [Carr and Wu (2009)](https://engineering.nyu.edu/sites/default/files/2019-01/CarrReviewofFinStudiesMarch2009-a.pdf){target="_blank"} find strongly negative variance risk premia on index variance swaps. [Bakshi and Kapadia (2003)](https://people.umass.edu/~nkapadia/docs/Bakshi_and_Kapadia_2003_RFS.pdf){target="_blank"} find that buyers of delta-hedged index options lose on average. [Coval and Shumway (2001)](https://deepblue.lib.umich.edu/handle/2027.42/74142){target="_blank"} find that zero-beta at-the-money index straddles lose roughly 3% a week.
+**[Fact]** For equity indices, implied variance exceeds subsequently realised variance on average, by a wide margin. The gap is one of the more robust facts in asset pricing. Over 1990–2024 the VIX averaged 19.6%. The S&P 500's subsequent 30-day realised volatility averaged about 15.5%. The gap is roughly four volatility points ([Horstmeyer, Handley and Manuel, 2024](https://rpc.cfainstitute.org/blogs/enterprising-investor/2024/how-well-does-the-market-predict-volatility){target="_blank"}, a practitioner piece whose methodology is not fully described). Treat the exact figure as indicative and the sign as settled. The academic measurements agree. Realised variance on index variance swaps falls far short of the swap rate on average, and buyers of delta-hedged index options lose on average. Zero-beta at-the-money index straddles lose roughly 3% a week ([Coval & Shumway, 2001](https://deepblue.lib.umich.edu/handle/2027.42/74142){target="_blank"}).
 
 Four qualifications show that the premium is not a riskless profit.
 
-- The premium is concentrated in indices. Single-stock variance risk premia are much smaller and often statistically indistinguishable from zero ([Carr and Wu, 2009](https://engineering.nyu.edu/sites/default/files/2019-01/CarrReviewofFinStudiesMarch2009-a.pdf){target="_blank"}). [Driessen, Maenhout and Vilkov (2009)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=673425){target="_blank"} explain the difference. The index option premium includes compensation for correlation risk.
-- It is concentrated at the short end. [Dew-Becker, Giglio, Le and Rodriguez (2017)](https://stefanogiglio.org/papers/dew-becker-giglio-le-rodriguez-jfe-2017.pdf){target="_blank"} find that between 1996 and 2014, hedging *news about future variance* cost nothing on average at horizons from one quarter to fourteen years. Only unexpected, transitory realised variance was priced.
-- It varies enormously over time, and that variation is informative. [Bollerslev, Tauchen and Zhou (2009)](https://public.econ.duke.edu/~boller/Published_Papers/rfs_09.pdf){target="_blank"} show the premium predicts aggregate stock returns, most strongly at a quarterly horizon. [Bekaert and Hoerova (2014)](https://www.nber.org/papers/w18995){target="_blank"} decompose the squared VIX into a conditional-variance part and a premium part. They find that the two components carry different predictive content for returns, economic activity and financial instability.
+- The premium is concentrated in indices. Single-stock variance risk premia are much smaller and often statistically indistinguishable from zero ([Carr & Wu, 2009](https://engineering.nyu.edu/sites/default/files/2019-01/CarrReviewofFinStudiesMarch2009-a.pdf){target="_blank"}). The index option premium includes compensation for correlation risk, which explains the difference.
+- It is concentrated at the short end. Between 1996 and 2014, hedging *news about future variance* cost nothing on average at horizons from one quarter to fourteen years ([Dew-Becker et al., 2017](https://stefanogiglio.org/papers/dew-becker-giglio-le-rodriguez-jfe-2017.pdf){target="_blank"}). Only unexpected, transitory realised variance was priced.
+- It varies enormously over time, and that variation is informative. The premium predicts aggregate stock returns, most strongly at a quarterly horizon. The squared VIX decomposes into a conditional-variance part and a premium part. The two components carry different predictive content for returns, economic activity and financial instability.
 - The average payoff misses the left tail. Selling variance earns a small positive amount most months and loses catastrophically in a few. The premium compensates for holding that distribution. It is not an anomaly. The February 2018 collapse of short-volatility products was a realisation of its left tail ([Dealer Hedging](dealer_hedging.html), section 8.4).
 
 ## 6.4 Why the premium exists
@@ -1130,8 +1071,8 @@ Four qualifications show that the premium is not a riskless profit.
 Three mechanisms explain the premium. None excludes the others.
 
 1. Volatility is insurance. **[Fact]** A long-volatility position pays off precisely when markets fall and portfolios lose value, so it has a strongly negative beta to bad states. Investors accept a negative expected return on such an asset for the same reason they pay for insurance. **[Contested]** Researchers dispute the magnitude of the premium that this reasoning justifies.
-2. Demand pressure meets constrained intermediaries. End users are net buyers of index puts and net sellers of single-stock options. Dealers take the other side. Dealers cannot hedge the residual risk perfectly because of jumps, discrete rehedging and liquidity. So they charge for the inventory they carry ([Bollen and Whaley, 2004](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=319261){target="_blank"}; [Gârleanu, Pedersen and Poteshman, 2009](https://nbgarleanu.github.io/DBOP.pdf){target="_blank"}). The same mechanism explains why the premium is largest exactly where demand is largest, at index downside strikes.
-3. Correlation risk. Part of the index premium pays for the risk that correlations rise in a sell-off. Rising correlations make index variance spike more than component variance ([Driessen, Maenhout and Vilkov, 2009](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=673425){target="_blank"}).
+2. Demand pressure meets constrained intermediaries. End users are net buyers of index puts and net sellers of single-stock options. Dealers take the other side. Dealers cannot hedge the residual risk perfectly because of jumps, discrete rehedging and liquidity. So they charge for the inventory they carry. The same mechanism explains why the premium is largest exactly where demand is largest, at index downside strikes.
+3. Correlation risk. Part of the index premium pays for the risk that correlations rise in a sell-off. Rising correlations make index variance spike more than component variance.
 
 Arbitrage does not remove the premium, for a practical reason. The trade that harvests it has small steady gains and rare enormous losses. It requires capital against those losses. It is also hardest to hold precisely when it is most profitable to initiate.
 
@@ -1145,7 +1086,7 @@ Arbitrage does not remove the premium, for a practical reason. The trade that ha
 - Do not trade the gap unless it exceeds the premium. Implied volatility above the forecast is the normal state of the world. The tradable signal is the gap *relative to its own history*, net of hedging error and costs (§13.2).
 - For risk management, the bias is useful. A stress calculation needs an input that reacts within minutes to a shock and errs on the high side. Implied volatility is such an input. Do not also call it an unbiased expectation (§13.4).
 
-A deeper question is whether option prices can recover the entire real-world distribution, rather than only a correction on average. [Ross (2015)](https://www.nber.org/papers/w17323){target="_blank"} showed that this is possible under strong assumptions on preferences and state dynamics. [Borovička, Hansen and Scheinkman (2016)](https://arxiv.org/abs/1412.0042){target="_blank"} showed that those assumptions do most of the work. They also showed that the recovered measure generally is not the physical one. **[Contested]** My read is that the negative case is the stronger one. Interpret option-implied probabilities under the risk-neutral measure, accounting for risk premiums before making physical forecasts.
+A deeper question is whether option prices can recover the entire real-world distribution, rather than only a correction on average. The recovery theorem shows that this is possible under strong assumptions on preferences and state dynamics. Those assumptions do most of the work, and the recovered measure generally is not the physical one. **[Contested]** My read is that the negative case is the stronger one. Interpret option-implied probabilities under the risk-neutral measure, accounting for risk premiums before making physical forecasts.
 
 > ### §6 Key takeaways
 >
@@ -1178,7 +1119,7 @@ $$
 f_T(K) \;=\; \frac{1}{D}\,\frac{\partial^2 C}{\partial K^2} ,
 $$
 
-This is the risk-neutral density of the price at expiry ([Breeden and Litzenberger, 1978](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2642349){target="_blank"}). The same logic with a first derivative gives the digital. A call spread $\big(C(K) - C(K+h)\big)/h$ pays 1 if the price exceeds $K$, so
+This is the risk-neutral density of the price at expiry. The same logic with a first derivative gives the digital. A call spread $\big(C(K) - C(K+h)\big)/h$ pays 1 if the price exceeds $K$, so
 
 $$
 \mathbb{Q}(S_T > K) \;=\; -\frac{1}{D}\,\frac{\partial C}{\partial K} .
@@ -1218,7 +1159,7 @@ Three readings follow, in order of how often they are used.
 - Slope → skewness. A smile that falls from left to right encodes a left-skewed distribution. The index skew here has skewness $-2.0$, against zero for the lognormal. The figure shows a counter-intuitive consequence. A left-skewed distribution has its *mode to the right* of the lognormal's (101.7 versus 99.5). Mass moves out of the middle-left into both the far-left tail and the region just above the forward. The market prices a distribution that usually drifts up a little and occasionally collapses.
 - Curvature → tails. A U-shaped smile encodes excess kurtosis. The distribution has fat tails on both sides *and* a sharper peak, because the extra tail mass must come from the centre of the distribution. The symmetric smile here has excess kurtosis of 2.7 and essentially no skewness.
 
-A Gram–Charlier expansion of the density captures this to first order, and only for modest departures from lognormality. The expansion is similar to the one in [Corrado and Su (1996)](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1475-6803.1996.tb00592.x){target="_blank"}:
+A Gram–Charlier expansion of the density captures this to first order, and only for modest departures from lognormality. One form of the expansion is:
 
 $$
 \sigma_i(d) \;\approx\; \bar{\sigma}\left[1 - \frac{\gamma_1}{6}\,d - \frac{\gamma_2}{24}\left(1 - d^2\right)\right] ,
@@ -1226,7 +1167,7 @@ $$
 
 Here $d \approx d_2$ is the standardised distance from the strike to the forward. Like $d_2$, it *falls* as the strike rises. $\gamma_1$ is the skewness and $\gamma_2$ the excess kurtosis of the log return to expiry. Negative skewness tilts the smile down to the right. Positive excess kurtosis lifts both wings and lowers the middle. This provides a qualitative description. Calibration requires an explicit model. A real index smile implies skewness of $-2$, and at that value the first-order expansion is badly out of its range of validity.
 
-The model-free way to get the same information is to price the moments directly. [Bakshi, Kapadia and Madan (2003)](https://people.umass.edu/~nkapadia/docs/Bakshi_Kapadia_Madan_2003_RFS.pdf){target="_blank"} show that risk-neutral variance, skewness and kurtosis are each the price of a specific payoff. So a strip of options with its own weighting function can replicate each of them. The variance contract of §5.1 is the first of these. Cboe's SKEW index is a published transformation of the 30-day risk-neutral skewness computed this way (100 minus ten times the skewness). So it rises when out-of-the-money puts become more expensive relative to calls.
+The model-free way to get the same information is to price the moments directly. Risk-neutral variance, skewness and kurtosis are each the price of a specific payoff. So a strip of options with its own weighting function can replicate each of them. The variance contract of §5.1 is the first of these. Cboe's SKEW index is a published transformation of the 30-day risk-neutral skewness computed this way (100 minus ten times the skewness). So it rises when out-of-the-money puts become more expensive relative to calls.
 
 ## 7.4 Probabilities from the smile, and the skew correction
 
@@ -1255,7 +1196,7 @@ Two further warnings apply to any probability read off options. First, it is a $
 
 ## 7.5 How steep the wings can be
 
-A hard limit caps how fast a smile can rise in the tails. This result follows from the no-arbitrage conditions. [Lee (2004)](http://math.uchicago.edu/~rogerlee/moment.pdf){target="_blank"} showed that total implied variance can grow at most *linearly* in log-moneyness:
+A hard limit caps how fast a smile can rise in the tails. This result follows from the no-arbitrage conditions. Lee's moment formula states that total implied variance can grow at most *linearly* in log-moneyness:
 
 $$
 \limsup_{k\to\pm\infty} \frac{w(k)}{|k|} \;=\; \beta_{R,L} \in [0,2] ,
@@ -1281,14 +1222,14 @@ The shape of a smile depends on the market's participants and on the underlying'
 | Commodities | Often positive skew (calls richer) | Supply shocks spike prices upward; storage constraints | **[Practice]** |
 | Rates | Depends on the conversion model; normal-volatility quoting flattens it | Zero-bound effects; lognormal quoting creates skew (§2.5) | **[Practice]** |
 
-For equity indices, the persistent downward skew dates from the 1987 crash ([Rubinstein, 1994](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1994.tb00079.x){target="_blank"}). Four mechanisms compete to explain it:
+For equity indices, the persistent downward skew dates from the 1987 crash. Four mechanisms compete to explain it:
 
-1. Leverage. A fall in equity raises a firm's debt-to-equity ratio and therefore the volatility of its equity. Fischer Black proposed this explanation in 1976, and [Christie (1982)](https://www.sciencedirect.com/science/article/abs/pii/0304405X82900186){target="_blank"} measured it. The effect is real but too small to explain the observed asymmetry.
-2. Volatility feedback. If volatility rises, required returns rise, so prices fall immediately. Causation runs from volatility to price, the opposite of the leverage mechanism ([Campbell and Hentschel, 1992](https://www.nber.org/papers/w3742){target="_blank"}).
-3. Crash risk. The distribution has a fat left tail. Models with jumps, fitted to option prices, imply that the market prices a meaningful chance of a large drop ([Bates, 2000](https://www.nber.org/papers/w5894){target="_blank"}).
-4. Demand and intermediation. End users buy index puts for protection. Dealers who absorb that demand cannot hedge it perfectly, so they charge for the risk ([Bollen and Whaley, 2004](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=319261){target="_blank"}; [Gârleanu, Pedersen and Poteshman, 2009](https://nbgarleanu.github.io/DBOP.pdf){target="_blank"}).
+1. Leverage. A fall in equity raises a firm's debt-to-equity ratio and therefore the volatility of its equity. The effect is real but too small to explain the observed asymmetry.
+2. Volatility feedback. If volatility rises, required returns rise, so prices fall immediately. Causation runs from volatility to price, the opposite of the leverage mechanism.
+3. Crash risk. The distribution has a fat left tail. Models with jumps, fitted to option prices, imply that the market prices a meaningful chance of a large drop.
+4. Demand and intermediation. End users buy index puts for protection. Dealers who absorb that demand cannot hedge it perfectly, so they charge for the risk.
 
-My own read is that the index skew is mostly the price of crash insurance sold by constrained intermediaries, added to a real but smaller asymmetry in the physical distribution. This is the author's assessment. The strongest evidence for the demand channel has two parts. Skew is steepest exactly where end-user demand concentrates. Single-stock skews are much flatter, and end users are net *sellers* of single-stock options ([Bakshi, Kapadia and Madan, 2003](https://people.umass.edu/~nkapadia/docs/Bakshi_Kapadia_Madan_2003_RFS.pdf){target="_blank"}). For foreign exchange, the analogous evidence is that risk reversals on carry-trade currencies price the crash risk that those trades exhibit ([Brunnermeier, Nagel and Pedersen, 2008](https://www.nber.org/papers/w14473){target="_blank"}).
+My own read is that the index skew is mostly the price of crash insurance sold by constrained intermediaries, added to a real but smaller asymmetry in the physical distribution. This is the author's assessment. The strongest evidence for the demand channel has two parts. Skew is steepest exactly where end-user demand concentrates. Single-stock skews are much flatter, and end users are net *sellers* of single-stock options ([Bakshi, Kapadia & Madan, 2003](https://people.umass.edu/~nkapadia/docs/Bakshi_Kapadia_Madan_2003_RFS.pdf){target="_blank"}). For foreign exchange, the analogous evidence is that risk reversals on carry-trade currencies price the crash risk that those trades exhibit ([Brunnermeier, Nagel & Pedersen, 2008](https://www.nber.org/papers/w14473){target="_blank"}).
 
 > ### §7 Key takeaways
 >
@@ -1312,7 +1253,7 @@ My own read is that the index skew is mostly the price of crash insurance sold b
 
 The master equation of §4.3 says an option's implied variance averages the variance priced along its own paths. The inverse question is whether a single process exists whose options reproduce the entire observed surface.
 
-[Dupire (1994)](https://www.risk.net/derivatives/equity-derivatives/1500211/pricing-with-a-smile){target="_blank"} and [Derman and Kani (1994)](https://emanuelderman.com/the-volatility-smile-and-its-implied-tree/){target="_blank"} showed that such a process exists. It is unique within the class of diffusions whose volatility is a deterministic function of price and time. That function is local volatility $\sigma_{\text{loc}}(S,t)$. Call prices give it through the following formula, with zero rates and dividends:
+Such a process exists. It is unique within the class of diffusions whose volatility is a deterministic function of price and time. That function is local volatility $\sigma_{\text{loc}}(S,t)$. Call prices give it through the following formula, with zero rates and dividends:
 
 $$
 \sigma_{\text{loc}}^2(K,T) \;=\; \frac{\partial C/\partial T}{\tfrac12 K^2\, \partial^2 C/\partial K^2}
@@ -1327,7 +1268,7 @@ Local volatility is the unique diffusion consistent with today's prices. It does
 
 ## 8.2 Implied volatility averages local volatility
 
-Combining Dupire's formula with the bridge argument of §4.4 gives a rule of thumb. An option's implied variance is roughly the average of local variance along the Brownian bridge from today's price to its strike ([Gatheral, 2006](https://onlinelibrary.wiley.com/doi/book/10.1002/9781119202073){target="_blank"}). In the short-maturity limit this is exact ([Berestycki, Busca and Florent, 2002](https://citeseerx.ist.psu.edu/document?repid=rep1&type=pdf&doi=ce39cfb956af87ad11419a0dfdc4487fc4d732b0){target="_blank"}). Implied volatility at log-moneyness $k$ is the harmonic mean of local volatility between the forward and the strike,
+Combining Dupire's formula with the bridge argument of §4.4 gives a rule of thumb. An option's implied variance is roughly the average of local variance along the Brownian bridge from today's price to its strike. In the short-maturity limit this is exact. Implied volatility at log-moneyness $k$ is the harmonic mean of local volatility between the forward and the strike,
 
 $$
 \frac{1}{\sigma_i(k)} \;=\; \frac{1}{k}\int_0^k \frac{dy}{\sigma_{\text{loc}}(y)} .
@@ -1350,7 +1291,7 @@ The right panel illustrates the rule. A local volatility that falls linearly fro
 
 ## 8.3 Dupire's formula joins the rate and the shape
 
-In the surface's natural coordinates, total implied variance $w(k,T)$ against log-moneyness, Dupire's formula links the rate and the shape, as promised in §1.4 ([Gatheral, 2006](https://onlinelibrary.wiley.com/doi/book/10.1002/9781119202073){target="_blank"}):
+In the surface's natural coordinates, total implied variance $w(k,T)$ against log-moneyness, Dupire's formula links the rate and the shape, as promised in §1.4:
 
 $$
 \sigma_{\text{loc}}^2(k,T) \;=\; \frac{\partial w/\partial T}{g(k)}, \qquad
@@ -1358,8 +1299,7 @@ g(k) = \left(1 - \frac{k\,\partial_k w}{2w}\right)^{\!2} - \frac{(\partial_k w)^
 $$
 
 Both directions of this document appear in that equation. The numerator is the rate direction. It measures how fast total variance accumulates with expiry, which is forward variance at that moneyness (§5.4). The denominator is the shape direction. $g(k)$ is proportional to the risk-neutral density, via
-$f(k) = g(k)\,e^{-d_2^2/2}/\sqrt{2\pi w}$ ([Gatheral and Jacquier,
-2014](https://arxiv.org/abs/1204.0646){target="_blank"}).
+$f(k) = g(k)\,e^{-d_2^2/2}/\sqrt{2\pi w}$.
 
 This gives the cleanest statement of what a valid surface is. Local variance must be non-negative and finite, so the following conditions hold:
 
@@ -1375,20 +1315,19 @@ An arbitrage-free surface is exactly one on which Dupire's formula returns a sen
 
 Local volatility fits any surface, so it does not explain *why* the surface has its shape. Two mechanisms do explain it.
 
-Stochastic volatility. Let volatility itself be random ([Hull and White, 1987](https://onlinelibrary.wiley.com/doi/full/10.1111/j.1540-6261.1987.tb02568.x){target="_blank"}; [Heston, 1993](https://academic.oup.com/rfs/article-abstract/6/2/327/1574747){target="_blank"}). Uncertainty about the average variance produces a symmetric smile through the convexity argument of §4.3. Curvature grows with the volatility of volatility. Correlation between the price and its volatility tilts that smile. Negative correlation is the empirical norm for equities. It means high-variance paths tend to be down paths. So the weights of low-strike options fall where variance is high, and their implied volatilities rise. Skew is therefore roughly proportional to (correlation × volatility of volatility).
+Stochastic volatility. Let volatility itself be random. Uncertainty about the average variance produces a symmetric smile through the convexity argument of §4.3. Curvature grows with the volatility of volatility. Correlation between the price and its volatility tilts that smile. Negative correlation is the empirical norm for equities. It means high-variance paths tend to be down paths. So the weights of low-strike options fall where variance is high, and their implied volatilities rise. Skew is therefore roughly proportional to (correlation × volatility of volatility).
 
-Jumps. Allow the price to move discontinuously ([Merton, 1976](https://www.sciencedirect.com/science/article/abs/pii/0304405X76900222){target="_blank"}; [Bates, 2000](https://www.nber.org/papers/w5894){target="_blank"}). Jumps matter most at short horizons. A diffusion has almost no chance of travelling far in a day, and a jump does. This difference allows a test. [Carr and Wu (2003)](https://onlinelibrary.wiley.com/doi/abs/10.1046/j.1540-6261.2003.00616.x){target="_blank"} show that out-of-the-money option prices decay at different rates as expiry approaches, depending on whether the process is continuous, discontinuous, or both. They find both components in S&P 500 options.
+Jumps. Allow the price to move discontinuously. Jumps matter most at short horizons. A diffusion has almost no chance of travelling far in a day, and a jump does. This difference allows a test. Out-of-the-money option prices decay at different rates as expiry approaches, depending on whether the process is continuous, discontinuous, or both. S&P 500 options show both components ([Carr & Wu, 2003](https://onlinelibrary.wiley.com/doi/abs/10.1046/j.1540-6261.2003.00616.x){target="_blank"}).
 
 The term structure of the at-the-money skew discriminates empirically between model families. Pure stochastic-volatility diffusions generate short-dated smiles that are far too flat compared with what trades. **[Fact]** Jumps steepen the short end. The "rough volatility" literature reproduces the observed steepening with a fractional-noise volatility process. It predicts a power-law skew
-$\propto T^{-\alpha}$ with $\alpha$ near $0.4$ ([Gatheral, Jaisson and Rosenbaum,
-2018](https://arxiv.org/abs/1410.3394){target="_blank"}). **[Contested]** [Guyon and El Amrani (2022)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4174538){target="_blank"} find that a power law fits well from about a month out. It fails at the shortest maturities, where the observed skew does not diverge. They also find that a capped or time-shifted power law fits the whole term structure better, with one extra parameter. My read is that the power law describes well the maturities most people trade, and that the disagreement concerns the few days at the very short end. Those days are exactly where the fastest-growing part of the options market now trades.
+$\propto T^{-\alpha}$ with $\alpha$ near $0.4$. **[Contested]** A power law fits well from about a month out. It fails at the shortest maturities, where the observed skew does not diverge. A capped or time-shifted power law fits the whole term structure better, with one extra parameter ([Guyon & El Amrani, 2022](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4174538){target="_blank"}). My read is that the power law describes well the maturities most people trade, and that the disagreement concerns the few days at the very short end. Those days are exactly where the fastest-growing part of the options market now trades.
 
 ## 8.5 When the price moves: sticky rules
 
 Everything so far is about a surface at one instant. For anyone hedging, the harder
 question is what the surface does *next*, because an option's delta depends on it.
 
-Write the smile as a function of strike, and ask what happens when the underlying falls 5%. Three conventional rules answer this ([Derman, 1999](https://emanuelderman.com/regimes-of-volatility-risk-april-1999/){target="_blank"}). All three appear in the left panel of the figure above. **[Simulated]**
+Write the smile as a function of strike, and ask what happens when the underlying falls 5%. Three conventional rules answer this. All three appear in the left panel of the figure above. **[Simulated]**
 
 | Rule | What stays fixed | At-the-money vol after a 5% fall | Skew-stickiness ratio |
 |---|---|---:|---:|
@@ -1396,8 +1335,7 @@ Write the smile as a function of strike, and ask what happens when the underlyin
 | Sticky strike | Volatility at each fixed strike | 25.0% (+5.0 points) | 1 |
 | Local volatility ("sticky implied tree") | The local volatility function | 30.0% (+10.0 points) | 2 |
 
-The skew-stickiness ratio $\mathcal{R}$ ([Bergomi,
-2016](https://www.routledge.com/Stochastic-Volatility-Modeling/Bergomi/p/book/9781482244069){target="_blank"}) places all three rules on one scale. It is the move in at-the-money volatility per unit of log price move, divided by the at-the-money skew. Sticky moneyness is $\mathcal{R} = 0$, sticky strike is 1, and local volatility is 2. Empirically, equity index surfaces sit between 1 and 2 at short maturities. **[Practice]** [Derman (1999)](https://emanuelderman.com/regimes-of-volatility-risk-april-1999/){target="_blank"} observed that the *regime* changes. Calm, trending markets behave more like sticky strike. Markets under stress behave more like the local-volatility rule.
+The skew-stickiness ratio $\mathcal{R}$ places all three rules on one scale. It is the move in at-the-money volatility per unit of log price move, divided by the at-the-money skew. Sticky moneyness is $\mathcal{R} = 0$, sticky strike is 1, and local volatility is 2. Empirically, equity index surfaces sit between 1 and 2 at short maturities. **[Practice]** The *regime* changes. Calm, trending markets behave more like sticky strike. Markets under stress behave more like the local-volatility rule.
 
 The rule determines the delta, so the choice matters in practice. Under a general rule, the fixed-strike implied volatility moves by $(\mathcal{R}-1)$ times the skew for each unit of log price move. So the smile-adjusted delta is
 
@@ -1405,15 +1343,15 @@ $$
 \Delta = \Delta^{\mathrm{BS}} + \nu\,\frac{\partial \sigma_i}{\partial S} .
 $$
 
-With a negative skew and $\mathcal{R} > 1$, fixed-strike volatility *falls* when the price rises. So the correct delta for a call is below the Black–Scholes delta. [Hull and White (2017)](https://ssrn.com/abstract=2658343){target="_blank"} find this empirically when they estimate the minimum-variance delta for equity index options. The same logic explains the practical complaint about local-volatility models that [Hagan, Kumar, Lesniewski and Woodward (2002)](https://www.researchgate.net/publication/235622441_Managing_Smile_Risk){target="_blank"} made when they introduced SABR. A local-volatility model fitted to today's smile predicts that the smile moves in the *opposite* direction to the underlying. This is the reverse of what is observed, and it produces unstable hedges.
+With a negative skew and $\mathcal{R} > 1$, fixed-strike volatility *falls* when the price rises. So the correct delta for a call is below the Black–Scholes delta. Estimates of the minimum-variance delta for equity index options confirm this empirically ([Hull & White, 2017](https://ssrn.com/abstract=2658343){target="_blank"}). The same logic explains the practical complaint about local-volatility models that motivated SABR. A local-volatility model fitted to today's smile predicts that the smile moves in the *opposite* direction to the underlying. This is the reverse of what is observed, and it produces unstable hedges.
 
 ## 8.6 Dynamics of the volatility surface
 
 Four empirical regularities help with both hedging and building features.
 
-- A few factors explain most surface changes. A level factor dominates daily changes in the surface. A slope or term factor and a curvature factor follow ([Cont and da Fonseca, 2002](http://rama.cont.perso.math.cnrs.fr/pdf/ImpliedVolDynamics.pdf){target="_blank"}). Modelling the surface as level × term structure × one shape (as in §10.3's rescaling) is a reasonable first approximation. **[Fact]**
-- Level moves are strongly negatively correlated with the underlying. For equity indices this is the leverage effect, observed in implied rather than realised volatility. The effect is pronounced for both continuous and jump moves ([Andersen, Bondarenko and Gonzalez-Perez, 2015](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1787528){target="_blank"}). It is also asymmetric. Volatility rises more on down moves than it falls on up moves of the same size.
-- Volatility mean-reverts, and the term structure encodes the speed. Short-dated implied volatility is far more variable than long-dated. **[Contested]** [Stein (1989)](https://scholar.harvard.edu/stein/publications/overreactions-options-market){target="_blank"} argued that long-dated options nonetheless *over*react to short-dated shocks. The qualitative pattern is undisputed. Shocks decay along the term structure.
+- A few factors explain most surface changes. A level factor dominates daily changes in the surface. A slope or term factor and a curvature factor follow ([Cont & da Fonseca, 2002](http://rama.cont.perso.math.cnrs.fr/pdf/ImpliedVolDynamics.pdf){target="_blank"}). Modelling the surface as level × term structure × one shape (as in §10.3's rescaling) is a reasonable first approximation. **[Fact]**
+- Level moves are strongly negatively correlated with the underlying. For equity indices this is the leverage effect, observed in implied rather than realised volatility. The effect is pronounced for both continuous and jump moves. It is also asymmetric. Volatility rises more on down moves than it falls on up moves of the same size.
+- Volatility mean-reverts, and the term structure encodes the speed. Short-dated implied volatility is far more variable than long-dated. **[Contested]** Long-dated options may nonetheless *over*react to short-dated shocks ([Stein, 1989](https://scholar.harvard.edu/stein/publications/overreactions-options-market){target="_blank"}). The qualitative pattern is undisputed. Shocks decay along the term structure.
 - Scheduled events reprice discontinuously. The event lump of §5.5 enters the surface when the event enters the option's window. It leaves the surface the instant the event resolves.
 
 > ### §8 Key takeaways
@@ -1454,7 +1392,7 @@ Three preliminaries make the rest easy. People skip them surprisingly often.
 
 Bisection always works. Price is monotone in volatility, so practitioners can halve a bracket of, say, $[10^{-6}, 10]$ about fifty-five times to reach machine precision. Bisection is slow but unconditionally safe. It is the right fallback inside any production routine.
 
-Newton–Raphson uses vega, $\sigma_{n+1} = \sigma_n - (\mathrm{BS}(\sigma_n) - V)/\nu(\sigma_n)$. Near the money it is extraordinarily fast. Start from the at-the-money shortcut of §2.4, $\sigma_0 = V/(0.4\,DF\sqrt{\tau})$. The running example then converges in one step, from 19.944% to 20.000000%. **[Simulated]** Away from the money, closed-form approximations that extend the shortcut make better starting values, such as [Corrado and Miller (1996)](https://www.sciencedirect.com/science/article/abs/pii/0378426695000143){target="_blank"}. Their errors grow with distance from the forward.
+Newton–Raphson uses vega, $\sigma_{n+1} = \sigma_n - (\mathrm{BS}(\sigma_n) - V)/\nu(\sigma_n)$. Near the money it is extraordinarily fast. Start from the at-the-money shortcut of §2.4, $\sigma_0 = V/(0.4\,DF\sqrt{\tau})$. The running example then converges in one step, from 19.944% to 20.000000%. **[Simulated]** Away from the money, closed-form approximations that extend the shortcut make better starting values, such as the Corrado–Miller formula. Their errors grow with distance from the forward.
 
 Newton's method can fail badly away from the money. Take the 110 call with 30 days left, priced at 25% volatility (0.321):
 
@@ -1465,7 +1403,7 @@ Newton's method can fail badly away from the money. Take the 110 call with 30 da
 | 10% | 681% → −196% → diverged |
 | 5% | vega is $3\times10^{-9}$, so the step is numerically undefined |
 
-A starting value that cannot overshoot cures this. [Manaster and Koehler (1982)](https://onlinelibrary.wiley.com/doi/10.1111/j.1540-6261.1982.tb01105.x){target="_blank"} showed that Newton converges monotonically from above, for any valid price, when it starts at the volatility where the price is an inflection point in $\sigma$. That volatility is
+A starting value that cannot overshoot cures this. Newton converges monotonically from above, for any valid price, when it starts at the volatility where the price is an inflection point in $\sigma$. That volatility is
 
 $$
 \sigma_0 = \sqrt{\frac{2\,|\ln(F/K)|}{\tau}} ,
@@ -1473,7 +1411,7 @@ $$
 
 For this option the start is 152.3%, and the iterates fall to the answer without oscillation. Below that point the price is convex in volatility, and above it concave. This is exactly the condition under which Newton converges well.
 
-Production libraries use a better method. [Jäckel (2015)](https://onlinelibrary.wiley.com/doi/abs/10.1002/wilm.10395){target="_blank"} constructs rational-function initial guesses tuned to the log-moneyness region and then applies two Householder iterations of order four. This reaches full double precision for every input in at most two steps. It is the de facto standard, and open-source implementations exist. **[Practice]** Use a tested implementation unless the application requires a different method. For a custom implementation, use Newton from the Manaster–Koehler start with a bisection safeguard. Test it on deep wings and on options with hours to expiry.
+Production libraries use a better method. Jäckel's method constructs rational-function initial guesses tuned to the log-moneyness region and then applies two Householder iterations of order four. This reaches full double precision for every input in at most two steps. It is the de facto standard, and open-source implementations exist. **[Practice]** Use a tested implementation unless the application requires a different method. For a custom implementation, use Newton from the Manaster–Koehler start with a bisection safeguard. Test it on deep wings and on options with hours to expiry.
 
 American options have no closed form to invert. Either price with a binomial or trinomial tree inside the root-finder, or "de-Americanise" first. To de-Americanise, compute the early exercise premium on a tree at a trial volatility, subtract it to get a European-equivalent price, invert Black–Scholes, and iterate once or twice. **[Practice]**
 
@@ -1496,7 +1434,7 @@ Vega falls sharply in the wings and at short maturities (§2.3), and the informa
 | 110 | 322 | 1.66 | 0.21 |
 | 120 | — | 62.6 | 0.38 |
 
-At 30 days the at-the-money implied volatility is accurate to half a point on a five-cent error. The 120-strike number is noise. That option is worth about a tenth of a cent at this volatility, so the "error" exceeds the price. At seven days the usable range narrows to roughly 95–105. [Hentschel (2003)](https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/abs/errors-in-implied-volatility-estimation/A7AB63150BBB5F2E8302FE96EE22D354){target="_blank"} makes this point formally and proposes weighted estimators. The practical versions are:
+At 30 days the at-the-money implied volatility is accurate to half a point on a five-cent error. The 120-strike number is noise. That option is worth about a tenth of a cent at this volatility, so the "error" exceeds the price. At seven days the usable range narrows to roughly 95–105. Weighted estimators address this formally. The practical versions are:
 
 - Weight by vega (or equivalently by the inverse of the implied-volatility bid–ask spread) when fitting a smile, so the wings cannot distort the fit.
 - Quote the uncertainty. Convert the bid–ask spread into volatility:
@@ -1530,8 +1468,8 @@ options removes most of the problem at no cost.
 > 1. Invert the out-of-the-money option, check the no-arbitrage bounds, and solve in
 >    total volatility $\sigma\sqrt{\tau}$.
 > 2. Newton from the at-the-money shortcut converges in one step near the money and diverges in the wings. The Manaster–Koehler inflection start fixes that.
-> 3. Use a proven implementation (Jäckel's is the standard) rather than writing the
->    unless practitioners have a reason.
+> 3. Use a proven implementation (Jäckel's is the standard) rather than writing one,
+>    unless there is a reason to.
 > 4. Implied-volatility error is price error over vega, so wing and short-dated numbers are noise. A five-cent error is half a point at the money and hundreds of points in a seven-day wing.
 > 5. Weight fits by vega, convert bid–ask spreads into volatility, and drop options
 >    priced at a tick.
@@ -1611,17 +1549,15 @@ The delta axis needs its own warning. A 25-delta put is a fixed *probability-lik
 Fit in total variance $w$ against log-moneyness $k$, weighted by vega or by the inverse
 of the quote width in volatility terms.
 
-- Polynomials in moneyness. The "practitioner Black–Scholes" approach fits a quadratic to implied volatilities and uses it as an interpolator. [Dumas, Fleming and Whaley (1998)](https://www.nber.org/papers/w5500){target="_blank"} found that this ad hoc smoothing predicted and hedged at least as well as the deterministic local-volatility models of its day. The result was uncomfortable at the time and remains a useful benchmark. Its extrapolation can violate the required tail behaviour. A quadratic in $k$ violates Lee's linear bound (§7.5), so densities computed from it go negative in the wings.
-- SVI. SVI is the standard parametric smile. Gatheral introduced it at a 2004 conference, and [Gatheral and Jacquier (2014)](https://arxiv.org/abs/1204.0646){target="_blank"} gave it explicit no-arbitrage conditions:
+- Polynomials in moneyness. The "practitioner Black–Scholes" approach fits a quadratic to implied volatilities and uses it as an interpolator. This ad hoc smoothing predicted and hedged at least as well as the deterministic local-volatility models of its day ([Dumas, Fleming & Whaley, 1998](https://www.nber.org/papers/w5500){target="_blank"}). The result was uncomfortable at the time and remains a useful benchmark. Its extrapolation can violate the required tail behaviour. A quadratic in $k$ violates Lee's linear bound (§7.5), so densities computed from it go negative in the wings.
+- SVI. SVI is the standard parametric smile. It has explicit no-arbitrage conditions. Its form is:
   $$w(k) = a + b\left[\rho\,(k-m) + \sqrt{(k-m)^2 + s^2}\right].$$
   It has five parameters with clear interpretations. $a$ is the overall level, $b$ the angle between the wings, $\rho \in (-1,1)$ the rotation that produces skew, $m$ the horizontal translation, and $s$ the smoothness at the money. The wings are linear by construction, which makes SVI Lee-consistent. The resulting wing-slope bound is exactly $b(1+|\rho|) \le 2$ (§7.5). That bound is necessary for an arbitrage-free fit but not sufficient by itself. It constrains the wings alone. A calibration can satisfy it and still produce butterfly arbitrage nearer the money, unless $s$ is also large enough relative to $b$ and $\rho$.
 - SSVI. SSVI is a surface-level version in which the at-the-money total variance $\theta(T)$ and a single shape function $\phi(\theta)$, typically a power law, determine every slice. Under simple parameter conditions it is arbitrage-free by construction. It generated the figure above. Its assumption (one shape, rescaled) is exactly the empirical regularity of §10.3.
-- SABR. SABR is the standard for rates and FX ([Hagan, Kumar, Lesniewski and Woodward,
-  2002](https://www.researchgate.net/publication/235622441_Managing_Smile_Risk){target="_blank"}). It is a stochastic-volatility model with four parameters and a closed-form implied-volatility approximation. The parameters are level $\alpha$, elasticity $\beta$ (0 for normal, 1 for lognormal), correlation $\rho$ for skew, and volatility-of-volatility $\xi$ for curvature. The original paper writes the last as $\nu$, which would conflict with the symbol for vega here. This document reuses two of SABR's own letters elsewhere for unrelated quantities. $\alpha$ is also the rough-volatility exponent of §8.4, and $\beta$ is also Lee's wing exponent $\beta_{R,L}$ of §7.5. The asymptotic formula can imply negative densities at low strikes and long maturities. Later arbitrage-free versions address this. **[Practice]**
+- SABR. SABR is the standard for rates and FX. It is a stochastic-volatility model with four parameters and a closed-form implied-volatility approximation. The parameters are level $\alpha$, elasticity $\beta$ (0 for normal, 1 for lognormal), correlation $\rho$ for skew, and volatility-of-volatility $\xi$ for curvature. The original paper writes the last as $\nu$, which would conflict with the symbol for vega here. This document reuses two of SABR's own letters elsewhere for unrelated quantities. $\alpha$ is also the rough-volatility exponent of §8.4, and $\beta$ is also Lee's wing exponent $\beta_{R,L}$ of §7.5. The asymptotic formula can imply negative densities at low strikes and long maturities. Later arbitrage-free versions address this. **[Practice]**
 - The FX three-point convention. Foreign-exchange desks quote a smile as three numbers per expiry. These are the at-the-money volatility (usually the delta-neutral straddle), the 25-delta risk reversal $\sigma(25\Delta\text{c}) - \sigma(25\Delta\text{p})$, and the
   25-delta butterfly $\tfrac12[\sigma(25\Delta\text{c}) + \sigma(25\Delta\text{p})] -
-  \sigma_{\text{ATM}}$, often with 10-delta points as well ([Reiswich and Wystup,
-  2010](https://www.researchgate.net/publication/275905055_A_Guide_to_FX_Options_Quoting_Conventions){target="_blank"}). For the stylised surface above, the 30-day risk reversal is
+  \sigma_{\text{ATM}}$, often with 10-delta points as well. For the stylised surface above, the 30-day risk reversal is
   $-6.6$ volatility points and the butterfly $+0.8$. **[Simulated]**
 
 Four properties matter more in a production fit than the choice of model family. First, the fit lies inside the bid–ask across the liquid strikes. Second, it is arbitrage-free. Third, its parameters are stable from day to day, because unstable parameters mean unstable hedges. Fourth, it extrapolates sensibly beyond the quoted strikes.
@@ -1705,11 +1641,11 @@ Two of these measures need attention. Normalisation matters. Raw skew measures r
 To compute a VIX-style number on an arbitrary underlying, follow §5.2 but make three
 choices deliberately.
 
-- Truncation versus extrapolation. Cboe truncates after two consecutive zero bids. This is reproducible, but it makes the index's strike coverage vary with market conditions ([Andersen, Bondarenko and Gonzalez-Perez, 2015](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1787528){target="_blank"}). Integrating a fitted, Lee-consistent smile out to a fixed number of standard deviations instead gives a smoother series, at the cost of a model in the tails. Recommendation. Use the fitted version for research and report both versions.
+- Truncation versus extrapolation. Cboe truncates after two consecutive zero bids. This is reproducible, but it makes the index's strike coverage vary with market conditions. Integrating a fitted, Lee-consistent smile out to a fixed number of standard deviations instead gives a smoother series, at the cost of a model in the tails. Recommendation. Use the fitted version for research and report both versions.
 - Interpolation grid. Sum over a fine strike grid from the fitted smile rather than over listed strikes. Single-stock strike spacing is coarse enough to bias the sum.
 - Validation. Compute the VIX itself with Cboe's exact rules and check that practitioners reproduce the published value to a few hundredths. The calculation uses the forward, the filters, the clock and the interpolation all at once, so nothing else tests an implied-volatility pipeline as thoroughly. **[Practice]**
 
-A related quantity is worth knowing. Weighting the same option strip by $1/F^2$ instead of $1/K^2$ gives the risk-neutral variance of the *simple* return. [Martin (2017)](https://eprints.lse.ac.uk/67036/){target="_blank"} calls this SVIX and shows that it is a lower bound on the equity risk premium under a weak condition. It is the most direct route from option prices to an expected return.
+A related quantity is worth knowing. Weighting the same option strip by $1/F^2$ instead of $1/K^2$ gives the risk-neutral variance of the *simple* return. This quantity is called SVIX. It is a lower bound on the equity risk premium under a weak condition. It is the most direct route from option prices to an expected return.
 
 ## 11.5 Densities and moments
 
@@ -1719,8 +1655,7 @@ $$
 f(k) = \frac{g(k)}{\sqrt{2\pi w(k)}}\,e^{-d_2^2/2},
 $$
 
-Here $g(k)$ is the butterfly function of §8.3 ([Gatheral and Jacquier,
-2014](https://arxiv.org/abs/1204.0646){target="_blank"}). [Malz (2014)](https://www.newyorkfed.org/research/staff_reports/sr677.html){target="_blank"} gives a robust method that interpolates implied volatility in delta space with a clamped spline before differentiating. [Jackwerth and Rubinstein (1996)](https://www.ssrn.com/abstract=7849){target="_blank"} give the smoothness-maximising alternative. The tails beyond the quoted strikes are extrapolation, and every published density is partly an assumption. Central banks that publish these series have always been careful to make this point. The [Bank of England](https://www.bankofengland.co.uk/statistics/option-implied-probability-density-functions){target="_blank"} published such densities weekly until 2021. The [Minneapolis Fed](https://www.minneapolisfed.org/banking/current-and-historical-market--based-probabilities){target="_blank"} publishes market-based probabilities today.
+Here $g(k)$ is the butterfly function of §8.3. A robust method interpolates implied volatility in delta space with a clamped spline before differentiating. The alternative is to choose the smoothest density that fits the quotes. The tails beyond the quoted strikes are extrapolation, and every published density is partly an assumption. Central banks that publish these series have always been careful to make this point. The [Bank of England](https://www.bankofengland.co.uk/statistics/option-implied-probability-density-functions){target="_blank"} published such densities weekly until 2021. The [Minneapolis Fed](https://www.minneapolisfed.org/banking/current-and-historical-market--based-probabilities){target="_blank"} publishes market-based probabilities today.
 
 ## 11.6 Forward volatility and event moves
 
@@ -1736,7 +1671,7 @@ $$
 \rho_{\text{imp}} = \frac{\sigma_{\text{idx}}^2 - \sum_j \omega_j^2 \sigma_j^2}{\sum_{j \ne l} \omega_j \omega_l \sigma_j \sigma_l} .
 $$
 
-An index at 18% built from 50 equally weighted stocks each at 30% implies a correlation of 0.35. Use variance-swap volatilities rather than at-the-money volatilities on both sides if practitioners can, because the identity concerns variance. A dispersion trade is long or short implied correlation (index volatility against constituent volatility). Implied correlation carries its own risk premium. Index options are expensive relative to single-stock options precisely because the market prices correlation risk ([Driessen, Maenhout and Vilkov, 2009](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=673425){target="_blank"}).
+An index at 18% built from 50 equally weighted stocks each at 30% implies a correlation of 0.35. Use variance-swap volatilities rather than at-the-money volatilities on both sides if practitioners can, because the identity concerns variance. A dispersion trade is long or short implied correlation (index volatility against constituent volatility). Implied correlation carries its own risk premium. Index options are expensive relative to single-stock options precisely because the market prices correlation risk.
 
 ## 11.8 Rank, percentile, and the implied–realised spread
 
@@ -1745,7 +1680,7 @@ Implied-volatility rank is $(\sigma_i - \min)/(\max - \min)$ over a lookback win
 For the implied–realised spread, decide what practitioners are measuring before practitioners compute it:
 
 - *Ex post*, for measuring the premium: compare today's 30-day implied volatility with the realised volatility of the following 30 calendar days. This requires waiting. It cannot be used as a signal without look-ahead.
-- *Ex ante*, as a signal: compare today's implied volatility with trailing realised volatility. [Goyal and Saretto (2009)](https://doi.org/10.1016/j.jfineco.2009.01.001){target="_blank"} use this to predict delta-hedged option returns in the cross-section of stocks.
+- *Ex ante*, as a signal: compare today's implied volatility with trailing realised volatility. This spread predicts delta-hedged option returns in the cross-section of stocks ([Goyal & Saretto, 2009](https://doi.org/10.1016/j.jfineco.2009.01.001){target="_blank"}).
 
 In both cases, match the horizon (30 calendar days is about 21 trading days) and work in variance, converting at the end. Remember §4.5: for a single option, the theoretically right comparison is dollar-gamma-weighted realised variance, not a plain estimator.
 
@@ -1815,7 +1750,7 @@ How it misleads. The forward-alignment error above distorts comparisons of impli
 
 ## 12.6 Cones, ranks and percentiles
 
-What it shows. A volatility cone ([Burghardt and Lane, 1990](https://jpm.iijournals.com/content/16/2/72){target="_blank"}) plots percentiles of realised volatility by measurement horizon. It overlays the current implied term structure.
+What it shows. A volatility cone plots percentiles of realised volatility by measurement horizon. It overlays the current implied term structure.
 
 ```{=latex}
 \begin{center}
@@ -1895,8 +1830,8 @@ skew. Independent price verification exists for this reason. **[Practice]**
 
 Choosing the hedge ratio. Delta depends on the behaviour practitioners assume for the surface
 when the price moves (§8.5). Desks either assume a sticky rule or estimate the
-minimum-variance delta empirically ([Hull and White, 2017](https://ssrn.com/abstract=2658343){target="_blank"}). *Fails when* the assumed rule and the
-market's actual regime diverge. [Derman (1999)](https://emanuelderman.com/regimes-of-volatility-risk-april-1999/){target="_blank"} showed that this happens as markets move
+minimum-variance delta empirically. *Fails when* the assumed rule and the
+market's actual regime diverge. This happens as markets move
 between calm and stressed states.
 
 Which volatility to hedge at. Hedging with deltas from the implied surface makes daily
@@ -1933,17 +1868,15 @@ unintentionally. A risk reversal has vega if the smile shifts. A "pure skew" tra
 deliberate hedge of the level.
 
 Dispersion. Selling index volatility and buying constituent volatility is a short
-position in implied correlation (§11.7). Its returns compensate for correlation risk
-([Driessen, Maenhout and Vilkov, 2009](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=673425){target="_blank"}). *Fails when* correlations go to one in a
+position in implied correlation (§11.7). Its returns compensate for correlation risk. *Fails when* correlations go to one in a
 crisis. The returns compensate for exactly this risk.
 
 Events. Compare the implied event move (§5.5) with the distribution of the
 underlying's historical moves on comparable events. *Fails when* the historical sample is
-short, the company has changed, or the "premium" is compensation for a fatter tail ([Dubinsky, Johannes, Kaeck and Seeger, 2019](https://research.vu.nl/ws/portalfiles/portal/108247883/Option_Pricing_of_Earnings_Announcement_Risks.pdf){target="_blank"}).
+short, the company has changed, or the "premium" is compensation for a fatter tail.
 
 Cross-sectional volatility. Rank stocks by the spread between trailing realised and
-implied volatility. Trade delta-hedged options according to the rank ([Goyal and Saretto,
-2009](https://doi.org/10.1016/j.jfineco.2009.01.001){target="_blank"}). *Fails when* the wide transaction costs of single-stock options absorb the
+implied volatility. Trade delta-hedged options according to the rank. *Fails when* the wide transaction costs of single-stock options absorb the
 spread. This is the standard critique of this family of results.
 
 ## 13.3 Directional options traders
@@ -1982,7 +1915,7 @@ both to mark and to validate the marks.
 ## 13.5 Allocators and macro investors
 
 A risk gauge. The VIX is the market's most-watched measure of equity risk appetite.
-[Whaley, 2000](https://jpm.pm-research.com/content/26/3/12){target="_blank"} called it the "investor fear gauge". Cross-asset analogues exist for
+It has been called the "investor fear gauge" ([Whaley, 2000](https://jpm.pm-research.com/content/26/3/12){target="_blank"}). Cross-asset analogues exist for
 rates, currencies and commodities. *Fails when* readers treat it as a forecast of
 direction. A high VIX says options are expensive and recent moves have been large. It does
 not say the market will fall.
@@ -1995,12 +1928,12 @@ use such a variable without misleading independently.
 Volatility targeting. Scaling exposure by inverse volatility can use implied
 volatility rather than realised volatility as the scaler. This trades the premium's bias
 for faster reaction. **[Practice]** The evidence on volatility-managed portfolios uses realised
-measures ([Moreira and Muir, 2017](https://doi.org/10.3386/w22208){target="_blank"}). An implied-volatility variant needs its own testing.
+measures ([Moreira & Muir, 2017](https://doi.org/10.3386/w22208){target="_blank"}). An implied-volatility variant needs its own testing.
 It cannot inherit those results.
 
-Expected returns. The SVIX bound of [Martin (2017)](https://eprints.lse.ac.uk/67036/){target="_blank"} converts option prices into a
+Expected returns. The SVIX bound converts option prices into a
 lower bound on the equity premium. The bound rose above 20% in late 2008 and averages
-around 5%. It is the most direct use of implied volatility in asset allocation.
+around 5% ([Martin, 2017](https://eprints.lse.ac.uk/67036/){target="_blank"}). It is the most direct use of implied volatility in asset allocation.
 
 Hedging cost. The cost of tail protection depends on skew and the premium. Both are
 cheapest when demand for protection is low. The structural problem with tail hedging is
@@ -2338,233 +2271,149 @@ fitted sticky rule to hold through the next regime change. The interaction betwe
 \newpage
 ```
 
-# 16. References {#16-references}
+# 16. Literature {#literature}
 
-This list groups the entries by kind. Where a free copy exists, the link points to it.
-The list marks entries with only a paywalled copy. It flags practitioner sources from
-parties with a commercial interest in the conclusion.
+This section records where the ideas come from and where researchers disagree. The body does not depend on it.
 
-## 16.1 Option pricing and the Black–Scholes conversion model
+§1. [Black & Scholes (1973)](https://www.journals.uchicago.edu/doi/10.1086/260062){target="_blank"} and [Merton (1973)](https://www.maths.tcd.ie/~dmcgowan/Merton.pdf){target="_blank"} gave a price that depends on one unobservable input, and listed equity options began trading in Chicago that year. [Latané & Rendleman (1976)](https://onlinelibrary.wiley.com/doi/10.1111/j.1540-6261.1976.tb01892.x){target="_blank"} computed the "implied standard deviation" from option prices within three years and asked whether it forecast volatility. [Heston (1993)](https://academic.oup.com/rfs/article-abstract/6/2/327/1574747){target="_blank"} produced smiles from stochastic volatility, and Cboe's first volatility index, on S&P 100 options, dates from the same year. [Dupire (1994)](https://www.risk.net/derivatives/equity-derivatives/1500211/pricing-with-a-smile){target="_blank"} and [Derman & Kani (1994)](https://emanuelderman.com/the-volatility-smile-and-its-implied-tree/){target="_blank"} showed how to recover local volatility from a surface. [Carr & Madan (1998)](https://www.researchgate.net/publication/2852582_Towards_a_Theory_of_Volatility_Trading){target="_blank"} and [Demeterfi et al. (1999)](https://emanuelderman.com/wp-content/uploads/1999/02/gs-volatility_swaps.pdf){target="_blank"} set out the replication of variance with a strip of options. Cboe redefined the VIX in 2003, and VIX futures listed in 2004. [Carr & Wu (2009)](https://engineering.nyu.edu/sites/default/files/2019-01/CarrReviewofFinStudiesMarch2009-a.pdf){target="_blank"} and [Bollerslev, Tauchen & Zhou (2009)](https://public.econ.duke.edu/~boller/Published_Papers/rfs_09.pdf){target="_blank"} made the gap between implied and realised variance a research subject. S&P 500 options have expired every trading day since 2022. [Rebonato (1999)](https://www.wiley.com/en-us/Volatility+and+Correlation%3A+The+Perfect+Hedger+and+the+Fox%2C+2nd+Edition-p-9780470091395){target="_blank"} is the source of the description of implied volatility quoted in §1.2.
 
-- Black, F. & Scholes, M. (1973). ["The Pricing of Options and Corporate Liabilities."](https://www.journals.uchicago.edu/doi/10.1086/260062)
-  *Journal of Political Economy* 81(3), 637–654. [[paywalled]] — The formula that implied volatility inverts (§1.1, §2.2).
-- Merton, R. C. (1973). ["Theory of Rational Option Pricing."](https://www.maths.tcd.ie/~dmcgowan/Merton.pdf)
-  *Bell Journal of Economics and Management Science* 4(1), 141–183. — The rigorous companion, including the no-arbitrage bounds that make the inversion well posed (§2.3).
-- Black, F. (1976a). ["The Pricing of Commodity Contracts."](https://ideas.repec.org/a/eee/jfinec/v3y1976i1-2p167-179.html)
-  *Journal of Financial Economics* 3(1–2), 167–179. — The forward-based form of the formula used throughout §2.2. Link is a catalogue record.
-- Black, F. (1976b). "Studies of Stock Price Volatility Changes." *Proceedings of the 1976 Meetings of the American Statistical Association, Business and Economic Statistics Section*, 177–181. — The origin of the leverage explanation for skew (§7.6). No free copy online.
-- Merton, R. C. (1976). ["Option Pricing When Underlying Stock Returns Are Discontinuous."](https://www.sciencedirect.com/science/article/abs/pii/0304405X76900222)
-  *Journal of Financial Economics* 3(1–2), 125–144. [[paywalled]] — Jumps, and the steep short-dated smiles they produce (§8.4).
-- Hull, J. & White, A. (1987). ["The Pricing of Options on Assets with Stochastic Volatilities."](https://onlinelibrary.wiley.com/doi/full/10.1111/j.1540-6261.1987.tb02568.x)
-  *Journal of Finance* 42(2), 281–300. [[paywalled]] — Random volatility, and the mixture argument behind smile curvature (§4.3, §8.4).
-- Heston, S. L. (1993). ["A Closed-Form Solution for Options with Stochastic Volatility with Applications to Bond and Currency Options."](https://academic.oup.com/rfs/article-abstract/6/2/327/1574747)
-  *Review of Financial Studies* 6(2), 327–343. [[paywalled]] — The standard stochastic-volatility model (§8.4).
-- Carr, P. & Madan, D. (2001). ["Optimal Positioning in Derivative Securities."](https://engineering.nyu.edu/sites/default/files/2019-01/CarrQuantFinance2001-a.pdf)
-  *Quantitative Finance* 1(1), 19–37. — The spanning formula. Any payoff is a bond, a forward and a strip of options (§5.1).
+§2 and §3. [Black (1976a)](https://ideas.repec.org/a/eee/jfinec/v3y1976i1-2p167-179.html){target="_blank"} gives the forward-based form of the formula. [Brenner & Subrahmanyam (1988)](https://www.tandfonline.com/doi/abs/10.2469/faj.v44.n5.80){target="_blank"} give the at-the-money approximation. [Hagan, Kumar, Lesniewski & Woodward (2002)](https://www.researchgate.net/publication/235622441_Managing_Smile_Risk){target="_blank"} give the conversion between normal and lognormal volatility in §2.5. [Driessen, Maenhout & Vilkov (2009)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=673425){target="_blank"} compare the premia in index and single-stock options.
 
-## 16.2 Computing implied volatility
+§4. [Carr & Madan (1998)](https://www.researchgate.net/publication/2852582_Towards_a_Theory_of_Volatility_Trading){target="_blank"} treat the delta-hedged option as a gamma-weighted position in variance. [Gatheral (2006)](https://onlinelibrary.wiley.com/doi/book/10.1002/9781119202073){target="_blank"} gives the local-volatility averaging results, and [Lee (2005)](https://math.uchicago.edu/~rogerlee/impvol.pdf){target="_blank"} surveys the probabilistic interpretations of implied volatility. [Hull & White (1987)](https://onlinelibrary.wiley.com/doi/full/10.1111/j.1540-6261.1987.tb02568.x){target="_blank"} give the mixture argument behind smile curvature.
 
-- Latané, H. A. & Rendleman, R. J. (1976). ["Standard Deviations of Stock Price Ratios Implied in Option Prices."](https://onlinelibrary.wiley.com/doi/10.1111/j.1540-6261.1976.tb01892.x)
-  *Journal of Finance* 31, 369–381. [[paywalled]] — The first implied standard deviations, and the first test of them as forecasts (§1.5, §6.2).
-- Manaster, S. & Koehler, G. (1982). ["The Calculation of Implied Variances from the Black–Scholes Model: A Note."](https://onlinelibrary.wiley.com/doi/10.1111/j.1540-6261.1982.tb01105.x)
-  *Journal of Finance* 37(1), 227–230. [[paywalled]] — The starting value that makes Newton converge monotonically (§9.2).
-- Brenner, M. & Subrahmanyam, M. G. (1988). ["A Simple Formula to Compute the Implied Standard Deviation."](https://www.tandfonline.com/doi/abs/10.2469/faj.v44.n5.80)
-  *Financial Analysts Journal* 44(5), 80–83. [[paywalled]] — The at-the-money approximation $C \approx 0.4\,F\sigma\sqrt{\tau}$ (§2.4).
-- Corrado, C. J. & Miller, T. W. (1996). ["A Note on a Simple, Accurate Formula to Compute Implied Standard Deviations."](https://www.sciencedirect.com/science/article/abs/pii/0378426695000143)
-  *Journal of Banking and Finance* 20(3), 595–603. [[paywalled]] — A more accurate closed-form approximation near the money (§9.2).
-- Hentschel, L. (2003). ["Errors in Implied Volatility Estimation."](https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/abs/errors-in-implied-volatility-estimation/A7AB63150BBB5F2E8302FE96EE22D354)
-  *Journal of Financial and Quantitative Analysis* 38(4), 779–810. [[paywalled]] — How input errors propagate into implied volatility, and what to do about it (§9.3).
-- Jäckel, P. (2015). ["Let's Be Rational."](https://onlinelibrary.wiley.com/doi/abs/10.1002/wilm.10395)
-  *Wilmott* 2015(75), 40–53. [[paywalled]] — Machine-precision inversion in at most two iterations. It is the production standard (§9.2).
+§5. [Neuberger (1994)](https://jpm.iijournals.com/content/20/2/74){target="_blank"} introduced the log contract, and [Carr & Madan (2001)](https://engineering.nyu.edu/sites/default/files/2019-01/CarrQuantFinance2001-a.pdf){target="_blank"} state the spanning formula. [Demeterfi et al. (1999)](https://emanuelderman.com/wp-content/uploads/1999/02/gs-volatility_swaps.pdf){target="_blank"}, a Goldman Sachs research note, is the exposition that the VIX methodology cites. [Britten-Jones & Neuberger (2000)](https://onlinelibrary.wiley.com/doi/abs/10.1111/0022-1082.00228){target="_blank"} show that the strip measures expected integrated variance for any continuous process. [Whaley (1993)](https://www.whaley.info/research-articles/1990-1999){target="_blank"} proposed the original index, and [Carr & Wu (2006)](https://engineering.nyu.edu/sites/default/files/2021-03/carrwutaleoftwoindices.pdf){target="_blank"} compare it with its replacement. [Gatheral (2006)](https://onlinelibrary.wiley.com/doi/book/10.1002/9781119202073){target="_blank"} gives the normal-weighted smile identity. [Carr & Lee (2009)](https://engineering.nyu.edu/sites/default/files/2021-03/annurev.financial.050808.114304.pdf){target="_blank"} survey variance swaps, volatility swaps, the convexity gap and jumps, and [Carr & Wu (2009)](https://engineering.nyu.edu/sites/default/files/2019-01/CarrReviewofFinStudiesMarch2009-a.pdf){target="_blank"} also discuss the effect of jumps. [Andersen, Bondarenko & Gonzalez-Perez (2015)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1787528){target="_blank"} find that the changing strike range adds noise to the index and propose corridor measures. [Dubinsky et al. (2019)](https://research.vu.nl/ws/portalfiles/portal/108247883/Option_Pricing_of_Earnings_Announcement_Risks.pdf){target="_blank"} separate earnings-event variance from diffusive variance. [Todorov & Vilkov (2024)](https://www.bis.org/publ/bisbull95.htm){target="_blank"} analyse the August 2024 spike. [Griffin & Shams (2018)](https://doi.org/10.2139/ssrn.2972979){target="_blank"} report settlement-auction behaviour consistent with manipulation, which the exchange contests. Cboe's methodology document is the authority on construction, but Cboe lists the products written on the index and so has an interest in it.
 
-## 16.3 Variance swaps, the VIX and model-free implied variance
+§6. The forecasting dispute runs from [Canina & Figlewski (1993)](https://academic.oup.com/rfs/article-abstract/6/3/659/1582244){target="_blank"}, who found almost no forecasting power, to [Christensen & Prabhala (1998)](https://www.researchgate.net/publication/222305915_The_relation_between_implied_and_realized_volatility){target="_blank"}, who reversed the result with a longer sample and better statistics. [Jorion (1995)](https://ssrn.com/abstract=6117){target="_blank"} studies currency options, [Jiang & Tian (2005)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=900697){target="_blank"} the model-free measure, and [Poon & Granger (2003)](https://www.aeaweb.org/articles?id=10.1257%2F002205103765762743){target="_blank"} review the forecasting studies. [Patton (2011)](https://public.econ.duke.edu/~ap172/Patton_vol_proxies_JoE_2011.pdf){target="_blank"} identifies the loss functions that remain valid with a noisy target. [Coval & Shumway (2001)](https://deepblue.lib.umich.edu/handle/2027.42/74142){target="_blank"}, [Bakshi & Kapadia (2003)](https://people.umass.edu/~nkapadia/docs/Bakshi_and_Kapadia_2003_RFS.pdf){target="_blank"} and [Carr & Wu (2009)](https://engineering.nyu.edu/sites/default/files/2019-01/CarrReviewofFinStudiesMarch2009-a.pdf){target="_blank"} measure the premium. Carr & Wu define it as realised minus implied. [Dew-Becker et al. (2017)](https://stefanogiglio.org/papers/dew-becker-giglio-le-rodriguez-jfe-2017.pdf){target="_blank"} study its maturity structure, and [Bekaert & Hoerova (2014)](https://www.nber.org/papers/w18995){target="_blank"} split the squared VIX into variance and premium. [Horstmeyer, Handley & Manuel (2024)](https://rpc.cfainstitute.org/blogs/enterprising-investor/2024/how-well-does-the-market-predict-volatility){target="_blank"}, the source of the long-run VIX comparison, is a practitioner blog post whose methodology is not fully described. [Bollen & Whaley (2004)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=319261){target="_blank"} and [Gârleanu, Pedersen & Poteshman (2009)](https://nbgarleanu.github.io/DBOP.pdf){target="_blank"} develop the demand-pressure explanation. [Ross (2015)](https://www.nber.org/papers/w17323){target="_blank"} stated the recovery theorem, and [Borovička, Hansen & Scheinkman (2016)](https://arxiv.org/abs/1412.0042){target="_blank"} dispute what it recovers.
 
-- Neuberger, A. (1994). ["The Log Contract."](https://jpm.iijournals.com/content/20/2/74)
-  *Journal of Portfolio Management* 20(2), 74–80. [[paywalled]] — The contract whose dollar gamma is constant (§5.1).
-- Carr, P. & Madan, D. (1998). ["Towards a Theory of Volatility Trading."](https://www.researchgate.net/publication/2852582_Towards_a_Theory_of_Volatility_Trading)
-  In R. Jarrow (ed.), *Volatility: New Estimation Techniques for Pricing Derivatives*, Risk Books. — The delta-hedged option as a gamma-weighted bet on variance (§4.3, §5.1).
-- Demeterfi, K., Derman, E., Kamal, M. & Zou, J. (1999). ["More Than You Ever Wanted to Know About Volatility Swaps."](https://emanuelderman.com/wp-content/uploads/1999/02/gs-volatility_swaps.pdf)
-  Goldman Sachs Quantitative Strategies Research Notes; also published as "A Guide to Volatility and Variance Swaps," *Journal of Derivatives* 6(4), 9–32. — An exposition of the replicating strip, and the paper the VIX methodology cites (§5.1).
-- Britten-Jones, M. & Neuberger, A. (2000). ["Option Prices, Implied Price Processes, and Stochastic Volatility."](https://onlinelibrary.wiley.com/doi/abs/10.1111/0022-1082.00228)
-  *Journal of Finance* 55(2), 839–866. [[paywalled]] — Model-free implied variance. The strip works for any continuous process (§5.1).
-- Whaley, R. E. (1993). ["Derivatives on Market Volatility: Hedging Tools Long Overdue."](https://www.whaley.info/research-articles/1990-1999)
-  *Journal of Derivatives* 1(1), 71–84. — The original volatility index (§1.5, §5.2). Link is the author's article list.
-- Whaley, R. E. (2000). ["The Investor Fear Gauge."](https://jpm.pm-research.com/content/26/3/12)
-  *Journal of Portfolio Management* 26(3), 12–17. [[paywalled]] — The interpretation of the index that became standard (§13.5).
-- Carr, P. & Wu, L. (2006). ["A Tale of Two Indices."](https://engineering.nyu.edu/sites/default/files/2021-03/carrwutaleoftwoindices.pdf)
-  *Journal of Derivatives* 13(3), 13–29. — Why the old index approximates a volatility-swap rate and the new one a variance-swap rate (§5.2, §5.3).
-- Jiang, G. J. & Tian, Y. S. (2005). ["The Model-Free Implied Volatility and Its Information Content."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=900697)
-  *Review of Financial Studies* 18(4), 1305–1342. — Model-free implied variance subsumes Black–Scholes implied volatility and past realised volatility (§6.2).
-- Carr, P. & Lee, R. (2009). ["Volatility Derivatives."](https://engineering.nyu.edu/sites/default/files/2021-03/annurev.financial.050808.114304.pdf)
-  *Annual Review of Financial Economics* 1, 319–339. — The survey covers variance swaps, volatility swaps, the convexity gap, and what fails when jumps occur (§5.3, §5.6).
-- Cboe. ["Volatility Index Methodology: Cboe Volatility Index."](https://cdn.cboe.com/api/global/us_indices/governance/Volatility_Index_Methodology_Cboe_Volatility_Index.pdf)
-  Cboe Global Markets. — The authoritative construction rules quoted in §5.2. Interested party: Cboe lists the products written on the index.
-- Andersen, T. G., Bondarenko, O. & Gonzalez-Perez, M. T. (2015). ["Exploring Return Dynamics via Corridor Implied Volatility."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1787528)
-  *Review of Financial Studies* 28(10), 2902–2945. — Strike-range variation adds noise to index-style measures. Corridor measures fix this (§5.6, §8.6, §11.4).
-- Griffin, J. M. & Shams, A. (2018). ["Manipulation in the VIX?"](https://doi.org/10.2139/ssrn.2972979)
-  *Review of Financial Studies* 31(4), 1377–1417. — Settlement-auction behaviour consistent with manipulation. The exchange contests this finding (§5.6).
-- Todorov, K. & Vilkov, G. (2024). ["Anatomy of the VIX Spike in August 2024."](https://www.bis.org/publ/bisbull95.htm)
-  *BIS Bulletin* 95, Bank for International Settlements. — Quotes, not trades, caused an index spike (§5.6).
+§7. [Breeden & Litzenberger (1978)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2642349){target="_blank"} derived the density from option prices, and [Rubinstein (1994)](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1994.tb00079.x){target="_blank"} documents the index skew after 1987. The competing explanations of the skew come from separate work. [Black (1976b)](https://ideas.repec.org/a/eee/jfinec/v3y1976i1-2p167-179.html){target="_blank"} proposed leverage and [Christie (1982)](https://www.sciencedirect.com/science/article/abs/pii/0304405X82900186){target="_blank"} measured it. [Campbell & Hentschel (1992)](https://www.nber.org/papers/w3742){target="_blank"} argue for volatility feedback, and [Bates (2000)](https://www.nber.org/papers/w5894){target="_blank"} fits jump-risk models. [Bakshi, Kapadia & Madan (2003)](https://people.umass.edu/~nkapadia/docs/Bakshi_Kapadia_Madan_2003_RFS.pdf){target="_blank"} price risk-neutral moments and compare index with single-stock skew, and [Corrado & Su (1996)](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1475-6803.1996.tb00592.x){target="_blank"} read the smile through skewness and kurtosis. [Brunnermeier, Nagel & Pedersen (2008)](https://www.nber.org/papers/w14473){target="_blank"} link currency risk reversals to crash risk. [Lee (2004)](http://math.uchicago.edu/~rogerlee/moment.pdf){target="_blank"} proved the moment formula. How much of the skew is physical crash risk and how much is an intermediary premium remains disputed.
 
-## 16.4 Forecasting, and the variance risk premium
+§8. [Dupire (1994)](https://www.risk.net/derivatives/equity-derivatives/1500211/pricing-with-a-smile){target="_blank"} and [Derman & Kani (1994)](https://emanuelderman.com/the-volatility-smile-and-its-implied-tree/){target="_blank"} established local volatility, and [Berestycki, Busca & Florent (2002)](https://citeseerx.ist.psu.edu/document?repid=rep1&type=pdf&doi=ce39cfb956af87ad11419a0dfdc4487fc4d732b0){target="_blank"} the harmonic-mean limit. [Merton (1976)](https://www.sciencedirect.com/science/article/abs/pii/0304405X76900222){target="_blank"} introduced jumps, and [Carr & Wu (2003)](https://onlinelibrary.wiley.com/doi/abs/10.1046/j.1540-6261.2003.00616.x){target="_blank"} test for them in option prices. [Gatheral, Jaisson & Rosenbaum (2018)](https://arxiv.org/abs/1410.3394){target="_blank"} propose rough volatility, and [Guyon & El Amrani (2022)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4174538){target="_blank"} dispute the power law at the shortest maturities. [Derman (1999)](https://emanuelderman.com/regimes-of-volatility-risk-april-1999/){target="_blank"} described the sticky rules and the switching between them. [Bergomi (2016)](https://www.routledge.com/Stochastic-Volatility-Modeling/Bergomi/p/book/9781482244069){target="_blank"} uses the skew-stickiness ratio, and [Hull & White (2017)](https://ssrn.com/abstract=2658343){target="_blank"} estimate the minimum-variance delta. The complaint about local-volatility dynamics comes from [Hagan, Kumar, Lesniewski & Woodward (2002)](https://www.researchgate.net/publication/235622441_Managing_Smile_Risk){target="_blank"}. [Cont & da Fonseca (2002)](http://rama.cont.perso.math.cnrs.fr/pdf/ImpliedVolDynamics.pdf){target="_blank"} extract the surface factors, and [Stein (1989)](https://scholar.harvard.edu/stein/publications/overreactions-options-market){target="_blank"} argues for long-dated overreaction.
 
-- Canina, L. & Figlewski, S. (1993). ["The Informational Content of Implied Volatility."](https://academic.oup.com/rfs/article-abstract/6/3/659/1582244)
-  *Review of Financial Studies* 6(3), 659–681. [[paywalled]] — The strong negative result that started the debate (§6.2).
-- Jorion, P. (1995). ["Predicting Volatility in the Foreign Exchange Market."](https://ssrn.com/abstract=6117)
-  *Journal of Finance* 50(2), 507–528. — Implied volatility beats time-series models and is biased (§6.2).
-- Christensen, B. J. & Prabhala, N. R. (1998). ["The Relation Between Implied and Realized Volatility."](https://www.researchgate.net/publication/222305915_The_relation_between_implied_and_realized_volatility)
-  *Journal of Financial Economics* 50(2), 125–150. — The rebuttal. It uses a longer sample, non-overlapping data and instruments for measurement error (§6.2).
-- Coval, J. D. & Shumway, T. (2001). ["Expected Option Returns."](https://deepblue.lib.umich.edu/handle/2027.42/74142)
-  *Journal of Finance* 56(3), 983–1009. — Zero-beta index straddles lose about 3% a week (§6.3).
-- Bakshi, G. & Kapadia, N. (2003). ["Delta-Hedged Gains and the Negative Market Volatility Risk Premium."](https://people.umass.edu/~nkapadia/docs/Bakshi_and_Kapadia_2003_RFS.pdf)
-  *Review of Financial Studies* 16(2), 527–566. — Buyers of delta-hedged index options lose on average (§6.3).
-- Poon, S.-H. & Granger, C. W. J. (2003). ["Forecasting Volatility in Financial Markets: A Review."](https://www.aeaweb.org/articles?id=10.1257%2F002205103765762743)
-  *Journal of Economic Literature* 41(2), 478–539. [[paywalled]] — 93 studies compared. Option-implied forecasts rank ahead (§6.2).
-- Carr, P. & Wu, L. (2009). ["Variance Risk Premiums."](https://engineering.nyu.edu/sites/default/files/2019-01/CarrReviewofFinStudiesMarch2009-a.pdf)
-  *Review of Financial Studies* 22(3), 1311–1341. — The premium measured directly on variance swaps, index by index and stock by stock (§6.1, §6.3).
-- Bollerslev, T., Tauchen, G. & Zhou, H. (2009). ["Expected Stock Returns and Variance Risk Premia."](https://public.econ.duke.edu/~boller/Published_Papers/rfs_09.pdf)
-  *Review of Financial Studies* 22(11), 4463–4492. — The premium predicts aggregate returns, most strongly quarterly (§6.3, §13.6).
-- Driessen, J., Maenhout, P. J. & Vilkov, G. (2009). ["The Price of Correlation Risk: Evidence from Equity Options."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=673425)
-  *Journal of Finance* 64(3), 1377–1406. — Index options are expensive because correlation risk is priced. Single-stock options are not (§3.3, §6.3, §6.4, §11.7, §13.2).
-- Patton, A. J. (2011). ["Volatility Forecast Comparison Using Imperfect Volatility Proxies."](https://public.econ.duke.edu/~ap172/Patton_vol_proxies_JoE_2011.pdf)
-  *Journal of Econometrics* 160(1), 246–256. — Which loss functions rank volatility forecasts correctly when the target is measured with noise (§6.2).
-- Bekaert, G. & Hoerova, M. (2014). ["The VIX, the Variance Premium and Stock Market Volatility."](https://www.nber.org/papers/w18995)
-  *Journal of Econometrics* 183(2), 181–192. — Splitting the squared index into conditional variance and premium, and what each predicts (§6.3).
-- Dew-Becker, I., Giglio, S., Le, A. & Rodriguez, M. (2017). ["The Price of Variance Risk."](https://stefanogiglio.org/papers/dew-becker-giglio-le-rodriguez-jfe-2017.pdf)
-  *Journal of Financial Economics* 123(2), 225–250. — Only transitory realised variance is priced. Hedging variance news cost nothing on average (§6.3).
-- Martin, I. (2017). ["What is the Expected Return on the Market?"](https://eprints.lse.ac.uk/67036/)
-  *Quarterly Journal of Economics* 132(1), 367–433. — SVIX, and a lower bound on the equity premium from option prices (§11.4, §13.5).
-- Cheng, I.-H. (2019). ["The VIX Premium."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2495414)
-  *Review of Financial Studies* 32(1), 180–227. — The premium in VIX futures falls when measured risk rises (§13.2).
-- Horstmeyer, D., Handley, A. & Manuel, A. C. F. (2024). ["How Well Does the Market Predict Volatility?"](https://rpc.cfainstitute.org/blogs/enterprising-investor/2024/how-well-does-the-market-predict-volatility)
-  CFA Institute *Enterprising Investor*. — Source of the 19.6% versus 15.5% comparison since 1990 (§6.3). A practitioner blog whose methodology is not fully described. The sign is well established elsewhere. The exact figure is indicative.
+§9 to §12. [Manaster & Koehler (1982)](https://onlinelibrary.wiley.com/doi/10.1111/j.1540-6261.1982.tb01105.x){target="_blank"}, [Corrado & Miller (1996)](https://www.sciencedirect.com/science/article/abs/pii/0378426695000143){target="_blank"} and [Jäckel (2015)](https://onlinelibrary.wiley.com/doi/abs/10.1002/wilm.10395){target="_blank"} supply the inversion methods, and [Hentschel (2003)](https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/abs/errors-in-implied-volatility-estimation/A7AB63150BBB5F2E8302FE96EE22D354){target="_blank"} analyses the errors. [Dumas, Fleming & Whaley (1998)](https://www.nber.org/papers/w5500){target="_blank"} is the source of the ad hoc smoothing benchmark. Gatheral presented SVI at a 2004 conference, and [Gatheral & Jacquier (2014)](https://arxiv.org/abs/1204.0646){target="_blank"} added the no-arbitrage conditions. [Reiswich & Wystup (2010)](https://www.researchgate.net/publication/275905055_A_Guide_to_FX_Options_Quoting_Conventions){target="_blank"} set out the foreign-exchange quoting conventions. [Johnson (2017)](<https://www.travislakejohnson.com/pdfs/Johnson%20VIXTS%202017%20(JFQA).pdf>){target="_blank"} studies the term-structure slope, and [Martin (2017)](https://eprints.lse.ac.uk/67036/){target="_blank"} derives the SVIX bound. [Malz (2014)](https://www.newyorkfed.org/research/staff_reports/sr677.html){target="_blank"} and [Jackwerth & Rubinstein (1996)](https://www.ssrn.com/abstract=7849){target="_blank"} give density methods, and the Bank of England and the Federal Reserve Bank of Minneapolis publish densities or probabilities. The volatility cone is from [Burghardt & Lane (1990)](https://jpm.iijournals.com/content/16/2/72){target="_blank"}.
 
-## 16.5 Smiles, densities and the shape of the distribution
+§13 and Appendix A. [Goyal & Saretto (2009)](https://doi.org/10.1016/j.jfineco.2009.01.001){target="_blank"}, [Cremers & Weinbaum (2010)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=968237){target="_blank"}, [Xing, Zhang & Zhao (2010)](https://doi.org/10.1017/S0022109010000220){target="_blank"}, [An et al. (2014)](https://www.nber.org/papers/w19590){target="_blank"}, [Ang et al. (2006)](https://doi.org/10.1111/j.1540-6261.2006.00836.x){target="_blank"} and [Kelly, Pástor & Veronesi (2016)](https://www.nber.org/papers/w19812){target="_blank"} report the option-implied signals. Whether they remain profitable after costs and out of sample is open. [Cheng (2019)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2495414){target="_blank"} finds that the premium in VIX futures falls when measured risk rises. [Whaley (2000)](https://jpm.pm-research.com/content/26/3/12){target="_blank"} popularised the reading of the VIX as a fear gauge, and [Moreira & Muir (2017)](https://doi.org/10.3386/w22208){target="_blank"} study volatility-managed portfolios. The US Securities and Exchange [Commission (2005)](https://www.sec.gov/interps/account/sab107.pdf){target="_blank"} permits reliance on implied volatility in option expensing. The structural credit model of Appendix A.32 is Merton's, from 1974. For book-length treatments, Taleb (1997) covers hedging an option book, [Natenberg (2015)](https://www.mheducation.com/highered/mhp/product/option-volatility-pricing-advanced-trading-strategies-techniques-2nd-edition.html){target="_blank"} and [Sinclair (2013)](https://onlinelibrary.wiley.com/doi/book/10.1002/9781118662724){target="_blank"} trading, and [Hull (2021)](https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938){target="_blank"} contract mechanics and pricing.
 
-- Breeden, D. T. & Litzenberger, R. H. (1978). ["Prices of State-Contingent Claims Implicit in Option Prices."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2642349)
-  *Journal of Business* 51(4), 621–651. — The second strike-derivative of the call price is the density (§7.2).
-- Christie, A. A. (1982). ["The Stochastic Behavior of Common Stock Variances: Value, Leverage and Interest Rate Effects."](https://www.sciencedirect.com/science/article/abs/pii/0304405X82900186)
-  *Journal of Financial Economics* 10(4), 407–432. [[paywalled]] — The leverage effect measured (§7.6).
-- Campbell, J. Y. & Hentschel, L. (1992). ["No News is Good News: An Asymmetric Model of Changing Volatility in Stock Returns."](https://www.nber.org/papers/w3742)
-  *Journal of Financial Economics* 31(3), 281–318. — Volatility feedback as the other direction of causation (§7.6).
-- Rubinstein, M. (1994). ["Implied Binomial Trees."](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1994.tb00079.x)
-  *Journal of Finance* 49(3), 771–818. [[paywalled]] — Documents the post-1987 index skew and recovers distributions from prices (§1.5, §7.6).
-- Corrado, C. J. & Su, T. (1996). ["Skewness and Kurtosis in S&P 500 Index Returns Implied by Option Prices."](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1475-6803.1996.tb00592.x)
-  *Journal of Financial Research* 19, 175–192. [[paywalled]] — The Gram–Charlier reading of the smile (§7.3).
-- Jackwerth, J. C. & Rubinstein, M. (1996). ["Recovering Probability Distributions from Option Prices."](https://www.ssrn.com/abstract=7849)
-  *Journal of Finance* 51(5), 1611–1631. — Smoothness-maximising density estimation (§11.5).
-- Bates, D. S. (2000). ["Post-'87 Crash Fears in the S&P 500 Futures Option Market."](https://www.nber.org/papers/w5894)
-  *Journal of Econometrics* 94(1–2), 181–238. — Jump-risk models fitted to the post-crash skew (§7.6, §8.4).
-- Bakshi, G., Kapadia, N. & Madan, D. (2003). ["Stock Return Characteristics, Skew Laws, and the Differential Pricing of Individual Equity Options."](https://people.umass.edu/~nkapadia/docs/Bakshi_Kapadia_Madan_2003_RFS.pdf)
-  *Review of Financial Studies* 16(1), 101–143. — Risk-neutral moments from option strips, and why index skew exceeds single-stock skew (§7.3, §7.6).
-- Lee, R. W. (2004). ["The Moment Formula for Implied Volatility at Extreme Strikes."](http://math.uchicago.edu/~rogerlee/moment.pdf)
-  *Mathematical Finance* 14(3), 469–480. — The wings can grow at most linearly in total variance (§7.5).
-- Bollen, N. P. B. & Whaley, R. E. (2004). ["Does Net Buying Pressure Affect the Shape of Implied Volatility Functions?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=319261)
-  *Journal of Finance* 59(2), 711–753. — Demand moves the skew (§6.4, §7.6).
-- Brunnermeier, M. K., Nagel, S. & Pedersen, L. H. (2008). ["Carry Trades and Currency Crashes."](https://www.nber.org/papers/w14473)
-  *NBER Macroeconomics Annual* 23, 313–347. — Risk reversals as the price of currency crash risk (§7.6).
-- Gârleanu, N., Pedersen, L. H. & Poteshman, A. M. (2009). ["Demand-Based Option Pricing."](https://nbgarleanu.github.io/DBOP.pdf)
-  *Review of Financial Studies* 22(10), 4259–4299. — End-user demand and constrained intermediaries as a driver of the surface's shape (§6.4, §7.6).
-- Malz, A. M. (2014). ["A Simple and Reliable Way to Compute Option-Based Risk-Neutral Distributions."](https://www.newyorkfed.org/research/staff_reports/sr677.html)
-  Federal Reserve Bank of New York Staff Report 677. — A robust method for computing densities (§11.5).
-- Ross, S. (2015). ["The Recovery Theorem."](https://www.nber.org/papers/w17323)
-  *Journal of Finance* 70(2), 615–648. — Conditions under which real-world probabilities can be recovered from prices (§6.5).
-- Borovička, J., Hansen, L. P. & Scheinkman, J. A. (2016). ["Misspecified Recovery."](https://arxiv.org/abs/1412.0042)
-  *Journal of Finance* 71(6), 2493–2544. — Why those conditions determine the result. The recovered measure is generally not the physical one (§6.5).
+**Recommended reading**, in order:
 
-## 16.6 Local volatility, stochastic volatility and surface dynamics
+1. [Demeterfi et al. (1999)](https://emanuelderman.com/wp-content/uploads/1999/02/gs-volatility_swaps.pdf){target="_blank"}, for the replicating strip behind the VIX.
+2. [Lee (2005)](https://math.uchicago.edu/~rogerlee/impvol.pdf){target="_blank"}, for what implied volatility means.
+3. [Breeden & Litzenberger (1978)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2642349){target="_blank"}, for the step from option prices to a probability distribution.
+4. [Gatheral (2006)](https://onlinelibrary.wiley.com/doi/book/10.1002/9781119202073){target="_blank"}, for working with surfaces.
+5. [Canina & Figlewski (1993)](https://academic.oup.com/rfs/article-abstract/6/3/659/1582244){target="_blank"} and then [Christensen & Prabhala (1998)](https://www.researchgate.net/publication/222305915_The_relation_between_implied_and_realized_volatility){target="_blank"}, for an empirical dispute resolved by better statistics.
+6. [Carr & Wu (2009)](https://engineering.nyu.edu/sites/default/files/2019-01/CarrReviewofFinStudiesMarch2009-a.pdf){target="_blank"}, for the measurement of the variance risk premium.
+7. [Gatheral & Jacquier (2014)](https://arxiv.org/abs/1204.0646){target="_blank"}, for fitting a surface that admits no arbitrage.
+8. [Derman (1999)](https://emanuelderman.com/regimes-of-volatility-risk-april-1999/){target="_blank"}, for how the surface moves and what that does to the hedge.
 
-- Dupire, B. (1994). ["Pricing with a Smile."](https://www.risk.net/derivatives/equity-derivatives/1500211/pricing-with-a-smile)
-  *Risk* 7(1), 18–20. [[paywalled]] — The unique diffusion consistent with a surface (§8.1).
-- Derman, E. & Kani, I. (1994). ["The Volatility Smile and Its Implied Tree."](https://emanuelderman.com/the-volatility-smile-and-its-implied-tree/)
-  Goldman Sachs Quantitative Strategies Research Notes; published in *Risk* 7(2) as "Riding on a Smile". — The same idea, built as a tree (§8.1).
-- Derman, E. (1999). ["Regimes of Volatility."](https://emanuelderman.com/regimes-of-volatility-risk-april-1999/)
-  *Risk*, April. — Sticky strike, sticky moneyness and the implied tree, and the observation that markets switch between them (§8.5, §13.1).
-- Berestycki, H., Busca, J. & Florent, I. (2002). ["Asymptotics and Calibration of Local Volatility Models."](https://citeseerx.ist.psu.edu/document?repid=rep1&type=pdf&doi=ce39cfb956af87ad11419a0dfdc4487fc4d732b0)
-  *Quantitative Finance* 2(1), 61–69. — Implied volatility as the harmonic mean of local volatility in the short-maturity limit (§8.2).
-- Hagan, P. S., Kumar, D., Lesniewski, A. S. & Woodward, D. E. (2002). ["Managing Smile Risk."](https://www.researchgate.net/publication/235622441_Managing_Smile_Risk)
-  *Wilmott Magazine*, 84–108. — SABR, and the complaint about local volatility's smile dynamics that motivated it (§2.5, §8.5, §10.4).
-- Cont, R. & da Fonseca, J. (2002). ["Dynamics of Implied Volatility Surfaces."](http://rama.cont.perso.math.cnrs.fr/pdf/ImpliedVolDynamics.pdf)
-  *Quantitative Finance* 2(1), 45–60. — A few factors explain most daily surface variation (§8.6).
-- Carr, P. & Wu, L. (2003). ["What Type of Process Underlies Options? A Simple Robust Test."](https://onlinelibrary.wiley.com/doi/abs/10.1046/j.1540-6261.2003.00616.x)
-  *Journal of Finance* 58(6), 2581–2610. [[paywalled]] — Short-dated option prices distinguish diffusion from jumps. The S&P 500 has both (§8.4).
-- Lee, R. W. (2005). ["Implied Volatility: Statics, Dynamics, and Probabilistic Interpretation."](https://math.uchicago.edu/~rogerlee/impvol.pdf)
-  In *Recent Advances in Applied Probability*, Springer, 241–268. — The survey of what implied volatility means, including the weighted-average representations of §4.3.
-- Gatheral, J. & Jacquier, A. (2014). ["Arbitrage-Free SVI Volatility Surfaces."](https://arxiv.org/abs/1204.0646)
-  *Quantitative Finance* 14(1), 59–71. — SVI and SSVI with explicit no-arbitrage conditions, and the density in terms of $g(k)$ (§8.3, §10.4, §11.5).
-- Bergomi, L. (2016). ["Stochastic Volatility Modeling."](https://www.routledge.com/Stochastic-Volatility-Modeling/Bergomi/p/book/9781482244069)
-  Chapman & Hall/CRC. — Forward-variance modelling, and the skew-stickiness ratio (§8.5).
-- Hull, J. & White, A. (2017). ["Optimal Delta Hedging for Options."](https://ssrn.com/abstract=2658343)
-  *Journal of Banking and Finance* 82, 180–190. — The minimum-variance delta, estimated (§8.5, §13.1).
-- Gatheral, J., Jaisson, T. & Rosenbaum, M. (2018). ["Volatility is Rough."](https://arxiv.org/abs/1410.3394)
-  *Quantitative Finance* 18(6), 933–949. — Fractional volatility and the power-law skew (§8.4).
-- Guyon, J. & El Amrani, M. (2022). ["Does the Term-Structure of Equity At-the-Money Skew Really Follow a Power Law?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4174538)
-  Working paper; a version appeared in *Risk*. — The power law fails at the shortest maturities. A capped version fits better (§8.4).
-- Stein, J. C. (1989). ["Overreactions in the Options Market."](https://scholar.harvard.edu/stein/publications/overreactions-options-market)
-  *Journal of Finance* 44(4), 1011–1023. — Long-dated implied volatility overreacts to short-dated shocks (§8.6).
+---
 
-## 16.7 Surface construction and quoting conventions
+```{=latex}
+\newpage
+```
 
-- Dumas, B., Fleming, J. & Whaley, R. E. (1998). ["Implied Volatility Functions: Empirical Tests."](https://www.nber.org/papers/w5500)
-  *Journal of Finance* 53(6), 2059–2106. — Ad hoc smoothing of implied volatilities remains a good benchmark (§10.4).
-- Reiswich, D. & Wystup, U. (2010). ["A Guide to FX Options Quoting Conventions."](https://www.researchgate.net/publication/275905055_A_Guide_to_FX_Options_Quoting_Conventions)
-  *Journal of Derivatives* 18(2), 58–68. — Precise definitions of at-the-money, risk reversals and butterflies (§10.4, §11.1).
+# 17. References {#16-references}
 
-## 16.8 Implied volatility as a signal, and other uses
+Links point to a free copy where one exists, and [[paywalled]] marks entries without one.
 
-- Burghardt, G. & Lane, M. (1990). ["How to Tell If Options Are Cheap."](https://jpm.iijournals.com/content/16/2/72)
-  *Journal of Portfolio Management* 16(2), 72–78. [[paywalled]] — The volatility cone (§12.6).
-- Ang, A., Hodrick, R. J., Xing, Y. & Zhang, X. (2006). ["The Cross-Section of Volatility and Expected Returns."](https://doi.org/10.1111/j.1540-6261.2006.00836.x)
-  *Journal of Finance* 61(1), 259–299. [[paywalled]] — Aggregate volatility risk is priced in the cross-section (§13.6).
-- Goyal, A. & Saretto, A. (2009). ["Cross-Section of Option Returns and Volatility."](https://doi.org/10.1016/j.jfineco.2009.01.001)
-  *Journal of Financial Economics* 94(2), 310–326. [[paywalled]] — The implied-minus-historical spread predicts delta-hedged option returns (§11.8, §13.2, §13.6).
-- Cremers, M. & Weinbaum, D. (2010). ["Deviations from Put-Call Parity and Stock Return Predictability."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=968237)
-  *Journal of Financial and Quantitative Analysis* 45(2), 335–367. — The call–put implied volatility spread predicts stock returns (§13.6).
-- Xing, Y., Zhang, X. & Zhao, R. (2010). ["What Does the Individual Option Volatility Smirk Tell Us About Future Equity Returns?"](https://doi.org/10.1017/S0022109010000220)
-  *Journal of Financial and Quantitative Analysis* 45(3), 641–662. [[paywalled]] — Steep smirks predict underperformance (§13.6).
-- An, B.-J., Ang, A., Bali, T. G. & Cakici, N. (2014). ["The Joint Cross Section of Stocks and Options."](https://www.nber.org/papers/w19590)
-  *Journal of Finance* 69(5), 2279–2337. — Changes in implied volatility predict stock returns (§13.6).
-- Kelly, B., Pástor, Ľ. & Veronesi, P. (2016). ["The Price of Political Uncertainty: Theory and Evidence from the Option Market."](https://www.nber.org/papers/w19812)
-  *Journal of Finance* 71(5), 2417–2480. — Options spanning political events are more expensive (§5.5, §13.6).
-- Johnson, T. L. (2017). ["Risk Premia and the VIX Term Structure."](https://www.travislakejohnson.com/pdfs/Johnson%20VIXTS%202017%20(JFQA).pdf)
-  *Journal of Financial and Quantitative Analysis* 52(6), 2461–2490. — The slope of the curve prices variance risk rather than forecasting the level (§11.3, §13.2).
-- Moreira, A. & Muir, T. (2017). ["Volatility-Managed Portfolios."](https://doi.org/10.3386/w22208)
-  *Journal of Finance* 72(4), 1611–1644. — Scaling exposure by volatility. This is the evidence base for volatility targeting (§13.5).
-- Dubinsky, A., Johannes, M., Kaeck, A. & Seeger, N. J. (2019). ["Option Pricing of Earnings Announcement Risks."](https://research.vu.nl/ws/portalfiles/portal/108247883/Option_Pricing_of_Earnings_Announcement_Risks.pdf)
-  *Review of Financial Studies* 32(2), 646–687. — Separating event variance from diffusive variance, and what the implied move is worth (§5.5, §13.2).
-- US Securities and Exchange Commission (2005). ["Staff Accounting Bulletin No. 107."](https://www.sec.gov/interps/account/sab107.pdf)
-  — Guidance permitting exclusive reliance on implied volatility when estimating expected volatility for option expensing (§13.7).
+## Books
+
+- Bergomi, L. (2016). ["Stochastic Volatility Modeling."](https://www.routledge.com/Stochastic-Volatility-Modeling/Bergomi/p/book/9781482244069) Chapman & Hall/CRC.
+- Gatheral, J. (2006). [📖](book-summaries/volatility_surface.html "Book abstract"){.book-summary} ["The Volatility Surface: A Practitioner's Guide."](https://onlinelibrary.wiley.com/doi/book/10.1002/9781119202073) Wiley.
+- Hull, J. C. (2021). ["Options, Futures, and Other Derivatives."](https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938) 11th ed., Pearson.
+- Natenberg, S. (2015). [📖](book-summaries/option_volatility_and_pricing.html "Book abstract"){.book-summary} ["Option Volatility and Pricing."](https://www.mheducation.com/highered/mhp/product/option-volatility-pricing-advanced-trading-strategies-techniques-2nd-edition.html) 2nd ed., McGraw-Hill.
+- Rebonato, R. (1999). ["Volatility and Correlation in the Pricing of Equity, FX and Interest-Rate Options."](https://www.wiley.com/en-us/Volatility+and+Correlation%3A+The+Perfect+Hedger+and+the+Fox%2C+2nd+Edition-p-9780470091395) Wiley; 2nd edition (2004) retitled *Volatility and Correlation: The Perfect Hedger and the Fox*.
+- Sinclair, E. (2013). [📖](book-summaries/volatility_trading.html "Book abstract"){.book-summary} ["Volatility Trading."](https://onlinelibrary.wiley.com/doi/book/10.1002/9781118662724) 2nd ed., Wiley.
+- Taleb, N. N. (1997). *Dynamic Hedging: Managing Vanilla and Exotic Options.* Wiley.
+
+## Papers
+
+- An, B.-J., Ang, A., Bali, T. G. & Cakici, N. (2014). ["The Joint Cross Section of Stocks and Options."](https://www.nber.org/papers/w19590) *Journal of Finance* 69(5), 2279–2337.
+- Andersen, T. G., Bondarenko, O. & Gonzalez-Perez, M. T. (2015). ["Exploring Return Dynamics via Corridor Implied Volatility."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1787528) *Review of Financial Studies* 28(10), 2902–2945.
+- Ang, A., Hodrick, R. J., Xing, Y. & Zhang, X. (2006). ["The Cross-Section of Volatility and Expected Returns."](https://doi.org/10.1111/j.1540-6261.2006.00836.x) *Journal of Finance* 61(1), 259–299. [[paywalled]]
+- Bakshi, G. & Kapadia, N. (2003). ["Delta-Hedged Gains and the Negative Market Volatility Risk Premium."](https://people.umass.edu/~nkapadia/docs/Bakshi_and_Kapadia_2003_RFS.pdf) *Review of Financial Studies* 16(2), 527–566.
+- Bakshi, G., Kapadia, N. & Madan, D. (2003). ["Stock Return Characteristics, Skew Laws, and the Differential Pricing of Individual Equity Options."](https://people.umass.edu/~nkapadia/docs/Bakshi_Kapadia_Madan_2003_RFS.pdf) *Review of Financial Studies* 16(1), 101–143.
+- Bates, D. S. (2000). ["Post-'87 Crash Fears in the S&P 500 Futures Option Market."](https://www.nber.org/papers/w5894) *Journal of Econometrics* 94(1–2), 181–238.
+- Bekaert, G. & Hoerova, M. (2014). ["The VIX, the Variance Premium and Stock Market Volatility."](https://www.nber.org/papers/w18995) *Journal of Econometrics* 183(2), 181–192.
+- Berestycki, H., Busca, J. & Florent, I. (2002). ["Asymptotics and Calibration of Local Volatility Models."](https://citeseerx.ist.psu.edu/document?repid=rep1&type=pdf&doi=ce39cfb956af87ad11419a0dfdc4487fc4d732b0) *Quantitative Finance* 2(1), 61–69.
+- Black, F. & Scholes, M. (1973). ["The Pricing of Options and Corporate Liabilities."](https://www.journals.uchicago.edu/doi/10.1086/260062) *Journal of Political Economy* 81(3), 637–654. [[paywalled]]
+- Black, F. (1976a). ["The Pricing of Commodity Contracts."](https://ideas.repec.org/a/eee/jfinec/v3y1976i1-2p167-179.html) *Journal of Financial Economics* 3(1–2), 167–179.
+- Black, F. (1976b). "Studies of Stock Price Volatility Changes." *Proceedings of the 1976 Meetings of the American Statistical Association, Business and Economic Statistics Section*, 177–181.
+- Bollen, N. P. B. & Whaley, R. E. (2004). ["Does Net Buying Pressure Affect the Shape of Implied Volatility Functions?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=319261) *Journal of Finance* 59(2), 711–753.
+- Bollerslev, T., Tauchen, G. & Zhou, H. (2009). ["Expected Stock Returns and Variance Risk Premia."](https://public.econ.duke.edu/~boller/Published_Papers/rfs_09.pdf) *Review of Financial Studies* 22(11), 4463–4492.
+- Borovička, J., Hansen, L. P. & Scheinkman, J. A. (2016). ["Misspecified Recovery."](https://arxiv.org/abs/1412.0042) *Journal of Finance* 71(6), 2493–2544.
+- Breeden, D. T. & Litzenberger, R. H. (1978). ["Prices of State-Contingent Claims Implicit in Option Prices."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2642349) *Journal of Business* 51(4), 621–651.
+- Brenner, M. & Subrahmanyam, M. G. (1988). ["A Simple Formula to Compute the Implied Standard Deviation."](https://www.tandfonline.com/doi/abs/10.2469/faj.v44.n5.80) *Financial Analysts Journal* 44(5), 80–83. [[paywalled]]
+- Britten-Jones, M. & Neuberger, A. (2000). ["Option Prices, Implied Price Processes, and Stochastic Volatility."](https://onlinelibrary.wiley.com/doi/abs/10.1111/0022-1082.00228) *Journal of Finance* 55(2), 839–866. [[paywalled]]
+- Brunnermeier, M. K., Nagel, S. & Pedersen, L. H. (2008). ["Carry Trades and Currency Crashes."](https://www.nber.org/papers/w14473) *NBER Macroeconomics Annual* 23, 313–347.
+- Burghardt, G. & Lane, M. (1990). ["How to Tell If Options Are Cheap."](https://jpm.iijournals.com/content/16/2/72) *Journal of Portfolio Management* 16(2), 72–78. [[paywalled]]
+- Campbell, J. Y. & Hentschel, L. (1992). ["No News is Good News: An Asymmetric Model of Changing Volatility in Stock Returns."](https://www.nber.org/papers/w3742) *Journal of Financial Economics* 31(3), 281–318.
+- Canina, L. & Figlewski, S. (1993). ["The Informational Content of Implied Volatility."](https://academic.oup.com/rfs/article-abstract/6/3/659/1582244) *Review of Financial Studies* 6(3), 659–681. [[paywalled]]
+- Carr, P. & Lee, R. (2009). ["Volatility Derivatives."](https://engineering.nyu.edu/sites/default/files/2021-03/annurev.financial.050808.114304.pdf) *Annual Review of Financial Economics* 1, 319–339.
+- Carr, P. & Madan, D. (1998). ["Towards a Theory of Volatility Trading."](https://www.researchgate.net/publication/2852582_Towards_a_Theory_of_Volatility_Trading) In R. Jarrow (ed.), *Volatility: New Estimation Techniques for Pricing Derivatives*, Risk Books.
+- Carr, P. & Madan, D. (2001). ["Optimal Positioning in Derivative Securities."](https://engineering.nyu.edu/sites/default/files/2019-01/CarrQuantFinance2001-a.pdf) *Quantitative Finance* 1(1), 19–37.
+- Carr, P. & Wu, L. (2003). ["What Type of Process Underlies Options? A Simple Robust Test."](https://onlinelibrary.wiley.com/doi/abs/10.1046/j.1540-6261.2003.00616.x) *Journal of Finance* 58(6), 2581–2610. [[paywalled]]
+- Carr, P. & Wu, L. (2006). ["A Tale of Two Indices."](https://engineering.nyu.edu/sites/default/files/2021-03/carrwutaleoftwoindices.pdf) *Journal of Derivatives* 13(3), 13–29.
+- Carr, P. & Wu, L. (2009). ["Variance Risk Premiums."](https://engineering.nyu.edu/sites/default/files/2019-01/CarrReviewofFinStudiesMarch2009-a.pdf) *Review of Financial Studies* 22(3), 1311–1341.
+- Cheng, I.-H. (2019). ["The VIX Premium."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2495414) *Review of Financial Studies* 32(1), 180–227.
+- Christensen, B. J. & Prabhala, N. R. (1998). ["The Relation Between Implied and Realized Volatility."](https://www.researchgate.net/publication/222305915_The_relation_between_implied_and_realized_volatility) *Journal of Financial Economics* 50(2), 125–150.
+- Christie, A. A. (1982). ["The Stochastic Behavior of Common Stock Variances: Value, Leverage and Interest Rate Effects."](https://www.sciencedirect.com/science/article/abs/pii/0304405X82900186) *Journal of Financial Economics* 10(4), 407–432. [[paywalled]]
+- Cont, R. & da Fonseca, J. (2002). ["Dynamics of Implied Volatility Surfaces."](http://rama.cont.perso.math.cnrs.fr/pdf/ImpliedVolDynamics.pdf) *Quantitative Finance* 2(1), 45–60.
+- Corrado, C. J. & Miller, T. W. (1996). ["A Note on a Simple, Accurate Formula to Compute Implied Standard Deviations."](https://www.sciencedirect.com/science/article/abs/pii/0378426695000143) *Journal of Banking and Finance* 20(3), 595–603. [[paywalled]]
+- Corrado, C. J. & Su, T. (1996). ["Skewness and Kurtosis in S&P 500 Index Returns Implied by Option Prices."](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1475-6803.1996.tb00592.x) *Journal of Financial Research* 19, 175–192. [[paywalled]]
+- Coval, J. D. & Shumway, T. (2001). ["Expected Option Returns."](https://deepblue.lib.umich.edu/handle/2027.42/74142) *Journal of Finance* 56(3), 983–1009.
+- Cremers, M. & Weinbaum, D. (2010). ["Deviations from Put-Call Parity and Stock Return Predictability."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=968237) *Journal of Financial and Quantitative Analysis* 45(2), 335–367.
+- Demeterfi, K., Derman, E., Kamal, M. & Zou, J. (1999). ["More Than You Ever Wanted to Know About Volatility Swaps."](https://emanuelderman.com/wp-content/uploads/1999/02/gs-volatility_swaps.pdf) Goldman Sachs Quantitative Strategies Research Notes; also published as "A Guide to Volatility and Variance Swaps," *Journal of Derivatives* 6(4), 9–32.
+- Derman, E. & Kani, I. (1994). ["The Volatility Smile and Its Implied Tree."](https://emanuelderman.com/the-volatility-smile-and-its-implied-tree/) Goldman Sachs Quantitative Strategies Research Notes; published in *Risk* 7(2) as "Riding on a Smile".
+- Derman, E. (1999). ["Regimes of Volatility."](https://emanuelderman.com/regimes-of-volatility-risk-april-1999/) *Risk*, April.
+- Dew-Becker, I., Giglio, S., Le, A. & Rodriguez, M. (2017). ["The Price of Variance Risk."](https://stefanogiglio.org/papers/dew-becker-giglio-le-rodriguez-jfe-2017.pdf) *Journal of Financial Economics* 123(2), 225–250.
+- Driessen, J., Maenhout, P. J. & Vilkov, G. (2009). ["The Price of Correlation Risk: Evidence from Equity Options."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=673425) *Journal of Finance* 64(3), 1377–1406.
+- Dubinsky, A., Johannes, M., Kaeck, A. & Seeger, N. J. (2019). ["Option Pricing of Earnings Announcement Risks."](https://research.vu.nl/ws/portalfiles/portal/108247883/Option_Pricing_of_Earnings_Announcement_Risks.pdf) *Review of Financial Studies* 32(2), 646–687.
+- Dumas, B., Fleming, J. & Whaley, R. E. (1998). ["Implied Volatility Functions: Empirical Tests."](https://www.nber.org/papers/w5500) *Journal of Finance* 53(6), 2059–2106.
+- Dupire, B. (1994). ["Pricing with a Smile."](https://www.risk.net/derivatives/equity-derivatives/1500211/pricing-with-a-smile) *Risk* 7(1), 18–20. [[paywalled]]
+- Gârleanu, N., Pedersen, L. H. & Poteshman, A. M. (2009). ["Demand-Based Option Pricing."](https://nbgarleanu.github.io/DBOP.pdf) *Review of Financial Studies* 22(10), 4259–4299.
+- Gatheral, J. & Jacquier, A. (2014). ["Arbitrage-Free SVI Volatility Surfaces."](https://arxiv.org/abs/1204.0646) *Quantitative Finance* 14(1), 59–71.
+- Gatheral, J., Jaisson, T. & Rosenbaum, M. (2018). ["Volatility is Rough."](https://arxiv.org/abs/1410.3394) *Quantitative Finance* 18(6), 933–949.
+- Goyal, A. & Saretto, A. (2009). ["Cross-Section of Option Returns and Volatility."](https://doi.org/10.1016/j.jfineco.2009.01.001) *Journal of Financial Economics* 94(2), 310–326. [[paywalled]]
+- Griffin, J. M. & Shams, A. (2018). ["Manipulation in the VIX?"](https://doi.org/10.2139/ssrn.2972979) *Review of Financial Studies* 31(4), 1377–1417.
+- Guyon, J. & El Amrani, M. (2022). ["Does the Term-Structure of Equity At-the-Money Skew Really Follow a Power Law?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4174538) Working paper; a version appeared in *Risk*.
+- Hagan, P. S., Kumar, D., Lesniewski, A. S. & Woodward, D. E. (2002). ["Managing Smile Risk."](https://www.researchgate.net/publication/235622441_Managing_Smile_Risk) *Wilmott Magazine*, 84–108.
+- Hentschel, L. (2003). ["Errors in Implied Volatility Estimation."](https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/abs/errors-in-implied-volatility-estimation/A7AB63150BBB5F2E8302FE96EE22D354) *Journal of Financial and Quantitative Analysis* 38(4), 779–810. [[paywalled]]
+- Heston, S. L. (1993). ["A Closed-Form Solution for Options with Stochastic Volatility with Applications to Bond and Currency Options."](https://academic.oup.com/rfs/article-abstract/6/2/327/1574747) *Review of Financial Studies* 6(2), 327–343. [[paywalled]]
+- Horstmeyer, D., Handley, A. & Manuel, A. C. F. (2024). ["How Well Does the Market Predict Volatility?"](https://rpc.cfainstitute.org/blogs/enterprising-investor/2024/how-well-does-the-market-predict-volatility) CFA Institute *Enterprising Investor*.
+- Hull, J. & White, A. (1987). ["The Pricing of Options on Assets with Stochastic Volatilities."](https://onlinelibrary.wiley.com/doi/full/10.1111/j.1540-6261.1987.tb02568.x) *Journal of Finance* 42(2), 281–300. [[paywalled]]
+- Hull, J. & White, A. (2017). ["Optimal Delta Hedging for Options."](https://ssrn.com/abstract=2658343) *Journal of Banking and Finance* 82, 180–190.
+- Jäckel, P. (2015). ["Let's Be Rational."](https://onlinelibrary.wiley.com/doi/abs/10.1002/wilm.10395) *Wilmott* 2015(75), 40–53. [[paywalled]]
+- Jackwerth, J. C. & Rubinstein, M. (1996). ["Recovering Probability Distributions from Option Prices."](https://www.ssrn.com/abstract=7849) *Journal of Finance* 51(5), 1611–1631.
+- Jiang, G. J. & Tian, Y. S. (2005). ["The Model-Free Implied Volatility and Its Information Content."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=900697) *Review of Financial Studies* 18(4), 1305–1342.
+- Johnson, T. L. (2017). ["Risk Premia and the VIX Term Structure."](https://www.travislakejohnson.com/pdfs/Johnson%20VIXTS%202017%20(JFQA).pdf) *Journal of Financial and Quantitative Analysis* 52(6), 2461–2490.
+- Jorion, P. (1995). ["Predicting Volatility in the Foreign Exchange Market."](https://ssrn.com/abstract=6117) *Journal of Finance* 50(2), 507–528.
+- Kelly, B., Pástor, Ľ. & Veronesi, P. (2016). ["The Price of Political Uncertainty: Theory and Evidence from the Option Market."](https://www.nber.org/papers/w19812) *Journal of Finance* 71(5), 2417–2480.
+- Latané, H. A. & Rendleman, R. J. (1976). ["Standard Deviations of Stock Price Ratios Implied in Option Prices."](https://onlinelibrary.wiley.com/doi/10.1111/j.1540-6261.1976.tb01892.x) *Journal of Finance* 31, 369–381. [[paywalled]]
+- Lee, R. W. (2004). ["The Moment Formula for Implied Volatility at Extreme Strikes."](http://math.uchicago.edu/~rogerlee/moment.pdf) *Mathematical Finance* 14(3), 469–480.
+- Lee, R. W. (2005). ["Implied Volatility: Statics, Dynamics, and Probabilistic Interpretation."](https://math.uchicago.edu/~rogerlee/impvol.pdf) In *Recent Advances in Applied Probability*, Springer, 241–268.
+- Malz, A. M. (2014). ["A Simple and Reliable Way to Compute Option-Based Risk-Neutral Distributions."](https://www.newyorkfed.org/research/staff_reports/sr677.html) Federal Reserve Bank of New York Staff Report 677.
+- Manaster, S. & Koehler, G. (1982). ["The Calculation of Implied Variances from the Black–Scholes Model: A Note."](https://onlinelibrary.wiley.com/doi/10.1111/j.1540-6261.1982.tb01105.x) *Journal of Finance* 37(1), 227–230. [[paywalled]]
+- Martin, I. (2017). ["What is the Expected Return on the Market?"](https://eprints.lse.ac.uk/67036/) *Quarterly Journal of Economics* 132(1), 367–433.
+- Merton, R. C. (1973). ["Theory of Rational Option Pricing."](https://www.maths.tcd.ie/~dmcgowan/Merton.pdf) *Bell Journal of Economics and Management Science* 4(1), 141–183.
+- Merton, R. C. (1976). ["Option Pricing When Underlying Stock Returns Are Discontinuous."](https://www.sciencedirect.com/science/article/abs/pii/0304405X76900222) *Journal of Financial Economics* 3(1–2), 125–144. [[paywalled]]
+- Moreira, A. & Muir, T. (2017). ["Volatility-Managed Portfolios."](https://doi.org/10.3386/w22208) *Journal of Finance* 72(4), 1611–1644.
+- Neuberger, A. (1994). ["The Log Contract."](https://jpm.iijournals.com/content/20/2/74) *Journal of Portfolio Management* 20(2), 74–80. [[paywalled]]
+- Patton, A. J. (2011). ["Volatility Forecast Comparison Using Imperfect Volatility Proxies."](https://public.econ.duke.edu/~ap172/Patton_vol_proxies_JoE_2011.pdf) *Journal of Econometrics* 160(1), 246–256.
+- Poon, S.-H. & Granger, C. W. J. (2003). ["Forecasting Volatility in Financial Markets: A Review."](https://www.aeaweb.org/articles?id=10.1257%2F002205103765762743) *Journal of Economic Literature* 41(2), 478–539. [[paywalled]]
+- Reiswich, D. & Wystup, U. (2010). ["A Guide to FX Options Quoting Conventions."](https://www.researchgate.net/publication/275905055_A_Guide_to_FX_Options_Quoting_Conventions) *Journal of Derivatives* 18(2), 58–68.
+- Ross, S. (2015). ["The Recovery Theorem."](https://www.nber.org/papers/w17323) *Journal of Finance* 70(2), 615–648.
+- Rubinstein, M. (1994). ["Implied Binomial Trees."](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1994.tb00079.x) *Journal of Finance* 49(3), 771–818. [[paywalled]]
+- Stein, J. C. (1989). ["Overreactions in the Options Market."](https://scholar.harvard.edu/stein/publications/overreactions-options-market) *Journal of Finance* 44(4), 1011–1023.
+- Todorov, K. & Vilkov, G. (2024). ["Anatomy of the VIX Spike in August 2024."](https://www.bis.org/publ/bisbull95.htm) *BIS Bulletin* 95, Bank for International Settlements.
+- Whaley, R. E. (1993). ["Derivatives on Market Volatility: Hedging Tools Long Overdue."](https://www.whaley.info/research-articles/1990-1999) *Journal of Derivatives* 1(1), 71–84.
+- Whaley, R. E. (2000). ["The Investor Fear Gauge."](https://jpm.pm-research.com/content/26/3/12) *Journal of Portfolio Management* 26(3), 12–17. [[paywalled]]
+- Xing, Y., Zhang, X. & Zhao, R. (2010). ["What Does the Individual Option Volatility Smirk Tell Us About Future Equity Returns?"](https://doi.org/10.1017/S0022109010000220) *Journal of Financial and Quantitative Analysis* 45(3), 641–662. [[paywalled]]
+
+## Data and official sources
+
 - Bank of England. ["Option-Implied Probability Density Functions."](https://www.bankofengland.co.uk/statistics/option-implied-probability-density-functions)
-  — Weekly implied densities for the FTSE 100 and short sterling, discontinued in 2021. The documentation is a good short guide to the method (§11.5, §13.7).
+- Cboe. ["Volatility Index Methodology: Cboe Volatility Index."](https://cdn.cboe.com/api/global/us_indices/governance/Volatility_Index_Methodology_Cboe_Volatility_Index.pdf) Cboe Global Markets.
 - Federal Reserve Bank of Minneapolis. ["Market-Based Probabilities."](https://www.minneapolisfed.org/banking/current-and-historical-market--based-probabilities)
-  — Option-implied probabilities of large moves, published and maintained (§11.5, §13.7).
-
-## 16.9 Books and practitioner sources
-
-- Taleb, N. N. (1997). *Dynamic Hedging: Managing Vanilla and Exotic Options.* Wiley. — What hedging an option book involves, including the parts models omit.
-- Rebonato, R. (1999). ["Volatility and Correlation in the Pricing of Equity, FX and Interest-Rate Options."](https://www.wiley.com/en-us/Volatility+and+Correlation%3A+The+Perfect+Hedger+and+the+Fox%2C+2nd+Edition-p-9780470091395)
-  Wiley; 2nd edition (2004) retitled *Volatility and Correlation: The Perfect Hedger and the Fox*. — Source of the description of implied volatility quoted in §1.2, and a careful treatment of what the number does and does not mean.
-- Gatheral, J. (2006). [📖](book-summaries/volatility_surface.html "Book abstract"){.book-summary} ["The Volatility Surface: A Practitioner's Guide."](https://onlinelibrary.wiley.com/doi/book/10.1002/9781119202073)
-  Wiley. — The single best book on this subject. It covers local volatility, the variance-swap formula of §5.3, and the surface's dynamics.
-- Sinclair, E. (2013). [📖](book-summaries/volatility_trading.html "Book abstract"){.book-summary} ["Volatility Trading."](https://onlinelibrary.wiley.com/doi/book/10.1002/9781118662724)
-  2nd ed., Wiley. — The trading side: forecasting, position sizing, and evaluating volatility trades.
-- Natenberg, S. (2015). [📖](book-summaries/option_volatility_and_pricing.html "Book abstract"){.book-summary} ["Option Volatility and Pricing."](https://www.mheducation.com/highered/mhp/product/option-volatility-pricing-advanced-trading-strategies-techniques-2nd-edition.html)
-  2nd ed., McGraw-Hill. — The book that trading firms give new options traders.
-- Hull, J. C. (2021). ["Options, Futures, and Other Derivatives."](https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938)
-  11th ed., Pearson. — The standard textbook for contract mechanics and pricing.
-
-## 16.10 Eight recommended references
-
-In order:
-
-1. [Demeterfi, Derman, Kamal and Zou (1999)](https://emanuelderman.com/wp-content/uploads/1999/02/gs-volatility_swaps.pdf){target="_blank"} — the replicating strip, explained so clearly that the VIX methodology cites it.
-2. [Lee (2005)](https://math.uchicago.edu/~rogerlee/impvol.pdf){target="_blank"} — what implied volatility means, surveyed by someone who proved several of the results.
-3. [Breeden and Litzenberger (1978)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2642349){target="_blank"} — four pages that turn option prices into a probability distribution.
-4. [Gatheral (2006)](https://onlinelibrary.wiley.com/doi/book/10.1002/9781119202073){target="_blank"} — the book to own if practitioners work with surfaces.
-5. [Canina and Figlewski (1993)](https://academic.oup.com/rfs/article-abstract/6/3/659/1582244){target="_blank"}, then [Christensen and Prabhala (1998)](https://www.researchgate.net/publication/222305915_The_relation_between_implied_and_realized_volatility){target="_blank"} — a clear case of an empirical debate resolved by better statistics.
-6. [Carr and Wu (2009)](https://engineering.nyu.edu/sites/default/files/2019-01/CarrReviewofFinStudiesMarch2009-a.pdf){target="_blank"} — the variance risk premium, measured properly.
-7. [Gatheral and Jacquier (2014)](https://arxiv.org/abs/1204.0646){target="_blank"} — how to fit a surface that admits no arbitrage.
-8. [Derman (1999)](https://emanuelderman.com/regimes-of-volatility-risk-april-1999/){target="_blank"} — six pages on how the surface moves, which determines the hedge.
+- US Securities and Exchange Commission (2005). ["Staff Accounting Bulletin No. 107."](https://www.sec.gov/interps/account/sab107.pdf)
 
 ---
 
@@ -2792,8 +2641,8 @@ $1/K^2$ strip of §5.1.
 
 **The idea.** The $1/K^2$ strip of §5.1 prices the variance of the *log* return. A strip
 that weights every strike equally instead prices the risk-neutral variance of the *simple*
-return. Martin showed that this risk-neutral variance, divided by the gross risk-free rate,
-is a lower bound on the market's expected excess return. His result needs only a weak
+return. This risk-neutral variance, divided by the gross risk-free rate,
+is a lower bound on the market's expected excess return. The bound needs only a weak
 condition on how the market return co-moves with the stochastic discount factor (A.6).
 Option prices therefore give a real-time lower bound on the equity premium.
 
@@ -2871,8 +2720,8 @@ turn the smile into a skew.
 where $N$ is a Poisson process with intensity $\lambda$, $\ln J$ is normal, and
 $\bar{k} = \mathbb{E}[J - 1]$ keeps the discounted price a martingale. Under a pure
 diffusion, an out-of-the-money option's price vanishes faster than any power of $T$ as
-expiry approaches. With jumps, it vanishes only in proportion to $T$. The test of
-[Carr and Wu (2003)](https://onlinelibrary.wiley.com/doi/abs/10.1046/j.1540-6261.2003.00616.x){target="_blank"} exploits this distinction.
+expiry approaches. With jumps, it vanishes only in proportion to $T$. The test of jumps in §8.4
+exploits this distinction.
 
 **Why it appears here.** §5.6 (jumps break the variance-swap replication) and §8.4.
 
@@ -2911,8 +2760,8 @@ structure and one shape" structure.
 **Formally.** Raw SVI: $w(k) = a + b\big[\rho(k-m) + \sqrt{(k-m)^2 + s^2}\big]$, with
 asymptotic slopes $b(1-\rho)$ on the left and $b(1+\rho)$ on the right. SSVI:
 $w(k,\theta) = \tfrac{\theta}{2}\big[1 + \rho\phi(\theta)k + \sqrt{(\phi(\theta)k + \rho)^2 + 1 - \rho^2}\,\big]$.
-Gatheral and Jacquier give simple sufficient conditions on $\rho$ and $\phi$ under which
-an SSVI surface is free of static arbitrage. The surface in §10.3 satisfies them, and
+Simple sufficient conditions on $\rho$ and $\phi$ make
+an SSVI surface free of static arbitrage. The surface in §10.3 satisfies them, and
 the numerical checks of §10.6 confirm it.
 
 **Why it appears here.** §10.3, §10.4 and §10.6.
@@ -3084,8 +2933,8 @@ $(\sigma_{\text{idx}}/\bar\sigma)^2$ for large $N$. In the example, $(18/30)^2 =
 ## A.25 The recovery theorem, and why it is contested {#a25}
 
 **The idea.** Option prices reveal $\mathbb{Q}$, which is the real-world measure multiplied
-by a risk adjustment. From prices alone, only the product is visible. Ross showed that
-linear algebra (the Perron–Frobenius theorem) separates the two under two strong
+by a risk adjustment. From prices alone, only the product is visible. The recovery theorem uses
+linear algebra (the Perron–Frobenius theorem) to separate the two under two strong
 assumptions. The first assumption is that the state of the economy follows a finite Markov
 chain. The second is that the risk adjustment takes a specific transition-independent form.
 The critique is that the separation comes from these assumptions themselves. In general,
@@ -3206,8 +3055,7 @@ at the face value of its debt. Shareholders keep what remains after the firm pay
 creditors, and nothing if the assets fall short. In this model, the volatility of the firm's assets
 determines both its probability of default and its credit spread. Asset volatility cannot
 be observed. Analysts infer it from the volatility of the equity, and option-implied
-volatility is the forward-looking measure of that. Merton introduced this structural model
-in 1974.
+volatility is the forward-looking measure of that. This is the Merton structural model.
 
 **Why it appears here.** §13.7.
 

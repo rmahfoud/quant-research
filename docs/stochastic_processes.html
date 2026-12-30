@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.10.1" />
+  <meta name="generator" content="pandoc 3.13" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Robert Mahfoud" />
   <meta name="keywords" content="stochastic processes, probability
@@ -22,16 +22,16 @@ theory, measure theory, filtration, Brownian motion" />
 <meta property="og:url" content="https://rmahfoud.github.io/quant-research/stochastic_processes.html" />
 <meta property="og:locale" content="en_US" />
 <meta property="article:published_time" content="2026-08-06" />
-<meta property="article:modified_time" content="2026-10-20" />
+<meta property="article:modified_time" content="2026-12-30" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Stochastic Processes" />
 <meta name="twitter:description" content="The definition of a stochastic process, its distributions and filtrations, with an appendix on the measure-theoretic foundations." />
-<meta property="og:image" content="https://rmahfoud.github.io/quant-research/og/stochastic_processes.png?v=2fafc99a9a" />
+<meta property="og:image" content="https://rmahfoud.github.io/quant-research/og/stochastic_processes.png?v=05f0610f7d" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Stochastic Processes" />
-<meta name="twitter:image" content="https://rmahfoud.github.io/quant-research/og/stochastic_processes.png?v=2fafc99a9a" />
+<meta name="twitter:image" content="https://rmahfoud.github.io/quant-research/og/stochastic_processes.png?v=05f0610f7d" />
 <meta name="twitter:image:alt" content="Stochastic Processes" />
 <script type="application/ld+json">
 {
@@ -53,7 +53,7 @@ theory, measure theory, filtration, Brownian motion" />
     "name": "Robert Mahfoud"
   },
   "datePublished": "2026-08-06",
-  "dateModified": "2026-10-20",
+  "dateModified": "2026-12-30",
   "inLanguage": "en",
   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
   "isPartOf": {
@@ -63,7 +63,7 @@ theory, measure theory, filtration, Brownian motion" />
   },
   "image": {
     "@type": "ImageObject",
-    "url": "https://rmahfoud.github.io/quant-research/og/stochastic_processes.png?v=2fafc99a9a",
+    "url": "https://rmahfoud.github.io/quant-research/og/stochastic_processes.png?v=05f0610f7d",
     "width": 1200,
     "height": 630
   }
@@ -94,7 +94,10 @@ theory, measure theory, filtration, Brownian motion" />
 
 html {
 color: #1a1a1a;
+color: light-dark(#1a1a1a, #fdfdfd);
 background-color: #fdfdfd;
+background-color: light-dark(#fdfdfd, #1a1a1a);
+color-scheme: light dark;
 }
 body {
 margin: 0 auto;
@@ -119,11 +122,16 @@ font-size: 1.8em;
 }
 @media print {
 html {
-background-color: white;
+color-scheme: light only;
 }
-body {
+html, body, pre, code {
 background-color: transparent;
+}
+body, a, a:visited, blockquote {
 color: black;
+}
+pre, code {
+padding: 0;
 }
 p, h2, h3 {
 orphans: 3;
@@ -136,11 +144,8 @@ page-break-after: avoid;
 p {
 margin: 1em 0;
 }
-a {
-color: #1a1a1a;
-}
-a:visited {
-color: #1a1a1a;
+a, a:visited {
+color: inherit;
 }
 img {
 max-width: 100%;
@@ -169,8 +174,11 @@ margin-top: 0;
 blockquote {
 margin: 1em 0 1em 1.7em;
 padding-left: 1em;
-border-left: 2px solid #e6e6e6;
+border-left: 2px solid;
+border-color: #e6e6e6;
+border-color: light-dark(#e6e6e6, #4c4c4c);
 color: #606060;
+color: light-dark(#606060, #b6b6b6);
 }
 code {
 white-space: pre-wrap;
@@ -194,7 +202,7 @@ overflow: visible;
 }
 hr {
 border: none;
-border-top: 1px solid #1a1a1a;
+border-top: 1px solid currentColor;
 height: 1px;
 margin: 1em 0;
 }
@@ -211,11 +219,11 @@ margin-bottom: 0.75em;
 }
 tbody {
 margin-top: 0.5em;
-border-top: 1px solid #1a1a1a;
-border-bottom: 1px solid #1a1a1a;
+border-top: 1px solid currentColor;
+border-bottom: 1px solid currentColor;
 }
 th {
-border-top: 1px solid #1a1a1a;
+border-top: 1px solid currentColor;
 padding: 0.25em 0.5em 0.25em 0.5em;
 }
 td {
@@ -1086,8 +1094,8 @@ expectation</a></li>
 conditioning</a></li>
 <li><a href="#app-k" id="toc-app-k">K. Product spaces</a></li>
 <li><a href="#glossary" id="toc-glossary">Glossary</a></li>
-<li><a href="#further-reading" id="toc-further-reading">Further
-reading</a></li>
+<li><a href="#literature" id="toc-literature">Literature</a></li>
+<li><a href="#further-reading" id="toc-further-reading">References</a></li>
 </ul></li>
 </ul>
 </nav>
@@ -1141,7 +1149,9 @@ measure-theoretic terms from the beginning. It covers <span class="math inline">
 measures, probability spaces, random variables, integration,
 conditioning, and product spaces. A reader who knows measure theory can
 skip Part II. A reader who does not can read it first, or consult it
-whenever Part I uses an unfamiliar term.</p>
+whenever Part I uses an unfamiliar term. Part II ends with a glossary, a
+Literature section on the sources, and the list of references. The body
+does not depend on the Literature section, so a reader can skip it.</p>
 <p><strong>Objectives.</strong> The chapter develops the concepts needed
 to:</p>
 <ul>
@@ -1673,9 +1683,10 @@ can be integrated in <span class="math inline">\(t\)</span>. For a
 real-valued process, joint measurability makes every path measurable in
 time. If the process is non-negative, its time integral is an
 extended-valued random variable. For an integrable process, the integral
-is finite almost surely. [Practice] Continuous-time texts usually assume
-joint measurability rather than derive it. For a real-valued process on
-a time interval, right-continuous paths imply joint measurability. <a href="#app-k">Section K</a> defines the <span class="math inline">\(\sigma\)</span>-algebra on <span class="math inline">\(T \times \Omega\)</span>.</p>
+is finite almost surely. [Practice] Continuous-time theory usually
+assumes joint measurability instead of deriving it. For a real-valued
+process on a time interval, right-continuous paths imply joint
+measurability. <a href="#app-k">Section K</a> defines the <span class="math inline">\(\sigma\)</span>-algebra on <span class="math inline">\(T \times \Omega\)</span>.</p>
 <blockquote>
 <h3 id="key-takeaways-3">§5 Key takeaways</h3>
 <ol type="1">
@@ -2298,8 +2309,8 @@ Sections J and K cover independence, conditioning, and product spaces. A
 glossary follows.</p>
 <p>Each entry starts with the idea in words, gives the formal
 definition, and then points back to the place in Part I that relies on
-it. For proofs, <a href="#further-reading">Further reading</a> lists the
-standard texts in order of difficulty.</p>
+it. For proofs, <a href="#literature">Literature</a> describes the
+standard texts and the measure theory they assume.</p>
 <p>Part II uses <span class="math inline">\((U, \mathcal{U})\)</span>
 and <span class="math inline">\((V, \mathcal{V})\)</span> for generic
 measurable spaces, so that <span class="math inline">\(X\)</span> stays
@@ -2573,8 +2584,9 @@ a measure space <span class="math inline">\((\Omega, \mathcal{F},
 \mathcal{F}\)</span>, <span class="math inline">\(\mathbb{P}(\Omega) =
 1\)</span>, and <span class="math inline">\(\mathbb{P}\)</span> is
 countably additive over disjoint sequences. In modern form, these are
-the axioms of <a href="https://archive.org/details/kolmogorov_202112" target="_blank">Kolmogorov (1933)</a>. He stated finite additivity plus
-a continuity axiom, which together amount to countable additivity.</p>
+the Kolmogorov axioms. The original 1933 statement uses finite
+additivity plus a continuity axiom, which together amount to countable
+additivity (<a href="https://archive.org/details/kolmogorov_202112" target="_blank">Kolmogorov, 1933</a>).</p>
 <p>Probability uses the following names for the components of a
 normalized measure space:</p>
 <table>
@@ -2630,8 +2642,8 @@ A measure space is <strong>complete</strong> if every subset of a null
 set is measurable, with measure zero. The probability axioms allow
 incomplete spaces. Completing a space makes every subset of a null set
 measurable without changing the probabilities of existing events.
-[Practice] Authors conventionally complete probability spaces.
-Continuous-time texts usually also assume that <span class="math inline">\(\mathcal{F}_0\)</span> contains every null set and
+[Practice] Completing probability spaces is the usual convention.
+Continuous-time theory usually also assumes that <span class="math inline">\(\mathcal{F}_0\)</span> contains every null set and
 that the filtration is right-continuous, meaning <span class="math inline">\(\mathcal{F}_t = \bigcap_{u &gt; t}
 \mathcal{F}_u\)</span>. Together these two assumptions are called the
 <strong>usual conditions</strong>. Completeness of the filtration
@@ -3083,58 +3095,57 @@ to exist</td>
 </tbody>
 </table>
 <hr />
-<h2 id="further-reading">Further reading</h2>
-<p>All of the material in this chapter is standard. The texts below
-supply the proofs, ordered roughly by how much measure theory they
-assume.</p>
-<p><strong>The measure-theoretic foundation.</strong></p>
+<h2 id="literature">Literature</h2>
+<p>The body does not depend on this section. The material in this
+chapter is standard, and the texts below supply the proofs.</p>
+<p>§§1–9 and Sections A–K: for the measure theory, <a href="https://doi.org/10.1017/CBO9780511813658" target="_blank">Williams
+(1991)</a> gives an introduction to the prerequisites of Part II. Its
+first hundred pages or so cover <span class="math inline">\(\sigma\)</span>-algebras, measure, integration and
+conditional expectation, and the rest covers discrete-time martingales.
+<a href="https://www.wiley.com/en-us/Probability+and+Measure,+Anniversary+Edition-p-9781118122372" target="_blank">Billingsley (2012)</a> is a graduate reference with more
+detailed constructions and proofs. <a href="https://sites.math.duke.edu/~rtd/PTE/pte.html" target="_blank">Durrett (2019)</a> covers the same ground, then
+continues into Brownian motion and martingales, and its author posts the
+full text free.</p>
+<p>§§1–8: for processes, <a href="https://doi.org/10.1007/978-0-387-87859-1" target="_blank">Çınlar
+(2011)</a> introduces them alongside their measure-theoretic
+foundations, an approach similar to the one in this chapter. <a href="https://doi.org/10.1007/978-3-030-61871-1" target="_blank">Kallenberg (2021)</a> assumes familiarity with
+measure-theoretic probability. It states the Kolmogorov extension
+theorem, the Kolmogorov–Chentsov continuity criterion and the
+Doob–Dynkin lemma in their general forms. For stochastic differential
+equations and the Itô calculus, which build on the objects defined here,
+the introduction is <a href="https://doi.org/10.1007/978-3-642-14394-6" target="_blank">Øksendal (2003)</a>. Its treatment emphasizes
+applications more than measure-theoretic constructions.</p>
+<p>Section F: the historical source is <a href="https://archive.org/details/kolmogorov_202112" target="_blank">Kolmogorov (1933)</a>, the monograph that made
+probability a branch of measure theory and the source of the axioms.</p>
+<p><strong>Recommended reading</strong></p>
+<ol type="1">
+<li><a href="https://doi.org/10.1017/CBO9780511813658" target="_blank">Williams (1991)</a>, for the measure-theoretic
+foundation.</li>
+<li><a href="https://doi.org/10.1007/978-0-387-87859-1" target="_blank">Çınlar (2011)</a>, for stochastic processes.</li>
+<li><a href="https://sites.math.duke.edu/~rtd/PTE/pte.html" target="_blank">Durrett (2019)</a>, as the free alternative to
+both.</li>
+</ol>
+<hr />
+<h2 id="further-reading">References</h2>
 <ul>
-<li><strong>Williams, D. (1991).</strong> <a href="https://doi.org/10.1017/CBO9780511813658"><em>Probability with
-Martingales.</em></a> Cambridge University Press. — An introduction that
-develops the measure-theoretic prerequisites used in Part II. It covers
-<span class="math inline">\(\sigma\)</span>-algebras, measure,
-integration, and conditional expectation in about a hundred pages. The
-rest covers discrete-time martingales.</li>
 <li><strong>Billingsley, P. (2012).</strong> <a href="https://www.wiley.com/en-us/Probability+and+Measure,+Anniversary+Edition-p-9781118122372"><em>Probability
-and Measure</em>, Anniversary ed.</a> Wiley. [[paywalled]] — A graduate
-reference for measure theory. It provides detailed constructions and
-proofs beyond the introductory treatment in Williams.</li>
-<li><strong>Durrett, R. (2019).</strong> <a href="https://sites.math.duke.edu/~rtd/PTE/pte.html"><em>Probability:
-Theory and Examples</em>, 5th ed.</a> Cambridge University Press. —
-Covers the same ground, then continues into Brownian motion and
-martingales. The author posts the full text free. The text provides
-proofs for the topics introduced here.</li>
-</ul>
-<p><strong>Stochastic processes.</strong></p>
-<ul>
+and Measure</em>, Anniversary ed.</a> Wiley. [[paywalled]]</li>
 <li><strong>Çınlar, E. (2011).</strong> <a href="https://doi.org/10.1007/978-0-387-87859-1"><em>Probability and
 Stochastics.</em></a> Springer, Graduate Texts in Mathematics 261.
-[[paywalled]] — Introduces processes alongside their measure-theoretic
-foundations, following an approach similar to this chapter.</li>
+[[paywalled]]</li>
+<li><strong>Durrett, R. (2019).</strong> <a href="https://sites.math.duke.edu/~rtd/PTE/pte.html"><em>Probability:
+Theory and Examples</em>, 5th ed.</a> Cambridge University Press.</li>
 <li><strong>Kallenberg, O. (2021).</strong> <a href="https://doi.org/10.1007/978-3-030-61871-1"><em>Foundations of
-Modern Probability</em>, 3rd ed.</a> Springer. [[paywalled]] — A
-reference that assumes familiarity with measure-theoretic probability.
-It states the Kolmogorov extension theorem (<a href="#fdd">§7</a>), the
-Kolmogorov–Chentsov continuity criterion, and the Doob–Dynkin lemma (<a href="#app-g">Section G</a>) in their general forms.</li>
-<li><strong>Øksendal, B. (2003).</strong> <a href="https://doi.org/10.1007/978-3-642-14394-6"><em>Stochastic
-Differential Equations: An Introduction with Applications</em>, 6th
-ed.</a> Springer. [[paywalled]] — An introduction to stochastic
-differential equations using the objects defined here. It covers the Itô
-calculus, which builds on them. Its treatment emphasizes stochastic
-calculus and applications rather than detailed measure-theoretic
-constructions.</li>
-</ul>
-<p><strong>The historical source.</strong></p>
-<ul>
+Modern Probability</em>, 3rd ed.</a> Springer. [[paywalled]]</li>
 <li><strong>Kolmogorov, A. N. (1933).</strong> <a href="https://archive.org/details/kolmogorov_202112"><em>Grundbegriffe
 der Wahrscheinlichkeitsrechnung</em></a> (trans. <em>Foundations of the
-Theory of Probability</em>, Chelsea, 1956). Springer. — The monograph
-that made probability a branch of measure theory. It is the source of
-the axioms in <a href="#app-f">Section F</a>.</li>
+Theory of Probability</em>, Chelsea, 1956). Springer.</li>
+<li><strong>Øksendal, B. (2003).</strong> <a href="https://doi.org/10.1007/978-3-642-14394-6"><em>Stochastic
+Differential Equations: An Introduction with Applications</em>, 6th
+ed.</a> Springer. [[paywalled]]</li>
+<li><strong>Williams, D. (1991).</strong> <a href="https://doi.org/10.1017/CBO9780511813658"><em>Probability with
+Martingales.</em></a> Cambridge University Press.</li>
 </ul>
-<p><strong>Recommended sequence.</strong> Recommendation: <a href="https://doi.org/10.1017/CBO9780511813658" target="_blank">Williams
-(1991)</a> for the foundation, then <a href="https://doi.org/10.1007/978-0-387-87859-1" target="_blank">Çınlar
-(2011)</a> for processes. <a href="https://sites.math.duke.edu/~rtd/PTE/pte.html" target="_blank">Durrett (2019)</a> is the free alternative to both.</p>
 <hr />
 <p>These documents were generated in whole or in part with the help of a
 large language model. Dedicated to the public domain under the <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0

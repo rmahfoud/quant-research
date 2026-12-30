@@ -41,9 +41,9 @@ Log returns require a positive gross return. Taking the logarithm of a simple re
 ---
 
 
-**How to read this document.** Sections 1–3 are the foundations. They cover what a return is and the theorem that explains why two conventions exist. That theorem also shows why no third convention can replace them. Section 3 is a reference catalogue of the identities in daily use. Sections 4–6 are the statistical theory. They cover distributions, comparability across assets and across time, and the time-series econometrics that make the log transform compulsory in some settings. Sections 7–10 are practice. They cover where practice forces the choice in each direction, where it provably does not matter, how it goes wrong, and how to build working intuition. Section 11 covers machine learning, with returns as features and targets for gradient-boosted trees and neural networks. It stands alone for readers who need only that. Sections 12–14 cover conventions, references, and the synthesis. Appendix A defines the supporting concepts in dependency order, and Appendix B lists additional works cited.
+**How to read this document.** Sections 1–3 are the foundations. They cover what a return is and the theorem that explains why two conventions exist. That theorem also shows why no third convention can replace them. Section 3 is a reference catalogue of the identities in daily use. Sections 4–6 are the statistical theory. They cover distributions, comparability across assets and across time, and the time-series econometrics that make the log transform compulsory in some settings. Sections 7–10 are practice. They cover where practice forces the choice in each direction, where it provably does not matter, how it goes wrong, and how to build working intuition. Section 11 covers machine learning, with returns as features and targets for gradient-boosted trees and neural networks. It stands alone for readers who need only that. Sections 12–13 cover conventions and the synthesis. Section 14 records the literature. A reader can skip it, because the rest of the chapter does not depend on it. Section 15 lists the references. Appendix A defines the supporting concepts in dependency order.
 
-For the short answer, read §2, the table in §3.6, and §14.
+For the short answer, read §2, the table in §3.6, and §13.
 
 **Objectives.** After this chapter, the reader should be able to:
 
@@ -128,11 +128,11 @@ Part IV — Machine learning, convention, synthesis
 
 11. [Returns as features and targets for GBT and DNN](#11-returns-as-features-and-targets-for-gbt-and-dnn)
 12. [Academic and practitioner conventions](#12-academic-and-practitioner-conventions)
-13. [Foundational references](#13-foundational-references)
-14. [Synthesis](#14-synthesis)
+13. [Synthesis](#14-synthesis)
+14. [Literature](#literature)
+15. [References](#13-foundational-references)
 
 - [Appendix A: Concepts and prerequisites](#appendix-a-concepts-and-prerequisites)
-- [Appendix B: Additional works cited](#appendix-b-additional-works-cited)
 
 ---
 
@@ -200,7 +200,7 @@ Two further distinctions affect the measured returns directly:
 
 ### 1.4 The one-parameter family that contains both
 
-Simple and log returns are the two endpoints of a continuum. The family allows comparison of the aggregation properties of different conventions. The Box–Cox family ([Box & Cox, 1964](https://www.jstor.org/stable/2984418){target="_blank"}) applied to the gross return $G = 1+R$ is
+Simple and log returns are the two endpoints of a continuum. The family allows comparison of the aggregation properties of different conventions. The Box–Cox family applied to the gross return $G = 1+R$ is
 
 $$
 f_\lambda(R) \;=\;
@@ -223,29 +223,15 @@ The Box–Cox framing is useful in one respect. It names what taking logs does. 
 
 ### 1.5 Where the two conventions come from historically
 
-The choice is old, and the field contested it for decades. The timeline marks the moments when the field's view changed.
+The two conventions correspond to two price models. An additive model treats the price itself as the variable. A multiplicative model treats the log price as the variable. The defects and open questions of these models explain why each convention is still in use.
 
-```mermaid
-timeline
-    title From arithmetic to geometric Brownian motion
-    1900 : Bachelier — prices as arithmetic Brownian motion, so returns are additive in levels
-    1959 : Osborne — log price is the right variable, from proportional perception of change
-    1963 : Mandelbrot — returns are far from Gaussian, with stable laws and infinite variance
-    1965 : Samuelson and Fama — geometric Brownian motion and the random walk in log price
-    1973 : Black, Scholes and Merton — option pricing built on lognormal prices
-    1982 : Engle — ARCH, making the conditional variance of log returns the modelled object
-    2001 : Andersen, Bollerslev, Diebold, Labys — realized variance as quadratic variation
-```
+**Additive price models are a reasonable first approximation.** [Fact] A model of the price itself as a Brownian motion, the Bachelier model, gives a tractable theory, and it fits well at short horizons on liquid instruments. The model assigns positive probability to negative prices, which violates the positive-price assumption. The same defect reappears in §4.2 as the "$-100\%$ floor," the reason simple returns cannot be Gaussian.
 
-Four lessons follow from this history.
+One early argument for the log price was psychophysical and not mathematical. [Hypothesis] Investors perceive equal *ratios* of price as equally significant. This is the Weber–Fechner law from perception research, and it makes $\ln P$ the natural variable. The argument is not a proof, and the modern justification is different (variance stabilisation, §6.1). The field nonetheless moved to the log price because of it.
 
-**Bachelier's choice was reasonable.** [Fact] A model of the price itself as a Brownian motion gives a tractable theory, and it fits well at short horizons on liquid instruments. The model assigns positive probability to negative prices, and Bachelier himself noted this violation of the positive-price assumption. The same defect reappears in §4.2 as the "$-100\%$ floor," the reason simple returns cannot be Gaussian.
+The tails of log returns are still not fully settled, and the question shapes practice. [Contested] Cotton price changes have far fatter tails than the Gaussian, possibly with infinite variance ([Mandelbrot, 1963](https://www.jstor.org/stable/2350970){target="_blank"}). The finding of fat tails is empirically robust. The open question is whether the variance is infinite, as in a stable-Paretian law, or large and time-varying, as ARCH models describe it. Researchers still debate the question for high-frequency data. The answer matters, because infinite variance would break the $\sigma^2/2$ corrections that this chapter relies on. The modern consensus leans toward finite variance with a time-varying scale. It also leans toward a tail index of about 3–5 for daily equity returns. With that tail index, enough moments exist for the corrections to be meaningful. Too few exist for trustworthy inference based on fourth moments.
 
-Osborne's argument was psychophysical and not mathematical. [Hypothesis] Writing in *Operations Research* in 1959, Osborne argued that investors perceive equal *ratios* of price as equally significant. This is the Weber–Fechner law from perception research, and it makes $\ln P$ the natural variable. The argument is not a proof, and the modern justification is different (variance stabilisation, §6.1). The field nonetheless moved because of it.
-
-Mandelbrot's challenge was never fully resolved, and it still shapes practice. [Contested] His 1963 finding is that cotton price changes have far fatter tails than the Gaussian, possibly with infinite variance. The finding is empirically robust in the tails. The open question is whether the variance is infinite, as in a stable-Paretian law, or large and time-varying, as ARCH models would later describe it. Researchers still debate the question for high-frequency data. The answer matters, because infinite variance would break the $\sigma^2/2$ corrections that this chapter relies on. The modern consensus leans toward finite variance with a time-varying scale. It also leans toward a tail index of about 3–5 for daily equity returns. With that tail index, enough moments exist for the corrections to be meaningful. Too few exist for trustworthy inference based on fourth moments.
-
-The log convention won in continuous-time finance, but not in the cross-section. Derivatives pricing, volatility modelling, and time-series econometrics work almost entirely in logs. Asset-pricing tests, portfolio construction, and performance reporting work almost entirely in simple returns. §12 argues that this split is correct.
+The log convention became standard in continuous-time finance, but not in the cross-section. Derivatives pricing, volatility modelling, and time-series econometrics work almost entirely in logs. Asset-pricing tests, portfolio construction, and performance reporting work almost entirely in simple returns. §12 argues that this split is correct.
 
 > ### §1 Key takeaways
 >
@@ -254,13 +240,13 @@ The log convention won in continuous-time finance, but not in the cross-section.
 > 3. The next operation (averaging, compounding, aggregating, or fitting) decides whether the choice matters. The size of the returns does not.
 > 4. Simple and log returns are the $\lambda = 1$ and $\lambda = 0$ members of the Box–Cox family. No intermediate member is useful, because each desirable property holds only at one endpoint.
 > 5. Total-versus-price returns and correct split adjustment are worth more basis points than the entire log-versus-simple question. Settle them first.
-> 6. The negative-price defect of additive price models drove the historical shift from Bachelier to Osborne to Samuelson. A desire for additivity did not.
+> 6. The negative-price defect of additive price models drove the historical shift to log-price models. A desire for additivity did not.
 
 ---
 
 ## 2. Time additivity and portfolio linearity {#2-the-spine-additivity-or-linearity-never-both}
 
-This section states the idea from which the rest of the chapter follows. Sections 3 through 14 are consequences of it, instances of it, or practical accommodations to it.
+This section states the idea from which the rest of the chapter follows. Sections 3 through 13 are consequences of it, instances of it, or practical accommodations to it.
 
 ### 2.1 Time and portfolio aggregation
 
@@ -305,7 +291,7 @@ $$a\big[(1+R_1)(1+R_2) - 1\big] = a\big(R_1 + R_2 + R_1R_2\big) \;\overset{!}{=}
 
 which forces $a R_1 R_2 = 0$ for all $R_1, R_2$, hence $a = 0$. $\blacksquare$
 
-The proof also works from the other end. Write property (T) in terms of the gross return $x = 1+R$, with $\tilde f(x) \equiv f(x-1)$. It becomes the multiplicative Cauchy equation $\tilde f(x_1 x_2) = \tilde f(x_1) + \tilde f(x_2)$ for all $x_1, x_2 > 0$, whose only continuous solutions are $\tilde f(x) = c \ln x$ ([Aczél, 1966](https://archive.org/details/lecturesonfuncti0000jacz){target="_blank"}). So (T) alone forces $f$ to be a scalar multiple of the log return. Property (P) then requires
+The proof also works from the other end. Write property (T) in terms of the gross return $x = 1+R$, with $\tilde f(x) \equiv f(x-1)$. It becomes the multiplicative Cauchy equation $\tilde f(x_1 x_2) = \tilde f(x_1) + \tilde f(x_2)$ for all $x_1, x_2 > 0$, whose only continuous solutions are $\tilde f(x) = c \ln x$. So (T) alone forces $f$ to be a scalar multiple of the log return. Property (P) then requires
 
 $$c\,\ln\!\big(w x_1 + (1-w)x_2\big) \;=\; c\,\big(w \ln x_1 + (1-w)\ln x_2\big)$$
 
@@ -329,11 +315,11 @@ $$r_p - \sum_i w_i r_i \;\approx\; \tfrac12\Big(\underbrace{\textstyle\sum_i w_i
 
 The error is half the *cross-sectional variance of returns across the holdings*. Take a diversified equity book whose daily cross-sectional return dispersion is 2%. The error is $\tfrac12 (0.02)^2 = 2\times10^{-4}$, or 2 basis points per day, which is about 5% per year.
 
-The portfolio literature calls this quantity the **diversification return** or **rebalancing return** ([Booth & Fama, 1992](https://doi.org/10.2469/faj.v48.n3.26){target="_blank"}; [Willenbrock, 2011](https://arxiv.org/abs/1109.1256){target="_blank"}). In continuous time, a portfolio rebalanced back to fixed weights $w$ satisfies
+The portfolio literature calls this quantity the **diversification return** or **rebalancing return** ([Booth & Fama, 1992](https://doi.org/10.2469/faj.v48.n3.26){target="_blank"}). In continuous time, a portfolio rebalanced back to fixed weights $w$ satisfies
 
 $$g_p - \sum_i w_i g_i \;=\; \tfrac12\Big(\sum_i w_i \sigma_i^2 - \sigma_p^2\Big) \;\ge\; 0$$
 
-Here $g_p$ is the portfolio's geometric mean return, $g_i$ are the constituents' geometric mean returns, $\sigma_i^2$ are their variances, and $\sigma_p^2 = \mathbf{w}^\top \Sigma \mathbf{w}$ is the portfolio variance. [Fact] The "error" from mis-aggregating log returns is therefore exactly the diversification return. Two equally weighted, uncorrelated assets with 30% volatility each generate $\tfrac12(0.09 - 0.045) = 2.25\%$ per year of it.
+Here $g_p$ is the portfolio's geometric mean return, $g_i$ are the constituents' geometric mean returns, $\sigma_i^2$ are their variances, and $\sigma_p^2 = \mathbf{w}^\top \Sigma \mathbf{w}$ is the portfolio variance. [Fact] The "error" from mis-aggregating log returns is therefore exactly the diversification return. Two equally weighted, uncorrelated assets with 30% volatility each generate $\tfrac12(0.09 - 0.045) = 2.25\%$ per year of it. [Contested] The identity is not in question, but its interpretation as a "return" is open to dispute. The quantity is an artefact of rebalancing and not a gain obtained at no cost.
 
 Cost of using simple returns across time. Compare the compounded product of $h$ simple returns with their sum:
 
@@ -490,6 +476,8 @@ A perfectly symmetric log-return distribution produces a right-skewed simple-ret
 
 At daily frequency the induced skew is 0.04. It is invisible next to the *actual* skew of daily equity returns, which is 0.1–0.5 in size. At annual frequency the induced skew is 0.61, a substantial part of the observed right skew in long-horizon equity returns. [Fact] The Jacobian of the log transform therefore accounts for some of the well-known positive skew in long-horizon returns. That part is not a property of markets.
 
+Skewness in compound returns is large over long horizons. Most individual US stocks have lifetime buy-and-hold returns below Treasury bills, and a small minority accounts for the entire net gain ([Bessembinder, 2018](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2900447){target="_blank"}). The convention also affects comparisons across assets. Across a cross-section, the relationship between mean log returns and mean simple returns is not monotone ([Hudson & Gregoriou, 2015](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1549328){target="_blank"}).
+
 ### 3.4 Geometric versus arithmetic mean, and volatility drag
 
 This identity has the largest practical consequences in the chapter, because it quantifies the compound growth that investors lose to volatility.
@@ -613,7 +601,7 @@ This theorem underlies the practitioner rule of thumb. Log returns are the only 
 
 ### 4.3 Empirical return distributions {#what-the-data-looks-like}
 
-[Fact] The table lists the "stylized facts" of [Cont (2001)](http://www-stat.wharton.upenn.edu/~steele/Resources/FTSResources/StylizedFacts/Cont2001.pdf){target="_blank"}, the standard reference list. Researchers have replicated each across markets, asset classes, and decades. Any candidate model has to reproduce them. The right-hand column records whether the convention affects each one.
+[Fact] The table lists the standard "stylized facts" of return data ([Cont, 2001](http://www-stat.wharton.upenn.edu/~steele/Resources/FTSResources/StylizedFacts/Cont2001.pdf){target="_blank"}). Researchers have replicated each across markets, asset classes, and decades. Any candidate model has to reproduce them. The right-hand column records whether the convention affects each one.
 
 | Stylized fact | Statement | Convention-sensitive? |
 |---|---|---|
@@ -633,7 +621,7 @@ The convention does matter for the fourth row and for the two asymmetry rows bel
 
 This result most clearly demonstrates the longitudinal advantage of log returns.
 
-Suppose per-period log returns are iid with finite variance. The assumption is a real restriction (see the Mandelbrot caveat in §1.5), but the data support it at daily frequency for liquid assets. Then
+Suppose per-period log returns are iid with finite variance. The assumption is a real restriction (see the finite-variance caveat in §1.5), but the data support it at daily frequency for liquid assets. Then
 
 $$\frac{r_{1:h} - hm}{s\sqrt{h}} \;=\; \frac{1}{s\sqrt h}\sum_{i=1}^{h} \big(r_i - m\big) \quad\xrightarrow[\;h\to\infty\;]{d}\quad \mathcal{N}(0,1) \qquad\text{by the central limit theorem}$$
 
@@ -715,6 +703,8 @@ Differences in power do occur. They enter through three channels, and the transf
 1. **Model specification.** "Gaussian" is a different hypothesis in each coordinate, and the log-coordinate version fits financial data better. The gain in power comes from the better hypothesis, not from the logarithm.
 2. **Estimator bias.** A sample mean is not equivariant under a non-linear transform: $\overline{\ln(1+R)} \neq \ln(1+\bar R)$. If the estimand is a compound growth rate, computing it in the wrong coordinate biases it by $\sigma^2/2$ at any sample size. The error results from inconsistent transformations.
 3. **Aggregation exactness.** If a pipeline sums returns anywhere, the sum is exact in one coordinate and approximate in the other.
+
+Empirical conclusions about return distributions can nonetheless reverse with the convention used ([Dorfleitner, 2003](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=302811){target="_blank"}).
 
 This filter applies to the rest of the chapter. Every claimed advantage of one convention should reduce to one of these three channels. A claimed advantage that does not reduce to a channel is probably unsupported.
 
@@ -846,7 +836,7 @@ $$p_t = \ln P_t \;\sim\; I(1), \qquad\qquad r_t = \Delta p_t \;\sim\; I(0)$$
 
 Analysts run every unit-root and cointegration procedure (ADF, Phillips–Perron, KPSS, Johansen) on $p_t$, never on $P_t$. [Fact] An ADF test on raw prices is invalid. The derivation of the asymptotic distribution of its test statistic assumes homoskedastic innovations. Heteroskedasticity proportional to the level invalidates the critical values.
 
-The cost of differencing, and fractional differencing as the compromise. A full first difference achieves stationarity by discarding the series' information about its own level. The return $r_t$ carries no information about the level of $p_t$. Recovering the level would take an unbounded window of past returns. In forecasting, this loss is costly. Level-dependent quantities carry signal that the differenced series no longer holds. Examples are the log price relative to a moving average, the distance from a 52-week high, and the level of a valuation ratio. Fractional differencing is the principled compromise ([Granger & Joyeux, 1980](https://doi.org/10.1111/j.1467-9892.1980.tb00297.x){target="_blank"}; [Hosking, 1981](https://doi.org/10.1093/biomet/68.1.165){target="_blank"}). [López de Prado (2018)](https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086){target="_blank"} applied it to finance:
+The cost of differencing, and fractional differencing as the compromise. A full first difference achieves stationarity by discarding the series' information about its own level. The return $r_t$ carries no information about the level of $p_t$. Recovering the level would take an unbounded window of past returns. In forecasting, this loss is costly. Level-dependent quantities carry signal that the differenced series no longer holds. Examples are the log price relative to a moving average, the distance from a 52-week high, and the level of a valuation ratio. Fractional differencing is the principled compromise. Applied to the log price, it is:
 
 $$\Delta^{d}p_t \;=\; \sum_{k=0}^{\infty} \binom{d}{k}(-1)^{k}\,p_{t-k}, \qquad 0 < d < 1$$
 
@@ -854,7 +844,7 @@ Here $\binom{d}{k} = \frac{d(d-1)\cdots(d-k+1)}{k!}$ is the generalised binomial
 
 ### 6.2 Volatility models
 
-**GARCH.** The standard specification ([Engle, 1982](https://www.jstor.org/stable/1912773){target="_blank"}; [Bollerslev, 1986](<https://doi.org/10.1016/0304-4076(86)90063-1>){target="_blank"}) uses log returns:
+**GARCH.** The standard specification uses log returns:
 
 $$r_t = m + \varepsilon_t, \qquad \varepsilon_t = \sigma_t z_t, \quad z_t \sim \text{iid}(0,1), \qquad \sigma_t^2 = \omega + \alpha\varepsilon_{t-1}^2 + \beta\sigma_{t-1}^2$$
 
@@ -870,19 +860,19 @@ $$\mathbb{E}_t\big[\sigma_{t+j}^2\big] \;=\; \bar\sigma^2 + \lambda^{\,j-1}\big(
 
 The per-period forecast decays geometrically to $\bar\sigma^2$. The $h$-period forecast is $h$ periods of long-run variance plus a shock term that *saturates* at $(\sigma_{t+1}^2 - \bar\sigma^2)/(1-\lambda)$. Current conditions therefore shift the long-horizon variance forecast by a bounded amount. They do not change its slope in $h$. For daily equity data, $\lambda$ is typically 0.94–0.99. The shock half-life $\ln 2 / \ln(1/\lambda)$ is then about 11 trading days at the low end and 69 at the high end, or two weeks to three months.
 
-**EGARCH and the second logarithm.** [Nelson (1991)](https://www.jstor.org/stable/2938260){target="_blank"} models $\ln\sigma_t^2$ instead of $\sigma_t^2$. The motivation is the same as for prices. The variance is positive and evolves multiplicatively. The log therefore makes the parameter space unconstrained and the innovations closer to symmetric. Most logs in financial models have this explanation. To interpret a log in a model, identify which positive, multiplicatively evolving quantity it transforms.
+**EGARCH and the second logarithm.** EGARCH models $\ln\sigma_t^2$ instead of $\sigma_t^2$. The motivation is the same as for prices. The variance is positive and evolves multiplicatively. The log therefore makes the parameter space unconstrained and the innovations closer to symmetric. Most logs in financial models have this explanation. To interpret a log in a model, identify which positive, multiplicatively evolving quantity it transforms.
 
 Realized variance, where log returns are not optional. Sum the squared intraday log returns over a day with $M$ intervals:
 
 $$\mathrm{RV}_t \;=\; \sum_{j=1}^{M} r_{t,j}^2 \quad\xrightarrow[\;M\to\infty\;]{}\quad [\,p\,]_t \;=\; \int_{t-1}^{t}\sigma_u^2\,du$$
 
-[Fact] This limit is the **quadratic variation of the log-price semimartingale**. The convergence result (Andersen, Bollerslev, Diebold & Labys, 2001, 2003; [Barndorff-Nielsen & Shephard, 2002](https://ideas.repec.org/p/oxf/wpaper/71.html){target="_blank"}) applies to the log price. The quadratic variation of the *price*, from summed squared dollar changes, has a different limit, $[\,P\,]_t = \int_{t-1}^{t}\sigma_u^2 P_u^2\,du$. That quantity is in squared dollars and scales with the price level. It is not a volatility. Analysts cannot compare it across assets or across time.
+[Fact] This limit is the **quadratic variation of the log-price semimartingale**. The convergence result applies to the log price. The quadratic variation of the *price*, from summed squared dollar changes, has a different limit, $[\,P\,]_t = \int_{t-1}^{t}\sigma_u^2 P_u^2\,du$. That quantity is in squared dollars and scales with the price level. It is not a volatility. Analysts cannot compare it across assets or across time.
 
 Squared *simple* returns are an intermediate case. Their quadratic variation requires a separate calculation from that for dollar changes. Since $R_{t,j} = r_{t,j} + O(r_{t,j}^2)$, the discrepancy $\sum_j (R_{t,j}^2 - r_{t,j}^2) = \sum_j r_{t,j}^3 + \cdots$ is third order. It vanishes as $M\to\infty$. Summed squared simple returns therefore converge to the same integrated variance. At five-minute sampling on liquid equities, the two estimators agree to about five decimal places. The definition of realised variance in this section uses log-price increments.
 
 The definitional case is the first non-negotiable one in this chapter. Integrated variance is, by definition, the quadratic variation of the log price. No simple-return object has it as its quadratic variation. The nearest candidate, $[\,P\,]_t$, is a different quantity. The whole asymptotic theory applies to $p$. It includes the consistency result, the mixed-normal limit law, and the jump-robust and noise-robust refinements. Working in logs keeps an analysis inside that theory.
 
-A third logarithm appears here. Andersen, Bollerslev, Diebold, and Labys (ABDL) found that $\ln \mathrm{RV}_t$ is approximately Gaussian. It is much better behaved for modelling than $\mathrm{RV}_t$, which is heavily right-skewed. Analysts therefore usually fit volatility forecasting models, HAR and its descendants, to log realized variance.
+A third logarithm appears here. The log of realized variance, $\ln \mathrm{RV}_t$, is approximately Gaussian ([Andersen, Bollerslev, Diebold & Labys, 2001](https://www.nber.org/papers/w6961){target="_blank"}). It is much better behaved for modelling than $\mathrm{RV}_t$, which is heavily right-skewed. Analysts therefore usually fit volatility forecasting models, HAR and its descendants, to log realized variance.
 
 ### 6.3 Continuous time: Itô, and where the $\sigma^2/2$ comes from
 
@@ -907,7 +897,7 @@ Two further consequences follow:
 
 ### 6.4 Cointegration: a ratio hypothesis versus a spread hypothesis
 
-Two integrated series are **cointegrated** if some linear combination of them is stationary ([Engle & Granger, 1987](https://www.jstor.org/stable/1913236){target="_blank"}). For a pair of assets, the choice of coordinate changes the economic hypothesis under test. Practitioners do not widely appreciate this point. The table sets out the two hypotheses.
+Two integrated series are **cointegrated** if some linear combination of them is stationary. For a pair of assets, the choice of coordinate changes the economic hypothesis under test. Practitioners do not widely appreciate this point. The table sets out the two hypotheses.
 
 | Coordinate | Stationary object | Economic claim | Corresponding position |
 |---|---|---|---|
@@ -924,7 +914,7 @@ The return identity
 
 $$1 + R_{t+1} \;=\; \frac{P_{t+1} + D_{t+1}}{P_t}$$
 
-is exact but of little use for analysis. It is non-linear, so it does not iterate forward into a statement about long-run expectations. [Campbell & Shiller (1988)](https://pages.stern.nyu.edu/~dbackus/GE_asset_pricing/CampbellShiller%20RFS%2088.PDF){target="_blank"} solved this by log-linearising around the mean log dividend–price ratio. With lowercase letters for logs, a first-order expansion gives
+is exact but of little use for analysis. It is non-linear, so it does not iterate forward into a statement about long-run expectations. The Campbell–Shiller approach solves this by log-linearising around the mean log dividend–price ratio. With lowercase letters for logs, a first-order expansion gives
 
 $$r_{t+1} \;\approx\; \kappa + \rho\,p_{t+1} + (1-\rho)\,d_{t+1} - p_t, \qquad \rho \;=\; \frac{1}{1 + \exp\big(\overline{d - p}\big)}$$
 
@@ -932,7 +922,7 @@ Here $\overline{d-p}$ is the sample mean of the log dividend–price ratio. So $
 
 $$d_t - p_t \;\approx\; \text{const} \;+\; \mathbb{E}_t\sum_{j=0}^{\infty}\rho^{\,j}\Big(r_{t+1+j} \;-\; \Delta d_{t+1+j}\Big)$$
 
-A high dividend yield must forecast either high future returns or low future dividend growth. No third possibility exists. The statement is an accounting identity, log-linearised, plus a transversality condition that rules out a bubble term $\lim_{j\to\infty}\rho^{\,j}(d_{t+j}-p_{t+j})$. It is not a model. Nothing in it is estimated. The question of whether the dividend yield is a valid predictor therefore differs in kind from other predictor questions. [Campbell (1991)](https://www.jstor.org/stable/2233809){target="_blank"} extends the same method to decompose realised return variance into cash-flow news and discount-rate news.
+A high dividend yield must forecast either high future returns or low future dividend growth. No third possibility exists. The statement is an accounting identity, log-linearised, plus a transversality condition that rules out a bubble term $\lim_{j\to\infty}\rho^{\,j}(d_{t+j}-p_{t+j})$. It is not a model. Nothing in it is estimated. The question of whether the dividend yield is a valid predictor therefore differs in kind from other predictor questions. The same method also serves to decompose realised return variance into cash-flow news and discount-rate news.
 
 None of this exists in simple returns. The log-linearisation makes the present-value relation iterable, and it has no simple-return counterpart. This is the second non-negotiable case.
 
@@ -944,7 +934,7 @@ $$r_{t+1:t+h} \;=\; a \;+\; b\,x_t \;+\; \varepsilon_{t+1:t+h}$$
 
 with $r_{t+1:t+h} = \sum_{j=1}^{h}r_{t+j}$, and $x_t$ a predictor such as the dividend yield or a valuation ratio. The left-hand side is a *sum*. That is the only reason the standard inference methods apply. These methods are the Hansen–Hodrick and Newey–West corrections for the MA($h-1$) error structure that overlapping observations create. If a compounded simple return replaces the sum, the autocovariance structure of the error is no longer the tractable moving average that the corrections assume.
 
-The variance ratio ([Lo & MacKinlay, 1988](https://doi.org/10.1093/rfs/1.1.41){target="_blank"}) rests on the same additivity:
+The variance ratio rests on the same additivity:
 
 $$\mathrm{VR}(q) \;=\; \frac{\operatorname{Var}\big(r_{t+1:t+q}\big)}{q\,\operatorname{Var}(r_{t+1})} \;=\; 1 + 2\sum_{k=1}^{q-1}\Big(1 - \frac{k}{q}\Big)\rho_k$$
 
@@ -1005,9 +995,9 @@ where $\mu$ and $\sigma$ are the moments of the *excess* return, so that $\mathr
 
 The second formula describes the corresponding effect on risk. A strategy with an annual Sharpe ratio of 1.0, run at full Kelly, compounds at 50% per year in excess of the risk-free rate. The 50% is a log growth rate. It corresponds to a wealth multiple of $e^{0.5} = 1.65\times$ a year. This number surprises most readers, so state it together with the leverage it requires. For $\mu = 10\%$ and $\sigma = 10\%$, the same Sharpe-1.0 strategy requires $f^\ast = 0.10/0.01 = 10\times$. Full Kelly is not a practical prescription. It is the *upper* end of a trade-off between growth and drawdown. Its drawdowns are severe. Under full Kelly, the probability of halving wealth at some point is 50%. [Practice] Practitioners run fractional Kelly, typically a quarter to a half. Growth is quadratic near the peak, so half-Kelly keeps 75% of $g^\ast$ while cutting the variance substantially.
 
-**The contested part.** [Contested] [Kelly (1956)](https://www.princeton.edu/~wbialek/rome/refs/kelly_56.pdf){target="_blank"} and [Latané (1959)](https://www.jstor.org/stable/1826282){target="_blank"} proposed maximising expected log wealth as a general criterion. They argued that a log-optimal strategy almost surely outgrows any other strategy in the long run. Samuelson attacked the proposal repeatedly. The most memorable attack was a 1979 note written in words of one syllable, except the last. He argued that "almost surely ends up richer" does not imply "preferred," because the limiting probability of dominance does not determine expected utility. [Merton & Samuelson (1974)](<https://doi.org/10.1016/0304-405X(74)90009-9>){target="_blank"} formalised the objection. [Markowitz (1976)](https://doi.org/10.1111/j.1540-6261.1976.tb03213.x){target="_blank"} defended the criterion's practical relevance, and Thorp has made the applied case for decades.
+**The contested part.** [Contested] One proposed general criterion for investment is to maximise expected log wealth. The argument is that a log-optimal strategy almost surely outgrows any other strategy in the long run. The objection is that "almost surely ends up richer" does not imply "preferred," because the limiting probability of dominance does not determine expected utility. Defenders of the criterion argue that it remains relevant in practice, and they have argued its applied case over decades.
 
-This chapter takes the view that Samuelson is right on the mathematics and Kelly's proponents are right about practice. Maximising $\mathbb{E}[\ln W]$ is optimal if and only if utility is logarithmic. No theorem makes log utility mandatory. As an *engineering* heuristic, however, fractional Kelly is hard to beat for sizing a repeated bet over a long horizon when ruin is unacceptable. Its failure modes are well understood. Recommendation: use Kelly as a ceiling on leverage, not as a target.
+This chapter takes the view that the objection is right on the mathematics and the criterion's proponents are right about practice. Maximising $\mathbb{E}[\ln W]$ is optimal if and only if utility is logarithmic. No theorem makes log utility mandatory. As an *engineering* heuristic, however, fractional Kelly is hard to beat for sizing a repeated bet over a long horizon when ruin is unacceptable. Its failure modes are well understood. Recommendation: use Kelly as a ceiling on leverage, not as a target.
 
 ### 7.2 Applications that require simple returns
 
@@ -1029,7 +1019,7 @@ The unifying principle is short. Anything that adds up across positions, and any
 
 ### 7.3 The two-space discipline
 
-Well-built quantitative systems do not pick one convention. They state explicitly which space each stage works in. [Meucci (2010)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1586656){target="_blank"} frames this as a three-step pipeline. First, find the invariants. Second, project them to the horizon. Third, map back to simple returns for pricing and aggregation. The pipeline separates estimation, projection and portfolio valuation. The diagram shows its stages.
+Well-built quantitative systems do not pick one convention. They state explicitly which space each stage works in. The work divides into a three-step pipeline. First, find the invariants. Second, project them to the horizon. Third, map back to simple returns for pricing and aggregation. The pipeline separates estimation, projection and portfolio valuation. The diagram shows its stages.
 
 ```mermaid
 flowchart LR
@@ -1042,7 +1032,7 @@ flowchart LR
     style D fill:#8b2f5f,color:#fff
 ```
 
-The **invariants** stage matters most. Model the transformation of the raw data that is closest to independent and identically distributed across time. Meucci calls it the **invariant**. For equity prices the invariant is the log return. For interest rates it is the *yield change*, not the log return of the yield, because rates mean-revert and can be negative. For options it is the change in implied volatility, or in log implied volatility. For credit it is the change in log spread.
+The **invariants** stage matters most. Model the transformation of the raw data that is closest to independent and identically distributed across time. This quantity is the **invariant**. For equity prices the invariant is the log return. For interest rates it is the *yield change*, not the log return of the yield, because rates mean-revert and can be negative. For options it is the change in implied volatility, or in log implied volatility. For credit it is the change in log spread.
 
 [Practice] The general rule is "find the invariant for the instrument, model it, and map back to simple returns before aggregating or reporting." It is not "use log returns." The log return is the invariant for equity-like instruments, so it dominates the discussion. The principle generalises to other instruments.
 
@@ -1054,7 +1044,7 @@ Bugs occur mostly at the two boundary crossings. On the way into invariant space
 > 2. Simple returns are required wherever a calculation aggregates positions or counts dollars. Portfolio optimisation, attribution, P&L, costs, leverage, and reporting are all simple-return domains.
 > 3. Log utility makes the multi-period portfolio problem separable into independent one-period problems. That structural fact, not convenience, is why growth-optimal theory works in logs.
 > 4. $g^\ast = \mathrm{SR}^2/2$: a Sharpe-1.0 strategy at full Kelly compounds at 50% a year, and needs roughly 10× leverage to do it. Run a fraction of Kelly. Half-Kelly keeps 75% of the growth at a quarter of the variance.
-> 5. Economists contest whether "maximise expected log wealth" is a normative criterion. Samuelson's mathematical objection is correct, and fractional Kelly remains an excellent engineering heuristic. The two claims are distinct.
+> 5. Economists contest whether "maximise expected log wealth" is a normative criterion. The mathematical objection from expected utility is correct, and fractional Kelly remains an excellent engineering heuristic. The two claims are distinct.
 > 6. Build systems around three explicit stages (invariants, projection, pricing), and convert deliberately at the boundaries instead of picking one convention globally.
 > 7. The general rule is "model the invariant," not "use logs." The invariant is the log return for equities, the yield change for rates, and the change in implied volatility for options.
 
@@ -1206,7 +1196,7 @@ $$\alpha^{\log} \;\approx\; \alpha \;-\; \tfrac12\big(\sigma_i^2 - \beta_i\sigma
 
 **Symptom.** For $\beta = 1$ the bias is $-\tfrac12\sigma_\varepsilon^2$, a mechanical negative alpha proportional to idiosyncratic variance. A stock with 50% annualised idiosyncratic volatility gets $-12.5\%$ per year of spurious alpha, and one with 15% gets $-1.1\%$. [Fact] The arithmetic alone produces a low-volatility anomaly of roughly 11 percentage points a year.
 
-**Fix.** Run asset-pricing regressions on simple excess returns. This is *not* a claim about the published idiosyncratic-volatility literature. Ang, Hodrick, Xing & Zhang and their successors use simple returns. This bias does not affect them. The warning applies to pipelines that "log everything" on the theory that logs are always better.
+**Fix.** Run asset-pricing regressions on simple excess returns. This is *not* a claim about the published idiosyncratic-volatility literature, which uses simple returns ([Ang, Hodrick, Xing & Zhang, 2006](https://doi.org/10.1111/j.1540-6261.2006.00836.x){target="_blank"}). This bias does not affect those results. The warning applies to pipelines that "log everything" on the theory that logs are always better.
 
 The same caution applies to any regression whose coefficient the analyst interprets in economic units. A beta estimated on log returns is a beta of log returns. It is not the hedge ratio for a dollar-neutral position.
 
@@ -1229,6 +1219,8 @@ The same caution applies to any regression whose coefficient the analyst interpr
 
 **Fix.** Always aggregate across assets in **simple** space first, and then convert to logs to compound. Per period, $R_{p,t} = \sum_i w_{i,t}R_{i,t}$, then $r_{p,t} = \ln(1+R_{p,t})$, and finally $\text{cumulative} = \exp(\sum_t r_{p,t}) - 1$. Never use the reverse order.
 
+The method of computing and compounding returns can by itself create an apparent anomaly, as it does in measurements of the size effect ([Blume & Stambaugh, 1983](<https://doi.org/10.1016/0304-405X(83)90056-9>){target="_blank"}).
+
 ### 9.6 Data hygiene, which the log transform amplifies
 
 **Mechanism.** A missed split adjustment turns a two-for-one split into a $-50\%$ return. In simple space that return is $-0.5$, and in log space it is $-0.693$. Squared for a variance estimate, it contributes 0.25 in simple space and 0.48 in log space. The log transform nearly doubles the damage that a single bad print does to a volatility estimate.
@@ -1245,7 +1237,7 @@ More generally, the concavity of the log amplifies bad data on the downside and 
 
 **Symptom.** Forecast returns sit systematically below realised returns, and the gap is largest for the most volatile names. Because the correction varies across observations, omitting it changes rankings as well as levels.
 
-**Fix.** §11.5 covers this in full. In brief, three options exist. First, add $\hat s^2(x)/2$ from a companion volatility model. Second, use the smearing estimator of [Duan (1983)](https://people.stat.sc.edu/hoyen/PastTeaching/STAT704-2022/Notes/Smearing.pdf){target="_blank"}. Third, when the decision concerns log returns, evaluate the model directly on that target.
+**Fix.** §11.5 covers this in full. In brief, three options exist. First, add $\hat s^2(x)/2$ from a companion volatility model. Second, use Duan's smearing estimator. Third, when the decision concerns log returns, evaluate the model directly on that target.
 
 ### 9.8 Mixing conventions across a system boundary
 
@@ -1438,6 +1430,8 @@ The rank-Gauss transform replaces a feature with the standard-normal quantiles o
 
 Volatility normalisation carries real information, beyond improving conditioning. The ratio $r_t/\hat\sigma_t$ is approximately stationary across regimes and comparable across assets. Raw returns have neither property (§5.4). Use it as the default for both model families.
 
+A related difference separates the two model families. An axis-aligned tree is invariant to per-feature monotone transforms and sensitive to rotations of the feature basis. A multilayer perceptron is invariant to rotations and sensitive to the transform. Tabular data has meaningful individual columns and no meaningful rotations, so the tree's inductive bias is the better match ([Grinsztajn et al., 2022](https://proceedings.neurips.cc/paper_files/paper/2022/file/0378c7692da36807bdec87ab043cdadc-Paper-Datasets_and_Benchmarks.pdf){target="_blank"}).
+
 ### 11.4 Return conventions among model-development choices {#where-the-convention-sits-in-the-hierarchy-of-things-that-matter}
 
 The table lists decisions that affect financial model development. [Practice] The ranking reflects practitioner experience and is consistent with published financial ML work. It is a judgement, not a measured result, so the tag covers the whole table.
@@ -1467,7 +1461,7 @@ Under conditional lognormality the correct expression is
 
 $$\mathbb{E}[R \mid x] \;=\; \exp\!\Big(\hat m(x) + \tfrac12 \hat s^2(x)\Big) - 1$$
 
-In this expression, $\hat s^2(x)$ is the *conditional* variance of the log return at $x$. It equals the model's residual variance at that point, not the unconditional variance of the series. Under conditional normality, $e^{\hat m(x)} - 1$ estimates the conditional median. The conditional mean also depends on the variance. This is the retransformation problem of [Goldberger (1968)](https://www.jstor.org/stable/1909517){target="_blank"} and [Duan (1983)](https://people.stat.sc.edu/hoyen/PastTeaching/STAT704-2022/Notes/Smearing.pdf){target="_blank"}. [Manning (1998)](https://ideas.repec.org/a/eee/jhecon/v17y1998i3p283-295.html){target="_blank"} gives the standard treatment of the case where the residual variance is not constant.
+In this expression, $\hat s^2(x)$ is the *conditional* variance of the log return at $x$. It equals the model's residual variance at that point, not the unconditional variance of the series. Under conditional normality, $e^{\hat m(x)} - 1$ estimates the conditional median. The conditional mean also depends on the variance. This is the retransformation problem. It is harder when the residual variance is not constant.
 
 When the correction $\tfrac12 s^2$ is constant, the transformation preserves rankings. In financial applications, $s^2(x)$ can vary by an order of magnitude across the cross-section. The bias therefore varies across observations, and it changes the ranking.
 
@@ -1485,7 +1479,7 @@ Ranked by predicted log return, the two stocks are tied. Ranked by expected *sim
 1. **Stay in log space.** Fit the model on log returns and evaluate it on log returns. Let the position-sizing layer make the conversion once, explicitly, with a volatility model in hand. This is the cleanest option. The three-stage discipline of §7.3 prescribes it.
 2. **Predict the volatility-normalised return** $r_t/\hat\sigma_t$ instead. This fix dominates the others. It addresses the retransformation bias and the heteroskedasticity that causes it at the same time. §5.4 already recommends it. When $\hat\sigma$ scales the target, the residual variance becomes roughly constant across the cross-section. The correction then reduces to one constant times $\hat\sigma^2$ and needs no second model.
 3. **Apply the correction explicitly** with a companion conditional-variance model: $\hat{\mathbb{E}}[R\mid x] = \exp(\hat m(x) + \tfrac12\hat s^2(x)) - 1$. The correction is right if the conditional distribution is close to lognormal. For daily returns it is not close to lognormal in the tails.
-4. Use the smearing estimator of [Duan (1983)](https://people.stat.sc.edu/hoyen/PastTeaching/STAT704-2022/Notes/Smearing.pdf){target="_blank"}. It replaces the parametric correction with the empirical residual distribution: $\hat{\mathbb{E}}[R\mid x] = \tfrac1n\sum_{j}\exp\big(\hat m(x) + \hat\varepsilon_j\big) - 1$. It makes no assumption about the residual shape. It does assume homoskedastic residuals, and finance violates that assumption. [Manning (1998)](https://ideas.repec.org/a/eee/jhecon/v17y1998i3p283-295.html){target="_blank"} shows that heteroskedasticity breaks smearing too and recommends modelling the variance directly.
+4. Use Duan's smearing estimator. It replaces the parametric correction with the empirical residual distribution: $\hat{\mathbb{E}}[R\mid x] = \tfrac1n\sum_{j}\exp\big(\hat m(x) + \hat\varepsilon_j\big) - 1$. It makes no assumption about the residual shape. It does assume homoskedastic residuals, and finance violates that assumption. Heteroskedasticity therefore breaks smearing too. In that case, model the variance directly.
 5. **Fit the simple return directly** if the economic objective is a one-period dollar return. The targets are worse conditioned, but the estimate of the quantity wanted is unbiased.
 
 **The deeper point.** Choosing the "right" target is a question about the objective, not a statistical question:
@@ -1572,7 +1566,7 @@ The table lists the convention each field uses and the reason.
 | Execution and transaction-cost analysis | **Simple**, in basis points | Costs are proportional to notional |
 | Financial machine learning | Mixed, often unstated | See §11 |
 
-[Practice] The [RiskMetrics Technical Document (1996)](https://www.msci.com/documents/10199/5915b101-4206-4ba0-aee2-3449d5c7e95a){target="_blank"} models log changes in risk factors and then maps them to dollar P&L for reporting. It is the founding document of modern market-risk practice. That is the three-stage discipline of §7.3, written down thirty years ago.
+[Practice] Standard market-risk practice models log changes in risk factors and then maps them to dollar P&L for reporting ([J.P. Morgan / Reuters, 1996](https://www.msci.com/documents/10199/5915b101-4206-4ba0-aee2-3449d5c7e95a){target="_blank"}). That is the three-stage discipline of §7.3, published thirty years ago.
 
 ### 12.2 Where the two communities talk past each other
 
@@ -1600,116 +1594,9 @@ The delisting convention needs specific attention. CRSP provides delisting retur
 
 ---
 
-## 13. Foundational references {#13-foundational-references}
+## 13. Synthesis {#14-synthesis}
 
-This section groups the references by kind and annotates them. Every entry has a link where one exists.
-
-### 13.1 Books
-
-**Modern, and the ones worth buying.**
-
-- Campbell, J. Y., Lo, A. W. & MacKinlay, A. C. (1997). [*The Econometrics of Financial Markets.*](https://press.princeton.edu/books/hardcover/9780691043012/the-econometrics-of-financial-markets) Princeton University Press. — Chapter 1 is still the best single treatment of the definitions in §1 and §3. The book is the standard reference for the empirical methodology in §6.
-- **Tsay, R. S. (2010).** [*Analysis of Financial Time Series*, 3rd ed.](https://onlinelibrary.wiley.com/doi/book/10.1002/9780470644560) Wiley. — Chapter 1 covers the return definitions carefully. Chapter 3 covers the volatility models of §6.2. This is the most directly usable book on this list for someone implementing.
-- **Meucci, A. (2005).** [*Risk and Asset Allocation.*](https://link.springer.com/book/10.1007/978-3-540-27904-4) Springer. — Develops the invariant/projection/pricing pipeline of §7.3 systematically. The book is dense and worth the effort.
-- Ruppert, D. & Matteson, D. S. (2015). [*Statistics and Data Analysis for Financial Engineering*, 2nd ed.](https://link.springer.com/book/10.1007/978-1-4939-2614-5) Springer. — Covers the transformation and distributional issues of §4 best, with R code.
-- McNeil, A. J., Frey, R. & Embrechts, P. (2015). [📖](book-summaries/quantitative_risk_management.html "Book abstract"){.book-summary} [*Quantitative Risk Management*, revised ed.](https://press.princeton.edu/books/hardcover/9780691166278/quantitative-risk-management) Princeton University Press. — The authority on tail modelling. It states the convention question in risk factor mapping explicitly.
-- **Shreve, S. E. (2004).** [*Stochastic Calculus for Finance II: Continuous-Time Models.*](https://link.springer.com/book/10.1007/978-0-387-40101-0) Springer. — Covers §6.3 in full. Chapter 4 covers Itô calculus.
-- **López de Prado, M. (2018).** [📖](book-summaries/advances_in_financial_machine_learning.html "Book abstract"){.book-summary} [*Advances in Financial Machine Learning.*](https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086) Wiley. — Chapter 5 is the fractional-differencing treatment cited in §6.1. Chapter 7 covers the purged cross-validation of §11.4. The book is idiosyncratic and occasionally over-claims, but the two chapters named are useful.
-- **Bouchaud, J.-P. & Potters, M. (2003).** [*Theory of Financial Risk and Derivative Pricing*, 2nd ed.](https://www.cambridge.org/core/books/theory-of-financial-risk-and-derivative-pricing/1F3EBA5D6D3D4C2BA30ABEEEBAB50B03) Cambridge University Press. — Gives the physicist's view of §4.3. It is the most direct book on the list about how badly the Gaussian assumption fails.
-
-Classic, for historical background rather than current fact.
-
-- **Cootner, P. H., ed. (1964).** [*The Random Character of Stock Market Prices.*](https://archive.org/details/randomcharactero00coot) MIT Press. — The collection brought the random-walk literature together. It includes the first English translation of Bachelier.
-
-### 13.2 Papers specifically on the return-notion question
-
-This literature is small and directly relevant. The authors wrote these four papers to answer the question of which convention to use.
-
-- **Meucci, A. (2010).** ["Quant Nugget 2: Linear vs. Compounded Returns — Common Pitfalls in Portfolio Management."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1586656) *GARP Risk Professional*, April 2010, 49–51. — The paper has three pages and gives the clearest statement anywhere of the "linear aggregates across securities, compounded aggregates across time" dichotomy. Start here.
-- Hudson, R. S. & Gregoriou, A. (2015). ["Calculating and Comparing Security Returns Is Harder Than You Think: A Comparison Between Logarithmic and Simple Returns."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1549328) *International Review of Financial Analysis* 38, 151–162. [[DOI]](https://doi.org/10.1016/j.irfa.2014.10.008) — Works through the empirical consequences of the choice on real data. These include the non-monotone relationship between mean log and mean simple returns across a cross-section. This is the most thorough single treatment.
-- **Dorfleitner, G. (2003).** ["Why the Return Notion Matters."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=302811) *International Journal of Theoretical and Applied Finance* 6(1), 73–88. — Shows that empirical conclusions about return distributions can reverse depending on the notion used. It is underread.
-- Blume, M. E. & Stambaugh, R. F. (1983). ["Biases in Computed Returns: An Application to the Size Effect."](https://doi.org/10.1016/0304-405X(83)90056-9) *Journal of Financial Economics* 12(3), 387–404. [[paywalled]] — The canonical demonstration that the method of computing and compounding returns can create an anomaly. Roll (1983), in the same issue, is its companion.
-
-### 13.3 Foundational, in reading order
-
-- **Bachelier, L. (1900).** ["Théorie de la spéculation."](https://www.numdam.org/item/ASENS_1900_3_17__21_0/) *Annales scientifiques de l'École Normale Supérieure* (3) 17, 21–86. — Arithmetic Brownian motion on prices. Its negative-price defect motivated every model after it.
-- **Osborne, M. F. M. (1959).** ["Brownian Motion in the Stock Market."](https://doi.org/10.1287/opre.7.2.145) *Operations Research* 7(2), 145–173. [[paywalled]] — The paper argued for $\ln P$ as the state variable, on psychophysical grounds.
-- **Mandelbrot, B. (1963).** ["The Variation of Certain Speculative Prices."](https://www.jstor.org/stable/2350970) *Journal of Business* 36(4), 394–419. [[paywalled]] — Fat tails, and the challenge to finite variance that §1.5 flags as still unresolved.
-- **Samuelson, P. A. (1965).** ["Proof That Properly Anticipated Prices Fluctuate Randomly."](https://doi.org/10.1142/9789814566926_0002) *Industrial Management Review* 6(2), 41–49. [[paywalled]] The link is to the World Scientific reprint. The original journal is not online. — The martingale formalisation of efficiency, and the geometric-Brownian-motion framing.
-- **Fama, E. F. (1965).** ["The Behavior of Stock-Market Prices."](https://www.jstor.org/stable/2350752) *Journal of Business* 38(1), 34–105. [[paywalled]] — The empirical companion, and where the log-return convention became standard in empirical finance.
-- **Black, F. & Scholes, M. (1973).** ["The Pricing of Options and Corporate Liabilities."](https://www.jstor.org/stable/1831029) *Journal of Political Economy* 81(3), 637–654. [[paywalled]] — Lognormal prices, and the $\sigma^2/2$ in $d_2$.
-- **Merton, R. C. (1973).** ["Theory of Rational Option Pricing."](https://econpapers.repec.org/RePEc:rje:bellje:v:4:y:1973:i:spring:p:141-183) *Bell Journal of Economics and Management Science* 4(1), 141–183.
-
-### 13.4 Time-series econometrics
-
-- **Engle, R. F. (1982).** ["Autoregressive Conditional Heteroscedasticity with Estimates of the Variance of United Kingdom Inflation."](https://www.jstor.org/stable/1912773) *Econometrica* 50(4), 987–1007. [[paywalled]]
-- **Bollerslev, T. (1986).** ["Generalized Autoregressive Conditional Heteroskedasticity."](https://doi.org/10.1016/0304-4076(86)90063-1) *Journal of Econometrics* 31(3), 307–327. [[paywalled]]
-- **Nelson, D. B. (1991).** ["Conditional Heteroskedasticity in Asset Returns: A New Approach."](https://www.jstor.org/stable/2938260) *Econometrica* 59(2), 347–370. [[paywalled]] — EGARCH, and the second logarithm of §6.2.
-- Engle, R. F. & Granger, C. W. J. (1987). ["Co-integration and Error Correction: Representation, Estimation, and Testing."](https://www.jstor.org/stable/1913236) *Econometrica* 55(2), 251–276. [[paywalled]]
-- Lo, A. W. & MacKinlay, A. C. (1988). ["Stock Market Prices Do Not Follow Random Walks: Evidence from a Simple Specification Test."](https://doi.org/10.1093/rfs/1.1.41) *Review of Financial Studies* 1(1), 41–66. — The variance ratio of §6.6.
-- Campbell, J. Y. & Shiller, R. J. (1988). ["The Dividend-Price Ratio and Expectations of Future Dividends and Discount Factors."](https://pages.stern.nyu.edu/~dbackus/GE_asset_pricing/CampbellShiller%20RFS%2088.PDF) *Review of Financial Studies* 1(3), 195–228. — The log-linearisation of §6.5. Also [NBER w2100](https://www.nber.org/papers/w2100).
-- Granger, C. W. J. & Joyeux, R. (1980). ["An Introduction to Long-Memory Time Series Models and Fractional Differencing."](https://doi.org/10.1111/j.1467-9892.1980.tb00297.x) *Journal of Time Series Analysis* 1(1), 15–29. [[paywalled]] — With Hosking (1981), the basis for §6.1's fractional differencing.
-
-### 13.5 Volatility and realized variance
-
-- Andersen, T. G., Bollerslev, T., Diebold, F. X. & Labys, P. (2003). ["Modeling and Forecasting Realized Volatility."](https://www.nber.org/papers/w8160) *Econometrica* 71(2), 579–625. — The realized-variance framework of §6.2, including the log-realized-variance finding.
-- Barndorff-Nielsen, O. E. & Shephard, N. (2002). ["Econometric Analysis of Realised Volatility and Its Use in Estimating Stochastic Volatility Models."](https://ideas.repec.org/p/oxf/wpaper/71.html) *Journal of the Royal Statistical Society, Series B* 64(2), 253–280. — The asymptotic theory for realized variance as an estimator of quadratic variation.
-- **Cont, R. (2001).** ["Empirical Properties of Asset Returns: Stylized Facts and Statistical Issues."](http://www-stat.wharton.upenn.edu/~steele/Resources/FTSResources/StylizedFacts/Cont2001.pdf) *Quantitative Finance* 1(2), 223–236. — The canonical stylized-facts list used in §4.3, and the best single paper on what return data looks like.
-
-### 13.6 Growth optimality, and the debate about it
-
-This subsection is worth reading on its own. It is the clearest instance in finance of an unresolved disagreement between first-rate researchers.
-
-- **Kelly, J. L., Jr. (1956).** ["A New Interpretation of Information Rate."](https://www.princeton.edu/~wbialek/rome/refs/kelly_56.pdf) *Bell System Technical Journal* 35(4), 917–926. — The origin. The paper develops the result in information theory.
-- **Latané, H. A. (1959).** ["Criteria for Choice Among Risky Ventures."](https://www.jstor.org/stable/1826282) *Journal of Political Economy* 67(2), 144–155. [[paywalled]] — The independent finance-side derivation.
-- **Samuelson, P. A. (1971).** ["The 'Fallacy' of Maximizing the Geometric Mean in Long Sequences of Investing or Gambling."](https://finance.martinsewell.com/money-management/Samuelson1971.pdf) *Proceedings of the National Academy of Sciences* 68, 2493–2496. — The criticism of the criterion.
-- Merton, R. C. & Samuelson, P. A. (1974). ["Fallacy of the Log-Normal Approximation to Optimal Portfolio Decision-Making Over Many Periods."](https://doi.org/10.1016/0304-405X(74)90009-9) *Journal of Financial Economics* 1(1), 67–94. [[paywalled]] — The formal version of that criticism.
-- **Markowitz, H. M. (1976).** ["Investment for the Long Run: New Evidence for an Old Rule."](https://doi.org/10.1111/j.1540-6261.1976.tb03213.x) *Journal of Finance* 31(5), 1273–1286. [[paywalled]] — The defence of the criterion.
-- **Samuelson, P. A. (1979).** ["Why We Should Not Make Mean Log of Wealth Big Though Years to Act Are Long."](http://www-stat.wharton.upenn.edu/~steele/Courses/434F2005/Context/Kelly%20Resources/Samuelson1979.pdf) *Journal of Banking and Finance* 3(4), 305–307. — Written entirely in words of one syllable, except the last. Read it for the argument and for the performance.
-
-### 13.7 Retransformation and the log-dependent-variable problem
-
-This literature comes from health economics, not finance, and §11.5 draws on it. Finance has largely not imported it.
-
-- **Duan, N. (1983).** ["Smearing Estimate: A Nonparametric Retransformation Method."](https://people.stat.sc.edu/hoyen/PastTeaching/STAT704-2022/Notes/Smearing.pdf) *Journal of the American Statistical Association* 78(383), 605–610. — The smearing estimator.
-- **Manning, W. G. (1998).** ["The Logged Dependent Variable, Heteroscedasticity, and the Retransformation Problem."](https://ideas.repec.org/a/eee/jhecon/v17y1998i3p283-295.html) *Journal of Health Economics* 17(3), 283–295. — Shows heteroskedasticity breaks smearing too. This paper maps most directly onto the finance problem, because finance is heteroskedastic by construction.
-
-### 13.8 Compounding, diversification, and skewness
-
-- Booth, D. G. & Fama, E. F. (1992). ["Diversification Returns and Asset Contributions."](https://doi.org/10.2469/faj.v48.n3.26) *Financial Analysts Journal* 48(3), 26–32. [[paywalled]] — The diversification return of §2.3. The authors have an interest in the topic: Booth co-founded Dimensional Fund Advisors, which sells diversified portfolios. [Contested] The authors agree on the arithmetic but differ in how they interpret its investment relevance. The identity is not in question. Its interpretation as a "return" is.
-- **Willenbrock, S. (2011).** ["Diversification Return, Portfolio Rebalancing, and the Commodity Return Puzzle."](https://arxiv.org/abs/1109.1256) *Financial Analysts Journal* 67(4), 42–49. — The clearest exposition of the same identity. It states explicitly that the diversification return is a rebalancing artefact and not a gain obtained at no cost.
-- **Bessembinder, H. (2018).** ["Do Stocks Outperform Treasury Bills?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2900447) *Journal of Financial Economics* 129(3), 440–457. — The most vivid illustration of compound-return skewness. The majority of individual US stocks have lifetime buy-and-hold returns below Treasury bills. A small minority accounts for the entire net gain. This is §3.3's induced skewness at a 30-year horizon.
-
-### 13.9 Machine learning
-
-- Gu, S., Kelly, B. & Xiu, D. (2020). ["Empirical Asset Pricing via Machine Learning."](https://www.nber.org/papers/w25398) *Review of Financial Studies* 33(5), 2223–2273. — The benchmark study. Their target construction and preprocessing choices are more consequential than their model choices.
-- Grinsztajn, L., Oyallon, E. & Varoquaux, G. (2022). ["Why Do Tree-Based Models Still Outperform Deep Learning on Typical Tabular Data?"](https://proceedings.neurips.cc/paper_files/paper/2022/file/0378c7692da36807bdec87ab043cdadc-Paper-Datasets_and_Benchmarks.pdf) *NeurIPS Datasets and Benchmarks.* — The inductive-bias analysis behind §11.2 and §11.3. Their rotation-invariance argument is the converse of the one used here. An axis-aligned tree is invariant to per-feature monotone transforms and sensitive to rotations of the feature basis. An MLP is invariant to rotations and sensitive to the transform. Tabular data has meaningful individual columns and no meaningful rotations. So the tree's bias is the better match.
-- **Shwartz-Ziv, R. & Armon, A. (2022).** ["Tabular Data: Deep Learning Is Not All You Need."](https://arxiv.org/abs/2106.03253) *Information Fusion* 81, 84–90. — A companion benchmarking study.
-
-### 13.10 Selected readings
-
-In order:
-
-1. **[Meucci (2010)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1586656){target="_blank"}**, three pages, for the dichotomy.
-2. [Campbell, Lo & MacKinlay (1997)](https://press.princeton.edu/books/hardcover/9780691043012/the-econometrics-of-financial-markets){target="_blank"}, Chapter 1, for the definitions done carefully.
-3. **[Cont (2001)](http://www-stat.wharton.upenn.edu/~steele/Resources/FTSResources/StylizedFacts/Cont2001.pdf){target="_blank"}**, for what the data looks like.
-4. **[Hudson & Gregoriou (2015)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1549328){target="_blank"}**, for the empirical consequences of the choice.
-5. **[Manning (1998)](https://ideas.repec.org/a/eee/jhecon/v17y1998i3p283-295.html){target="_blank"}**, for the retransformation problem, which finance papers repeatedly re-derive.
-
-For work on machine-learning features, substitute [Grinsztajn et al. (2022)](https://proceedings.neurips.cc/paper_files/paper/2022/file/0378c7692da36807bdec87ab043cdadc-Paper-Datasets_and_Benchmarks.pdf){target="_blank"} for item 3.
-
-> ### §13 Key takeaways
->
-> 1. The literature written directly on this question is small: [Meucci (2010)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1586656){target="_blank"}, [Hudson & Gregoriou (2015)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1549328){target="_blank"}, [Dorfleitner (2003)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=302811){target="_blank"}, and [Blume & Stambaugh (1983)](<https://doi.org/10.1016/0304-405X(83)90056-9>){target="_blank"} are most of it.
-> 2. Health economists solved the retransformation problem in the 1980s. Finance has largely not imported the solution. [Duan (1983)](https://people.stat.sc.edu/hoyen/PastTeaching/STAT704-2022/Notes/Smearing.pdf){target="_blank"} and [Manning (1998)](https://ideas.repec.org/a/eee/jhecon/v17y1998i3p283-295.html){target="_blank"} are worth the hour.
-> 3. The growth-optimality debate is an open disagreement. Kelly and Latané are on one side, Samuelson and Merton on the other, and Markowitz defends the criterion. Reading both sides is more useful than reading either.
-> 4. Practitioner sources on the diversification return come from firms that sell diversification. The arithmetic is not in dispute. The framing as a "return" is.
-
----
-
-## 14. Synthesis {#14-synthesis}
-
-### 14.1 The framework, restated
+### 13.1 The framework, restated
 
 The rest of this chapter follows from three ideas.
 
@@ -1721,7 +1608,7 @@ The rest of this chapter follows from three ideas.
 
 The other results follow from these three. Variance stabilisation (§2.5) is why econometrics uses logs, independently of additivity. Closure under aggregation (§4.2) is why only log returns admit a time-consistent distributional model. Monotone invariance (§11.2) is why tree models cannot distinguish the two at all.
 
-### 14.2 The decision tree
+### 13.2 The decision tree
 
 The decision tree turns the framework into named choices, one per use of a return.
 
@@ -1754,7 +1641,7 @@ flowchart TD
     style ALL fill:#1f3a5f,color:#fff
 ```
 
-### 14.3 A roadmap for building this correctly
+### 13.3 A roadmap for building this correctly
 
 The roadmap has six stages, with a gate at the end of each. Stages 0 through 2 establish consistent data and return calculations for the later analysis. Skipping them is the usual cause of failure.
 
@@ -1770,7 +1657,7 @@ Stage 4: targets tied to the objective. Decide what the prediction is for before
 
 **Stage 5: reporting.** Every published statistic states its convention. *Gate:* the annualised arithmetic mean behind the Sharpe ratio in the tearsheet exceeds the compound growth of the equity curve by $\hat\sigma_{\text{ann}}^2/2$. Equivalently, recomputing that Sharpe on log returns lowers it by $\hat\sigma_{\text{ann}}/2$ (§8.3). The team can state this without checking.
 
-### 14.4 Advice for someone starting today
+### 13.4 Advice for someone starting today
 
 These recommendations condense the chapter for a practitioner starting work in this area.
 
@@ -1785,19 +1672,19 @@ These recommendations condense the chapter for a practitioner starting work in t
 9. **Plot prices on a log axis.** A linear axis understates the early moves in any long price history.
 10. Fix total-return construction and split adjustment first. They are worth more basis points than everything else in this chapter combined.
 
-### 14.5 What is and is not known
+### 13.5 What is and is not known
 
 This subsection states the epistemic status of the chapter as a whole.
 
 **Settled.** All of Part I. The impossibility theorem, the identity catalogue, the moment relations, the closure argument, and the monotone-invariance result for trees are mathematics, and they will not change. The stylized facts of §4.3 are as well replicated as anything in empirical finance.
 
-**Contested.** Three questions remain open. The first question is whether the return variance is finite. This matters because every $\sigma^2/2$ correction in this chapter assumes it is (§1.5). The tail-index estimates that support finiteness are themselves fragile. The defensible position is that finite variance is a working assumption that fits daily liquid-equity data adequately. No one should rely on it for tail risk. The second question is whether maximising expected log wealth is a normative criterion (§7.1). Samuelson's objection is mathematically correct. The practical case for fractional Kelly is nonetheless strong. The two positions do not contradict each other. The third question is whether the log-versus-level distinction in cointegration matters empirically for pairs trading (§6.4). Practitioners disagree, and the published evidence is thin.
+**Contested.** Three questions remain open. The first question is whether the return variance is finite. This matters because every $\sigma^2/2$ correction in this chapter assumes it is (§1.5). The tail-index estimates that support finiteness are themselves fragile. The defensible position is that finite variance is a working assumption that fits daily liquid-equity data adequately. No one should rely on it for tail risk. The second question is whether maximising expected log wealth is a normative criterion (§7.1). The objection from expected utility is mathematically correct. The practical case for fractional Kelly is nonetheless strong. The two positions do not contradict each other. The third question is whether the log-versus-level distinction in cointegration matters empirically for pairs trading (§6.4). Practitioners disagree, and the published evidence is thin.
 
 **Unknown, and the largest gap.** No systematic empirical study of the log-versus-simple choice in machine-learning pipelines for finance appears in the published literature. Section 11 draws on three sources of support. The first is a theorem, monotone invariance, which is airtight. The second is an established econometric result imported from another field, the retransformation bias, which is also airtight. The third is practitioner reasoning about everything in between, and practitioner reasoning is not evidence. The experiment that would settle the question is easy to run. Fix a feature set, a model, and an evaluation protocol. Vary only the convention across raw features, derived features, and the target, on several asset classes and several horizons. [Hypothesis] The expected result is that raw features do not matter, derived features matter modestly, and the target matters a great deal. The retransformation term fully explains the effect on the target. This chapter reports no such experiment, and a search found no published version of it.
 
 In summary, the mathematics is complete, and the econometric consequences are well understood. The machine-learning question, which is the one most practitioners are asking in 2026, rests more on inference than on evidence.
 
-> ### §14 Key takeaways
+> ### §13 Key takeaways
 >
 > 1. The subject rests on one bijection, one impossibility theorem, and one correction term.
 > 2. Do not choose a convention globally. Choose one for each stage, and convert deliberately in exactly one named place.
@@ -1805,6 +1692,112 @@ In summary, the mathematics is complete, and the econometric consequences are we
 > 4. For tree models the question is provably moot on raw and cumulative return features, and it returns as soon as a feature averages.
 > 5. For targets, the convention depends on the objective: log for growth, simple for dollar P&L. Omitting the $\tfrac12 s^2(x)$ term can change rankings when conditional variances differ.
 > 6. The mathematics is settled. The finite-variance assumption and the normative status of Kelly are not, and the machine-learning question has almost no direct published evidence behind it.
+
+---
+
+## 14. Literature {#literature}
+
+This section records where the chapter's results come from and where the sources disagree. The body does not depend on it. The literature written directly on the choice between the two conventions is small. [Meucci (2010)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1586656){target="_blank"}, [Hudson & Gregoriou (2015)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1549328){target="_blank"}, [Dorfleitner (2003)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=302811){target="_blank"} and [Blume & Stambaugh (1983)](<https://doi.org/10.1016/0304-405X(83)90056-9>){target="_blank"} are most of it. For the definitions, [Campbell, Lo & MacKinlay (1997)](https://press.princeton.edu/books/hardcover/9780691043012/the-econometrics-of-financial-markets){target="_blank"} treat them in Chapter 1 and are the standard reference for the empirical methods of §6. [Tsay (2010)](https://onlinelibrary.wiley.com/doi/book/10.1002/9780470644560){target="_blank"} covers the definitions and the volatility models, and is the most directly usable of the books for implementation.
+
+§1. [Bachelier (1900)](https://www.numdam.org/item/ASENS_1900_3_17__21_0/){target="_blank"} modelled the price as an arithmetic Brownian motion and noted himself that this permits negative prices. [Osborne (1959)](https://doi.org/10.1287/opre.7.2.145){target="_blank"}, writing in *Operations Research*, argued for the log price on psychophysical grounds. [Mandelbrot (1963)](https://www.jstor.org/stable/2350970){target="_blank"} found fat tails in cotton prices and challenged the assumption of finite variance. [Samuelson (1965)](https://doi.org/10.1142/9789814566926_0002){target="_blank"} gave the martingale formalisation of efficiency and the geometric Brownian motion framing. [Fama (1965)](https://www.jstor.org/stable/2350752){target="_blank"} was the empirical companion. Through it the log convention became standard in empirical finance. [Black & Scholes (1973)](https://www.jstor.org/stable/1831029){target="_blank"} and [Merton (1973)](https://econpapers.repec.org/RePEc:rje:bellje:v:4:y:1973:i:spring:p:141-183){target="_blank"} built option pricing on lognormal prices. [Engle (1982)](https://www.jstor.org/stable/1912773){target="_blank"} made the conditional variance of log returns the modelled object. [Cootner (1964)](https://archive.org/details/randomcharactero00coot){target="_blank"} collected the random-walk literature, including the first English translation of Bachelier. The transformation family of §1.4 is due to [Box & Cox (1964)](https://www.jstor.org/stable/2984418){target="_blank"}.
+
+§2. [Aczél (1966)](https://archive.org/details/lecturesonfuncti0000jacz){target="_blank"} is the standard reference for the Cauchy equations in the impossibility proof. [Booth & Fama (1992)](https://doi.org/10.2469/faj.v48.n3.26){target="_blank"} set out the diversification return, and [Willenbrock (2011)](https://arxiv.org/abs/1109.1256){target="_blank"} gives the clearest exposition of the identity and argues that it is an artefact of rebalancing. Booth co-founded Dimensional Fund Advisors, which sells diversified portfolios. Practitioner sources on this quantity come from firms that sell diversification, and that interest bears on their framing of it as a "return". The arithmetic is not in dispute.
+
+§3 and §4. [Bessembinder (2018)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2900447){target="_blank"} documents the skewness of compound stock returns over long horizons. [Hudson & Gregoriou (2015)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1549328){target="_blank"} work through the empirical consequences of the convention on real data, and [Dorfleitner (2003)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=302811){target="_blank"} shows that conclusions about distributions can reverse with it. [Cont (2001)](http://www-stat.wharton.upenn.edu/~steele/Resources/FTSResources/StylizedFacts/Cont2001.pdf){target="_blank"} is the usual list of stylized facts. [Ruppert & Matteson (2015)](https://link.springer.com/book/10.1007/978-1-4939-2614-5){target="_blank"} cover transformations and distributions with R code. [Bouchaud & Potters (2003)](https://www.cambridge.org/core/books/theory-of-financial-risk-and-derivative-pricing/1F3EBA5D6D3D4C2BA30ABEEEBAB50B03){target="_blank"} give a physicist's account of how badly the Gaussian assumption fails, and [McNeil, Frey & Embrechts (2015)](https://press.princeton.edu/books/hardcover/9780691166278/quantitative-risk-management){target="_blank"} treat tail modelling and the convention question in risk-factor mapping.
+
+§6. Fractional differencing comes from [Granger & Joyeux (1980)](https://doi.org/10.1111/j.1467-9892.1980.tb00297.x){target="_blank"} and [Hosking (1981)](https://doi.org/10.1093/biomet/68.1.165){target="_blank"}, and [López de Prado (2018)](https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086){target="_blank"} applied it to finance. [Engle (1982)](https://www.jstor.org/stable/1912773){target="_blank"} and [Bollerslev (1986)](<https://doi.org/10.1016/0304-4076(86)90063-1>){target="_blank"} give ARCH and GARCH. [Nelson (1991)](https://www.jstor.org/stable/2938260){target="_blank"} gives EGARCH, and [Hansen & Lunde (2005)](https://ideas.repec.org/a/jae/japmet/v20y2005i7p873-889.html){target="_blank"} test how hard GARCH(1,1) is to beat out of sample. [Andersen, Bollerslev, Diebold & Labys (2001)](https://www.nber.org/papers/w6961){target="_blank"} report that log realized volatility is close to Gaussian, their 2003 paper develops the forecasting framework, and [Barndorff-Nielsen & Shephard (2002)](https://ideas.repec.org/p/oxf/wpaper/71.html){target="_blank"} give the asymptotic theory. [Corsi (2009)](https://doi.org/10.1093/jjfinec/nbp001){target="_blank"} gives the HAR model. [Shreve (2004)](https://link.springer.com/book/10.1007/978-0-387-40101-0){target="_blank"} covers the Itô calculus. Cointegration follows [Engle & Granger (1987)](https://www.jstor.org/stable/1913236){target="_blank"} and [Johansen (1991)](https://www.jstor.org/stable/2938278){target="_blank"}. [Campbell & Shiller (1988)](https://pages.stern.nyu.edu/~dbackus/GE_asset_pricing/CampbellShiller%20RFS%2088.PDF){target="_blank"} log-linearised the present-value relation, [Campbell (1991)](https://www.jstor.org/stable/2233809){target="_blank"} used it to decompose return variance, and [Cochrane (2011)](https://doi.org/10.1111/j.1540-6261.2011.01671.x){target="_blank"} gives a later synthesis. The inference tools come from [Lo & MacKinlay (1988)](https://doi.org/10.1093/rfs/1.1.41){target="_blank"}, [Hansen & Hodrick (1980)](https://www.jstor.org/stable/1837056){target="_blank"}, [Newey & West (1987)](https://www.jstor.org/stable/1913610){target="_blank"} and [Stambaugh (1999)](<https://doi.org/10.1016/S0304-405X(99)00041-0>){target="_blank"}.
+
+§7. [Kelly (1956)](https://www.princeton.edu/~wbialek/rome/refs/kelly_56.pdf){target="_blank"} derived the growth criterion in information theory, and [Latané (1959)](https://www.jstor.org/stable/1826282){target="_blank"} derived it independently in finance. [Samuelson (1971)](https://finance.martinsewell.com/money-management/Samuelson1971.pdf){target="_blank"} criticised it, [Merton & Samuelson (1974)](<https://doi.org/10.1016/0304-405X(74)90009-9>){target="_blank"} formalised the criticism, and [Samuelson (1979)](http://www-stat.wharton.upenn.edu/~steele/Courses/434F2005/Context/Kelly%20Resources/Samuelson1979.pdf){target="_blank"} restated it in words of one syllable, except the last. [Markowitz (1976)](https://doi.org/10.1111/j.1540-6261.1976.tb03213.x){target="_blank"} defended the criterion, and [Thorp (2006)](https://gwern.net/doc/statistics/decision/2006-thorp.pdf){target="_blank"} makes the applied case for fractional sizing. The disagreement among these authors remains open, and reading both sides is more useful than reading either. The invariant, projection and pricing pipeline comes from [Meucci (2010)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1586656){target="_blank"}. [Meucci (2005)](https://link.springer.com/book/10.1007/978-3-540-27904-4){target="_blank"} develops it systematically, and [Fama & MacBeth (1973)](https://www.jstor.org/stable/1831028){target="_blank"} give the cross-sectional regression method that requires simple returns.
+
+§9. [Blume & Stambaugh (1983)](<https://doi.org/10.1016/0304-405X(83)90056-9>){target="_blank"} showed that the computation of returns can create an apparent size effect. [Roll (1983)](<https://doi.org/10.1016/0304-405X(83)90055-7>){target="_blank"}, in the same journal issue, is the companion paper. The idiosyncratic-volatility results of [Ang, Hodrick, Xing & Zhang (2006)](https://doi.org/10.1111/j.1540-6261.2006.00836.x){target="_blank"} use simple returns.
+
+§11. The retransformation literature that the chapter draws on comes mainly from outside finance. [Goldberger (1968)](https://www.jstor.org/stable/1909517){target="_blank"} stated the lognormal bias, [Duan (1983)](https://people.stat.sc.edu/hoyen/PastTeaching/STAT704-2022/Notes/Smearing.pdf){target="_blank"} proposed the smearing estimator, and [Manning (1998)](https://ideas.repec.org/a/eee/jhecon/v17y1998i3p283-295.html){target="_blank"} showed that heteroskedasticity breaks smearing too. This work, from health economics, maps most directly onto the finance case, and finance has largely not imported it. [Chen & Guestrin (2016)](https://arxiv.org/abs/1603.02754){target="_blank"} and [Ke et al. (2017)](https://papers.nips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html){target="_blank"} document the histogram construction behind the invariance argument. [Grinsztajn et al. (2022)](https://proceedings.neurips.cc/paper_files/paper/2022/file/0378c7692da36807bdec87ab043cdadc-Paper-Datasets_and_Benchmarks.pdf){target="_blank"} analyse why tree models and neural networks differ on tabular data, and [Shwartz-Ziv & Armon (2022)](https://arxiv.org/abs/2106.03253){target="_blank"} is a companion benchmark. [Gu, Kelly & Xiu (2020)](https://www.nber.org/papers/w25398){target="_blank"} is the benchmark study of machine learning in asset pricing. Its treatment of the inputs, which ranks each characteristic cross-sectionally and maps it to $[-1, 1]$, is as much a part of the benchmark as its comparison of models. [López de Prado (2018)](https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086){target="_blank"} also covers purged cross-validation. The book is idiosyncratic and sometimes over-claims.
+
+§12. The RiskMetrics technical document ([J.P. Morgan / Reuters, 1996](https://www.msci.com/documents/10199/5915b101-4206-4ba0-aee2-3449d5c7e95a){target="_blank"}) is the founding document of modern market-risk practice. It is a firm's technical document.
+
+**Recommended reading**
+
+1. [Meucci (2010)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1586656){target="_blank"}, for the distinction between aggregation across securities and across time, in three pages.
+2. [Campbell, Lo & MacKinlay (1997)](https://press.princeton.edu/books/hardcover/9780691043012/the-econometrics-of-financial-markets){target="_blank"}, Chapter 1, for careful definitions.
+3. [Cont (2001)](http://www-stat.wharton.upenn.edu/~steele/Resources/FTSResources/StylizedFacts/Cont2001.pdf){target="_blank"}, for the empirical properties of return data. For work on machine-learning features, read [Grinsztajn et al. (2022)](https://proceedings.neurips.cc/paper_files/paper/2022/file/0378c7692da36807bdec87ab043cdadc-Paper-Datasets_and_Benchmarks.pdf){target="_blank"} instead.
+4. [Hudson & Gregoriou (2015)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1549328){target="_blank"}, for the empirical consequences of the choice.
+5. [Manning (1998)](https://ideas.repec.org/a/eee/jhecon/v17y1998i3p283-295.html){target="_blank"}, for the retransformation problem.
+
+---
+
+## 15. References {#13-foundational-references}
+
+The list contains every work cited in this chapter and further works on its subjects.
+
+### Books
+
+- **Aczél, J. (1966).** [*Lectures on Functional Equations and Their Applications.*](https://archive.org/details/lecturesonfuncti0000jacz) Academic Press.
+- **Bouchaud, J.-P. & Potters, M. (2003).** [*Theory of Financial Risk and Derivative Pricing*, 2nd ed.](https://www.cambridge.org/core/books/theory-of-financial-risk-and-derivative-pricing/1F3EBA5D6D3D4C2BA30ABEEEBAB50B03) Cambridge University Press.
+- **Campbell, J. Y., Lo, A. W. & MacKinlay, A. C. (1997).** [*The Econometrics of Financial Markets.*](https://press.princeton.edu/books/hardcover/9780691043012/the-econometrics-of-financial-markets) Princeton University Press.
+- **Cootner, P. H., ed. (1964).** [*The Random Character of Stock Market Prices.*](https://archive.org/details/randomcharactero00coot) MIT Press.
+- **J.P. Morgan / Reuters (1996).** [*RiskMetrics — Technical Document*, 4th ed.](https://www.msci.com/documents/10199/5915b101-4206-4ba0-aee2-3449d5c7e95a)
+- **López de Prado, M. (2018).** [📖](book-summaries/advances_in_financial_machine_learning.html "Book abstract"){.book-summary} [*Advances in Financial Machine Learning.*](https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086) Wiley.
+- **McNeil, A. J., Frey, R. & Embrechts, P. (2015).** [📖](book-summaries/quantitative_risk_management.html "Book abstract"){.book-summary} [*Quantitative Risk Management*, revised ed.](https://press.princeton.edu/books/hardcover/9780691166278/quantitative-risk-management) Princeton University Press.
+- **Meucci, A. (2005).** [*Risk and Asset Allocation.*](https://link.springer.com/book/10.1007/978-3-540-27904-4) Springer.
+- **Ruppert, D. & Matteson, D. S. (2015).** [*Statistics and Data Analysis for Financial Engineering*, 2nd ed.](https://link.springer.com/book/10.1007/978-1-4939-2614-5) Springer.
+- **Shreve, S. E. (2004).** [*Stochastic Calculus for Finance II: Continuous-Time Models.*](https://link.springer.com/book/10.1007/978-0-387-40101-0) Springer.
+- **Tsay, R. S. (2010).** [*Analysis of Financial Time Series*, 3rd ed.](https://onlinelibrary.wiley.com/doi/book/10.1002/9780470644560) Wiley.
+
+### Papers
+
+- **Andersen, T. G., Bollerslev, T., Diebold, F. X. & Labys, P. (2001).** ["The Distribution of Realized Exchange Rate Volatility."](https://www.nber.org/papers/w6961) *Journal of the American Statistical Association* 96(453), 42–55.
+- **Andersen, T. G., Bollerslev, T., Diebold, F. X. & Labys, P. (2003).** ["Modeling and Forecasting Realized Volatility."](https://www.nber.org/papers/w8160) *Econometrica* 71(2), 579–625.
+- **Ang, A., Hodrick, R. J., Xing, Y. & Zhang, X. (2006).** ["The Cross-Section of Volatility and Expected Returns."](https://doi.org/10.1111/j.1540-6261.2006.00836.x) *Journal of Finance* 61(1), 259–299. [[paywalled]]
+- **Bachelier, L. (1900).** ["Théorie de la spéculation."](https://www.numdam.org/item/ASENS_1900_3_17__21_0/) *Annales scientifiques de l'École Normale Supérieure* (3) 17, 21–86.
+- **Barndorff-Nielsen, O. E. & Shephard, N. (2002).** ["Econometric Analysis of Realised Volatility and Its Use in Estimating Stochastic Volatility Models."](https://ideas.repec.org/p/oxf/wpaper/71.html) *Journal of the Royal Statistical Society, Series B* 64(2), 253–280.
+- **Bessembinder, H. (2018).** ["Do Stocks Outperform Treasury Bills?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2900447) *Journal of Financial Economics* 129(3), 440–457.
+- **Black, F. & Scholes, M. (1973).** ["The Pricing of Options and Corporate Liabilities."](https://www.jstor.org/stable/1831029) *Journal of Political Economy* 81(3), 637–654. [[paywalled]]
+- **Blume, M. E. & Stambaugh, R. F. (1983).** ["Biases in Computed Returns: An Application to the Size Effect."](https://doi.org/10.1016/0304-405X(83)90056-9) *Journal of Financial Economics* 12(3), 387–404. [[paywalled]]
+- **Bollerslev, T. (1986).** ["Generalized Autoregressive Conditional Heteroskedasticity."](https://doi.org/10.1016/0304-4076(86)90063-1) *Journal of Econometrics* 31(3), 307–327. [[paywalled]]
+- **Booth, D. G. & Fama, E. F. (1992).** ["Diversification Returns and Asset Contributions."](https://doi.org/10.2469/faj.v48.n3.26) *Financial Analysts Journal* 48(3), 26–32. [[paywalled]]
+- **Box, G. E. P. & Cox, D. R. (1964).** ["An Analysis of Transformations."](https://www.jstor.org/stable/2984418) *Journal of the Royal Statistical Society, Series B* 26(2), 211–252. [[paywalled]]
+- **Campbell, J. Y. & Shiller, R. J. (1988).** ["The Dividend-Price Ratio and Expectations of Future Dividends and Discount Factors."](https://pages.stern.nyu.edu/~dbackus/GE_asset_pricing/CampbellShiller%20RFS%2088.PDF) *Review of Financial Studies* 1(3), 195–228. Also [NBER w2100](https://www.nber.org/papers/w2100).
+- **Campbell, J. Y. (1991).** ["A Variance Decomposition for Stock Returns."](https://www.jstor.org/stable/2233809) *The Economic Journal* 101(405), 157–179. [[paywalled]]
+- **Chen, T. & Guestrin, C. (2016).** ["XGBoost: A Scalable Tree Boosting System."](https://arxiv.org/abs/1603.02754) *KDD '16*, 785–794.
+- **Cochrane, J. H. (2011).** ["Presidential Address: Discount Rates."](https://doi.org/10.1111/j.1540-6261.2011.01671.x) *Journal of Finance* 66(4), 1047–1108.
+- **Cont, R. (2001).** ["Empirical Properties of Asset Returns: Stylized Facts and Statistical Issues."](http://www-stat.wharton.upenn.edu/~steele/Resources/FTSResources/StylizedFacts/Cont2001.pdf) *Quantitative Finance* 1(2), 223–236.
+- **Corsi, F. (2009).** ["A Simple Approximate Long-Memory Model of Realized Volatility."](https://doi.org/10.1093/jjfinec/nbp001) *Journal of Financial Econometrics* 7(2), 174–196. [[paywalled]]
+- **Dorfleitner, G. (2003).** ["Why the Return Notion Matters."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=302811) *International Journal of Theoretical and Applied Finance* 6(1), 73–88.
+- **Duan, N. (1983).** ["Smearing Estimate: A Nonparametric Retransformation Method."](https://people.stat.sc.edu/hoyen/PastTeaching/STAT704-2022/Notes/Smearing.pdf) *Journal of the American Statistical Association* 78(383), 605–610.
+- **Engle, R. F. & Granger, C. W. J. (1987).** ["Co-integration and Error Correction: Representation, Estimation, and Testing."](https://www.jstor.org/stable/1913236) *Econometrica* 55(2), 251–276. [[paywalled]]
+- **Engle, R. F. (1982).** ["Autoregressive Conditional Heteroscedasticity with Estimates of the Variance of United Kingdom Inflation."](https://www.jstor.org/stable/1912773) *Econometrica* 50(4), 987–1007. [[paywalled]]
+- **Fama, E. F. & MacBeth, J. D. (1973).** ["Risk, Return, and Equilibrium: Empirical Tests."](https://www.jstor.org/stable/1831028) *Journal of Political Economy* 81(3), 607–636. [[paywalled]]
+- **Fama, E. F. (1965).** ["The Behavior of Stock-Market Prices."](https://www.jstor.org/stable/2350752) *Journal of Business* 38(1), 34–105. [[paywalled]]
+- **Goldberger, A. S. (1968).** ["The Interpretation and Estimation of Cobb-Douglas Functions."](https://www.jstor.org/stable/1909517) *Econometrica* 36(3), 464–472. [[paywalled]]
+- **Granger, C. W. J. & Joyeux, R. (1980).** ["An Introduction to Long-Memory Time Series Models and Fractional Differencing."](https://doi.org/10.1111/j.1467-9892.1980.tb00297.x) *Journal of Time Series Analysis* 1(1), 15–29. [[paywalled]]
+- **Grinsztajn, L., Oyallon, E. & Varoquaux, G. (2022).** ["Why Do Tree-Based Models Still Outperform Deep Learning on Typical Tabular Data?"](https://proceedings.neurips.cc/paper_files/paper/2022/file/0378c7692da36807bdec87ab043cdadc-Paper-Datasets_and_Benchmarks.pdf) *NeurIPS Datasets and Benchmarks.*
+- **Gu, S., Kelly, B. & Xiu, D. (2020).** ["Empirical Asset Pricing via Machine Learning."](https://www.nber.org/papers/w25398) *Review of Financial Studies* 33(5), 2223–2273.
+- **Hansen, L. P. & Hodrick, R. J. (1980).** ["Forward Exchange Rates as Optimal Predictors of Future Spot Rates."](https://www.jstor.org/stable/1837056) *Journal of Political Economy* 88(5), 829–853. [[paywalled]]
+- **Hansen, P. R. & Lunde, A. (2005).** ["A Forecast Comparison of Volatility Models: Does Anything Beat a GARCH(1,1)?"](https://ideas.repec.org/a/jae/japmet/v20y2005i7p873-889.html) *Journal of Applied Econometrics* 20(7), 873–889.
+- **Hosking, J. R. M. (1981).** ["Fractional Differencing."](https://doi.org/10.1093/biomet/68.1.165) *Biometrika* 68(1), 165–176. [[paywalled]]
+- **Hudson, R. S. & Gregoriou, A. (2015).** ["Calculating and Comparing Security Returns Is Harder Than You Think: A Comparison Between Logarithmic and Simple Returns."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1549328) *International Review of Financial Analysis* 38, 151–162. [[DOI]](https://doi.org/10.1016/j.irfa.2014.10.008)
+- **Johansen, S. (1991).** ["Estimation and Hypothesis Testing of Cointegration Vectors in Gaussian Vector Autoregressive Models."](https://www.jstor.org/stable/2938278) *Econometrica* 59(6), 1551–1580. [[paywalled]]
+- **Ke, G. et al. (2017).** ["LightGBM: A Highly Efficient Gradient Boosting Decision Tree."](https://papers.nips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html) *NeurIPS 30.*
+- **Kelly, J. L., Jr. (1956).** ["A New Interpretation of Information Rate."](https://www.princeton.edu/~wbialek/rome/refs/kelly_56.pdf) *Bell System Technical Journal* 35(4), 917–926.
+- **Latané, H. A. (1959).** ["Criteria for Choice Among Risky Ventures."](https://www.jstor.org/stable/1826282) *Journal of Political Economy* 67(2), 144–155. [[paywalled]]
+- **Lo, A. W. & MacKinlay, A. C. (1988).** ["Stock Market Prices Do Not Follow Random Walks: Evidence from a Simple Specification Test."](https://doi.org/10.1093/rfs/1.1.41) *Review of Financial Studies* 1(1), 41–66.
+- **Mandelbrot, B. (1963).** ["The Variation of Certain Speculative Prices."](https://www.jstor.org/stable/2350970) *Journal of Business* 36(4), 394–419. [[paywalled]]
+- **Manning, W. G. (1998).** ["The Logged Dependent Variable, Heteroscedasticity, and the Retransformation Problem."](https://ideas.repec.org/a/eee/jhecon/v17y1998i3p283-295.html) *Journal of Health Economics* 17(3), 283–295.
+- **Markowitz, H. M. (1976).** ["Investment for the Long Run: New Evidence for an Old Rule."](https://doi.org/10.1111/j.1540-6261.1976.tb03213.x) *Journal of Finance* 31(5), 1273–1286. [[paywalled]]
+- **Merton, R. C. & Samuelson, P. A. (1974).** ["Fallacy of the Log-Normal Approximation to Optimal Portfolio Decision-Making Over Many Periods."](https://doi.org/10.1016/0304-405X(74)90009-9) *Journal of Financial Economics* 1(1), 67–94. [[paywalled]]
+- **Merton, R. C. (1973).** ["Theory of Rational Option Pricing."](https://econpapers.repec.org/RePEc:rje:bellje:v:4:y:1973:i:spring:p:141-183) *Bell Journal of Economics and Management Science* 4(1), 141–183.
+- **Meucci, A. (2010).** ["Quant Nugget 2: Linear vs. Compounded Returns — Common Pitfalls in Portfolio Management."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1586656) *GARP Risk Professional*, April 2010, 49–51.
+- **Nelson, D. B. (1991).** ["Conditional Heteroskedasticity in Asset Returns: A New Approach."](https://www.jstor.org/stable/2938260) *Econometrica* 59(2), 347–370. [[paywalled]]
+- **Newey, W. K. & West, K. D. (1987).** ["A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix."](https://www.jstor.org/stable/1913610) *Econometrica* 55(3), 703–708. [[paywalled]]
+- **Osborne, M. F. M. (1959).** ["Brownian Motion in the Stock Market."](https://doi.org/10.1287/opre.7.2.145) *Operations Research* 7(2), 145–173. [[paywalled]]
+- **Roll, R. (1983).** ["On Computing Mean Returns and the Small Firm Premium."](https://doi.org/10.1016/0304-405X(83)90055-7) *Journal of Financial Economics* 12(3), 371–386. [[paywalled]]
+- **Samuelson, P. A. (1965).** ["Proof That Properly Anticipated Prices Fluctuate Randomly."](https://doi.org/10.1142/9789814566926_0002) *Industrial Management Review* 6(2), 41–49. [[paywalled]] The link is to the World Scientific reprint. The original journal is not online.
+- **Samuelson, P. A. (1971).** ["The 'Fallacy' of Maximizing the Geometric Mean in Long Sequences of Investing or Gambling."](https://finance.martinsewell.com/money-management/Samuelson1971.pdf) *Proceedings of the National Academy of Sciences* 68, 2493–2496.
+- **Samuelson, P. A. (1979).** ["Why We Should Not Make Mean Log of Wealth Big Though Years to Act Are Long."](http://www-stat.wharton.upenn.edu/~steele/Courses/434F2005/Context/Kelly%20Resources/Samuelson1979.pdf) *Journal of Banking and Finance* 3(4), 305–307.
+- **Shwartz-Ziv, R. & Armon, A. (2022).** ["Tabular Data: Deep Learning Is Not All You Need."](https://arxiv.org/abs/2106.03253) *Information Fusion* 81, 84–90.
+- **Stambaugh, R. F. (1999).** ["Predictive Regressions."](https://doi.org/10.1016/S0304-405X(99)00041-0) *Journal of Financial Economics* 54(3), 375–421. [[paywalled]]
+- **Thorp, E. O. (2006).** ["The Kelly Criterion in Blackjack, Sports Betting, and the Stock Market."](https://gwern.net/doc/statistics/decision/2006-thorp.pdf) In *Handbook of Asset and Liability Management*, Vol. 1, 385–428. North-Holland.
+- **Willenbrock, S. (2011).** ["Diversification Return, Portfolio Rebalancing, and the Commodity Return Puzzle."](https://arxiv.org/abs/1109.1256) *Financial Analysts Journal* 67(4), 42–49.
 
 ---
 
@@ -1827,8 +1820,8 @@ The main text uses many concepts without defining them. This appendix defines ea
 | [A.7 Order statistics, ranks, and monotone invariance](#a7) | §5.4, §11.2, §11.3 |
 | [A.8 Skewness and excess kurtosis](#a8) | §3.3, §4.3, §4.5 |
 | [A.9 The lognormal distribution](#a9) | §3.3, §3.4, §4.1, §11.5 |
-| [A.10 Heavy tails and the tail index](#a10) | §1.5, §4.3, §14.5 |
-| [A.11 Infinite divisibility and Lévy processes](#a11) | §4.2, §14.1 |
+| [A.10 Heavy tails and the tail index](#a10) | §1.5, §4.3, §13.5 |
+| [A.11 Infinite divisibility and Lévy processes](#a11) | §4.2, §13.1 |
 | [A.12 Likelihood ratios and the power of a test](#a12) | §4.6 |
 | [A.13 Heteroskedasticity and variance-stabilising transforms](#a13) | §2.5, §6.1, §11.5 |
 | [A.14 Brownian motion, arithmetic and geometric](#a14) | §1.5, §4.1, §6.3 |
@@ -1992,7 +1985,7 @@ $$\mathbb{P}(X > x) = x^{-\alpha}L(x), \qquad L \text{ slowly varying } \big(L(c
 
 Then $\mathbb{E}[|X|^{p}] < \infty$ exactly for $p < \alpha$. Finite variance therefore needs $\alpha > 2$, and finite kurtosis needs $\alpha > 4$. Estimates for daily equity returns are typically $\alpha \approx 3$–$5$. The variance is finite, and the fourth moment is marginal.
 
-**Why it appears here.** §1.5 presents Mandelbrot's stable-Paretian challenge, under which $\alpha < 2$ and the variance is infinite. §4.3 gives the modern estimates, and §14.5 flags finite variance as an assumption needed for its variance-based approximations.
+**Why it appears here.** §1.5 presents the stable-Paretian alternative, under which $\alpha < 2$ and the variance is infinite. §4.3 gives the modern estimates, and §13.5 flags finite variance as an assumption needed for its variance-based approximations.
 
 **Deeper.** Embrechts, Klüppelberg & Mikosch, *Modelling Extremal Events*; Hill, "A simple general approach to inference about the tail of a distribution," *Annals of Statistics* 3(5), 1975, 1163–1174, for the standard estimator and its fragility.
 
@@ -2006,7 +1999,7 @@ $$\ln \mathbb{E}\big[e^{i\theta X}\big] = i b\theta - \tfrac12 c\theta^2 + \int_
 
 Here $b$ is a drift, $c \ge 0$ is a diffusion coefficient, and $\Pi$ is a Lévy measure. The Gaussian, Poisson, variance-gamma, normal-inverse-Gaussian and $\alpha$-stable laws all qualify. Every infinitely divisible law is the time-1 marginal of a **Lévy process** (a process with stationary, independent increments).
 
-**Why it appears here.** §4.2 uses it as the decisive argument. Consistency across horizons requires the *additive* quantity to be infinitely divisible, and only log returns are additive. §14.1 restates the closure result among the consequences of the chapter's three generative ideas.
+**Why it appears here.** §4.2 uses it as the decisive argument. Consistency across horizons requires the *additive* quantity to be infinitely divisible, and only log returns are additive. §13.1 restates the closure result among the consequences of the chapter's three generative ideas.
 
 **Deeper.** Sato, *Lévy Processes and Infinitely Divisible Distributions*; Cont & Tankov, *Financial Modelling with Jump Processes*, ch. 3.
 
@@ -2370,33 +2363,6 @@ Quantile (pinball) loss for level $\tau$ is $L_\tau(e) = \max\big(\tau e,\, (\ta
 **Why it appears here.** §11.6 shows that squared error on log returns is crash-sensitive, while squared error on simple returns is rally-sensitive. It notes that Huber and quantile losses shrink the difference by down-weighting the tails in both conventions.
 
 **Deeper.** Huber, *Robust Statistics*, 2nd ed.; Koenker, *Quantile Regression*.
-
----
-
-## Appendix B: Additional works cited {#appendix-b-additional-works-cited}
-
-This appendix lists works cited in passing in the main text that do not appear in §13.
-
-- **Aczél, J. (1966).** [*Lectures on Functional Equations and Their Applications.*](https://archive.org/details/lecturesonfuncti0000jacz) Academic Press. — The standard reference for the Cauchy equations used in the impossibility proof of §2.2, including the regularity conditions that allow measurability to replace continuity.
-- Andersen, T. G., Bollerslev, T., Diebold, F. X. & Labys, P. (2001). ["The Distribution of Realized Exchange Rate Volatility."](https://www.nber.org/papers/w6961) *Journal of the American Statistical Association* 96(453), 42–55. — The empirical companion to their 2003 *Econometrica* paper. The paper is the source of the observation that log realized volatility is close to Gaussian (§6.2).
-- Ang, A., Hodrick, R. J., Xing, Y. & Zhang, X. (2006). ["The Cross-Section of Volatility and Expected Returns."](https://doi.org/10.1111/j.1540-6261.2006.00836.x) *Journal of Finance* 61(1), 259–299. [[paywalled]] — The idiosyncratic-volatility puzzle referenced in §9.3. The authors compute it on simple returns, so the bias described there does not apply.
-- Box, G. E. P. & Cox, D. R. (1964). ["An Analysis of Transformations."](https://www.jstor.org/stable/2984418) *Journal of the Royal Statistical Society, Series B* 26(2), 211–252. [[paywalled]] — The transformation family of §1.4, and the general theory of variance-stabilising transforms behind §2.5.
-- **Campbell, J. Y. (1991).** ["A Variance Decomposition for Stock Returns."](https://www.jstor.org/stable/2233809) *The Economic Journal* 101(405), 157–179. [[paywalled]] — Decomposes realised return variance into cash-flow news and discount-rate news using the log-linearisation of §6.5.
-- **Chen, T. & Guestrin, C. (2016).** ["XGBoost: A Scalable Tree Boosting System."](https://arxiv.org/abs/1603.02754) *KDD '16*, 785–794. — Documents the weighted quantile sketch whose order-statistic basis preserves the monotone invariance of §11.2.
-- **Cochrane, J. H. (2011).** ["Presidential Address: Discount Rates."](https://doi.org/10.1111/j.1540-6261.2011.01671.x) *Journal of Finance* 66(4), 1047–1108. — The modern synthesis of the log-linear present-value framework of §6.5.
-- **Corsi, F. (2009).** ["A Simple Approximate Long-Memory Model of Realized Volatility."](https://doi.org/10.1093/jjfinec/nbp001) *Journal of Financial Econometrics* 7(2), 174–196. [[paywalled]] — The HAR model, usually fit on log realized variance (§6.2).
-- Fama, E. F. & MacBeth, J. D. (1973). ["Risk, Return, and Equilibrium: Empirical Tests."](https://www.jstor.org/stable/1831028) *Journal of Political Economy* 81(3), 607–636. [[paywalled]] — The cross-sectional regression methodology that requires simple returns (§7.2).
-- **Goldberger, A. S. (1968).** ["The Interpretation and Estimation of Cobb-Douglas Functions."](https://www.jstor.org/stable/1909517) *Econometrica* 36(3), 464–472. [[paywalled]] — The earliest widely cited statement of the lognormal retransformation bias of §11.5.
-- Hansen, L. P. & Hodrick, R. J. (1980). ["Forward Exchange Rates as Optimal Predictors of Future Spot Rates."](https://www.jstor.org/stable/1837056) *Journal of Political Economy* 88(5), 829–853. [[paywalled]] — Standard errors for overlapping-observation regressions (§6.6).
-- Hansen, P. R. & Lunde, A. (2005). ["A Forecast Comparison of Volatility Models: Does Anything Beat a GARCH(1,1)?"](https://ideas.repec.org/a/jae/japmet/v20y2005i7p873-889.html) *Journal of Applied Econometrics* 20(7), 873–889. — The 330-model comparison behind the claim in §A.20 that GARCH(1,1) is hard to beat out-of-sample.
-- **Hosking, J. R. M. (1981).** ["Fractional Differencing."](https://doi.org/10.1093/biomet/68.1.165) *Biometrika* 68(1), 165–176. [[paywalled]] — With Granger & Joyeux (1980), the basis for §6.1.
-- **Johansen, S. (1991).** ["Estimation and Hypothesis Testing of Cointegration Vectors in Gaussian Vector Autoregressive Models."](https://www.jstor.org/stable/2938278) *Econometrica* 59(6), 1551–1580. [[paywalled]] — The multivariate cointegration procedure referenced in §6.1 and §6.4.
-- **Ke, G. et al. (2017).** ["LightGBM: A Highly Efficient Gradient Boosting Decision Tree."](https://papers.nips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html) *NeurIPS 30.* — Histogram construction over sorted feature values. See §11.2.
-- Newey, W. K. & West, K. D. (1987). ["A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix."](https://www.jstor.org/stable/1913610) *Econometrica* 55(3), 703–708. [[paywalled]] — §6.6.
-- **J.P. Morgan / Reuters (1996).** [*RiskMetrics — Technical Document*, 4th ed.](https://www.msci.com/documents/10199/5915b101-4206-4ba0-aee2-3449d5c7e95a) — The founding document of modern market-risk practice, and an early instance of the invariant/projection/pricing discipline of §7.3.
-- **Roll, R. (1983).** ["On Computing Mean Returns and the Small Firm Premium."](https://doi.org/10.1016/0304-405X(83)90055-7) *Journal of Financial Economics* 12(3), 371–386. [[paywalled]] — Companion to Blume & Stambaugh (1983). It shows how the choice of return-computation method changes a measured anomaly.
-- **Stambaugh, R. F. (1999).** ["Predictive Regressions."](https://doi.org/10.1016/S0304-405X(99)00041-0) *Journal of Financial Economics* 54(3), 375–421. [[paywalled]] — The small-sample bias in regressions with a persistent predictor (§6.6).
-- **Thorp, E. O. (2006).** ["The Kelly Criterion in Blackjack, Sports Betting, and the Stock Market."](https://gwern.net/doc/statistics/decision/2006-thorp.pdf) In *Handbook of Asset and Liability Management*, Vol. 1, 385–428. North-Holland. — The applied defence of fractional Kelly referenced in §7.1.
 
 ---
 

@@ -52,7 +52,7 @@ Machine learning can improve predictions, but causal interpretation still requir
 - **Part III (§6–§7): identification.** §6 explains endogeneity, the reason a regression coefficient differs from a causal effect. §7 surveys the research designs that address it: experiments, instruments, panels, difference-in-differences, regression discontinuity, synthetic control, and structural models.
 - **Part IV (§8): time series.** §8 covers what changes when observations have a time order, from autoregressions to unit roots, cointegration, VARs, volatility models, breaks, and forecast evaluation.
 - **Part V (§9–§11): practice.** §9 covers the econometrics specific to finance: predictive regressions, event studies, asset-pricing tests, panel standard errors, and the replication debate. §10 covers prediction, model selection, and machine learning. §11 covers workflow, reporting, and a catalogue of failure modes.
-- **Part VI (§12–§15): synthesis.** §12 collects the taxonomy and the equivalences. §13 gives the history. §14 gives the synthesis and a decision tree. §15 lists the references.
+- **Part VI (§12–§15): synthesis.** §12 collects the taxonomy and the equivalences. §13 gives the synthesis and a decision tree. §14 records where the ideas come from, and a reader can skip it: the body does not depend on it. §15 lists the references.
 
 Readers short of time should read four parts. **§1.5–§1.6** cover the master form and the sandwich. **§3.4–§3.5** explain what "controlling for" does and what leaving something out costs. **§4.4** shows why 5,000 observations can carry the information of 840. **§6.5** covers the controls that create bias instead of removing it. Readers who work on return prediction should add §2.5, §8.3, §9.2, and §10.6.
 
@@ -161,8 +161,8 @@ Part I — What econometrics is for
 **Part VI — Synthesis**
 
 12. [Taxonomy and equivalences](#12-taxonomy)
-13. [How the field evolved](#13-history)
-14. [Synthesis](#14-synthesis)
+13. [Synthesis](#14-synthesis)
+14. [Literature](#literature)
 15. [References](#15-references)
 
 - [Appendix A: Concepts and prerequisites](#appendix-a)
@@ -187,7 +187,7 @@ Econometrics studies economic relationships through statistical models and resea
 
 Interpreting a regression requires an argument connecting the computed coefficient to the question the analyst asks. That argument concerns the process that *generated* the data, not the data themselves. So two competent econometricians can run the same regression on the same data and disagree completely about what it means. They agree about the arithmetic and disagree about the data-generating process.
 
-An experimental comparison illustrates the importance of research design. In the 1970s the National Supported Work Demonstration randomly assigned disadvantaged workers to a job-training programme. Random assignment provided a benchmark estimate of the programme's effect on earnings. [LaLonde (1986)](https://ideas.repec.org/a/aea/aecrev/v76y1986i4p604-20.html){target="_blank"} set aside the experimental control group and substituted comparison samples drawn from standard household surveys. LaLonde then applied the non-experimental estimators that economists used at the time to evaluate training programmes. [Fact] The resulting estimates varied widely around the experimental benchmark. Many were far off. Some had the wrong sign. The specification tests of the day did not reliably separate the good estimates from the bad ones. That paper is a large part of why the field now discusses research design before it discusses estimators (§13).
+An experimental comparison illustrates the importance of research design. In the 1970s the National Supported Work Demonstration randomly assigned disadvantaged workers to a job-training programme. Random assignment provided a benchmark estimate of the programme's effect on earnings. One can set aside the experimental control group and substitute comparison samples from standard household surveys. One can then apply the non-experimental estimators that economists of the time used for training programmes. [Fact] The resulting estimates varied widely around the experimental benchmark ([LaLonde, 1986](https://ideas.repec.org/a/aea/aecrev/v76y1986i4p604-20.html){target="_blank"}). Many were far off. Some had the wrong sign. The specification tests of the day did not reliably separate the good estimates from the bad ones. This comparison is a large part of why research design now comes before the choice of estimator.
 
 Econometric analysis must state the conditions under which a statistic estimates the quantity of interest. These conditions determine how the result can inform an economic question.
 
@@ -197,13 +197,13 @@ Almost all economic and financial data are **observational**. They record the ou
 
 Agents who optimise generated the variation in the data, using information the econometrician does not see. People choose schooling partly on ability, which also affects earnings. Firms choose leverage partly on the stability of their cash flows, which also affects their risk. Investors buy funds after good performance, and the resulting inflows affect subsequent performance. Central banks raise rates when they expect inflation, so a regression without controls for expected inflation can make rate rises appear to cause the inflation they were responding to.
 
-In 1944 Trygve Haavelmo gave the field its framework. He treated observed economic data as a single draw from a joint probability distribution. A system of behavioural relationships generates that distribution. Examples are demand curves, decision rules, and pricing equations. The analyst wants to learn the relationships but can see only the distribution. **Identification** is the question of whether the relationships can be recovered from the distribution. The analyst must answer it before any estimation starts.
+The field's standard framework treats observed economic data as a single draw from a joint probability distribution. A system of behavioural relationships generates that distribution. Examples are demand curves, decision rules, and pricing equations. The analyst wants to learn the relationships but can see only the distribution. **Identification** is the question of whether the relationships can be recovered from the distribution. The analyst must answer it before any estimation starts.
 
 Three consequences recur throughout the chapter:
 
 1. **Correlation mixes effects with selection.** When a regressor is a choice, it is correlated with the reasons for the choice, and those reasons usually affect the outcome too (§6).
-2. Jointly determined variables cannot be regressed on each other and interpreted. Supply and demand set price and quantity together, so a scatter of price against quantity shows neither the supply curve nor the demand curve ([Working, 1927](https://doi.org/10.2307/1883501){target="_blank"}). The same holds for returns and order flow, volume and volatility, and fund flows and fund performance (§6.4).
-3. Relationships estimated under one regime can break when the regime changes. Agents re-optimise when policy or market structure changes, so a relationship that was stable in the past need not remain stable after an intervention ([Lucas, 1976](<https://doi.org/10.1016/s0167-2231(76)80003-6>){target="_blank"}). This is why models can work in backtests and fail in deployment (§7.8, §8.7).
+2. Jointly determined variables cannot be regressed on each other and interpreted. Supply and demand set price and quantity together, so a scatter of price against quantity shows neither the supply curve nor the demand curve. The same holds for returns and order flow, volume and volatility, and fund flows and fund performance (§6.4).
+3. Relationships estimated under one regime can break when the regime changes. Agents re-optimise when policy or market structure changes, so a relationship that was stable in the past need not remain stable after an intervention. This argument is the **Lucas critique**. It explains why models can work in backtests and fail in deployment (§7.8, §8.7).
 
 Much of finance appears to escape these problems. A trader who wants tomorrow's expected return asks a *prediction* question, not a causal one, and prediction does not need identification (§1.4). Two facts keep finance within the scope of the problem. First, a great deal of finance *is* causal. Examples are whether index inclusion moves prices, whether buybacks create value, and whether a regulation changes liquidity. Second, prediction has its own version of the problem. A predictive relationship is useful only if it holds in data the model has not seen. Re-optimisation and selection, described above, make such relationships unstable. The inference problems of §4 apply everywhere in full. They include dependent data, overlapping horizons, and many tested hypotheses.
 
@@ -394,7 +394,7 @@ A random variable is a model of what the data *could have been*. The **data-gene
 An estimate is uncertain because a different draw would have produced a different estimate, and a standard error quantifies that variation. A standard error is therefore meaningful only once the analyst states *what is being redrawn*. Two answers are standard.
 
 - **Sampling-based uncertainty.** The data are a random sample from a larger population, and the uncertainty concerns which units the sample happened to include. This is the textbook case, and it fits survey data.
-- **Design-based uncertainty.** The data cover the entire population of interest, such as all fifty US states or every stock in an index, so sampling variation in the usual sense does not arise. The random element is which units received the treatment, and therefore which potential outcome of each unit the analyst observes. [Abadie, Athey, Imbens & Wooldridge (2020)](https://arxiv.org/abs/1706.01778){target="_blank"} show that conventional standard errors remain sensible for causal questions under this reading, though they can be conservative. For purely descriptive questions about a fully observed population, conventional standard errors measure sampling variation that does not exist in the data.
+- **Design-based uncertainty.** The data cover the entire population of interest, such as all fifty US states or every stock in an index, so sampling variation in the usual sense does not arise. The random element is which units received the treatment, and therefore which potential outcome of each unit the analyst observes. Conventional standard errors remain sensible for causal questions under this reading, though they can be conservative. For purely descriptive questions about a fully observed population, conventional standard errors measure sampling variation that does not exist in the data.
 
 Finance has a third answer, which matters for everything that follows. A study of every listed stock does not sample the cross-section. **The sample is the history.** The relevant thought experiment is that the same economy could have produced a different sequence of shocks. The uncertainty concerns which history occurred. So the number of independent time periods usually governs precision in empirical finance, not the number of stocks (§2.5, §9.1).
 
@@ -442,7 +442,7 @@ An estimator $\hat\theta$ is a function of the sample, so it has a distribution.
 - **Consistency:** whether $\hat\theta \xrightarrow{p} \theta_0$ as the sample grows,
   that is, whether the estimator converges to the truth.
 
-Unbiasedness and consistency are logically independent. Using only the first observation, $\hat\mu = Y_1$, gives an unbiased estimator of a mean, but its variance never shrinks, so it is inconsistent. The OLS estimate of an autoregressive coefficient $\phi$ is biased downward in finite samples, by roughly $-(1+3\phi)/T$ ([Kendall, 1954](https://doi.org/10.2307/2332720){target="_blank"}), but it is consistent. The bias matters when $T$ is small and $\phi$ is near one, as §9.2 shows.
+Unbiasedness and consistency are logically independent. Using only the first observation, $\hat\mu = Y_1$, gives an unbiased estimator of a mean, but its variance never shrinks, so it is inconsistent. The OLS estimate of an autoregressive coefficient $\phi$ is biased downward in finite samples, by roughly $-(1+3\phi)/T$, but it is consistent. The bias matters when $T$ is small and $\phi$ is near one, as §9.2 shows.
 
 Econometrics relies on consistency more than on unbiasedness, because almost no estimator used in practice is unbiased. Instrumental variables, maximum likelihood, and every nonlinear estimator are biased in finite samples. In practice the analyst asks two things. The first is whether the estimator converges to the right quantity. The second is whether the sample is large enough that the remaining bias is small relative to the standard error.
 
@@ -464,7 +464,7 @@ The theorems have three consequences for practice:
 
 1. **The $\sqrt n$ rule.** Standard errors fall in proportion to $1/\sqrt n$, so halving a standard error takes four times the data. Equivalently, detecting an effect half as large requires a sample four times as big. Precision is expensive, and its cost rises quickly.
 2. The approximation concerns the sampling distribution of the average. The CLT makes no claim about whether individual observations are normal. It justifies $t$-tests on regression coefficients, which are weighted averages, with non-normal data. It does not justify treating tail probabilities of the data themselves as normal.
-3. **Heavy tails slow the approximation down.** When the variance exists but higher moments are large or infinite, the CLT still holds eventually, but the sample size it needs can be very large. [Fact] Daily equity returns have tails heavy enough that the fourth moment may not exist ([Cont, 2001](https://doi.org/10.1080/713665670){target="_blank"}). Estimators of their means and variances work tolerably well. Any statistic that depends on fourth moments is far less precise than its standard formula implies. Examples are sample kurtosis, the standard error of a variance estimate, and the non-normal standard error of a Sharpe ratio.
+3. **Heavy tails slow the approximation down.** When the variance exists but higher moments are large or infinite, the CLT still holds eventually, but the sample size it needs can be very large. [Fact] Daily equity returns have tails heavy enough that the fourth moment may not exist. Estimators of their means and variances work tolerably well. Any statistic that depends on fourth moments is far less precise than its standard formula implies. Examples are sample kurtosis, the standard error of a variance estimate, and the non-normal standard error of a Sharpe ratio.
 
 ## 2.5 Effective sample size: dependence reduces the number of observations
 
@@ -499,7 +499,7 @@ The same arithmetic holds across clusters. Suppose $n$ observations fall into gr
 
 **Overlapping observations** arise when financial returns use overlapping holding periods. A series of overlapping $h$-period returns built from $T$ one-period returns carries roughly the information of $T/h$ non-overlapping ones, for the purpose of estimating a mean. Forty years of monthly data on 12-month returns have 480 rows and about 40 independent observations.
 
-**Merton's asymmetry.** The precision of an estimated *mean* return depends on the calendar span of the data, not on how finely the data are sampled. The mean return over forty years is the total log price change divided by forty. Sampling daily instead of monthly does not change the endpoints. With an annual volatility of 16%, the standard error of a mean annual return estimated from 40 years is $16\%/\sqrt{40} = 2.5\%$. A 6% equity premium is therefore known only to within about $\pm 5$ percentage points at 95% confidence. *Variances* behave the opposite way. Summing squared high-frequency returns estimates the variance more and more precisely as the sampling interval shrinks ([Merton, 1980](https://www.nber.org/papers/w0444){target="_blank"}). This asymmetry explains a great deal of empirical finance. It explains three facts. Risk models work far better than return forecasts. The covariance matrix is estimable, but the mean vector is not. The evidence for any return anomaly is always weaker than its $t$-statistic implies.
+**Merton's asymmetry.** The precision of an estimated *mean* return depends on the calendar span of the data, not on how finely the data are sampled. The mean return over forty years is the total log price change divided by forty. Sampling daily instead of monthly does not change the endpoints. With an annual volatility of 16%, the standard error of a mean annual return estimated from 40 years is $16\%/\sqrt{40} = 2.5\%$. A 6% equity premium is therefore known only to within about $\pm 5$ percentage points at 95% confidence. *Variances* behave the opposite way. Summing squared high-frequency returns estimates the variance more and more precisely as the sampling interval shrinks. This asymmetry explains a great deal of empirical finance. It explains three facts. Risk models work far better than return forecasts. The covariance matrix is estimable, but the mean vector is not. The evidence for any return anomaly is always weaker than its $t$-statistic implies.
 
 ## 2.6 The delta method, and other tools for approximations
 
@@ -523,7 +523,7 @@ Three results let the analyst manipulate estimates in the same way as the number
 
 That interval is badly wrong, and the failure generalises. Two standard errors above the estimate, $\phi = 0.99$ implies a half-life of 69 periods. The interval's upper limit is $13.5 + 11 = 24.5$. The half-life is so nonlinear near $\phi = 1$ that a linear approximation across the confidence region is meaningless. Delta-method intervals mislead whenever a parameter lies near a boundary, whether a unit root, a variance near zero, or a correlation near one. Transform the endpoints of an interval for $\phi$ instead, or bootstrap (§4.9).
 
-A second example is the one that quants use most often. For independent, normally distributed returns, the delta method gives the standard error of an estimated per-period Sharpe ratio as approximately $\sqrt{(1 + \mathrm{SR}^2/2)/T}$ ([Lo, 2002](https://www.tandfonline.com/doi/abs/10.2469/faj.v58.n4.2453){target="_blank"}). In annual units, with a true Sharpe ratio of 0.5, that is about $1.06/\sqrt{\text{years}}$. The estimate needs around 18 years of data to reach two standard errors from zero.
+A second example is the one that quants use most often. For independent, normally distributed returns, the delta method gives the standard error of an estimated per-period Sharpe ratio as approximately $\sqrt{(1 + \mathrm{SR}^2/2)/T}$. In annual units, with a true Sharpe ratio of 0.5, that is about $1.06/\sqrt{\text{years}}$. The estimate needs around 18 years of data to reach two standard errors from zero.
 
 ## 2.7 When asymptotic approximations fail
 
@@ -680,11 +680,11 @@ The interpretation explains the effect of controls in a regression:
 
 Four consequences follow. Each returns later in the chapter.
 
-**1. Controls reduce the identifying variation.** The precision of $\hat\beta_1$ depends on how much residual variation remains. Let $R^2_{1\cdot2}$ be the $R^2$ from regressing $X_1$ on the controls. Relative to a regression with no controls, the **variance inflation factor** $1/(1 - R^2_{1\cdot 2})$ inflates the variance of $\hat\beta_1$. With $R^2_{1\cdot2} = 0.9$, the standard error is $\sqrt{10} = 3.2$ times larger. This is equivalent to a sample ten times smaller. "Multicollinearity" violates no assumption. It is a shortage of independent variation. For this reason Goldberger (1991) suggested renaming it "micronumerosity."
+**1. Controls reduce the identifying variation.** The precision of $\hat\beta_1$ depends on how much residual variation remains. Let $R^2_{1\cdot2}$ be the $R^2$ from regressing $X_1$ on the controls. Relative to a regression with no controls, the **variance inflation factor** $1/(1 - R^2_{1\cdot 2})$ inflates the variance of $\hat\beta_1$. With $R^2_{1\cdot2} = 0.9$, the standard error is $\sqrt{10} = 3.2$ times larger. This is equivalent to a sample ten times smaller. "Multicollinearity" violates no assumption. It is a shortage of independent variation. For this reason it is sometimes called "micronumerosity" (Goldberger, 1991).
 
 2. The estimate is local to the residual variation. Consider a regression of stock returns on analyst coverage that controls for firm size. Size explains most of the cross-sectional variation in coverage, so the data identify the coefficient from firms with *unusually* high or low coverage for their size. Those firms are unusual in other ways too, such as recent listings, controversy, or index membership. The estimate describes them, and extrapolating it to a typical firm is an additional assumption.
 
-3. Regression weights observations by the conditional variance of the regressor. With a binary treatment and a set of discrete controls, the OLS coefficient is a weighted average of the treatment–control differences within each cell of the controls. OLS weights each cell by its size times $p(1-p)$, where $p$ is the share treated in that cell ([Angrist, 1998](https://www.nber.org/papers/w5192){target="_blank"}). Cells where almost everyone or almost no one receives treatment get almost no weight. If the effect differs across cells, the regression coefficient is a variance-weighted average. It equals neither the average effect in the population nor the average effect on the treated. An unrepresentative subset can dominate this average ([Aronow & Samii, 2016](https://doi.org/10.1111/ajps.12185){target="_blank"}; [Słoczyński, 2022](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3619680){target="_blank"}).
+3. Regression weights observations by the conditional variance of the regressor. With a binary treatment and a set of discrete controls, the OLS coefficient is a weighted average of the treatment–control differences within each cell of the controls. OLS weights each cell by its size times $p(1-p)$, where $p$ is the share treated in that cell. Cells where almost everyone or almost no one receives treatment get almost no weight. If the effect differs across cells, the regression coefficient is a variance-weighted average. It equals neither the average effect in the population nor the average effect on the treated. An unrepresentative subset can dominate this average.
 
 4. Fixed effects and "partialling out" are FWL. Adding a dummy for every firm is algebraically identical to subtracting each firm's mean from both sides (§7.4). The double machine learning estimator of §10.5 uses FWL with flexible predictions in place of the linear first-step regressions.
 
@@ -743,7 +743,7 @@ Four errors are common.
 
 - **Log approximations fail for large coefficients.** In a log regression, a dummy coefficient of 0.3 is a 35% difference, not 30%, and $-0.3$ is $-26\%$, not $-30\%$.
 - The main effect in an interaction model applies where the other variable is zero. If $Z$ is firm size in dollars, $\beta_1$ is the effect of $X$ for a firm of size zero, which does not exist. Centre $Z$ at a meaningful value before interacting.
-- Logs of variables with zeros are not unit-free. Analysts often apply transforms such as $\log(1 + Y)$ or $\operatorname{arcsinh}(Y)$ to trading volume, counts, or R&D spending. They give coefficients that change when $Y$ is rescaled, so the "percentage" reading is not well defined ([Chen & Roth, 2024](https://doi.org/10.1093/qje/qjad054){target="_blank"}).
+- Logs of variables with zeros are not unit-free. Analysts often apply transforms such as $\log(1 + Y)$ or $\operatorname{arcsinh}(Y)$ to trading volume, counts, or R&D spending. Their coefficients change with the scale of $Y$, so the "percentage" reading is not well defined.
 - Predicting $\log Y$ is not predicting $Y$. $\exp(\mathbb{E}[\log Y \mid X])$ is the conditional *geometric* mean, which is below $\mathbb{E}[Y \mid X]$. Retransforming a log-scale forecast needs a correction ([Simple and Log Returns](log_returns.html) §11.5).
 
 "Holding other variables constant" needs its own warning. The phrase describes the arithmetic of the linear projection, a partial derivative of $X'\beta$. It describes no feasible change in the world. Suppose analyst coverage causes firms to grow. Then "the effect of coverage holding size constant" is the effect of coverage through every channel *except* size. That may not be the effect that anyone wanted (§6.5).
@@ -763,7 +763,7 @@ Textbooks list the assumptions of the linear model as if all were equally import
 
 [Fact] A failure of exogeneity gives the wrong answer. A failure of independence or homoskedasticity gives the wrong confidence in an answer. A failure of normality in a sample of reasonable size costs almost nothing.
 
-The **Gauss–Markov theorem** says that under the first five assumptions, OLS has the smallest variance among linear unbiased estimators. Three limitations qualify the theorem. The class of "linear unbiased" estimators is narrow. Efficiency is a second-order concern next to bias. Since [White (1980)](https://doi.org/10.2307/1912934){target="_blank"}, valid inference has not needed homoskedasticity at all. The theorem's main modern use is to show what is lost by *not* weighting when the error variance is known.
+The **Gauss–Markov theorem** says that under the first five assumptions, OLS has the smallest variance among linear unbiased estimators. Three limitations qualify the theorem. The class of "linear unbiased" estimators is narrow. Efficiency is a second-order concern next to bias. Heteroskedasticity-robust standard errors (§4.3) make inference valid without homoskedasticity. The theorem's main modern use is to show what is lost by *not* weighting when the error variance is known.
 
 ## 3.8 R-squared, and what it is not
 
@@ -779,7 +779,7 @@ $$
 \frac{\mathbb{E}[\mu_t^2]}{\gamma_r(1-R^2)\sigma^2} = \frac{\mu^2 + R^2\sigma^2}{\gamma_r(1-R^2)\sigma^2} = \frac{S^2 + R^2}{\gamma_r(1-R^2)} .
 $$
 
-Relative to no forecast, the expected return rises by a factor of $(1 + R^2/S^2)/(1 - R^2)$, which is approximately $1 + R^2/S^2$. The right benchmark for a predictive $R^2$ is the squared Sharpe ratio, not 1. A monthly Sharpe ratio of 0.12 (about 0.42 annualised) gives $S^2 = 0.0144$. A monthly $R^2$ of 0.5% would then raise the expected return by about 35%. This is the logic of [Campbell & Thompson (2008)](https://www.nber.org/papers/w11468){target="_blank"}. It explains why an out-of-sample $R^2$ that looks negligible can have economic value.
+Relative to no forecast, the expected return rises by a factor of $(1 + R^2/S^2)/(1 - R^2)$, which is approximately $1 + R^2/S^2$. The right benchmark for a predictive $R^2$ is the squared Sharpe ratio, not 1. A monthly Sharpe ratio of 0.12 (about 0.42 annualised) gives $S^2 = 0.0144$. A monthly $R^2$ of 0.5% would then raise the expected return by about 35%. This argument explains why an out-of-sample $R^2$ that looks negligible can have economic value.
 
 The same logic has a second consequence. The benchmark is so small that an in-sample $R^2$ of that size is also easy to produce by accident. A search over predictors, overlapping observations, or a persistent regressor can produce it (§9.2). The relevant statistic for prediction is the **out-of-sample** $R^2$,
 
@@ -842,25 +842,25 @@ The classical standard error is therefore the *most* restrictive special case, n
 
 ## 4.3 Heteroskedasticity
 
-Replacing the population meat with its sample analogue gives the **heteroskedasticity-robust** variance estimator, also called the **White** estimator ([White, 1980](https://doi.org/10.2307/1912934){target="_blank"}):
+Replacing the population meat with its sample analogue gives the **heteroskedasticity-robust** variance estimator, also called the **White** estimator:
 
 $$
 \hat V_{\text{HC}} = (\mathbf{X}'\mathbf{X})^{-1}\Big(\sum_{i=1}^n \hat e_i^2 X_iX_i'\Big)(\mathbf{X}'\mathbf{X})^{-1}.
 $$
 
-The estimator is consistent whatever form the heteroskedasticity takes. Several small-sample variants exist. HC1 rescales by $n/(n-k)$. HC2 and HC3 divide each squared residual by $(1 - \mathbf{P}_{ii})$ and $(1 - \mathbf{P}_{ii})^2$ respectively. This undoes the shrinkage of high-leverage residuals noted in §3.3. HC3 is close to a jackknife. It performs best in small samples with influential points ([MacKinnon & White, 1985](https://doi.org/10.1016/0304-4076(85)90158-7){target="_blank"}).
+The estimator is consistent whatever form the heteroskedasticity takes. Several small-sample variants exist. HC1 rescales by $n/(n-k)$. HC2 and HC3 divide each squared residual by $(1 - \mathbf{P}_{ii})$ and $(1 - \mathbf{P}_{ii})^2$ respectively. This undoes the shrinkage of high-leverage residuals noted in §3.3. HC3 is close to a jackknife. It performs best in small samples with influential points.
 
 Three practical points follow:
 
 - **Heteroskedasticity leaves $\hat\beta$ unbiased.** It distorts only the classical standard error, and it usually makes that standard error too small. This happens whenever the error variance is larger where the regressor is far from its mean. That pattern is typical, because small firms have both extreme characteristics and volatile returns.
 - [Practice] Recommendation: use robust standard errors by default. In samples of reasonable size, they lose almost nothing when the errors happen to be homoskedastic. They remain valid when the errors are not.
-- Weighting recovers efficiency when the variance is predictable. Weighted least squares divides each observation by its error standard deviation. Scaling returns by a volatility forecast before regressing is exactly this. It often improves the estimate more than any change of estimator does. A large gap between classical and robust standard errors also signals that the model is misspecified in some other way ([King & Roberts, 2015](https://doi.org/10.1093/pan/mpu015){target="_blank"}).
+- Weighting recovers efficiency when the variance is predictable. Weighted least squares divides each observation by its error standard deviation. Scaling returns by a volatility forecast before regressing is exactly this. It often improves the estimate more than any change of estimator does. A large gap between classical and robust standard errors also signals some other misspecification of the model.
 
 ## 4.4 Clustering
 
 Now drop independence. Suppose observations come in $G$ groups, such as states, industries, trading days, or firms. Suppose errors are correlated within a group and independent across groups. The task is to find how wrong the classical standard error becomes.
 
-**The Moulton factor.** Take equal group sizes $\bar n_g$, an intra-cluster correlation of the error $\rho_u$, and an intra-cluster correlation of the regressor $\rho_x$. The true variance of the OLS slope then exceeds the classical formula by approximately ([Moulton, 1990](https://doi.org/10.2307/2109724){target="_blank"})
+**The Moulton factor.** Take equal group sizes $\bar n_g$, an intra-cluster correlation of the error $\rho_u$, and an intra-cluster correlation of the regressor $\rho_x$. The true variance of the OLS slope then exceeds the classical formula by approximately
 
 $$
 \frac{\operatorname{Var}_{\text{true}}(\hat\beta)}{\operatorname{Var}_{\text{classical}}(\hat\beta)} \approx 1 + (\bar n_g - 1)\,\rho_x\,\rho_u .
@@ -911,14 +911,14 @@ where $\mathbf{X}_g$ and $\hat{\mathbf{e}}_g$ stack the observations in group $g
 
 **Where to cluster.** Two rules are in use, and they usually agree.
 
-- **The design rule.** Cluster at the level where the treatment or regressor was assigned, or where the sample was drawn. If a policy varies by state, cluster by state. [Abadie, Athey, Imbens & Wooldridge (2023)](https://arxiv.org/abs/1710.02926){target="_blank"} show that the design justifies clustering, not the presence of within-group residual correlation. They also show that clustering at a coarser level than the design requires can be unnecessarily conservative.
-- **The conservative rule.** Cluster at the broadest level at which errors might be correlated, provided there are enough clusters ([Cameron & Miller, 2015](https://doi.org/10.3368/jhr.50.2.317){target="_blank"}). Coarser clusters remove more dependence. They also leave fewer clusters from which to estimate the meat.
+- **The design rule.** Cluster at the level where the treatment or regressor was assigned, or where the sample was drawn. If a policy varies by state, cluster by state. The design justifies clustering. The presence of within-group residual correlation does not. Clustering at a coarser level than the design requires can be unnecessarily conservative.
+- **The conservative rule.** Cluster at the broadest level at which errors might be correlated, provided there are enough clusters. Coarser clusters remove more dependence. They also leave fewer clusters from which to estimate the meat.
 
-**Few clusters, and few treated clusters.** Cluster-robust inference is an asymptotic approximation in $G$. It degrades when clusters are few, when they are unequal in size, and above all when only a few of them are treated. A common rule of thumb calls fewer than 40 to 50 clusters few. The right panel above holds $G = 50$ and varies the number of treated clusters. [Simulated] With one treated cluster, the cluster-robust $t$-test rejects a true null 77% of the time. With two treated clusters it rejects 33% of the time, with five 12%, and with ten 8%. The reason is mechanical. A treated cluster's own dummy-like variation lets OLS fit that cluster's mean almost exactly. This forces that cluster's residual sum toward zero. That residual sum is precisely the piece of the meat that measures the treatment's noise. The **wild cluster bootstrap** is the standard remedy. It flips the signs of whole clusters' residuals at random and re-estimates ([Cameron, Gelbach & Miller, 2008](https://www.nber.org/papers/t0344){target="_blank"}). As the panel shows, it errs in the opposite direction with one or two treated clusters, where it almost never rejects. It becomes reliable from about five ([MacKinnon & Webb, 2017](https://doi.org/10.1002/jae.2508){target="_blank"}; [MacKinnon, Nielsen & Webb, 2023](https://arxiv.org/abs/2205.03285){target="_blank"}). With a single treated unit, cluster-based inference is not available at all, so the design has to change. The alternatives are randomisation inference (§7.2), synthetic control (§7.7), or the approach of [Conley & Taber (2011)](https://doi.org/10.1162/rest_a_00049){target="_blank"}.
+**Few clusters, and few treated clusters.** Cluster-robust inference is an asymptotic approximation in $G$. It degrades when clusters are few, when they are unequal in size, and above all when only a few of them are treated. A common rule of thumb calls fewer than 40 to 50 clusters few. The right panel above holds $G = 50$ and varies the number of treated clusters. [Simulated] With one treated cluster, the cluster-robust $t$-test rejects a true null 77% of the time. With two treated clusters it rejects 33% of the time, with five 12%, and with ten 8%. The reason is mechanical. A treated cluster's own dummy-like variation lets OLS fit that cluster's mean almost exactly. This forces that cluster's residual sum toward zero. That residual sum is precisely the piece of the meat that measures the treatment's noise. The **wild cluster bootstrap** is the standard remedy. It flips the signs of whole clusters' residuals at random and re-estimates. As the panel shows, it errs in the opposite direction with one or two treated clusters, where it almost never rejects. It becomes reliable from about five ([MacKinnon & Webb, 2017](https://doi.org/10.1002/jae.2508){target="_blank"}). With a single treated unit, cluster-based inference is not available at all, so the design has to change. The alternatives are randomisation inference (§7.2), synthetic control (§7.7), or the Conley–Taber method for designs with few policy changes.
 
-**Two dimensions at once.** Finance panels often have errors correlated both within firms over time and across firms at a date. **Two-way clustering** adds the firm-clustered and date-clustered meats. It subtracts the heteroskedasticity-robust meat that both double-count ([Cameron, Gelbach & Miller, 2011](https://www.nber.org/papers/t0327){target="_blank"}; [Thompson, 2011](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=914002){target="_blank"}). It needs many clusters in *both* dimensions. So §9.5 recommends it for panels of thousands of firms over decades, and not for ten years of annual data.
+**Two dimensions at once.** Finance panels often have errors correlated both within firms over time and across firms at a date. **Two-way clustering** adds the firm-clustered and date-clustered meats. It subtracts the heteroskedasticity-robust meat that both double-count. It needs many clusters in *both* dimensions. So §9.5 recommends it for panels of thousands of firms over decades, and not for ten years of annual data.
 
-**The canonical warning.** [Fact] [Bertrand, Duflo & Mullainathan (2004)](https://www.nber.org/papers/w8841){target="_blank"} took about 20 years of state-level data on women's wages from the Current Population Survey. They assigned fake "laws" to randomly chosen states and years. They then ran the standard difference-in-differences regression with conventional standard errors. The placebo laws were significant at 5% in up to 45% of simulations. Outcomes that are serially correlated within a state make the effective sample the number of states, not the number of state-years. Clustering by state fixes the problem when there are enough states.
+**Serially correlated outcomes.** [Fact] About 20 years of state-level data on women's wages from the Current Population Survey show the problem. Simulations assigned fake "laws" to random states and years. The standard difference-in-differences regression with conventional standard errors found them significant at 5% in up to 45% of runs ([Bertrand, Duflo & Mullainathan, 2004](https://www.nber.org/papers/w8841){target="_blank"}). Outcomes that are serially correlated within a state make the effective sample the number of states, not the number of state-years. Clustering by state fixes the problem when there are enough states.
 
 ## 4.5 Serial correlation and HAC standard errors
 
@@ -936,11 +936,11 @@ $$
 \hat\Omega_{\text{NW}} = \hat\Gamma_0 + \sum_{j=1}^{L}\Big(1 - \frac{j}{L+1}\Big)\big(\hat\Gamma_j + \hat\Gamma_j'\big).
 $$
 
-The linear **Bartlett weights** guarantee that the estimate is positive semi-definite, so that no variance comes out negative. The unweighted sum does not give this guarantee ([Newey & West, 1987](https://www.nber.org/papers/t0055){target="_blank"}). Such estimators are called **HAC**, for heteroskedasticity and autocorrelation consistent.
+The linear **Bartlett weights** guarantee that the estimate is positive semi-definite, so that no variance comes out negative. The unweighted sum does not give this guarantee. Such estimators are called **HAC**, for heteroskedasticity and autocorrelation consistent.
 
-**The bandwidth is a bias–variance choice.** Too small an $L$ misses autocorrelation and understates the variance. Too large an $L$ makes the variance estimate noisy. This fattens the tails of the $t$-statistic. The textbook rule $L = 0.75\,T^{1/3}$ tends to err by choosing too small a bandwidth. [Lazarus, Lewis, Stock & Watson (2018)](https://doi.org/10.1080/07350015.2018.1506926){target="_blank"} simulate a regression with $T = 200$ and a moderately persistent regressor and error. [Fact] They find that this rule with normal critical values rejects a true null 9% to 18% of the time at a nominal 5%, depending on the persistence. They recommend a much larger bandwidth, $L = 1.3\,T^{1/2}$, combined with **fixed-$b$** critical values. These critical values account for the noise in the variance estimate. An alternative is an equal-weighted cosine estimator with $\nu = 0.4\,T^{2/3}$ terms and Student-$t$ critical values with $\nu$ degrees of freedom. Both cut the distortions roughly in half.
+**The bandwidth is a bias–variance choice.** Too small an $L$ misses autocorrelation and understates the variance. Too large an $L$ makes the variance estimate noisy. This fattens the tails of the $t$-statistic. The textbook rule $L = 0.75\,T^{1/3}$ tends to err by choosing too small a bandwidth. [Fact] Consider a simulated regression with $T = 200$ and a moderately persistent regressor and error. This rule with normal critical values rejects a true null 9% to 18% of the time at a nominal 5%, depending on the persistence ([Lazarus, Lewis, Stock & Watson, 2018](https://doi.org/10.1080/07350015.2018.1506926){target="_blank"}). The recommended remedy is a much larger bandwidth, $L = 1.3\,T^{1/2}$, combined with **fixed-$b$** critical values. These critical values account for the noise in the variance estimate. An alternative is an equal-weighted cosine estimator with $\nu = 0.4\,T^{2/3}$ terms and Student-$t$ critical values with $\nu$ degrees of freedom. Both cut the distortions roughly in half.
 
-HAC inference fails most often in finance with **overlapping observations**. In a regression of $h$-month returns on a predictor using monthly data, consecutive dependent variables share $h - 1$ months. Under the null of no predictability, the error is a moving average of order $h - 1$, so Newey–West with at least $h - 1$ lags is consistent in principle. In a sample of realistic length, the test is far from the nominal size. [Simulated] With 40 years of monthly data and an exogenous, persistent predictor, Newey–West with $h$ lags rejects a true null 15% of the time at $h = 12$. It rejects 28% of the time at $h = 60$. Classical standard errors reject 57% and 78% of the time. [Hodrick (1992)](https://www.nber.org/papers/t0108){target="_blank"} proposed standard errors that impose the null of no predictability when estimating the meat. These keep the rejection rate at about 5% (§9.2).
+HAC inference fails most often in finance with **overlapping observations**. In a regression of $h$-month returns on a predictor using monthly data, consecutive dependent variables share $h - 1$ months. Under the null of no predictability, the error is a moving average of order $h - 1$, so Newey–West with at least $h - 1$ lags is consistent in principle. In a sample of realistic length, the test is far from the nominal size. [Simulated] With 40 years of monthly data and an exogenous, persistent predictor, Newey–West with $h$ lags rejects a true null 15% of the time at $h = 12$. It rejects 28% of the time at $h = 60$. Classical standard errors reject 57% and 78% of the time. **Hodrick standard errors** impose the null of no predictability when estimating the meat. They keep the rejection rate at about 5% (§9.2).
 
 The underlying rule comes from §2.5: a long-horizon regression has about $T/h$ independent observations, and no standard-error formula can create information that the data do not contain. A formula can only fail to account for the missing information.
 
@@ -948,7 +948,7 @@ The underlying rule comes from §2.5: a long-horizon regression has about $T/h$ 
 
 A **hypothesis test** is a rule for rejecting a null hypothesis. Its **size** is the probability of rejecting when the null is true. Its **power** is the probability of rejecting when a given alternative is true. Every section so far has aimed at keeping the actual size close to the nominal one.
 
-The **p-value** is the probability of a test statistic at least as extreme as the one observed, computed as if the null hypothesis were true. The computation implicitly assumes the model. It also assumes that this was the only test that would be run. The American Statistical Association's statement on p-values ([Wasserstein & Lazar, 2016](https://doi.org/10.1080/00031305.2016.1154108){target="_blank"}) lists the misreadings to avoid:
+The **p-value** is the probability of a test statistic at least as extreme as the one observed, computed as if the null hypothesis were true. The computation implicitly assumes the model. It also assumes that this was the only test that would be run. Four misreadings are common:
 
 - A p-value is **not** the probability that the null hypothesis is true.
 - A p-value is **not** the probability that the result "is due to chance."
@@ -988,9 +988,9 @@ Under the null and a correctly specified likelihood, the three tests are asympto
 
 A test with low power misses real effects. When it does find one, it exaggerates it. Estimates that pass a significance threshold are disproportionately those that overshot the true effect.
 
-A two-sided 5% test has 80% power when the true effect is about $1.96 + 0.84 = 2.8$ standard errors. That is the **minimum detectable effect**. Compute it *before* an analysis, not after. The right panel of the figure in §4.8 plots the exaggeration of statistically significant estimates against power. [Simulated] At 80% power, significant estimates overstate the true effect by 12% on average. At 50% power they overstate it by 41%, and at 18% power by a factor of 2.4. At very low power, a meaningful share of significant estimates even have the wrong sign. The share is about one in five at 6% power. The framework of "Type M" (magnitude) and "Type S" (sign) errors comes from [Gelman & Carlin (2014)](https://doi.org/10.1177/1745691614551642){target="_blank"}.
+A two-sided 5% test has 80% power when the true effect is about $1.96 + 0.84 = 2.8$ standard errors. That is the **minimum detectable effect**. Compute it *before* an analysis, not after. The right panel of the figure in §4.8 plots the exaggeration of statistically significant estimates against power. [Simulated] At 80% power, significant estimates overstate the true effect by 12% on average. At 50% power they overstate it by 41%, and at 18% power by a factor of 2.4. At very low power, a meaningful share of significant estimates even have the wrong sign. The share is about one in five at 6% power. These are called "Type M" (magnitude) and "Type S" (sign) errors.
 
-Low power is normal. [Ioannidis, Stanley & Doucouliagos (2017)](https://doi.org/10.1111/ecoj.12461){target="_blank"} surveyed 159 empirical economics literatures containing about 64,000 estimates. They put median statistical power at 18% or less. They estimate that nearly 80% of reported effects are exaggerated, typically by a factor of two. [Contested] The magnitudes depend on their meta-analytic estimate of each literature's true effect, which is itself uncertain. The direction of the conclusion is not in serious dispute.
+Low power is normal. Across 159 empirical economics literatures containing about 64,000 estimates, median statistical power was 18% or less. By estimate, nearly 80% of reported effects exaggerate the truth, typically by a factor of two ([Ioannidis, Stanley & Doucouliagos, 2017](https://doi.org/10.1111/ecoj.12461){target="_blank"}). [Contested] The magnitudes depend on the meta-analytic estimate of each literature's true effect, which is itself uncertain. The direction of the conclusion is not in serious dispute.
 
 **The finance version.** Suppose a strategy has a true annual Sharpe ratio of 0.3 and is backtested over ten years. Its expected $t$-statistic is $0.3 \times \sqrt{10} = 0.95$. The power of a 5% test is about 16%. If the backtest is nonetheless significant, the Sharpe ratio it reports averages about 0.8, roughly 2.6 times the true value. The strategies whose backtests look good enough to deploy are systematically the lucky ones. Selection on significance can therefore produce lower live performance even when the strategy's underlying return distribution is unchanged.
 
@@ -1019,9 +1019,9 @@ Real specification searches test specifications that depend on each other. Speci
 | False discovery rate | The expected *share* of rejections that are false | [Benjamini & Hochberg (1995)](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x){target="_blank"} | Screening many candidates, where some false positives are tolerable |
 | Best of many strategies | Whether the best performer beats a benchmark by more than luck | White's reality check; Hansen's SPA test; Romano–Wolf stepdown | Backtests and forecast comparisons (§9.6) |
 
-For the cross-section of stock returns, [Harvey, Liu & Zhu (2016)](https://www.nber.org/papers/w20592){target="_blank"} catalogue several hundred published return predictors. They argue that a new predictor should reach a $t$-statistic of about 3.0 rather than 2.0, given the search that produced the published predictors.
+For the cross-section of stock returns, several hundred published predictors reflect a large search. Given that search, a new predictor should reach a $t$-statistic of about 3.0 rather than 2.0 ([Harvey, Liu & Zhu, 2016](https://www.nber.org/papers/w20592){target="_blank"}).
 
-**Implicit multiplicity is the harder problem.** [Gelman & Loken (2014)](https://doi.org/10.1511/2014.111.460){target="_blank"} call it the **garden of forking paths**. A researcher who never runs more than one regression can still face a multiple-testing problem. The researcher chose the sample period, outlier rule, control set, horizon, and functional form after seeing the data. The researcher would have chosen differently had the data been different. A p-value is valid only if the analysis would have been the same for any data set. That premise is almost never true.
+**Implicit multiplicity is the harder problem.** It is called the **garden of forking paths**. A researcher who never runs more than one regression can still face a multiple-testing problem. The researcher chose the sample period, outlier rule, control set, horizon, and functional form after seeing the data. The researcher would have chosen differently had the data been different. A p-value is valid only if the analysis would have been the same for any data set. That premise is almost never true.
 
 The remedies share one idea. Separate the choices from the data used to evaluate them.
 
@@ -1036,7 +1036,7 @@ The remedies share one idea. Separate the choices from the data used to evaluate
 
 ## 4.9 The bootstrap
 
-The **bootstrap** approximates an estimator's sampling distribution by treating the sample as if it were the population. It draws many samples from the data with replacement, recomputes the estimate in each, and uses the spread of the recomputed estimates ([Efron, 1979](https://doi.org/10.1214/aos/1176344552){target="_blank"}). It replaces analytical derivations with computation. For complicated estimators it is often the only practical way to obtain a standard error.
+The **bootstrap** approximates an estimator's sampling distribution by treating the sample as if it were the population. It draws many samples from the data with replacement, recomputes the estimate in each, and uses the spread of the recomputed estimates. It replaces analytical derivations with computation. For complicated estimators it is often the only practical way to obtain a standard error.
 
 The one rule: resample the independent units. The bootstrap is valid only if its assumption about which units are independent is right. The meat makes the same assumption. The table matches the resampling scheme to the dependence.
 
@@ -1063,7 +1063,7 @@ Two refinements matter in practice. Bootstrapping the $t$-statistic (the **perce
 
 ## 4.10 Statistical significance and economic significance
 
-Statistical significance measures how clearly an estimate differs from zero relative to its noise. Economic significance measures whether the effect is large enough to matter. The two measures are independent. [McCloskey & Ziliak (1996)](https://econpapers.repec.org/RePEc:aea:jeclit:v:34:y:1996:i:1:p:97-114){target="_blank"} found that 70% of the full-length empirical papers in the *American Economic Review* in the 1980s did not distinguish between them.
+Statistical significance measures how clearly an estimate differs from zero relative to its noise. Economic significance measures whether the effect is large enough to matter. The two measures are independent. In the 1980s, 70% of the full-length empirical papers in the *American Economic Review* did not distinguish between the two ([McCloskey & Ziliak, 1996](https://econpapers.repec.org/RePEc:aea:jeclit:v:34:y:1996:i:1:p:97-114){target="_blank"}).
 
 The practical consequences:
 
@@ -1125,7 +1125,7 @@ $$
 
 **The intuition:** IV uses only the part of the variation in $X$ that $Z$ drives. It converts the effect of $Z$ on $Y$ into an effect of $X$ on $Y$ by dividing by how much $Z$ moved $X$.
 
-When $Z$ is binary, this is the **Wald estimator**. It is the difference in average outcomes between the $Z = 1$ and $Z = 0$ groups, divided by the difference in their average treatment. The canonical example is [Angrist (1990)](https://economics.mit.edu/sites/default/files/publications/Angrist%201990%20-%20Lifetime%20Earnings%20and%20the%20Vietname%20.pdf){target="_blank"}. The Vietnam-era draft lottery assigned men eligibility for conscription at random by birth date. Eligibility raised the probability of military service. Eligible men later earned less. The ratio of the earnings gap to the service gap estimates the effect of service itself. In the early 1980s, white veterans earned roughly 15% less than comparable non-veterans. Nobody chose a lottery number, which is the argument for exogeneity. The exclusion restriction is the assumption that the lottery affected earnings only by changing who served.
+When $Z$ is binary, this is the **Wald estimator**. It is the difference in average outcomes between the $Z = 1$ and $Z = 0$ groups, divided by the difference in their average treatment. A standard example is the Vietnam-era draft lottery. The lottery assigned men eligibility for conscription at random by birth date. Eligibility raised the probability of military service. Eligible men later earned less. The ratio of the earnings gap to the service gap estimates the effect of service itself. In the early 1980s, white veterans earned roughly 15% less than comparable non-veterans ([Angrist, 1990](https://economics.mit.edu/sites/default/files/publications/Angrist%201990%20-%20Lifetime%20Earnings%20and%20the%20Vietname%20.pdf){target="_blank"}). Nobody chose a lottery number, which is the argument for exogeneity. The exclusion restriction is the assumption that the lottery affected earnings only by changing who served.
 
 **Two-stage least squares.** With more instruments than endogenous regressors, 2SLS combines the instruments optimally under homoskedasticity. It projects $X$ on $Z$ and uses the fitted values:
 
@@ -1140,7 +1140,7 @@ IV is consistent but biased in finite samples. The bias is toward the OLS estima
 
 ## 5.3 GMM: more moments than parameters
 
-With $\ell$ moment conditions and $k < \ell$ parameters, the model is **over-identified**. The sample moments cannot all be set to zero at once. The **generalised method of moments** (GMM) instead makes them jointly as small as possible in a weighted sense ([Hansen, 1982](https://doi.org/10.2307/1912775){target="_blank"}):
+With $\ell$ moment conditions and $k < \ell$ parameters, the model is **over-identified**. The sample moments cannot all be set to zero at once. The **generalised method of moments** (GMM) instead makes them jointly as small as possible in a weighted sense:
 
 $$
 \hat\theta_{\text{GMM}} = \arg\min_\theta\; \bar\psi(\theta)'\,W\,\bar\psi(\theta),
@@ -1179,12 +1179,12 @@ $$
 \qquad M_{t+1}(\theta) = d\,\Big(\frac{C_{t+1}}{C_t}\Big)^{-\eta},
 $$
 
-where the **stochastic discount factor** $M_{t+1}$ in the power-utility example depends on consumption growth, a subjective discount factor $d$, and relative risk aversion $\eta$. The condition holds conditional on information at $t$. Any variable $Z_t$ known at $t$ therefore gives an unconditional moment condition $\mathbb{E}[Z_t(M_{t+1}(\theta)R_{t+1} - 1)] = 0$. [Hansen & Singleton (1982)](https://doi.org/10.2307/1911873){target="_blank"} estimated $d$ and $\eta$ this way. Almost all of empirical asset pricing can be written in this form. This form is the organising theme of Cochrane's *Asset Pricing* (2005).
+where the **stochastic discount factor** $M_{t+1}$ in the power-utility example depends on consumption growth, a subjective discount factor $d$, and relative risk aversion $\eta$. The condition holds conditional on information at $t$. Any variable $Z_t$ known at $t$ therefore gives an unconditional moment condition $\mathbb{E}[Z_t(M_{t+1}(\theta)R_{t+1} - 1)] = 0$. GMM estimates $d$ and $\eta$ from these conditions. Almost all of empirical asset pricing can be written in this form.
 
 **Two practical warnings.**
 
-- [Fact] Efficient GMM with many moments performs badly in finite samples. The estimated weighting matrix is noisy. Its inverse overweights moments that happen to look precise in the sample. [Altonji & Segal (1996)](https://www.nber.org/papers/t0156){target="_blank"} found large small-sample biases in efficient GMM for covariance structures. Equally weighted moments performed better. Iterated and continuously updated GMM help somewhat ([Hansen, Heaton & Yaron, 1996](https://doi.org/10.1080/07350015.1996.10524656){target="_blank"}).
-- [Practice] Statistical efficiency does not imply economic relevance. The efficient weighting matrix may concentrate on portfolio combinations that are estimated precisely but are economically uninteresting, such as extreme long–short positions. Asset-pricing tests therefore often use a pre-specified weighting matrix, such as equal weights on test portfolios. This lets the test judge the model on the returns that matter to an investor ([Hansen & Jagannathan, 1997](https://doi.org/10.1111/j.1540-6261.1997.tb04813.x){target="_blank"}).
+- [Fact] Efficient GMM with many moments performs badly in finite samples. The estimated weighting matrix is noisy. Its inverse overweights moments that happen to look precise in the sample. In small samples, efficient GMM for covariance structures shows large biases, and equally weighted moments perform better ([Altonji & Segal, 1996](https://www.nber.org/papers/t0156){target="_blank"}). Iterated and continuously updated GMM help somewhat.
+- [Practice] Statistical efficiency does not imply economic relevance. The efficient weighting matrix may concentrate on portfolio combinations that are estimated precisely but are economically uninteresting, such as extreme long–short positions. Asset-pricing tests therefore often use a pre-specified weighting matrix, such as equal weights on test portfolios. This lets the test judge the model on the returns that matter to an investor.
 
 ## 5.4 Maximum likelihood, and quasi-likelihood
 
@@ -1204,11 +1204,11 @@ $$
 
 In sandwich terms, the meat equals minus the bread. Then $Q^{-1}\Omega Q^{-1\prime}$ reduces to $\mathcal{I}(\theta_0)^{-1}$, the inverse **Fisher information**. This is the Cramér–Rao lower bound, so no regular consistent estimator is more precise. For the linear model with normal errors, the MLE of $\beta$ is exactly OLS.
 
-The equality follows from the model being right. When the density is misspecified, the MLE converges to a **pseudo-true** value. This is the parameter whose implied distribution is closest to the truth in Kullback–Leibler divergence. The two sides of the equality then no longer match ([White, 1982](https://doi.org/10.2307/1912526){target="_blank"}). The estimator is then a **quasi-maximum likelihood estimator** (QMLE). Its standard errors must use the full sandwich, with the Hessian for the bread and the outer product of the scores for the meat.
+The equality follows from the model being right. When the density is misspecified, the MLE converges to a **pseudo-true** value. This is the parameter whose implied distribution is closest to the truth in Kullback–Leibler divergence. The two sides of the equality then no longer match. The estimator is then a **quasi-maximum likelihood estimator** (QMLE). Its standard errors must use the full sandwich, with the Hessian for the bread and the outer product of the scores for the meat.
 
 Some quasi-likelihoods are robust, and some are not. This is the practical content of QMLE theory.
 
-- **Robust.** A Gaussian likelihood for a GARCH model gives consistent estimates of the mean and variance parameters even when returns are fat-tailed. This requires that the conditional mean and variance equations are right ([Bollerslev & Wooldridge, 1992](https://doi.org/10.1080/07474939208800229){target="_blank"}). The Poisson likelihood gives consistent estimates of an exponential conditional mean for any non-negative outcome, count or not. It also handles zeros that a log-linear regression cannot ([Santos Silva & Tenreyro, 2006](https://doi.org/10.1162/rest.88.4.641){target="_blank"}).
+- **Robust.** A Gaussian likelihood for a GARCH model gives consistent estimates of the mean and variance parameters even when returns are fat-tailed. This requires that the conditional mean and variance equations are right. The Poisson likelihood gives consistent estimates of an exponential conditional mean for any non-negative outcome, count or not. It also handles zeros that a log-linear regression cannot.
 - **Not robust.** Probit and logit coefficients are inconsistent when the latent error is heteroskedastic or has the wrong distribution, although average marginal effects are often approximately right. Censored-regression (Tobit) estimates depend heavily on normality.
 
 **When to use likelihood.** Likelihood is the right method in three situations. The first is when the distribution itself is the object of interest, as with volatility, tail risk, durations, and default probabilities. The second is when latent states must be filtered, as in the regime-switching models of [Market Regimes and Hidden Markov Models](market_regimes.html). The third is when efficiency in a small sample is worth the risk of misspecification.
@@ -1217,9 +1217,9 @@ Some quasi-likelihoods are robust, and some are not. This is the practical conte
 
 Everything so far targets conditional *means*. The same approach applies to any estimator defined by minimising a sum. Such estimators are known collectively as **M-estimators**.
 
-**Quantile regression** ([Koenker & Bassett, 1978](https://doi.org/10.2307/1913643){target="_blank"}) estimates how the conditional $q$-quantile of $Y$ depends on $X$. It minimises $\sum_i \rho_q(Y_i - X_i'\beta)$ with the asymmetric "check" loss $\rho_q(v) = v\,(q - \mathbb{1}\{v < 0\})$. The median regression, $q = 0.5$, is least absolute deviations. Quantile regression is the natural method for questions about tails. The conditional 5% quantile of a portfolio's return is a value-at-risk model ([Engle & Manganelli, 2004](https://doi.org/10.1198/073500104000000370){target="_blank"}). It is also robust to outliers in $Y$, though not in $X$. A quantile coefficient describes how a quantile of the *distribution* shifts. It does not measure the effect on the particular unit that sits at that quantile, unless units keep their ranks.
+**Quantile regression** estimates how the conditional $q$-quantile of $Y$ depends on $X$. It minimises $\sum_i \rho_q(Y_i - X_i'\beta)$ with the asymmetric "check" loss $\rho_q(v) = v\,(q - \mathbb{1}\{v < 0\})$. The median regression, $q = 0.5$, is least absolute deviations. Quantile regression is the natural method for questions about tails. The conditional 5% quantile of a portfolio's return is a value-at-risk model. It is also robust to outliers in $Y$, though not in $X$. A quantile coefficient describes how a quantile of the *distribution* shifts. It does not measure the effect on the particular unit that sits at that quantile, unless units keep their ranks.
 
-**Robust regression** ([Huber, 1964](https://doi.org/10.1214/aoms/1177703732){target="_blank"}) replaces squared loss with a loss that grows only linearly for large residuals, so a few extreme observations cannot dominate the fit. It changes the estimand as well as the estimator. In finance the extreme observations are often the economically important ones, so being "robust to the crash" is a modelling decision, not a technical fix.
+**Robust regression** replaces squared loss with a loss that grows only linearly for large residuals, so a few extreme observations cannot dominate the fit. It changes the estimand as well as the estimator. In finance the extreme observations are often the economically important ones, so being "robust to the crash" is a modelling decision, not a technical fix.
 
 ## 5.6 Shrinkage and the Bayesian reading
 
@@ -1235,14 +1235,13 @@ The penalty shrinks the coefficients toward zero, adds bias, and reduces varianc
 
 **The Bayesian reading.** Suppose the errors are normal with variance $\sigma^2$. Suppose also that the prior is that each coefficient is normal around zero with variance $\tau^2$. The posterior mean of $\beta$ is then exactly the ridge estimator with $\kappa = \sigma^2/\tau^2$. The LASSO is the posterior mode under a Laplace (double-exponential) prior. A penalty is a prior, and a prior is a penalty. Choosing $\kappa$ by cross-validation sets how strongly the analyst assumes that effects are small.
 
-Shrinkage can provably dominate the obvious estimator. [Fact] Suppose three or more means are estimated at once. Shrinking all the sample means toward a common value then gives a lower total mean squared error than the sample means themselves. This holds whatever the true means are. This is Stein's paradox. [Efron & Morris (1977)](https://doi.org/10.1038/scientificamerican0577-119){target="_blank"} explain it accessibly. In that setting, unbiasedness is not a virtue.
+Shrinkage can provably dominate the obvious estimator. [Fact] Suppose three or more means are estimated at once. Shrinking all the sample means toward a common value then gives a lower total mean squared error than the sample means themselves. This holds whatever the true means are. This is Stein's paradox. In that setting, unbiasedness is not a virtue.
 
 Shrinkage is useful in econometrics in three recurring settings.
 
 - **Many related effects.** Shrink estimates of skill for thousands of fund managers, or of accuracy for thousands of analysts, toward the group average in proportion to their noise. The raw extremes are mostly luck (empirical Bayes).
 - **Forecasting with many parameters.** Vector autoregressions with a "Minnesota" prior that shrinks
-  each variable toward a random walk forecast macroeconomic series far better than unrestricted ones
-  ([Litterman, 1986](https://doi.org/10.2307/1391384){target="_blank"}).
+  each variable toward a random walk forecast macroeconomic series far better than unrestricted ones.
 - **Covariance matrices.** The shrinkage estimators of [Portfolio
   Construction](portfolio_construction.html) are the same idea applied to $\Sigma$.
 
@@ -1287,13 +1286,13 @@ The ordering from §1.3 still holds. An analyst makes three choices: the orthogo
 
 ## 6.1 Potential outcomes
 
-The **potential outcomes** framework is the cleanest language for causal questions. Neyman proposed it, and [Rubin (1974)](https://doi.org/10.1037/h0037350){target="_blank"} developed it. For each unit $i$ and a binary treatment $D_i$, imagine two outcomes. The first, $Y_i(1)$, is what would happen if the unit were treated. The second, $Y_i(0)$, is what would happen if it were not. The unit's causal effect is the difference, $\tau_i = Y_i(1) - Y_i(0)$. The observed outcome is the potential outcome that matches the unit's treatment status:
+The **potential outcomes** framework is the cleanest language for causal questions. For each unit $i$ and a binary treatment $D_i$, imagine two outcomes. The first, $Y_i(1)$, is what would happen if the unit were treated. The second, $Y_i(0)$, is what would happen if it were not. The unit's causal effect is the difference, $\tau_i = Y_i(1) - Y_i(0)$. The observed outcome is the potential outcome that matches the unit's treatment status:
 
 $$
 Y_i = D_i\,Y_i(1) + (1 - D_i)\,Y_i(0).
 $$
 
-**The fundamental problem of causal inference** is that $\tau_i$ is never observed, because no unit is both treated and untreated at the same moment ([Holland, 1986](https://doi.org/10.1080/01621459.1986.10478354){target="_blank"}). Every causal estimate is therefore a statement about *averages*. The analyst must choose which average to estimate. The table lists the standard choices.
+**The fundamental problem of causal inference** is that $\tau_i$ is never observed, because no unit is both treated and untreated at the same moment. Every causal estimate is therefore a statement about *averages*. The analyst must choose which average to estimate. The table lists the standard choices.
 
 | Estimand | Definition | Answers |
 |---|---|---|
@@ -1329,7 +1328,7 @@ If treatment is assigned at random, it is independent of the potential outcomes:
 
 Randomisation balances *unobserved* characteristics as well as observed ones, in expectation. No other method does this. The randomised experiment is therefore the reference point for every design in §7. Each design argues that some feature of the world assigned treatment "as good as randomly" for some units. [Practice] Ask of any observational study what experiment it is trying to approximate and where the approximation breaks.
 
-Finance has a few genuine experiments. The best known is the SEC's **Regulation SHO pilot**. The SEC sorted the stocks in the 2004 Russell 3000 by listing market and trading volume. It designated every third one a pilot stock, exempt from short-sale price tests from May 2005 to August 2007 ([SEC, 2007](https://www.sec.gov/news/studies/2007/regshopilot020607.pdf){target="_blank"}). Dozens of papers have used the pilot to estimate the effects of short-selling constraints on outcomes from liquidity to earnings management ([Fang, Huang & Karpoff, 2016](https://doi.org/10.1111/jofi.12369){target="_blank"}). The pilot's heavy reuse taught a further lesson. [Heath, Ringgenberg, Samadi & Werner (2023)](https://www.federalreserve.gov/econres/ifdp/files/ifdp1339.pdf){target="_blank"} show that many results that were significant in isolation are no longer significant after a correction for multiple testing (§4.8). The correction applies because many outcomes are tested against the same experiment. A clean experiment does not protect against the garden of forking paths.
+Finance has a few genuine experiments. The best known is the SEC's **Regulation SHO pilot**. The SEC sorted the stocks in the 2004 Russell 3000 by listing market and trading volume. It designated every third one a pilot stock, exempt from short-sale price tests from May 2005 to August 2007 ([SEC, 2007](https://www.sec.gov/news/studies/2007/regshopilot020607.pdf){target="_blank"}). Dozens of papers have used the pilot to estimate the effects of short-selling constraints on outcomes from liquidity to earnings management. The pilot's heavy reuse taught a further lesson. Many results that were significant in isolation are no longer significant after a correction for multiple testing (§4.8) ([Heath, Ringgenberg, Samadi & Werner, 2023](https://www.federalreserve.gov/econres/ifdp/files/ifdp1339.pdf){target="_blank"}). The correction applies because many outcomes are tested against the same experiment. A clean experiment does not protect against the garden of forking paths.
 
 ## 6.4 Five routes to a correlated error
 
@@ -1345,21 +1344,21 @@ $$
 
 The **reliability ratio** $\lambda$ lies between 0 and 1, so classical measurement error **attenuates** the coefficient toward zero. A reliability of 0.5 halves it. Measurement error in the *outcome* adds noise without bias. With several regressors, measurement error in one regressor biases the others too, in directions that are hard to sign.
 
-Analysts most often miss a consequence in panels. Fixed effects and differencing remove signal and keep noise. Suppose the true regressor is persistent, with a correlation of 0.9 between adjacent periods. Suppose the measurement error is independent over time, with a reliability in levels of 0.8. First-differencing cuts the variance of the true regressor to $2(1 - 0.9) = 0.2$ of its level. It doubles the noise variance to $2 \times 0.25 = 0.5$ in the same units. The reliability of the differenced regressor is $0.2/(0.2 + 0.5) = 0.29$, down from 0.8 ([Griliches & Hausman, 1986](https://www.nber.org/papers/t0037){target="_blank"}). A "within-firm" estimate that is much smaller than the pooled one may therefore reflect attenuation, rather than confounding in the pooled regression.
+Analysts most often miss a consequence in panels. Fixed effects and differencing remove signal and keep noise. Suppose the true regressor is persistent, with a correlation of 0.9 between adjacent periods. Suppose the measurement error is independent over time, with a reliability in levels of 0.8. First-differencing cuts the variance of the true regressor to $2(1 - 0.9) = 0.2$ of its level. It doubles the noise variance to $2 \times 0.25 = 0.5$ in the same units. The reliability of the differenced regressor is $0.2/(0.2 + 0.5) = 0.29$, down from 0.8. A "within-firm" estimate that is much smaller than the pooled one may therefore reflect attenuation, rather than confounding in the pooled regression.
 
 Many regressors in finance are estimated with error. Examples are betas from a first-pass time-series regression (§9.4), expected returns proxied by characteristics, expectations proxied by analyst forecasts, and liquidity proxied by spreads.
 
-**3. Simultaneity.** The outcome also affects the regressor, because the two are determined together. The founding example is supply and demand. Two equations set quantity and price jointly. A regression of quantity on price estimates a mixture of the two curves, weighted by which curve's shocks happen to be larger. If demand shocks dominate, the regression recovers something close to the *supply* curve ([Working, 1927](https://doi.org/10.2307/1883501){target="_blank"}). Economists invented instrumental variables to solve exactly this problem (§7.3; [Stock & Trebbi, 2003](https://doi.org/10.1257/089533003769204416){target="_blank"}). Finance equivalents include order flow and returns, fund flows and performance, and trading volume and volatility. In the first pair, informed traders buy because they expect returns, and returns attract momentum traders.
+**3. Simultaneity.** The outcome also affects the regressor, because the two are determined together. The founding example is supply and demand. Two equations set quantity and price jointly. A regression of quantity on price estimates a mixture of the two curves, weighted by which curve's shocks happen to be larger. If demand shocks dominate, the regression recovers something close to the *supply* curve. Instrumental variables were developed to solve this problem (§7.3). Finance equivalents include order flow and returns, fund flows and performance, and trading volume and volatility. In the first pair, informed traders buy because they expect returns, and returns attract momentum traders.
 
-**4. Sample selection.** The outcome is observed only for a subsample chosen in a way related to the outcome. Wages are observed only for people who work, and fund returns only for funds that remain in operation. [Heckman (1979)](https://doi.org/10.2307/1912352){target="_blank"} showed that selection is an omitted variable. Within the selected sample, the expected error depends on the regressors through the probability of selection. Correcting for selection credibly requires a variable that affects selection but not the outcome. This requirement is an exclusion restriction.
+**4. Sample selection.** The outcome is observed only for a subsample chosen in a way related to the outcome. Wages are observed only for people who work, and fund returns only for funds that remain in operation. Selection is an omitted variable. Within the selected sample, the expected error depends on the regressors through the probability of selection. Correcting for selection credibly requires a variable that affects selection but not the outcome. This requirement is an exclusion restriction.
 
-The finance case is **survivorship bias**. [Fact] [Brown, Goetzmann, Ibbotson & Ross (1992)](https://terpconnect.umd.edu/~wermers/ftpsite/FAME/Brown_Goetzmann_Ibbotson_Ross.pdf){target="_blank"} showed that poorly performing funds disappear from the data. A sample truncated by survival can therefore display apparent persistence in performance even when none exists. A related problem is look-ahead bias in sample construction. Backtesting on today's index constituents, for example, guarantees that every stock in the sample remained listed to today.
+The finance case is **survivorship bias**. [Fact] Poorly performing funds disappear from the data. A sample truncated by survival can therefore display apparent persistence in performance even when none exists. A related problem is look-ahead bias in sample construction. Backtesting on today's index constituents, for example, guarantees that every stock in the sample remained listed to today.
 
 **5. Bad controls.** Conditioning on the wrong variable *creates* a correlation between the regressor and the error where none existed. This mechanism is the least intuitive of the five, because an action normally taken to reduce bias causes it. §6.5 treats it separately.
 
 ## 6.5 Causal graphs: confounders, mediators, colliders
 
-A **directed acyclic graph** (DAG) draws variables as nodes and direct causal effects as arrows ([Pearl, 2009](https://doi.org/10.1017/CBO9780511803161){target="_blank"}). Its value for applied work is that it settles mechanically which variables to control for. Three elementary structures cover almost every case. The diagram shows them.
+A **directed acyclic graph** (DAG) draws variables as nodes and direct causal effects as arrows. Its value for applied work is that it settles mechanically which variables to control for. Three elementary structures cover almost every case. The diagram shows them.
 
 ```mermaid
 flowchart TB
@@ -1420,7 +1419,7 @@ Finance has many colliders:
 - **Selecting on outcomes.** Studying "stocks that hit a 52-week high" or "funds that raised a second
   fund" conditions on a variable that depends on past returns.
 
-Two further lessons follow. First, "only control for pre-treatment variables" is necessary but not sufficient. A pre-treatment variable can still be a collider on a path between unobserved causes of treatment and outcome, although such cases usually produce small biases ([Cinelli, Forney & Pearl, 2024](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3689437){target="_blank"}). Second, graphs and potential outcomes complement each other. Graphs are best at deciding what to control for. Potential outcomes are best at defining estimands, handling heterogeneous effects, and connecting to design-based inference ([Imbens, 2020](https://www.nber.org/papers/w26104){target="_blank"}).
+Two further lessons follow. First, "only control for pre-treatment variables" is necessary but not sufficient. A pre-treatment variable can still be a collider on a path between unobserved causes of treatment and outcome, although such cases usually produce small biases. Second, graphs and potential outcomes complement each other. Graphs are best at deciding what to control for. Potential outcomes are best at defining estimands, handling heterogeneous effects, and connecting to design-based inference.
 
 ## 6.6 Selection on observables: regression, matching, and weighting
 
@@ -1431,7 +1430,7 @@ When no natural experiment is available, the fallback is to assume that the obse
 - **Overlap:** $0 < p(X_i) < 1$, where $p(x) = \Pr(D_i = 1 \mid X_i = x)$ is the **propensity score**.
   Every kind of unit has some chance of being in either group.
 
-Under both conditions, comparing treated and untreated units with the same covariates and then averaging identifies the ATE: $\text{ATE} = \mathbb{E}\big[\mathbb{E}[Y_i \mid D_i = 1, X_i] - \mathbb{E}[Y_i \mid D_i = 0, X_i]\big]$. [Rosenbaum & Rubin (1983)](https://doi.org/10.1093/biomet/70.1.41){target="_blank"} showed that if unconfoundedness holds given $X$, it holds given the scalar $p(X)$ alone. That result turns matching on many covariates into matching on one number.
+Under both conditions, comparing treated and untreated units with the same covariates and then averaging identifies the ATE: $\text{ATE} = \mathbb{E}\big[\mathbb{E}[Y_i \mid D_i = 1, X_i] - \mathbb{E}[Y_i \mid D_i = 0, X_i]\big]$. If unconfoundedness holds given $X$, it holds given the scalar $p(X)$ alone. That result turns matching on many covariates into matching on one number.
 
 The table lists the four families of estimator.
 
@@ -1446,15 +1445,15 @@ The table lists the four families of estimator.
 
 Overlap is the one condition that can be checked. Plot the estimated propensity score separately for treated and untreated units. Where the distributions do not overlap, the estimate extrapolates the effect from functional form. Inverse probability weights also grow without bound as $p(X)$ approaches 0 or 1. Trimming the sample to the region of common support changes the estimand, and the change is explicit.
 
-**The LaLonde question, forty years on.** [Dehejia & Wahba (1999)](https://www.nber.org/papers/w6586){target="_blank"} revisited LaLonde's data. They found that propensity score methods came close to the experimental benchmark on a subsample with two years of pre-programme earnings. [Smith & Todd (2005)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=286297){target="_blank"} showed that the result was sensitive to the sample and the specification. [Contested] The most recent reassessment, by [Imbens & Xu (2025)](https://arxiv.org/abs/2406.00827){target="_blank"}, finds that modern methods give robust estimates once covariate overlap is ensured. It also finds that robustness does not establish credibility. Validation exercises, such as placebo tests, have to judge whether the estimates can be read causally, not goodness of fit. The view here is that modern methods do not recover the benchmark because they are modern. The validation, not the estimator, separates good estimates from bad ones.
+**The job-training data, reanalysed.** On the data of the job-training comparison in §1.1, propensity score methods came close to the experimental benchmark on a subsample with two years of pre-programme earnings ([Dehejia & Wahba, 1999](https://www.nber.org/papers/w6586){target="_blank"}). That result was sensitive to the sample and the specification. [Contested] Modern methods give robust estimates once covariates overlap, but robustness does not establish credibility ([Imbens & Xu, 2025](https://arxiv.org/abs/2406.00827){target="_blank"}). Validation exercises, such as placebo tests, have to judge whether the estimates can be read causally, not goodness of fit. The view here is that modern methods do not recover the benchmark because they are modern. The validation, not the estimator, separates good estimates from bad ones.
 
 ## 6.7 Sensitivity analysis: how much confounding would overturn a result
 
 Unconfoundedness cannot be tested, because the confounders in question are unobserved. Instead, ask how strong an unobserved confounder would have to be to overturn the result. Then argue about whether a confounder that strong is plausible. Three approaches are in use.
 
-- **Selection on observables as a guide.** [Altonji, Elder & Taber (2005)](https://doi.org/10.1086/426036){target="_blank"} proposed using the degree of selection on observed characteristics to bound selection on unobserved ones.
-- **Coefficient stability, done properly.** [Oster (2019)](https://doi.org/10.1080/07350015.2016.1227711){target="_blank"} formalised the common practice of watching how a coefficient moves when controls are added. Movement is informative only relative to how much explanatory power the controls add. The method therefore uses the change in both the coefficient and the $R^2$. It reports $\delta$. This is the ratio of selection on unobservables to selection on observables that would drive the effect to zero, given an assumed maximum attainable $R^2$. Oster's suggested defaults are a maximum $R^2$ of 1.3 times the $R^2$ with controls, and $|\delta| > 1$ as the robustness threshold. [Contested] Researchers debate both the default and the premise that observed controls are representative of unobserved ones.
-- **Partial $R^2$ benchmarks.** [Cinelli & Hazlett (2020)](https://doi.org/10.1111/rssb.12348){target="_blank"} extend the OVB formula to report a **robustness value**. This is the minimum share of the residual variance of both the treatment and the outcome that a confounder would have to explain to eliminate the estimate. The number can be benchmarked against observed covariates, as in "a confounder would need to be three times as strongly related to treatment as firm size is."
+- **Selection on observables as a guide.** The degree of selection on observed characteristics can be used to bound selection on unobserved ones.
+- **Coefficient stability, done properly.** Oster's method formalises the common practice of watching how a coefficient moves when controls are added. Movement is informative only relative to how much explanatory power the controls add. The method therefore uses the change in both the coefficient and the $R^2$. It reports $\delta$. This is the ratio of selection on unobservables to selection on observables that would drive the effect to zero, given an assumed maximum attainable $R^2$. The suggested defaults are a maximum $R^2$ of 1.3 times the $R^2$ with controls, and $|\delta| > 1$ as the robustness threshold ([Oster, 2019](https://doi.org/10.1080/07350015.2016.1227711){target="_blank"}). [Contested] Researchers debate both the default and the premise that observed controls are representative of unobserved ones.
+- **Partial $R^2$ benchmarks.** An extension of the OVB formula reports a **robustness value**. This is the minimum share of the residual variance of both the treatment and the outcome that a confounder would have to explain to eliminate the estimate. The number can be benchmarked against observed covariates, as in "a confounder would need to be three times as strongly related to treatment as firm size is."
 
 [Practice] Recommendation: report any estimate that rests on selection on observables with a sensitivity statistic. An effect that a confounder half as strong as firm size would erase is a hypothesis. An effect that would need a confounder ten times as strong is evidence.
 
@@ -1499,7 +1498,7 @@ A **research design** is an argument that some source of variation in the regres
 
 **Identifying assumption.** Random assignment, SUTVA (§6.1), and no attrition that differs by treatment arm.
 
-**Estimation.** The difference in means. Adding pre-treatment covariates in a regression does not affect unbiasedness, but it can improve precision considerably. Interacting the treatment indicator with demeaned covariates guarantees that adjustment does not reduce precision in large samples ([Lin, 2013](https://doi.org/10.1214/12-aoas583){target="_blank"}). Never add covariates measured *after* treatment (§6.5).
+**Estimation.** The difference in means. Adding pre-treatment covariates in a regression does not affect unbiasedness, but it can improve precision considerably. Interacting the treatment indicator with demeaned covariates guarantees that adjustment does not reduce precision in large samples. Never add covariates measured *after* treatment (§6.5).
 
 **Inference.** Robust standard errors, clustered at the unit of randomisation. In small experiments, **randomisation inference** is exact. Recompute the statistic under every reassignment that could have happened. Then see where the actual statistic falls among them.
 
@@ -1525,7 +1524,7 @@ A **research design** is an argument that some source of variation in the regres
 
 **Intuition.** Find a variable that moves the regressor for reasons unrelated to the outcome's other causes. Use only the variation it creates (§5.2).
 
-**Estimand.** With a constant effect, IV estimates the structural coefficient. With effects that differ across units, IV estimates a **local average treatment effect** (LATE). The LATE is the average effect among **compliers**, the units whose treatment status the instrument changes ([Imbens & Angrist, 1994](https://www.nber.org/papers/t0118){target="_blank"}; [Angrist, Imbens & Rubin, 1996](https://www.nber.org/papers/t0136){target="_blank"}). Units that receive treatment whatever the instrument says contribute nothing. Units that go untreated whatever the instrument says also contribute nothing. Two consequences follow. Different valid instruments can legitimately give different answers, because they shift different compliers. A failed over-identification test may also reflect heterogeneous effects rather than invalid instruments.
+**Estimand.** With a constant effect, IV estimates the structural coefficient. With effects that differ across units, IV estimates a **local average treatment effect** (LATE). The LATE is the average effect among **compliers**, the units whose treatment status the instrument changes. Units that receive treatment whatever the instrument says contribute nothing. Units that go untreated whatever the instrument says also contribute nothing. Two consequences follow. Different valid instruments can legitimately give different answers, because they shift different compliers. A failed over-identification test may also reflect heterogeneous effects rather than invalid instruments.
 
 **Identifying assumptions.** IV rests on four assumptions, and the last two are untestable.
 
@@ -1537,11 +1536,11 @@ A **research design** is an argument that some source of variation in the regres
 
 **Estimation.** 2SLS. With many instruments, limited-information maximum likelihood (LIML) is less biased.
 
-**Inference.** Robust or clustered standard errors when the instrument is strong. When it may be weak, use tests whose size does not depend on instrument strength. The **Anderson–Rubin test** ([Anderson & Rubin, 1949](https://doi.org/10.1214/aoms/1177730090){target="_blank"}) regresses $Y - X\beta_0$ on the instruments and tests whether they matter. It is valid at any instrument strength in the just-identified case. Its confidence set is the collection of values of $\beta_0$ that it does not reject. [Moreira (2003)](https://doi.org/10.1111/1468-0262.00438){target="_blank"} extends the idea to over-identified models.
+**Inference.** Robust or clustered standard errors when the instrument is strong. When it may be weak, use tests whose size does not depend on instrument strength. The **Anderson–Rubin test** regresses $Y - X\beta_0$ on the instruments and tests whether they matter. It is valid at any instrument strength in the just-identified case. Its confidence set is the collection of values of $\beta_0$ that it does not reject. Moreira's **conditional likelihood ratio test** extends the idea to over-identified models.
 
 **Diagnostics.**
 
-- **The first stage.** The regression of the endogenous regressor on the instruments, $X_i = Z_i'\pi + v_i$, is the first stage. Report it, with a first-stage $F$-statistic for $\pi = 0$ that is robust to the dependence in the data. With heteroskedastic or clustered errors, that statistic is the "effective $F$" of [Montiel Olea & Pflueger (2013)](https://doi.org/10.1080/00401706.2013.806694){target="_blank"}, not the classical one.
+- **The first stage.** The regression of the endogenous regressor on the instruments, $X_i = Z_i'\pi + v_i$, is the first stage. Report it, with a first-stage $F$-statistic for $\pi = 0$ that is robust to the dependence in the data. With heteroskedastic or clustered errors, that statistic is the Montiel Olea–Pflueger "effective $F$", not the classical one.
 - **The reduced form.** Regress the outcome directly on the instrument. The reduced form is an ordinary regression and is immune to weak-instrument problems. If it is zero, there is no effect to find.
 - **Balance and placebos.** The instrument should not predict pre-determined characteristics, or outcomes that the treatment cannot affect.
 
@@ -1562,21 +1561,21 @@ A **research design** is an argument that some source of variation in the regres
 
 The dashed line in the right panel is the more important result. It shows how the $t$-test performs in only those samples whose first-stage $F$ exceeds 10. A literature that screens on $F > 10$ reports exactly these samples. [Simulated] When the true expected $F$ is 5, the samples that pass the screen reject the true null 44% of the time. The screen selects samples in which the first stage looks strong *by chance*. The first-stage and structural errors are correlated, so these samples are also the ones where the estimate is furthest from the truth.
 
-The published thresholds agree. [Fact] For one instrument, keeping the size of a nominal 5% test below 10% requires a first-stage $F$ above 16.38 ([Stock & Yogo, 2005](https://www.nber.org/papers/t0284){target="_blank"}). [Lee, McCrary, Moreira & Porter (2022)](https://arxiv.org/abs/2010.05058){target="_blank"} show that a true 5% test needs $F$ above 104.7. Equivalently, when $F$ is 10 the test needs a critical value of 3.43 instead of 1.96. They re-examine 57 IV papers in the *American Economic Review* and find that about half of the results presumed significant are not significant.
+The published thresholds agree. [Fact] For one instrument, keeping the size of a nominal 5% test below 10% requires a first-stage $F$ above 16.38 ([Stock & Yogo, 2005](https://www.nber.org/papers/t0284){target="_blank"}). A true 5% test needs $F$ above 104.7. Equivalently, when $F$ is 10 the test needs a critical value of 3.43 instead of 1.96. In a re-examination of 57 IV papers in the *American Economic Review*, about half of the results presumed significant are not significant ([Lee, McCrary, Moreira & Porter, 2022](https://arxiv.org/abs/2010.05058){target="_blank"}).
 
-*Invalid exclusion.* The instrument affects the outcome through another channel. Weather is a popular instrument, and [Mellon (2025)](https://doi.org/10.1111/ajps.12894){target="_blank"} catalogues close to two hundred variables that published studies have linked to weather. Each one is a potential channel that violates the exclusion restriction of every other weather-IV study.
+*Invalid exclusion.* The instrument affects the outcome through another channel. Weather is a popular instrument, and published studies have linked close to two hundred variables to it ([Mellon, 2025](https://doi.org/10.1111/ajps.12894){target="_blank"}). Each one is a potential channel that violates the exclusion restriction of every other weather-IV study.
 
 *Weak instruments amplify small violations.* The large-sample bias of IV is $\operatorname{Cov}(Z, u) / \operatorname{Cov}(Z, X)$. A weak first stage divides a small correlation with the error by a small correlation with the treatment. An instrument that is both slightly invalid and weak can be worse than OLS.
 
-*Many instruments.* 2SLS with many instruments over-fits the first stage and drifts toward OLS. [Fact] [Bound, Jaeger & Baker (1995)](https://doi.org/10.2307/2291055){target="_blank"} showed that *randomly generated* instruments could closely reproduce a famous estimate of the return to schooling. The original estimate used quarter of birth, interacted with many other variables, as instruments.
+*Many instruments.* 2SLS with many instruments over-fits the first stage and drifts toward OLS. [Fact] *Randomly generated* instruments can closely reproduce a famous estimate of the return to schooling ([Bound, Jaeger & Baker, 1995](https://doi.org/10.2307/2291055){target="_blank"}). The original estimate used quarter of birth, interacted with many other variables, as instruments.
 
-*Fragile inference in practice.* [Contested] [Young (2022)](https://doi.org/10.1016/j.euroecorev.2022.104112){target="_blank"} re-examined 1,309 IV regressions from 30 papers in the American Economic Association's journals. Young found that non-independent errors and high leverage distort size and power. Results then depend on a few clusters or observations. First-stage $F$ pretests were largely uninformative. IV estimates rarely rejected the OLS estimate, although they differed substantively from it.
+*Fragile inference in practice.* [Contested] In a re-examination of 1,309 IV regressions from 30 papers in the American Economic Association's journals, non-independent errors and high leverage distort size and power ([Young, 2022](https://doi.org/10.1016/j.euroecorev.2022.104112){target="_blank"}). Results then depend on a few clusters or observations. First-stage $F$ pretests were largely uninformative. IV estimates rarely rejected the OLS estimate, although they differed substantively from it.
 
-*The wrong estimand.* LATE is the effect for compliers, who may be unrepresentative. [Contested] Researchers debate whether this is a feature or a flaw ([Deaton, 2010](https://doi.org/10.1257/jel.48.2.424){target="_blank"}; [Imbens, 2010](https://doi.org/10.1257/jel.48.2.399){target="_blank"}).
+*The wrong estimand.* LATE is the effect for compliers, who may be unrepresentative. [Contested] Researchers debate whether this is a feature or a flaw (§7.8).
 
-*Shift-share instruments.* "Bartik" instruments combine exposure shares with aggregate shocks. The identifying variation can come from the shares or from the shocks. The assumptions needed differ in each case ([Goldsmith-Pinkham, Sorkin & Swift, 2020](https://www.nber.org/papers/w24408){target="_blank"}; [Borusyak, Hull & Jaravel, 2022](https://www.nber.org/papers/w24997){target="_blank"}).
+*Shift-share instruments.* "Bartik" instruments combine exposure shares with aggregate shocks. The identifying variation can come from the shares or from the shocks. The assumptions needed differ in each case.
 
-**In finance.** The mutual-fund flow instrument is a cautionary example. Large outflows force funds to sell their holdings. Researchers therefore used flow-induced selling as a source of price pressure unrelated to fundamentals ([Coval & Stafford, 2007](https://www.nber.org/papers/w11357){target="_blank"}; [Edmans, Goldstein & Jiang, 2012](https://doi.org/10.1111/j.1540-6261.2012.01738.x){target="_blank"}). A large literature then used it to study how mispricing affects corporate decisions. [Contested] [Wardlaw (2020)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3248750){target="_blank"} showed that the standard construction of the measure is mechanically a function of the stock's own realised return in the outflow quarter. With that component removed, the price effect is small and does not reverse. Many downstream results then fail to hold. An instrument that contains the outcome fails the exclusion restriction. Two more constructive uses are demand-system asset pricing, which instruments for prices with features of investors' mandates ([Koijen & Yogo, 2019](https://www.nber.org/papers/w21749){target="_blank"}), and monetary-policy surprises measured from futures prices (§8.5).
+**In finance.** The mutual-fund flow instrument is a cautionary example. Large outflows force funds to sell their holdings. Researchers therefore used flow-induced selling as a source of price pressure unrelated to fundamentals. A large literature then used it to study how mispricing affects corporate decisions. [Contested] The standard construction of the measure is mechanically a function of the stock's own realised return in the outflow quarter. With that component removed, the price effect is small and does not reverse ([Wardlaw, 2020](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3248750){target="_blank"}). Many downstream results then fail to hold. An instrument that contains the outcome fails the exclusion restriction. Two more constructive uses are demand-system asset pricing, which instruments for prices with features of investors' mandates, and monetary-policy surprises measured from futures prices (§8.5).
 
 **When preferred.** Prefer IV when some feature of the world moves the treatment for reasons plausibly unrelated to the outcome. The exclusion restriction must also be defensible channel by channel.
 
@@ -1596,7 +1595,7 @@ Here $\alpha_i$ absorbs every time-invariant characteristic of unit $i$, observe
 
 **Estimation.** The **within estimator** subtracts each unit's time average from every variable and runs OLS. By Frisch–Waugh–Lovell (§3.4), this is identical to including a dummy variable for every unit. With two periods, first-differencing gives the same estimate. The two-way version also removes date means. High-dimensional variants absorb interactions such as industry-by-year effects.
 
-**Random effects** assume that $\alpha_i$ is uncorrelated with the regressors. In exchange, they also use the between-unit variation. In economics that assumption is rarely credible, because the unobserved unit characteristic is usually the reason for concern. The **Hausman test** compares the two estimators ([Hausman, 1978](https://doi.org/10.2307/1913827){target="_blank"}). [Mundlak (1978)](https://doi.org/10.2307/1913646){target="_blank"} showed that adding the unit averages of the regressors to a random-effects model reproduces the fixed-effects coefficients exactly. This turns the choice into a regression specification.
+**Random effects** assume that $\alpha_i$ is uncorrelated with the regressors. In exchange, they also use the between-unit variation. In economics that assumption is rarely credible, because the unobserved unit characteristic is usually the reason for concern. The **Hausman test** compares the two estimators. Adding the unit averages of the regressors to a random-effects model, the **Mundlak** specification, reproduces the fixed-effects coefficients exactly. This turns the choice into a regression specification.
 
 **Inference.** Cluster by unit, which allows for serial correlation within units (§4.4). Cluster two-way if units also share shocks at a date.
 
@@ -1605,11 +1604,11 @@ Here $\alpha_i$ absorbs every time-invariant characteristic of unit $i$, observe
 **Failure modes.**
 
 - **Fixed effects remove only time-invariant confounders.** A confounder that changes over time, such as a firm's growth opportunities, stays in the error.
-- **Feedback violates strict exogeneity.** If a bad year leads a firm to change its leverage, current leverage depends on past errors. With a lagged dependent variable and fixed effects, the within estimator is biased by roughly $-(1 + \phi)/(T - 1)$ in panels with $T$ periods ([Nickell, 1981](https://doi.org/10.2307/1911408){target="_blank"}). With ten periods and $\phi = 0.5$, the bias is about $-0.17$, a third of the true coefficient. GMM estimators that use lagged levels as instruments address the bias ([Arellano & Bond, 1991](https://doi.org/10.2307/2297968){target="_blank"}). They become weak-instrument problems when $\phi$ is near one.
+- **Feedback violates strict exogeneity.** If a bad year leads a firm to change its leverage, current leverage depends on past errors. With a lagged dependent variable and fixed effects, the within estimator is biased by roughly $-(1 + \phi)/(T - 1)$ in panels with $T$ periods. This is the **Nickell bias**. With ten periods and $\phi = 0.5$, the bias is about $-0.17$, a third of the true coefficient. GMM estimators that use lagged levels as instruments address the bias (the Arellano–Bond estimator). They become weak-instrument problems when $\phi$ is near one.
 - **Fixed effects amplify measurement error**, as §6.4 showed, because demeaning removes signal and keeps noise.
 - **Identification comes from a few switchers.** If the regressor rarely changes within units, the estimate comes from the small and possibly unusual set of units where it does change. State laws and a CEO's characteristics are examples.
 - Fixed effects can absorb the variation of interest. With firm fixed effects, the estimated effect of a slow-moving characteristic such as governance quality comes from its noise.
-- Substitutes for fixed effects give inconsistent estimates. [Fact] [Gormley & Matsa (2014)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2023868){target="_blank"} show this for two common shortcuts in finance. The shortcuts are subtracting the industry mean from the dependent variable ("industry-adjusting") and adding the group mean of the dependent variable as a control. Use the fixed-effects estimator instead.
+- Substitutes for fixed effects give inconsistent estimates. [Fact] Two common shortcuts in finance do this. The shortcuts are subtracting the industry mean from the dependent variable ("industry-adjusting") and adding the group mean of the dependent variable as a control. Use the fixed-effects estimator instead.
 
 **In finance.** Empirical corporate finance uses firm fixed effects widely, in studies of capital structure, investment, and payout policy. Fund and manager fixed effects separate skill from style. Stock fixed effects in return-predictability regressions require caution, because demeaning a persistent predictor over a short window creates the finite-sample biases of §9.2.
 
@@ -1617,7 +1616,7 @@ Here $\alpha_i$ absorbs every time-invariant characteristic of unit $i$, observe
 
 ## 7.5 Difference-in-differences
 
-**Intuition.** Compare the change over time in a treated group with the change in an untreated group. The untreated group's change estimates what would have happened to the treated group.
+**Intuition.** Compare the change over time in a treated group with the change in an untreated group. The untreated group's change estimates what would have happened to the treated group. A minimum-wage increase in one state but not its neighbour is an example.
 
 **Estimand.** The ATT, for the treated group, in the post-treatment period.
 
@@ -1650,11 +1649,11 @@ $$
 \hat\tau_{\text{TWFE}} = 3\Big(\tfrac13\,\tau_{E2} - \tfrac16\,\tau_{E3} + \tfrac16\,\tau_{L3}\Big) = \tau_{E2} - \tfrac12\,\tau_{E3} + \tfrac12\,\tau_{L3}.
 $$
 
-The early group's second-period effect enters with a negative weight. In period 3 the early group, already treated, serves as the *control* for the late group. TWFE therefore subtracts growth in its treatment effect as if it were a trend. If every effect equals 1, TWFE correctly gives 1. If effects grow with exposure, $(\tau_{E2}, \tau_{E3}, \tau_{L3}) = (1, 2, 1)$, TWFE gives 0.5, while the average effect on the treated is $4/3$. If they grow faster, $(1, 4, 1)$, TWFE gives $-0.5$, a negative estimate when every treatment effect is positive. [Fact] [Goodman-Bacon (2021)](https://www.nber.org/papers/w25018){target="_blank"} and [de Chaisemartin & D'Haultfœuille (2020)](https://arxiv.org/abs/1803.08807){target="_blank"} document this mechanism.
+The early group's second-period effect enters with a negative weight. In period 3 the early group, already treated, serves as the *control* for the late group. TWFE therefore subtracts growth in its treatment effect as if it were a trend. If every effect equals 1, TWFE correctly gives 1. If effects grow with exposure, $(\tau_{E2}, \tau_{E3}, \tau_{L3}) = (1, 2, 1)$, TWFE gives 0.5, while the average effect on the treated is $4/3$. If they grow faster, $(1, 4, 1)$, TWFE gives $-0.5$, a negative estimate when every treatment effect is positive. [Fact] In general, the staggered two-way fixed effects coefficient is a weighted average of 2×2 comparisons, and some weights can be negative (§12.2).
 
-The remedy is to compare treated units only with units that are not yet treated or never treated. Several estimators do this. One estimates group-by-period effects and then aggregates them ([Callaway & Sant'Anna, 2021](https://arxiv.org/abs/1803.09015){target="_blank"}). One uses interaction-weighted event studies ([Sun & Abraham, 2021](https://arxiv.org/abs/1804.05785){target="_blank"}). One imputes untreated outcomes from untreated observations ([Borusyak, Jaravel & Spiess, 2024](https://arxiv.org/abs/2108.12419){target="_blank"}). [Roth, Sant'Anna, Bilinski & Poe (2023)](https://arxiv.org/abs/2201.01194){target="_blank"} give a guide to choosing among them. [Baker, Larcker & Wang (2022)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3794018){target="_blank"} show that the problem affects published work in finance and accounting, where staggered designs are common.
+The remedy is to compare treated units only with units that are not yet treated or never treated. Several estimators do this. One estimates group-by-period effects and then aggregates them (Callaway–Sant'Anna). One uses interaction-weighted event studies (Sun–Abraham). One imputes untreated outcomes from untreated observations (the Borusyak–Jaravel–Spiess imputation estimator). The problem affects published work in finance and accounting, where staggered designs are common ([Baker, Larcker & Wang, 2022](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3794018){target="_blank"}).
 
-**Inference.** Cluster at the level at which treatment is assigned. [Bertrand, Duflo & Mullainathan (2004)](https://www.nber.org/papers/w8841){target="_blank"} give the warning on this point (§4.4). The few-treated-clusters problem of §4.4 applies fully when a policy changes in only a few states.
+**Inference.** Cluster at the level at which treatment is assigned. §4.4 gives the placebo evidence on this point. The few-treated-clusters problem of §4.4 applies fully when a policy changes in only a few states.
 
 **Diagnostics.**
 
@@ -1663,17 +1662,17 @@ The remedy is to compare treated units only with units that are not yet treated 
   not have affected.
 - **The scale.** Check whether conclusions remain unchanged when switching between levels and logs.
 
-Pre-trend tests have low power, so passing them is weak evidence. Reporting only designs that pass them also biases the resulting estimates ([Roth, 2022](https://doi.org/10.1257/aeri.20210236){target="_blank"}). A more transparent approach bounds how far post-treatment trends could depart from parallel, in proportion to the departures seen before treatment. It then reports the range of effects consistent with that bound ([Rambachan & Roth, 2023](https://doi.org/10.1093/restud/rdad018){target="_blank"}).
+Pre-trend tests have low power, so passing them is weak evidence. Reporting only designs that pass them also biases the resulting estimates. A more transparent approach bounds how far post-treatment trends could depart from parallel, in proportion to the departures seen before treatment. It then reports the range of effects consistent with that bound.
 
 **Failure modes.**
 
-- **Non-parallel trends from selection into timing.** Units adopt a treatment *because* of how their outcomes are evolving. [Fact] Workers who enter training programmes experience an earnings decline just before entering. The decline reverses whether or not the training works, so an unadjusted DiD overstates the effect ([Ashenfelter & Card, 1985](https://www.nber.org/papers/w1489){target="_blank"}). Firms adopt policies when they are in trouble. Mean reversion then looks like a treatment effect.
+- **Non-parallel trends from selection into timing.** Units adopt a treatment *because* of how their outcomes are evolving. [Fact] Workers who enter training programmes experience an earnings decline just before entering. The decline reverses whether or not the training works, so an unadjusted DiD overstates the effect. Firms adopt policies when they are in trouble. Mean reversion then looks like a treatment effect.
 - **Anticipation.** In financial markets, prices respond at announcement, not at the effective date, so a DiD that uses the effective date misses most of the effect.
 - **Staggered timing with heterogeneous effects**, described above.
 - **Spillovers** to the control group, and changes in the composition of either group over time.
-- **Policy endogeneity and institutional context.** [Contested] [Karpoff & Wittry (2018)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2493913){target="_blank"} show that the effect of state antitakeover laws on a firm's takeover protection depends on other state laws, the firm's existing defences, and court decisions. Tests that ignore this context can draw misleading inferences from the laws used as natural experiments.
+- **Policy endogeneity and institutional context.** [Contested] The effect of state antitakeover laws on a firm's takeover protection depends on other state laws, the firm's existing defences, and court decisions ([Karpoff & Wittry, 2018](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2493913){target="_blank"}). Tests that ignore this context can draw misleading inferences from the laws used as natural experiments.
 
-**In finance.** Staggered state antitakeover laws ([Bertrand & Mullainathan, 2003](https://doi.org/10.1086/376950){target="_blank"}), bank deregulation, and regulatory changes that affect some firms or markets before others.
+**In finance.** Staggered state antitakeover laws, bank deregulation, and regulatory changes that affect some firms or markets before others.
 
 **When preferred.** Prefer DiD when a policy or shock affects some units at some times. A comparison group must plausibly share the treated group's trends. Enough pre-treatment periods must exist to check this.
 
@@ -1681,19 +1680,17 @@ Pre-trend tests have low power, so passing them is weak evidence. Reporting only
 
 **Intuition.** Suppose a rule assigns treatment according to whether a continuous **running variable** crosses a cutoff. Units just above and just below the cutoff are then nearly identical except for treatment. The jump in the average outcome at the cutoff is the treatment effect.
 
-**Estimand.** The effect *at the cutoff*: $\tau(c) = \mathbb{E}[Y_i(1) - Y_i(0) \mid R_i = c]$, where $R_i$ is the running variable and $c$ is the cutoff. In a **sharp** design, treatment switches on exactly at the cutoff. In a **fuzzy** design, only the probability of treatment jumps. The ratio of the outcome jump to the treatment jump is then an IV estimate, a LATE for compliers at the cutoff ([Hahn, Todd & van der Klaauw, 2001](https://doi.org/10.1111/1468-0262.00183){target="_blank"}).
+**Estimand.** The effect *at the cutoff*: $\tau(c) = \mathbb{E}[Y_i(1) - Y_i(0) \mid R_i = c]$, where $R_i$ is the running variable and $c$ is the cutoff. In a **sharp** design, treatment switches on exactly at the cutoff. In a **fuzzy** design, only the probability of treatment jumps. The ratio of the outcome jump to the treatment jump is then an IV estimate, a LATE for compliers at the cutoff.
 
 **Identifying assumption.** The average potential outcomes are continuous in the running variable at the cutoff. Nothing else jumps there, and units cannot precisely sort themselves to one side.
 
-**Estimation.** Fit separate local linear regressions on each side of the cutoff, within a bandwidth, typically weighting nearer observations more heavily. Take the difference of the two fitted values at the cutoff. Choose the bandwidth by a data-driven mean-squared-error rule. Keep the fit local. High-order polynomials over the whole range put erratic weight on observations far from the cutoff and give misleading confidence intervals ([Gelman & Imbens, 2019](https://www.nber.org/papers/w20405){target="_blank"}).
+**Estimation.** Fit separate local linear regressions on each side of the cutoff, within a bandwidth, typically weighting nearer observations more heavily. Take the difference of the two fitted values at the cutoff. Choose the bandwidth by a data-driven mean-squared-error rule. Keep the fit local. High-order polynomials over the whole range put erratic weight on observations far from the cutoff and give misleading confidence intervals.
 
-**Inference.** A bandwidth that minimises mean squared error accepts some bias. That bias invalidates conventional confidence intervals. Use **robust bias-corrected** intervals ([Calonico, Cattaneo & Titiunik, 2014](https://doi.org/10.3982/ecta11757){target="_blank"}). A discrete running variable, such as an integer rank or a rounded score, needs special treatment ([Kolesár & Rothe, 2018](https://doi.org/10.1257/aer.20160945){target="_blank"}).
+**Inference.** A bandwidth that minimises mean squared error accepts some bias. That bias invalidates conventional confidence intervals. Use **robust bias-corrected** intervals. A discrete running variable, such as an integer rank or a rounded score, needs special treatment.
 
 **Diagnostics.**
 
-- **Manipulation.** A jump in the *density* of the running variable at the cutoff suggests units sorting
-  themselves ([McCrary, 2008](https://www.nber.org/papers/t0334){target="_blank"}; [Cattaneo, Jansson &
-  Ma, 2020](https://doi.org/10.1080/01621459.2019.1635480){target="_blank"}).
+- **Manipulation.** A jump in the *density* of the running variable at the cutoff suggests units sorting themselves.
 - **Covariate balance.** Pre-determined characteristics should not jump at the cutoff.
 - **Placebo cutoffs and bandwidth sensitivity.** Fake cutoffs should show no jumps, and the estimate
   should not depend on one bandwidth. A "donut" design that drops the observations closest to the cutoff
@@ -1708,7 +1705,7 @@ Pre-trend tests have low power, so passing them is weak evidence. Reporting only
 - **Extrapolation.** The effect at the cutoff can differ from the effect anywhere else.
 - **Specification search** over bandwidths, kernels, and polynomial orders.
 
-**In finance.** The canonical application is the annual reconstitution of the Russell 1000 and Russell 2000 indices. Russell ranks stocks by market capitalisation in May. A stock just below the 1,000th rank enters the Russell 2000 at the top, with a large index weight. A stock just above that rank enters the Russell 1000 at the bottom, with a small weight. Researchers have used the design to estimate the effect of index weight on prices ([Chang, Hong & Liskovich, 2015](https://www.nber.org/papers/w19290){target="_blank"}) and of passive ownership on governance ([Appel, Gormley & Keim, 2016](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2475150){target="_blank"}). The complications illustrate the failure modes above. Russell's capitalisation measure is proprietary, and researchers can only approximate it. Since 2007, a "banding" rule has made a stock's assignment depend on its previous index as well as its rank. Both features blur the discontinuity and change which comparisons are valid. [Contested] Researchers have argued at length about the right specification ([Appel, Gormley & Keim, 2024](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2641548){target="_blank"}). Other thresholds used in finance include debt covenant limits ([Chava & Roberts, 2008](https://doi.org/10.1111/j.1540-6261.2008.01391.x){target="_blank"}), close shareholder votes, and credit-rating boundaries.
+**In finance.** The canonical application is the annual reconstitution of the Russell 1000 and Russell 2000 indices. Russell ranks stocks by market capitalisation in May. A stock just below the 1,000th rank enters the Russell 2000 at the top, with a large index weight. A stock just above that rank enters the Russell 1000 at the bottom, with a small weight. Researchers have used the design to estimate the effect of index weight on prices and of passive ownership on governance. The complications illustrate the failure modes above. Russell's capitalisation measure is proprietary, and researchers can only approximate it. Since 2007, a "banding" rule has made a stock's assignment depend on its previous index as well as its rank. Both features blur the discontinuity and change which comparisons are valid. [Contested] Researchers have argued at length about the right specification. Other thresholds used in finance include debt covenant limits, close shareholder votes, and credit-rating boundaries.
 
 **When preferred.** Whenever a rule assigns treatment by a threshold on a variable that units cannot precisely control. For the effect it identifies, it is the most credible observational design.
 
@@ -1720,7 +1717,7 @@ Pre-trend tests have low power, so passing them is weak evidence. Reporting only
 
 **Identifying assumption.** The weighted donor combination continues to track the treated unit's untreated outcome after treatment. A sufficient condition is that outcomes follow a factor structure, and that the donors match the treated unit's factor loadings. The design also requires no spillovers onto the donors, and no other shock to the treated unit at the same time.
 
-**Estimation.** Choose non-negative donor weights that sum to one. Pick the weights that minimise the distance between the treated unit and the weighted donors in pre-treatment outcomes and predictors ([Abadie & Gardeazabal, 2003](https://www.nber.org/papers/w8478){target="_blank"}; [Abadie, Diamond & Hainmueller, 2010](https://www.nber.org/papers/t0335){target="_blank"}). The constraints make the counterfactual an interpolation of real units and not an extrapolation.
+**Estimation.** Choose non-negative donor weights that sum to one. Pick the weights that minimise the distance between the treated unit and the weighted donors in pre-treatment outcomes and predictors. The constraints make the counterfactual an interpolation of real units and not an extrapolation.
 
 **Inference.** Inference uses placebos. Apply the method to every donor as if it had been treated. Then find where the treated unit's post-treatment divergence, relative to its pre-treatment fit, ranks among the placebos. With 19 donors, being the most extreme of 20 units corresponds to a p-value of 0.05.
 
@@ -1731,11 +1728,10 @@ Pre-trend tests have low power, so passing them is weak evidence. Reporting only
 - **Poor pre-treatment fit**, often because the treated unit is extreme and lies outside what any
   combination of donors can reproduce.
 - **Short pre-periods**, which let the weights fit noise rather than structure.
-- **Specification search** over predictors and donor pools, which can manufacture results ([Ferman, Pinto &
-  Possebom, 2020](https://doi.org/10.1002/pam.22206){target="_blank"}).
+- **Specification search** over predictors and donor pools, which can manufacture results.
 - **Contaminated donors** that were themselves affected by the treatment.
 
-Synthetic difference-in-differences combines synthetic-control unit weights with time weights and DiD's fixed effects. It is more robust than either synthetic control or DiD alone when the pre-period fit is imperfect ([Arkhangelsky, Athey, Hirshberg, Imbens & Wager, 2021](https://arxiv.org/abs/1812.09970){target="_blank"}). [Abadie (2021)](https://doi.org/10.1257/jel.20191450){target="_blank"} sets out the data requirements.
+Synthetic difference-in-differences combines synthetic-control unit weights with time weights and DiD's fixed effects. It is more robust than either synthetic control or DiD alone when the pre-period fit is imperfect.
 
 **In finance.** A regulation or market-structure change in one country's market, or a shock to a single exchange, with other markets as donors.
 
@@ -1751,7 +1747,7 @@ Synthetic difference-in-differences combines synthetic-control unit weights with
 
 **Estimation.** Maximum likelihood, GMM, or the **simulated method of moments**, which simulates the model and chooses parameters to match selected moments of the data.
 
-**Inference.** The sandwich, or the bootstrap. [Andrews, Gentzkow & Shapiro (2017)](https://doi.org/10.1093/qje/qjx023){target="_blank"} show how to report which moments determine which estimates. This makes the identification argument inspectable.
+**Inference.** The sandwich, or the bootstrap. The analyst can report which moments determine which estimates. This makes the identification argument inspectable.
 
 **Diagnostics.** Fit to moments that were *not* used in estimation, and the plausibility of counterfactuals.
 
@@ -1766,9 +1762,9 @@ Synthetic difference-in-differences combines synthetic-control unit weights with
 - **Parameters that are not invariant.** The Lucas critique (§1.2) motivates structural models, but it
   applies to them too if the "deep" parameters would change with policy.
 
-**In finance.** Researchers estimate consumption-based asset pricing models by GMM (§5.3). They estimate dynamic corporate finance models by simulated moments ([Hennessy & Whited, 2007](https://doi.org/10.1111/j.1540-6261.2007.01255.x){target="_blank"}). They estimate term-structure models by the Kalman filter. Demand-system asset pricing borrows the structural demand estimation of industrial organisation ([Berry, Levinsohn & Pakes, 1995](https://www.nber.org/papers/w4264){target="_blank"}; [Koijen & Yogo, 2019](https://www.nber.org/papers/w21749){target="_blank"}).
+**In finance.** Researchers estimate consumption-based asset pricing models by GMM (§5.3). They estimate dynamic corporate finance models by simulated moments. They estimate term-structure models by the Kalman filter. Demand-system asset pricing borrows the structural demand estimation of industrial organisation.
 
-**The debate.** The longest-running argument in modern empirical economics concerns how much weight to give design-based versus structural evidence. The design-based side argues that credible identification of a well-defined effect is better than an ambitious model whose assumptions the data cannot check ([Angrist & Pischke, 2010](https://www.nber.org/papers/w15794){target="_blank"}). The structural side argues that design-based estimates are local. They often answer questions nobody asked. They cannot say anything about interventions outside the data without a model anyway ([Keane, 2010](https://doi.org/10.1016/j.jeconom.2009.09.003){target="_blank"}; [Heckman, 2010](https://www.nber.org/papers/w16110){target="_blank"}; [Deaton, 2010](https://doi.org/10.1257/jel.48.2.424){target="_blank"}). [Contested] The view taken here is that the two approaches are complements. The best current work uses quasi-experimental variation to restrict a structural model's parameters. Credibly identified effects then constrain the model's extrapolations.
+**The debate.** The longest-running argument in modern empirical economics concerns how much weight to give design-based versus structural evidence. The design-based side argues that credible identification of a well-defined effect is better than an ambitious model whose assumptions the data cannot check. The structural side argues that design-based estimates are local. They often answer questions nobody asked. They cannot say anything about interventions outside the data without a model anyway. [Contested] The view taken here is that the two approaches are complements. The best current work uses quasi-experimental variation to restrict a structural model's parameters. Credibly identified effects then constrain the model's extrapolations.
 
 **When preferred.** Prefer structural estimation when the question is a counterfactual outside the range of the data, a welfare calculation, or a mechanism. Prefer it also when the relevant policy would change the environment that generated the data.
 
@@ -1823,13 +1819,13 @@ A cross-section is many units observed once. A time series is one unit observed 
 
 **Three strengths of "unpredictable"** correspond to the three strengths of "unrelated" in §2.2. **White noise** is uncorrelated with its past. A **martingale difference sequence** has a conditional mean of zero given its past. An **i.i.d.** sequence is independent of its past. Returns come close to the middle condition and are far from the last, because their variance is predictable.
 
-**Testing for autocorrelation** shows why the distinction matters. The Ljung–Box statistic ([Ljung & Box, 1978](https://doi.org/10.1093/biomet/65.2.297){target="_blank"}) sums squared sample autocorrelations and compares the total with a chi-squared distribution. That comparison is valid when the series is i.i.d. On returns with volatility clustering it rejects too often, because the variance of the squared autocorrelations that it assumes is too small. The **variance ratio** compares the variance of $q$-period returns with $q$ times the variance of one-period returns,
+**Testing for autocorrelation** shows why the distinction matters. The Ljung–Box statistic sums squared sample autocorrelations and compares the total with a chi-squared distribution. That comparison is valid when the series is i.i.d. On returns with volatility clustering it rejects too often, because the variance of the squared autocorrelations that it assumes is too small. The **variance ratio** compares the variance of $q$-period returns with $q$ times the variance of one-period returns,
 
 $$
 \mathrm{VR}(q) = \frac{\operatorname{Var}(r_t + \dots + r_{t-q+1})}{q\operatorname{Var}(r_t)} = 1 + 2\sum_{j=1}^{q-1}\Big(1 - \frac{j}{q}\Big)\rho_j ,
 $$
 
-which equals 1 for uncorrelated returns and exceeds 1 under positive autocorrelation. [Lo & MacKinlay (1988)](https://www.nber.org/papers/w2168){target="_blank"} built a version whose standard errors are robust to heteroskedasticity. They rejected the random walk for weekly US stock index returns. Section 4.5.1 of [Momentum in Financial Markets](momentum_deep_dive.html) develops the variance ratio as a trading statistic.
+which equals 1 for uncorrelated returns and exceeds 1 under positive autocorrelation. The Lo–MacKinlay version has standard errors that are robust to heteroskedasticity. It rejected the random walk for weekly US stock index returns ([Lo & MacKinlay, 1988](https://www.nber.org/papers/w2168){target="_blank"}). Section 2.5.1 of [Momentum in Financial Markets](momentum_deep_dive.html) develops the variance ratio as a trading statistic.
 
 ## 8.2 Autoregressions and the Wold decomposition
 
@@ -1849,17 +1845,17 @@ Higher-order **autoregressions** add lags. **Moving-average** models, $y_t = \va
 
 **The Wold decomposition** explains why these simple models are so general. Every covariance-stationary process equals a deterministic component plus an infinite moving average of its own one-step-ahead linear forecast errors. Linear ARMA models can reproduce the autocovariances of any stationary process, and they capture nothing beyond the autocovariances. Volatility clustering, asymmetric responses, and any non-linear predictability do not appear in the autocovariances, so these models cannot detect them (§8.6).
 
-**The Box–Jenkins workflow**, from Box and Jenkins's 1970 book, is still the right order of operations. Identify a candidate model from the sample autocorrelations and partial autocorrelations, estimate it, and check that its residuals look like white noise. Only then forecast. Choosing lag lengths by information criteria involves a trade-off. The **AIC** ([Akaike, 1974](https://doi.org/10.1109/tac.1974.1100705){target="_blank"}) targets forecast accuracy and tends to choose too many lags. The **BIC** ([Schwarz, 1978](https://doi.org/10.1214/aos/1176344136){target="_blank"}) penalises parameters more heavily. It picks the true order with probability approaching one when the true model is among the candidates. [Practice] Recommendation: use AIC or cross-validation for forecasting, and BIC for describing the dynamics. Historically, simple ARIMA models forecast US macroeconomic aggregates about as well as the large structural models of the 1960s (§13).
+**The Box–Jenkins workflow** is still the right order of operations. Identify a candidate model from the sample autocorrelations and partial autocorrelations, estimate it, and check that its residuals look like white noise. Only then forecast. Choosing lag lengths by information criteria involves a trade-off. The **AIC** targets forecast accuracy and tends to choose too many lags. The **BIC** penalises parameters more heavily. It picks the true order with probability approaching one when the true model is among the candidates. [Practice] Recommendation: use AIC or cross-validation for forecasting, and BIC for describing the dynamics. Historically, simple ARIMA models forecast US macroeconomic aggregates about as well as the large structural models of the 1960s ([Nelson, 1972](https://ideas.repec.org/a/aea/aecrev/v62y1972i5p902-17.html){target="_blank"}).
 
 ## 8.3 Unit roots and spurious regression
 
 **The random walk** $y_t = y_{t-1} + \varepsilon_t$ is the AR(1) with $\phi = 1$, and at that value every property in the table above fails. The variance grows linearly with time, so the process has no fixed variance to estimate. Shocks never decay, so the half-life is infinite. The forecast has no mean to revert to. A series like this is **integrated of order one**, written I(1). Its first difference is stationary, and its level is not.
 
-**Testing for a unit root.** The **Dickey–Fuller** test regresses the change on the lagged level, $\Delta y_t = \alpha + \gamma y_{t-1} + \sum_j\delta_j\Delta y_{t-j} + \varepsilon_t$, and tests $\gamma = 0$ ([Dickey & Fuller, 1979](https://doi.org/10.2307/2286348){target="_blank"}). Under the null, the regressor is itself a random walk, so the $t$-statistic does not have a $t$ distribution. Its 5% critical value with a constant is about $-2.86$, far below the $-1.65$ of a standard one-sided test. The test also has low power. With samples of typical length, it cannot reliably tell $\phi = 1$ from $\phi = 0.97$. The second value gives a very different process, with a half-life of 23 periods. The **KPSS** test takes stationarity as the null ([Kwiatkowski, Phillips, Schmidt & Shin, 1992](https://doi.org/10.1016/0304-4076(92)90104-y){target="_blank"}). Running both tests is common.
+**Testing for a unit root.** The **Dickey–Fuller** test regresses the change on the lagged level, $\Delta y_t = \alpha + \gamma y_{t-1} + \sum_j\delta_j\Delta y_{t-j} + \varepsilon_t$, and tests $\gamma = 0$. Under the null, the regressor is itself a random walk, so the $t$-statistic does not have a $t$ distribution. Its 5% critical value with a constant is about $-2.86$, far below the $-1.65$ of a standard one-sided test. The test also has low power. With samples of typical length, it cannot reliably tell $\phi = 1$ from $\phi = 0.97$. The second value gives a very different process, with a half-life of 23 periods. The **KPSS** test takes stationarity as the null. Running both tests is common.
 
-[Contested] Researchers debated at length whether macroeconomic series have unit roots. [Nelson & Plosser (1982)](https://doi.org/10.1016/0304-3932(82)90012-5){target="_blank"} could not reject a unit root in most US macroeconomic series. [Perron (1989)](https://doi.org/10.2307/1913712){target="_blank"} showed that allowing for a few structural breaks reversed many of those conclusions. The practical lesson is that unit-root tests are rarely decisive. [Practice] Base the decision to difference a series on the economics and on the question as much as on a test.
+[Contested] Researchers debated at length whether macroeconomic series have unit roots. Tests could not reject a unit root in most US macroeconomic series ([Nelson & Plosser, 1982](https://doi.org/10.1016/0304-3932(82)90012-5){target="_blank"}). Allowing for a few structural breaks reversed many of those conclusions ([Perron, 1989](https://doi.org/10.2307/1913712){target="_blank"}). The practical lesson is that unit-root tests are rarely decisive. [Practice] Base the decision to difference a series on the economics and on the question as much as on a test.
 
-**Spurious regression.** A regression of one random walk on another, independent one will usually report a strong, significant relationship. [Yule (1926)](https://doi.org/10.2307/2341482){target="_blank"} described the phenomenon, [Granger & Newbold (1974)](https://doi.org/10.1016/0304-4076(74)90034-7){target="_blank"} quantified it, and [Phillips (1986)](https://doi.org/10.1016/0304-4076(86)90001-1){target="_blank"} explained it. Under the null, the estimated slope converges to a random variable and not to zero, and the $t$-statistic grows without bound at rate $\sqrt T$.
+**Spurious regression.** A regression of one random walk on another, independent one will usually report a strong, significant relationship. Under the null, the estimated slope converges to a random variable and not to zero, and the $t$-statistic grows without bound at rate $\sqrt T$.
 
 The figure shows how severe the problem is. [Simulated] With 100 observations of two independent random walks, the conventional $t$-test rejects "no relationship" 76% of the time at a nominal 5%. With 1,600 observations it rejects 94% of the time, so **more data make it worse.** Newey–West standard errors lower the rates to 59% and 85% but do not fix the problem. The median $R^2$ is about 0.17 at every sample length, and a third of the regressions report an $R^2$ above 0.3.
 
@@ -1880,7 +1876,7 @@ The problem has three remedies. Differencing both series answers a different que
 
 Two I(1) series are **cointegrated** if some linear combination of them, $y_t - \beta x_t$, is stationary. The series share a common stochastic trend and move together. The gap between them keeps reverting. The combination is the **cointegrating relationship**.
 
-**Estimation.** The [Engle & Granger (1987)](https://doi.org/10.2307/1913236){target="_blank"} procedure has two steps. First, regress $y_t$ on $x_t$ in levels. When the series are cointegrated, this regression is not spurious. The estimate of $\beta$ is **superconsistent**, converging at rate $T$ rather than $\sqrt T$ ([Stock, 1987](https://doi.org/10.2307/1911260){target="_blank"}). Superconsistency arises because any wrong $\beta$ leaves a non-stationary residual that makes the sum of squared residuals large. Second, test the residual for a unit root, using Engle–Granger critical values. These are more negative than Dickey–Fuller ones, because the least-squares step chooses the residual to look stationary. The [Johansen (1991)](https://doi.org/10.2307/2938278){target="_blank"} procedure estimates the whole system by maximum likelihood and allows for several cointegrating relationships.
+**Estimation.** The **Engle–Granger** procedure has two steps. First, regress $y_t$ on $x_t$ in levels. When the series are cointegrated, this regression is not spurious. The estimate of $\beta$ is **superconsistent**, converging at rate $T$ rather than $\sqrt T$. Superconsistency arises because any wrong $\beta$ leaves a non-stationary residual that makes the sum of squared residuals large. Second, test the residual for a unit root, using Engle–Granger critical values. These are more negative than Dickey–Fuller ones, because the least-squares step chooses the residual to look stationary. The **Johansen** procedure estimates the whole system by maximum likelihood and allows for several cointegrating relationships.
 
 **The error-correction model.** Cointegration is equivalent to a model in which changes respond to the previous period's deviation from equilibrium:
 
@@ -1890,7 +1886,7 @@ $$
 
 Here $\alpha < 0$ measures the speed at which a gap closes. This equivalence is the Granger representation theorem.
 
-**In finance.** Pairs trading is cointegration in practice. Traders trade the spread between two related prices because they expect it to revert ([Gatev, Goetzmann & Rouwenhorst, 2006](https://doi.org/10.1093/rfs/hhj020){target="_blank"}). Spot and futures prices, yields of different maturities, and log prices and log dividends are other examples. Whether to model a pair as a stationary spread or a stationary ratio is a separate decision ([Simple and Log Returns](log_returns.html) §6.4).
+**In finance.** Pairs trading is cointegration in practice. Traders trade the spread between two related prices because they expect it to revert. Spot and futures prices, yields of different maturities, and log prices and log dividends are other examples. Whether to model a pair as a stationary spread or a stationary ratio is a separate decision ([Simple and Log Returns](log_returns.html) §6.4).
 
 **Failure modes.**
 
@@ -1909,9 +1905,9 @@ $$
 \mathbf{y}_t = \mathbf{c} + A_1\mathbf{y}_{t-1} + \dots + A_p\mathbf{y}_{t-p} + \mathbf{e}_t, \qquad \operatorname{Var}(\mathbf{e}_t) = \Sigma_e .
 $$
 
-OLS estimates each equation. [Sims (1980)](https://doi.org/10.2307/1912017){target="_blank"} proposed VARs as an alternative to large structural models, whose identifying restrictions Sims called "incredible." With $k$ variables and $p$ lags, the model has $k^2p$ coefficients, so shrinkage priors are standard for forecasting (§5.6).
+OLS estimates each equation. VARs offer an alternative to large structural models with "incredible" identifying restrictions ([Sims, 1980](https://doi.org/10.2307/1912017){target="_blank"}). With $k$ variables and $p$ lags, the model has $k^2p$ coefficients, so shrinkage priors are standard for forecasting (§5.6). A reduced-form VAR gains its credibility by giving up economic content. The Lucas critique (§1.2) applies to its estimated relationships as much as to those of a structural model.
 
-**Granger causality** asks whether the past of one series improves forecasts of another, given the second series's own past ([Granger, 1969](https://doi.org/10.2307/1912791){target="_blank"}). It is a test of predictive content and nothing more. [Fact] Stock prices Granger-cause GDP because prices anticipate economic news, not because the stock market drives output. Forecasts of rain Granger-cause rain.
+**Granger causality** asks whether the past of one series improves forecasts of another, given the second series's own past. It is a test of predictive content and nothing more. [Fact] Stock prices Granger-cause GDP because prices anticipate economic news, not because the stock market drives output. Forecasts of rain Granger-cause rain.
 
 **Structural VARs and the identification problem.** The reduced-form errors $\mathbf{e}_t$ are combinations of economically meaningful **structural shocks** $\boldsymbol{\varepsilon}_t$, such as a monetary policy shock or an oil supply shock. The relation is $\mathbf{e}_t = B\boldsymbol{\varepsilon}_t$. With structural shocks normalised to unit variance, $\Sigma_e = BB'$. That gives $k(k+1)/2$ equations for the $k^2$ unknowns in $B$, so $k(k-1)/2$ restrictions are needed. This is the simultaneity problem of §6.4 in dynamic form. The table lists the standard solutions.
 
@@ -1922,15 +1918,15 @@ OLS estimates each equation. [Sims (1980)](https://doi.org/10.2307/1912017){targ
 | Sign restrictions | Shocks move variables in theoretically signed directions | Identify a set of models, not a single one |
 | External instruments | An outside measure of the shock serves as an instrument ([Mertens & Ravn, 2013](https://doi.org/10.1257/aer.103.4.1212){target="_blank"}) | The instrument's relevance and exclusion |
 
-**High-frequency identification** is the external-instrument approach with the most influence on finance. The change in federal funds futures prices in a narrow window around a monetary policy announcement measures the *surprise* component of the decision ([Kuttner, 2001](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=218892){target="_blank"}; [Gürkaynak, Sack & Swanson, 2005](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=633281){target="_blank"}). Within thirty minutes nothing else systematically moves interest rates, so the surprise is plausibly exogenous. The approach is an event study (§9.3) used as an instrument. [Contested] A surprise can also reveal the central bank's private information about the economy, which complicates the approach. A rate rise can then signal strength as well as tightening ([Nakamura & Steinsson, 2018](https://www.nber.org/papers/w19260){target="_blank"}).
+**High-frequency identification** is the external-instrument approach with the most influence on finance. The change in federal funds futures prices in a narrow window around a monetary policy announcement measures the *surprise* component of the decision. Within thirty minutes nothing else systematically moves interest rates, so the surprise is plausibly exogenous. The approach is an event study (§9.3) used as an instrument. [Contested] A surprise can also reveal the central bank's private information about the economy, which complicates the approach. A rate rise can then signal strength as well as tightening.
 
-**Impulse responses and local projections.** An **impulse response** traces the effect of a one-time structural shock on each variable over subsequent horizons. A VAR computes it by iterating the estimated dynamics forward. **Local projections** estimate it directly, with one regression per horizon of $y_{t+h}$ on the shock and controls ([Jordà, 2005](https://doi.org/10.1257/0002828053828518){target="_blank"}). Local projections are more robust to misspecified dynamics and noisier. [Fact] In population, with unrestricted lag structures, the two methods estimate the same impulse responses. The two methods therefore differ in finite-sample bias and variance, not in what they estimate ([Plagborg-Møller & Wolf, 2021](https://doi.org/10.3982/ecta17813){target="_blank"}). The dependent variable at horizon $h$ overlaps with its neighbours, so local-projection inference faces the overlap problem of §4.5. Augmenting the regression with lags of the outcome makes that inference much simpler ([Montiel Olea & Plagborg-Møller, 2021](https://doi.org/10.3982/ecta18756){target="_blank"}).
+**Impulse responses and local projections.** An **impulse response** traces the effect of a one-time structural shock on each variable over subsequent horizons. A VAR computes it by iterating the estimated dynamics forward. **Local projections** estimate it directly, with one regression per horizon of $y_{t+h}$ on the shock and controls. Local projections are more robust to misspecified dynamics and noisier. [Fact] In population, with unrestricted lag structures, the two methods estimate the same impulse responses. The two methods therefore differ in finite-sample bias and variance, not in what they estimate. The dependent variable at horizon $h$ overlaps with its neighbours, so local-projection inference faces the overlap problem of §4.5. Augmenting the regression with lags of the outcome makes that inference much simpler.
 
 ## 8.6 Volatility: ARCH, GARCH, and realised variance
 
-**The stylised fact.** [Fact] Asset returns are nearly uncorrelated, but their squares and absolute values are strongly and persistently autocorrelated. Calm periods and turbulent periods cluster ([Cont, 2001](https://doi.org/10.1080/713665670){target="_blank"}). Volatility is predictable even when returns are not.
+**The stylised fact.** [Fact] Asset returns are nearly uncorrelated, but their squares and absolute values are strongly and persistently autocorrelated. Calm periods and turbulent periods cluster. Volatility is predictable even when returns are not.
 
-**ARCH and GARCH.** [Engle (1982)](https://doi.org/10.2307/1912773){target="_blank"} modelled the conditional variance as a function of past squared shocks. The GARCH(1,1) model ([Bollerslev, 1986](https://public.econ.duke.edu/~boller/Published_Papers/joe_86.pdf){target="_blank"}) adds the past conditional variance:
+**ARCH and GARCH.** **ARCH** models the conditional variance as a function of past squared shocks. The **GARCH(1,1)** model adds the past conditional variance:
 
 $$
 \sigma_t^2 = \omega + a\,\varepsilon_{t-1}^2 + b\,\sigma_{t-1}^2 ,
@@ -1942,54 +1938,48 @@ where $\varepsilon_t = \sigma_t z_t$ and $z_t$ is an i.i.d. shock with unit vari
 - **Persistence** is $a + b$. A variance shock has a half-life of $\ln 0.5/\ln(a+b)$ periods. The half-life is 34 days at 0.98 and 69 days at 0.99. [Fact] Estimates for daily equity index returns typically give $a + b$ in the high 0.9s.
 - GARCH(1,1) is an ARMA(1,1) in squared shocks. Writing $v_t = \varepsilon_t^2 - \sigma_t^2$, which is a martingale difference, gives $\varepsilon_t^2 = \omega + (a+b)\varepsilon_{t-1}^2 + v_t - b\,v_{t-1}$. The results of §8.2 apply directly.
 
-Researchers estimate GARCH models by maximum likelihood. Gaussian quasi-maximum likelihood with sandwich standard errors is consistent even though returns are not normal (§5.4). **Asymmetric** versions let volatility respond more to negative returns than to positive ones, which fits equity data better ([Nelson, 1991](https://doi.org/10.2307/2938260){target="_blank"}; [Glosten, Jagannathan & Runkle, 1993](https://doi.org/10.1111/j.1540-6261.1993.tb05128.x){target="_blank"}).
+Researchers estimate GARCH models by maximum likelihood. Gaussian quasi-maximum likelihood with sandwich standard errors is consistent even though returns are not normal (§5.4). **Asymmetric** versions let volatility respond more to negative returns than to positive ones, which fits equity data better.
 
-**Realised variance.** With intraday data, one can *measure* variance instead of modelling it. Summing squared high-frequency returns over a day estimates that day's variance. The error shrinks as the sampling interval shrinks, until market microstructure noise dominates ([Andersen, Bollerslev, Diebold & Labys, 2003](https://www.nber.org/papers/w8160){target="_blank"}). This applies Merton's asymmetry (§2.5). Finer sampling leaves the precision of a mean return unchanged and greatly improves the precision of a variance. The **HAR** model regresses tomorrow's realised variance on its daily, weekly, and monthly averages. It is simple, and few models outperform it ([Corsi, 2009](https://doi.org/10.1093/jjfinec/nbp001){target="_blank"}).
+**Realised variance.** With intraday data, one can *measure* variance instead of modelling it. Summing squared high-frequency returns over a day estimates that day's variance. The error shrinks as the sampling interval shrinks, until market microstructure noise dominates. This applies Merton's asymmetry (§2.5). Finer sampling leaves the precision of a mean return unchanged and greatly improves the precision of a variance. The **HAR** model regresses tomorrow's realised variance on its daily, weekly, and monthly averages. It is simple, and few models outperform it.
 
-**Evaluating volatility forecasts** raises a further problem. The target is never observed, so analysts compare forecasts with a noisy proxy such as a squared return. [Patton (2011)](https://doi.org/10.1016/j.jeconom.2010.03.034){target="_blank"} showed that only certain loss functions, notably mean squared error and the "QLIKE" loss, rank forecasts consistently when the proxy is noisy but unbiased. Other losses can prefer the wrong forecast. [Fact] In the most thorough comparison, [Hansen & Lunde (2005)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=264571){target="_blank"} compared 330 ARCH-type models. For exchange rates, they found no evidence that any model outperforms a GARCH(1,1). For IBM stock returns, models with a leverage effect were clearly better.
+**Evaluating volatility forecasts** raises a further problem. The target is never observed, so analysts compare forecasts with a noisy proxy such as a squared return. Only certain loss functions, notably mean squared error and the "QLIKE" loss, rank forecasts consistently when the proxy is noisy but unbiased. Other losses can prefer the wrong forecast. [Fact] In a comparison of 330 ARCH-type models, no model outperformed a GARCH(1,1) for exchange rates. For IBM stock returns, models with a leverage effect were clearly better ([Hansen & Lunde, 2005](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=264571){target="_blank"}).
 
 ## 8.7 Structural breaks and parameter instability
 
 A relationship estimated over a long sample assumes that the parameters were constant throughout. Tests for **structural breaks** check that assumption.
 
-- **A known break date.** The [Chow (1960)](https://doi.org/10.2307/1910133){target="_blank"} test compares
+- **A known break date.** The **Chow test** compares
   coefficients estimated before and after the date.
 - **An unknown break date.** Computing the Chow statistic at every candidate date and taking the largest is a
-  multiple-testing problem. The maximum therefore has its own, larger critical values ([Andrews,
-  1993](https://doi.org/10.2307/2951764){target="_blank"}). A Chow test at a date chosen *after looking at a plot* is
+  multiple-testing problem. The maximum therefore has its own, larger critical values. A Chow test at a date chosen *after looking at a plot* is
   this sup-test with the wrong critical values.
-- **Several breaks.** [Bai & Perron (1998)](https://doi.org/10.2307/2998540){target="_blank"} estimate the number and
+- **Several breaks.** The **Bai–Perron** procedure estimates the number and
   location of multiple breaks.
 
-**Breaks and forecasting.** When parameters change, a rolling estimation window adapts to the change, and an expanding window is more precise. The choice is therefore a bias–variance trade-off. [Pesaran & Timmermann (2007)](https://doi.org/10.1016/j.jeconom.2006.03.010){target="_blank"} show that including some pre-break data can improve forecasts even after a break. It trades a little bias for a large reduction in variance. [Practice] Averaging forecasts across several window lengths is a common robust alternative to choosing one. Regime-switching and change-point models treat instability as a process rather than an event. [Market Regimes and Hidden Markov Models](market_regimes.html) §5 covers them.
+**Breaks and forecasting.** When parameters change, a rolling estimation window adapts to the change, and an expanding window is more precise. The choice is therefore a bias–variance trade-off. Including some pre-break data can improve forecasts even after a break. It trades a little bias for a large reduction in variance. [Practice] Averaging forecasts across several window lengths is a common robust alternative to choosing one. Regime-switching and change-point models treat instability as a process rather than an event. [Market Regimes and Hidden Markov Models](market_regimes.html) §3 covers them.
 
 ## 8.8 Forecasting and forecast evaluation
 
 **Choose the loss function first.** The conditional mean minimises the mean squared error. The conditional median minimises the absolute error. A conditional quantile minimises the asymmetric "tick" loss of quantile regression (§5.5). A forecast is good or bad *for a given loss*. Evaluating a forecast with a different loss from the one it targets gives misleading rankings.
 
-Evaluate out of sample using only information available at the time. A **pseudo-out-of-sample** exercise re-estimates the model at each forecast date using only data available at that date, with either a rolling or an expanding window. "Only data available at that date" is stricter than it sounds. It covers the choice of model, the choice of predictors, the tuning of hyperparameters, and the data themselves. Agencies revise macroeconomic data after release. A forecast evaluated with final revised data uses information nobody had ([Croushore & Stark, 2001](https://doi.org/10.1016/s0304-4076(01)00072-0){target="_blank"}). Accounting data become available only months after the period they describe. The out-of-sample $R^2$ of §3.8 is the standard summary.
+Evaluate out of sample using only information available at the time. A **pseudo-out-of-sample** exercise re-estimates the model at each forecast date using only data available at that date, with either a rolling or an expanding window. "Only data available at that date" is stricter than it sounds. It covers the choice of model, the choice of predictors, the tuning of hyperparameters, and the data themselves. Agencies revise macroeconomic data after release. A forecast evaluated with final revised data uses information nobody had. Accounting data become available only months after the period they describe. The out-of-sample $R^2$ of §3.8 is the standard summary.
 
-**Comparing two forecasts.** The **Diebold–Mariano** test takes the difference between two forecasts' losses at each date and tests whether its mean is zero, with a HAC standard error ([Diebold & Mariano, 1995](https://www.nber.org/papers/t0169){target="_blank"}). Diebold and Mariano designed it to compare *forecasts*. The test is invalid for comparing a model with a larger model that nests it when the researcher estimates both. Under the null that the extra predictors are useless, the larger model still incurs estimation error from estimating them. That error inflates its loss and makes the test too conservative, so the test misses real predictive content. [Clark & West (2007)](https://www.nber.org/papers/t0326){target="_blank"} adjust for exactly that estimation noise. [Giacomini & White (2006)](https://doi.org/10.1111/j.1468-0262.2006.00718.x){target="_blank"} reframe the question as a comparison of forecasting *methods*, estimation windows included.
+**Comparing two forecasts.** The **Diebold–Mariano** test takes the difference between two forecasts' losses at each date and tests whether its mean is zero, with a HAC standard error. The test was designed to compare *forecasts*. The test is invalid for comparing a model with a larger model that nests it when the researcher estimates both. Under the null that the extra predictors are useless, the larger model still incurs estimation error from estimating them. That error inflates its loss and makes the test too conservative, so the test misses real predictive content. The **Clark–West** adjustment corrects for exactly that estimation noise. The **Giacomini–White** test reframes the question as a comparison of forecasting *methods*, estimation windows included.
 
 **The equity premium debate** is the best-known application, and researchers have not resolved it. [Contested] The main positions follow.
 
-- [Goyal & Welch (2008)](https://www.nber.org/papers/w10483){target="_blank"} examined the predictors proposed in the
-  literature, such as dividend yields, earnings yields, interest rates, and others. They found that the predictors predicted poorly both
-  in and out of sample over the preceding 30 years, were unstable, and would not have helped an investor.
-- [Campbell & Thompson (2008)](https://www.nber.org/papers/w11468){target="_blank"} showed that imposing weak economic
-  restrictions, such as a non-negative forecast of the premium, lets many predictors beat the historical mean out of
-  sample. The $R^2$ values are small but economically meaningful (§3.8).
-- [Cochrane (2008)](https://www.nber.org/papers/w12026){target="_blank"} argued that the right test is joint. If
-  dividend growth is unpredictable, as it appears to be, then the variation in dividend yields has to come from
-  predictable returns.
-- [Rapach, Strauss & Zhou (2010)](https://doi.org/10.1093/rfs/hhp063){target="_blank"} found that simple averages of
-  the individual forecasts beat the historical mean out of sample, even though most individual predictors did not.
-  [Goyal, Welch & Zafirov (2024)](https://doi.org/10.1093/rfs/hhae044){target="_blank"} updated the original evaluation
-  with newer predictors and found the record still weak.
+- **The record is weak.** The proposed predictors include dividend yields, earnings yields and interest rates. Over the 30 years before the evaluation, they predicted poorly in and out of sample. They were also unstable and would not have helped an investor ([Goyal & Welch, 2008](https://www.nber.org/papers/w10483){target="_blank"}). An update with newer predictors also found the record weak.
+- **Weak restrictions help.** Weak economic restrictions, such as a non-negative forecast of the premium, let many
+  predictors beat the historical mean out of sample ([Campbell & Thompson, 2008](https://www.nber.org/papers/w11468){target="_blank"}). The $R^2$
+  values are small but economically meaningful (§3.8).
+- **The test should be joint.** If dividend growth is unpredictable, as it appears to be, then the variation in dividend
+  yields has to come from predictable returns.
+- **Combinations beat single predictors.** Simple averages of the individual forecasts beat the historical mean out of
+  sample, even though most individual predictors did not ([Rapach, Strauss & Zhou, 2010](https://doi.org/10.1093/rfs/hhp063){target="_blank"}).
 
 The view taken here is that equity premium predictability is real, small, and unstable. The econometric problems of §9.2 make its in-sample strength look larger than it is.
 
-**Combine forecasts.** Averaging forecasts from different models can reduce forecast error ([Bates & Granger, 1969](https://doi.org/10.1057/jors.1969.103){target="_blank"}). [Fact] Simple equal weights usually beat weights estimated to be optimal. The error in estimating the weights explains this "forecast combination puzzle". That error outweighs the gain from optimising the weights ([Smith & Wallis, 2009](https://doi.org/10.1111/j.1468-0084.2008.00541.x){target="_blank"}). The logic is the same as for the shrinkage of §5.6.
+**Combine forecasts.** Averaging forecasts from different models can reduce forecast error. [Fact] Simple equal weights usually beat weights estimated to be optimal. The error in estimating the weights explains this "forecast combination puzzle". That error outweighs the gain from optimising the weights. The logic is the same as for the shrinkage of §5.6.
 
 > ### §8 Key takeaways
 >
@@ -2029,7 +2019,7 @@ The table lists the properties of financial data that cause the most trouble, wi
 | **Collective data mining** | Decades of research on the same databases turn every new result into the best of an unknown number of tries | §4.8, §9.6 |
 | **Microcaps** | They are about 60% of listed US stocks and about 3% of market value ([Fama & French, 2008](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=911960){target="_blank"}), so equal-weighted results describe them | §9.6 |
 
-The effect of publication can be measured. [Fact] [McLean & Pontiff (2016)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2156623){target="_blank"} studied 97 return predictors from the academic literature. They found portfolio returns 26% lower in the period between the end of the original sample and publication, and 58% lower after publication. The 26% figure is an upper bound on the share of the original result that was statistical overfitting. The difference between the two numbers is about a third of the original return. It is consistent with investors trading on published results.
+The effect of publication can be measured. [Fact] A study followed 97 return predictors from the academic literature. Portfolio returns were 26% lower between the end of the original sample and publication, and 58% lower after publication ([McLean & Pontiff, 2016](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2156623){target="_blank"}). The 26% figure is an upper bound on the share of the original result that was statistical overfitting. The difference between the two numbers is about a third of the original return. It is consistent with investors trading on published results.
 
 ## 9.2 Predictive regressions
 
@@ -2041,7 +2031,7 @@ $$
 
 For valuation ratios, the two innovations are strongly negatively correlated. A positive return shock raises the price, and the higher price mechanically lowers the dividend yield in the same period.
 
-**Stambaugh bias.** Because $x_t$ is a lagged dependent variable in its own equation, $\hat\phi$ is biased downward, by roughly $-(1+3\phi)/T$ (§2.3). The correlation of the innovations transmits that bias to the return equation's slope ([Stambaugh, 1999](https://www.nber.org/papers/t0240){target="_blank"}):
+**Stambaugh bias.** Because $x_t$ is a lagged dependent variable in its own equation, $\hat\phi$ is biased downward, by roughly $-(1+3\phi)/T$ (§2.3). The correlation of the innovations transmits that bias to the return equation's slope:
 
 $$
 \mathbb{E}[\hat\beta - \beta] \approx \frac{\sigma_{uv}}{\sigma_v^2}\;\mathbb{E}[\hat\phi - \phi],
@@ -2062,22 +2052,21 @@ The left panel of the figure simulates 40 years of monthly data with no predicta
      alt="t-statistics of a predictive regression with an exogenous and an endogenous persistent predictor, and false rejection rates of long-horizon regressions against horizon">
 ```
 
-**Long-horizon regressions.** Researchers once thought that regressing returns over $h$ months on today's predictor revealed predictability that short horizons missed, because $R^2$ values grow with the horizon. Much of that growth is mechanical. The right panel makes the predictor exogenous, which removes the Stambaugh problem, and keeps only the overlap of §4.5. [Simulated] With no predictability, the median $R^2$ at a 60-month horizon is 5.5%, and one simulated sample in ten reports an $R^2$ above 27%. Classical standard errors reject a true null 57% of the time at 12 months and 78% of the time at 60. Newey–West with $h$ lags rejects 15% and 28% of the time. [Hodrick (1992)](https://www.nber.org/papers/t0108){target="_blank"} standard errors, which impose the null of no predictability when estimating the meat, stay at 5%. [Valkanov (2003)](https://doi.org/10.1016/s0304-405x(03)00065-5){target="_blank"} derives the non-standard behaviour of long-horizon regressions formally. [Boudoukh, Richardson & Whitelaw (2008)](https://www.nber.org/papers/w11841){target="_blank"} show that estimates at different horizons are highly correlated. The long-horizon evidence therefore adds little to the short-horizon evidence it comes from.
+**Long-horizon regressions.** Researchers once thought that regressing returns over $h$ months on today's predictor revealed predictability that short horizons missed, because $R^2$ values grow with the horizon. Much of that growth is mechanical. The right panel makes the predictor exogenous, which removes the Stambaugh problem, and keeps only the overlap of §4.5. [Simulated] With no predictability, the median $R^2$ at a 60-month horizon is 5.5%, and one simulated sample in ten reports an $R^2$ above 27%. Classical standard errors reject a true null 57% of the time at 12 months and 78% of the time at 60. Newey–West with $h$ lags rejects 15% and 28% of the time. Hodrick standard errors, which impose the null of no predictability when estimating the meat, stay at 5%. Long-horizon regressions have non-standard large-sample behaviour. Their estimates at different horizons are highly correlated. The long-horizon evidence therefore adds little to the short-horizon evidence it comes from.
 
 **What to do.**
 
 - **Estimate at the shortest sensible horizon**, and treat long-horizon results as a presentation of short-horizon
   evidence, not as additional evidence.
 - **Use inference designed for persistent predictors.** Bias-corrected slopes, Hodrick standard errors, or the IVX
-  approach, which remains valid whether the predictor is stationary, near a unit root, or exactly at one ([Kostakis,
-  Magdalinos & Stamatogiannis, 2015](https://doi.org/10.1093/rfs/hhu139){target="_blank"}).
+  approach, which remains valid whether the predictor is stationary, near a unit root, or exactly at one.
 - **Evaluate out of sample** (§8.8), with the caveat that out-of-sample tests have low power and can miss real but
   small predictability.
 - **Test the joint implications.** If a valuation ratio does not predict cash flows, it must predict returns (§8.8).
 
 ## 9.3 Event studies
 
-**The design.** An event study measures how security prices respond to news, such as an earnings announcement, a merger, an index inclusion, or a regulatory decision. It compares returns around the event with what they would normally have been ([Fama, Fisher, Jensen & Roll, 1969](https://doi.org/10.2307/2525569){target="_blank"}; [MacKinlay, 1997](https://ideas.repec.org/a/aea/jeclit/v35y1997i1p13-39.html){target="_blank"}). The procedure has three steps.
+**The design.** An event study measures how security prices respond to news, such as an earnings announcement, a merger, an index inclusion, or a regulatory decision. It compares returns around the event with what they would normally have been. The procedure has three steps.
 
 1. Fix the event date and an **event window**, such as the day before to the day after.
 2. In an earlier **estimation window**, fit a model of normal returns, typically the market model $r_{it} = a_i + b_i
@@ -2085,17 +2074,17 @@ The left panel of the figure simulates 40 years of monthly data with no predicta
 3. Compute each day's **abnormal return**, $AR_{it} = r_{it} - (\hat a_i + \hat b_i r_{mt})$, sum it over the event
    window to get a **cumulative abnormal return** (CAR), and average across events.
 
-**The identifying assumption.** Prices incorporate the news within the window, nothing else moves the stock during the window, and the normal-return model is adequate. Over short windows the last condition barely matters. Expected daily returns are tiny compared with event-day volatility, so any reasonable model gives nearly the same answer ([Brown & Warner, 1985](https://doi.org/10.1016/0304-405x(85)90042-x){target="_blank"}).
+**The identifying assumption.** Prices incorporate the news within the window, nothing else moves the stock during the window, and the normal-return model is adequate. Over short windows the last condition barely matters. Expected daily returns are tiny compared with event-day volatility, so any reasonable model gives nearly the same answer.
 
-**The joint-hypothesis problem.** Any test of whether prices react "correctly" is jointly a test of a model of expected returns ([Fama, 1970](https://doi.org/10.2307/2325486){target="_blank"}). Over a three-day window the model is nearly irrelevant. Over three years it dominates the result.
+**The joint-hypothesis problem.** Any test of whether prices react "correctly" is jointly a test of a model of expected returns. Over a three-day window the model is nearly irrelevant. Over three years it dominates the result.
 
 **Failure modes.**
 
-- **Event clustering.** When many firms share an event date, as with an industry-wide regulation, their abnormal returns are cross-sectionally correlated. Conventional $t$-statistics are then too large. Form a portfolio of the affected firms and treat it as one observation, or adjust for the correlation ([Kolari & Pynnönen, 2010](https://doi.org/10.1093/rfs/hhq072){target="_blank"}).
+- **Event clustering.** When many firms share an event date, as with an industry-wide regulation, their abnormal returns are cross-sectionally correlated. Conventional $t$-statistics are then too large. Form a portfolio of the affected firms and treat it as one observation, or adjust for the correlation.
 - **Event-induced variance.** Volatility rises on event days, which invalidates tests that standardise by the estimation-window variance.
 - **Leakage and anticipation.** If news leaks before the window, the measured response is too small.
 - **Confounding news** inside the window.
-- **Long horizons.** Over months or years, small errors in the expected-return model compound. Long-horizon returns are skewed, and overlapping events are correlated. [Contested] [Barber & Lyon (1997)](https://doi.org/10.1016/s0304-405x(96)00890-2){target="_blank"} show that common long-horizon test statistics are misspecified. [Fama (1998)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=15108){target="_blank"} argues that long-term return anomalies tend to disappear under reasonable changes in method. [Mitchell & Stafford (2000)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=94137){target="_blank"} show that correcting for the correlation between overlapping events removes much of the evidence for long-run abnormal performance after corporate events. Behavioural-finance researchers dispute how general that conclusion is.
+- **Long horizons.** Over months or years, small errors in the expected-return model compound. Long-horizon returns are skewed, and overlapping events are correlated. [Contested] Common long-horizon test statistics are misspecified. Long-term return anomalies tend to disappear under reasonable changes in method ([Fama, 1998](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=15108){target="_blank"}). Correcting for the correlation between overlapping events removes much of the evidence for long-run abnormal performance after corporate events ([Mitchell & Stafford, 2000](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=94137){target="_blank"}). Behavioural-finance researchers dispute how general that conclusion is.
 
 The difference-in-differences literature uses "event study" for a related but different method. It is a DiD with separate coefficients for each period around treatment (§7.5, §12.3).
 
@@ -2103,24 +2092,24 @@ The difference-in-differences literature uses "event study" for a related but di
 
 A **factor model** says that a few common sources of risk, the **factors**, explain the differences in expected returns across assets. The vector $f_t$ holds the factor returns. An asset's **loadings** (its betas) $b_i$ measure how strongly its return moves with each factor. The model predicts that expected excess returns follow the loadings. Assets with more exposure to a priced factor earn more, and no other exposure earns a premium. Testing a factor model means testing that prediction.
 
-**Time-series tests.** When the factors are themselves traded portfolio returns, regress each test asset's excess return on the factor returns, $r^e_{it} = \alpha_i + b_i'f_t + e_{it}$. The model predicts that every $\alpha_i$ is zero. The [Gibbons, Ross & Shanken (1989)](https://doi.org/10.2307/1913625){target="_blank"} test checks them jointly. It has a direct economic interpretation. It asks whether adding the test assets to the factors would significantly raise the highest attainable Sharpe ratio.
+**Time-series tests.** When the factors are themselves traded portfolio returns, regress each test asset's excess return on the factor returns, $r^e_{it} = \alpha_i + b_i'f_t + e_{it}$. The model predicts that every $\alpha_i$ is zero. The **Gibbons–Ross–Shanken (GRS)** test checks them jointly. It has a direct economic interpretation. It asks whether adding the test assets to the factors would significantly raise the highest attainable Sharpe ratio.
 
-**Cross-sectional tests: Fama–MacBeth.** The two-pass procedure of [Fama & MacBeth (1973)](https://doi.org/10.1086/260061){target="_blank"} first estimates each asset's factor loadings from time-series regressions. Then, at every date $t$, it regresses the cross-section of returns on the estimated loadings, or on firm characteristics. This gives a slope $\hat\lambda_t$, the period's reward per unit of exposure. The estimate is the time-series average of $\hat\lambda_t$. Its standard error is the standard deviation of $\hat\lambda_t$ divided by $\sqrt T$.
+**Cross-sectional tests: Fama–MacBeth.** The two-pass **Fama–MacBeth** procedure first estimates each asset's factor loadings from time-series regressions. Then, at every date $t$, it regresses the cross-section of returns on the estimated loadings, or on firm characteristics. This gives a slope $\hat\lambda_t$, the period's reward per unit of exposure. The estimate is the time-series average of $\hat\lambda_t$. Its standard error is the standard deviation of $\hat\lambda_t$ divided by $\sqrt T$.
 
 The logic of the standard error defines what the procedure fixes and what it does not. Each date contributes one observation, so the procedure handles correlation across assets within a date automatically. It does not handle correlation of $\hat\lambda_t$ over time. With persistent characteristics the slopes are serially correlated, and the time series of $\hat\lambda_t$ needs a Newey–West standard error. It also does not correct for firm-level persistence in the residuals (§9.5).
 
-**Errors in variables.** The loadings used in the second pass are estimates. The second-pass slopes therefore suffer from the attenuation of §6.4, and their standard errors are too small. [Shanken (1992)](https://doi.org/10.1093/rfs/5.1.1){target="_blank"} derived the correction to the standard errors. Grouping stocks into portfolios reduces the noise in the loadings, but it also discards cross-sectional variation. [Ang, Liu & Schwarz (2020)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1106463){target="_blank"} therefore argue for individual stocks with an appropriate correction. [Jegadeesh, Noh, Pukthuanthong, Roll & Wang (2019)](https://doi.org/10.1016/j.jfineco.2019.02.010){target="_blank"} use loadings estimated in separate subsamples as instruments.
+**Errors in variables.** The loadings used in the second pass are estimates. The second-pass slopes therefore suffer from the attenuation of §6.4, and their standard errors are too small. The **Shanken correction** adjusts the standard errors. Grouping stocks into portfolios reduces the noise in the loadings, but it also discards cross-sectional variation. That loss is the argument for using individual stocks with an appropriate correction. Another approach uses loadings estimated in separate subsamples as instruments.
 
 **Two problems specific to these tests.**
 
-- **Useless factors look priced.** [Fact] [Kan & Zhang (1999)](http://www-2.rotman.utoronto.ca/~kan/3032/pdf/EmpiricalTestsOftheCAPMAndMulti-factorModels/Kan_Zhang_JF_1999.pdf){target="_blank"} show that a factor unrelated to returns can appear significantly priced in two-pass regressions, and that the problem gets *worse* with longer samples. This is the weak-instrument problem of §7.3 in asset-pricing form. A factor with near-zero loadings makes the second pass divide by a number near zero. Tests robust to this problem exist ([Kleibergen, 2009](https://doi.org/10.1016/j.jeconom.2009.01.013){target="_blank"}).
-- The usual test assets are easy to fit. Portfolios sorted on size and book-to-market have a strong factor structure. Almost any candidate factor correlated with the size and value factors therefore fits their average returns with a high cross-sectional $R^2$. [Lewellen, Nagel & Shanken (2010)](https://web.mit.edu/lewellen/www/Documents/AssetPricingTests.pdf){target="_blank"} recommend adding test portfolios unrelated to the sorting characteristics, such as industries. They also recommend reporting a GLS $R^2$, which is tied to the efficiency of the model's factor-mimicking portfolio and imposes a stricter test.
+- **Useless factors look priced.** [Fact] A factor unrelated to returns can appear significantly priced in two-pass regressions, and the problem gets *worse* with longer samples. This is the weak-instrument problem of §7.3 in asset-pricing form. A factor with near-zero loadings makes the second pass divide by a number near zero. Tests robust to this problem exist.
+- The usual test assets are easy to fit. Portfolios sorted on size and book-to-market have a strong factor structure. Almost any candidate factor correlated with the size and value factors therefore fits their average returns with a high cross-sectional $R^2$. One remedy is to add test portfolios unrelated to the sorting characteristics, such as industries. Another is to report a GLS $R^2$, which is tied to the efficiency of the model's factor-mimicking portfolio and imposes a stricter test.
 
-**The SDF approach.** One can write any linear factor model as a stochastic discount factor that is linear in the factors, and estimate it by GMM from $\mathbb{E}[M_{t+1}R^e_{t+1}] = 0$ (§5.3). The [Hansen & Jagannathan (1997)](https://doi.org/10.1111/j.1540-6261.1997.tb04813.x){target="_blank"} distance then measures how far a misspecified model is from pricing the assets correctly, in units an investor can interpret.
+**The SDF approach.** One can write any linear factor model as a stochastic discount factor that is linear in the factors, and estimate it by GMM from $\mathbb{E}[M_{t+1}R^e_{t+1}] = 0$ (§5.3). The **Hansen–Jagannathan distance** then measures how far a misspecified model is from pricing the assets correctly, in units an investor can interpret.
 
 ## 9.5 Panel standard errors in finance
 
-Finance panels have two dimensions of dependence. A **firm effect** is persistence within a firm over time, for example in leverage or in a firm's residual returns. A **time effect** is correlation across firms at a date, as with market-wide shocks. The two need different corrections. The literature long used the wrong one for its setting. [Fact] [Petersen (2009)](https://www.kellogg.northwestern.edu/faculty/petersen/htm/papers/standarderror.html){target="_blank"} surveyed 207 panel-data papers in the three leading finance journals and found that 42% did not adjust standard errors for dependence in the residuals. Petersen also found that the common practice in asset pricing, Fama–MacBeth, corrects for time effects and not for firm effects, while White standard errors correct for neither. The table matches the correction to the dependence.
+Finance panels have two dimensions of dependence. A **firm effect** is persistence within a firm over time, for example in leverage or in a firm's residual returns. A **time effect** is correlation across firms at a date, as with market-wide shocks. The two need different corrections. The literature long used the wrong one for its setting. [Fact] A survey of 207 panel-data papers in the three leading finance journals found that 42% did not adjust standard errors for dependence in the residuals ([Petersen, 2009](https://www.kellogg.northwestern.edu/faculty/petersen/htm/papers/standarderror.html){target="_blank"}). The common practice in asset pricing, Fama–MacBeth, corrects for time effects and not for firm effects, while White standard errors correct for neither. The table matches the correction to the dependence.
 
 | Dependence in the residuals | Use |
 |---|---|
@@ -2135,23 +2124,20 @@ The limits of §4.4 still apply. Two-way clustering with ten years of annual dat
 
 Finance has run the multiple-testing experiment of §4.8 on a very large scale. Researchers have published several hundred variables as predictors of the cross-section of stock returns, and most researchers tested them on the same US databases. [Contested] The field disputes how many of them are real. The main positions follow.
 
-- **Raise the threshold.** [Harvey, Liu & Zhu (2016)](https://www.nber.org/papers/w20592){target="_blank"} argue that, given the search,
-  a new factor should clear $t > 3.0$.
-- **Most anomalies fail.** [Hou, Xue & Zhang (2020)](https://www.nber.org/papers/w23394){target="_blank"} re-examine 452 anomalies
-  with NYSE breakpoints and value-weighted returns, which limit the influence of microcaps. 65% fail to reach $|t| \ge 1.96$, and 82%
-  fail a multiple-testing hurdle of 2.78.
-- **Most anomalies replicate.** [Jensen, Kelly & Pedersen (2023)](https://www.nber.org/papers/w28432){target="_blank"} build 153
-  factors in 93 countries. Using a Bayesian model that accounts for multiple testing, they find that the large majority replicate,
-  against the 35% implied by Hou, Xue & Zhang's criteria. The factors cluster into 13 themes and work out of sample and across
-  countries. [Chen & Zimmermann (2022)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3604626){target="_blank"} reproduce
-  nearly all of several hundred published predictors using the original papers' own methods, and publish the code.
-- The case for higher hurdles is hard to identify. [Chen (2025)](https://arxiv.org/abs/2204.10275){target="_blank"} argues that
-  the data cannot determine how much higher the hurdle should be, because results that failed the old hurdle were never published.
-  False-discovery rates for published findings can be estimated well, and they are modest.
+- **Raise the threshold.** Given the search, a new factor should clear $t > 3.0$.
+- **Most anomalies fail.** NYSE breakpoints and value-weighted returns limit the influence of microcaps. With them, 65% of 452 re-examined anomalies fail to reach $|t| \ge 1.96$, and 82% fail a multiple-testing hurdle of 2.78
+  ([Hou, Xue & Zhang, 2020](https://www.nber.org/papers/w23394){target="_blank"}).
+- **Most anomalies replicate.** One study built 153 factors across 93 countries. A Bayesian model that accounts for multiple testing finds that the large majority replicate, against the 35% implied by the NYSE-breakpoint criteria above
+  ([Jensen, Kelly & Pedersen, 2023](https://www.nber.org/papers/w28432){target="_blank"}). The factors cluster into 13 themes and work out of
+  sample and across countries. Reproductions that use the original papers' own methods recover nearly all of several hundred
+  published predictors ([Chen & Zimmermann, 2022](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3604626){target="_blank"}).
+- **The higher hurdle is hard to identify.** The data cannot determine how much higher the hurdle should be, because results
+  that failed the old hurdle were never published. False-discovery rates for published findings can be estimated well, and
+  they are modest ([Chen, 2025](https://arxiv.org/abs/2204.10275){target="_blank"}).
 
-The view taken here is that these positions conflict less than their titles suggest. Hou, Xue & Zhang ask whether an anomaly remains significant under an implementation that downweights microcaps, which is closer to asking whether the anomaly is economically important. Jensen, Kelly & Pedersen, and Chen & Zimmermann, ask whether the original statistical finding reproduces. Both camps find that many anomalies are concentrated in small, illiquid stocks and have weakened since publication. The practical implication is the same from either side. Recommendation: before believing a new predictor, test it value-weighted, net of costs, out of sample, and against the existing factor themes.
+The view taken here is that these positions conflict less than their labels suggest. The NYSE-breakpoint tests ask whether an anomaly remains significant under an implementation that downweights microcaps, which is closer to asking whether the anomaly is economically important. The replication studies ask whether the original statistical finding reproduces. Both camps find that many anomalies are concentrated in small, illiquid stocks and have weakened since publication. The practical implication is the same from either side. Recommendation: before believing a new predictor, test it value-weighted, net of costs, out of sample, and against the existing factor themes.
 
-**Data snooping in trading rules** is the same problem applied to whole trading rules instead of single predictors. [Sullivan, Timmermann & White (1999)](https://doi.org/10.1111/0022-1082.00163){target="_blank"} applied White's reality check (§4.8) to several thousand technical trading rules on a century of daily Dow Jones data. They adjusted for the full search that produced the best rule. In the ten years that followed their original sample, the best rules were not profitable. Earlier, [Lo & MacKinlay (1990)](https://www.nber.org/papers/w3001){target="_blank"} had shown that forming test portfolios on characteristics chosen *because* they are known to be related to returns biases asset-pricing tests toward rejection.
+**Data snooping in trading rules** is the same problem applied to whole trading rules instead of single predictors. One application ran White's reality check (§4.8) on several thousand technical trading rules and a century of daily Dow Jones data. The test adjusts for the full search that produced the best rule. In the ten years that followed the original sample, the best rules were not profitable ([Sullivan, Timmermann & White, 1999](https://doi.org/10.1111/0022-1082.00163){target="_blank"}). A related bias arises in forming test portfolios: choosing characteristics *because* they are known to be related to returns biases asset-pricing tests toward rejection.
 
 ## 9.7 Backtests are econometrics
 
@@ -2192,11 +2178,11 @@ Machine learning has changed empirical finance more than any other development o
 
 ## 10.1 Two questions: $\hat Y$ and $\hat\beta$
 
-[Breiman (2001)](https://doi.org/10.1214/ss/1009213726){target="_blank"} described "two cultures" of statistical modelling. One assumes a data-generating model and estimates its parameters. The other treats the mechanism as unknown and optimises predictive accuracy. [Shmueli (2010)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1351252){target="_blank"} put the same point as *explaining* versus *predicting*. [Mullainathan & Spiess (2017)](https://doi.org/10.1257/jep.31.2.87){target="_blank"} give the sharpest form for applied work. Some problems need $\hat Y$, a good prediction of the outcome. Others need $\hat\beta$, a good estimate of a parameter.
+Statistical modelling has "two cultures". One assumes a data-generating model and estimates its parameters. The other treats the mechanism as unknown and optimises predictive accuracy. The same distinction is *explaining* versus *predicting*. Its sharpest form for applied work separates two kinds of problem. Some problems need $\hat Y$, a good prediction of the outcome. Others need $\hat\beta$, a good estimate of a parameter.
 
 Machine learning methods target $\hat Y$ problems and handle them very well. Their parameters optimise predictive performance and need not have a causal interpretation. When predictors are correlated, a LASSO fitted on two random halves of the same data can select quite different variables while producing nearly identical predictions. The predictions are stable, but the coefficients behind them are unstable. Feature importances from a predictive model are statements about the model, not about the world.
 
-Some decisions need only a prediction. [Kleinberg, Ludwig, Mullainathan & Obermeyer (2015)](https://doi.org/10.1257/aer.p20151023){target="_blank"} call them "prediction policy problems." Deciding whether to carry an umbrella requires a forecast of rain, not the causal effect of umbrellas on rain. In finance, return forecasting, risk models, and default prediction are $\hat Y$ problems. Two examples of $\hat\beta$ problems are evaluating whether a hedging programme reduced a firm's cost of capital and evaluating whether a regulation reduced liquidity.
+Some decisions need only a prediction. These are called "prediction policy problems." Deciding whether to carry an umbrella requires a forecast of rain, not the causal effect of umbrellas on rain. In finance, return forecasting, risk models, and default prediction are $\hat Y$ problems. Two examples of $\hat\beta$ problems are evaluating whether a hedging programme reduced a firm's cost of capital and evaluating whether a regulation reduced liquidity.
 
 The two errors are symmetric. Reading a predictive model's coefficients causally is the mistake of §1.4. Using a causal estimate to predict outcomes in a different population or period assumes external validity, which the design never established.
 
@@ -2212,7 +2198,7 @@ $$
 
 which is positive only if $n > k/\rho^2$. With a true monthly $R^2$ of 1% and ten predictors, that threshold is 1,000 months, or 83 years. An unrestricted regression of monthly returns on ten individually sensible predictors is expected to lose to the historical mean out of sample, even if every predictor is informative. The chapter supplies this illustrative calculation. It explains why shrinkage, sign restrictions, and forecast combination (§8.8) matter so much in this setting. Each one reduces the effective $k$.
 
-A current debate concerns this same logic. [Kelly, Malamud & Zhou (2024)](https://www.nber.org/papers/w30217){target="_blank"} argue that heavily over-parameterised models can predict returns *better* than parsimonious ones, a "virtue of complexity." Their models have far more parameters than observations and strong ridge shrinkage. [Contested] [Nagel (2025)](https://www.nber.org/papers/w34104){target="_blank"} shows that the method, trained in short rolling windows, reduces to a volatility-timed momentum strategy. That strategy happened to perform well historically. On artificial data in which returns reverse, the method constructs the same strategy. There it performs poorly.
+A current debate concerns this same logic. One position is that heavily over-parameterised models can predict returns *better* than parsimonious ones, a "virtue of complexity" ([Kelly, Malamud & Zhou, 2024](https://www.nber.org/papers/w30217){target="_blank"}). The models in question have far more parameters than observations and strong ridge shrinkage. [Contested] The opposing argument is that the method, trained in short rolling windows, reduces to a volatility-timed momentum strategy ([Nagel, 2025](https://www.nber.org/papers/w34104){target="_blank"}). That strategy happened to perform well historically. On artificial data in which returns reverse, the method constructs the same strategy. There it performs poorly.
 
 ## 10.3 Model selection: AIC, BIC, and cross-validation
 
@@ -2226,7 +2212,7 @@ Choosing among models trades fit against complexity. The three standard tools ta
 
 $L$ is the maximised likelihood, and $k$ is the number of estimated parameters.
 
-**Inference after selection is invalid.** Researchers often choose a model with the data and then report that model's standard errors as if the model had been fixed in advance. The resulting confidence intervals are too narrow. After data-driven selection, the distribution of an estimator is not normal. The distribution cannot be estimated uniformly well ([Leeb & Pötscher, 2005](https://doi.org/10.1017/s0266466605050036){target="_blank"}). [Fact] One instance in applied work is choosing control variables by their significance. The selection drops a control that is insignificant in the outcome equation but strongly correlated with the treatment. The omitted-variable bias of §3.5 then returns. §10.5 gives the fix.
+**Inference after selection is invalid.** Researchers often choose a model with the data and then report that model's standard errors as if the model had been fixed in advance. The resulting confidence intervals are too narrow. After data-driven selection, the distribution of an estimator is not normal. No estimator of that distribution is uniformly accurate. [Fact] One instance in applied work is choosing control variables by their significance. The selection drops a control that is insignificant in the outcome equation but strongly correlated with the treatment. The omitted-variable bias of §3.5 then returns. §10.5 gives the fix.
 
 ## 10.4 Regularisation
 
@@ -2234,14 +2220,13 @@ Shrinkage (§5.6) is the main defence against overfitting when the number of can
 
 - **Ridge** shrinks all coefficients proportionally. It suits many small, correlated effects. Return predictability usually
   consists of such effects.
-- **LASSO** shrinks coefficients and sets some exactly to zero ([Tibshirani,
-  1996](https://doi.org/10.1111/j.2517-6161.1996.tb02080.x){target="_blank"}). Its selections are unstable when
+- **LASSO** shrinks coefficients and sets some exactly to zero. Its selections are unstable when
   predictors are correlated, and the retained coefficients are biased toward zero.
 - **Elastic net** mixes the two penalties.
 - **Trees, boosting, and neural networks** allow nonlinearity and interactions. Depth,
   learning rate, early stopping, and dropout regularise them, instead of an explicit coefficient penalty.
 
-Every penalty strength or architecture choice is a hyperparameter, and cross-validation tunes it. [Gu, Kelly & Xiu (2020)](https://www.nber.org/papers/w25398){target="_blank"} give the benchmark evidence for return prediction. With more than 900 candidate predictors, ordinary least squares on all of them had a negative out-of-sample $R^2$. Penalised and dimension-reduction linear models recovered small positive values. Tree ensembles and neural networks did best. The best neural network reached a monthly out-of-sample $R^2$ of about 0.4% for individual stocks. By the arithmetic of §3.8, those numbers are economically meaningful. By the arithmetic of §10.2, they are about what one should expect careful regularisation to deliver.
+Every penalty strength or architecture choice is a hyperparameter, and cross-validation tunes it. In the benchmark comparison for return prediction, with more than 900 candidate predictors, ordinary least squares on all of them had a negative out-of-sample $R^2$ ([Gu, Kelly & Xiu, 2020](https://www.nber.org/papers/w25398){target="_blank"}). Penalised and dimension-reduction linear models recovered small positive values. Tree ensembles and neural networks did best. The best neural network reached a monthly out-of-sample $R^2$ of about 0.4% for individual stocks. By the arithmetic of §3.8, those numbers are economically meaningful. By the arithmetic of §10.2, they are about what one should expect careful regularisation to deliver.
 
 ## 10.5 Machine learning for causal parameters
 
@@ -2249,9 +2234,9 @@ Machine learning is now used *inside* causal estimators. This method combines fl
 
 **Bias from direct substitution.** A LASSO of $Y$ on $D$ and $X$ drops controls that are weakly related to $Y$, even when they are strongly related to $D$. The regularisation itself then creates omitted-variable bias.
 
-**Post-double selection.** [Belloni, Chernozhukov & Hansen (2014)](https://arxiv.org/abs/1201.0224){target="_blank"} first select the controls that predict $Y$. They then select, separately, the controls that predict $D$. Finally, they regress $Y$ on $D$ and the *union* of the two sets. This keeps a confounder that is strongly related to either side. Inference on $\theta$ is valid under approximate sparsity.
+**Post-double selection.** First select the controls that predict $Y$. Then select, separately, the controls that predict $D$. Finally, regress $Y$ on $D$ and the *union* of the two sets. This keeps a confounder that is strongly related to either side. Inference on $\theta$ is valid under approximate sparsity.
 
-**Double/debiased machine learning (DML).** [Chernozhukov et al. (2018)](https://arxiv.org/abs/1608.00060){target="_blank"} generalise the idea. Take the partially linear model $Y = \theta D + g(X) + u$ and $D = \pi(X) + v$. Here $\pi(X)$ is a flexible first stage, the non-linear counterpart of the coefficient $\pi$ of §7.3. Write $\ell(X) \equiv \mathbb{E}[Y \mid X] = \theta\,\pi(X) + g(X)$ for the best prediction of $Y$ from $X$ alone. This function differs from $g$, because $X$ predicts $Y$ partly through $D$. The estimator has two steps.
+**Double/debiased machine learning (DML)** generalises the idea. Take the partially linear model $Y = \theta D + g(X) + u$ and $D = \pi(X) + v$. Here $\pi(X)$ is a flexible first stage, the non-linear counterpart of the coefficient $\pi$ of §7.3. Write $\ell(X) \equiv \mathbb{E}[Y \mid X] = \theta\,\pi(X) + g(X)$ for the best prediction of $Y$ from $X$ alone. This function differs from $g$, because $X$ predicts $Y$ partly through $D$. The estimator has two steps.
 
 1. Predict $Y$ from $X$ with any machine-learning method to get $\hat\ell(X)$, and predict $D$ from $X$ the same way
    to get $\hat\pi(X)$.
@@ -2265,7 +2250,7 @@ This is Frisch–Waugh–Lovell (§3.4) with flexible first stages. It rests on 
 - **Cross-fitting.** The method estimates the prediction functions on folds of the data that it does not use to compute the
   residuals. Their overfitting therefore does not affect the second step.
 
-The result is a $\sqrt n$-consistent, approximately normal $\hat\theta$ with an ordinary sandwich standard error. It is the general moment-condition form of §1.5 with a carefully chosen $\psi$. For effects that vary with characteristics, **causal forests** estimate the conditional average treatment effect with valid confidence intervals ([Wager & Athey, 2018](https://arxiv.org/abs/1510.04342){target="_blank"}). [Athey & Imbens (2019)](https://arxiv.org/abs/1903.10075){target="_blank"} survey these methods.
+The result is a $\sqrt n$-consistent, approximately normal $\hat\theta$ with an ordinary sandwich standard error. It is the general moment-condition form of §1.5 with a carefully chosen $\psi$. For effects that vary with characteristics, **causal forests** estimate the conditional average treatment effect with valid confidence intervals.
 
 **Machine learning does not create identification.** DML still requires unconfoundedness given $X$ (§6.6). It makes adjusting for many controls feasible without bias. It does not make the controls sufficient. Machine-learning estimators still require a research design for causal interpretation.
 
@@ -2283,8 +2268,8 @@ The remedies follow from the leaks:
 
 - **Walk-forward (forward-chaining) validation.** Train only on the past, and test on the future.
 - **Purging and embargo.** Remove training observations whose label windows overlap the test period. Also remove a buffer after
-  it ([López de Prado, 2018](https://openlibrary.org/isbn/9781119482086){target="_blank"}; [Market Regimes and Hidden
-  Markov Models](market_regimes.html) §11.3 and Appendix A.39).
+  it ([Market Regimes and Hidden
+  Markov Models](market_regimes.html) §9.3 and Appendix A.39).
 - **Group by date** when splitting panels.
 - **Nested validation.** Tune hyperparameters inside the training folds only. Keep a final holdout and use it once.
 
@@ -2346,7 +2331,7 @@ flowchart TD
     style K fill:#0b6e75,color:#fff
 ```
 
-Two steps require explicit checks. **Step 3** separates choices from the data that evaluate them (§4.8). A note dated before the analyst examines the outcome data is enough for most internal research. **Step 5** catches problems that no estimator can catch. [Anscombe (1973)](https://doi.org/10.1080/00031305.1973.10478966){target="_blank"} constructed four datasets with identical means, variances, correlations, and regression lines. The four datasets look completely different when plotted. Binned scatter plots are the standard way to look at a conditional mean with many observations. They have their own pitfalls. One is residualising the controls in a way that distorts the plot ([Cattaneo, Crump, Farrell & Feng, 2024](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3344739){target="_blank"}).
+Two steps require explicit checks. **Step 3** separates choices from the data that evaluate them (§4.8). A note dated before the analyst examines the outcome data is enough for most internal research. **Step 5** catches problems that no estimator can catch. Four datasets can have identical means, variances, correlations, and regression lines, and look completely different when plotted (Anscombe's quartet). Binned scatter plots are the standard way to look at a conditional mean with many observations. They have their own pitfalls. One is residualising the controls in a way that distorts the plot.
 
 The dotted arrow matters as much as the solid ones. When a design diagnostic fails, return to the identification argument. Do not search for a specification in which the diagnostic passes.
 
@@ -2371,11 +2356,11 @@ The dotted arrow matters as much as the solid ones. When a design diagnostic fai
 
 ## 11.4 Specification and robustness
 
-**Functional form.** A linear specification estimates the best linear approximation to the conditional mean (§3.2). That approximation is fine when it is close and misleading when it is not. Binned plots, splines, and tests for omitted non-linearity, such as the RESET test ([Ramsey, 1969](https://doi.org/10.1111/j.2517-6161.1969.tb00796.x){target="_blank"}), show which case applies.
+**Functional form.** A linear specification estimates the best linear approximation to the conditional mean (§3.2). That approximation is fine when it is close and misleading when it is not. Binned plots, splines, and tests for omitted non-linearity, such as the RESET test, show which case applies.
 
 **Diagnostics are also specification choices.** Running a diagnostic, respecifying when it fails, and reporting the specification that passes is a specification search. Decide in advance which diagnostic results would change the specification. Report them whatever they show.
 
-**Robustness tables versus specification curves.** A conventional robustness table shows a handful of alternatives that the author chose. It therefore shows the tail of a distribution that the author selected. A **specification curve** estimates the model under every combination of reasonable analytical choices, sorts the estimates, and displays which choices produced which estimates ([Simonsohn, Simmons & Nelson, 2020](https://doi.org/10.1038/s41562-020-0912-z){target="_blank"}). The idea goes back to Leamer's "extreme bounds" ([Leamer, 1983](https://pricetheory.uchicago.edu/levitt/Papers/Leamer1983.pdf){target="_blank"}), which asked whether a coefficient keeps its sign across all specifications. The idea also goes back to [Sala-i-Martin (1997)](https://www.nber.org/papers/w6252){target="_blank"}, who argued for looking at the whole distribution of estimates across millions of control sets instead of at the extremes. The claim that a specification curve supports is this: "across the choices a reasonable analyst might make, the estimate lies in this range."
+**Robustness tables versus specification curves.** A conventional robustness table shows a handful of alternatives that the author chose. It therefore shows the tail of a distribution that the author selected. A **specification curve** estimates the model under every combination of reasonable analytical choices, sorts the estimates, and displays which choices produced which estimates. An earlier form, **extreme bounds analysis**, asks whether a coefficient keeps its sign across all specifications. Another looks at the whole distribution of estimates across millions of control sets instead of at the extremes. The claim that a specification curve supports is this: "across the choices a reasonable analyst might make, the estimate lies in this range."
 
 **Sensitivity to what was not observed** belongs in the same section of a report as sensitivity to what was observed (§6.7).
 
@@ -2390,7 +2375,7 @@ The dotted arrow matters as much as the solid ones. When a design diagnostic fai
 - **Make it reproducible.** Leading economics journals now require data and code sufficient to reproduce the results, and
   internal research should meet the same standard.
 
-The reason for these norms is measurable. [Fact] [Brodeur, Lé, Sangnier & Zylberberg (2016)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2238281){target="_blank"} found a shortage of published test statistics just below conventional significance thresholds and an excess just above them in top economics journals. [Brodeur, Cook & Heyes (2020)](https://doi.org/10.1257/aer.20190687){target="_blank"} examined thousands of hypothesis tests in 25 leading journals. They found that the problem varies by method. It is substantial in IV and difference-in-differences studies. It is much smaller in randomised trials and regression discontinuity designs. Designs that leave more discretion to the researcher show more signs of it.
+The reason for these norms is measurable. [Fact] Top economics journals show a shortage of published test statistics just below conventional significance thresholds and an excess just above them ([Brodeur, Lé, Sangnier & Zylberberg, 2016](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2238281){target="_blank"}). In thousands of hypothesis tests from 25 leading journals, the problem varies by method ([Brodeur, Cook & Heyes, 2020](https://doi.org/10.1257/aer.20190687){target="_blank"}). It is substantial in IV and difference-in-differences studies. It is much smaller in randomised trials and regression discontinuity designs. Designs that leave more discretion to the researcher show more signs of it.
 
 [Practice] In a quantitative research group, the equivalent of a pre-registration is a **research log** that records every backtest run, not just the ones that the group kept. The log replaces a guess at the number of things tried with a count. The deflated Sharpe ratio and every multiple-testing correction need that number as input (§4.8).
 
@@ -2570,7 +2555,7 @@ The table lists terms that carry more than one meaning, so that a reader can tel
 
 The four axes of the product space do not matter equally.
 
-- For causal questions, the identifying variation dominates. LaLonde's comparison (§1.1) and its successors show estimates on the same data varying by more than the effect itself when the source of variation changes. [Practice] Under a *fixed* identifying assumption with good overlap, different estimators tend to agree with each other ([Imbens & Xu, 2025](https://arxiv.org/abs/2406.00827){target="_blank"}). Their agreement with the truth depends on the assumption, not on the estimator.
+- For causal questions, the identifying variation dominates. The job-training comparison of §1.1 and its successors show estimates on the same data varying by more than the effect itself when the source of variation changes. [Practice] Under a *fixed* identifying assumption with good overlap, different estimators tend to agree with each other ([Imbens & Xu, 2025](https://arxiv.org/abs/2406.00827){target="_blank"}). Their agreement with the truth depends on the assumption, not on the estimator.
 - **For inference, the meat dominates.** Choosing the wrong dependence structure changes standard errors by factors of two to seven in realistic settings (§4.4, §4.5, §9.2). No estimator choice has an effect of that size on precision.
 - For prediction, the effective number of parameters relative to the signal dominates. With a low signal-to-noise ratio, the $k/n$ term of §10.2 decides whether a model beats a historical-mean benchmark. That is why shrinkage and combination beat more complex models.
 - The estimator is rarely the binding choice. The exceptions are the weak-identification cases (weak instruments, many moments, near-unit roots), where the default estimator's approximations fail.
@@ -2587,109 +2572,9 @@ The four axes of the product space do not matter equally.
 \newpage
 ```
 
-# 13. How the field evolved {#13-history}
+# 13. Synthesis {#14-synthesis}
 
-The history explains why the field's concerns are what they are, so it merits a few thousand words. It explains why an econometrician's first concern is "identification". It also explains why researchers cluster standard errors as a matter of habit, and why a finance seminar asks about data mining before it asks about the model. This section summarises each era in four parts: its contribution, what changed as a result, its limitations, and its continuing applications. The timeline shows the six eras.
-
-```mermaid
-timeline
-    title Econometrics, six eras
-    1900-1939 : Measuring economic relationships : statistical demand curves : Wright invents instruments : Frisch names the field
-    1940-1960 : The probability approach : Haavelmo : Cowles Commission : identification of simultaneous equations
-    1960-1980 : Large models and their critics : macroeconometric models : Box and Jenkins : Lucas critique : Sims and VARs
-    1974-1995 : Time series and robust inference : unit roots and spurious regression : ARCH : White and Hansen : cointegration
-    1983-2010 : The credibility revolution : Leamer and LaLonde : natural experiments : LATE : discontinuities
-    2010-present : Heterogeneity, design, machine learning : new DiD estimators : double machine learning : replication
-```
-
-## 13.1 Era I — Measuring economic relationships (1900–1939)
-
-*Thesis: economists combined statistics with economic theory, and the identification problem appeared at once.*
-
-**Contribution.** Economists began estimating demand curves from market data. [Working (1927)](https://doi.org/10.2307/1883501){target="_blank"} showed that a scatter of prices and quantities reveals a demand curve only if supply shifts while demand stays fixed. This statement of the identification problem came two decades before the problem was named. The following year, Philip Wright's book on tariffs on animal and vegetable oils included an appendix. The appendix derived instrumental variables as a solution ([Stock & Trebbi, 2003](https://doi.org/10.1257/089533003769204416){target="_blank"}). [Yule (1926)](https://doi.org/10.2307/2341482){target="_blank"} documented nonsense correlations between time series. [Frisch & Waugh (1933)](https://doi.org/10.2307/1907330){target="_blank"} proved the partialling-out theorem. Ragnar Frisch coined the word "econometrics" and helped found the Econometric Society and its journal. The first volume of *Econometrica* carried [Cowles (1933)](https://doi.org/10.2307/1907042){target="_blank"}, which examined the recommendations of 45 professional forecasting agencies. It found no evidence that they did better than chance. This was the first test of market efficiency and the first finance paper in the field's leading journal.
-
-**What changed.** Economists began to estimate economic relationships instead of asserting them.
-
-**Limitations.** The era had no probability model for the errors, and economists handled identification case by case. The most ambitious project was Tinbergen's statistical business-cycle models. [Keynes (1939)](https://doi.org/10.1093/ej/49.195.558){target="_blank"} criticised it, and the era could not answer the critique. Keynes argued that the method needs a complete list of causes, relationships that stay stable, and a way to tell causation from correlation.
-
-**Lasting influence.** Instrumental variables, partialling out, spurious correlation, and the identification problem all remain central. This era has the highest ratio of lasting ideas to papers.
-
-## 13.2 Era II — The probability approach (1940–1960)
-
-*Thesis: economic data are draws from a probability model, and identification is a property of that model.*
-
-**Contribution.** [Haavelmo (1943)](https://doi.org/10.2307/1905714){target="_blank"} showed that least squares applied to one equation of a simultaneous system is inconsistent. [Haavelmo (1944)](https://doi.org/10.2307/1906935){target="_blank"} argued that researchers should treat economic data as realisations from a joint distribution generated by a system of behavioural equations. This is the framing of §1.2. The Cowles Commission developed this idea into a research programme. [Koopmans (1949)](https://doi.org/10.2307/1905689){target="_blank"} formalised identification, with the rank and order conditions for simultaneous equations. Anderson and Rubin developed estimation and inference for them ([Anderson & Rubin, 1949](https://doi.org/10.1214/aoms/1177730090){target="_blank"}).
-
-**What changed.** Econometrics became a probabilistic discipline with its own theory, and "identification" acquired a precise meaning.
-
-**Limitations.** The identifying restrictions came from economic theory, and researchers accepted them without testing them. Computing power and data were too limited to test much. [Koopmans (1947)](https://doi.org/10.2307/1928627){target="_blank"} attacked the NBER's empirical business-cycle measurement as "measurement without theory." The attack opened an argument between theory-led and data-led empirical work that continues (§7.8).
-
-**Lasting influence.** The structural tradition and the language of identification remain in use from this era. Frisch and Tinbergen shared the first economics Nobel prize in 1969. Haavelmo received the prize in 1989.
-
-## 13.3 Era III — Large models and their critics (1960–1980)
-
-*Thesis: large structural models promised policy evaluation, but simple time-series methods forecast better than they did, and rational expectations undermined their theory.*
-
-**Contribution.** Economists built macroeconometric models with hundreds of equations for forecasting and policy analysis. Box and Jenkins's 1970 book systematised ARIMA modelling. [Nelson (1972)](https://ideas.repec.org/a/aea/aecrev/v62y1972i5p902-17.html){target="_blank"} found that simple ARIMA forecasts contained information that the forecasts of the large FRB–MIT–Penn model missed. He also found that the ARIMA forecasts were competitive with the model's. [Granger (1969)](https://doi.org/10.2307/1912791){target="_blank"} gave a testable definition of predictive causality. [Lucas (1976)](https://doi.org/10.1016/s0167-2231(76)80003-6){target="_blank"} argued that the models' estimated relationships would shift whenever policy changed. The relationships summarised decisions made under the old policy. [Sims (1980)](https://doi.org/10.2307/1912017){target="_blank"} called the models' identifying restrictions "incredible" and proposed vector autoregressions instead.
-
-**What changed.** Confidence in large structural models fell sharply. Forecasting and policy analysis became separate activities, and time-series methods gained ground.
-
-**Limitations.** VARs gained credibility by giving up economic content. The Lucas critique applies with equal force to reduced-form relationships.
-
-**Lasting influence.** Structural VARs remain the main tool of empirical macroeconomics (§8.5). The Lucas critique is the standard warning about relationships that break when deployed. Sargent and Sims shared the 2011 Nobel prize.
-
-## 13.4 Era IV — Time series and robust inference (1974–1995)
-
-*Thesis: the classical assumptions were systematically wrong for economic data, and the field built tools that did not need them.*
-
-**Contribution.** The era produced work in four areas. On non-stationarity: [Granger & Newbold (1974)](https://doi.org/10.1016/0304-4076(74)90034-7){target="_blank"} on spurious regression, [Dickey & Fuller (1979)](https://doi.org/10.2307/2286348){target="_blank"} on unit-root testing, and [Engle & Granger (1987)](https://doi.org/10.2307/1913236){target="_blank"} on cointegration. On volatility: [Engle (1982)](https://doi.org/10.2307/1912773){target="_blank"} on ARCH. On robust inference: [White (1980)](https://doi.org/10.2307/1912934){target="_blank"} on heteroskedasticity, [White (1982)](https://doi.org/10.2307/1912526){target="_blank"} on misspecified likelihoods, [Hansen (1982)](https://doi.org/10.2307/1912775){target="_blank"} on GMM, and [Newey & West (1987)](https://www.nber.org/papers/t0055){target="_blank"} on autocorrelation. On microeconometrics: [Heckman (1979)](https://doi.org/10.2307/1912352){target="_blank"} on selection, discrete-choice models, and panel methods. Finance built its own econometrics in parallel. Examples are event studies ([Fama, Fisher, Jensen & Roll, 1969](https://doi.org/10.2307/2525569){target="_blank"}), two-pass tests ([Fama & MacBeth, 1973](https://doi.org/10.1086/260061){target="_blank"}), Euler-equation GMM ([Hansen & Singleton, 1982](https://doi.org/10.2307/1911873){target="_blank"}), and portfolio efficiency tests ([Gibbons, Ross & Shanken, 1989](https://doi.org/10.2307/1913625){target="_blank"}). Campbell, Lo and MacKinlay's 1997 textbook collected this work.
-
-**What changed.** Standard errors robust to heteroskedasticity and dependence became the default. Researchers modelled non-stationarity and time-varying volatility instead of ignoring them.
-
-**Limitations.** Robust inference did not address identification. The specification searches that Leamer was about to attack continued unchanged.
-
-**Lasting influence.** Nearly all of the standard-error practice of §4 remains in use from this era, as do GARCH, GMM in asset pricing, and cointegration. Heckman and McFadden shared the 2000 Nobel prize. Engle and Granger shared the 2003 prize. Hansen shared the 2013 prize with Fama and Shiller.
-
-## 13.5 Era V — The credibility revolution (1983–2010)
-
-*Thesis: causal interpretation requires a research design that supports the identifying assumptions.*
-
-**Contribution.** [Leamer (1983)](https://pricetheory.uchicago.edu/levitt/Papers/Leamer1983.pdf){target="_blank"} argued that specification searches made most econometric conclusions fragile. [LaLonde (1986)](https://ideas.repec.org/a/aea/aecrev/v76y1986i4p604-20.html){target="_blank"} showed non-experimental estimators failing against an experimental benchmark (§1.1). The response was to look for variation that was random for reasons outside the model. Examples are a draft lottery ([Angrist, 1990](https://economics.mit.edu/sites/default/files/publications/Angrist%201990%20-%20Lifetime%20Earnings%20and%20the%20Vietname%20.pdf){target="_blank"}), quarter of birth ([Angrist & Krueger, 1991](https://www.nber.org/papers/w3572){target="_blank"}), and a minimum-wage increase in one state but not its neighbour ([Card & Krueger, 1994](https://www.nber.org/papers/w4509){target="_blank"}). The theory followed. It produced LATE ([Imbens & Angrist, 1994](https://www.nber.org/papers/t0118){target="_blank"}) and weak instruments ([Bound, Jaeger & Baker, 1995](https://doi.org/10.2307/2291055){target="_blank"}; [Staiger & Stock, 1997](https://www.nber.org/papers/t0151){target="_blank"}). It also produced regression discontinuity ([Hahn, Todd & van der Klaauw, 2001](https://doi.org/10.1111/1468-0262.00183){target="_blank"}), synthetic control ([Abadie & Gardeazabal, 2003](https://www.nber.org/papers/w8478){target="_blank"}), and clustering in difference-in-differences ([Bertrand, Duflo & Mullainathan, 2004](https://www.nber.org/papers/w8841){target="_blank"}). Angrist and Pischke's *Mostly Harmless Econometrics* (2009) and their 2010 essay named the movement.
-
-**What changed.** "What is your identification strategy?" became the first question in applied microeconomics and in much of empirical corporate finance. Randomised field experiments spread through development economics. Banerjee, Duflo, and Kremer shared the 2019 Nobel prize for experiments. Card, Angrist, and Imbens shared the 2021 prize for natural experiments.
-
-**Limitations.** The designs produce local estimands and have limited external validity, as structural researchers argued ([Keane, 2010](https://doi.org/10.1016/j.jeconom.2009.09.003){target="_blank"}; [Deaton, 2010](https://doi.org/10.1257/jel.48.2.424){target="_blank"}; [Heckman, 2010](https://www.nber.org/papers/w16110){target="_blank"}). The later evidence on p-hacking shows that designs constrain researcher discretion without removing it (§11.5).
-
-**Lasting influence.** This approach is the dominant paradigm of applied microeconomics and of causal work in corporate finance.
-
-## 13.6 Era VI — Heterogeneity, design, and machine learning (2010–present)
-
-*Thesis: researchers re-examined the credibility revolution's tools under heterogeneous effects and adopted machine learning as an estimator.*
-
-**Contribution.** Researchers showed that difference-in-differences with staggered timing fails under heterogeneous effects. New estimators followed within a few years (§7.5). Researchers reassessed weak-instrument practice ([Andrews, Stock & Sun, 2019](https://doi.org/10.1146/annurev-economics-080218-025643){target="_blank"}; [Lee, McCrary, Moreira & Porter, 2022](https://arxiv.org/abs/2010.05058){target="_blank"}). They also reworked the foundations of clustering ([Abadie, Athey, Imbens & Wooldridge, 2023](https://arxiv.org/abs/1710.02926){target="_blank"}). Machine learning entered causal inference with valid inference ([Belloni, Chernozhukov & Hansen, 2014](https://arxiv.org/abs/1201.0224){target="_blank"}; [Chernozhukov et al., 2018](https://arxiv.org/abs/1608.00060){target="_blank"}; [Wager & Athey, 2018](https://arxiv.org/abs/1510.04342){target="_blank"}). Meta-research documented low power and selective reporting ([Ioannidis, Stanley & Doucouliagos, 2017](https://doi.org/10.1111/ecoj.12461){target="_blank"}; [Brodeur, Cook & Heyes, 2020](https://doi.org/10.1257/aer.20190687){target="_blank"}). Journals began requiring replication packages. In finance, three developments changed empirical research. They were the large number of published factors and the debate over their replication (§9.6), machine-learning asset pricing ([Gu, Kelly & Xiu, 2020](https://www.nber.org/papers/w25398){target="_blank"}), and demand-system asset pricing ([Koijen & Yogo, 2019](https://www.nber.org/papers/w21749){target="_blank"}).
-
-**What changed.** Two-way fixed effects stopped being the default for staggered designs. Weak-instrument-robust inference became expected. Machine-learning estimators gained valid confidence intervals. Replication became a condition of publication.
-
-**Limitations.** Methods now change faster than practitioners can adopt them. Each new estimator carries its own assumptions. None of them substitutes for a credible source of variation.
-
-**Lasting influence.** It is too early to judge. [Hypothesis] This section expects that heterogeneity-robust difference-in-differences and double machine learning will be routine within a decade. It also expects that the argument over whether complexity is a virtue in return prediction will still be open.
-
-> ### §13 Key takeaways
->
-> 1. Working stated the identification problem in 1927, and Philip Wright invented instrumental variables in 1928 to estimate supply and demand. The field's central concern is as old as the field.
-> 2. Haavelmo's probability approach made identification a property of a model, and the structural tradition followed from it.
-> 3. Simple time-series models forecast better than large structural models, and the Lucas critique undermined their theory. VARs replaced them in macroeconomics.
-> 4. Work in the 1980s made inference robust to heteroskedasticity, autocorrelation, and misspecification. It did not address identification.
-> 5. The credibility revolution moved the source of credibility from the model to the research design. The cost was local estimands.
-> 6. The current era is re-examining those designs under heterogeneous effects, adopting machine learning as an estimator, and addressing evidence of low power and selective reporting.
-
-```{=latex}
-\newpage
-```
-
-# 14. Synthesis {#14-synthesis}
-
-## 14.1 The framework on one page
+## 13.1 The framework on one page
 
 The chapter reduces to three questions, one equation, and two ways to fail.
 
@@ -2725,7 +2610,7 @@ QUESTION ─► ESTIMAND ─► ORTHOGONALITY CONDITION ─► MOMENT ψ ─► 
                     remedy: count independent units (§4, §8, §9)
 ```
 
-## 14.2 A decision tree
+## 13.2 A decision tree
 
 The tree branches on the questions that change the analysis and ends in named methods. The step listed after it applies on every branch.
 
@@ -2761,7 +2646,7 @@ flowchart TD
 
 The shading on the selection-on-observables leaf is a deliberate warning. Analyses end up there when no better source of variation exists. In that case a sensitivity analysis (§6.7) is required.
 
-## 14.3 A roadmap for building an empirical research capability
+## 13.3 A roadmap for building an empirical research capability
 
 The roadmap is for a team or an individual building the capability to produce empirical results that hold up on new data. It proceeds in stages. Each stage has a gate, and the team must pass the gate before moving on. The first two stages are infrastructure rather than the interesting part, and skipping them is the usual reason later stages fail.
 
@@ -2774,9 +2659,9 @@ The roadmap is for a team or an individual building the capability to produce em
 | **4. Prediction** | Shrinkage and tree models; purged, grouped validation; a research log with trial counts | Every reported result has a computable number of trials behind it |
 | **5. Causal machine learning and structure** | Double machine learning; causal forests; a small structural model estimated by simulated moments | DML matches OLS in simple simulated designs and removes regularisation bias in hard ones |
 
-A reading order follows the same sequence. Start with *Mastering 'Metrics* for intuition. For designs, read *Mostly Harmless Econometrics*, *The Mixtape*, or *The Effect*. Read Wooldridge for panels or Hansen for theory, and Hamilton for time series. For finance, read Campbell, Lo and MacKinlay, and Cochrane. For machine learning, read the *Applied Causal Inference* book. §15.1 has the details.
+A reading order follows the same sequence. Start with *Mastering 'Metrics* for intuition. For designs, read *Mostly Harmless Econometrics*, *The Mixtape*, or *The Effect*. Read Wooldridge for panels or Hansen for theory, and Hamilton for time series. For finance, read Campbell, Lo and MacKinlay, and Cochrane. For machine learning, read the *Applied Causal Inference* book. §14 describes these books.
 
-## 14.4 Advice for someone starting today
+## 13.4 Advice for someone starting today
 
 These recommendations condense the chapter for a practitioner starting empirical work.
 
@@ -2793,7 +2678,7 @@ These recommendations condense the chapter for a practitioner starting empirical
 11. Keep a log of every analysis run. A log is the only way to count the analyses attempted.
 12. For prediction, the only valid test sample is one the model never saw. For causation, the nearest equivalent is a placebo test.
 
-## 14.5 What is and is not known
+## 13.5 What is and is not known
 
 **Settled.** The mathematics of estimation and inference is settled. It covers moment conditions, the sandwich, and the asymptotic theory behind both. The mechanisms of failure are also settled: omitted variables, measurement error, simultaneity, selection, colliders, spurious regression, and specification search. So is the need for inference that accounts for the dependence in the data. For causal questions, the source of variation matters far more than the choice of estimator, and this is settled as well.
 
@@ -2801,7 +2686,48 @@ These recommendations condense the chapter for a practitioner starting empirical
 
 **Open.** Three problems are both important and unsolved. The first is **inference with few independent episodes**. Finance has one history, a handful of crises, and a few regimes. No standard-error formula creates independence that the data lack. The second is **external validity**, which asks when an effect estimated in one market, period, or population transfers to another. Most of the field's tools do not address it. The third is **interference and reflexivity**. In markets, one participant's treatment changes the prices that the others face. This violates the no-interference assumption, a central assumption of causal inference. Publishing a finding also changes the process that produced it.
 
+[Hypothesis] Heterogeneity-robust difference-in-differences and double machine learning will probably be routine within a decade. The argument over whether complexity is a virtue in return prediction will probably still be open.
+
 Econometrics cannot make data answer a question whose answer the data do not contain. It can say precisely which questions a given dataset can answer, under which assumptions, and with how much confidence. This chapter aims to make that capability usable.
+
+```{=latex}
+\newpage
+```
+
+# 14. Literature {#literature}
+
+The body does not depend on this section. It records where the ideas come from and the main disputes about them.
+
+§1. [Working (1927)](https://doi.org/10.2307/1883501){target="_blank"} stated the supply-and-demand identification problem, and Wright (1928) derived instrumental variables in an appendix ([Stock & Trebbi, 2003](https://doi.org/10.1257/089533003769204416){target="_blank"}). [Yule (1926)](https://doi.org/10.2307/2341482){target="_blank"} described nonsense correlations, and [Frisch & Waugh (1933)](https://doi.org/10.2307/1907330){target="_blank"} proved the partialling-out theorem. [Cowles (1933)](https://doi.org/10.2307/1907042){target="_blank"} found no evidence that 45 forecasting agencies beat chance. [Keynes (1939)](https://doi.org/10.1093/ej/49.195.558){target="_blank"} attacked the method of Tinbergen (1939). [Haavelmo (1943)](https://doi.org/10.2307/1905714){target="_blank"} and [Haavelmo (1944)](https://doi.org/10.2307/1906935){target="_blank"} set out the simultaneous-equations problem and the probability approach. [Koopmans (1949)](https://doi.org/10.2307/1905689){target="_blank"} formalised identification, and [Anderson & Rubin (1949)](https://doi.org/10.1214/aoms/1177730090){target="_blank"} developed estimation and testing. [Koopmans (1947)](https://doi.org/10.2307/1928627){target="_blank"} criticised measurement without theory. [Lucas (1976)](<https://doi.org/10.1016/s0167-2231(76)80003-6>){target="_blank"} made the policy-invariance critique, and [LaLonde (1986)](https://ideas.repec.org/a/aea/aecrev/v76y1986i4p604-20.html){target="_blank"} the job-training comparison.
+
+§2 and §3. [Kendall (1954)](https://doi.org/10.2307/2332720){target="_blank"} derived the autoregressive bias, [Cont (2001)](https://doi.org/10.1080/713665670){target="_blank"} surveys the stylised facts of returns, [Merton (1980)](https://www.nber.org/papers/w0444){target="_blank"} the asymmetry between means and variances, and [Lo (2002)](https://www.tandfonline.com/doi/abs/10.2469/faj.v58.n4.2453){target="_blank"} the Sharpe-ratio standard error. [Abadie, Athey, Imbens & Wooldridge (2020)](https://arxiv.org/abs/1706.01778){target="_blank"} treat design-based uncertainty. [Angrist (1998)](https://www.nber.org/papers/w5192){target="_blank"}, [Aronow & Samii (2016)](https://doi.org/10.1111/ajps.12185){target="_blank"} and [Słoczyński (2022)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3619680){target="_blank"} analyse regression weights, and [Chen & Roth (2024)](https://doi.org/10.1093/qje/qjad054){target="_blank"} logs with zeros. Goldberger (1991) builds econometrics on the conditional expectation function. [Campbell & Thompson (2008)](https://www.nber.org/papers/w11468){target="_blank"} give the benchmark for a predictive $R^2$.
+
+§4. [White (1980)](https://doi.org/10.2307/1912934){target="_blank"} removed the need for homoskedasticity, [MacKinnon & White (1985)](<https://doi.org/10.1016/0304-4076(85)90158-7>){target="_blank"} studied small-sample variants, and [King & Roberts (2015)](https://doi.org/10.1093/pan/mpu015){target="_blank"} read a gap between standard errors as a diagnostic. [Moulton (1990)](https://doi.org/10.2307/2109724){target="_blank"} derived the clustering factor. [Cameron & Miller (2015)](https://doi.org/10.3368/jhr.50.2.317){target="_blank"} and [MacKinnon, Nielsen & Webb (2023)](https://arxiv.org/abs/2205.03285){target="_blank"} are the practical guides, and [Abadie, Athey, Imbens & Wooldridge (2023)](https://arxiv.org/abs/1710.02926){target="_blank"} recast clustering as a design question. [Bertrand, Duflo & Mullainathan (2004)](https://www.nber.org/papers/w8841){target="_blank"} ran the placebo laws. [Cameron, Gelbach & Miller (2008)](https://www.nber.org/papers/t0344){target="_blank"} developed the wild cluster bootstrap and [MacKinnon & Webb (2017)](https://doi.org/10.1002/jae.2508){target="_blank"} studied its limits. [Conley & Taber (2011)](https://doi.org/10.1162/rest_a_00049){target="_blank"} treat few policy changes, and [Cameron, Gelbach & Miller (2011)](https://www.nber.org/papers/t0327){target="_blank"} and [Thompson (2011)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=914002){target="_blank"} two-way clustering. [Newey & West (1987)](https://www.nber.org/papers/t0055){target="_blank"}, [Kiefer & Vogelsang (2005)](https://doi.org/10.1017/s0266466605050565){target="_blank"}, [Lazarus, Lewis, Stock & Watson (2018)](https://doi.org/10.1080/07350015.2018.1506926){target="_blank"} and [Hodrick (1992)](https://www.nber.org/papers/t0108){target="_blank"} cover dependent data. [Wasserstein & Lazar (2016)](https://doi.org/10.1080/00031305.2016.1154108){target="_blank"} is the American Statistical Association's statement on p-values. [Gelman & Carlin (2014)](https://doi.org/10.1177/1745691614551642){target="_blank"} name the sign and magnitude errors, [Ioannidis, Stanley & Doucouliagos (2017)](https://doi.org/10.1111/ecoj.12461){target="_blank"} measure power, [Benjamini & Hochberg (1995)](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x){target="_blank"} control false discoveries, and [Gelman & Loken (2014)](https://doi.org/10.1511/2014.111.460){target="_blank"} describe forking paths. [Efron (1979)](https://doi.org/10.1214/aos/1176344552){target="_blank"}, [Künsch (1989)](https://doi.org/10.1214/aos/1176347265){target="_blank"} and [Politis & Romano (1994)](https://doi.org/10.1080/01621459.1994.10476870){target="_blank"} developed the bootstraps. [McCloskey & Ziliak (1996)](https://econpapers.repec.org/RePEc:aea:jeclit:v:34:y:1996:i:1:p:97-114){target="_blank"} count confusions of statistical with economic significance.
+
+§5. [Hansen (1982)](https://doi.org/10.2307/1912775){target="_blank"} introduced GMM and [Hansen & Singleton (1982)](https://doi.org/10.2307/1911873){target="_blank"} applied it to Euler equations. [Cochrane (2005)](https://press.princeton.edu/books/hardcover/9780691121376/asset-pricing){target="_blank"} organises asset pricing around it. [Altonji & Segal (1996)](https://www.nber.org/papers/t0156){target="_blank"}, [Hansen, Heaton & Yaron (1996)](https://doi.org/10.1080/07350015.1996.10524656){target="_blank"} and [Hansen & Jagannathan (1997)](https://doi.org/10.1111/j.1540-6261.1997.tb04813.x){target="_blank"} study weighting. [White (1982)](https://doi.org/10.2307/1912526){target="_blank"}, [Bollerslev & Wooldridge (1992)](https://doi.org/10.1080/07474939208800229){target="_blank"} and [Santos Silva & Tenreyro (2006)](https://doi.org/10.1162/rest.88.4.641){target="_blank"} cover quasi-likelihood. [Koenker & Bassett (1978)](https://doi.org/10.2307/1913643){target="_blank"} introduced quantile regression, [Engle & Manganelli (2004)](https://doi.org/10.1198/073500104000000370){target="_blank"} used it for value-at-risk, and [Huber (1964)](https://doi.org/10.1214/aoms/1177703732){target="_blank"} robust estimation. [Efron & Morris (1977)](https://doi.org/10.1038/scientificamerican0577-119){target="_blank"} explain Stein's paradox, and [Litterman (1986)](https://doi.org/10.2307/1391384){target="_blank"} reports on the Minnesota prior.
+
+§6. Neyman proposed potential outcomes, [Rubin (1974)](https://doi.org/10.1037/h0037350){target="_blank"} developed them, and [Holland (1986)](https://doi.org/10.1080/01621459.1986.10478354){target="_blank"} named the fundamental problem. [SEC (2007)](https://www.sec.gov/news/studies/2007/regshopilot020607.pdf){target="_blank"} is the regulator's own evaluation of its short-sale pilot, later used by [Fang, Huang & Karpoff (2016)](https://doi.org/10.1111/jofi.12369){target="_blank"}. [Griliches & Hausman (1986)](https://www.nber.org/papers/t0037){target="_blank"} study measurement error in panels, [Heckman (1979)](https://doi.org/10.2307/1912352){target="_blank"} selection, and [Brown, Goetzmann, Ibbotson & Ross (1992)](https://terpconnect.umd.edu/~wermers/ftpsite/FAME/Brown_Goetzmann_Ibbotson_Ross.pdf){target="_blank"} survivorship. [Pearl (2009)](https://doi.org/10.1017/CBO9780511803161){target="_blank"} sets out causal graphs, [Cinelli, Forney & Pearl (2024)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3689437){target="_blank"} good and bad controls, and [Imbens (2020)](https://www.nber.org/papers/w26104){target="_blank"} compares graphs with potential outcomes. [Rosenbaum & Rubin (1983)](https://doi.org/10.1093/biomet/70.1.41){target="_blank"} introduced the propensity score. [Dehejia & Wahba (1999)](https://www.nber.org/papers/w6586){target="_blank"} recovered the job-training benchmark, [Smith & Todd (2005)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=286297){target="_blank"} disputed the result, and [Imbens & Xu (2025)](https://arxiv.org/abs/2406.00827){target="_blank"} reassess it. [Altonji, Elder & Taber (2005)](https://doi.org/10.1086/426036){target="_blank"}, [Oster (2019)](https://doi.org/10.1080/07350015.2016.1227711){target="_blank"} and [Cinelli & Hazlett (2020)](https://doi.org/10.1111/rssb.12348){target="_blank"} measure sensitivity.
+
+§7. [Angrist (1990)](https://economics.mit.edu/sites/default/files/publications/Angrist%201990%20-%20Lifetime%20Earnings%20and%20the%20Vietname%20.pdf){target="_blank"} and [Angrist & Krueger (1991)](https://www.nber.org/papers/w3572){target="_blank"} used the draft lottery and quarter of birth, and [Card & Krueger (1994)](https://www.nber.org/papers/w4509){target="_blank"} a state minimum-wage increase. [Imbens & Angrist (1994)](https://www.nber.org/papers/t0118){target="_blank"} and [Angrist, Imbens & Rubin (1996)](https://www.nber.org/papers/t0136){target="_blank"} defined LATE. [Staiger & Stock (1997)](https://www.nber.org/papers/t0151){target="_blank"} gave the $F > 10$ rule. [Moreira (2003)](https://doi.org/10.1111/1468-0262.00438){target="_blank"}, [Montiel Olea & Pflueger (2013)](https://doi.org/10.1080/00401706.2013.806694){target="_blank"} and [Andrews, Stock & Sun (2019)](https://doi.org/10.1146/annurev-economics-080218-025643){target="_blank"} develop weak-instrument inference. [Goldsmith-Pinkham, Sorkin & Swift (2020)](https://www.nber.org/papers/w24408){target="_blank"} and [Borusyak, Hull & Jaravel (2022)](https://www.nber.org/papers/w24997){target="_blank"} treat shift-share instruments, and [Lin (2013)](https://doi.org/10.1214/12-aoas583){target="_blank"} covariate adjustment. [Coval & Stafford (2007)](https://www.nber.org/papers/w11357){target="_blank"} and [Edmans, Goldstein & Jiang (2012)](https://doi.org/10.1111/j.1540-6261.2012.01738.x){target="_blank"} built the fund-flow measure that [Wardlaw (2020)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3248750){target="_blank"} challenged. Panel results come from [Hausman (1978)](https://doi.org/10.2307/1913827){target="_blank"}, [Mundlak (1978)](https://doi.org/10.2307/1913646){target="_blank"}, [Nickell (1981)](https://doi.org/10.2307/1911408){target="_blank"}, [Arellano & Bond (1991)](https://doi.org/10.2307/2297968){target="_blank"} and [Gormley & Matsa (2014)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2023868){target="_blank"}. [Ashenfelter & Card (1985)](https://www.nber.org/papers/w1489){target="_blank"} found the pre-programme dip. [de Chaisemartin & D'Haultfœuille (2020)](https://arxiv.org/abs/1803.08807){target="_blank"} and [Goodman-Bacon (2021)](https://www.nber.org/papers/w25018){target="_blank"} exposed the staggered-adoption problem. [Callaway & Sant'Anna (2021)](https://arxiv.org/abs/1803.09015){target="_blank"}, [Sun & Abraham (2021)](https://arxiv.org/abs/1804.05785){target="_blank"}, [Borusyak, Jaravel & Spiess (2024)](https://arxiv.org/abs/2108.12419){target="_blank"} respond with new estimators. [Roth (2022)](https://doi.org/10.1257/aeri.20210236){target="_blank"} and [Rambachan & Roth (2023)](https://doi.org/10.1093/restud/rdad018){target="_blank"} treat pre-trend tests, and [Roth, Sant'Anna, Bilinski & Poe (2023)](https://arxiv.org/abs/2201.01194){target="_blank"} survey the field. [Bertrand & Mullainathan (2003)](https://doi.org/10.1086/376950){target="_blank"} used staggered state laws. [Hahn, Todd & van der Klaauw (2001)](https://doi.org/10.1111/1468-0262.00183){target="_blank"}, [McCrary (2008)](https://www.nber.org/papers/t0334){target="_blank"}, [Calonico, Cattaneo & Titiunik (2014)](https://doi.org/10.3982/ecta11757){target="_blank"}, [Kolesár & Rothe (2018)](https://doi.org/10.1257/aer.20160945){target="_blank"}, [Gelman & Imbens (2019)](https://www.nber.org/papers/w20405){target="_blank"} and [Cattaneo, Jansson & Ma (2020)](https://doi.org/10.1080/01621459.2019.1635480){target="_blank"} built regression discontinuity practice. [Chava & Roberts (2008)](https://doi.org/10.1111/j.1540-6261.2008.01391.x){target="_blank"}, [Chang, Hong & Liskovich (2015)](https://www.nber.org/papers/w19290){target="_blank"} and [Appel, Gormley & Keim (2016)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2475150){target="_blank"} and [Appel, Gormley & Keim (2024)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2641548){target="_blank"} apply it. [Abadie & Gardeazabal (2003)](https://www.nber.org/papers/w8478){target="_blank"}, [Abadie, Diamond & Hainmueller (2010)](https://www.nber.org/papers/t0335){target="_blank"}, [Ferman, Pinto & Possebom (2020)](https://doi.org/10.1002/pam.22206){target="_blank"}, [Arkhangelsky, Athey, Hirshberg, Imbens & Wager (2021)](https://arxiv.org/abs/1812.09970){target="_blank"} and [Abadie (2021)](https://doi.org/10.1257/jel.20191450){target="_blank"} cover synthetic control. [Berry, Levinsohn & Pakes (1995)](https://www.nber.org/papers/w4264){target="_blank"}, [Hennessy & Whited (2007)](https://doi.org/10.1111/j.1540-6261.2007.01255.x){target="_blank"}, [Andrews, Gentzkow & Shapiro (2017)](https://doi.org/10.1093/qje/qjx023){target="_blank"} and [Koijen & Yogo (2019)](https://www.nber.org/papers/w21749){target="_blank"} are structural work. [Angrist & Pischke (2010)](https://www.nber.org/papers/w15794){target="_blank"} argue for design. [Keane (2010)](https://doi.org/10.1016/j.jeconom.2009.09.003){target="_blank"}, [Heckman (2010)](https://www.nber.org/papers/w16110){target="_blank"} and [Deaton (2010)](https://doi.org/10.1257/jel.48.2.424){target="_blank"} argue the structural side, and [Imbens (2010)](https://doi.org/10.1257/jel.48.2.399){target="_blank"} answers Deaton.
+
+§8. Box & Jenkins (1970) systematised ARIMA modelling, and [Nelson (1972)](https://ideas.repec.org/a/aea/aecrev/v62y1972i5p902-17.html){target="_blank"} compared it with a large macroeconomic model. [Ljung & Box (1978)](https://doi.org/10.1093/biomet/65.2.297){target="_blank"}, [Akaike (1974)](https://doi.org/10.1109/tac.1974.1100705){target="_blank"}, [Schwarz (1978)](https://doi.org/10.1214/aos/1176344136){target="_blank"} and [Lo & MacKinlay (1988)](https://www.nber.org/papers/w2168){target="_blank"} supply diagnostics. [Granger & Newbold (1974)](<https://doi.org/10.1016/0304-4076(74)90034-7>){target="_blank"} quantified and [Phillips (1986)](<https://doi.org/10.1016/0304-4076(86)90001-1>){target="_blank"} explained spurious regression. [Dickey & Fuller (1979)](https://doi.org/10.2307/2286348){target="_blank"}, [Kwiatkowski, Phillips, Schmidt & Shin (1992)](<https://doi.org/10.1016/0304-4076(92)90104-y>){target="_blank"}, [Nelson & Plosser (1982)](<https://doi.org/10.1016/0304-3932(82)90012-5>){target="_blank"} and [Perron (1989)](https://doi.org/10.2307/1913712){target="_blank"} concern unit roots. [Engle & Granger (1987)](https://doi.org/10.2307/1913236){target="_blank"}, [Stock (1987)](https://doi.org/10.2307/1911260){target="_blank"}, [Johansen (1991)](https://doi.org/10.2307/2938278){target="_blank"} and [Gatev, Goetzmann & Rouwenhorst (2006)](https://doi.org/10.1093/rfs/hhj020){target="_blank"} cointegration. [Granger (1969)](https://doi.org/10.2307/1912791){target="_blank"} defined predictive causality, and [Sims (1980)](https://doi.org/10.2307/1912017){target="_blank"} proposed VARs. [Blanchard & Quah (1989)](https://www.nber.org/papers/w2737){target="_blank"}, [Mertens & Ravn (2013)](https://doi.org/10.1257/aer.103.4.1212){target="_blank"}, [Kuttner (2001)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=218892){target="_blank"}, [Gürkaynak, Sack & Swanson (2005)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=633281){target="_blank"}, [Nakamura & Steinsson (2018)](https://www.nber.org/papers/w19260){target="_blank"} treat identification. [Jordà (2005)](https://doi.org/10.1257/0002828053828518){target="_blank"}, [Plagborg-Møller & Wolf (2021)](https://doi.org/10.3982/ecta17813){target="_blank"} and [Montiel Olea & Plagborg-Møller (2021)](https://doi.org/10.3982/ecta18756){target="_blank"} treat impulse responses. [Engle (1982)](https://doi.org/10.2307/1912773){target="_blank"}, [Bollerslev (1986)](https://public.econ.duke.edu/~boller/Published_Papers/joe_86.pdf){target="_blank"}, [Nelson (1991)](https://doi.org/10.2307/2938260){target="_blank"}, [Glosten, Jagannathan & Runkle (1993)](https://doi.org/10.1111/j.1540-6261.1993.tb05128.x){target="_blank"}, [Andersen, Bollerslev, Diebold & Labys (2003)](https://www.nber.org/papers/w8160){target="_blank"}, [Corsi (2009)](https://doi.org/10.1093/jjfinec/nbp001){target="_blank"}, [Patton (2011)](https://doi.org/10.1016/j.jeconom.2010.03.034){target="_blank"} and [Hansen & Lunde (2005)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=264571){target="_blank"} cover volatility. [Chow (1960)](https://doi.org/10.2307/1910133){target="_blank"}, [Andrews (1993)](https://doi.org/10.2307/2951764){target="_blank"}, [Bai & Perron (1998)](https://doi.org/10.2307/2998540){target="_blank"} and [Pesaran & Timmermann (2007)](https://doi.org/10.1016/j.jeconom.2006.03.010){target="_blank"} cover breaks. [Croushore & Stark (2001)](<https://doi.org/10.1016/s0304-4076(01)00072-0>){target="_blank"}, [Diebold & Mariano (1995)](https://www.nber.org/papers/t0169){target="_blank"}, [Clark & West (2007)](https://www.nber.org/papers/t0326){target="_blank"}, [Giacomini & White (2006)](https://doi.org/10.1111/j.1468-0262.2006.00718.x){target="_blank"}, [Bates & Granger (1969)](https://doi.org/10.1057/jors.1969.103){target="_blank"} and [Smith & Wallis (2009)](https://doi.org/10.1111/j.1468-0084.2008.00541.x){target="_blank"} cover forecast evaluation. On the equity premium, [Goyal & Welch (2008)](https://www.nber.org/papers/w10483){target="_blank"} and [Goyal, Welch & Zafirov (2024)](https://doi.org/10.1093/rfs/hhae044){target="_blank"} find a weak record, while [Campbell & Thompson (2008)](https://www.nber.org/papers/w11468){target="_blank"}, [Cochrane (2008)](https://www.nber.org/papers/w12026){target="_blank"} and [Rapach, Strauss & Zhou (2010)](https://doi.org/10.1093/rfs/hhp063){target="_blank"} defend predictability.
+
+§9. [Fama & French (2008)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=911960){target="_blank"} document the microcap problem and [McLean & Pontiff (2016)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2156623){target="_blank"} post-publication decay. [Stambaugh (1999)](https://www.nber.org/papers/t0240){target="_blank"}, [Valkanov (2003)](<https://doi.org/10.1016/s0304-405x(03)00065-5>){target="_blank"}, [Boudoukh, Richardson & Whitelaw (2008)](https://www.nber.org/papers/w11841){target="_blank"} and [Kostakis, Magdalinos & Stamatogiannis (2015)](https://doi.org/10.1093/rfs/hhu139){target="_blank"} cover predictive regressions. Event studies start with [Fama, Fisher, Jensen & Roll (1969)](https://doi.org/10.2307/2525569){target="_blank"}. [Fama (1970)](https://doi.org/10.2307/2325486){target="_blank"} states the joint hypothesis. [Brown & Warner (1985)](<https://doi.org/10.1016/0304-405x(85)90042-x>){target="_blank"}, [MacKinlay (1997)](https://ideas.repec.org/a/aea/jeclit/v35y1997i1p13-39.html){target="_blank"} and [Kolari & Pynnönen (2010)](https://doi.org/10.1093/rfs/hhq072){target="_blank"} refine the method. [Barber & Lyon (1997)](<https://doi.org/10.1016/s0304-405x(96)00890-2>){target="_blank"}, [Fama (1998)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=15108){target="_blank"} and [Mitchell & Stafford (2000)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=94137){target="_blank"} dispute long horizons. [Fama & MacBeth (1973)](https://doi.org/10.1086/260061){target="_blank"}, [Gibbons, Ross & Shanken (1989)](https://doi.org/10.2307/1913625){target="_blank"} and [Shanken (1992)](https://doi.org/10.1093/rfs/5.1.1){target="_blank"} set out the pricing tests. [Kan & Zhang (1999)](http://www-2.rotman.utoronto.ca/~kan/3032/pdf/EmpiricalTestsOftheCAPMAndMulti-factorModels/Kan_Zhang_JF_1999.pdf){target="_blank"}, [Kleibergen (2009)](https://doi.org/10.1016/j.jeconom.2009.01.013){target="_blank"}, [Lewellen, Nagel & Shanken (2010)](https://web.mit.edu/lewellen/www/Documents/AssetPricingTests.pdf){target="_blank"}, [Jegadeesh, Noh, Pukthuanthong, Roll & Wang (2019)](https://doi.org/10.1016/j.jfineco.2019.02.010){target="_blank"} and [Ang, Liu & Schwarz (2020)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1106463){target="_blank"} examine their weaknesses. [Petersen (2009)](https://www.kellogg.northwestern.edu/faculty/petersen/htm/papers/standarderror.html){target="_blank"} and [Driscoll & Kraay (1998)](https://doi.org/10.1162/003465398557825){target="_blank"} study panel errors. In the replication dispute, [Harvey, Liu & Zhu (2016)](https://www.nber.org/papers/w20592){target="_blank"} want higher hurdles and [Hou, Xue & Zhang (2020)](https://www.nber.org/papers/w23394){target="_blank"} report mostly failures. [Jensen, Kelly & Pedersen (2023)](https://www.nber.org/papers/w28432){target="_blank"} and [Chen & Zimmermann (2022)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3604626){target="_blank"} report mostly replications, and [Chen (2025)](https://arxiv.org/abs/2204.10275){target="_blank"} questions the hurdle. [Lo & MacKinlay (1990)](https://www.nber.org/papers/w3001){target="_blank"}, [White (2000)](https://doi.org/10.1111/1468-0262.00152){target="_blank"}, [Sullivan, Timmermann & White (1999)](https://doi.org/10.1111/0022-1082.00163){target="_blank"}, [Hansen (2005)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=264569){target="_blank"}, [Romano & Wolf (2005)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=563209){target="_blank"} and [Bailey & López de Prado (2014)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2460551){target="_blank"} address data snooping.
+
+§10 and §11. [Breiman (2001)](https://doi.org/10.1214/ss/1009213726){target="_blank"}, [Shmueli (2010)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1351252){target="_blank"}, [Mullainathan & Spiess (2017)](https://doi.org/10.1257/jep.31.2.87){target="_blank"} and [Kleinberg, Ludwig, Mullainathan & Obermeyer (2015)](https://doi.org/10.1257/aer.p20151023){target="_blank"} separate prediction from explanation. [Tibshirani (1996)](https://doi.org/10.1111/j.2517-6161.1996.tb02080.x){target="_blank"} introduced the LASSO, [Leeb & Pötscher (2005)](https://doi.org/10.1017/s0266466605050036){target="_blank"} show the limits of post-selection inference, and [Gu, Kelly & Xiu (2020)](https://www.nber.org/papers/w25398){target="_blank"} compare methods on returns. [Kelly, Malamud & Zhou (2024)](https://www.nber.org/papers/w30217){target="_blank"} argue for complexity, and [Nagel (2025)](https://www.nber.org/papers/w34104){target="_blank"} disputes it. [Belloni, Chernozhukov & Hansen (2014)](https://arxiv.org/abs/1201.0224){target="_blank"}, [Chernozhukov et al. (2018)](https://arxiv.org/abs/1608.00060){target="_blank"}, [Wager & Athey (2018)](https://arxiv.org/abs/1510.04342){target="_blank"} and [Athey & Imbens (2019)](https://arxiv.org/abs/1903.10075){target="_blank"} cover causal machine learning, and [López de Prado (2018)](https://openlibrary.org/isbn/9781119482086){target="_blank"} purging. [Anscombe (1973)](https://doi.org/10.1080/00031305.1973.10478966){target="_blank"}, [Cattaneo, Crump, Farrell & Feng (2024)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3344739){target="_blank"}, [Ramsey (1969)](https://doi.org/10.1111/j.2517-6161.1969.tb00796.x){target="_blank"} and [Pagan (1984)](https://doi.org/10.2307/2648877){target="_blank"} concern specification. [Leamer (1983)](https://pricetheory.uchicago.edu/levitt/Papers/Leamer1983.pdf){target="_blank"} argued that specification search makes conclusions fragile. [Sala-i-Martin (1997)](https://www.nber.org/papers/w6252){target="_blank"} and [Simonsohn, Simmons & Nelson (2020)](https://doi.org/10.1038/s41562-020-0912-z){target="_blank"} report whole distributions. [Brodeur, Lé, Sangnier & Zylberberg (2016)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2238281){target="_blank"} and [Brodeur, Cook & Heyes (2020)](https://doi.org/10.1257/aer.20190687){target="_blank"} measure selective reporting.
+
+§13. The design textbooks are [Angrist & Pischke (2009)](https://press.princeton.edu/books/paperback/9780691120355/mostly-harmless-econometrics){target="_blank"}, [Angrist & Pischke (2015)](https://press.princeton.edu/books/paperback/9780691152844/mastering-metrics){target="_blank"}, [Huntington-Klein (2021)](https://theeffectbook.net/){target="_blank"} and [Cunningham (2021)](https://mixtape.scunning.com/){target="_blank"}, with [Hernán & Robins (2020)](https://miguelhernan.org/whatifbook){target="_blank"} and [Imbens & Rubin (2015)](https://doi.org/10.1017/CBO9781139025751){target="_blank"} on potential outcomes. [Wooldridge (2010)](https://mitpress.mit.edu/9780262232586/econometric-analysis-of-cross-section-and-panel-data/){target="_blank"}, [Hansen (2022)](https://www.ssc.wisc.edu/~bhansen/econometrics/){target="_blank"} and [Hayashi (2000)](https://press.princeton.edu/books/hardcover/9780691010182/econometrics){target="_blank"} are graduate texts. [Hamilton (1994)](https://press.princeton.edu/books/hardcover/9780691042893/time-series-analysis){target="_blank"}, [Kilian & Lütkepohl (2017)](https://doi.org/10.1017/9781108164818){target="_blank"}, [Elliott & Timmermann (2016)](https://press.princeton.edu/books/hardcover/9780691140131/economic-forecasting){target="_blank"} and [Hyndman & Athanasopoulos (2021)](https://otexts.com/fpp3/){target="_blank"} cover time series. [Campbell, Lo & MacKinlay (1997)](https://press.princeton.edu/books/hardcover/9780691043012/the-econometrics-of-financial-markets){target="_blank"} covers finance, and [Chernozhukov, Hansen, Kallus, Spindler & Syrgkanis (2024)](https://causalml-book.org/){target="_blank"} machine learning.
+
+**Recommended reading**:
+
+1. [Angrist & Pischke (2015)](https://press.princeton.edu/books/paperback/9780691152844/mastering-metrics){target="_blank"}, for the intuition behind research designs.
+2. [Leamer (1983)](https://pricetheory.uchicago.edu/levitt/Papers/Leamer1983.pdf){target="_blank"} and [Angrist & Pischke (2010)](https://www.nber.org/papers/w15794){target="_blank"}, read together, for why research design became central.
+3. [Cameron & Miller (2015)](https://doi.org/10.3368/jhr.50.2.317){target="_blank"}, for what standard errors assume and how to cluster.
+4. [Cinelli, Forney & Pearl (2024)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3689437){target="_blank"}, for which controls help and which hurt.
+5. [Roth, Sant'Anna, Bilinski & Poe (2023)](https://arxiv.org/abs/2201.01194){target="_blank"}, for current difference-in-differences practice.
+6. [Andrews, Stock & Sun (2019)](https://doi.org/10.1146/annurev-economics-080218-025643){target="_blank"}, for weak instruments.
+7. [Stambaugh (1999)](https://www.nber.org/papers/t0240){target="_blank"} and [Goyal & Welch (2008)](https://www.nber.org/papers/w10483){target="_blank"}, for what goes wrong in return-prediction regressions.
+8. [Harvey, Liu & Zhu (2016)](https://www.nber.org/papers/w20592){target="_blank"} and [Jensen, Kelly & Pedersen (2023)](https://www.nber.org/papers/w28432){target="_blank"}, read together, for the replication debate.
 
 ```{=latex}
 \newpage
@@ -2809,613 +2735,285 @@ Econometrics cannot make data answer a question whose answer the data do not con
 
 # 15. References {#15-references}
 
-This section groups the references by kind, because readers read the kinds differently. Each entry says why it matters. Where a free copy exists, the link points to it. That copy is usually a working-paper or author version, which can differ in detail from the published version. Publishers may paywall entries linked to a publisher page.
+Where a free copy exists, the link points to it, and that copy is usually a working-paper or author version that can differ from the published one.
 
-## 15.1 Textbooks and guides
+## Books
 
-- **Angrist & Pischke (2015).** [*Mastering 'Metrics: The Path from Cause to Effect.*](https://press.princeton.edu/books/paperback/9780691152844/mastering-metrics)
-  Princeton University Press. — The best first book. It teaches five research designs through examples, with almost no matrix
-  algebra.
-- **Angrist & Pischke (2009).** [*Mostly Harmless Econometrics: An Empiricist's Companion.*](https://press.princeton.edu/books/paperback/9780691120355/mostly-harmless-econometrics)
-  Princeton University Press. — The design-based methods at graduate level. It is the source of the regression-as-projection
-  presentation in §3.
-- **Huntington-Klein (2021).** [*The Effect: An Introduction to Research Design and Causality.*](https://theeffectbook.net/)
-  CRC Press; free online. — The clearest book on *thinking* about identification.
-- **Cunningham (2021).** [*Causal Inference: The Mixtape.*](https://mixtape.scunning.com/) Yale University Press; free online. —
-  Designs with code in several languages. Strong on causal graphs and difference-in-differences.
-- **Hernán & Robins (2020).** [*Causal Inference: What If.*](https://miguelhernan.org/whatifbook) Chapman & Hall/CRC; free
-  online. — The epidemiology tradition's treatment of potential outcomes and graphs. Excellent on time-varying treatments.
-- **Imbens & Rubin (2015).** [*Causal Inference for Statistics, Social, and Biomedical Sciences.*](https://doi.org/10.1017/CBO9781139025751)
-  Cambridge University Press. — The potential-outcomes framework in full, especially experiments and selection on observables.
-- **Pearl (2009).** [*Causality: Models, Reasoning, and Inference*, 2nd ed.](https://doi.org/10.1017/CBO9780511803161) Cambridge
-  University Press. — The graphical approach to causation, including the back-door criterion of §6.5.
-- **Wooldridge (2010).** [*Econometric Analysis of Cross Section and Panel Data*, 2nd ed.](https://mitpress.mit.edu/9780262232586/econometric-analysis-of-cross-section-and-panel-data/)
-  MIT Press. — The reference for microeconometrics and panels.
-- **Hansen (2022).** [*Econometrics.*](https://www.ssc.wisc.edu/~bhansen/econometrics/) Princeton University Press. — A modern,
-  rigorous graduate text built on projection and the sandwich. It is the textbook closest to this chapter's organisation.
-- **Hayashi (2000).** [*Econometrics.*](https://press.princeton.edu/books/hardcover/9780691010182/econometrics) Princeton University
-  Press. — GMM as the common framework of the whole field, with finance applications.
-- **Hamilton (1994).** [*Time Series Analysis.*](https://press.princeton.edu/books/hardcover/9780691042893/time-series-analysis)
-  Princeton University Press. — Still the standard graduate time-series reference.
-- **Kilian & Lütkepohl (2017).** [*Structural Vector Autoregressive Analysis.*](https://doi.org/10.1017/9781108164818) Cambridge
-  University Press. — A comprehensive treatment of identification in VARs.
-- **Elliott & Timmermann (2016).** [*Economic Forecasting.*](https://press.princeton.edu/books/hardcover/9780691140131/economic-forecasting)
-  Princeton University Press. — A rigorous treatment of loss functions, evaluation, combination, and breaks.
-- **Hyndman & Athanasopoulos (2021).** [*Forecasting: Principles and Practice*, 3rd ed.](https://otexts.com/fpp3/) OTexts; free
-  online. — Practical forecasting with code.
-- **Campbell, Lo & MacKinlay (1997).** [*The Econometrics of Financial Markets.*](https://press.princeton.edu/books/hardcover/9780691043012/the-econometrics-of-financial-markets)
-  Princeton University Press. — The classic financial econometrics text: event studies, predictability, asset-pricing tests.
-- **Cochrane (2005).** [*Asset Pricing*, revised ed.](https://press.princeton.edu/books/hardcover/9780691121376/asset-pricing)
-  Princeton University Press. — Asset pricing as GMM on the stochastic discount factor.
-- **Cattaneo, Idrobo & Titiunik (2020).** [*A Practical Introduction to Regression Discontinuity Designs: Foundations.*](https://arxiv.org/abs/1911.09511)
-  Cambridge University Press. — The implementation guide to regression discontinuity, by the authors of its standard tools.
-- Chernozhukov, Hansen, Kallus, Spindler & Syrgkanis (2024). [*Applied Causal Inference Powered by ML and AI.*](https://causalml-book.org/)
-  Free online. — Double machine learning and related methods, from the authors who developed them.
-- **Hastie, Tibshirani & Friedman (2009).** [*The Elements of Statistical Learning*, 2nd ed.](https://hastie.su.domains/ElemStatLearn/)
-  Springer; free online. — The machine-learning reference an econometrician can read.
-- **Gelman, Hill & Vehtari (2020).** [*Regression and Other Stories.*](https://avehtari.github.io/ROS-Examples/) Cambridge University
-  Press. — Applied regression with an emphasis on simulation and model checking.
-- **López de Prado (2018).** [📖](book-summaries/advances_in_financial_machine_learning.html "Book abstract"){.book-summary} [*Advances in Financial Machine Learning.*](https://openlibrary.org/isbn/9781119482086) Wiley. — Purged
-  and embargoed validation and backtest overfitting. The book is opinionated, and its validation chapters alone are useful.
+- **Angrist & Pischke (2009).** [*Mostly Harmless Econometrics: An Empiricist's Companion.*](https://press.princeton.edu/books/paperback/9780691120355/mostly-harmless-econometrics) Princeton University Press.
+- **Angrist & Pischke (2015).** [*Mastering 'Metrics: The Path from Cause to Effect.*](https://press.princeton.edu/books/paperback/9780691152844/mastering-metrics) Princeton University Press.
+- Box, G. E. P. & Jenkins, G. M. (1970). *Time Series Analysis: Forecasting and Control.* Holden-Day.
+- **Campbell, Lo & MacKinlay (1997).** [*The Econometrics of Financial Markets.*](https://press.princeton.edu/books/hardcover/9780691043012/the-econometrics-of-financial-markets) Princeton University Press.
+- **Cattaneo, Idrobo & Titiunik (2020).** [*A Practical Introduction to Regression Discontinuity Designs: Foundations.*](https://arxiv.org/abs/1911.09511) Cambridge University Press.
+- Chernozhukov, Hansen, Kallus, Spindler & Syrgkanis (2024). [*Applied Causal Inference Powered by ML and AI.*](https://causalml-book.org/) Free online.
+- **Cochrane (2005).** [*Asset Pricing*, revised ed.](https://press.princeton.edu/books/hardcover/9780691121376/asset-pricing) Princeton University Press.
+- **Cunningham (2021).** [*Causal Inference: The Mixtape.*](https://mixtape.scunning.com/) Yale University Press; free online.
+- **Elliott & Timmermann (2016).** [*Economic Forecasting.*](https://press.princeton.edu/books/hardcover/9780691140131/economic-forecasting) Princeton University Press.
+- **Gelman, Hill & Vehtari (2020).** [*Regression and Other Stories.*](https://avehtari.github.io/ROS-Examples/) Cambridge University Press.
+- **Goldberger, A. S. (1991).** *A Course in Econometrics.* Harvard University Press.
+- **Hamilton (1994).** [*Time Series Analysis.*](https://press.princeton.edu/books/hardcover/9780691042893/time-series-analysis) Princeton University Press.
+- **Hansen (2022).** [*Econometrics.*](https://www.ssc.wisc.edu/~bhansen/econometrics/) Princeton University Press.
+- **Hastie, Tibshirani & Friedman (2009).** [*The Elements of Statistical Learning*, 2nd ed.](https://hastie.su.domains/ElemStatLearn/) Springer; free online.
+- **Hayashi (2000).** [*Econometrics.*](https://press.princeton.edu/books/hardcover/9780691010182/econometrics) Princeton University Press.
+- **Hernán & Robins (2020).** [*Causal Inference: What If.*](https://miguelhernan.org/whatifbook) Chapman & Hall/CRC; free online.
+- **Huntington-Klein (2021).** [*The Effect: An Introduction to Research Design and Causality.*](https://theeffectbook.net/) CRC Press; free online.
+- **Hyndman & Athanasopoulos (2021).** [*Forecasting: Principles and Practice*, 3rd ed.](https://otexts.com/fpp3/) OTexts; free online.
+- **Imbens & Rubin (2015).** [*Causal Inference for Statistics, Social, and Biomedical Sciences.*](https://doi.org/10.1017/CBO9781139025751) Cambridge University Press.
+- **Kilian & Lütkepohl (2017).** [*Structural Vector Autoregressive Analysis.*](https://doi.org/10.1017/9781108164818) Cambridge University Press.
+- **López de Prado (2018).** [📖](book-summaries/advances_in_financial_machine_learning.html "Book abstract"){.book-summary} [*Advances in Financial Machine Learning.*](https://openlibrary.org/isbn/9781119482086) Wiley.
+- **Pearl (2009).** [*Causality: Models, Reasoning, and Inference*, 2nd ed.](https://doi.org/10.1017/CBO9780511803161) Cambridge University Press.
+- **Tinbergen, J. (1939).** *Statistical Testing of Business-Cycle Theories.* League of Nations.
+- **Wooldridge (2010).** [*Econometric Analysis of Cross Section and Panel Data*, 2nd ed.](https://mitpress.mit.edu/9780262232586/econometric-analysis-of-cross-section-and-panel-data/) MIT Press.
+- **Wright, P. G. (1928).** *The Tariff on Animal and Vegetable Oils.* Macmillan.
 
-## 15.2 Classic books
+## Papers
 
-This list links no stable free copies.
-
-- **Wright, P. G. (1928).** *The Tariff on Animal and Vegetable Oils.* Macmillan. — Its Appendix B derives instrumental variables.
-  See [Stock & Trebbi (2003)](https://doi.org/10.1257/089533003769204416) for the history.
-- **Tinbergen, J. (1939).** *Statistical Testing of Business-Cycle Theories.* League of Nations. — The first macroeconometric
-  models. [Keynes (1939)](https://doi.org/10.1093/ej/49.195.558){target="_blank"} criticised them.
-- Box, G. E. P. & Jenkins, G. M. (1970). *Time Series Analysis: Forecasting and Control.* Holden-Day. — The ARIMA methodology
-  of §8.2.
-- **Goldberger, A. S. (1991).** *A Course in Econometrics.* Harvard University Press. — Econometrics built from the conditional
-  expectation function, and the origin of "micronumerosity."
-
-## 15.3 Foundations and history
-
-- **Yule (1926).** ["Why Do We Sometimes Get Nonsense-Correlations between Time-Series?"](https://doi.org/10.2307/2341482) *Journal of
-  the Royal Statistical Society* 89(1), 1–63. — Spurious correlation between trending series, sixty years before the theory.
-- **Working (1927).** ["What Do Statistical 'Demand Curves' Show?"](https://doi.org/10.2307/1883501) *Quarterly Journal of Economics*
-  41(2), 212–235. — The identification problem, stated before it had a name.
-- **Frisch & Waugh (1933).** ["Partial Time Regressions as Compared with Individual Trends."](https://doi.org/10.2307/1907330)
-  *Econometrica* 1(4), 387–401. — The partialling-out theorem of §3.4.
-- **Cowles (1933).** ["Can Stock Market Forecasters Forecast?"](https://doi.org/10.2307/1907042) *Econometrica* 1(3), 309–324. — 45
-  forecasting services, with no evidence of skill. It was the first test of market efficiency.
-- **Keynes (1939).** ["Professor Tinbergen's Method."](https://doi.org/10.1093/ej/49.195.558) *Economic Journal* 49(195), 558–577. —
-  The first great critique of econometric modelling. Most of its objections still apply.
-- **Haavelmo (1943).** ["The Statistical Implications of a System of Simultaneous Equations."](https://doi.org/10.2307/1905714)
-  *Econometrica* 11(1), 1–12. — Least squares is inconsistent in a simultaneous system.
-- **Haavelmo (1944).** ["The Probability Approach in Econometrics."](https://doi.org/10.2307/1906935) *Econometrica* 12 (Supplement). —
-  The founding statement of econometrics as inference about a probability model (§1.2).
-- **Koopmans (1947).** ["Measurement Without Theory."](https://doi.org/10.2307/1928627) *Review of Economics and Statistics* 29(3),
-  161–172. — The theory-versus-data argument, in its first form.
-- **Koopmans (1949).** ["Identification Problems in Economic Model Construction."](https://doi.org/10.2307/1905689) *Econometrica*
-  17(2), 125–144. — A formal treatment of identification.
-- **Anderson & Rubin (1949).** ["Estimation of the Parameters of a Single Equation in a Complete System of Stochastic Equations."](https://doi.org/10.1214/aoms/1177730090)
-  *Annals of Mathematical Statistics* 20(1), 46–63. — LIML, and the test that remains valid with weak instruments (§7.3).
-- **Nelson (1972).** ["The Prediction Performance of the FRB-MIT-PENN Model of the U.S. Economy."](https://ideas.repec.org/a/aea/aecrev/v62y1972i5p902-17.html)
-  *American Economic Review* 62(5), 902–917. — Simple ARIMA forecasts carried information a large structural model missed.
-- **Lucas (1976).** ["Econometric Policy Evaluation: A Critique."](https://doi.org/10.1016/s0167-2231(76)80003-6) *Carnegie-Rochester
-  Conference Series on Public Policy* 1, 19–46. — Estimated relationships shift when policy changes.
-- **Sims (1980).** ["Macroeconomics and Reality."](https://doi.org/10.2307/1912017) *Econometrica* 48(1), 1–48. — "Incredible"
-  identifying restrictions, and the VAR alternative.
-- **Stock & Trebbi (2003).** ["Retrospectives: Who Invented Instrumental Variable Regression?"](https://doi.org/10.1257/089533003769204416)
-  *Journal of Economic Perspectives* 17(3), 177–194. — A stylometric investigation of the origin of IV, and a clear introduction to it.
-- **Angrist & Pischke (2010).** ["The Credibility Revolution in Empirical Economics: How Better Research Design Is Taking the Con out of Econometrics."](https://www.nber.org/papers/w15794)
-  *Journal of Economic Perspectives* 24(2), 3–30. — The manifesto of design-based empirical work.
-- **Imbens & Xu (2025).** ["Comparing Experimental and Nonexperimental Methods: What Lessons Have We Learned Four Decades after LaLonde (1986)?"](https://arxiv.org/abs/2406.00827)
-  *Journal of Economic Perspectives* 39(4), 173–201. — What modern methods fix and what they do not fix, on LaLonde's own data.
-
-## 15.4 Regression, inference, and standard errors
-
-- **Kendall (1954).** ["Note on Bias in the Estimation of Autocorrelation."](https://doi.org/10.2307/2332720) *Biometrika* 41(3/4),
-  403–404. — The finite-sample bias of the autoregressive coefficient behind Stambaugh bias.
-- **Anscombe (1973).** ["Graphs in Statistical Analysis."](https://doi.org/10.1080/00031305.1973.10478966) *The American Statistician*
-  27(1), 17–21. — Four datasets share one regression line. Plot the data.
-- **Ramsey (1969).** ["Tests for Specification Errors in Classical Linear Least-Squares Regression Analysis."](https://doi.org/10.1111/j.2517-6161.1969.tb00796.x)
-  *Journal of the Royal Statistical Society, Series B* 31(2), 350–371. — The RESET test for omitted nonlinearity.
-- **White (1980).** ["A Heteroskedasticity-Consistent Covariance Matrix Estimator and a Direct Test for Heteroskedasticity."](https://doi.org/10.2307/1912934)
-  *Econometrica* 48(4), 817–838. — Robust standard errors. They removed the need for the homoskedasticity assumption.
-- **Pagan (1984).** ["Econometric Issues in the Analysis of Regressions with Generated Regressors."](https://doi.org/10.2307/2648877)
-  *International Economic Review* 25(1), 221–247. — Why regressors estimated in a first step need corrected standard errors.
-- **MacKinnon & White (1985).** ["Some Heteroskedasticity-Consistent Covariance Matrix Estimators with Improved Finite Sample Properties."](https://doi.org/10.1016/0304-4076(85)90158-7)
-  *Journal of Econometrics* 29(3), 305–325. — HC2 and HC3.
-- **Kiefer & Vogelsang (2005).** ["A New Asymptotic Theory for Heteroskedasticity-Autocorrelation Robust Tests."](https://doi.org/10.1017/s0266466605050565)
-  *Econometric Theory* 21(6). [[paywalled]] — Fixed-$b$ asymptotics for HAC tests.
-- **Newey & West (1987).** ["A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix."](https://www.nber.org/papers/t0055)
-  *Econometrica* 55(3), 703–708. — The HAC estimator of §4.5.
-- **Moulton (1990).** ["An Illustration of a Pitfall in Estimating the Effects of Aggregate Variables on Micro Units."](https://doi.org/10.2307/2109724)
-  *Review of Economics and Statistics* 72(2), 334–338. — The Moulton factor.
-- **Angrist (1998).** ["Estimating the Labor Market Impact of Voluntary Military Service Using Social Security Data on Military Applicants."](https://www.nber.org/papers/w5192)
-  *Econometrica* 66(2), 249–288. — Regression with a binary treatment as a variance-weighted average of cell effects.
-- **Efron (1979).** ["Bootstrap Methods: Another Look at the Jackknife."](https://doi.org/10.1214/aos/1176344552) *Annals of
-  Statistics* 7(1), 1–26. — The bootstrap.
-- **Künsch (1989).** ["The Jackknife and the Bootstrap for General Stationary Observations."](https://doi.org/10.1214/aos/1176347265)
-  *Annals of Statistics* 17(3), 1217–1241. — The moving block bootstrap.
-- **Politis & Romano (1994).** ["The Stationary Bootstrap."](https://doi.org/10.1080/01621459.1994.10476870) *Journal of the American
-  Statistical Association* 89(428), 1303–1313. — Blocks of random length.
-- **Benjamini & Hochberg (1995).** ["Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing."](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x)
-  *Journal of the Royal Statistical Society, Series B* 57(1), 289–300. — The false discovery rate.
-- **Driscoll & Kraay (1998).** ["Consistent Covariance Matrix Estimation with Spatially Dependent Panel Data."](https://doi.org/10.1162/003465398557825)
-  *Review of Economics and Statistics* 80(4), 549–560. — Standard errors robust to cross-sectional and serial dependence.
-- **Merton (1980).** ["On Estimating the Expected Return on the Market: An Exploratory Investigation."](https://www.nber.org/papers/w0444)
-  *Journal of Financial Economics* 8(4), 323–361. — Means need calendar span. Variances need sampling frequency (§2.5).
-- **Cont (2001).** ["Empirical Properties of Asset Returns: Stylized Facts and Statistical Issues."](https://doi.org/10.1080/713665670)
-  *Quantitative Finance* 1(2), 223–236. — Heavy tails, volatility clustering, and the other stylised facts.
-- **Lo (2002).** ["The Statistics of Sharpe Ratios."](https://www.tandfonline.com/doi/abs/10.2469/faj.v58.n4.2453) *Financial Analysts
-  Journal* 58(4), 36–52. — The standard error of a Sharpe ratio, with serial correlation.
-- **Bertrand, Duflo & Mullainathan (2004).** ["How Much Should We Trust Differences-in-Differences Estimates?"](https://www.nber.org/papers/w8841)
-  *Quarterly Journal of Economics* 119(1), 249–275. — Placebo laws significant in up to 45% of simulations.
-- **Cameron, Gelbach & Miller (2008).** ["Bootstrap-Based Improvements for Inference with Clustered Errors."](https://www.nber.org/papers/t0344)
-  *Review of Economics and Statistics* 90(3), 414–427. — The wild cluster bootstrap.
-- **Conley & Taber (2011).** ["Inference with 'Difference in Differences' with a Small Number of Policy Changes."](https://doi.org/10.1162/rest_a_00049)
-  *Review of Economics and Statistics* 93(1), 113–125. — Inference with very few treated groups.
-- **Cameron, Gelbach & Miller (2011).** ["Robust Inference with Multiway Clustering."](https://www.nber.org/papers/t0327) *Journal of
-  Business and Economic Statistics* 29(2), 238–249. — Two-way clustering.
-- **Thompson (2011).** ["Simple Formulas for Standard Errors That Cluster by Both Firm and Time."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=914002)
-  *Journal of Financial Economics* 99(1), 1–10. — Two-way clustering for finance panels.
-- **Cameron & Miller (2015).** ["A Practitioner's Guide to Cluster-Robust Inference."](https://doi.org/10.3368/jhr.50.2.317) *Journal
-  of Human Resources* 50(2), 317–372. — The practical reference on clustering.
-- **King & Roberts (2015).** ["How Robust Standard Errors Expose Methodological Problems They Do Not Fix."](https://doi.org/10.1093/pan/mpu015)
-  *Political Analysis* 23(2), 159–179. — A gap between classical and robust errors is a diagnostic.
-- **Aronow & Samii (2016).** ["Does Regression Produce Representative Estimates of Causal Effects?"](https://doi.org/10.1111/ajps.12185)
-  *American Journal of Political Science* 60(1), 250–267. — Regression's effective sample.
-- **Wasserstein & Lazar (2016).** ["The ASA Statement on p-Values: Context, Process, and Purpose."](https://doi.org/10.1080/00031305.2016.1154108)
-  *The American Statistician* 70(2), 129–133. — What p-values do not mean.
-- **MacKinnon & Webb (2017).** ["Wild Bootstrap Inference for Wildly Different Cluster Sizes."](https://doi.org/10.1002/jae.2508)
-  *Journal of Applied Econometrics* 32(2), 233–254. — When few clusters receive treatment.
-- **Lazarus, Lewis, Stock & Watson (2018).** ["HAR Inference: Recommendations for Practice."](https://doi.org/10.1080/07350015.2018.1506926)
-  *Journal of Business and Economic Statistics* 36(4), 541–559. — Larger bandwidths and fixed-$b$ critical values.
-- **Abadie, Athey, Imbens & Wooldridge (2020).** ["Sampling-Based versus Design-Based Uncertainty in Regression Analysis."](https://arxiv.org/abs/1706.01778)
-  *Econometrica* 88(1), 265–296. — What a standard error means when researchers observe the whole population.
-- **Słoczyński (2022).** ["Interpreting OLS Estimands When Treatment Effects Are Heterogeneous: Smaller Groups Get Larger Weights."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3619680)
-  *Review of Economics and Statistics* 104(3), 501–509. — What regression weights do to heterogeneous effects.
-- **Abadie, Athey, Imbens & Wooldridge (2023).** ["When Should You Adjust Standard Errors for Clustering?"](https://arxiv.org/abs/1710.02926)
-  *Quarterly Journal of Economics* 138(1), 1–35. — Clustering as a question about design.
-- **MacKinnon, Nielsen & Webb (2023).** ["Cluster-Robust Inference: A Guide to Empirical Practice."](https://arxiv.org/abs/2205.03285)
-  *Journal of Econometrics* 232(2), 272–299. — The current practical guide.
-- **Chen & Roth (2024).** ["Logs with Zeros? Some Problems and Solutions."](https://doi.org/10.1093/qje/qjad054) *Quarterly Journal of
-  Economics* 139(2), 891–936. — Why $\log(1+Y)$ coefficients are not percentages.
-- **Cattaneo, Crump, Farrell & Feng (2024).** ["On Binscatter."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3344739) *American
-  Economic Review* 114(5), 1488–1514. — Binned scatter plots done correctly.
-
-## 15.5 Estimation: moments, likelihood, and shrinkage
-
-- **Huber (1964).** ["Robust Estimation of a Location Parameter."](https://doi.org/10.1214/aoms/1177703732) *Annals of Mathematical
-  Statistics* 35(1), 73–101. — Robust M-estimation.
-- **Efron & Morris (1977).** ["Stein's Paradox in Statistics."](https://doi.org/10.1038/scientificamerican0577-119) *Scientific
-  American* 236(5), 119–127. — Why shrinkage beats unbiased estimates, for a general reader.
-- **Koenker & Bassett (1978).** ["Regression Quantiles."](https://doi.org/10.2307/1913643) *Econometrica* 46(1), 33–50. — Quantile
-  regression.
-- **Hansen (1982).** ["Large Sample Properties of Generalized Method of Moments Estimators."](https://doi.org/10.2307/1912775)
-  *Econometrica* 50(4), 1029–1054. — GMM.
-- **Hansen & Singleton (1982).** ["Generalized Instrumental Variables Estimation of Nonlinear Rational Expectations Models."](https://doi.org/10.2307/1911873)
-  *Econometrica* 50(5), 1269–1286. — GMM applied to consumption Euler equations.
-- **White (1982).** ["Maximum Likelihood Estimation of Misspecified Models."](https://doi.org/10.2307/1912526) *Econometrica* 50(1),
-  1–25. — Quasi-maximum likelihood and the sandwich.
-- **Litterman (1986).** ["Forecasting with Bayesian Vector Autoregressions: Five Years of Experience."](https://doi.org/10.2307/1391384)
-  *Journal of Business and Economic Statistics* 4(1), 25–38. — The Minnesota prior in practice.
-- **Bollerslev & Wooldridge (1992).** ["Quasi-Maximum Likelihood Estimation and Inference in Dynamic Models with Time-Varying Covariances."](https://doi.org/10.1080/07474939208800229)
-  *Econometric Reviews* 11(2), 143–172. — Why Gaussian GARCH estimates stay valid with fat tails.
-- **Altonji & Segal (1996).** ["Small-Sample Bias in GMM Estimation of Covariance Structures."](https://www.nber.org/papers/t0156) *Journal
-  of Business and Economic Statistics* 14(3), 353–366. — Efficient GMM's finite-sample problem.
-- **Hansen, Heaton & Yaron (1996).** ["Finite-Sample Properties of Some Alternative GMM Estimators."](https://doi.org/10.1080/07350015.1996.10524656)
-  *Journal of Business and Economic Statistics* 14(3), 262–280. — Iterated and continuously updated GMM.
-- **Hansen & Jagannathan (1997).** ["Assessing Specification Errors in Stochastic Discount Factor Models."](https://doi.org/10.1111/j.1540-6261.1997.tb04813.x)
-  *Journal of Finance* 52(2), 557–590. — The HJ distance, and pre-specified weighting.
-- **Engle & Manganelli (2004).** ["CAViaR: Conditional Autoregressive Value at Risk by Regression Quantiles."](https://doi.org/10.1198/073500104000000370)
-  *Journal of Business and Economic Statistics* 22(4), 367–381. — Value-at-risk as a quantile regression.
-- **Santos Silva & Tenreyro (2006).** ["The Log of Gravity."](https://doi.org/10.1162/rest.88.4.641) *Review of Economics and Statistics*
-  88(4), 641–658. — Poisson quasi-likelihood instead of log-linear regression.
-
-## 15.6 Causal inference: potential outcomes, graphs, and selection
-
-- **Rubin (1974).** ["Estimating Causal Effects of Treatments in Randomized and Nonrandomized Studies."](https://doi.org/10.1037/h0037350)
-  *Journal of Educational Psychology* 66(5), 688–701. — Potential outcomes.
-- **Heckman (1979).** ["Sample Selection Bias as a Specification Error."](https://doi.org/10.2307/1912352) *Econometrica* 47(1),
-  153–161. — Selection as an omitted variable.
-- **Rosenbaum & Rubin (1983).** ["The Central Role of the Propensity Score in Observational Studies for Causal Effects."](https://doi.org/10.1093/biomet/70.1.41)
-  *Biometrika* 70(1), 41–55. — The propensity score.
-- **Holland (1986).** ["Statistics and Causal Inference."](https://doi.org/10.1080/01621459.1986.10478354) *Journal of the American
-  Statistical Association* 81(396), 945–960. — The fundamental problem of causal inference.
-- **Griliches & Hausman (1986).** ["Errors in Variables in Panel Data."](https://www.nber.org/papers/t0037) *Journal of Econometrics*
-  31(1), 93–118. — Why differencing amplifies measurement error.
-- **Brown, Goetzmann, Ibbotson & Ross (1992).** ["Survivorship Bias in Performance Studies."](https://terpconnect.umd.edu/~wermers/ftpsite/FAME/Brown_Goetzmann_Ibbotson_Ross.pdf)
-  *Review of Financial Studies* 5(4), 553–580. — Survival alone can produce performance persistence.
-- **Dehejia & Wahba (1999).** ["Causal Effects in Nonexperimental Studies: Reevaluating the Evaluation of Training Programs."](https://www.nber.org/papers/w6586)
-  *Journal of the American Statistical Association* 94(448), 1053–1062. — Propensity scores on LaLonde's data.
-- **Altonji, Elder & Taber (2005).** ["Selection on Observed and Unobserved Variables: Assessing the Effectiveness of Catholic Schools."](https://doi.org/10.1086/426036)
-  *Journal of Political Economy* 113(1), 151–184. — Using observables to assess unobservables.
-- **Smith & Todd (2005).** ["Does Matching Overcome LaLonde's Critique of Nonexperimental Estimators?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=286297)
-  *Journal of Econometrics* 125(1–2), 305–353. — The rebuttal to Dehejia and Wahba.
-- **Lin (2013).** ["Agnostic Notes on Regression Adjustments to Experimental Data: Reexamining Freedman's Critique."](https://doi.org/10.1214/12-aoas583)
-  *Annals of Applied Statistics* 7(1). — Covariate adjustment in experiments, done safely.
-- **Fang, Huang & Karpoff (2016).** ["Short Selling and Earnings Management: A Controlled Experiment."](https://doi.org/10.1111/jofi.12369)
-  *Journal of Finance* 71(3), 1251–1294. — One of many uses of the Regulation SHO pilot.
-- **SEC (2007).** ["Economic Analysis of the Short Sale Price Restrictions Under the Regulation SHO Pilot."](https://www.sec.gov/news/studies/2007/regshopilot020607.pdf)
-  Office of Economic Analysis, US Securities and Exchange Commission. — The pilot's design and the regulator's own evaluation.
-- **Oster (2019).** ["Unobservable Selection and Coefficient Stability: Theory and Evidence."](https://doi.org/10.1080/07350015.2016.1227711)
-  *Journal of Business and Economic Statistics* 37(2), 187–204. — A rigorous treatment of coefficient stability.
-- **Cinelli & Hazlett (2020).** ["Making Sense of Sensitivity: Extending Omitted Variable Bias."](https://doi.org/10.1111/rssb.12348)
-  *Journal of the Royal Statistical Society, Series B* 82(1), 39–67. — Robustness values and benchmarks.
-- **Imbens (2020).** ["Potential Outcome and Directed Acyclic Graph Approaches to Causality: Relevance for Empirical Practice in Economics."](https://www.nber.org/papers/w26104)
-  *Journal of Economic Literature* 58(4), 1129–1179. — Graphs and potential outcomes, compared.
-- **Cinelli, Forney & Pearl (2024).** ["A Crash Course in Good and Bad Controls."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3689437)
-  *Sociological Methods & Research* 53(3), 1071–1104. — Short, graphical, and essential for §6.5.
-
-## 15.7 Research designs
-
-**Instrumental variables**
-
-- **Angrist (1990).** ["Lifetime Earnings and the Vietnam Era Draft Lottery: Evidence from Social Security Administrative Records."](https://economics.mit.edu/sites/default/files/publications/Angrist%201990%20-%20Lifetime%20Earnings%20and%20the%20Vietname%20.pdf)
-  *American Economic Review* 80(3), 313–336. — The draft lottery as an instrument.
-- **Angrist & Krueger (1991).** ["Does Compulsory School Attendance Affect Schooling and Earnings?"](https://www.nber.org/papers/w3572)
-  *Quarterly Journal of Economics* 106(4), 979–1014. — Quarter of birth as an instrument.
-- **Imbens & Angrist (1994).** ["Identification and Estimation of Local Average Treatment Effects."](https://www.nber.org/papers/t0118)
-  *Econometrica* 62(2), 467–475. — LATE.
-- **Bound, Jaeger & Baker (1995).** ["Problems with Instrumental Variables Estimation When the Correlation Between the Instruments and the Endogenous Explanatory Variable Is Weak."](https://doi.org/10.2307/2291055)
-  *Journal of the American Statistical Association* 90(430), 443–450. — Random instruments reproduce a famous estimate.
-- **Angrist, Imbens & Rubin (1996).** ["Identification of Causal Effects Using Instrumental Variables."](https://www.nber.org/papers/t0136)
-  *Journal of the American Statistical Association* 91(434), 444–455. — IV in potential-outcomes language.
-- **Staiger & Stock (1997).** ["Instrumental Variables Regression with Weak Instruments."](https://www.nber.org/papers/t0151) *Econometrica*
-  65(3), 557–586. — Weak-instrument asymptotics and the $F > 10$ rule.
-- **Moreira (2003).** ["A Conditional Likelihood Ratio Test for Structural Models."](https://doi.org/10.1111/1468-0262.00438) *Econometrica*
-  71(4), 1027–1048. — Weak-instrument-robust tests for over-identified models.
-- **Stock & Yogo (2005).** ["Testing for Weak Instruments in Linear IV Regression."](https://www.nber.org/papers/t0284) In Andrews & Stock
-  (eds.), *Identification and Inference for Econometric Models*, Cambridge University Press, 80–108. — The critical values.
-- **Deaton (2010).** ["Instruments, Randomization, and Learning about Development."](https://doi.org/10.1257/jel.48.2.424) *Journal of
-  Economic Literature* 48(2), 424–455. — The case against local estimands.
-- **Imbens (2010).** ["Better LATE Than Nothing: Some Comments on Deaton (2009) and Heckman and Urzua (2009)."](https://doi.org/10.1257/jel.48.2.399)
-  *Journal of Economic Literature* 48(2), 399–423. — The case for them.
-- **Montiel Olea & Pflueger (2013).** ["A Robust Test for Weak Instruments."](https://doi.org/10.1080/00401706.2013.806694) *Journal of
-  Business and Economic Statistics* 31(3), 358–369. — The effective first-stage $F$.
-- **Andrews, Stock & Sun (2019).** ["Weak Instruments in Instrumental Variables Regression: Theory and Practice."](https://doi.org/10.1146/annurev-economics-080218-025643)
-  *Annual Review of Economics* 11, 727–753. — The modern review.
-- **Goldsmith-Pinkham, Sorkin & Swift (2020).** ["Bartik Instruments: What, When, Why, and How."](https://www.nber.org/papers/w24408)
-  *American Economic Review* 110(8), 2586–2624. — Shift-share instruments identified from the shares.
-- **Borusyak, Hull & Jaravel (2022).** ["Quasi-Experimental Shift-Share Research Designs."](https://www.nber.org/papers/w24997) *Review of
-  Economic Studies* 89(1), 181–213. — Identified from the shocks.
-- **Lee, McCrary, Moreira & Porter (2022).** ["Valid t-Ratio Inference for IV."](https://arxiv.org/abs/2010.05058) *American Economic
-  Review* 112(10), 3260–3290. — A true 5% test needs $F > 104.7$.
-
-**Panels and fixed effects**
-
-- **Hausman (1978).** ["Specification Tests in Econometrics."](https://doi.org/10.2307/1913827) *Econometrica* 46(6), 1251–1271. — The
-  Hausman test.
-- **Mundlak (1978).** ["On the Pooling of Time Series and Cross Section Data."](https://doi.org/10.2307/1913646) *Econometrica* 46(1),
-  69–85. — Correlated random effects reproduce fixed effects.
+- **Abadie & Gardeazabal (2003).** ["The Economic Costs of Conflict: A Case Study of the Basque Country."](https://www.nber.org/papers/w8478) *American Economic Review* 93(1), 113–132.
+- **Abadie (2021).** ["Using Synthetic Controls: Feasibility, Data Requirements, and Methodological Aspects."](https://doi.org/10.1257/jel.20191450) *Journal of Economic Literature* 59(2), 391–425.
+- **Abadie, Athey, Imbens & Wooldridge (2020).** ["Sampling-Based versus Design-Based Uncertainty in Regression Analysis."](https://arxiv.org/abs/1706.01778) *Econometrica* 88(1), 265–296.
+- **Abadie, Athey, Imbens & Wooldridge (2023).** ["When Should You Adjust Standard Errors for Clustering?"](https://arxiv.org/abs/1710.02926) *Quarterly Journal of Economics* 138(1), 1–35.
+- **Abadie, Diamond & Hainmueller (2010).** ["Synthetic Control Methods for Comparative Case Studies: Estimating the Effect of California's Tobacco Control Program."](https://www.nber.org/papers/t0335) *Journal of the American Statistical Association* 105(490), 493–505.
+- **Akaike (1974).** ["A New Look at the Statistical Model Identification."](https://doi.org/10.1109/tac.1974.1100705) *IEEE Transactions on Automatic Control* 19(6), 716–723.
+- **Altonji & Segal (1996).** ["Small-Sample Bias in GMM Estimation of Covariance Structures."](https://www.nber.org/papers/t0156) *Journal of Business and Economic Statistics* 14(3), 353–366.
+- **Altonji, Elder & Taber (2005).** ["Selection on Observed and Unobserved Variables: Assessing the Effectiveness of Catholic Schools."](https://doi.org/10.1086/426036) *Journal of Political Economy* 113(1), 151–184.
+- **Andersen, Bollerslev, Diebold & Labys (2003).** ["Modeling and Forecasting Realized Volatility."](https://www.nber.org/papers/w8160) *Econometrica* 71(2), 579–625.
+- **Anderson & Rubin (1949).** ["Estimation of the Parameters of a Single Equation in a Complete System of Stochastic Equations."](https://doi.org/10.1214/aoms/1177730090) *Annals of Mathematical Statistics* 20(1), 46–63.
+- **Andrews (1993).** ["Tests for Parameter Instability and Structural Change with Unknown Change Point."](https://doi.org/10.2307/2951764) *Econometrica* 61(4), 821–856.
+- **Andrews, Gentzkow & Shapiro (2017).** ["Measuring the Sensitivity of Parameter Estimates to Estimation Moments."](https://doi.org/10.1093/qje/qjx023) *Quarterly Journal of Economics* 132(4), 1553–1592.
+- **Andrews, Stock & Sun (2019).** ["Weak Instruments in Instrumental Variables Regression: Theory and Practice."](https://doi.org/10.1146/annurev-economics-080218-025643) *Annual Review of Economics* 11, 727–753.
+- **Ang, Liu & Schwarz (2020).** ["Using Stocks or Portfolios in Tests of Factor Models."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1106463) *Journal of Financial and Quantitative Analysis* 55(3), 709–750.
+- **Angrist & Krueger (1991).** ["Does Compulsory School Attendance Affect Schooling and Earnings?"](https://www.nber.org/papers/w3572) *Quarterly Journal of Economics* 106(4), 979–1014.
+- **Angrist & Pischke (2010).** ["The Credibility Revolution in Empirical Economics: How Better Research Design Is Taking the Con out of Econometrics."](https://www.nber.org/papers/w15794) *Journal of Economic Perspectives* 24(2), 3–30.
+- **Angrist (1990).** ["Lifetime Earnings and the Vietnam Era Draft Lottery: Evidence from Social Security Administrative Records."](https://economics.mit.edu/sites/default/files/publications/Angrist%201990%20-%20Lifetime%20Earnings%20and%20the%20Vietname%20.pdf) *American Economic Review* 80(3), 313–336.
+- **Angrist (1998).** ["Estimating the Labor Market Impact of Voluntary Military Service Using Social Security Data on Military Applicants."](https://www.nber.org/papers/w5192) *Econometrica* 66(2), 249–288.
+- **Angrist, Imbens & Rubin (1996).** ["Identification of Causal Effects Using Instrumental Variables."](https://www.nber.org/papers/t0136) *Journal of the American Statistical Association* 91(434), 444–455.
+- **Anscombe (1973).** ["Graphs in Statistical Analysis."](https://doi.org/10.1080/00031305.1973.10478966) *The American Statistician* 27(1), 17–21.
+- **Appel, Gormley & Keim (2016).** ["Passive Investors, Not Passive Owners."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2475150) *Journal of Financial Economics* 121(1), 111–141.
+- **Appel, Gormley & Keim (2024).** ["Identification Using Russell 1000/2000 Index Assignments: A Discussion of Methodologies."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2641548) *Critical Finance Review* 13(1–2), 151–224.
+- **Arellano & Bond (1991).** ["Some Tests of Specification for Panel Data: Monte Carlo Evidence and an Application to Employment Equations."](https://doi.org/10.2307/2297968) *Review of Economic Studies* 58(2), 277–297.
+- Arkhangelsky, Athey, Hirshberg, Imbens & Wager (2021). ["Synthetic Difference-in-Differences."](https://arxiv.org/abs/1812.09970) *American Economic Review* 111(12), 4088–4118.
+- **Aronow & Samii (2016).** ["Does Regression Produce Representative Estimates of Causal Effects?"](https://doi.org/10.1111/ajps.12185) *American Journal of Political Science* 60(1), 250–267.
+- **Ashenfelter & Card (1985).** ["Using the Longitudinal Structure of Earnings to Estimate the Effect of Training Programs."](https://www.nber.org/papers/w1489) *Review of Economics and Statistics* 67(4), 648–660.
+- **Athey & Imbens (2019).** ["Machine Learning Methods That Economists Should Know About."](https://arxiv.org/abs/1903.10075) *Annual Review of Economics* 11, 685–725.
+- **Bai & Perron (1998).** ["Estimating and Testing Linear Models with Multiple Structural Changes."](https://doi.org/10.2307/2998540) *Econometrica* 66(1), 47–78.
+- **Bailey & López de Prado (2014).** ["The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting, and Non-Normality."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2460551) *Journal of Portfolio Management* 40(5), 94–107.
+- **Baker, Larcker & Wang (2022).** ["How Much Should We Trust Staggered Difference-in-Differences Estimates?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3794018) *Journal of Financial Economics* 144(2), 370–395.
+- **Barber & Lyon (1997).** ["Detecting Long-Run Abnormal Stock Returns: The Empirical Power and Specification of Test Statistics."](https://doi.org/10.1016/s0304-405x(96)00890-2) *Journal of Financial Economics* 43(3), 341–372.
+- **Bates & Granger (1969).** ["The Combination of Forecasts."](https://doi.org/10.1057/jors.1969.103) *Operational Research Quarterly* 20(4), 451–468.
+- **Belloni, Chernozhukov & Hansen (2014).** ["Inference on Treatment Effects after Selection among High-Dimensional Controls."](https://arxiv.org/abs/1201.0224) *Review of Economic Studies* 81(2), 608–650.
+- **Benjamini & Hochberg (1995).** ["Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing."](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x) *Journal of the Royal Statistical Society, Series B* 57(1), 289–300.
+- **Berry, Levinsohn & Pakes (1995).** ["Automobile Prices in Market Equilibrium."](https://www.nber.org/papers/w4264) *Econometrica* 63(4), 841–890.
+- **Bertrand & Mullainathan (2003).** ["Enjoying the Quiet Life? Corporate Governance and Managerial Preferences."](https://doi.org/10.1086/376950) *Journal of Political Economy* 111(5), 1043–1075.
+- **Bertrand, Duflo & Mullainathan (2004).** ["How Much Should We Trust Differences-in-Differences Estimates?"](https://www.nber.org/papers/w8841) *Quarterly Journal of Economics* 119(1), 249–275.
+- **Blanchard & Quah (1989).** ["The Dynamic Effects of Aggregate Demand and Supply Disturbances."](https://www.nber.org/papers/w2737) *American Economic Review* 79(4), 655–673.
+- **Bollerslev & Wooldridge (1992).** ["Quasi-Maximum Likelihood Estimation and Inference in Dynamic Models with Time-Varying Covariances."](https://doi.org/10.1080/07474939208800229) *Econometric Reviews* 11(2), 143–172.
+- **Bollerslev (1986).** ["Generalized Autoregressive Conditional Heteroskedasticity."](https://public.econ.duke.edu/~boller/Published_Papers/joe_86.pdf) *Journal of Econometrics* 31(3), 307–327.
+- **Borusyak, Hull & Jaravel (2022).** ["Quasi-Experimental Shift-Share Research Designs."](https://www.nber.org/papers/w24997) *Review of Economic Studies* 89(1), 181–213.
+- **Borusyak, Jaravel & Spiess (2024).** ["Revisiting Event-Study Designs: Robust and Efficient Estimation."](https://arxiv.org/abs/2108.12419) *Review of Economic Studies* 91(6), 3253–3285.
+- **Boudoukh, Richardson & Whitelaw (2008).** ["The Myth of Long-Horizon Predictability."](https://www.nber.org/papers/w11841) *Review of Financial Studies* 21(4), 1577–1605.
+- **Bound, Jaeger & Baker (1995).** ["Problems with Instrumental Variables Estimation When the Correlation Between the Instruments and the Endogenous Explanatory Variable Is Weak."](https://doi.org/10.2307/2291055) *Journal of the American Statistical Association* 90(430), 443–450.
+- **Breiman (2001).** ["Statistical Modeling: The Two Cultures."](https://doi.org/10.1214/ss/1009213726) *Statistical Science* 16(3), 199–231.
+- **Brodeur, Cook & Heyes (2020).** ["Methods Matter: p-Hacking and Publication Bias in Causal Analysis in Economics."](https://doi.org/10.1257/aer.20190687) *American Economic Review* 110(11), 3634–3660.
+- **Brodeur, Lé, Sangnier & Zylberberg (2016).** ["Star Wars: The Empirics Strike Back."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2238281) *American Economic Journal: Applied Economics* 8(1), 1–32.
+- **Brown & Warner (1985).** ["Using Daily Stock Returns: The Case of Event Studies."](https://doi.org/10.1016/0304-405x(85)90042-x) *Journal of Financial Economics* 14(1), 3–31.
+- **Brown, Goetzmann, Ibbotson & Ross (1992).** ["Survivorship Bias in Performance Studies."](https://terpconnect.umd.edu/~wermers/ftpsite/FAME/Brown_Goetzmann_Ibbotson_Ross.pdf) *Review of Financial Studies* 5(4), 553–580.
+- **Callaway & Sant'Anna (2021).** ["Difference-in-Differences with Multiple Time Periods."](https://arxiv.org/abs/1803.09015) *Journal of Econometrics* 225(2), 200–230.
+- **Calonico, Cattaneo & Titiunik (2014).** ["Robust Nonparametric Confidence Intervals for Regression-Discontinuity Designs."](https://doi.org/10.3982/ecta11757) *Econometrica* 82(6), 2295–2326.
+- **Cameron & Miller (2015).** ["A Practitioner's Guide to Cluster-Robust Inference."](https://doi.org/10.3368/jhr.50.2.317) *Journal of Human Resources* 50(2), 317–372.
+- **Cameron, Gelbach & Miller (2008).** ["Bootstrap-Based Improvements for Inference with Clustered Errors."](https://www.nber.org/papers/t0344) *Review of Economics and Statistics* 90(3), 414–427.
+- **Cameron, Gelbach & Miller (2011).** ["Robust Inference with Multiway Clustering."](https://www.nber.org/papers/t0327) *Journal of Business and Economic Statistics* 29(2), 238–249.
+- **Campbell & Thompson (2008).** ["Predicting Excess Stock Returns Out of Sample: Can Anything Beat the Historical Average?"](https://www.nber.org/papers/w11468) *Review of Financial Studies* 21(4), 1509–1531.
+- **Card & Krueger (1994).** ["Minimum Wages and Employment: A Case Study of the Fast-Food Industry in New Jersey and Pennsylvania."](https://www.nber.org/papers/w4509) *American Economic Review* 84(4), 772–793.
+- **Cattaneo, Crump, Farrell & Feng (2024).** ["On Binscatter."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3344739) *American Economic Review* 114(5), 1488–1514.
+- **Cattaneo, Jansson & Ma (2020).** ["Simple Local Polynomial Density Estimators."](https://doi.org/10.1080/01621459.2019.1635480) *Journal of the American Statistical Association* 115(531), 1449–1455.
+- **Chang, Hong & Liskovich (2015).** ["Regression Discontinuity and the Price Effects of Stock Market Indexing."](https://www.nber.org/papers/w19290) *Review of Financial Studies* 28(1), 212–246.
+- **Chava & Roberts (2008).** ["How Does Financing Impact Investment? The Role of Debt Covenants."](https://doi.org/10.1111/j.1540-6261.2008.01391.x) *Journal of Finance* 63(5), 2085–2121.
+- **Chen & Roth (2024).** ["Logs with Zeros? Some Problems and Solutions."](https://doi.org/10.1093/qje/qjad054) *Quarterly Journal of Economics* 139(2), 891–936.
+- **Chen & Zimmermann (2022).** ["Open Source Cross-Sectional Asset Pricing."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3604626) *Critical Finance Review* 11(2), 207–264.
+- **Chen (2025).** ["Do t-Statistic Hurdles Need to Be Raised?"](https://arxiv.org/abs/2204.10275) *Management Science* 71(7), 5830–5848.
+- Chernozhukov, Chetverikov, Demirer, Duflo, Hansen, Newey & Robins (2018). ["Double/Debiased Machine Learning for Treatment and Structural Parameters."](https://arxiv.org/abs/1608.00060) *Econometrics Journal* 21(1), C1–C68.
+- **Chow (1960).** ["Tests of Equality Between Sets of Coefficients in Two Linear Regressions."](https://doi.org/10.2307/1910133) *Econometrica* 28(3), 591–605.
+- **Cinelli & Hazlett (2020).** ["Making Sense of Sensitivity: Extending Omitted Variable Bias."](https://doi.org/10.1111/rssb.12348) *Journal of the Royal Statistical Society, Series B* 82(1), 39–67.
+- **Cinelli, Forney & Pearl (2024).** ["A Crash Course in Good and Bad Controls."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3689437) *Sociological Methods & Research* 53(3), 1071–1104.
+- **Clark & West (2007).** ["Approximately Normal Tests for Equal Predictive Accuracy in Nested Models."](https://www.nber.org/papers/t0326) *Journal of Econometrics* 138(1), 291–311.
+- **Cochrane (2008).** ["The Dog That Did Not Bark: A Defense of Return Predictability."](https://www.nber.org/papers/w12026) *Review of Financial Studies* 21(4), 1533–1575.
+- **Conley & Taber (2011).** ["Inference with 'Difference in Differences' with a Small Number of Policy Changes."](https://doi.org/10.1162/rest_a_00049) *Review of Economics and Statistics* 93(1), 113–125.
+- **Cont (2001).** ["Empirical Properties of Asset Returns: Stylized Facts and Statistical Issues."](https://doi.org/10.1080/713665670) *Quantitative Finance* 1(2), 223–236.
+- **Corsi (2009).** ["A Simple Approximate Long-Memory Model of Realized Volatility."](https://doi.org/10.1093/jjfinec/nbp001) *Journal of Financial Econometrics* 7(2), 174–196.
+- **Coval & Stafford (2007).** ["Asset Fire Sales (and Purchases) in Equity Markets."](https://www.nber.org/papers/w11357) *Journal of Financial Economics* 86(2), 479–512.
+- **Cowles (1933).** ["Can Stock Market Forecasters Forecast?"](https://doi.org/10.2307/1907042) *Econometrica* 1(3), 309–324.
+- **Croushore & Stark (2001).** ["A Real-Time Data Set for Macroeconomists."](https://doi.org/10.1016/s0304-4076(01)00072-0) *Journal of Econometrics* 105(1), 111–130.
+- **de Chaisemartin & D'Haultfœuille (2020).** ["Two-Way Fixed Effects Estimators with Heterogeneous Treatment Effects."](https://arxiv.org/abs/1803.08807) *American Economic Review* 110(9), 2964–2996.
+- **Deaton (2010).** ["Instruments, Randomization, and Learning about Development."](https://doi.org/10.1257/jel.48.2.424) *Journal of Economic Literature* 48(2), 424–455.
+- **Dehejia & Wahba (1999).** ["Causal Effects in Nonexperimental Studies: Reevaluating the Evaluation of Training Programs."](https://www.nber.org/papers/w6586) *Journal of the American Statistical Association* 94(448), 1053–1062.
+- **Dickey & Fuller (1979).** ["Distribution of the Estimators for Autoregressive Time Series with a Unit Root."](https://doi.org/10.2307/2286348) *Journal of the American Statistical Association* 74(366), 427–431.
+- **Diebold & Mariano (1995).** ["Comparing Predictive Accuracy."](https://www.nber.org/papers/t0169) *Journal of Business and Economic Statistics* 13(3), 253–263.
+- **Driscoll & Kraay (1998).** ["Consistent Covariance Matrix Estimation with Spatially Dependent Panel Data."](https://doi.org/10.1162/003465398557825) *Review of Economics and Statistics* 80(4), 549–560.
+- **Edmans, Goldstein & Jiang (2012).** ["The Real Effects of Financial Markets: The Impact of Prices on Takeovers."](https://doi.org/10.1111/j.1540-6261.2012.01738.x) *Journal of Finance* 67(3), 933–971.
+- **Efron & Morris (1977).** ["Stein's Paradox in Statistics."](https://doi.org/10.1038/scientificamerican0577-119) *Scientific American* 236(5), 119–127.
+- **Efron (1979).** ["Bootstrap Methods: Another Look at the Jackknife."](https://doi.org/10.1214/aos/1176344552) *Annals of Statistics* 7(1), 1–26.
+- **Engle & Granger (1987).** ["Co-Integration and Error Correction: Representation, Estimation, and Testing."](https://doi.org/10.2307/1913236) *Econometrica* 55(2), 251–276.
+- **Engle & Manganelli (2004).** ["CAViaR: Conditional Autoregressive Value at Risk by Regression Quantiles."](https://doi.org/10.1198/073500104000000370) *Journal of Business and Economic Statistics* 22(4), 367–381.
+- **Engle (1982).** ["Autoregressive Conditional Heteroscedasticity with Estimates of the Variance of United Kingdom Inflation."](https://doi.org/10.2307/1912773) *Econometrica* 50(4), 987–1007.
+- **Fama & French (2008).** ["Dissecting Anomalies."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=911960) *Journal of Finance* 63(4), 1653–1678.
+- **Fama & MacBeth (1973).** ["Risk, Return, and Equilibrium: Empirical Tests."](https://doi.org/10.1086/260061) *Journal of Political Economy* 81(3), 607–636.
+- **Fama (1970).** ["Efficient Capital Markets: A Review of Theory and Empirical Work."](https://doi.org/10.2307/2325486) *Journal of Finance* 25(2), 383–417.
+- **Fama (1998).** ["Market Efficiency, Long-Term Returns, and Behavioral Finance."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=15108) *Journal of Financial Economics* 49(3), 283–306.
+- **Fama, Fisher, Jensen & Roll (1969).** ["The Adjustment of Stock Prices to New Information."](https://doi.org/10.2307/2525569) *International Economic Review* 10(1), 1–21.
+- **Fang, Huang & Karpoff (2016).** ["Short Selling and Earnings Management: A Controlled Experiment."](https://doi.org/10.1111/jofi.12369) *Journal of Finance* 71(3), 1251–1294.
+- **Ferman, Pinto & Possebom (2020).** ["Cherry Picking with Synthetic Controls."](https://doi.org/10.1002/pam.22206) *Journal of Policy Analysis and Management* 39(2), 510–532.
+- **Frisch & Waugh (1933).** ["Partial Time Regressions as Compared with Individual Trends."](https://doi.org/10.2307/1907330) *Econometrica* 1(4), 387–401.
+- **Gatev, Goetzmann & Rouwenhorst (2006).** ["Pairs Trading: Performance of a Relative-Value Arbitrage Rule."](https://doi.org/10.1093/rfs/hhj020) *Review of Financial Studies* 19(3), 797–827.
+- **Gelman & Carlin (2014).** ["Beyond Power Calculations: Assessing Type S (Sign) and Type M (Magnitude) Errors."](https://doi.org/10.1177/1745691614551642) *Perspectives on Psychological Science* 9(6), 641–651.
+- **Gelman & Imbens (2019).** ["Why High-Order Polynomials Should Not Be Used in Regression Discontinuity Designs."](https://www.nber.org/papers/w20405) *Journal of Business and Economic Statistics* 37(3), 447–456.
+- **Gelman & Loken (2014).** ["The Statistical Crisis in Science."](https://doi.org/10.1511/2014.111.460) *American Scientist* 102(6), 460–465.
+- **Giacomini & White (2006).** ["Tests of Conditional Predictive Ability."](https://doi.org/10.1111/j.1468-0262.2006.00718.x) *Econometrica* 74(6), 1545–1578.
+- **Gibbons, Ross & Shanken (1989).** ["A Test of the Efficiency of a Given Portfolio."](https://doi.org/10.2307/1913625) *Econometrica* 57(5), 1121–1152.
+- **Glosten, Jagannathan & Runkle (1993).** ["On the Relation between the Expected Value and the Volatility of the Nominal Excess Return on Stocks."](https://doi.org/10.1111/j.1540-6261.1993.tb05128.x) *Journal of Finance* 48(5), 1779–1801.
+- **Goldsmith-Pinkham, Sorkin & Swift (2020).** ["Bartik Instruments: What, When, Why, and How."](https://www.nber.org/papers/w24408) *American Economic Review* 110(8), 2586–2624.
+- **Goodman-Bacon (2021).** ["Difference-in-Differences with Variation in Treatment Timing."](https://www.nber.org/papers/w25018) *Journal of Econometrics* 225(2), 254–277.
+- **Gormley & Matsa (2014).** ["Common Errors: How to (and Not to) Control for Unobserved Heterogeneity."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2023868) *Review of Financial Studies* 27(2), 617–661.
+- **Goyal & Welch (2008).** ["A Comprehensive Look at the Empirical Performance of Equity Premium Prediction."](https://www.nber.org/papers/w10483) *Review of Financial Studies* 21(4), 1455–1508.
+- **Goyal, Welch & Zafirov (2024).** ["A Comprehensive 2022 Look at the Empirical Performance of Equity Premium Prediction."](https://doi.org/10.1093/rfs/hhae044) *Review of Financial Studies* 37(11), 3490–3557.
+- **Granger & Newbold (1974).** ["Spurious Regressions in Econometrics."](https://doi.org/10.1016/0304-4076(74)90034-7) *Journal of Econometrics* 2(2), 111–120.
+- **Granger (1969).** ["Investigating Causal Relations by Econometric Models and Cross-Spectral Methods."](https://doi.org/10.2307/1912791) *Econometrica* 37(3), 424–438.
+- **Griliches & Hausman (1986).** ["Errors in Variables in Panel Data."](https://www.nber.org/papers/t0037) *Journal of Econometrics* 31(1), 93–118.
+- **Gu, Kelly & Xiu (2020).** ["Empirical Asset Pricing via Machine Learning."](https://www.nber.org/papers/w25398) *Review of Financial Studies* 33(5), 2223–2273.
+- **Gürkaynak, Sack & Swanson (2005).** ["Do Actions Speak Louder Than Words? The Response of Asset Prices to Monetary Policy Actions and Statements."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=633281) *International Journal of Central Banking* 1(1), 55–93.
+- **Haavelmo (1943).** ["The Statistical Implications of a System of Simultaneous Equations."](https://doi.org/10.2307/1905714) *Econometrica* 11(1), 1–12.
+- **Haavelmo (1944).** ["The Probability Approach in Econometrics."](https://doi.org/10.2307/1906935) *Econometrica* 12 (Supplement).
+- Hahn, Todd & van der Klaauw (2001). ["Identification and Estimation of Treatment Effects with a Regression-Discontinuity Design."](https://doi.org/10.1111/1468-0262.00183) *Econometrica* 69(1), 201–209.
+- **Hansen & Jagannathan (1997).** ["Assessing Specification Errors in Stochastic Discount Factor Models."](https://doi.org/10.1111/j.1540-6261.1997.tb04813.x) *Journal of Finance* 52(2), 557–590.
+- **Hansen & Lunde (2005).** ["A Forecast Comparison of Volatility Models: Does Anything Beat a GARCH(1,1)?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=264571) *Journal of Applied Econometrics* 20(7), 873–889.
+- **Hansen & Singleton (1982).** ["Generalized Instrumental Variables Estimation of Nonlinear Rational Expectations Models."](https://doi.org/10.2307/1911873) *Econometrica* 50(5), 1269–1286.
+- **Hansen (1982).** ["Large Sample Properties of Generalized Method of Moments Estimators."](https://doi.org/10.2307/1912775) *Econometrica* 50(4), 1029–1054.
+- **Hansen, Heaton & Yaron (1996).** ["Finite-Sample Properties of Some Alternative GMM Estimators."](https://doi.org/10.1080/07350015.1996.10524656) *Journal of Business and Economic Statistics* 14(3), 262–280.
+- **Hansen, P. R. (2005).** ["A Test for Superior Predictive Ability."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=264569) *Journal of Business and Economic Statistics* 23(4), 365–380.
+- **Harvey, Liu & Zhu (2016).** ["...and the Cross-Section of Expected Returns."](https://www.nber.org/papers/w20592) *Review of Financial Studies* 29(1), 5–68.
+- **Hausman (1978).** ["Specification Tests in Econometrics."](https://doi.org/10.2307/1913827) *Econometrica* 46(6), 1251–1271.
+- **Heath, Ringgenberg, Samadi & Werner (2023).** ["Reusing Natural Experiments."](https://www.federalreserve.gov/econres/ifdp/files/ifdp1339.pdf) *Journal of Finance* 78(4), 2329–2364.
+- **Heckman (1979).** ["Sample Selection Bias as a Specification Error."](https://doi.org/10.2307/1912352) *Econometrica* 47(1), 153–161.
+- **Heckman (2010).** ["Building Bridges between Structural and Program Evaluation Approaches to Evaluating Policy."](https://www.nber.org/papers/w16110) *Journal of Economic Literature* 48(2), 356–398.
+- **Hennessy & Whited (2007).** ["How Costly Is External Financing? Evidence from a Structural Estimation."](https://doi.org/10.1111/j.1540-6261.2007.01255.x) *Journal of Finance* 62(4), 1705–1745.
+- **Hodrick (1992).** ["Dividend Yields and Expected Stock Returns: Alternative Procedures for Inference and Measurement."](https://www.nber.org/papers/t0108) *Review of Financial Studies* 5(3), 357–386.
+- **Holland (1986).** ["Statistics and Causal Inference."](https://doi.org/10.1080/01621459.1986.10478354) *Journal of the American Statistical Association* 81(396), 945–960.
+- **Hou, Xue & Zhang (2020).** ["Replicating Anomalies."](https://www.nber.org/papers/w23394) *Review of Financial Studies* 33(5), 2019–2133.
+- **Huber (1964).** ["Robust Estimation of a Location Parameter."](https://doi.org/10.1214/aoms/1177703732) *Annals of Mathematical Statistics* 35(1), 73–101.
+- **Imbens & Angrist (1994).** ["Identification and Estimation of Local Average Treatment Effects."](https://www.nber.org/papers/t0118) *Econometrica* 62(2), 467–475.
+- **Imbens & Xu (2025).** ["Comparing Experimental and Nonexperimental Methods: What Lessons Have We Learned Four Decades after LaLonde (1986)?"](https://arxiv.org/abs/2406.00827) *Journal of Economic Perspectives* 39(4), 173–201.
+- **Imbens (2010).** ["Better LATE Than Nothing: Some Comments on Deaton (2009) and Heckman and Urzua (2009)."](https://doi.org/10.1257/jel.48.2.399) *Journal of Economic Literature* 48(2), 399–423.
+- **Imbens (2020).** ["Potential Outcome and Directed Acyclic Graph Approaches to Causality: Relevance for Empirical Practice in Economics."](https://www.nber.org/papers/w26104) *Journal of Economic Literature* 58(4), 1129–1179.
+- **Ioannidis, Stanley & Doucouliagos (2017).** ["The Power of Bias in Economics Research."](https://doi.org/10.1111/ecoj.12461) *Economic Journal* 127(605), F236–F265.
+- Jegadeesh, Noh, Pukthuanthong, Roll & Wang (2019). ["Empirical Tests of Asset Pricing Models with Individual Assets: Resolving the Errors-in-Variables Bias in Risk Premium Estimation."](https://doi.org/10.1016/j.jfineco.2019.02.010) *Journal of Financial Economics* 133(2), 273–298.
+- **Jensen, Kelly & Pedersen (2023).** ["Is There a Replication Crisis in Finance?"](https://www.nber.org/papers/w28432) *Journal of Finance* 78(5), 2465–2518.
+- **Johansen (1991).** ["Estimation and Hypothesis Testing of Cointegration Vectors in Gaussian Vector Autoregressive Models."](https://doi.org/10.2307/2938278) *Econometrica* 59(6), 1551–1580.
+- **Jordà (2005).** ["Estimation and Inference of Impulse Responses by Local Projections."](https://doi.org/10.1257/0002828053828518) *American Economic Review* 95(1), 161–182.
+- **Kan & Zhang (1999).** ["Two-Pass Tests of Asset Pricing Models with Useless Factors."](http://www-2.rotman.utoronto.ca/~kan/3032/pdf/EmpiricalTestsOftheCAPMAndMulti-factorModels/Kan_Zhang_JF_1999.pdf) *Journal of Finance* 54(1), 203–235.
+- **Karpoff & Wittry (2018).** ["Institutional and Legal Context in Natural Experiments: The Case of State Antitakeover Laws."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2493913) *Journal of Finance* 73(2), 657–714.
+- **Keane (2010).** ["Structural vs. Atheoretic Approaches to Econometrics."](https://doi.org/10.1016/j.jeconom.2009.09.003) *Journal of Econometrics* 156(1), 3–20.
+- **Kelly, Malamud & Zhou (2024).** ["The Virtue of Complexity in Return Prediction."](https://www.nber.org/papers/w30217) *Journal of Finance* 79(1), 459–503.
+- **Kendall (1954).** ["Note on Bias in the Estimation of Autocorrelation."](https://doi.org/10.2307/2332720) *Biometrika* 41(3/4), 403–404.
+- **Keynes (1939).** ["Professor Tinbergen's Method."](https://doi.org/10.1093/ej/49.195.558) *Economic Journal* 49(195), 558–577.
+- **Kiefer & Vogelsang (2005).** ["A New Asymptotic Theory for Heteroskedasticity-Autocorrelation Robust Tests."](https://doi.org/10.1017/s0266466605050565) *Econometric Theory* 21(6). [[paywalled]]
+- **King & Roberts (2015).** ["How Robust Standard Errors Expose Methodological Problems They Do Not Fix."](https://doi.org/10.1093/pan/mpu015) *Political Analysis* 23(2), 159–179.
+- **Kleibergen (2009).** ["Tests of Risk Premia in Linear Factor Models."](https://doi.org/10.1016/j.jeconom.2009.01.013) *Journal of Econometrics* 149(2), 149–173.
+- **Kleinberg, Ludwig, Mullainathan & Obermeyer (2015).** ["Prediction Policy Problems."](https://doi.org/10.1257/aer.p20151023) *American Economic Review* 105(5), 491–495.
+- **Koenker & Bassett (1978).** ["Regression Quantiles."](https://doi.org/10.2307/1913643) *Econometrica* 46(1), 33–50.
+- **Koijen & Yogo (2019).** ["A Demand System Approach to Asset Pricing."](https://www.nber.org/papers/w21749) *Journal of Political Economy* 127(4), 1475–1515.
+- **Kolari & Pynnönen (2010).** ["Event Study Testing with Cross-Sectional Correlation of Abnormal Returns."](https://doi.org/10.1093/rfs/hhq072) *Review of Financial Studies* 23(11), 3996–4025.
+- **Kolesár & Rothe (2018).** ["Inference in Regression Discontinuity Designs with a Discrete Running Variable."](https://doi.org/10.1257/aer.20160945) *American Economic Review* 108(8), 2277–2304.
+- **Koopmans (1947).** ["Measurement Without Theory."](https://doi.org/10.2307/1928627) *Review of Economics and Statistics* 29(3), 161–172.
+- **Koopmans (1949).** ["Identification Problems in Economic Model Construction."](https://doi.org/10.2307/1905689) *Econometrica* 17(2), 125–144.
+- **Kostakis, Magdalinos & Stamatogiannis (2015).** ["Robust Econometric Inference for Stock Return Predictability."](https://doi.org/10.1093/rfs/hhu139) *Review of Financial Studies* 28(5), 1506–1553.
+- **Künsch (1989).** ["The Jackknife and the Bootstrap for General Stationary Observations."](https://doi.org/10.1214/aos/1176347265) *Annals of Statistics* 17(3), 1217–1241.
+- **Kuttner (2001).** ["Monetary Policy Surprises and Interest Rates: Evidence from the Fed Funds Futures Market."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=218892) *Journal of Monetary Economics* 47(3), 523–544.
+- **Kwiatkowski, Phillips, Schmidt & Shin (1992).** ["Testing the Null Hypothesis of Stationarity Against the Alternative of a Unit Root."](https://doi.org/10.1016/0304-4076(92)90104-y) *Journal of Econometrics* 54(1–3), 159–178.
+- **LaLonde (1986).** ["Evaluating the Econometric Evaluations of Training Programs with Experimental Data."](https://ideas.repec.org/a/aea/aecrev/v76y1986i4p604-20.html) *American Economic Review* 76(4), 604–620.
+- **Lazarus, Lewis, Stock & Watson (2018).** ["HAR Inference: Recommendations for Practice."](https://doi.org/10.1080/07350015.2018.1506926) *Journal of Business and Economic Statistics* 36(4), 541–559.
+- **Leamer (1983).** ["Let's Take the Con Out of Econometrics."](https://pricetheory.uchicago.edu/levitt/Papers/Leamer1983.pdf) *American Economic Review* 73(1), 31–43.
+- **Lee, McCrary, Moreira & Porter (2022).** ["Valid t-Ratio Inference for IV."](https://arxiv.org/abs/2010.05058) *American Economic Review* 112(10), 3260–3290.
+- **Leeb & Pötscher (2005).** ["Model Selection and Inference: Facts and Fiction."](https://doi.org/10.1017/s0266466605050036) *Econometric Theory* 21(1), 21–59.
+- **Lewellen, Nagel & Shanken (2010).** ["A Skeptical Appraisal of Asset Pricing Tests."](https://web.mit.edu/lewellen/www/Documents/AssetPricingTests.pdf) *Journal of Financial Economics* 96(2), 175–194.
+- **Lin (2013).** ["Agnostic Notes on Regression Adjustments to Experimental Data: Reexamining Freedman's Critique."](https://doi.org/10.1214/12-aoas583) *Annals of Applied Statistics* 7(1).
+- **Litterman (1986).** ["Forecasting with Bayesian Vector Autoregressions: Five Years of Experience."](https://doi.org/10.2307/1391384) *Journal of Business and Economic Statistics* 4(1), 25–38.
+- **Ljung & Box (1978).** ["On a Measure of Lack of Fit in Time Series Models."](https://doi.org/10.1093/biomet/65.2.297) *Biometrika* 65(2), 297–303.
+- **Lo & MacKinlay (1988).** ["Stock Market Prices Do Not Follow Random Walks: Evidence from a Simple Specification Test."](https://www.nber.org/papers/w2168) *Review of Financial Studies* 1(1), 41–66.
+- **Lo & MacKinlay (1990).** ["Data-Snooping Biases in Tests of Financial Asset Pricing Models."](https://www.nber.org/papers/w3001) *Review of Financial Studies* 3(3), 431–467.
+- **Lo (2002).** ["The Statistics of Sharpe Ratios."](https://www.tandfonline.com/doi/abs/10.2469/faj.v58.n4.2453) *Financial Analysts Journal* 58(4), 36–52.
+- **Lucas (1976).** ["Econometric Policy Evaluation: A Critique."](https://doi.org/10.1016/s0167-2231(76)80003-6) *Carnegie-Rochester Conference Series on Public Policy* 1, 19–46.
+- **MacKinlay (1997).** ["Event Studies in Economics and Finance."](https://ideas.repec.org/a/aea/jeclit/v35y1997i1p13-39.html) *Journal of Economic Literature* 35(1), 13–39.
+- **MacKinnon & Webb (2017).** ["Wild Bootstrap Inference for Wildly Different Cluster Sizes."](https://doi.org/10.1002/jae.2508) *Journal of Applied Econometrics* 32(2), 233–254.
+- **MacKinnon & White (1985).** ["Some Heteroskedasticity-Consistent Covariance Matrix Estimators with Improved Finite Sample Properties."](https://doi.org/10.1016/0304-4076(85)90158-7) *Journal of Econometrics* 29(3), 305–325.
+- **MacKinnon, Nielsen & Webb (2023).** ["Cluster-Robust Inference: A Guide to Empirical Practice."](https://arxiv.org/abs/2205.03285) *Journal of Econometrics* 232(2), 272–299.
+- **McCloskey & Ziliak (1996).** ["The Standard Error of Regressions."](https://econpapers.repec.org/RePEc:aea:jeclit:v:34:y:1996:i:1:p:97-114) *Journal of Economic Literature* 34(1), 97–114.
+- **McCrary (2008).** ["Manipulation of the Running Variable in the Regression Discontinuity Design: A Density Test."](https://www.nber.org/papers/t0334) *Journal of Econometrics* 142(2), 698–714.
+- **McLean & Pontiff (2016).** ["Does Academic Research Destroy Stock Return Predictability?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2156623) *Journal of Finance* 71(1), 5–32.
+- **Mellon (2025).** ["Rain, Rain, Go Away: 194 Potential Exclusion-Restriction Violations for Studies Using Weather as an Instrumental Variable."](https://doi.org/10.1111/ajps.12894) *American Journal of Political Science* 69(3), 881–898.
+- **Mertens & Ravn (2013).** ["The Dynamic Effects of Personal and Corporate Income Tax Changes in the United States."](https://doi.org/10.1257/aer.103.4.1212) *American Economic Review* 103(4), 1212–1247.
+- **Merton (1980).** ["On Estimating the Expected Return on the Market: An Exploratory Investigation."](https://www.nber.org/papers/w0444) *Journal of Financial Economics* 8(4), 323–361.
+- **Mitchell & Stafford (2000).** ["Managerial Decisions and Long-Term Stock Price Performance."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=94137) *Journal of Business* 73(3), 287–329.
+- **Montiel Olea & Pflueger (2013).** ["A Robust Test for Weak Instruments."](https://doi.org/10.1080/00401706.2013.806694) *Journal of Business and Economic Statistics* 31(3), 358–369.
+- **Montiel Olea & Plagborg-Møller (2021).** ["Local Projection Inference Is Simpler and More Robust Than You Think."](https://doi.org/10.3982/ecta18756) *Econometrica* 89(4), 1789–1823.
+- **Moreira (2003).** ["A Conditional Likelihood Ratio Test for Structural Models."](https://doi.org/10.1111/1468-0262.00438) *Econometrica* 71(4), 1027–1048.
+- **Moulton (1990).** ["An Illustration of a Pitfall in Estimating the Effects of Aggregate Variables on Micro Units."](https://doi.org/10.2307/2109724) *Review of Economics and Statistics* 72(2), 334–338.
+- **Mullainathan & Spiess (2017).** ["Machine Learning: An Applied Econometric Approach."](https://doi.org/10.1257/jep.31.2.87) *Journal of Economic Perspectives* 31(2), 87–106.
+- **Mundlak (1978).** ["On the Pooling of Time Series and Cross Section Data."](https://doi.org/10.2307/1913646) *Econometrica* 46(1), 69–85.
+- **Nagel (2025).** ["Seemingly Virtuous Complexity in Return Prediction."](https://www.nber.org/papers/w34104) NBER Working Paper 34104.
+- **Nakamura & Steinsson (2018).** ["High-Frequency Identification of Monetary Non-Neutrality: The Information Effect."](https://www.nber.org/papers/w19260) *Quarterly Journal of Economics* 133(3), 1283–1330.
+- **Nelson & Plosser (1982).** ["Trends and Random Walks in Macroeconomic Time Series: Some Evidence and Implications."](https://doi.org/10.1016/0304-3932(82)90012-5) *Journal of Monetary Economics* 10(2), 139–162.
+- **Nelson (1972).** ["The Prediction Performance of the FRB-MIT-PENN Model of the U.S. Economy."](https://ideas.repec.org/a/aea/aecrev/v62y1972i5p902-17.html) *American Economic Review* 62(5), 902–917.
+- **Nelson (1991).** ["Conditional Heteroskedasticity in Asset Returns: A New Approach."](https://doi.org/10.2307/2938260) *Econometrica* 59(2), 347–370.
+- **Newey & West (1987).** ["A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix."](https://www.nber.org/papers/t0055) *Econometrica* 55(3), 703–708.
 - **Nickell (1981).** ["Biases in Dynamic Models with Fixed Effects."](https://doi.org/10.2307/1911408) *Econometrica* 49(6), 1417–1426.
-  — The bias from lagged dependent variables with fixed effects.
-- **Arellano & Bond (1991).** ["Some Tests of Specification for Panel Data: Monte Carlo Evidence and an Application to Employment Equations."](https://doi.org/10.2307/2297968)
-  *Review of Economic Studies* 58(2), 277–297. — Dynamic panel GMM.
-- **Gormley & Matsa (2014).** ["Common Errors: How to (and Not to) Control for Unobserved Heterogeneity."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2023868)
-  *Review of Financial Studies* 27(2), 617–661. — Industry-adjusting is not a fixed effect.
+- **Oster (2019).** ["Unobservable Selection and Coefficient Stability: Theory and Evidence."](https://doi.org/10.1080/07350015.2016.1227711) *Journal of Business and Economic Statistics* 37(2), 187–204.
+- **Pagan (1984).** ["Econometric Issues in the Analysis of Regressions with Generated Regressors."](https://doi.org/10.2307/2648877) *International Economic Review* 25(1), 221–247.
+- **Patton (2011).** ["Volatility Forecast Comparison Using Imperfect Volatility Proxies."](https://doi.org/10.1016/j.jeconom.2010.03.034) *Journal of Econometrics* 160(1), 246–256.
+- **Perron (1989).** ["The Great Crash, the Oil Price Shock, and the Unit Root Hypothesis."](https://doi.org/10.2307/1913712) *Econometrica* 57(6), 1361–1401.
+- **Pesaran & Timmermann (2007).** ["Selection of Estimation Window in the Presence of Breaks."](https://doi.org/10.1016/j.jeconom.2006.03.010) *Journal of Econometrics* 137(1), 134–161.
+- **Petersen (2009).** ["Estimating Standard Errors in Finance Panel Data Sets: Comparing Approaches."](https://www.kellogg.northwestern.edu/faculty/petersen/htm/papers/standarderror.html) *Review of Financial Studies* 22(1), 435–480.
+- **Phillips (1986).** ["Understanding Spurious Regressions in Econometrics."](https://doi.org/10.1016/0304-4076(86)90001-1) *Journal of Econometrics* 33(3), 311–340.
+- **Plagborg-Møller & Wolf (2021).** ["Local Projections and VARs Estimate the Same Impulse Responses."](https://doi.org/10.3982/ecta17813) *Econometrica* 89(2), 955–980.
+- **Politis & Romano (1994).** ["The Stationary Bootstrap."](https://doi.org/10.1080/01621459.1994.10476870) *Journal of the American Statistical Association* 89(428), 1303–1313.
+- **Rambachan & Roth (2023).** ["A More Credible Approach to Parallel Trends."](https://doi.org/10.1093/restud/rdad018) *Review of Economic Studies* 90(5), 2555–2591.
+- **Ramsey (1969).** ["Tests for Specification Errors in Classical Linear Least-Squares Regression Analysis."](https://doi.org/10.1111/j.2517-6161.1969.tb00796.x) *Journal of the Royal Statistical Society, Series B* 31(2), 350–371.
+- **Rapach, Strauss & Zhou (2010).** ["Out-of-Sample Equity Premium Prediction: Combination Forecasts and Links to the Real Economy."](https://doi.org/10.1093/rfs/hhp063) *Review of Financial Studies* 23(2), 821–862.
+- **Romano & Wolf (2005).** ["Stepwise Multiple Testing as Formalized Data Snooping."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=563209) *Econometrica* 73(4), 1237–1282.
+- **Rosenbaum & Rubin (1983).** ["The Central Role of the Propensity Score in Observational Studies for Causal Effects."](https://doi.org/10.1093/biomet/70.1.41) *Biometrika* 70(1), 41–55.
+- **Roth (2022).** ["Pretest with Caution: Event-Study Estimates after Testing for Parallel Trends."](https://doi.org/10.1257/aeri.20210236) *American Economic Review: Insights* 4(3), 305–322.
+- **Roth, Sant'Anna, Bilinski & Poe (2023).** ["What's Trending in Difference-in-Differences? A Synthesis of the Recent Econometrics Literature."](https://arxiv.org/abs/2201.01194) *Journal of Econometrics* 235(2), 2218–2244.
+- **Rubin (1974).** ["Estimating Causal Effects of Treatments in Randomized and Nonrandomized Studies."](https://doi.org/10.1037/h0037350) *Journal of Educational Psychology* 66(5), 688–701.
+- **Sala-i-Martin (1997).** ["I Just Ran Two Million Regressions."](https://www.nber.org/papers/w6252) *American Economic Review* 87(2), 178–183.
+- **Santos Silva & Tenreyro (2006).** ["The Log of Gravity."](https://doi.org/10.1162/rest.88.4.641) *Review of Economics and Statistics* 88(4), 641–658.
+- **Schwarz (1978).** ["Estimating the Dimension of a Model."](https://doi.org/10.1214/aos/1176344136) *Annals of Statistics* 6(2), 461–464.
+- **Shanken (1992).** ["On the Estimation of Beta-Pricing Models."](https://doi.org/10.1093/rfs/5.1.1) *Review of Financial Studies* 5(1), 1–33.
+- **Shmueli (2010).** ["To Explain or to Predict?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1351252) *Statistical Science* 25(3), 289–310.
+- **Simonsohn, Simmons & Nelson (2020).** ["Specification Curve Analysis."](https://doi.org/10.1038/s41562-020-0912-z) *Nature Human Behaviour* 4(11), 1208–1214.
+- **Sims (1980).** ["Macroeconomics and Reality."](https://doi.org/10.2307/1912017) *Econometrica* 48(1), 1–48.
+- **Smith & Todd (2005).** ["Does Matching Overcome LaLonde's Critique of Nonexperimental Estimators?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=286297) *Journal of Econometrics* 125(1–2), 305–353.
+- **Smith & Wallis (2009).** ["A Simple Explanation of the Forecast Combination Puzzle."](https://doi.org/10.1111/j.1468-0084.2008.00541.x) *Oxford Bulletin of Economics and Statistics* 71(3), 331–355.
+- **Słoczyński (2022).** ["Interpreting OLS Estimands When Treatment Effects Are Heterogeneous: Smaller Groups Get Larger Weights."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3619680) *Review of Economics and Statistics* 104(3), 501–509.
+- **Staiger & Stock (1997).** ["Instrumental Variables Regression with Weak Instruments."](https://www.nber.org/papers/t0151) *Econometrica* 65(3), 557–586.
+- **Stambaugh (1999).** ["Predictive Regressions."](https://www.nber.org/papers/t0240) *Journal of Financial Economics* 54(3), 375–421.
+- **Stock & Trebbi (2003).** ["Retrospectives: Who Invented Instrumental Variable Regression?"](https://doi.org/10.1257/089533003769204416) *Journal of Economic Perspectives* 17(3), 177–194.
+- **Stock & Yogo (2005).** ["Testing for Weak Instruments in Linear IV Regression."](https://www.nber.org/papers/t0284) In Andrews & Stock (eds.), *Identification and Inference for Econometric Models*, Cambridge University Press, 80–108.
+- **Stock (1987).** ["Asymptotic Properties of Least Squares Estimators of Cointegrating Vectors."](https://doi.org/10.2307/1911260) *Econometrica* 55(5), 1035–1056.
+- **Sullivan, Timmermann & White (1999).** ["Data-Snooping, Technical Trading Rule Performance, and the Bootstrap."](https://doi.org/10.1111/0022-1082.00163) *Journal of Finance* 54(5), 1647–1691. [[paywalled]]
+- **Sun & Abraham (2021).** ["Estimating Dynamic Treatment Effects in Event Studies with Heterogeneous Treatment Effects."](https://arxiv.org/abs/1804.05785) *Journal of Econometrics* 225(2), 175–199.
+- **Thompson (2011).** ["Simple Formulas for Standard Errors That Cluster by Both Firm and Time."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=914002) *Journal of Financial Economics* 99(1), 1–10.
+- **Tibshirani (1996).** ["Regression Shrinkage and Selection via the Lasso."](https://doi.org/10.1111/j.2517-6161.1996.tb02080.x) *Journal of the Royal Statistical Society, Series B* 58(1), 267–288.
+- **Valkanov (2003).** ["Long-Horizon Regressions: Theoretical Results and Applications."](https://doi.org/10.1016/s0304-405x(03)00065-5) *Journal of Financial Economics* 68(2), 201–232.
+- **Wager & Athey (2018).** ["Estimation and Inference of Heterogeneous Treatment Effects Using Random Forests."](https://arxiv.org/abs/1510.04342) *Journal of the American Statistical Association* 113(523), 1228–1242.
+- **Wardlaw (2020).** ["Measuring Mutual Fund Flow Pressure as Shock to Stock Returns."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3248750) *Journal of Finance* 75(6), 3221–3243.
+- **Wasserstein & Lazar (2016).** ["The ASA Statement on p-Values: Context, Process, and Purpose."](https://doi.org/10.1080/00031305.2016.1154108) *The American Statistician* 70(2), 129–133.
+- **White (1980).** ["A Heteroskedasticity-Consistent Covariance Matrix Estimator and a Direct Test for Heteroskedasticity."](https://doi.org/10.2307/1912934) *Econometrica* 48(4), 817–838.
+- **White (1982).** ["Maximum Likelihood Estimation of Misspecified Models."](https://doi.org/10.2307/1912526) *Econometrica* 50(1), 1–25.
+- **White (2000).** ["A Reality Check for Data Snooping."](https://doi.org/10.1111/1468-0262.00152) *Econometrica* 68(5), 1097–1126.
+- **Working (1927).** ["What Do Statistical 'Demand Curves' Show?"](https://doi.org/10.2307/1883501) *Quarterly Journal of Economics* 41(2), 212–235.
+- **Young (2022).** ["Consistency without Inference: Instrumental Variables in Practical Application."](https://doi.org/10.1016/j.euroecorev.2022.104112) *European Economic Review* 147, 104112.
+- **Yule (1926).** ["Why Do We Sometimes Get Nonsense-Correlations between Time-Series?"](https://doi.org/10.2307/2341482) *Journal of the Royal Statistical Society* 89(1), 1–63.
 
-**Difference-in-differences**
+## Data and official sources
 
-- **Ashenfelter & Card (1985).** ["Using the Longitudinal Structure of Earnings to Estimate the Effect of Training Programs."](https://www.nber.org/papers/w1489)
-  *Review of Economics and Statistics* 67(4), 648–660. — The pre-programme dip.
-- **Card & Krueger (1994).** ["Minimum Wages and Employment: A Case Study of the Fast-Food Industry in New Jersey and Pennsylvania."](https://www.nber.org/papers/w4509)
-  *American Economic Review* 84(4), 772–793. — The canonical difference-in-differences.
-- **Bertrand & Mullainathan (2003).** ["Enjoying the Quiet Life? Corporate Governance and Managerial Preferences."](https://doi.org/10.1086/376950)
-  *Journal of Political Economy* 111(5), 1043–1075. — Staggered state antitakeover laws.
-- **de Chaisemartin & D'Haultfœuille (2020).** ["Two-Way Fixed Effects Estimators with Heterogeneous Treatment Effects."](https://arxiv.org/abs/1803.08807)
-  *American Economic Review* 110(9), 2964–2996. — Negative weights.
-- **Callaway & Sant'Anna (2021).** ["Difference-in-Differences with Multiple Time Periods."](https://arxiv.org/abs/1803.09015) *Journal
-  of Econometrics* 225(2), 200–230. — Group-by-period effects.
-- **Goodman-Bacon (2021).** ["Difference-in-Differences with Variation in Treatment Timing."](https://www.nber.org/papers/w25018) *Journal
-  of Econometrics* 225(2), 254–277. — The decomposition of two-way fixed effects.
-- **Sun & Abraham (2021).** ["Estimating Dynamic Treatment Effects in Event Studies with Heterogeneous Treatment Effects."](https://arxiv.org/abs/1804.05785)
-  *Journal of Econometrics* 225(2), 175–199. — Interaction-weighted event studies.
-- **Roth (2022).** ["Pretest with Caution: Event-Study Estimates after Testing for Parallel Trends."](https://doi.org/10.1257/aeri.20210236)
-  *American Economic Review: Insights* 4(3), 305–322. — Why passing a pre-trend test proves little.
-- **Baker, Larcker & Wang (2022).** ["How Much Should We Trust Staggered Difference-in-Differences Estimates?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3794018)
-  *Journal of Financial Economics* 144(2), 370–395. — The staggered-timing problem in finance and accounting.
-- **Rambachan & Roth (2023).** ["A More Credible Approach to Parallel Trends."](https://doi.org/10.1093/restud/rdad018) *Review of Economic
-  Studies* 90(5), 2555–2591. — Sensitivity to departures from parallel trends.
-- **Roth, Sant'Anna, Bilinski & Poe (2023).** ["What's Trending in Difference-in-Differences? A Synthesis of the Recent Econometrics Literature."](https://arxiv.org/abs/2201.01194)
-  *Journal of Econometrics* 235(2), 2218–2244. — The guide to choosing among the new estimators.
-- **Borusyak, Jaravel & Spiess (2024).** ["Revisiting Event-Study Designs: Robust and Efficient Estimation."](https://arxiv.org/abs/2108.12419)
-  *Review of Economic Studies* 91(6), 3253–3285. — The imputation estimator.
-
-**Regression discontinuity**
-
-- Hahn, Todd & van der Klaauw (2001). ["Identification and Estimation of Treatment Effects with a Regression-Discontinuity Design."](https://doi.org/10.1111/1468-0262.00183)
-  *Econometrica* 69(1), 201–209. — Regression discontinuity formalised.
-- **McCrary (2008).** ["Manipulation of the Running Variable in the Regression Discontinuity Design: A Density Test."](https://www.nber.org/papers/t0334)
-  *Journal of Econometrics* 142(2), 698–714. — The density test.
-- **Chava & Roberts (2008).** ["How Does Financing Impact Investment? The Role of Debt Covenants."](https://doi.org/10.1111/j.1540-6261.2008.01391.x)
-  *Journal of Finance* 63(5), 2085–2121. — Covenant thresholds as a discontinuity.
-- **Calonico, Cattaneo & Titiunik (2014).** ["Robust Nonparametric Confidence Intervals for Regression-Discontinuity Designs."](https://doi.org/10.3982/ecta11757)
-  *Econometrica* 82(6), 2295–2326. — Robust bias-corrected intervals.
-- **Chang, Hong & Liskovich (2015).** ["Regression Discontinuity and the Price Effects of Stock Market Indexing."](https://www.nber.org/papers/w19290)
-  *Review of Financial Studies* 28(1), 212–246. — The Russell cutoff and prices.
-- **Appel, Gormley & Keim (2016).** ["Passive Investors, Not Passive Owners."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2475150)
-  *Journal of Financial Economics* 121(1), 111–141. — The Russell cutoff and governance.
-- **Kolesár & Rothe (2018).** ["Inference in Regression Discontinuity Designs with a Discrete Running Variable."](https://doi.org/10.1257/aer.20160945)
-  *American Economic Review* 108(8), 2277–2304. — Coarse running variables.
-- **Gelman & Imbens (2019).** ["Why High-Order Polynomials Should Not Be Used in Regression Discontinuity Designs."](https://www.nber.org/papers/w20405)
-  *Journal of Business and Economic Statistics* 37(3), 447–456. — The title is the finding.
-- **Cattaneo, Jansson & Ma (2020).** ["Simple Local Polynomial Density Estimators."](https://doi.org/10.1080/01621459.2019.1635480) *Journal
-  of the American Statistical Association* 115(531), 1449–1455. — The modern manipulation test.
-- **Appel, Gormley & Keim (2024).** ["Identification Using Russell 1000/2000 Index Assignments: A Discussion of Methodologies."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2641548)
-  *Critical Finance Review* 13(1–2), 151–224. — How to use, and misuse, the Russell reconstitution.
-
-**Synthetic control and structural estimation**
-
-- **Abadie & Gardeazabal (2003).** ["The Economic Costs of Conflict: A Case Study of the Basque Country."](https://www.nber.org/papers/w8478)
-  *American Economic Review* 93(1), 113–132. — The first synthetic control.
-- **Abadie, Diamond & Hainmueller (2010).** ["Synthetic Control Methods for Comparative Case Studies: Estimating the Effect of California's Tobacco Control Program."](https://www.nber.org/papers/t0335)
-  *Journal of the American Statistical Association* 105(490), 493–505. — The method and its placebo inference.
-- **Ferman, Pinto & Possebom (2020).** ["Cherry Picking with Synthetic Controls."](https://doi.org/10.1002/pam.22206) *Journal of Policy
-  Analysis and Management* 39(2), 510–532. — Specification search in synthetic control.
-- **Abadie (2021).** ["Using Synthetic Controls: Feasibility, Data Requirements, and Methodological Aspects."](https://doi.org/10.1257/jel.20191450)
-  *Journal of Economic Literature* 59(2), 391–425. — When synthetic control is appropriate.
-- Arkhangelsky, Athey, Hirshberg, Imbens & Wager (2021). ["Synthetic Difference-in-Differences."](https://arxiv.org/abs/1812.09970)
-  *American Economic Review* 111(12), 4088–4118. — Combining synthetic control and difference-in-differences.
-- **Berry, Levinsohn & Pakes (1995).** ["Automobile Prices in Market Equilibrium."](https://www.nber.org/papers/w4264) *Econometrica* 63(4),
-  841–890. — Structural demand estimation with instruments.
-- **Hennessy & Whited (2007).** ["How Costly Is External Financing? Evidence from a Structural Estimation."](https://doi.org/10.1111/j.1540-6261.2007.01255.x)
-  *Journal of Finance* 62(4), 1705–1745. — Simulated method of moments in corporate finance.
-- **Andrews, Gentzkow & Shapiro (2017).** ["Measuring the Sensitivity of Parameter Estimates to Estimation Moments."](https://doi.org/10.1093/qje/qjx023)
-  *Quarterly Journal of Economics* 132(4), 1553–1592. — Making structural identification inspectable.
-- **Koijen & Yogo (2019).** ["A Demand System Approach to Asset Pricing."](https://www.nber.org/papers/w21749) *Journal of Political
-  Economy* 127(4), 1475–1515. — Structural demand estimation for asset markets.
-- **Keane (2010).** ["Structural vs. Atheoretic Approaches to Econometrics."](https://doi.org/10.1016/j.jeconom.2009.09.003) *Journal of
-  Econometrics* 156(1), 3–20. — The structural side of the debate.
-- **Heckman (2010).** ["Building Bridges between Structural and Program Evaluation Approaches to Evaluating Policy."](https://www.nber.org/papers/w16110)
-  *Journal of Economic Literature* 48(2), 356–398. — An attempt to reconcile the two.
-
-## 15.8 Time series and forecasting
-
-- **Bates & Granger (1969).** ["The Combination of Forecasts."](https://doi.org/10.1057/jors.1969.103) *Operational Research Quarterly*
-  20(4), 451–468. — Forecast combination.
-- **Granger (1969).** ["Investigating Causal Relations by Econometric Models and Cross-Spectral Methods."](https://doi.org/10.2307/1912791)
-  *Econometrica* 37(3), 424–438. — Granger causality.
-- **Chow (1960).** ["Tests of Equality Between Sets of Coefficients in Two Linear Regressions."](https://doi.org/10.2307/1910133)
-  *Econometrica* 28(3), 591–605. — The Chow test.
-- **Akaike (1974).** ["A New Look at the Statistical Model Identification."](https://doi.org/10.1109/tac.1974.1100705) *IEEE Transactions
-  on Automatic Control* 19(6), 716–723. — The AIC.
-- **Granger & Newbold (1974).** ["Spurious Regressions in Econometrics."](https://doi.org/10.1016/0304-4076(74)90034-7) *Journal of
-  Econometrics* 2(2), 111–120. — Spurious regression, quantified.
-- **Schwarz (1978).** ["Estimating the Dimension of a Model."](https://doi.org/10.1214/aos/1176344136) *Annals of Statistics* 6(2),
-  461–464. — The BIC.
-- **Ljung & Box (1978).** ["On a Measure of Lack of Fit in Time Series Models."](https://doi.org/10.1093/biomet/65.2.297) *Biometrika*
-  65(2), 297–303. — The portmanteau test.
-- **Dickey & Fuller (1979).** ["Distribution of the Estimators for Autoregressive Time Series with a Unit Root."](https://doi.org/10.2307/2286348)
-  *Journal of the American Statistical Association* 74(366), 427–431. — Unit-root testing.
-- **Engle (1982).** ["Autoregressive Conditional Heteroscedasticity with Estimates of the Variance of United Kingdom Inflation."](https://doi.org/10.2307/1912773)
-  *Econometrica* 50(4), 987–1007. — ARCH.
-- **Nelson & Plosser (1982).** ["Trends and Random Walks in Macroeconomic Time Series: Some Evidence and Implications."](https://doi.org/10.1016/0304-3932(82)90012-5)
-  *Journal of Monetary Economics* 10(2), 139–162. — Unit roots in macroeconomic data.
-- **Bollerslev (1986).** ["Generalized Autoregressive Conditional Heteroskedasticity."](https://public.econ.duke.edu/~boller/Published_Papers/joe_86.pdf)
-  *Journal of Econometrics* 31(3), 307–327. — GARCH.
-- **Phillips (1986).** ["Understanding Spurious Regressions in Econometrics."](https://doi.org/10.1016/0304-4076(86)90001-1) *Journal of
-  Econometrics* 33(3), 311–340. — Why spurious regression happens.
-- **Engle & Granger (1987).** ["Co-Integration and Error Correction: Representation, Estimation, and Testing."](https://doi.org/10.2307/1913236)
-  *Econometrica* 55(2), 251–276. — Cointegration.
-- **Stock (1987).** ["Asymptotic Properties of Least Squares Estimators of Cointegrating Vectors."](https://doi.org/10.2307/1911260)
-  *Econometrica* 55(5), 1035–1056. — Superconsistency.
-- **Blanchard & Quah (1989).** ["The Dynamic Effects of Aggregate Demand and Supply Disturbances."](https://www.nber.org/papers/w2737)
-  *American Economic Review* 79(4), 655–673. — Long-run restrictions.
-- **Perron (1989).** ["The Great Crash, the Oil Price Shock, and the Unit Root Hypothesis."](https://doi.org/10.2307/1913712) *Econometrica*
-  57(6), 1361–1401. — Breaks versus unit roots.
-- **Johansen (1991).** ["Estimation and Hypothesis Testing of Cointegration Vectors in Gaussian Vector Autoregressive Models."](https://doi.org/10.2307/2938278)
-  *Econometrica* 59(6), 1551–1580. — System cointegration.
-- **Nelson (1991).** ["Conditional Heteroskedasticity in Asset Returns: A New Approach."](https://doi.org/10.2307/2938260) *Econometrica*
-  59(2), 347–370. — EGARCH.
-- **Kwiatkowski, Phillips, Schmidt & Shin (1992).** ["Testing the Null Hypothesis of Stationarity Against the Alternative of a Unit Root."](https://doi.org/10.1016/0304-4076(92)90104-y)
-  *Journal of Econometrics* 54(1–3), 159–178. — The KPSS test.
-- **Andrews (1993).** ["Tests for Parameter Instability and Structural Change with Unknown Change Point."](https://doi.org/10.2307/2951764)
-  *Econometrica* 61(4), 821–856. — The sup-test for an unknown break.
-- **Glosten, Jagannathan & Runkle (1993).** ["On the Relation between the Expected Value and the Volatility of the Nominal Excess Return on Stocks."](https://doi.org/10.1111/j.1540-6261.1993.tb05128.x)
-  *Journal of Finance* 48(5), 1779–1801. — Asymmetric GARCH.
-- **Diebold & Mariano (1995).** ["Comparing Predictive Accuracy."](https://www.nber.org/papers/t0169) *Journal of Business and Economic
-  Statistics* 13(3), 253–263. — The Diebold–Mariano test.
-- **Bai & Perron (1998).** ["Estimating and Testing Linear Models with Multiple Structural Changes."](https://doi.org/10.2307/2998540)
-  *Econometrica* 66(1), 47–78. — Multiple breaks.
-- **Croushore & Stark (2001).** ["A Real-Time Data Set for Macroeconomists."](https://doi.org/10.1016/s0304-4076(01)00072-0) *Journal of
-  Econometrics* 105(1), 111–130. — Data vintages.
-- **Kuttner (2001).** ["Monetary Policy Surprises and Interest Rates: Evidence from the Fed Funds Futures Market."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=218892)
-  *Journal of Monetary Economics* 47(3), 523–544. — Monetary surprises from futures prices.
-- **Andersen, Bollerslev, Diebold & Labys (2003).** ["Modeling and Forecasting Realized Volatility."](https://www.nber.org/papers/w8160)
-  *Econometrica* 71(2), 579–625. — Realised variance.
-- **Gürkaynak, Sack & Swanson (2005).** ["Do Actions Speak Louder Than Words? The Response of Asset Prices to Monetary Policy Actions and Statements."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=633281)
-  *International Journal of Central Banking* 1(1), 55–93. — High-frequency identification.
-- **Hansen & Lunde (2005).** ["A Forecast Comparison of Volatility Models: Does Anything Beat a GARCH(1,1)?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=264571)
-  *Journal of Applied Econometrics* 20(7), 873–889. — 330 volatility models, compared.
-- **Jordà (2005).** ["Estimation and Inference of Impulse Responses by Local Projections."](https://doi.org/10.1257/0002828053828518)
-  *American Economic Review* 95(1), 161–182. — Local projections.
-- **Gatev, Goetzmann & Rouwenhorst (2006).** ["Pairs Trading: Performance of a Relative-Value Arbitrage Rule."](https://doi.org/10.1093/rfs/hhj020)
-  *Review of Financial Studies* 19(3), 797–827. — Pairs trading, evaluated.
-- **Giacomini & White (2006).** ["Tests of Conditional Predictive Ability."](https://doi.org/10.1111/j.1468-0262.2006.00718.x)
-  *Econometrica* 74(6), 1545–1578. — Comparing forecasting methods.
-- **Clark & West (2007).** ["Approximately Normal Tests for Equal Predictive Accuracy in Nested Models."](https://www.nber.org/papers/t0326)
-  *Journal of Econometrics* 138(1), 291–311. — The nested-model correction.
-- **Pesaran & Timmermann (2007).** ["Selection of Estimation Window in the Presence of Breaks."](https://doi.org/10.1016/j.jeconom.2006.03.010)
-  *Journal of Econometrics* 137(1), 134–161. — Windows and breaks.
-- **Corsi (2009).** ["A Simple Approximate Long-Memory Model of Realized Volatility."](https://doi.org/10.1093/jjfinec/nbp001) *Journal of
-  Financial Econometrics* 7(2), 174–196. — The HAR model.
-- **Smith & Wallis (2009).** ["A Simple Explanation of the Forecast Combination Puzzle."](https://doi.org/10.1111/j.1468-0084.2008.00541.x)
-  *Oxford Bulletin of Economics and Statistics* 71(3), 331–355. — Why equal weights win.
-- **Patton (2011).** ["Volatility Forecast Comparison Using Imperfect Volatility Proxies."](https://doi.org/10.1016/j.jeconom.2010.03.034)
-  *Journal of Econometrics* 160(1), 246–256. — Which loss functions rank volatility forecasts correctly.
-- **Mertens & Ravn (2013).** ["The Dynamic Effects of Personal and Corporate Income Tax Changes in the United States."](https://doi.org/10.1257/aer.103.4.1212)
-  *American Economic Review* 103(4), 1212–1247. — External instruments in VARs.
-- **Nakamura & Steinsson (2018).** ["High-Frequency Identification of Monetary Non-Neutrality: The Information Effect."](https://www.nber.org/papers/w19260)
-  *Quarterly Journal of Economics* 133(3), 1283–1330. — The information in monetary surprises.
-- **Montiel Olea & Plagborg-Møller (2021).** ["Local Projection Inference Is Simpler and More Robust Than You Think."](https://doi.org/10.3982/ecta18756)
-  *Econometrica* 89(4), 1789–1823. — Lag-augmented local projections.
-- **Plagborg-Møller & Wolf (2021).** ["Local Projections and VARs Estimate the Same Impulse Responses."](https://doi.org/10.3982/ecta17813)
-  *Econometrica* 89(2), 955–980. — The title is the result.
-
-## 15.9 Financial econometrics
-
-- **Fama, Fisher, Jensen & Roll (1969).** ["The Adjustment of Stock Prices to New Information."](https://doi.org/10.2307/2525569)
-  *International Economic Review* 10(1), 1–21. — The first event study.
-- **Fama (1970).** ["Efficient Capital Markets: A Review of Theory and Empirical Work."](https://doi.org/10.2307/2325486) *Journal of
-  Finance* 25(2), 383–417. — The joint-hypothesis problem.
-- **Fama & MacBeth (1973).** ["Risk, Return, and Equilibrium: Empirical Tests."](https://doi.org/10.1086/260061) *Journal of Political
-  Economy* 81(3), 607–636. — Two-pass cross-sectional regression.
-- **Brown & Warner (1985).** ["Using Daily Stock Returns: The Case of Event Studies."](https://doi.org/10.1016/0304-405x(85)90042-x)
-  *Journal of Financial Economics* 14(1), 3–31. — Event studies with daily data.
-- **Lo & MacKinlay (1988).** ["Stock Market Prices Do Not Follow Random Walks: Evidence from a Simple Specification Test."](https://www.nber.org/papers/w2168)
-  *Review of Financial Studies* 1(1), 41–66. — The heteroskedasticity-robust variance ratio.
-- **Gibbons, Ross & Shanken (1989).** ["A Test of the Efficiency of a Given Portfolio."](https://doi.org/10.2307/1913625) *Econometrica*
-  57(5), 1121–1152. — The GRS test.
-- **Lo & MacKinlay (1990).** ["Data-Snooping Biases in Tests of Financial Asset Pricing Models."](https://www.nber.org/papers/w3001)
-  *Review of Financial Studies* 3(3), 431–467. — Data snooping in portfolio formation.
-- **Hodrick (1992).** ["Dividend Yields and Expected Stock Returns: Alternative Procedures for Inference and Measurement."](https://www.nber.org/papers/t0108)
-  *Review of Financial Studies* 5(3), 357–386. — Standard errors for long-horizon regressions.
-- **Shanken (1992).** ["On the Estimation of Beta-Pricing Models."](https://doi.org/10.1093/rfs/5.1.1) *Review of Financial Studies* 5(1),
-  1–33. — The errors-in-variables correction.
-- **Barber & Lyon (1997).** ["Detecting Long-Run Abnormal Stock Returns: The Empirical Power and Specification of Test Statistics."](https://doi.org/10.1016/s0304-405x(96)00890-2)
-  *Journal of Financial Economics* 43(3), 341–372. — Long-horizon tests are misspecified.
-- **MacKinlay (1997).** ["Event Studies in Economics and Finance."](https://ideas.repec.org/a/aea/jeclit/v35y1997i1p13-39.html)
-  *Journal of Economic Literature* 35(1), 13–39. — The standard guide.
-- **Fama (1998).** ["Market Efficiency, Long-Term Returns, and Behavioral Finance."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=15108)
-  *Journal of Financial Economics* 49(3), 283–306. — Long-term anomalies are fragile to method.
-- **Kan & Zhang (1999).** ["Two-Pass Tests of Asset Pricing Models with Useless Factors."](http://www-2.rotman.utoronto.ca/~kan/3032/pdf/EmpiricalTestsOftheCAPMAndMulti-factorModels/Kan_Zhang_JF_1999.pdf)
-  *Journal of Finance* 54(1), 203–235. — Useless factors look priced.
-- **Stambaugh (1999).** ["Predictive Regressions."](https://www.nber.org/papers/t0240) *Journal of Financial Economics* 54(3), 375–421. —
-  Stambaugh bias.
-- **Sullivan, Timmermann & White (1999).** ["Data-Snooping, Technical Trading Rule Performance, and the Bootstrap."](https://doi.org/10.1111/0022-1082.00163)
-  *Journal of Finance* 54(5), 1647–1691. [[paywalled]] — The reality check applied to trading rules.
-- **Mitchell & Stafford (2000).** ["Managerial Decisions and Long-Term Stock Price Performance."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=94137)
-  *Journal of Business* 73(3), 287–329. — Correlated long-horizon abnormal returns.
-- **White (2000).** ["A Reality Check for Data Snooping."](https://doi.org/10.1111/1468-0262.00152) *Econometrica* 68(5), 1097–1126. — The
-  reality check.
-- **Valkanov (2003).** ["Long-Horizon Regressions: Theoretical Results and Applications."](https://doi.org/10.1016/s0304-405x(03)00065-5)
-  *Journal of Financial Economics* 68(2), 201–232. — The asymptotics of long-horizon regressions.
-- **Hansen, P. R. (2005).** ["A Test for Superior Predictive Ability."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=264569) *Journal
-  of Business and Economic Statistics* 23(4), 365–380. — The SPA test.
-- **Romano & Wolf (2005).** ["Stepwise Multiple Testing as Formalized Data Snooping."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=563209)
-  *Econometrica* 73(4), 1237–1282. — Which strategies beat the benchmark.
-- **Coval & Stafford (2007).** ["Asset Fire Sales (and Purchases) in Equity Markets."](https://www.nber.org/papers/w11357) *Journal of
-  Financial Economics* 86(2), 479–512. — Flow-induced trading.
-- **Boudoukh, Richardson & Whitelaw (2008).** ["The Myth of Long-Horizon Predictability."](https://www.nber.org/papers/w11841) *Review of
-  Financial Studies* 21(4), 1577–1605. — Long horizons add little independent evidence.
-- **Campbell & Thompson (2008).** ["Predicting Excess Stock Returns Out of Sample: Can Anything Beat the Historical Average?"](https://www.nber.org/papers/w11468)
-  *Review of Financial Studies* 21(4), 1509–1531. — Small $R^2$, meaningful value.
-- **Cochrane (2008).** ["The Dog That Did Not Bark: A Defense of Return Predictability."](https://www.nber.org/papers/w12026) *Review of
-  Financial Studies* 21(4), 1533–1575. — The joint test.
-- **Fama & French (2008).** ["Dissecting Anomalies."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=911960) *Journal of Finance*
-  63(4), 1653–1678. — Anomalies by size group, and the microcap problem.
-- **Goyal & Welch (2008).** ["A Comprehensive Look at the Empirical Performance of Equity Premium Prediction."](https://www.nber.org/papers/w10483)
-  *Review of Financial Studies* 21(4), 1455–1508. — The out-of-sample challenge.
-- **Petersen (2009).** ["Estimating Standard Errors in Finance Panel Data Sets: Comparing Approaches."](https://www.kellogg.northwestern.edu/faculty/petersen/htm/papers/standarderror.html)
-  *Review of Financial Studies* 22(1), 435–480. — Firm effects, time effects, and which standard error handles which.
-- **Kleibergen (2009).** ["Tests of Risk Premia in Linear Factor Models."](https://doi.org/10.1016/j.jeconom.2009.01.013) *Journal of
-  Econometrics* 149(2), 149–173. — Inference robust to weak factors.
-- **Kolari & Pynnönen (2010).** ["Event Study Testing with Cross-Sectional Correlation of Abnormal Returns."](https://doi.org/10.1093/rfs/hhq072)
-  *Review of Financial Studies* 23(11), 3996–4025. — Event clustering.
-- **Lewellen, Nagel & Shanken (2010).** ["A Skeptical Appraisal of Asset Pricing Tests."](https://web.mit.edu/lewellen/www/Documents/AssetPricingTests.pdf)
-  *Journal of Financial Economics* 96(2), 175–194. — Why high cross-sectional $R^2$ is easy.
-- **Rapach, Strauss & Zhou (2010).** ["Out-of-Sample Equity Premium Prediction: Combination Forecasts and Links to the Real Economy."](https://doi.org/10.1093/rfs/hhp063)
-  *Review of Financial Studies* 23(2), 821–862. — Combination rescues equity premium forecasts.
-- **Edmans, Goldstein & Jiang (2012).** ["The Real Effects of Financial Markets: The Impact of Prices on Takeovers."](https://doi.org/10.1111/j.1540-6261.2012.01738.x)
-  *Journal of Finance* 67(3), 933–971. — Flow-induced price pressure as an instrument.
-- **Bailey & López de Prado (2014).** ["The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting, and Non-Normality."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2460551)
-  *Journal of Portfolio Management* 40(5), 94–107. — Adjusting a Sharpe ratio for the search behind it.
-- **Kostakis, Magdalinos & Stamatogiannis (2015).** ["Robust Econometric Inference for Stock Return Predictability."](https://doi.org/10.1093/rfs/hhu139)
-  *Review of Financial Studies* 28(5), 1506–1553. — IVX.
-- **Harvey, Liu & Zhu (2016).** ["...and the Cross-Section of Expected Returns."](https://www.nber.org/papers/w20592) *Review of Financial
-  Studies* 29(1), 5–68. — The many proposed factors and the $t > 3$ hurdle.
-- **McLean & Pontiff (2016).** ["Does Academic Research Destroy Stock Return Predictability?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2156623)
-  *Journal of Finance* 71(1), 5–32. — Returns 26% lower out of sample and 58% lower after publication.
-- Jegadeesh, Noh, Pukthuanthong, Roll & Wang (2019). ["Empirical Tests of Asset Pricing Models with Individual Assets: Resolving the Errors-in-Variables Bias in Risk Premium Estimation."](https://doi.org/10.1016/j.jfineco.2019.02.010)
-  *Journal of Financial Economics* 133(2), 273–298. — Instrumented betas for individual stocks.
-- **Ang, Liu & Schwarz (2020).** ["Using Stocks or Portfolios in Tests of Factor Models."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1106463)
-  *Journal of Financial and Quantitative Analysis* 55(3), 709–750. — Portfolios discard information.
-- **Hou, Xue & Zhang (2020).** ["Replicating Anomalies."](https://www.nber.org/papers/w23394) *Review of Financial Studies* 33(5),
-  2019–2133. — 65% of 452 anomalies fail with microcaps controlled.
-- **Chen & Zimmermann (2022).** ["Open Source Cross-Sectional Asset Pricing."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3604626)
-  *Critical Finance Review* 11(2), 207–264. — Nearly all published predictors reproduced from the original methods, with open code.
-- **Jensen, Kelly & Pedersen (2023).** ["Is There a Replication Crisis in Finance?"](https://www.nber.org/papers/w28432) *Journal of Finance*
-  78(5), 2465–2518. — Most factors replicate, in a Bayesian model estimated across 93 countries.
-- **Goyal, Welch & Zafirov (2024).** ["A Comprehensive 2022 Look at the Empirical Performance of Equity Premium Prediction."](https://doi.org/10.1093/rfs/hhae044)
-  *Review of Financial Studies* 37(11), 3490–3557. — The update.
-- **Chen (2025).** ["Do t-Statistic Hurdles Need to Be Raised?"](https://arxiv.org/abs/2204.10275) *Management Science* 71(7), 5830–5848. —
-  The case that higher hurdles are hard to justify empirically.
-
-## 15.10 Prediction and machine learning
-
-- **Tibshirani (1996).** ["Regression Shrinkage and Selection via the Lasso."](https://doi.org/10.1111/j.2517-6161.1996.tb02080.x) *Journal
-  of the Royal Statistical Society, Series B* 58(1), 267–288. — The LASSO.
-- **Breiman (2001).** ["Statistical Modeling: The Two Cultures."](https://doi.org/10.1214/ss/1009213726) *Statistical Science* 16(3),
-  199–231. — Modelling versus predicting.
-- **Leeb & Pötscher (2005).** ["Model Selection and Inference: Facts and Fiction."](https://doi.org/10.1017/s0266466605050036) *Econometric
-  Theory* 21(1), 21–59. — Why post-selection inference fails.
-- **Shmueli (2010).** ["To Explain or to Predict?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1351252) *Statistical Science* 25(3),
-  289–310. — The same distinction, for applied researchers.
-- **Belloni, Chernozhukov & Hansen (2014).** ["Inference on Treatment Effects after Selection among High-Dimensional Controls."](https://arxiv.org/abs/1201.0224)
-  *Review of Economic Studies* 81(2), 608–650. — Post-double selection.
-- **Kleinberg, Ludwig, Mullainathan & Obermeyer (2015).** ["Prediction Policy Problems."](https://doi.org/10.1257/aer.p20151023) *American
-  Economic Review* 105(5), 491–495. — Decisions that need only predictions.
-- **Mullainathan & Spiess (2017).** ["Machine Learning: An Applied Econometric Approach."](https://doi.org/10.1257/jep.31.2.87) *Journal of
-  Economic Perspectives* 31(2), 87–106. — $\hat Y$ versus $\hat\beta$.
-- Chernozhukov, Chetverikov, Demirer, Duflo, Hansen, Newey & Robins (2018). ["Double/Debiased Machine Learning for Treatment and Structural Parameters."](https://arxiv.org/abs/1608.00060)
-  *Econometrics Journal* 21(1), C1–C68. — DML.
-- **Wager & Athey (2018).** ["Estimation and Inference of Heterogeneous Treatment Effects Using Random Forests."](https://arxiv.org/abs/1510.04342)
-  *Journal of the American Statistical Association* 113(523), 1228–1242. — Causal forests.
-- **Athey & Imbens (2019).** ["Machine Learning Methods That Economists Should Know About."](https://arxiv.org/abs/1903.10075) *Annual
-  Review of Economics* 11, 685–725. — The review.
-- **Gu, Kelly & Xiu (2020).** ["Empirical Asset Pricing via Machine Learning."](https://www.nber.org/papers/w25398) *Review of Financial
-  Studies* 33(5), 2223–2273. — The benchmark comparison for return prediction.
-- **Kelly, Malamud & Zhou (2024).** ["The Virtue of Complexity in Return Prediction."](https://www.nber.org/papers/w30217) *Journal of
-  Finance* 79(1), 459–503. — The case for over-parameterised models.
-- **Nagel (2025).** ["Seemingly Virtuous Complexity in Return Prediction."](https://www.nber.org/papers/w34104) NBER Working Paper 34104. —
-  The case against.
-
-## 15.11 Critiques, debates, and meta-research
-
-A bibliography that lists only a field's methods leaves out the criticism of them. The papers below challenge how researchers use the methods.
-
-- **Leamer (1983).** ["Let's Take the Con Out of Econometrics."](https://pricetheory.uchicago.edu/levitt/Papers/Leamer1983.pdf) *American
-  Economic Review* 73(1), 31–43. — Specification search makes inference fragile.
-- **LaLonde (1986).** ["Evaluating the Econometric Evaluations of Training Programs with Experimental Data."](https://ideas.repec.org/a/aea/aecrev/v76y1986i4p604-20.html)
-  *American Economic Review* 76(4), 604–620. — Non-experimental estimators against an experimental benchmark.
-- **McCloskey & Ziliak (1996).** ["The Standard Error of Regressions."](https://econpapers.repec.org/RePEc:aea:jeclit:v:34:y:1996:i:1:p:97-114)
-  *Journal of Economic Literature* 34(1), 97–114. — Statistical significance mistaken for economic significance.
-- **Sala-i-Martin (1997).** ["I Just Ran Two Million Regressions."](https://www.nber.org/papers/w6252) *American Economic Review* 87(2),
-  178–183. — The distribution of estimates across specifications. The link is the working-paper version, which says "four million."
-- **Gelman & Carlin (2014).** ["Beyond Power Calculations: Assessing Type S (Sign) and Type M (Magnitude) Errors."](https://doi.org/10.1177/1745691614551642)
-  *Perspectives on Psychological Science* 9(6), 641–651. — The winner's curse, quantified.
-- **Gelman & Loken (2014).** ["The Statistical Crisis in Science."](https://doi.org/10.1511/2014.111.460) *American Scientist* 102(6),
-  460–465. — The garden of forking paths.
-- **Brodeur, Lé, Sangnier & Zylberberg (2016).** ["Star Wars: The Empirics Strike Back."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2238281)
-  *American Economic Journal: Applied Economics* 8(1), 1–32. — Test statistics bunch above significance thresholds.
-- **Ioannidis, Stanley & Doucouliagos (2017).** ["The Power of Bias in Economics Research."](https://doi.org/10.1111/ecoj.12461) *Economic
-  Journal* 127(605), F236–F265. — Median power of 18% or less.
-- **Karpoff & Wittry (2018).** ["Institutional and Legal Context in Natural Experiments: The Case of State Antitakeover Laws."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2493913)
-  *Journal of Finance* 73(2), 657–714. — Context changes the inferences of nine natural-experiment studies.
-- **Brodeur, Cook & Heyes (2020).** ["Methods Matter: p-Hacking and Publication Bias in Causal Analysis in Economics."](https://doi.org/10.1257/aer.20190687)
-  *American Economic Review* 110(11), 3634–3660. — More in IV and DiD, less in RCTs and RD.
-- **Simonsohn, Simmons & Nelson (2020).** ["Specification Curve Analysis."](https://doi.org/10.1038/s41562-020-0912-z) *Nature Human
-  Behaviour* 4(11), 1208–1214. — Reporting the whole distribution of specifications.
-- **Wardlaw (2020).** ["Measuring Mutual Fund Flow Pressure as Shock to Stock Returns."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3248750)
-  *Journal of Finance* 75(6), 3221–3243. — An instrument that contained the outcome.
-- **Young (2022).** ["Consistency without Inference: Instrumental Variables in Practical Application."](https://doi.org/10.1016/j.euroecorev.2022.104112)
-  *European Economic Review* 147, 104112. — Published IV inference is fragile.
-- **Heath, Ringgenberg, Samadi & Werner (2023).** ["Reusing Natural Experiments."](https://www.federalreserve.gov/econres/ifdp/files/ifdp1339.pdf)
-  *Journal of Finance* 78(4), 2329–2364. — Many tests on one experiment need multiple-testing corrections.
-- **Mellon (2025).** ["Rain, Rain, Go Away: 194 Potential Exclusion-Restriction Violations for Studies Using Weather as an Instrumental Variable."](https://doi.org/10.1111/ajps.12894)
-  *American Journal of Political Science* 69(3), 881–898. — One instrument, hundreds of channels.
-
-## 15.12 Selected readings
-
-In this order:
-
-1. **[Angrist & Pischke (2015)](https://press.princeton.edu/books/paperback/9780691152844/mastering-metrics){target="_blank"}**, *Mastering 'Metrics*, for the intuition behind research designs.
-2. **[Huntington-Klein (2021)](https://theeffectbook.net/){target="_blank"}**, *The Effect*, for thinking about identification before estimation.
-3. **[Leamer (1983)](https://pricetheory.uchicago.edu/levitt/Papers/Leamer1983.pdf){target="_blank"}** and **[Angrist & Pischke (2010)](https://www.nber.org/papers/w15794){target="_blank"}**, read together, for why research design became the centre of the field.
-4. **[Cameron & Miller (2015)](https://doi.org/10.3368/jhr.50.2.317){target="_blank"}**, for what standard errors assume and how to cluster.
-5. **[Cinelli, Forney & Pearl (2024)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3689437){target="_blank"}**, for which controls help and which hurt.
-6. **[Roth, Sant'Anna, Bilinski & Poe (2023)](https://arxiv.org/abs/2201.01194){target="_blank"}**, for difference-in-differences as it is now done.
-7. **[Andrews, Stock & Sun (2019)](https://doi.org/10.1146/annurev-economics-080218-025643){target="_blank"}**, for weak instruments and what to do about them.
-8. **[Stambaugh (1999)](https://www.nber.org/papers/t0240){target="_blank"}** and **[Goyal & Welch (2008)](https://www.nber.org/papers/w10483){target="_blank"}**, for what goes wrong in return-prediction regressions.
-9. **[Harvey, Liu & Zhu (2016)](https://www.nber.org/papers/w20592){target="_blank"}** and **[Jensen, Kelly & Pedersen (2023)](https://www.nber.org/papers/w28432){target="_blank"}**, read together, for the replication debate in finance.
-10. **[Chernozhukov et al. (2018)](https://arxiv.org/abs/1608.00060){target="_blank"}**, or the *Applied Causal Inference* book, for machine learning applied to causal questions.
+- **SEC (2007).** ["Economic Analysis of the Short Sale Price Restrictions Under the Regulation SHO Pilot."](https://www.sec.gov/news/studies/2007/regshopilot020607.pdf) Office of Economic Analysis, US Securities and Exchange Commission.
 
 ```{=latex}
 \newpage
@@ -3544,7 +3142,7 @@ the long-run variance of §4.5. Kernel estimators such as Newey–West estimate 
 ## A.6 Fixed-$b$ asymptotics {#a6}
 **The idea.** Conventional theory for HAC standard errors assumes that the bandwidth is a vanishing fraction of the sample. Under that assumption, analysts can treat the estimated long-run variance as exact. In real samples the bandwidth is a noticeable fraction of $T$, and the variance estimate is itself noisy. A $t$-statistic that divides by it therefore has fatter tails than a normal. **Fixed-$b$** theory holds the ratio $b = L/T$ fixed as the sample grows. It derives the distribution that the $t$-statistic has. It gives critical values that account for the noise in the denominator.
 
-**Formally.** With $b$ fixed, the HAC $t$-statistic converges to a nonstandard distribution that depends on the kernel and on $b$. Its critical values rise with $b$. For the equal-weighted cosine estimator with $\nu$ terms, the limit is exactly Student-$t$ with $\nu$ degrees of freedom, which makes the method easy to use. Larger bandwidths reduce the bias of the variance estimate. They also add noise, and fixed-$b$ critical values account for that noise. [Lazarus, Lewis, Stock & Watson (2018)](https://doi.org/10.1080/07350015.2018.1506926){target="_blank"} optimise this trade-off.
+**Formally.** With $b$ fixed, the HAC $t$-statistic converges to a nonstandard distribution that depends on the kernel and on $b$. Its critical values rise with $b$. For the equal-weighted cosine estimator with $\nu$ terms, the limit is exactly Student-$t$ with $\nu$ degrees of freedom, which makes the method easy to use. Larger bandwidths reduce the bias of the variance estimate. They also add noise, and fixed-$b$ critical values account for that noise. The bandwidths of §4.5 balance this trade-off.
 
 **Why it appears here.** §4.5 recommends a Newey–West bandwidth of $1.3\,T^{1/2}$ with fixed-$b$ critical values, or the cosine estimator with $\nu = 0.4\,T^{2/3}$ and $t_\nu$ critical values.
 
@@ -3843,7 +3441,7 @@ $P$ is the variance of the state estimate and $\mathcal{G}_t$ the **gain**. The 
 
 **Why it appears here.** §7.8 lists term-structure models estimated by the Kalman filter among structural models in finance.
 
-**Deeper.** [Hamilton (1994)](https://press.princeton.edu/books/hardcover/9780691042893/time-series-analysis){target="_blank"}, chapter 13. Section 6.6 of [Trend-Following in Financial Markets](trend_following.html) applies it to trend estimation.
+**Deeper.** [Hamilton (1994)](https://press.princeton.edu/books/hardcover/9780691042893/time-series-analysis){target="_blank"}, chapter 13. Section 4.6 of [Trend-Following in Financial Markets](trend_following.html) applies it to trend estimation.
 
 ## A.26 The Granger representation theorem {#a26}
 **The idea.** If several non-stationary series are cointegrated, the gaps between them are stationary, so the series must adjust toward each other. The **Granger representation theorem** says that this adjustment must appear in the short-run dynamics. At least one of the series must respond to last period's deviation from the long-run relationship. Cointegration and error correction are two descriptions of the same system.
@@ -3928,7 +3526,7 @@ $$
 
 and for an excess return, $\mathbb{E}_t[M_{t+1}r^e_{t+1}] = 0$. Under rational expectations $\mathbb{E}_t$ is the mathematical expectation given $\mathcal{F}_t$ (A.1). So any variable known at $t$ is a valid instrument. The mean-variance investor of §3.8 maximises expected return minus $\gamma_r/2$ times variance. This investor corresponds to quadratic utility, whose marginal utility is linear. So the investor's discount factor is linear in the return on the investor's portfolio.
 
-**Why it appears here.** The SDF concepts appear in the Euler-equation row of the table in §1.5 and in GMM estimation in §5.3. They also appear in the SDF approach to asset-pricing tests in §9.4, the rational-expectations critique in §13.3, and the optimal portfolio in §3.8.
+**Why it appears here.** The SDF concepts appear in the Euler-equation row of the table in §1.5 and in GMM estimation in §5.3. They also appear in the SDF approach to asset-pricing tests in §9.4 and in the optimal portfolio in §3.8.
 
 **Deeper.** [Cochrane (2005)](https://press.princeton.edu/books/hardcover/9780691121376/asset-pricing){target="_blank"}; [Hansen & Singleton
 (1982)](https://doi.org/10.2307/1911873){target="_blank"}.
@@ -3958,13 +3556,13 @@ $$
 
 which is what the GRS statistic scales and tests. A GLS $R^2$ in a cross-sectional regression weights pricing errors by the inverse covariance matrix. It therefore measures errors on the portfolio combinations that matter for the maximum Sharpe ratio. It also depends on how close the model's factor-mimicking portfolio comes to the tangency portfolio. The factor-mimicking portfolio is the combination of test assets most correlated with the factor. In this entry $\mu$ and $\alpha$ are vectors over test assets.
 
-**Why it appears here.** These ideas underlie §9.4's reading of the GRS test and Lewellen, Nagel and Shanken's recommendation.
+**Why it appears here.** These ideas underlie §9.4's reading of the GRS test and the recommendation there to report a GLS $R^2$.
 
 **Deeper.** [Gibbons, Ross & Shanken (1989)](https://doi.org/10.2307/1913625){target="_blank"}; [Lewellen, Nagel & Shanken
 (2010)](https://web.mit.edu/lewellen/www/Documents/AssetPricingTests.pdf){target="_blank"}; [Cochrane (2005)](https://press.princeton.edu/books/hardcover/9780691121376/asset-pricing){target="_blank"}.
 
 ## A.34 Errors in betas: the Shanken correction {#a34}
-**The idea.** Fama–MacBeth standard errors treat the first-pass betas as known. The first pass estimates the betas, so the second-pass risk premia carry extra uncertainty that the standard errors miss. Shanken derived the adjustment. It inflates the variance by a factor that grows with the squared Sharpe ratio of the factors. It also adds a term for the sampling variation of the factors themselves.
+**The idea.** Fama–MacBeth standard errors treat the first-pass betas as known. The first pass estimates the betas, so the second-pass risk premia carry extra uncertainty that the standard errors miss. The **Shanken correction** adjusts for it. It inflates the variance by a factor that grows with the squared Sharpe ratio of the factors. It also adds a term for the sampling variation of the factors themselves.
 
 **Formally.** For an OLS second pass with $K$ factors, estimated premia $\hat\lambda$, factor covariance matrix $\Sigma_f$, and
 Fama–MacBeth variance $\hat V_{\text{FM}}$, the corrected variance is approximately

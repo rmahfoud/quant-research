@@ -22,7 +22,7 @@ returns, compounding, return aggregation, quantitative finance" />
 <meta property="og:url" content="https://rmahfoud.github.io/quant-research/log_returns.html" />
 <meta property="og:locale" content="en_US" />
 <meta property="article:published_time" content="2026-09-06" />
-<meta property="article:modified_time" content="2026-12-25" />
+<meta property="article:modified_time" content="2026-12-30" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Simple and Log Returns" />
 <meta name="twitter:description" content="Why two return conventions exist, what each is exactly right for, and how the choice propagates through econometrics, risk models and ML features." />
@@ -53,7 +53,7 @@ returns, compounding, return aggregation, quantitative finance" />
     "name": "Robert Mahfoud"
   },
   "datePublished": "2026-09-06",
-  "dateModified": "2026-12-25",
+  "dateModified": "2026-12-30",
   "inLanguage": "en",
   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
   "isPartOf": {
@@ -1087,12 +1087,11 @@ learning, convention, synthesis</a>
 as features and targets for GBT and DNN</a></li>
 <li><a href="#12-academic-and-practitioner-conventions" id="toc-12-academic-and-practitioner-conventions">12. Academic and
 practitioner conventions</a></li>
-<li><a href="#13-foundational-references" id="toc-13-foundational-references">13. Foundational references</a></li>
-<li><a href="#14-synthesis" id="toc-14-synthesis">14. Synthesis</a></li>
+<li><a href="#14-synthesis" id="toc-14-synthesis">13. Synthesis</a></li>
+<li><a href="#literature" id="toc-literature">14. Literature</a></li>
+<li><a href="#13-foundational-references" id="toc-13-foundational-references">15. References</a></li>
 <li><a href="#appendix-a-concepts-and-prerequisites" id="toc-appendix-a-concepts-and-prerequisites">Appendix A: Concepts and
 prerequisites</a></li>
-<li><a href="#appendix-b-additional-works-cited" id="toc-appendix-b-additional-works-cited">Appendix B: Additional works
-cited</a></li>
 </ul></li>
 </ul>
 </nav>
@@ -1148,10 +1147,12 @@ forces the choice in each direction, where it provably does not matter,
 how it goes wrong, and how to build working intuition. Section 11 covers
 machine learning, with returns as features and targets for
 gradient-boosted trees and neural networks. It stands alone for readers
-who need only that. Sections 12–14 cover conventions, references, and
-the synthesis. Appendix A defines the supporting concepts in dependency
-order, and Appendix B lists additional works cited.</p>
-<p>For the short answer, read §2, the table in §3.6, and §14.</p>
+who need only that. Sections 12–13 cover conventions and the synthesis.
+Section 14 records the literature. A reader can skip it, because the
+rest of the chapter does not depend on it. Section 15 lists the
+references. Appendix A defines the supporting concepts in dependency
+order.</p>
+<p>For the short answer, read §2, the table in §3.6, and §13.</p>
 <p><strong>Objectives.</strong> After this chapter, the reader should be
 able to:</p>
 <ul>
@@ -1525,9 +1526,7 @@ in both (§9.6).</li>
 one-parameter family that contains both</h3>
 <p>Simple and log returns are the two endpoints of a continuum. The
 family allows comparison of the aggregation properties of different
-conventions. The Box–Cox family (<a href="https://www.jstor.org/stable/2984418" target="_blank">Box &amp;
-Cox, 1964</a>) applied to the gross return <span class="math inline">\(G
-= 1+R\)</span> is</p>
+conventions. The Box–Cox family applied to the gross return <span class="math inline">\(G = 1+R\)</span> is</p>
 <p><span class="math display">\[f_\lambda(R) \;=\;
 \begin{cases}
 \dfrac{(1+R)^{\lambda} - 1}{\lambda}, &amp; \lambda \neq 0 \\[2ex]
@@ -1559,40 +1558,39 @@ statistical literature on when such transforms help. §2.5 develops the
 argument, and §6.1 applies it.</p>
 <h3 id="where-the-two-conventions-come-from-historically">1.5 Where the
 two conventions come from historically</h3>
-<p>The choice is old, and the field contested it for decades. The
-timeline marks the moments when the field’s view changed.</p>
-<p><img src="data:image/svg+xml;base64,PHN2ZyBpZD0ibXktc3ZnIiB3aWR0aD0iMTAwJSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgc3R5bGU9Im1heC13aWR0aDogMTU5MHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiB3aGl0ZTsiIHZpZXdCb3g9IjAgLTYxLjUgMTU5MCA1MzMuODIzNDI1MjkyOTY4OCIgcm9sZT0iZ3JhcGhpY3MtZG9jdW1lbnQgZG9jdW1lbnQiIGFyaWEtcm9sZWRlc2NyaXB0aW9uPSJ0aW1lbGluZSI+PHN0eWxlPiNteS1zdmd7Zm9udC1mYW1pbHk6InRyZWJ1Y2hldCBtcyIsdmVyZGFuYSxhcmlhbCxzYW5zLXNlcmlmO2ZvbnQtc2l6ZToxNnB4O2ZpbGw6IzMzMzt9I215LXN2ZyAuZXJyb3ItaWNvbntmaWxsOiM1NTIyMjI7fSNteS1zdmcgLmVycm9yLXRleHR7ZmlsbDojNTUyMjIyO3N0cm9rZTojNTUyMjIyO30jbXktc3ZnIC5lZGdlLXRoaWNrbmVzcy1ub3JtYWx7c3Ryb2tlLXdpZHRoOjJweDt9I215LXN2ZyAuZWRnZS10aGlja25lc3MtdGhpY2t7c3Ryb2tlLXdpZHRoOjMuNXB4O30jbXktc3ZnIC5lZGdlLXBhdHRlcm4tc29saWR7c3Ryb2tlLWRhc2hhcnJheTowO30jbXktc3ZnIC5lZGdlLXBhdHRlcm4tZGFzaGVke3N0cm9rZS1kYXNoYXJyYXk6Mzt9I215LXN2ZyAuZWRnZS1wYXR0ZXJuLWRvdHRlZHtzdHJva2UtZGFzaGFycmF5OjI7fSNteS1zdmcgLm1hcmtlcntmaWxsOiMzMzMzMzM7c3Ryb2tlOiMzMzMzMzM7fSNteS1zdmcgLm1hcmtlci5jcm9zc3tzdHJva2U6IzMzMzMzMzt9I215LXN2ZyBzdmd7Zm9udC1mYW1pbHk6InRyZWJ1Y2hldCBtcyIsdmVyZGFuYSxhcmlhbCxzYW5zLXNlcmlmO2ZvbnQtc2l6ZToxNnB4O30jbXktc3ZnIC5lZGdle3N0cm9rZS13aWR0aDozO30jbXktc3ZnIC5zZWN0aW9uLS0xIHJlY3QsI215LXN2ZyAuc2VjdGlvbi0tMSBwYXRoLCNteS1zdmcgLnNlY3Rpb24tLTEgY2lyY2xlLCNteS1zdmcgLnNlY3Rpb24tLTEgcGF0aHtmaWxsOmhzbCgyNDAsIDEwMCUsIDc2LjI3NDUwOTgwMzklKTt9I215LXN2ZyAuc2VjdGlvbi0tMSB0ZXh0e2ZpbGw6I2ZmZmZmZjt9I215LXN2ZyAubm9kZS1pY29uLS0xe2ZvbnQtc2l6ZTo0MHB4O2NvbG9yOiNmZmZmZmY7fSNteS1zdmcgLnNlY3Rpb24tZWRnZS0tMXtzdHJva2U6aHNsKDI0MCwgMTAwJSwgNzYuMjc0NTA5ODAzOSUpO30jbXktc3ZnIC5lZGdlLWRlcHRoLS0xe3N0cm9rZS13aWR0aDoxNzt9I215LXN2ZyAuc2VjdGlvbi0tMSBsaW5le3N0cm9rZTpoc2woNjAsIDEwMCUsIDg2LjI3NDUwOTgwMzklKTtzdHJva2Utd2lkdGg6Mzt9I215LXN2ZyAubGluZVdyYXBwZXIgbGluZXtzdHJva2U6I2ZmZmZmZjt9I215LXN2ZyAuZGlzYWJsZWQsI215LXN2ZyAuZGlzYWJsZWQgY2lyY2xlLCNteS1zdmcgLmRpc2FibGVkIHRleHR7ZmlsbDpsaWdodGdyYXk7fSNteS1zdmcgLmRpc2FibGVkIHRleHR7ZmlsbDojZWZlZmVmO30jbXktc3ZnIC5zZWN0aW9uLTAgcmVjdCwjbXktc3ZnIC5zZWN0aW9uLTAgcGF0aCwjbXktc3ZnIC5zZWN0aW9uLTAgY2lyY2xlLCNteS1zdmcgLnNlY3Rpb24tMCBwYXRoe2ZpbGw6aHNsKDYwLCAxMDAlLCA3My41Mjk0MTE3NjQ3JSk7fSNteS1zdmcgLnNlY3Rpb24tMCB0ZXh0e2ZpbGw6YmxhY2s7fSNteS1zdmcgLm5vZGUtaWNvbi0we2ZvbnQtc2l6ZTo0MHB4O2NvbG9yOmJsYWNrO30jbXktc3ZnIC5zZWN0aW9uLWVkZ2UtMHtzdHJva2U6aHNsKDYwLCAxMDAlLCA3My41Mjk0MTE3NjQ3JSk7fSNteS1zdmcgLmVkZ2UtZGVwdGgtMHtzdHJva2Utd2lkdGg6MTQ7fSNteS1zdmcgLnNlY3Rpb24tMCBsaW5le3N0cm9rZTpoc2woMjQwLCAxMDAlLCA4My41Mjk0MTE3NjQ3JSk7c3Ryb2tlLXdpZHRoOjM7fSNteS1zdmcgLmxpbmVXcmFwcGVyIGxpbmV7c3Ryb2tlOmJsYWNrO30jbXktc3ZnIC5kaXNhYmxlZCwjbXktc3ZnIC5kaXNhYmxlZCBjaXJjbGUsI215LXN2ZyAuZGlzYWJsZWQgdGV4dHtmaWxsOmxpZ2h0Z3JheTt9I215LXN2ZyAuZGlzYWJsZWQgdGV4dHtmaWxsOiNlZmVmZWY7fSNteS1zdmcgLnNlY3Rpb24tMSByZWN0LCNteS1zdmcgLnNlY3Rpb24tMSBwYXRoLCNteS1zdmcgLnNlY3Rpb24tMSBjaXJjbGUsI215LXN2ZyAuc2VjdGlvbi0xIHBhdGh7ZmlsbDpoc2woODAsIDEwMCUsIDc2LjI3NDUwOTgwMzklKTt9I215LXN2ZyAuc2VjdGlvbi0xIHRleHR7ZmlsbDpibGFjazt9I215LXN2ZyAubm9kZS1pY29uLTF7Zm9udC1zaXplOjQwcHg7Y29sb3I6YmxhY2s7fSNteS1zdmcgLnNlY3Rpb24tZWRnZS0xe3N0cm9rZTpoc2woODAsIDEwMCUsIDc2LjI3NDUwOTgwMzklKTt9I215LXN2ZyAuZWRnZS1kZXB0aC0xe3N0cm9rZS13aWR0aDoxMTt9I215LXN2ZyAuc2VjdGlvbi0xIGxpbmV7c3Ryb2tlOmhzbCgyNjAsIDEwMCUsIDg2LjI3NDUwOTgwMzklKTtzdHJva2Utd2lkdGg6Mzt9I215LXN2ZyAubGluZVdyYXBwZXIgbGluZXtzdHJva2U6YmxhY2s7fSNteS1zdmcgLmRpc2FibGVkLCNteS1zdmcgLmRpc2FibGVkIGNpcmNsZSwjbXktc3ZnIC5kaXNhYmxlZCB0ZXh0e2ZpbGw6bGlnaHRncmF5O30jbXktc3ZnIC5kaXNhYmxlZCB0ZXh0e2ZpbGw6I2VmZWZlZjt9I215LXN2ZyAuc2VjdGlvbi0yIHJlY3QsI215LXN2ZyAuc2VjdGlvbi0yIHBhdGgsI215LXN2ZyAuc2VjdGlvbi0yIGNpcmNsZSwjbXktc3ZnIC5zZWN0aW9uLTIgcGF0aHtmaWxsOmhzbCgyNzAsIDEwMCUsIDc2LjI3NDUwOTgwMzklKTt9I215LXN2ZyAuc2VjdGlvbi0yIHRleHR7ZmlsbDojZmZmZmZmO30jbXktc3ZnIC5ub2RlLWljb24tMntmb250LXNpemU6NDBweDtjb2xvcjojZmZmZmZmO30jbXktc3ZnIC5zZWN0aW9uLWVkZ2UtMntzdHJva2U6aHNsKDI3MCwgMTAwJSwgNzYuMjc0NTA5ODAzOSUpO30jbXktc3ZnIC5lZGdlLWRlcHRoLTJ7c3Ryb2tlLXdpZHRoOjg7fSNteS1zdmcgLnNlY3Rpb24tMiBsaW5le3N0cm9rZTpoc2woOTAsIDEwMCUsIDg2LjI3NDUwOTgwMzklKTtzdHJva2Utd2lkdGg6Mzt9I215LXN2ZyAubGluZVdyYXBwZXIgbGluZXtzdHJva2U6I2ZmZmZmZjt9I215LXN2ZyAuZGlzYWJsZWQsI215LXN2ZyAuZGlzYWJsZWQgY2lyY2xlLCNteS1zdmcgLmRpc2FibGVkIHRleHR7ZmlsbDpsaWdodGdyYXk7fSNteS1zdmcgLmRpc2FibGVkIHRleHR7ZmlsbDojZWZlZmVmO30jbXktc3ZnIC5zZWN0aW9uLTMgcmVjdCwjbXktc3ZnIC5zZWN0aW9uLTMgcGF0aCwjbXktc3ZnIC5zZWN0aW9uLTMgY2lyY2xlLCNteS1zdmcgLnNlY3Rpb24tMyBwYXRoe2ZpbGw6aHNsKDMwMCwgMTAwJSwgNzYuMjc0NTA5ODAzOSUpO30jbXktc3ZnIC5zZWN0aW9uLTMgdGV4dHtmaWxsOmJsYWNrO30jbXktc3ZnIC5ub2RlLWljb24tM3tmb250LXNpemU6NDBweDtjb2xvcjpibGFjazt9I215LXN2ZyAuc2VjdGlvbi1lZGdlLTN7c3Ryb2tlOmhzbCgzMDAsIDEwMCUsIDc2LjI3NDUwOTgwMzklKTt9I215LXN2ZyAuZWRnZS1kZXB0aC0ze3N0cm9rZS13aWR0aDo1O30jbXktc3ZnIC5zZWN0aW9uLTMgbGluZXtzdHJva2U6aHNsKDEyMCwgMTAwJSwgODYuMjc0NTA5ODAzOSUpO3N0cm9rZS13aWR0aDozO30jbXktc3ZnIC5saW5lV3JhcHBlciBsaW5le3N0cm9rZTpibGFjazt9I215LXN2ZyAuZGlzYWJsZWQsI215LXN2ZyAuZGlzYWJsZWQgY2lyY2xlLCNteS1zdmcgLmRpc2FibGVkIHRleHR7ZmlsbDpsaWdodGdyYXk7fSNteS1zdmcgLmRpc2FibGVkIHRleHR7ZmlsbDojZWZlZmVmO30jbXktc3ZnIC5zZWN0aW9uLTQgcmVjdCwjbXktc3ZnIC5zZWN0aW9uLTQgcGF0aCwjbXktc3ZnIC5zZWN0aW9uLTQgY2lyY2xlLCNteS1zdmcgLnNlY3Rpb24tNCBwYXRoe2ZpbGw6aHNsKDMzMCwgMTAwJSwgNzYuMjc0NTA5ODAzOSUpO30jbXktc3ZnIC5zZWN0aW9uLTQgdGV4dHtmaWxsOmJsYWNrO30jbXktc3ZnIC5ub2RlLWljb24tNHtmb250LXNpemU6NDBweDtjb2xvcjpibGFjazt9I215LXN2ZyAuc2VjdGlvbi1lZGdlLTR7c3Ryb2tlOmhzbCgzMzAsIDEwMCUsIDc2LjI3NDUwOTgwMzklKTt9I215LXN2ZyAuZWRnZS1kZXB0aC00e3N0cm9rZS13aWR0aDoyO30jbXktc3ZnIC5zZWN0aW9uLTQgbGluZXtzdHJva2U6aHNsKDE1MCwgMTAwJSwgODYuMjc0NTA5ODAzOSUpO3N0cm9rZS13aWR0aDozO30jbXktc3ZnIC5saW5lV3JhcHBlciBsaW5le3N0cm9rZTpibGFjazt9I215LXN2ZyAuZGlzYWJsZWQsI215LXN2ZyAuZGlzYWJsZWQgY2lyY2xlLCNteS1zdmcgLmRpc2FibGVkIHRleHR7ZmlsbDpsaWdodGdyYXk7fSNteS1zdmcgLmRpc2FibGVkIHRleHR7ZmlsbDojZWZlZmVmO30jbXktc3ZnIC5zZWN0aW9uLTUgcmVjdCwjbXktc3ZnIC5zZWN0aW9uLTUgcGF0aCwjbXktc3ZnIC5zZWN0aW9uLTUgY2lyY2xlLCNteS1zdmcgLnNlY3Rpb24tNSBwYXRoe2ZpbGw6aHNsKDAsIDEwMCUsIDc2LjI3NDUwOTgwMzklKTt9I215LXN2ZyAuc2VjdGlvbi01IHRleHR7ZmlsbDpibGFjazt9I215LXN2ZyAubm9kZS1pY29uLTV7Zm9udC1zaXplOjQwcHg7Y29sb3I6YmxhY2s7fSNteS1zdmcgLnNlY3Rpb24tZWRnZS01e3N0cm9rZTpoc2woMCwgMTAwJSwgNzYuMjc0NTA5ODAzOSUpO30jbXktc3ZnIC5lZGdlLWRlcHRoLTV7c3Ryb2tlLXdpZHRoOi0xO30jbXktc3ZnIC5zZWN0aW9uLTUgbGluZXtzdHJva2U6aHNsKDE4MCwgMTAwJSwgODYuMjc0NTA5ODAzOSUpO3N0cm9rZS13aWR0aDozO30jbXktc3ZnIC5saW5lV3JhcHBlciBsaW5le3N0cm9rZTpibGFjazt9I215LXN2ZyAuZGlzYWJsZWQsI215LXN2ZyAuZGlzYWJsZWQgY2lyY2xlLCNteS1zdmcgLmRpc2FibGVkIHRleHR7ZmlsbDpsaWdodGdyYXk7fSNteS1zdmcgLmRpc2FibGVkIHRleHR7ZmlsbDojZWZlZmVmO30jbXktc3ZnIC5zZWN0aW9uLTYgcmVjdCwjbXktc3ZnIC5zZWN0aW9uLTYgcGF0aCwjbXktc3ZnIC5zZWN0aW9uLTYgY2lyY2xlLCNteS1zdmcgLnNlY3Rpb24tNiBwYXRoe2ZpbGw6aHNsKDMwLCAxMDAlLCA3Ni4yNzQ1MDk4MDM5JSk7fSNteS1zdmcgLnNlY3Rpb24tNiB0ZXh0e2ZpbGw6YmxhY2s7fSNteS1zdmcgLm5vZGUtaWNvbi02e2ZvbnQtc2l6ZTo0MHB4O2NvbG9yOmJsYWNrO30jbXktc3ZnIC5zZWN0aW9uLWVkZ2UtNntzdHJva2U6aHNsKDMwLCAxMDAlLCA3Ni4yNzQ1MDk4MDM5JSk7fSNteS1zdmcgLmVkZ2UtZGVwdGgtNntzdHJva2Utd2lkdGg6LTQ7fSNteS1zdmcgLnNlY3Rpb24tNiBsaW5le3N0cm9rZTpoc2woMjEwLCAxMDAlLCA4Ni4yNzQ1MDk4MDM5JSk7c3Ryb2tlLXdpZHRoOjM7fSNteS1zdmcgLmxpbmVXcmFwcGVyIGxpbmV7c3Ryb2tlOmJsYWNrO30jbXktc3ZnIC5kaXNhYmxlZCwjbXktc3ZnIC5kaXNhYmxlZCBjaXJjbGUsI215LXN2ZyAuZGlzYWJsZWQgdGV4dHtmaWxsOmxpZ2h0Z3JheTt9I215LXN2ZyAuZGlzYWJsZWQgdGV4dHtmaWxsOiNlZmVmZWY7fSNteS1zdmcgLnNlY3Rpb24tNyByZWN0LCNteS1zdmcgLnNlY3Rpb24tNyBwYXRoLCNteS1zdmcgLnNlY3Rpb24tNyBjaXJjbGUsI215LXN2ZyAuc2VjdGlvbi03IHBhdGh7ZmlsbDpoc2woOTAsIDEwMCUsIDc2LjI3NDUwOTgwMzklKTt9I215LXN2ZyAuc2VjdGlvbi03IHRleHR7ZmlsbDpibGFjazt9I215LXN2ZyAubm9kZS1pY29uLTd7Zm9udC1zaXplOjQwcHg7Y29sb3I6YmxhY2s7fSNteS1zdmcgLnNlY3Rpb24tZWRnZS03e3N0cm9rZTpoc2woOTAsIDEwMCUsIDc2LjI3NDUwOTgwMzklKTt9I215LXN2ZyAuZWRnZS1kZXB0aC03e3N0cm9rZS13aWR0aDotNzt9I215LXN2ZyAuc2VjdGlvbi03IGxpbmV7c3Ryb2tlOmhzbCgyNzAsIDEwMCUsIDg2LjI3NDUwOTgwMzklKTtzdHJva2Utd2lkdGg6Mzt9I215LXN2ZyAubGluZVdyYXBwZXIgbGluZXtzdHJva2U6YmxhY2s7fSNteS1zdmcgLmRpc2FibGVkLCNteS1zdmcgLmRpc2FibGVkIGNpcmNsZSwjbXktc3ZnIC5kaXNhYmxlZCB0ZXh0e2ZpbGw6bGlnaHRncmF5O30jbXktc3ZnIC5kaXNhYmxlZCB0ZXh0e2ZpbGw6I2VmZWZlZjt9I215LXN2ZyAuc2VjdGlvbi04IHJlY3QsI215LXN2ZyAuc2VjdGlvbi04IHBhdGgsI215LXN2ZyAuc2VjdGlvbi04IGNpcmNsZSwjbXktc3ZnIC5zZWN0aW9uLTggcGF0aHtmaWxsOmhzbCgxNTAsIDEwMCUsIDc2LjI3NDUwOTgwMzklKTt9I215LXN2ZyAuc2VjdGlvbi04IHRleHR7ZmlsbDpibGFjazt9I215LXN2ZyAubm9kZS1pY29uLTh7Zm9udC1zaXplOjQwcHg7Y29sb3I6YmxhY2s7fSNteS1zdmcgLnNlY3Rpb24tZWRnZS04e3N0cm9rZTpoc2woMTUwLCAxMDAlLCA3Ni4yNzQ1MDk4MDM5JSk7fSNteS1zdmcgLmVkZ2UtZGVwdGgtOHtzdHJva2Utd2lkdGg6LTEwO30jbXktc3ZnIC5zZWN0aW9uLTggbGluZXtzdHJva2U6aHNsKDMzMCwgMTAwJSwgODYuMjc0NTA5ODAzOSUpO3N0cm9rZS13aWR0aDozO30jbXktc3ZnIC5saW5lV3JhcHBlciBsaW5le3N0cm9rZTpibGFjazt9I215LXN2ZyAuZGlzYWJsZWQsI215LXN2ZyAuZGlzYWJsZWQgY2lyY2xlLCNteS1zdmcgLmRpc2FibGVkIHRleHR7ZmlsbDpsaWdodGdyYXk7fSNteS1zdmcgLmRpc2FibGVkIHRleHR7ZmlsbDojZWZlZmVmO30jbXktc3ZnIC5zZWN0aW9uLTkgcmVjdCwjbXktc3ZnIC5zZWN0aW9uLTkgcGF0aCwjbXktc3ZnIC5zZWN0aW9uLTkgY2lyY2xlLCNteS1zdmcgLnNlY3Rpb24tOSBwYXRoe2ZpbGw6aHNsKDE4MCwgMTAwJSwgNzYuMjc0NTA5ODAzOSUpO30jbXktc3ZnIC5zZWN0aW9uLTkgdGV4dHtmaWxsOmJsYWNrO30jbXktc3ZnIC5ub2RlLWljb24tOXtmb250LXNpemU6NDBweDtjb2xvcjpibGFjazt9I215LXN2ZyAuc2VjdGlvbi1lZGdlLTl7c3Ryb2tlOmhzbCgxODAsIDEwMCUsIDc2LjI3NDUwOTgwMzklKTt9I215LXN2ZyAuZWRnZS1kZXB0aC05e3N0cm9rZS13aWR0aDotMTM7fSNteS1zdmcgLnNlY3Rpb24tOSBsaW5le3N0cm9rZTpoc2woMCwgMTAwJSwgODYuMjc0NTA5ODAzOSUpO3N0cm9rZS13aWR0aDozO30jbXktc3ZnIC5saW5lV3JhcHBlciBsaW5le3N0cm9rZTpibGFjazt9I215LXN2ZyAuZGlzYWJsZWQsI215LXN2ZyAuZGlzYWJsZWQgY2lyY2xlLCNteS1zdmcgLmRpc2FibGVkIHRleHR7ZmlsbDpsaWdodGdyYXk7fSNteS1zdmcgLmRpc2FibGVkIHRleHR7ZmlsbDojZWZlZmVmO30jbXktc3ZnIC5zZWN0aW9uLTEwIHJlY3QsI215LXN2ZyAuc2VjdGlvbi0xMCBwYXRoLCNteS1zdmcgLnNlY3Rpb24tMTAgY2lyY2xlLCNteS1zdmcgLnNlY3Rpb24tMTAgcGF0aHtmaWxsOmhzbCgyMTAsIDEwMCUsIDc2LjI3NDUwOTgwMzklKTt9I215LXN2ZyAuc2VjdGlvbi0xMCB0ZXh0e2ZpbGw6YmxhY2s7fSNteS1zdmcgLm5vZGUtaWNvbi0xMHtmb250LXNpemU6NDBweDtjb2xvcjpibGFjazt9I215LXN2ZyAuc2VjdGlvbi1lZGdlLTEwe3N0cm9rZTpoc2woMjEwLCAxMDAlLCA3Ni4yNzQ1MDk4MDM5JSk7fSNteS1zdmcgLmVkZ2UtZGVwdGgtMTB7c3Ryb2tlLXdpZHRoOi0xNjt9I215LXN2ZyAuc2VjdGlvbi0xMCBsaW5le3N0cm9rZTpoc2woMzAsIDEwMCUsIDg2LjI3NDUwOTgwMzklKTtzdHJva2Utd2lkdGg6Mzt9I215LXN2ZyAubGluZVdyYXBwZXIgbGluZXtzdHJva2U6YmxhY2s7fSNteS1zdmcgLmRpc2FibGVkLCNteS1zdmcgLmRpc2FibGVkIGNpcmNsZSwjbXktc3ZnIC5kaXNhYmxlZCB0ZXh0e2ZpbGw6bGlnaHRncmF5O30jbXktc3ZnIC5kaXNhYmxlZCB0ZXh0e2ZpbGw6I2VmZWZlZjt9I215LXN2ZyAuc2VjdGlvbi1yb290IHJlY3QsI215LXN2ZyAuc2VjdGlvbi1yb290IHBhdGgsI215LXN2ZyAuc2VjdGlvbi1yb290IGNpcmNsZXtmaWxsOmhzbCgyNDAsIDEwMCUsIDQ2LjI3NDUwOTgwMzklKTt9I215LXN2ZyAuc2VjdGlvbi1yb290IHRleHR7ZmlsbDojZmZmZmZmO30jbXktc3ZnIC5pY29uLWNvbnRhaW5lcntoZWlnaHQ6MTAwJTtkaXNwbGF5OmZsZXg7anVzdGlmeS1jb250ZW50OmNlbnRlcjthbGlnbi1pdGVtczpjZW50ZXI7fSNteS1zdmcgLmVkZ2V7ZmlsbDpub25lO30jbXktc3ZnIC5ldmVudFdyYXBwZXJ7ZmlsdGVyOmJyaWdodG5lc3MoMTIwJSk7fSNteS1zdmcgOnJvb3R7LS1tZXJtYWlkLWZvbnQtZmFtaWx5OiJ0cmVidWNoZXQgbXMiLHZlcmRhbmEsYXJpYWwsc2Fucy1zZXJpZjt9PC9zdHlsZT48Zy8+PGcvPjxkZWZzPjxtYXJrZXIgaWQ9ImFycm93aGVhZCIgcmVmWD0iNSIgcmVmWT0iMiIgbWFya2VyV2lkdGg9IjYiIG1hcmtlckhlaWdodD0iNCIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNIDAsMCBWIDQgTDYsMiBaIi8+PC9tYXJrZXI+PC9kZWZzPjxnIGNsYXNzPSJ0YXNrV3JhcHBlciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAwLCA1MCkiPjxnIGNsYXNzPSJ0aW1lbGluZS1ub2RlIHNlY3Rpb24tLTEiPjxnPjxwYXRoIGlkPSJub2RlLXVuZGVmaW5lZCIgY2xhc3M9Im5vZGUtYmtnIG5vZGUtdW5kZWZpbmVkIiBkPSJNMCA2Mi4zMDc4MTI1IHYtNTcuMzA3ODEyNSBxMCwtNSA1LC01IGgxODAgcTUsMCA1LDUgdjYyLjMwNzgxMjUgSDAgWiIvPjxsaW5lIGNsYXNzPSJub2RlLWxpbmUtLTEiIHgxPSIwIiB5MT0iNjcuMzA3ODEyNSIgeDI9IjE5MCIgeTI9IjY3LjMwNzgxMjUiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTUsIDEwKSI+PHRleHQgZHk9IjFlbSIgYWxpZ25tZW50LWJhc2VsaW5lPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjx0c3BhbiB4PSIwIiBkeT0iMWVtIj4xOTAwPC90c3Bhbj48L3RleHQ+PC9nPjwvZz48L2c+PGcgY2xhc3M9ImxpbmVXcmFwcGVyIj48bGluZSB4MT0iMTk1IiB5MT0iMTE3LjMwNzgxMjUiIHgyPSIxOTUiIHkyPSI0MjIuMzIzNDMxMzk2NDg0MzUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlPSJibGFjayIgbWFya2VyLWVuZD0idXJsKCNhcnJvd2hlYWQpIiBzdHJva2UtZGFzaGFycmF5PSI1LDUiLz48L2c+PGcgY2xhc3M9ImV2ZW50V3JhcHBlciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAwLCAyNTApIj48ZyBjbGFzcz0idGltZWxpbmUtbm9kZSBzZWN0aW9uLS0xIj48Zz48cGF0aCBpZD0ibm9kZS11bmRlZmluZWQiIGNsYXNzPSJub2RlLWJrZyBub2RlLXVuZGVmaW5lZCIgZD0iTTAgMTEyLjcwNzgwNjM5NjQ4NDM3IHYtMTA3LjcwNzgwNjM5NjQ4NDM3IHEwLC01IDUsLTUgaDE4MCBxNSwwIDUsNSB2MTEyLjcwNzgwNjM5NjQ4NDM3IEgwIFoiLz48bGluZSBjbGFzcz0ibm9kZS1saW5lLS0xIiB4MT0iMCIgeTE9IjExNy43MDc4MDYzOTY0ODQzNyIgeDI9IjE5MCIgeTI9IjExNy43MDc4MDYzOTY0ODQzNyIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NSwgMTApIj48dGV4dCBkeT0iMWVtIiBhbGlnbm1lbnQtYmFzZWxpbmU9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRzcGFuIHg9IjAiIGR5PSIxZW0iPkJhY2hlbGllciAgIOKAlCAgIHByaWNlczwvdHNwYW4+PHRzcGFuIHg9IjAiIGR5PSIxLjFlbSI+YXMgICBhcml0aG1ldGljPC90c3Bhbj48dHNwYW4geD0iMCIgZHk9IjEuMWVtIj5Ccm93bmlhbiAgIG1vdGlvbiwgICBzbzwvdHNwYW4+PHRzcGFuIHg9IjAiIGR5PSIxLjFlbSI+cmV0dXJucyAgIGFyZSAgIGFkZGl0aXZlPC90c3Bhbj48dHNwYW4geD0iMCIgZHk9IjEuMWVtIj5pbiAgIGxldmVsczwvdHNwYW4+PC90ZXh0PjwvZz48L2c+PC9nPjxnIGNsYXNzPSJ0YXNrV3JhcHBlciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAwLCA1MCkiPjxnIGNsYXNzPSJ0aW1lbGluZS1ub2RlIHNlY3Rpb24tMCI+PGc+PHBhdGggaWQ9Im5vZGUtdW5kZWZpbmVkIiBjbGFzcz0ibm9kZS1ia2cgbm9kZS11bmRlZmluZWQiIGQ9Ik0wIDYyLjMwNzgxMjUgdi01Ny4zMDc4MTI1IHEwLC01IDUsLTUgaDE4MCBxNSwwIDUsNSB2NjIuMzA3ODEyNSBIMCBaIi8+PGxpbmUgY2xhc3M9Im5vZGUtbGluZS0wIiB4MT0iMCIgeTE9IjY3LjMwNzgxMjUiIHgyPSIxOTAiIHkyPSI2Ny4zMDc4MTI1Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk1LCAxMCkiPjx0ZXh0IGR5PSIxZW0iIGFsaWdubWVudC1iYXNlbGluZT0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dHNwYW4geD0iMCIgZHk9IjFlbSI+MTk1OTwvdHNwYW4+PC90ZXh0PjwvZz48L2c+PC9nPjxnIGNsYXNzPSJsaW5lV3JhcHBlciI+PGxpbmUgeDE9IjM5NSIgeTE9IjExNy4zMDc4MTI1IiB4Mj0iMzk1IiB5Mj0iNDIyLjMyMzQzMTM5NjQ4NDM1IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZT0iYmxhY2siIG1hcmtlci1lbmQ9InVybCgjYXJyb3doZWFkKSIgc3Ryb2tlLWRhc2hhcnJheT0iNSw1Ii8+PC9nPjxnIGNsYXNzPSJldmVudFdyYXBwZXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwMCwgMjUwKSI+PGcgY2xhc3M9InRpbWVsaW5lLW5vZGUgc2VjdGlvbi0wIj48Zz48cGF0aCBpZD0ibm9kZS11bmRlZmluZWQiIGNsYXNzPSJub2RlLWJrZyBub2RlLXVuZGVmaW5lZCIgZD0iTTAgMTEyLjcwNzgwNjM5NjQ4NDM3IHYtMTA3LjcwNzgwNjM5NjQ4NDM3IHEwLC01IDUsLTUgaDE4MCBxNSwwIDUsNSB2MTEyLjcwNzgwNjM5NjQ4NDM3IEgwIFoiLz48bGluZSBjbGFzcz0ibm9kZS1saW5lLTAiIHgxPSIwIiB5MT0iMTE3LjcwNzgwNjM5NjQ4NDM3IiB4Mj0iMTkwIiB5Mj0iMTE3LjcwNzgwNjM5NjQ4NDM3Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk1LCAxMCkiPjx0ZXh0IGR5PSIxZW0iIGFsaWdubWVudC1iYXNlbGluZT0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dHNwYW4geD0iMCIgZHk9IjFlbSI+T3Nib3JuZSAgIOKAlCAgIGxvZyAgIHByaWNlPC90c3Bhbj48dHNwYW4geD0iMCIgZHk9IjEuMWVtIj5pcyAgIHRoZSAgIHJpZ2h0ICAgdmFyaWFibGUsPC90c3Bhbj48dHNwYW4geD0iMCIgZHk9IjEuMWVtIj5mcm9tICAgcHJvcG9ydGlvbmFsPC90c3Bhbj48dHNwYW4geD0iMCIgZHk9IjEuMWVtIj5wZXJjZXB0aW9uICAgb2Y8L3RzcGFuPjx0c3BhbiB4PSIwIiBkeT0iMS4xZW0iPmNoYW5nZTwvdHNwYW4+PC90ZXh0PjwvZz48L2c+PC9nPjxnIGNsYXNzPSJ0YXNrV3JhcHBlciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTAwLCA1MCkiPjxnIGNsYXNzPSJ0aW1lbGluZS1ub2RlIHNlY3Rpb24tMSI+PGc+PHBhdGggaWQ9Im5vZGUtdW5kZWZpbmVkIiBjbGFzcz0ibm9kZS1ia2cgbm9kZS11bmRlZmluZWQiIGQ9Ik0wIDYyLjMwNzgxMjUgdi01Ny4zMDc4MTI1IHEwLC01IDUsLTUgaDE4MCBxNSwwIDUsNSB2NjIuMzA3ODEyNSBIMCBaIi8+PGxpbmUgY2xhc3M9Im5vZGUtbGluZS0xIiB4MT0iMCIgeTE9IjY3LjMwNzgxMjUiIHgyPSIxOTAiIHkyPSI2Ny4zMDc4MTI1Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk1LCAxMCkiPjx0ZXh0IGR5PSIxZW0iIGFsaWdubWVudC1iYXNlbGluZT0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dHNwYW4geD0iMCIgZHk9IjFlbSI+MTk2MzwvdHNwYW4+PC90ZXh0PjwvZz48L2c+PC9nPjxnIGNsYXNzPSJsaW5lV3JhcHBlciI+PGxpbmUgeDE9IjU5NSIgeTE9IjExNy4zMDc4MTI1IiB4Mj0iNTk1IiB5Mj0iNDIyLjMyMzQzMTM5NjQ4NDM1IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZT0iYmxhY2siIG1hcmtlci1lbmQ9InVybCgjYXJyb3doZWFkKSIgc3Ryb2tlLWRhc2hhcnJheT0iNSw1Ii8+PC9nPjxnIGNsYXNzPSJldmVudFdyYXBwZXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUwMCwgMjUwKSI+PGcgY2xhc3M9InRpbWVsaW5lLW5vZGUgc2VjdGlvbi0xIj48Zz48cGF0aCBpZD0ibm9kZS11bmRlZmluZWQiIGNsYXNzPSJub2RlLWJrZyBub2RlLXVuZGVmaW5lZCIgZD0iTTAgMTEyLjcwNzgwNjM5NjQ4NDM3IHYtMTA3LjcwNzgwNjM5NjQ4NDM3IHEwLC01IDUsLTUgaDE4MCBxNSwwIDUsNSB2MTEyLjcwNzgwNjM5NjQ4NDM3IEgwIFoiLz48bGluZSBjbGFzcz0ibm9kZS1saW5lLTEiIHgxPSIwIiB5MT0iMTE3LjcwNzgwNjM5NjQ4NDM3IiB4Mj0iMTkwIiB5Mj0iMTE3LjcwNzgwNjM5NjQ4NDM3Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk1LCAxMCkiPjx0ZXh0IGR5PSIxZW0iIGFsaWdubWVudC1iYXNlbGluZT0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dHNwYW4geD0iMCIgZHk9IjFlbSI+TWFuZGVsYnJvdCAgIOKAlDwvdHNwYW4+PHRzcGFuIHg9IjAiIGR5PSIxLjFlbSI+cmV0dXJucyAgIGFyZSAgIGZhciAgIGZyb208L3RzcGFuPjx0c3BhbiB4PSIwIiBkeT0iMS4xZW0iPkdhdXNzaWFuLCAgIHdpdGg8L3RzcGFuPjx0c3BhbiB4PSIwIiBkeT0iMS4xZW0iPnN0YWJsZSAgIGxhd3MgICBhbmQ8L3RzcGFuPjx0c3BhbiB4PSIwIiBkeT0iMS4xZW0iPmluZmluaXRlICAgdmFyaWFuY2U8L3RzcGFuPjwvdGV4dD48L2c+PC9nPjwvZz48ZyBjbGFzcz0idGFza1dyYXBwZXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcwMCwgNTApIj48ZyBjbGFzcz0idGltZWxpbmUtbm9kZSBzZWN0aW9uLTIiPjxnPjxwYXRoIGlkPSJub2RlLXVuZGVmaW5lZCIgY2xhc3M9Im5vZGUtYmtnIG5vZGUtdW5kZWZpbmVkIiBkPSJNMCA2Mi4zMDc4MTI1IHYtNTcuMzA3ODEyNSBxMCwtNSA1LC01IGgxODAgcTUsMCA1LDUgdjYyLjMwNzgxMjUgSDAgWiIvPjxsaW5lIGNsYXNzPSJub2RlLWxpbmUtMiIgeDE9IjAiIHkxPSI2Ny4zMDc4MTI1IiB4Mj0iMTkwIiB5Mj0iNjcuMzA3ODEyNSIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NSwgMTApIj48dGV4dCBkeT0iMWVtIiBhbGlnbm1lbnQtYmFzZWxpbmU9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRzcGFuIHg9IjAiIGR5PSIxZW0iPjE5NjU8L3RzcGFuPjwvdGV4dD48L2c+PC9nPjwvZz48ZyBjbGFzcz0ibGluZVdyYXBwZXIiPjxsaW5lIHgxPSI3OTUiIHkxPSIxMTcuMzA3ODEyNSIgeDI9Ijc5NSIgeTI9IjQyMi4zMjM0MzEzOTY0ODQzNSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2U9ImJsYWNrIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93aGVhZCkiIHN0cm9rZS1kYXNoYXJyYXk9IjUsNSIvPjwvZz48ZyBjbGFzcz0iZXZlbnRXcmFwcGVyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MDAsIDI1MCkiPjxnIGNsYXNzPSJ0aW1lbGluZS1ub2RlIHNlY3Rpb24tMiI+PGc+PHBhdGggaWQ9Im5vZGUtdW5kZWZpbmVkIiBjbGFzcz0ibm9kZS1ia2cgbm9kZS11bmRlZmluZWQiIGQ9Ik0wIDExMi43MDc4MDYzOTY0ODQzNyB2LTEwNy43MDc4MDYzOTY0ODQzNyBxMCwtNSA1LC01IGgxODAgcTUsMCA1LDUgdjExMi43MDc4MDYzOTY0ODQzNyBIMCBaIi8+PGxpbmUgY2xhc3M9Im5vZGUtbGluZS0yIiB4MT0iMCIgeTE9IjExNy43MDc4MDYzOTY0ODQzNyIgeDI9IjE5MCIgeTI9IjExNy43MDc4MDYzOTY0ODQzNyIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NSwgMTApIj48dGV4dCBkeT0iMWVtIiBhbGlnbm1lbnQtYmFzZWxpbmU9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRzcGFuIHg9IjAiIGR5PSIxZW0iPlNhbXVlbHNvbiAgIGFuZCAgIEZhbWE8L3RzcGFuPjx0c3BhbiB4PSIwIiBkeT0iMS4xZW0iPuKAlCAgIGdlb21ldHJpYzwvdHNwYW4+PHRzcGFuIHg9IjAiIGR5PSIxLjFlbSI+QnJvd25pYW4gICBtb3Rpb248L3RzcGFuPjx0c3BhbiB4PSIwIiBkeT0iMS4xZW0iPmFuZCAgIHRoZSAgIHJhbmRvbTwvdHNwYW4+PHRzcGFuIHg9IjAiIGR5PSIxLjFlbSI+d2FsayAgIGluICAgbG9nICAgcHJpY2U8L3RzcGFuPjwvdGV4dD48L2c+PC9nPjwvZz48ZyBjbGFzcz0idGFza1dyYXBwZXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDkwMCwgNTApIj48ZyBjbGFzcz0idGltZWxpbmUtbm9kZSBzZWN0aW9uLTMiPjxnPjxwYXRoIGlkPSJub2RlLXVuZGVmaW5lZCIgY2xhc3M9Im5vZGUtYmtnIG5vZGUtdW5kZWZpbmVkIiBkPSJNMCA2Mi4zMDc4MTI1IHYtNTcuMzA3ODEyNSBxMCwtNSA1LC01IGgxODAgcTUsMCA1LDUgdjYyLjMwNzgxMjUgSDAgWiIvPjxsaW5lIGNsYXNzPSJub2RlLWxpbmUtMyIgeDE9IjAiIHkxPSI2Ny4zMDc4MTI1IiB4Mj0iMTkwIiB5Mj0iNjcuMzA3ODEyNSIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NSwgMTApIj48dGV4dCBkeT0iMWVtIiBhbGlnbm1lbnQtYmFzZWxpbmU9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRzcGFuIHg9IjAiIGR5PSIxZW0iPjE5NzM8L3RzcGFuPjwvdGV4dD48L2c+PC9nPjwvZz48ZyBjbGFzcz0ibGluZVdyYXBwZXIiPjxsaW5lIHgxPSI5OTUiIHkxPSIxMTcuMzA3ODEyNSIgeDI9Ijk5NSIgeTI9IjQyMi4zMjM0MzEzOTY0ODQzNSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2U9ImJsYWNrIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93aGVhZCkiIHN0cm9rZS1kYXNoYXJyYXk9IjUsNSIvPjwvZz48ZyBjbGFzcz0iZXZlbnRXcmFwcGVyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5MDAsIDI1MCkiPjxnIGNsYXNzPSJ0aW1lbGluZS1ub2RlIHNlY3Rpb24tMyI+PGc+PHBhdGggaWQ9Im5vZGUtdW5kZWZpbmVkIiBjbGFzcz0ibm9kZS1ia2cgbm9kZS11bmRlZmluZWQiIGQ9Ik0wIDk1LjEwNzgwNzkyMjM2MzI4IHYtOTAuMTA3ODA3OTIyMzYzMjggcTAsLTUgNSwtNSBoMTgwIHE1LDAgNSw1IHY5NS4xMDc4MDc5MjIzNjMyOCBIMCBaIi8+PGxpbmUgY2xhc3M9Im5vZGUtbGluZS0zIiB4MT0iMCIgeTE9IjEwMC4xMDc4MDc5MjIzNjMyOCIgeDI9IjE5MCIgeTI9IjEwMC4xMDc4MDc5MjIzNjMyOCIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NSwgMTApIj48dGV4dCBkeT0iMWVtIiBhbGlnbm1lbnQtYmFzZWxpbmU9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRzcGFuIHg9IjAiIGR5PSIxZW0iPkJsYWNrLCAgIFNjaG9sZXMgICBhbmQ8L3RzcGFuPjx0c3BhbiB4PSIwIiBkeT0iMS4xZW0iPk1lcnRvbiAgIOKAlCAgIG9wdGlvbjwvdHNwYW4+PHRzcGFuIHg9IjAiIGR5PSIxLjFlbSI+cHJpY2luZyAgIGJ1aWx0ICAgb248L3RzcGFuPjx0c3BhbiB4PSIwIiBkeT0iMS4xZW0iPmxvZ25vcm1hbCAgIHByaWNlczwvdHNwYW4+PC90ZXh0PjwvZz48L2c+PC9nPjxnIGNsYXNzPSJ0YXNrV3JhcHBlciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTEwMCwgNTApIj48ZyBjbGFzcz0idGltZWxpbmUtbm9kZSBzZWN0aW9uLTQiPjxnPjxwYXRoIGlkPSJub2RlLXVuZGVmaW5lZCIgY2xhc3M9Im5vZGUtYmtnIG5vZGUtdW5kZWZpbmVkIiBkPSJNMCA2Mi4zMDc4MTI1IHYtNTcuMzA3ODEyNSBxMCwtNSA1LC01IGgxODAgcTUsMCA1LDUgdjYyLjMwNzgxMjUgSDAgWiIvPjxsaW5lIGNsYXNzPSJub2RlLWxpbmUtNCIgeDE9IjAiIHkxPSI2Ny4zMDc4MTI1IiB4Mj0iMTkwIiB5Mj0iNjcuMzA3ODEyNSIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NSwgMTApIj48dGV4dCBkeT0iMWVtIiBhbGlnbm1lbnQtYmFzZWxpbmU9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRzcGFuIHg9IjAiIGR5PSIxZW0iPjE5ODI8L3RzcGFuPjwvdGV4dD48L2c+PC9nPjwvZz48ZyBjbGFzcz0ibGluZVdyYXBwZXIiPjxsaW5lIHgxPSIxMTk1IiB5MT0iMTE3LjMwNzgxMjUiIHgyPSIxMTk1IiB5Mj0iNDIyLjMyMzQzMTM5NjQ4NDM1IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZT0iYmxhY2siIG1hcmtlci1lbmQ9InVybCgjYXJyb3doZWFkKSIgc3Ryb2tlLWRhc2hhcnJheT0iNSw1Ii8+PC9nPjxnIGNsYXNzPSJldmVudFdyYXBwZXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExMDAsIDI1MCkiPjxnIGNsYXNzPSJ0aW1lbGluZS1ub2RlIHNlY3Rpb24tNCI+PGc+PHBhdGggaWQ9Im5vZGUtdW5kZWZpbmVkIiBjbGFzcz0ibm9kZS1ia2cgbm9kZS11bmRlZmluZWQiIGQ9Ik0wIDExMi43MDc4MDYzOTY0ODQzNyB2LTEwNy43MDc4MDYzOTY0ODQzNyBxMCwtNSA1LC01IGgxODAgcTUsMCA1LDUgdjExMi43MDc4MDYzOTY0ODQzNyBIMCBaIi8+PGxpbmUgY2xhc3M9Im5vZGUtbGluZS00IiB4MT0iMCIgeTE9IjExNy43MDc4MDYzOTY0ODQzNyIgeDI9IjE5MCIgeTI9IjExNy43MDc4MDYzOTY0ODQzNyIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NSwgMTApIj48dGV4dCBkeT0iMWVtIiBhbGlnbm1lbnQtYmFzZWxpbmU9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRzcGFuIHg9IjAiIGR5PSIxZW0iPkVuZ2xlICAg4oCUICAgQVJDSCw8L3RzcGFuPjx0c3BhbiB4PSIwIiBkeT0iMS4xZW0iPm1ha2luZyAgIHRoZTwvdHNwYW4+PHRzcGFuIHg9IjAiIGR5PSIxLjFlbSI+Y29uZGl0aW9uYWwgICB2YXJpYW5jZTwvdHNwYW4+PHRzcGFuIHg9IjAiIGR5PSIxLjFlbSI+b2YgICBsb2cgICByZXR1cm5zICAgdGhlPC90c3Bhbj48dHNwYW4geD0iMCIgZHk9IjEuMWVtIj5tb2RlbGxlZCAgIG9iamVjdDwvdHNwYW4+PC90ZXh0PjwvZz48L2c+PC9nPjxnIGNsYXNzPSJ0YXNrV3JhcHBlciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTMwMCwgNTApIj48ZyBjbGFzcz0idGltZWxpbmUtbm9kZSBzZWN0aW9uLTUiPjxnPjxwYXRoIGlkPSJub2RlLXVuZGVmaW5lZCIgY2xhc3M9Im5vZGUtYmtnIG5vZGUtdW5kZWZpbmVkIiBkPSJNMCA2Mi4zMDc4MTI1IHYtNTcuMzA3ODEyNSBxMCwtNSA1LC01IGgxODAgcTUsMCA1LDUgdjYyLjMwNzgxMjUgSDAgWiIvPjxsaW5lIGNsYXNzPSJub2RlLWxpbmUtNSIgeDE9IjAiIHkxPSI2Ny4zMDc4MTI1IiB4Mj0iMTkwIiB5Mj0iNjcuMzA3ODEyNSIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NSwgMTApIj48dGV4dCBkeT0iMWVtIiBhbGlnbm1lbnQtYmFzZWxpbmU9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRzcGFuIHg9IjAiIGR5PSIxZW0iPjIwMDE8L3RzcGFuPjwvdGV4dD48L2c+PC9nPjwvZz48ZyBjbGFzcz0ibGluZVdyYXBwZXIiPjxsaW5lIHgxPSIxMzk1IiB5MT0iMTE3LjMwNzgxMjUiIHgyPSIxMzk1IiB5Mj0iNDIyLjMyMzQzMTM5NjQ4NDM1IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZT0iYmxhY2siIG1hcmtlci1lbmQ9InVybCgjYXJyb3doZWFkKSIgc3Ryb2tlLWRhc2hhcnJheT0iNSw1Ii8+PC9nPjxnIGNsYXNzPSJldmVudFdyYXBwZXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEzMDAsIDI1MCkiPjxnIGNsYXNzPSJ0aW1lbGluZS1ub2RlIHNlY3Rpb24tNSI+PGc+PHBhdGggaWQ9Im5vZGUtdW5kZWZpbmVkIiBjbGFzcz0ibm9kZS1ia2cgbm9kZS11bmRlZmluZWQiIGQ9Ik0wIDExMi43MDc4MDYzOTY0ODQzNyB2LTEwNy43MDc4MDYzOTY0ODQzNyBxMCwtNSA1LC01IGgxODAgcTUsMCA1LDUgdjExMi43MDc4MDYzOTY0ODQzNyBIMCBaIi8+PGxpbmUgY2xhc3M9Im5vZGUtbGluZS01IiB4MT0iMCIgeTE9IjExNy43MDc4MDYzOTY0ODQzNyIgeDI9IjE5MCIgeTI9IjExNy43MDc4MDYzOTY0ODQzNyIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NSwgMTApIj48dGV4dCBkeT0iMWVtIiBhbGlnbm1lbnQtYmFzZWxpbmU9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRzcGFuIHg9IjAiIGR5PSIxZW0iPkFuZGVyc2VuLDwvdHNwYW4+PHRzcGFuIHg9IjAiIGR5PSIxLjFlbSI+Qm9sbGVyc2xldiwgICBEaWVib2xkLDwvdHNwYW4+PHRzcGFuIHg9IjAiIGR5PSIxLjFlbSI+TGFieXMgICDigJQgICByZWFsaXplZDwvdHNwYW4+PHRzcGFuIHg9IjAiIGR5PSIxLjFlbSI+dmFyaWFuY2UgICBhczwvdHNwYW4+PHRzcGFuIHg9IjAiIGR5PSIxLjFlbSI+cXVhZHJhdGljICAgdmFyaWF0aW9uPC90c3Bhbj48L3RleHQ+PC9nPjwvZz48L2c+PHRleHQgeD0iNjQ1IiBmb250LXNpemU9IjRleCIgZm9udC13ZWlnaHQ9ImJvbGQiIHk9IjIwIj5Gcm9tIGFyaXRobWV0aWMgdG8gZ2VvbWV0cmljIEJyb3duaWFuIG1vdGlvbjwvdGV4dD48ZyBjbGFzcz0ibGluZVdyYXBwZXIiPjxsaW5lIHgxPSI1MCIgeTE9IjE2Ny4zMDc4MTI1IiB4Mj0iMTU0MCIgeTI9IjE2Ny4zMDc4MTI1IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZT0iYmxhY2siIG1hcmtlci1lbmQ9InVybCgjYXJyb3doZWFkKSIvPjwvZz48L3N2Zz4=" alt /></p>
-<p>Four lessons follow from this history.</p>
-<p><strong>Bachelier’s choice was reasonable.</strong> [Fact] A model of
-the price itself as a Brownian motion gives a tractable theory, and it
-fits well at short horizons on liquid instruments. The model assigns
-positive probability to negative prices, and Bachelier himself noted
-this violation of the positive-price assumption. The same defect
-reappears in §4.2 as the “<span class="math inline">\(-100\%\)</span>
-floor,” the reason simple returns cannot be Gaussian.</p>
-<p>Osborne’s argument was psychophysical and not mathematical.
-[Hypothesis] Writing in <em>Operations Research</em> in 1959, Osborne
-argued that investors perceive equal <em>ratios</em> of price as equally
-significant. This is the Weber–Fechner law from perception research, and
-it makes <span class="math inline">\(\ln P\)</span> the natural
-variable. The argument is not a proof, and the modern justification is
-different (variance stabilisation, §6.1). The field nonetheless moved
-because of it.</p>
-<p>Mandelbrot’s challenge was never fully resolved, and it still shapes
-practice. [Contested] His 1963 finding is that cotton price changes have
-far fatter tails than the Gaussian, possibly with infinite variance. The
-finding is empirically robust in the tails. The open question is whether
-the variance is infinite, as in a stable-Paretian law, or large and
-time-varying, as ARCH models would later describe it. Researchers still
-debate the question for high-frequency data. The answer matters, because
-infinite variance would break the <span class="math inline">\(\sigma^2/2\)</span> corrections that this chapter
+<p>The two conventions correspond to two price models. An additive model
+treats the price itself as the variable. A multiplicative model treats
+the log price as the variable. The defects and open questions of these
+models explain why each convention is still in use.</p>
+<p><strong>Additive price models are a reasonable first
+approximation.</strong> [Fact] A model of the price itself as a Brownian
+motion, the Bachelier model, gives a tractable theory, and it fits well
+at short horizons on liquid instruments. The model assigns positive
+probability to negative prices, which violates the positive-price
+assumption. The same defect reappears in §4.2 as the “<span class="math inline">\(-100\%\)</span> floor,” the reason simple returns
+cannot be Gaussian.</p>
+<p>One early argument for the log price was psychophysical and not
+mathematical. [Hypothesis] Investors perceive equal <em>ratios</em> of
+price as equally significant. This is the Weber–Fechner law from
+perception research, and it makes <span class="math inline">\(\ln
+P\)</span> the natural variable. The argument is not a proof, and the
+modern justification is different (variance stabilisation, §6.1). The
+field nonetheless moved to the log price because of it.</p>
+<p>The tails of log returns are still not fully settled, and the
+question shapes practice. [Contested] Cotton price changes have far
+fatter tails than the Gaussian, possibly with infinite variance (<a href="https://www.jstor.org/stable/2350970" target="_blank">Mandelbrot,
+1963</a>). The finding of fat tails is empirically robust. The open
+question is whether the variance is infinite, as in a stable-Paretian
+law, or large and time-varying, as ARCH models describe it. Researchers
+still debate the question for high-frequency data. The answer matters,
+because infinite variance would break the <span class="math inline">\(\sigma^2/2\)</span> corrections that this chapter
 relies on. The modern consensus leans toward finite variance with a
 time-varying scale. It also leans toward a tail index of about 3–5 for
 daily equity returns. With that tail index, enough moments exist for the
 corrections to be meaningful. Too few exist for trustworthy inference
 based on fourth moments.</p>
-<p>The log convention won in continuous-time finance, but not in the
-cross-section. Derivatives pricing, volatility modelling, and
+<p>The log convention became standard in continuous-time finance, but
+not in the cross-section. Derivatives pricing, volatility modelling, and
 time-series econometrics work almost entirely in logs. Asset-pricing
 tests, portfolio construction, and performance reporting work almost
 entirely in simple returns. §12 argues that this split is correct.</p>
@@ -1615,15 +1613,15 @@ desirable property holds only at one endpoint.</li>
 more basis points than the entire log-versus-simple question. Settle
 them first.</li>
 <li>The negative-price defect of additive price models drove the
-historical shift from Bachelier to Osborne to Samuelson. A desire for
-additivity did not.</li>
+historical shift to log-price models. A desire for additivity did
+not.</li>
 </ol>
 </blockquote>
 <hr />
 <h2 id="2-the-spine-additivity-or-linearity-never-both">2. Time
 additivity and portfolio linearity</h2>
 <p>This section states the idea from which the rest of the chapter
-follows. Sections 3 through 14 are consequences of it, instances of it,
+follows. Sections 3 through 13 are consequences of it, instances of it,
 or practical accommodations to it.</p>
 <h3 id="time-and-portfolio-aggregation">2.1 Time and portfolio
 aggregation</h3>
@@ -1687,8 +1685,9 @@ of the gross return <span class="math inline">\(x = 1+R\)</span>, with
 <span class="math inline">\(\tilde f(x) \equiv f(x-1)\)</span>. It
 becomes the multiplicative Cauchy equation <span class="math inline">\(\tilde f(x_1 x_2) = \tilde f(x_1) + \tilde
 f(x_2)\)</span> for all <span class="math inline">\(x_1, x_2 &gt;
-0\)</span>, whose only continuous solutions are <span class="math inline">\(\tilde f(x) = c \ln x\)</span> (<a href="https://archive.org/details/lecturesonfuncti0000jacz" target="_blank">Aczél, 1966</a>). So (T) alone forces <span class="math inline">\(f\)</span> to be a scalar multiple of the log
-return. Property (P) then requires</p>
+0\)</span>, whose only continuous solutions are <span class="math inline">\(\tilde f(x) = c \ln x\)</span>. So (T) alone
+forces <span class="math inline">\(f\)</span> to be a scalar multiple of
+the log return. Property (P) then requires</p>
 <p><span class="math display">\[c\,\ln\!\big(w x_1 + (1-w)x_2\big) \;=\;
 c\,\big(w \ln x_1 + (1-w)\ln x_2\big)\]</span></p>
 <p>The <strong>strict</strong> concavity of <span class="math inline">\(\ln\)</span> makes <span class="math inline">\(\ln\!\big(wx_1 + (1-w)x_2\big) &gt; w\ln x_1 +
@@ -1733,9 +1732,8 @@ cross-sectional return dispersion is 2%. The error is <span class="math inline">
 basis points per day, which is about 5% per year.</p>
 <p>The portfolio literature calls this quantity the
 <strong>diversification return</strong> or <strong>rebalancing
-return</strong> (<a href="https://doi.org/10.2469/faj.v48.n3.26" target="_blank">Booth &amp; Fama, 1992</a>; <a href="https://arxiv.org/abs/1109.1256" target="_blank">Willenbrock,
-2011</a>). In continuous time, a portfolio rebalanced back to fixed
-weights <span class="math inline">\(w\)</span> satisfies</p>
+return</strong> (<a href="https://doi.org/10.2469/faj.v48.n3.26" target="_blank">Booth &amp; Fama, 1992</a>). In continuous time, a
+portfolio rebalanced back to fixed weights <span class="math inline">\(w\)</span> satisfies</p>
 <p><span class="math display">\[g_p - \sum_i w_i g_i \;=\;
 \tfrac12\Big(\sum_i w_i \sigma_i^2 - \sigma_p^2\Big) \;\ge\;
 0\]</span></p>
@@ -1746,7 +1744,10 @@ constituents’ geometric mean returns, <span class="math inline">\(\sigma_i^2\)
 mis-aggregating log returns is therefore exactly the diversification
 return. Two equally weighted, uncorrelated assets with 30% volatility
 each generate <span class="math inline">\(\tfrac12(0.09 - 0.045) =
-2.25\%\)</span> per year of it.</p>
+2.25\%\)</span> per year of it. [Contested] The identity is not in
+question, but its interpretation as a “return” is open to dispute. The
+quantity is an artefact of rebalancing and not a gain obtained at no
+cost.</p>
 <p>Cost of using simple returns across time. Compare the compounded
 product of <span class="math inline">\(h\)</span> simple returns with
 their sum:</p>
@@ -2175,6 +2176,11 @@ of the observed right skew in long-horizon equity returns. [Fact] The
 Jacobian of the log transform therefore accounts for some of the
 well-known positive skew in long-horizon returns. That part is not a
 property of markets.</p>
+<p>Skewness in compound returns is large over long horizons. Most
+individual US stocks have lifetime buy-and-hold returns below Treasury
+bills, and a small minority accounts for the entire net gain (<a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2900447" target="_blank">Bessembinder, 2018</a>). The convention also affects
+comparisons across assets. Across a cross-section, the relationship
+between mean log returns and mean simple returns is not monotone (<a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1549328" target="_blank">Hudson &amp; Gregoriou, 2015</a>).</p>
 <h3 id="geometric-versus-arithmetic-mean-and-volatility-drag">3.4
 Geometric versus arithmetic mean, and volatility drag</h3>
 <p>This identity has the largest practical consequences in the chapter,
@@ -2540,10 +2546,11 @@ are the only coordinate in which “the distribution at horizon <span class="mat
 horizon 1.” The rule does not rest on log returns being more normal.</p>
 <h3 id="what-the-data-looks-like">4.3 Empirical return
 distributions</h3>
-<p>[Fact] The table lists the “stylized facts” of <a href="http://www-stat.wharton.upenn.edu/~steele/Resources/FTSResources/StylizedFacts/Cont2001.pdf" target="_blank">Cont (2001)</a>, the standard reference list.
-Researchers have replicated each across markets, asset classes, and
-decades. Any candidate model has to reproduce them. The right-hand
-column records whether the convention affects each one.</p>
+<p>[Fact] The table lists the standard “stylized facts” of return data
+(<a href="http://www-stat.wharton.upenn.edu/~steele/Resources/FTSResources/StylizedFacts/Cont2001.pdf" target="_blank">Cont, 2001</a>). Researchers have replicated each across
+markets, asset classes, and decades. Any candidate model has to
+reproduce them. The right-hand column records whether the convention
+affects each one.</p>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -2619,8 +2626,9 @@ Aggregational Gaussianity runs in opposite directions</h3>
 <p>This result most clearly demonstrates the longitudinal advantage of
 log returns.</p>
 <p>Suppose per-period log returns are iid with finite variance. The
-assumption is a real restriction (see the Mandelbrot caveat in §1.5),
-but the data support it at daily frequency for liquid assets. Then</p>
+assumption is a real restriction (see the finite-variance caveat in
+§1.5), but the data support it at daily frequency for liquid assets.
+Then</p>
 <p><span class="math display">\[\frac{r_{1:h} - hm}{s\sqrt{h}} \;=\;
 \frac{1}{s\sqrt h}\sum_{i=1}^{h} \big(r_i - m\big)
 \quad\xrightarrow[\;h\to\infty\;]{d}\quad \mathcal{N}(0,1)
@@ -2775,6 +2783,8 @@ transformations.</li>
 anywhere, the sum is exact in one coordinate and approximate in the
 other.</li>
 </ol>
+<p>Empirical conclusions about return distributions can nonetheless
+reverse with the convention used (<a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=302811" target="_blank">Dorfleitner, 2003</a>).</p>
 <p>This filter applies to the rest of the chapter. Every claimed
 advantage of one convention should reduce to one of these three
 channels. A claimed advantage that does not reduce to a channel is
@@ -3140,9 +3150,8 @@ would take an unbounded window of past returns. In forecasting, this
 loss is costly. Level-dependent quantities carry signal that the
 differenced series no longer holds. Examples are the log price relative
 to a moving average, the distance from a 52-week high, and the level of
-a valuation ratio. Fractional differencing is the principled compromise
-(<a href="https://doi.org/10.1111/j.1467-9892.1980.tb00297.x" target="_blank">Granger &amp; Joyeux, 1980</a>; <a href="https://doi.org/10.1093/biomet/68.1.165" target="_blank">Hosking,
-1981</a>). <a href="https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086" target="_blank">López de Prado (2018)</a> applied it to finance:</p>
+a valuation ratio. Fractional differencing is the principled compromise.
+Applied to the log price, it is:</p>
 <p><span class="math display">\[\Delta^{d}p_t \;=\; \sum_{k=0}^{\infty}
 \binom{d}{k}(-1)^{k}\,p_{t-k}, \qquad 0 &lt; d &lt; 1\]</span></p>
 <p>Here <span class="math inline">\(\binom{d}{k} =
@@ -3160,8 +3169,8 @@ log price, and <span class="math inline">\(d = 1\)</span> is rarely
 optimal. This practice has a solid theoretical basis and modest
 published evidence.</p>
 <h3 id="volatility-models">6.2 Volatility models</h3>
-<p><strong>GARCH.</strong> The standard specification (<a href="https://www.jstor.org/stable/1912773" target="_blank">Engle,
-1982</a>; <a href="https://doi.org/10.1016/0304-4076(86)90063-1" target="_blank">Bollerslev, 1986</a>) uses log returns:</p>
+<p><strong>GARCH.</strong> The standard specification uses log
+returns:</p>
 <p><span class="math display">\[r_t = m + \varepsilon_t, \qquad
 \varepsilon_t = \sigma_t z_t, \quad z_t \sim \text{iid}(0,1), \qquad
 \sigma_t^2 = \omega + \alpha\varepsilon_{t-1}^2 +
@@ -3199,25 +3208,21 @@ equity data, <span class="math inline">\(\lambda\)</span> is typically
 0.94–0.99. The shock half-life <span class="math inline">\(\ln 2 /
 \ln(1/\lambda)\)</span> is then about 11 trading days at the low end and
 69 at the high end, or two weeks to three months.</p>
-<p><strong>EGARCH and the second logarithm.</strong> <a href="https://www.jstor.org/stable/2938260" target="_blank">Nelson
-(1991)</a> models <span class="math inline">\(\ln\sigma_t^2\)</span>
-instead of <span class="math inline">\(\sigma_t^2\)</span>. The
-motivation is the same as for prices. The variance is positive and
-evolves multiplicatively. The log therefore makes the parameter space
-unconstrained and the innovations closer to symmetric. Most logs in
-financial models have this explanation. To interpret a log in a model,
-identify which positive, multiplicatively evolving quantity it
-transforms.</p>
+<p><strong>EGARCH and the second logarithm.</strong> EGARCH models <span class="math inline">\(\ln\sigma_t^2\)</span> instead of <span class="math inline">\(\sigma_t^2\)</span>. The motivation is the same as
+for prices. The variance is positive and evolves multiplicatively. The
+log therefore makes the parameter space unconstrained and the
+innovations closer to symmetric. Most logs in financial models have this
+explanation. To interpret a log in a model, identify which positive,
+multiplicatively evolving quantity it transforms.</p>
 <p>Realized variance, where log returns are not optional. Sum the
 squared intraday log returns over a day with <span class="math inline">\(M\)</span> intervals:</p>
 <p><span class="math display">\[\mathrm{RV}_t \;=\; \sum_{j=1}^{M}
 r_{t,j}^2 \quad\xrightarrow[\;M\to\infty\;]{}\quad [\,p\,]_t \;=\;
 \int_{t-1}^{t}\sigma_u^2\,du\]</span></p>
 <p>[Fact] This limit is the <strong>quadratic variation of the log-price
-semimartingale</strong>. The convergence result (Andersen, Bollerslev,
-Diebold &amp; Labys, 2001, 2003; <a href="https://ideas.repec.org/p/oxf/wpaper/71.html" target="_blank">Barndorff-Nielsen &amp; Shephard, 2002</a>) applies to
-the log price. The quadratic variation of the <em>price</em>, from
-summed squared dollar changes, has a different limit, <span class="math inline">\([\,P\,]_t = \int_{t-1}^{t}\sigma_u^2
+semimartingale</strong>. The convergence result applies to the log
+price. The quadratic variation of the <em>price</em>, from summed
+squared dollar changes, has a different limit, <span class="math inline">\([\,P\,]_t = \int_{t-1}^{t}\sigma_u^2
 P_u^2\,du\)</span>. That quantity is in squared dollars and scales with
 the price level. It is not a volatility. Analysts cannot compare it
 across assets or across time.</p>
@@ -3237,10 +3242,9 @@ variation. The nearest candidate, <span class="math inline">\([\,P\,]_t\)</span>
 whole asymptotic theory applies to <span class="math inline">\(p\)</span>. It includes the consistency result,
 the mixed-normal limit law, and the jump-robust and noise-robust
 refinements. Working in logs keeps an analysis inside that theory.</p>
-<p>A third logarithm appears here. Andersen, Bollerslev, Diebold, and
-Labys (ABDL) found that <span class="math inline">\(\ln
-\mathrm{RV}_t\)</span> is approximately Gaussian. It is much better
-behaved for modelling than <span class="math inline">\(\mathrm{RV}_t\)</span>, which is heavily
+<p>A third logarithm appears here. The log of realized variance, <span class="math inline">\(\ln \mathrm{RV}_t\)</span>, is approximately
+Gaussian (<a href="https://www.nber.org/papers/w6961" target="_blank">Andersen, Bollerslev, Diebold &amp; Labys, 2001</a>). It
+is much better behaved for modelling than <span class="math inline">\(\mathrm{RV}_t\)</span>, which is heavily
 right-skewed. Analysts therefore usually fit volatility forecasting
 models, HAR and its descendants, to log realized variance.</p>
 <h3 id="continuous-time-itô-and-where-the-sigma22-comes-from">6.3
@@ -3292,10 +3296,10 @@ from it inherits an upward bias.</li>
 <h3 id="cointegration-a-ratio-hypothesis-versus-a-spread-hypothesis">6.4
 Cointegration: a ratio hypothesis versus a spread hypothesis</h3>
 <p>Two integrated series are <strong>cointegrated</strong> if some
-linear combination of them is stationary (<a href="https://www.jstor.org/stable/1913236" target="_blank">Engle &amp;
-Granger, 1987</a>). For a pair of assets, the choice of coordinate
-changes the economic hypothesis under test. Practitioners do not widely
-appreciate this point. The table sets out the two hypotheses.</p>
+linear combination of them is stationary. For a pair of assets, the
+choice of coordinate changes the economic hypothesis under test.
+Practitioners do not widely appreciate this point. The table sets out
+the two hypotheses.</p>
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -3359,9 +3363,10 @@ present-value identity</h3>
 <p><span class="math display">\[1 + R_{t+1} \;=\; \frac{P_{t+1} +
 D_{t+1}}{P_t}\]</span></p>
 <p>is exact but of little use for analysis. It is non-linear, so it does
-not iterate forward into a statement about long-run expectations. <a href="https://pages.stern.nyu.edu/~dbackus/GE_asset_pricing/CampbellShiller%20RFS%2088.PDF" target="_blank">Campbell &amp; Shiller (1988)</a> solved this by
-log-linearising around the mean log dividend–price ratio. With lowercase
-letters for logs, a first-order expansion gives</p>
+not iterate forward into a statement about long-run expectations. The
+Campbell–Shiller approach solves this by log-linearising around the mean
+log dividend–price ratio. With lowercase letters for logs, a first-order
+expansion gives</p>
 <p><span class="math display">\[r_{t+1} \;\approx\; \kappa +
 \rho\,p_{t+1} + (1-\rho)\,d_{t+1} - p_t, \qquad \rho \;=\; \frac{1}{1 +
 \exp\big(\overline{d - p}\big)}\]</span></p>
@@ -3382,9 +3387,8 @@ accounting identity, log-linearised, plus a transversality condition
 that rules out a bubble term <span class="math inline">\(\lim_{j\to\infty}\rho^{\,j}(d_{t+j}-p_{t+j})\)</span>.
 It is not a model. Nothing in it is estimated. The question of whether
 the dividend yield is a valid predictor therefore differs in kind from
-other predictor questions. <a href="https://www.jstor.org/stable/2233809" target="_blank">Campbell
-(1991)</a> extends the same method to decompose realised return variance
-into cash-flow news and discount-rate news.</p>
+other predictor questions. The same method also serves to decompose
+realised return variance into cash-flow news and discount-rate news.</p>
 <p>None of this exists in simple returns. The log-linearisation makes
 the present-value relation iterable, and it has no simple-return
 counterpart. This is the second non-negotiable case.</p>
@@ -3401,8 +3405,7 @@ are the Hansen–Hodrick and Newey–West corrections for the MA(<span class="ma
 observations create. If a compounded simple return replaces the sum, the
 autocovariance structure of the error is no longer the tractable moving
 average that the corrections assume.</p>
-<p>The variance ratio (<a href="https://doi.org/10.1093/rfs/1.1.41" target="_blank">Lo &amp; MacKinlay, 1988</a>) rests on the same
-additivity:</p>
+<p>The variance ratio rests on the same additivity:</p>
 <p><span class="math display">\[\mathrm{VR}(q) \;=\;
 \frac{\operatorname{Var}\big(r_{t+1:t+q}\big)}{q\,\operatorname{Var}(r_{t+1})}
 \;=\; 1 + 2\sum_{k=1}^{q-1}\Big(1 - \frac{k}{q}\Big)\rho_k\]</span></p>
@@ -3597,24 +3600,23 @@ wealth at some point is 50%. [Practice] Practitioners run fractional
 Kelly, typically a quarter to a half. Growth is quadratic near the peak,
 so half-Kelly keeps 75% of <span class="math inline">\(g^\ast\)</span>
 while cutting the variance substantially.</p>
-<p><strong>The contested part.</strong> [Contested] <a href="https://www.princeton.edu/~wbialek/rome/refs/kelly_56.pdf" target="_blank">Kelly (1956)</a> and <a href="https://www.jstor.org/stable/1826282" target="_blank">Latané
-(1959)</a> proposed maximising expected log wealth as a general
-criterion. They argued that a log-optimal strategy almost surely
-outgrows any other strategy in the long run. Samuelson attacked the
-proposal repeatedly. The most memorable attack was a 1979 note written
-in words of one syllable, except the last. He argued that “almost surely
-ends up richer” does not imply “preferred,” because the limiting
-probability of dominance does not determine expected utility. <a href="https://doi.org/10.1016/0304-405X(74)90009-9" target="_blank">Merton &amp; Samuelson (1974)</a> formalised the
-objection. <a href="https://doi.org/10.1111/j.1540-6261.1976.tb03213.x" target="_blank">Markowitz (1976)</a> defended the criterion’s practical
-relevance, and Thorp has made the applied case for decades.</p>
-<p>This chapter takes the view that Samuelson is right on the
-mathematics and Kelly’s proponents are right about practice. Maximising
-<span class="math inline">\(\mathbb{E}[\ln W]\)</span> is optimal if and
-only if utility is logarithmic. No theorem makes log utility mandatory.
-As an <em>engineering</em> heuristic, however, fractional Kelly is hard
-to beat for sizing a repeated bet over a long horizon when ruin is
-unacceptable. Its failure modes are well understood. Recommendation: use
-Kelly as a ceiling on leverage, not as a target.</p>
+<p><strong>The contested part.</strong> [Contested] One proposed general
+criterion for investment is to maximise expected log wealth. The
+argument is that a log-optimal strategy almost surely outgrows any other
+strategy in the long run. The objection is that “almost surely ends up
+richer” does not imply “preferred,” because the limiting probability of
+dominance does not determine expected utility. Defenders of the
+criterion argue that it remains relevant in practice, and they have
+argued its applied case over decades.</p>
+<p>This chapter takes the view that the objection is right on the
+mathematics and the criterion’s proponents are right about practice.
+Maximising <span class="math inline">\(\mathbb{E}[\ln W]\)</span> is
+optimal if and only if utility is logarithmic. No theorem makes log
+utility mandatory. As an <em>engineering</em> heuristic, however,
+fractional Kelly is hard to beat for sizing a repeated bet over a long
+horizon when ruin is unacceptable. Its failure modes are well
+understood. Recommendation: use Kelly as a ceiling on leverage, not as a
+target.</p>
 <h3 id="applications-that-require-simple-returns">7.2 Applications that
 require simple returns</h3>
 <p>The second table lists the applications that require simple
@@ -3697,15 +3699,15 @@ Anything that compounds through time uses log returns. So does anything
 that a model treats as a stochastic process.</p>
 <h3 id="the-two-space-discipline">7.3 The two-space discipline</h3>
 <p>Well-built quantitative systems do not pick one convention. They
-state explicitly which space each stage works in. <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1586656" target="_blank">Meucci (2010)</a> frames this as a three-step pipeline.
-First, find the invariants. Second, project them to the horizon. Third,
-map back to simple returns for pricing and aggregation. The pipeline
-separates estimation, projection and portfolio valuation. The diagram
-shows its stages.</p>
+state explicitly which space each stage works in. The work divides into
+a three-step pipeline. First, find the invariants. Second, project them
+to the horizon. Third, map back to simple returns for pricing and
+aggregation. The pipeline separates estimation, projection and portfolio
+valuation. The diagram shows its stages.</p>
 <p><img src="data:image/svg+xml;base64,PHN2ZyBpZD0ibXktc3ZnIiB3aWR0aD0iMTAwJSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgc3R5bGU9Im1heC13aWR0aDogMTE1OC4yNnB4OyBiYWNrZ3JvdW5kLWNvbG9yOiB3aGl0ZTsiIHZpZXdCb3g9Ii04IC04IDExNTguMjU3ODEyNSA4Ni41IiByb2xlPSJncmFwaGljcy1kb2N1bWVudCBkb2N1bWVudCIgYXJpYS1yb2xlZGVzY3JpcHRpb249ImZsb3djaGFydC12MiI+PHN0eWxlPiNteS1zdmd7Zm9udC1mYW1pbHk6InRyZWJ1Y2hldCBtcyIsdmVyZGFuYSxhcmlhbCxzYW5zLXNlcmlmO2ZvbnQtc2l6ZToxNnB4O2ZpbGw6IzMzMzt9I215LXN2ZyAuZXJyb3ItaWNvbntmaWxsOiM1NTIyMjI7fSNteS1zdmcgLmVycm9yLXRleHR7ZmlsbDojNTUyMjIyO3N0cm9rZTojNTUyMjIyO30jbXktc3ZnIC5lZGdlLXRoaWNrbmVzcy1ub3JtYWx7c3Ryb2tlLXdpZHRoOjJweDt9I215LXN2ZyAuZWRnZS10aGlja25lc3MtdGhpY2t7c3Ryb2tlLXdpZHRoOjMuNXB4O30jbXktc3ZnIC5lZGdlLXBhdHRlcm4tc29saWR7c3Ryb2tlLWRhc2hhcnJheTowO30jbXktc3ZnIC5lZGdlLXBhdHRlcm4tZGFzaGVke3N0cm9rZS1kYXNoYXJyYXk6Mzt9I215LXN2ZyAuZWRnZS1wYXR0ZXJuLWRvdHRlZHtzdHJva2UtZGFzaGFycmF5OjI7fSNteS1zdmcgLm1hcmtlcntmaWxsOiMzMzMzMzM7c3Ryb2tlOiMzMzMzMzM7fSNteS1zdmcgLm1hcmtlci5jcm9zc3tzdHJva2U6IzMzMzMzMzt9I215LXN2ZyBzdmd7Zm9udC1mYW1pbHk6InRyZWJ1Y2hldCBtcyIsdmVyZGFuYSxhcmlhbCxzYW5zLXNlcmlmO2ZvbnQtc2l6ZToxNnB4O30jbXktc3ZnIC5sYWJlbHtmb250LWZhbWlseToidHJlYnVjaGV0IG1zIix2ZXJkYW5hLGFyaWFsLHNhbnMtc2VyaWY7Y29sb3I6IzMzMzt9I215LXN2ZyAuY2x1c3Rlci1sYWJlbCB0ZXh0e2ZpbGw6IzMzMzt9I215LXN2ZyAuY2x1c3Rlci1sYWJlbCBzcGFuLCNteS1zdmcgcHtjb2xvcjojMzMzO30jbXktc3ZnIC5sYWJlbCB0ZXh0LCNteS1zdmcgc3BhbiwjbXktc3ZnIHB7ZmlsbDojMzMzO2NvbG9yOiMzMzM7fSNteS1zdmcgLm5vZGUgcmVjdCwjbXktc3ZnIC5ub2RlIGNpcmNsZSwjbXktc3ZnIC5ub2RlIGVsbGlwc2UsI215LXN2ZyAubm9kZSBwb2x5Z29uLCNteS1zdmcgLm5vZGUgcGF0aHtmaWxsOiNFQ0VDRkY7c3Ryb2tlOiM5MzcwREI7c3Ryb2tlLXdpZHRoOjFweDt9I215LXN2ZyAuZmxvd2NoYXJ0LWxhYmVsIHRleHR7dGV4dC1hbmNob3I6bWlkZGxlO30jbXktc3ZnIC5ub2RlIC5rYXRleCBwYXRoe2ZpbGw6IzAwMDtzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MXB4O30jbXktc3ZnIC5ub2RlIC5sYWJlbHt0ZXh0LWFsaWduOmNlbnRlcjt9I215LXN2ZyAubm9kZS5jbGlja2FibGV7Y3Vyc29yOnBvaW50ZXI7fSNteS1zdmcgLmFycm93aGVhZFBhdGh7ZmlsbDojMzMzMzMzO30jbXktc3ZnIC5lZGdlUGF0aCAucGF0aHtzdHJva2U6IzMzMzMzMztzdHJva2Utd2lkdGg6Mi4wcHg7fSNteS1zdmcgLmZsb3djaGFydC1saW5re3N0cm9rZTojMzMzMzMzO2ZpbGw6bm9uZTt9I215LXN2ZyAuZWRnZUxhYmVse2JhY2tncm91bmQtY29sb3I6I2U4ZThlODt0ZXh0LWFsaWduOmNlbnRlcjt9I215LXN2ZyAuZWRnZUxhYmVsIHJlY3R7b3BhY2l0eTowLjU7YmFja2dyb3VuZC1jb2xvcjojZThlOGU4O2ZpbGw6I2U4ZThlODt9I215LXN2ZyAubGFiZWxCa2d7YmFja2dyb3VuZC1jb2xvcjpyZ2JhKDIzMiwgMjMyLCAyMzIsIDAuNSk7fSNteS1zdmcgLmNsdXN0ZXIgcmVjdHtmaWxsOiNmZmZmZGU7c3Ryb2tlOiNhYWFhMzM7c3Ryb2tlLXdpZHRoOjFweDt9I215LXN2ZyAuY2x1c3RlciB0ZXh0e2ZpbGw6IzMzMzt9I215LXN2ZyAuY2x1c3RlciBzcGFuLCNteS1zdmcgcHtjb2xvcjojMzMzO30jbXktc3ZnIGRpdi5tZXJtYWlkVG9vbHRpcHtwb3NpdGlvbjphYnNvbHV0ZTt0ZXh0LWFsaWduOmNlbnRlcjttYXgtd2lkdGg6MjAwcHg7cGFkZGluZzoycHg7Zm9udC1mYW1pbHk6InRyZWJ1Y2hldCBtcyIsdmVyZGFuYSxhcmlhbCxzYW5zLXNlcmlmO2ZvbnQtc2l6ZToxMnB4O2JhY2tncm91bmQ6aHNsKDgwLCAxMDAlLCA5Ni4yNzQ1MDk4MDM5JSk7Ym9yZGVyOjFweCBzb2xpZCAjYWFhYTMzO2JvcmRlci1yYWRpdXM6MnB4O3BvaW50ZXItZXZlbnRzOm5vbmU7ei1pbmRleDoxMDA7fSNteS1zdmcgLmZsb3djaGFydFRpdGxlVGV4dHt0ZXh0LWFuY2hvcjptaWRkbGU7Zm9udC1zaXplOjE4cHg7ZmlsbDojMzMzO30jbXktc3ZnIDpyb290ey0tbWVybWFpZC1mb250LWZhbWlseToidHJlYnVjaGV0IG1zIix2ZXJkYW5hLGFyaWFsLHNhbnMtc2VyaWY7fTwvc3R5bGU+PGc+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC1wb2ludEVuZCIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iNiIgcmVmWT0iNSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iMTIiIG1hcmtlckhlaWdodD0iMTIiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTSAwIDAgTCAxMCA1IEwgMCAxMCB6IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAxOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtcG9pbnRTdGFydCIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iNC41IiByZWZZPSI1IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSIxMiIgbWFya2VySGVpZ2h0PSIxMiIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNIDAgNSBMIDEwIDEwIEwgMTAgMCB6IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAxOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtY2lyY2xlRW5kIiBjbGFzcz0ibWFya2VyIGZsb3djaGFydCIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSIxMSIgcmVmWT0iNSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iMTEiIG1hcmtlckhlaWdodD0iMTEiIG9yaWVudD0iYXV0byI+PGNpcmNsZSBjeD0iNSIgY3k9IjUiIHI9IjUiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHN0eWxlPSJzdHJva2Utd2lkdGg6IDE7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC1jaXJjbGVTdGFydCIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iLTEiIHJlZlk9IjUiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjExIiBtYXJrZXJIZWlnaHQ9IjExIiBvcmllbnQ9ImF1dG8iPjxjaXJjbGUgY3g9IjUiIGN5PSI1IiByPSI1IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAxOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtY3Jvc3NFbmQiIGNsYXNzPSJtYXJrZXIgY3Jvc3MgZmxvd2NoYXJ0IiB2aWV3Qm94PSIwIDAgMTEgMTEiIHJlZlg9IjEyIiByZWZZPSI1LjIiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjExIiBtYXJrZXJIZWlnaHQ9IjExIiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0gMSwxIGwgOSw5IE0gMTAsMSBsIC05LDkiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHN0eWxlPSJzdHJva2Utd2lkdGg6IDI7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC1jcm9zc1N0YXJ0IiBjbGFzcz0ibWFya2VyIGNyb3NzIGZsb3djaGFydCIgdmlld0JveD0iMCAwIDExIDExIiByZWZYPSItMSIgcmVmWT0iNS4yIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSIxMSIgbWFya2VySGVpZ2h0PSIxMSIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNIDEsMSBsIDksOSBNIDEwLDEgbCAtOSw5IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAyOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxnIGNsYXNzPSJyb290Ij48ZyBjbGFzcz0iY2x1c3RlcnMiLz48ZyBjbGFzcz0iZWRnZVBhdGhzIj48cGF0aCBkPSJNOTIuMjY2LDM1LjI1TDk2LjQzMiwzNS4yNUMxMDAuNTk5LDM1LjI1LDEwOC45MzIsMzUuMjUsMTE2LjM4MiwzNS4yNUMxMjMuODMyLDM1LjI1LDEzMC4zOTksMzUuMjUsMTMzLjY4MiwzNS4yNUwxMzYuOTY2LDM1LjI1IiBpZD0iTC1BLUItMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtQSBMRS1CIiBzdHlsZT0iZmlsbDpub25lOyIgbWFya2VyLWVuZD0idXJsKCNteS1zdmdfZmxvd2NoYXJ0LXBvaW50RW5kKSIvPjxwYXRoIGQ9Ik0zNDguMTQxLDM1LjI1TDM1Mi4zMDcsMzUuMjVDMzU2LjQ3NCwzNS4yNSwzNjQuODA3LDM1LjI1LDM3Mi4yNTcsMzUuMjVDMzc5LjcwNywzNS4yNSwzODYuMjc0LDM1LjI1LDM4OS41NTcsMzUuMjVMMzkyLjg0MSwzNS4yNSIgaWQ9IkwtQi1DLTAiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGZsb3djaGFydC1saW5rIExTLUIgTEUtQyIgc3R5bGU9ImZpbGw6bm9uZTsiIG1hcmtlci1lbmQ9InVybCgjbXktc3ZnX2Zsb3djaGFydC1wb2ludEVuZCkiLz48cGF0aCBkPSJNNTcyLjk2OSwzNS4yNUw1NzcuMTM1LDM1LjI1QzU4MS4zMDIsMzUuMjUsNTg5LjYzNSwzNS4yNSw1OTcuMDg1LDM1LjI1QzYwNC41MzUsMzUuMjUsNjExLjEwMiwzNS4yNSw2MTQuMzg1LDM1LjI1TDYxNy42NjksMzUuMjUiIGlkPSJMLUMtRC0wIiBjbGFzcz0iZWRnZS10aGlja25lc3Mtbm9ybWFsIGVkZ2UtcGF0dGVybi1zb2xpZCBmbG93Y2hhcnQtbGluayBMUy1DIExFLUQiIHN0eWxlPSJmaWxsOm5vbmU7IiBtYXJrZXItZW5kPSJ1cmwoI215LXN2Z19mbG93Y2hhcnQtcG9pbnRFbmQpIi8+PHBhdGggZD0iTTc3Ny45NTMsMzUuMjVMNzgyLjEyLDM1LjI1Qzc4Ni4yODYsMzUuMjUsNzk0LjYyLDM1LjI1LDgwMi4wNywzNS4yNUM4MDkuNTIsMzUuMjUsODE2LjA4NiwzNS4yNSw4MTkuMzcsMzUuMjVMODIyLjY1MywzNS4yNSIgaWQ9IkwtRC1FLTAiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGZsb3djaGFydC1saW5rIExTLUQgTEUtRSIgc3R5bGU9ImZpbGw6bm9uZTsiIG1hcmtlci1lbmQ9InVybCgjbXktc3ZnX2Zsb3djaGFydC1wb2ludEVuZCkiLz48cGF0aCBkPSJNOTU1LjEwOSwzNS4yNUw5NTkuMjc2LDM1LjI1Qzk2My40NDMsMzUuMjUsOTcxLjc3NiwzNS4yNSw5NzkuMjI2LDM1LjI1Qzk4Ni42NzYsMzUuMjUsOTkzLjI0MywzNS4yNSw5OTYuNTI2LDM1LjI1TDk5OS44MDksMzUuMjUiIGlkPSJMLUUtRi0wIiBjbGFzcz0iZWRnZS10aGlja25lc3Mtbm9ybWFsIGVkZ2UtcGF0dGVybi1zb2xpZCBmbG93Y2hhcnQtbGluayBMUy1FIExFLUYiIHN0eWxlPSJmaWxsOm5vbmU7IiBtYXJrZXItZW5kPSJ1cmwoI215LXN2Z19mbG93Y2hhcnQtcG9pbnRFbmQpIi8+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWxzIj48ZyBjbGFzcz0iZWRnZUxhYmVsIj48ZyBjbGFzcz0ibGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIDApIj48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMCIgaGVpZ2h0PSIwIj48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogaW5saW5lLWJsb2NrOyB3aGl0ZS1zcGFjZTogbm93cmFwOyI+PHNwYW4gY2xhc3M9ImVkZ2VMYWJlbCI+PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWwiPjxnIGNsYXNzPSJsYWJlbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCwgMCkiPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIwIiBoZWlnaHQ9IjAiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7Ij48c3BhbiBjbGFzcz0iZWRnZUxhYmVsIj48L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9ImVkZ2VMYWJlbCI+PGcgY2xhc3M9ImxhYmVsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLCAwKSI+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjAiIGhlaWdodD0iMCI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJlZGdlTGFiZWwiPjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0iZWRnZUxhYmVsIj48ZyBjbGFzcz0ibGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIDApIj48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMCIgaGVpZ2h0PSIwIj48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogaW5saW5lLWJsb2NrOyB3aGl0ZS1zcGFjZTogbm93cmFwOyI+PHNwYW4gY2xhc3M9ImVkZ2VMYWJlbCI+PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWwiPjxnIGNsYXNzPSJsYWJlbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCwgMCkiPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIwIiBoZWlnaHQ9IjAiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7Ij48c3BhbiBjbGFzcz0iZWRnZUxhYmVsIj48L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PC9nPjxnIGNsYXNzPSJub2RlcyI+PGcgY2xhc3M9Im5vZGUgZGVmYXVsdCBkZWZhdWx0IGZsb3djaGFydC1sYWJlbCIgaWQ9ImZsb3djaGFydC1BLTAiIGRhdGEtbm9kZT0idHJ1ZSIgZGF0YS1pZD0iQSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDYuMTMyODEyNSwgMzUuMjUpIj48cmVjdCBjbGFzcz0iYmFzaWMgbGFiZWwtY29udGFpbmVyIiBzdHlsZT0iIiByeD0iMCIgcnk9IjAiIHg9Ii00Ni4xMzI4MTI1IiB5PSItMjYiIHdpZHRoPSI5Mi4yNjU2MjUiIGhlaWdodD0iNTIiLz48ZyBjbGFzcz0ibGFiZWwiIHN0eWxlPSIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0zOC42MzI4MTI1LCAtMTguNSkiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iNzcuMjY1NjI1IiBoZWlnaHQ9IjM3Ij48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogaW5saW5lLWJsb2NrOyB3aGl0ZS1zcGFjZTogbm93cmFwOyI+PHNwYW4gY2xhc3M9Im5vZGVMYWJlbCI+UmF3IHByaWNlczxiciAvPlAodCk8L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9Im5vZGUgZGVmYXVsdCBkZWZhdWx0IGZsb3djaGFydC1sYWJlbCIgaWQ9ImZsb3djaGFydC1CLTEiIGRhdGEtbm9kZT0idHJ1ZSIgZGF0YS1pZD0iQiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQ1LjIwMzEyNSwgMzUuMjUpIj48cmVjdCBjbGFzcz0iYmFzaWMgbGFiZWwtY29udGFpbmVyIiBzdHlsZT0iZmlsbDojMGI2ZTRmOyIgcng9IjAiIHJ5PSIwIiB4PSItMTAyLjkzNzUiIHk9Ii0zNS4yNSIgd2lkdGg9IjIwNS44NzUiIGhlaWdodD0iNzAuNSIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9ImNvbG9yOiNmZmY7IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtOTUuNDM3NSwgLTI3Ljc1KSI+PHJlY3QvPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxOTAuODc1IiBoZWlnaHQ9IjU1LjUiPjxkaXYgc3R5bGU9ImNvbG9yOiByZ2IoMjU1LCAyNTUsIDI1NSk7IGRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIj48c3BhbiBjbGFzcz0ibm9kZUxhYmVsIiBzdHlsZT0iY29sb3I6I2ZmZjsiPjxiPkludmFyaWFudHM8L2I+PGJyIC8+bG9nIHJldHVybnMsIHlpZWxkIGNoYW5nZXMsPGJyIC8+aW1wbGllZC12b2wgY2hhbmdlczwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0ibm9kZSBkZWZhdWx0IGRlZmF1bHQgZmxvd2NoYXJ0LWxhYmVsIiBpZD0iZmxvd2NoYXJ0LUMtMyIgZGF0YS1ub2RlPSJ0cnVlIiBkYXRhLWlkPSJDIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0ODUuNTU0Njg3NSwgMzUuMjUpIj48cmVjdCBjbGFzcz0iYmFzaWMgbGFiZWwtY29udGFpbmVyIiBzdHlsZT0iIiByeD0iMCIgcnk9IjAiIHg9Ii04Ny40MTQwNjI1IiB5PSItMzUuMjUiIHdpZHRoPSIxNzQuODI4MTI1IiBoZWlnaHQ9IjcwLjUiLz48ZyBjbGFzcz0ibGFiZWwiIHN0eWxlPSIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC03OS45MTQwNjI1LCAtMjcuNzUpIj48cmVjdC8+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjE1OS44MjgxMjUiIGhlaWdodD0iNTUuNSI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJub2RlTGFiZWwiPjxiPlByb2plY3Rpb248L2I+PGJyIC8+ZXN0aW1hdGUgYW5kIHNpbXVsYXRlPGJyIC8+dG8gdGhlIGhvcml6b248L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9Im5vZGUgZGVmYXVsdCBkZWZhdWx0IGZsb3djaGFydC1sYWJlbCIgaWQ9ImZsb3djaGFydC1ELTUiIGRhdGEtbm9kZT0idHJ1ZSIgZGF0YS1pZD0iRCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzAwLjQ2MDkzNzUsIDM1LjI1KSI+PHJlY3QgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciIgc3R5bGU9ImZpbGw6IzhiMmY1ZjsiIHJ4PSIwIiByeT0iMCIgeD0iLTc3LjQ5MjE4NzUiIHk9Ii0zNS4yNSIgd2lkdGg9IjE1NC45ODQzNzUiIGhlaWdodD0iNzAuNSIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9ImNvbG9yOiNmZmY7IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNjkuOTkyMTg3NSwgLTI3Ljc1KSI+PHJlY3QvPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxMzkuOTg0Mzc1IiBoZWlnaHQ9IjU1LjUiPjxkaXYgc3R5bGU9ImNvbG9yOiByZ2IoMjU1LCAyNTUsIDI1NSk7IGRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIj48c3BhbiBjbGFzcz0ibm9kZUxhYmVsIiBzdHlsZT0iY29sb3I6I2ZmZjsiPjxiPlByaWNpbmc8L2I+PGJyIC8+bWFwIGJhY2sgdG8gc2ltcGxlPGJyIC8+cmV0dXJucyBhbmQgUCBhbmQgTDwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0ibm9kZSBkZWZhdWx0IGRlZmF1bHQgZmxvd2NoYXJ0LWxhYmVsIiBpZD0iZmxvd2NoYXJ0LUUtNyIgZGF0YS1ub2RlPSJ0cnVlIiBkYXRhLWlkPSJFIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4OTEuNTMxMjUsIDM1LjI1KSI+PHJlY3QgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciIgc3R5bGU9IiIgcng9IjAiIHJ5PSIwIiB4PSItNjMuNTc4MTI1IiB5PSItMzUuMjUiIHdpZHRoPSIxMjcuMTU2MjUiIGhlaWdodD0iNzAuNSIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9IiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTU2LjA3ODEyNSwgLTI3Ljc1KSI+PHJlY3QvPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxMTIuMTU2MjUiIGhlaWdodD0iNTUuNSI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJub2RlTGFiZWwiPjxiPkFnZ3JlZ2F0aW9uPC9iPjxiciAvPndlaWdodGVkIHN1bTxiciAvPmFjcm9zcyBwb3NpdGlvbnM8L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9Im5vZGUgZGVmYXVsdCBkZWZhdWx0IGZsb3djaGFydC1sYWJlbCIgaWQ9ImZsb3djaGFydC1GLTkiIGRhdGEtbm9kZT0idHJ1ZSIgZGF0YS1pZD0iRiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTA3My42ODM1OTM3NSwgMzUuMjUpIj48cmVjdCBjbGFzcz0iYmFzaWMgbGFiZWwtY29udGFpbmVyIiBzdHlsZT0iIiByeD0iMCIgcnk9IjAiIHg9Ii02OC41NzQyMTg3NSIgeT0iLTM1LjI1IiB3aWR0aD0iMTM3LjE0ODQzNzUiIGhlaWdodD0iNzAuNSIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9IiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTYxLjA3NDIxODc1LCAtMjcuNzUpIj48cmVjdC8+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjEyMi4xNDg0Mzc1IiBoZWlnaHQ9IjU1LjUiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7Ij48c3BhbiBjbGFzcz0ibm9kZUxhYmVsIj5SaXNrIG51bWJlcnMsPGJyIC8+b3B0aW1pc2VyIGlucHV0cyw8YnIgLz5yZXBvcnRzPC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjwvZz48L2c+PC9nPjwvc3ZnPg==" alt /></p>
 <p>The <strong>invariants</strong> stage matters most. Model the
 transformation of the raw data that is closest to independent and
-identically distributed across time. Meucci calls it the
+identically distributed across time. This quantity is the
 <strong>invariant</strong>. For equity prices the invariant is the log
 return. For interest rates it is the <em>yield change</em>, not the log
 return of the yield, because rates mean-revert and can be negative. For
@@ -3742,9 +3744,9 @@ Sharpe-1.0 strategy at full Kelly compounds at 50% a year, and needs
 roughly 10× leverage to do it. Run a fraction of Kelly. Half-Kelly keeps
 75% of the growth at a quarter of the variance.</li>
 <li>Economists contest whether “maximise expected log wealth” is a
-normative criterion. Samuelson’s mathematical objection is correct, and
-fractional Kelly remains an excellent engineering heuristic. The two
-claims are distinct.</li>
+normative criterion. The mathematical objection from expected utility is
+correct, and fractional Kelly remains an excellent engineering
+heuristic. The two claims are distinct.</li>
 <li>Build systems around three explicit stages (invariants, projection,
 pricing), and convert deliberately at the boundaries instead of picking
 one convention globally.</li>
@@ -4149,10 +4151,9 @@ The arithmetic alone produces a low-volatility anomaly of roughly 11
 percentage points a year.</p>
 <p><strong>Fix.</strong> Run asset-pricing regressions on simple excess
 returns. This is <em>not</em> a claim about the published
-idiosyncratic-volatility literature. Ang, Hodrick, Xing &amp; Zhang and
-their successors use simple returns. This bias does not affect them. The
-warning applies to pipelines that “log everything” on the theory that
-logs are always better.</p>
+idiosyncratic-volatility literature, which uses simple returns (<a href="https://doi.org/10.1111/j.1540-6261.2006.00836.x" target="_blank">Ang, Hodrick, Xing &amp; Zhang, 2006</a>). This bias
+does not affect those results. The warning applies to pipelines that
+“log everything” on the theory that logs are always better.</p>
 <p>The same caution applies to any regression whose coefficient the
 analyst interprets in economic units. A beta estimated on log returns is
 a beta of log returns. It is not the hedge ratio for a dollar-neutral
@@ -4198,6 +4199,8 @@ compound. Per period, <span class="math inline">\(R_{p,t} = \sum_i
 w_{i,t}R_{i,t}\)</span>, then <span class="math inline">\(r_{p,t} =
 \ln(1+R_{p,t})\)</span>, and finally <span class="math inline">\(\text{cumulative} = \exp(\sum_t r_{p,t}) -
 1\)</span>. Never use the reverse order.</p>
+<p>The method of computing and compounding returns can by itself create
+an apparent anomaly, as it does in measurements of the size effect (<a href="https://doi.org/10.1016/0304-405X(83)90056-9" target="_blank">Blume &amp; Stambaugh, 1983</a>).</p>
 <h3 id="data-hygiene-which-the-log-transform-amplifies">9.6 Data
 hygiene, which the log transform amplifies</h3>
 <p><strong>Mechanism.</strong> A missed split adjustment turns a
@@ -4233,9 +4236,9 @@ Because the correction varies across observations, omitting it changes
 rankings as well as levels.</p>
 <p><strong>Fix.</strong> §11.5 covers this in full. In brief, three
 options exist. First, add <span class="math inline">\(\hat
-s^2(x)/2\)</span> from a companion volatility model. Second, use the
-smearing estimator of <a href="https://people.stat.sc.edu/hoyen/PastTeaching/STAT704-2022/Notes/Smearing.pdf" target="_blank">Duan (1983)</a>. Third, when the decision concerns log
-returns, evaluate the model directly on that target.</p>
+s^2(x)/2\)</span> from a companion volatility model. Second, use Duan’s
+smearing estimator. Third, when the decision concerns log returns,
+evaluate the model directly on that target.</p>
 <h3 id="mixing-conventions-across-a-system-boundary">9.8 Mixing
 conventions across a system boundary</h3>
 <p><strong>Mechanism.</strong> The research code computes log returns,
@@ -4750,6 +4753,12 @@ conditioning. The ratio <span class="math inline">\(r_t/\hat\sigma_t\)</span> is
 stationary across regimes and comparable across assets. Raw returns have
 neither property (§5.4). Use it as the default for both model
 families.</p>
+<p>A related difference separates the two model families. An
+axis-aligned tree is invariant to per-feature monotone transforms and
+sensitive to rotations of the feature basis. A multilayer perceptron is
+invariant to rotations and sensitive to the transform. Tabular data has
+meaningful individual columns and no meaningful rotations, so the tree’s
+inductive bias is the better match (<a href="https://proceedings.neurips.cc/paper_files/paper/2022/file/0378c7692da36807bdec87ab043cdadc-Paper-Datasets_and_Benchmarks.pdf" target="_blank">Grinsztajn et al., 2022</a>).</p>
 <h3 id="where-the-convention-sits-in-the-hierarchy-of-things-that-matter">11.4
 Return conventions among model-development choices</h3>
 <p>The table lists decisions that affect financial model development.
@@ -4840,9 +4849,8 @@ is the <em>conditional</em> variance of the log return at <span class="math inli
 variance at that point, not the unconditional variance of the series.
 Under conditional normality, <span class="math inline">\(e^{\hat m(x)} -
 1\)</span> estimates the conditional median. The conditional mean also
-depends on the variance. This is the retransformation problem of <a href="https://www.jstor.org/stable/1909517" target="_blank">Goldberger
-(1968)</a> and <a href="https://people.stat.sc.edu/hoyen/PastTeaching/STAT704-2022/Notes/Smearing.pdf" target="_blank">Duan (1983)</a>. <a href="https://ideas.repec.org/a/eee/jhecon/v17y1998i3p283-295.html" target="_blank">Manning (1998)</a> gives the standard treatment of the
-case where the residual variance is not constant.</p>
+depends on the variance. This is the retransformation problem. It is
+harder when the residual variance is not constant.</p>
 <p>When the correction <span class="math inline">\(\tfrac12 s^2\)</span>
 is constant, the transformation preserves rankings. In financial
 applications, <span class="math inline">\(s^2(x)\)</span> can vary by an
@@ -4913,12 +4921,13 @@ conditional-variance model: <span class="math inline">\(\hat{\mathbb{E}}[R\mid x
 \tfrac12\hat s^2(x)) - 1\)</span>. The correction is right if the
 conditional distribution is close to lognormal. For daily returns it is
 not close to lognormal in the tails.</li>
-<li>Use the smearing estimator of <a href="https://people.stat.sc.edu/hoyen/PastTeaching/STAT704-2022/Notes/Smearing.pdf" target="_blank">Duan (1983)</a>. It replaces the parametric correction
+<li>Use Duan’s smearing estimator. It replaces the parametric correction
 with the empirical residual distribution: <span class="math inline">\(\hat{\mathbb{E}}[R\mid x] =
 \tfrac1n\sum_{j}\exp\big(\hat m(x) + \hat\varepsilon_j\big) -
 1\)</span>. It makes no assumption about the residual shape. It does
-assume homoskedastic residuals, and finance violates that assumption. <a href="https://ideas.repec.org/a/eee/jhecon/v17y1998i3p283-295.html" target="_blank">Manning (1998)</a> shows that heteroskedasticity breaks
-smearing too and recommends modelling the variance directly.</li>
+assume homoskedastic residuals, and finance violates that assumption.
+Heteroskedasticity therefore breaks smearing too. In that case, model
+the variance directly.</li>
 <li><strong>Fit the simple return directly</strong> if the economic
 objective is a one-period dollar return. The targets are worse
 conditioned, but the estimate of the quantity wanted is unbiased.</li>
@@ -5221,11 +5230,9 @@ changes</strong> for rate-like ones</td>
 </tr>
 </tbody>
 </table>
-<p>[Practice] The <a href="https://www.msci.com/documents/10199/5915b101-4206-4ba0-aee2-3449d5c7e95a" target="_blank">RiskMetrics Technical Document (1996)</a> models log
-changes in risk factors and then maps them to dollar P&amp;L for
-reporting. It is the founding document of modern market-risk practice.
-That is the three-stage discipline of §7.3, written down thirty years
-ago.</p>
+<p>[Practice] Standard market-risk practice models log changes in risk
+factors and then maps them to dollar P&amp;L for reporting (<a href="https://www.msci.com/documents/10199/5915b101-4206-4ba0-aee2-3449d5c7e95a" target="_blank">J.P. Morgan / Reuters, 1996</a>). That is the
+three-stage discipline of §7.3, published thirty years ago.</p>
 <h3 id="where-the-two-communities-talk-past-each-other">12.2 Where the
 two communities talk past each other</h3>
 <p>Three frictions recur.</p>
@@ -5284,293 +5291,8 @@ deliberate step. Have an explicit policy for <span class="math inline">\(R = -1\
 </ol>
 </blockquote>
 <hr />
-<h2 id="13-foundational-references">13. Foundational references</h2>
-<p>This section groups the references by kind and annotates them. Every
-entry has a link where one exists.</p>
-<h3 id="books">13.1 Books</h3>
-<p><strong>Modern, and the ones worth buying.</strong></p>
-<ul>
-<li>Campbell, J. Y., Lo, A. W. &amp; MacKinlay, A. C. (1997). <a href="https://press.princeton.edu/books/hardcover/9780691043012/the-econometrics-of-financial-markets"><em>The
-Econometrics of Financial Markets.</em></a> Princeton University Press.
-— Chapter 1 is still the best single treatment of the definitions in §1
-and §3. The book is the standard reference for the empirical methodology
-in §6.</li>
-<li><strong>Tsay, R. S. (2010).</strong> <a href="https://onlinelibrary.wiley.com/doi/book/10.1002/9780470644560"><em>Analysis
-of Financial Time Series</em>, 3rd ed.</a> Wiley. — Chapter 1 covers the
-return definitions carefully. Chapter 3 covers the volatility models of
-§6.2. This is the most directly usable book on this list for someone
-implementing.</li>
-<li><strong>Meucci, A. (2005).</strong> <a href="https://link.springer.com/book/10.1007/978-3-540-27904-4"><em>Risk
-and Asset Allocation.</em></a> Springer. — Develops the
-invariant/projection/pricing pipeline of §7.3 systematically. The book
-is dense and worth the effort.</li>
-<li>Ruppert, D. &amp; Matteson, D. S. (2015). <a href="https://link.springer.com/book/10.1007/978-1-4939-2614-5"><em>Statistics
-and Data Analysis for Financial Engineering</em>, 2nd ed.</a> Springer.
-— Covers the transformation and distributional issues of §4 best, with R
-code.</li>
-<li>McNeil, A. J., Frey, R. &amp; Embrechts, P. (2015). <a href="book-summaries/quantitative_risk_management.html" class="book-summary" title="Book abstract">📖</a> <a href="https://press.princeton.edu/books/hardcover/9780691166278/quantitative-risk-management"><em>Quantitative
-Risk Management</em>, revised ed.</a> Princeton University Press. — The
-authority on tail modelling. It states the convention question in risk
-factor mapping explicitly.</li>
-<li><strong>Shreve, S. E. (2004).</strong> <a href="https://link.springer.com/book/10.1007/978-0-387-40101-0"><em>Stochastic
-Calculus for Finance II: Continuous-Time Models.</em></a> Springer. —
-Covers §6.3 in full. Chapter 4 covers Itô calculus.</li>
-<li><strong>López de Prado, M. (2018).</strong> <a href="book-summaries/advances_in_financial_machine_learning.html" class="book-summary" title="Book abstract">📖</a> <a href="https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086"><em>Advances
-in Financial Machine Learning.</em></a> Wiley. — Chapter 5 is the
-fractional-differencing treatment cited in §6.1. Chapter 7 covers the
-purged cross-validation of §11.4. The book is idiosyncratic and
-occasionally over-claims, but the two chapters named are useful.</li>
-<li><strong>Bouchaud, J.-P. &amp; Potters, M. (2003).</strong> <a href="https://www.cambridge.org/core/books/theory-of-financial-risk-and-derivative-pricing/1F3EBA5D6D3D4C2BA30ABEEEBAB50B03"><em>Theory
-of Financial Risk and Derivative Pricing</em>, 2nd ed.</a> Cambridge
-University Press. — Gives the physicist’s view of §4.3. It is the most
-direct book on the list about how badly the Gaussian assumption
-fails.</li>
-</ul>
-<p>Classic, for historical background rather than current fact.</p>
-<ul>
-<li><strong>Cootner, P. H., ed. (1964).</strong> <a href="https://archive.org/details/randomcharactero00coot"><em>The Random
-Character of Stock Market Prices.</em></a> MIT Press. — The collection
-brought the random-walk literature together. It includes the first
-English translation of Bachelier.</li>
-</ul>
-<h3 id="papers-specifically-on-the-return-notion-question">13.2 Papers
-specifically on the return-notion question</h3>
-<p>This literature is small and directly relevant. The authors wrote
-these four papers to answer the question of which convention to use.</p>
-<ul>
-<li><strong>Meucci, A. (2010).</strong> <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1586656">“Quant
-Nugget 2: Linear vs. Compounded Returns — Common Pitfalls in Portfolio
-Management.”</a> <em>GARP Risk Professional</em>, April 2010, 49–51. —
-The paper has three pages and gives the clearest statement anywhere of
-the “linear aggregates across securities, compounded aggregates across
-time” dichotomy. Start here.</li>
-<li>Hudson, R. S. &amp; Gregoriou, A. (2015). <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1549328">“Calculating
-and Comparing Security Returns Is Harder Than You Think: A Comparison
-Between Logarithmic and Simple Returns.”</a> <em>International Review of
-Financial Analysis</em> 38, 151–162. <a href="https://doi.org/10.1016/j.irfa.2014.10.008">[DOI]</a> — Works
-through the empirical consequences of the choice on real data. These
-include the non-monotone relationship between mean log and mean simple
-returns across a cross-section. This is the most thorough single
-treatment.</li>
-<li><strong>Dorfleitner, G. (2003).</strong> <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=302811">“Why
-the Return Notion Matters.”</a> <em>International Journal of Theoretical
-and Applied Finance</em> 6(1), 73–88. — Shows that empirical conclusions
-about return distributions can reverse depending on the notion used. It
-is underread.</li>
-<li>Blume, M. E. &amp; Stambaugh, R. F. (1983). <a href="https://doi.org/10.1016/0304-405X(83)90056-9">“Biases in Computed
-Returns: An Application to the Size Effect.”</a> <em>Journal of
-Financial Economics</em> 12(3), 387–404. [[paywalled]] — The canonical
-demonstration that the method of computing and compounding returns can
-create an anomaly. Roll (1983), in the same issue, is its
-companion.</li>
-</ul>
-<h3 id="foundational-in-reading-order">13.3 Foundational, in reading
-order</h3>
-<ul>
-<li><strong>Bachelier, L. (1900).</strong> <a href="https://www.numdam.org/item/ASENS_1900_3_17__21_0/">“Théorie de la
-spéculation.”</a> <em>Annales scientifiques de l’École Normale
-Supérieure</em> (3) 17, 21–86. — Arithmetic Brownian motion on prices.
-Its negative-price defect motivated every model after it.</li>
-<li><strong>Osborne, M. F. M. (1959).</strong> <a href="https://doi.org/10.1287/opre.7.2.145">“Brownian Motion in the
-Stock Market.”</a> <em>Operations Research</em> 7(2), 145–173.
-[[paywalled]] — The paper argued for <span class="math inline">\(\ln
-P\)</span> as the state variable, on psychophysical grounds.</li>
-<li><strong>Mandelbrot, B. (1963).</strong> <a href="https://www.jstor.org/stable/2350970">“The Variation of Certain
-Speculative Prices.”</a> <em>Journal of Business</em> 36(4), 394–419.
-[[paywalled]] — Fat tails, and the challenge to finite variance that
-§1.5 flags as still unresolved.</li>
-<li><strong>Samuelson, P. A. (1965).</strong> <a href="https://doi.org/10.1142/9789814566926_0002">“Proof That Properly
-Anticipated Prices Fluctuate Randomly.”</a> <em>Industrial Management
-Review</em> 6(2), 41–49. [[paywalled]] The link is to the World
-Scientific reprint. The original journal is not online. — The martingale
-formalisation of efficiency, and the geometric-Brownian-motion
-framing.</li>
-<li><strong>Fama, E. F. (1965).</strong> <a href="https://www.jstor.org/stable/2350752">“The Behavior of
-Stock-Market Prices.”</a> <em>Journal of Business</em> 38(1), 34–105.
-[[paywalled]] — The empirical companion, and where the log-return
-convention became standard in empirical finance.</li>
-<li><strong>Black, F. &amp; Scholes, M. (1973).</strong> <a href="https://www.jstor.org/stable/1831029">“The Pricing of Options and
-Corporate Liabilities.”</a> <em>Journal of Political Economy</em> 81(3),
-637–654. [[paywalled]] — Lognormal prices, and the <span class="math inline">\(\sigma^2/2\)</span> in <span class="math inline">\(d_2\)</span>.</li>
-<li><strong>Merton, R. C. (1973).</strong> <a href="https://econpapers.repec.org/RePEc:rje:bellje:v:4:y:1973:i:spring:p:141-183">“Theory
-of Rational Option Pricing.”</a> <em>Bell Journal of Economics and
-Management Science</em> 4(1), 141–183.</li>
-</ul>
-<h3 id="time-series-econometrics">13.4 Time-series econometrics</h3>
-<ul>
-<li><strong>Engle, R. F. (1982).</strong> <a href="https://www.jstor.org/stable/1912773">“Autoregressive Conditional
-Heteroscedasticity with Estimates of the Variance of United Kingdom
-Inflation.”</a> <em>Econometrica</em> 50(4), 987–1007.
-[[paywalled]]</li>
-<li><strong>Bollerslev, T. (1986).</strong> <a href="https://doi.org/10.1016/0304-4076(86)90063-1">“Generalized
-Autoregressive Conditional Heteroskedasticity.”</a> <em>Journal of
-Econometrics</em> 31(3), 307–327. [[paywalled]]</li>
-<li><strong>Nelson, D. B. (1991).</strong> <a href="https://www.jstor.org/stable/2938260">“Conditional
-Heteroskedasticity in Asset Returns: A New Approach.”</a>
-<em>Econometrica</em> 59(2), 347–370. [[paywalled]] — EGARCH, and the
-second logarithm of §6.2.</li>
-<li>Engle, R. F. &amp; Granger, C. W. J. (1987). <a href="https://www.jstor.org/stable/1913236">“Co-integration and Error
-Correction: Representation, Estimation, and Testing.”</a>
-<em>Econometrica</em> 55(2), 251–276. [[paywalled]]</li>
-<li>Lo, A. W. &amp; MacKinlay, A. C. (1988). <a href="https://doi.org/10.1093/rfs/1.1.41">“Stock Market Prices Do Not
-Follow Random Walks: Evidence from a Simple Specification Test.”</a>
-<em>Review of Financial Studies</em> 1(1), 41–66. — The variance ratio
-of §6.6.</li>
-<li>Campbell, J. Y. &amp; Shiller, R. J. (1988). <a href="https://pages.stern.nyu.edu/~dbackus/GE_asset_pricing/CampbellShiller%20RFS%2088.PDF">“The
-Dividend-Price Ratio and Expectations of Future Dividends and Discount
-Factors.”</a> <em>Review of Financial Studies</em> 1(3), 195–228. — The
-log-linearisation of §6.5. Also <a href="https://www.nber.org/papers/w2100">NBER w2100</a>.</li>
-<li>Granger, C. W. J. &amp; Joyeux, R. (1980). <a href="https://doi.org/10.1111/j.1467-9892.1980.tb00297.x">“An
-Introduction to Long-Memory Time Series Models and Fractional
-Differencing.”</a> <em>Journal of Time Series Analysis</em> 1(1), 15–29.
-[[paywalled]] — With Hosking (1981), the basis for §6.1’s fractional
-differencing.</li>
-</ul>
-<h3 id="volatility-and-realized-variance">13.5 Volatility and realized
-variance</h3>
-<ul>
-<li>Andersen, T. G., Bollerslev, T., Diebold, F. X. &amp; Labys, P.
-(2003). <a href="https://www.nber.org/papers/w8160">“Modeling and
-Forecasting Realized Volatility.”</a> <em>Econometrica</em> 71(2),
-579–625. — The realized-variance framework of §6.2, including the
-log-realized-variance finding.</li>
-<li>Barndorff-Nielsen, O. E. &amp; Shephard, N. (2002). <a href="https://ideas.repec.org/p/oxf/wpaper/71.html">“Econometric
-Analysis of Realised Volatility and Its Use in Estimating Stochastic
-Volatility Models.”</a> <em>Journal of the Royal Statistical Society,
-Series B</em> 64(2), 253–280. — The asymptotic theory for realized
-variance as an estimator of quadratic variation.</li>
-<li><strong>Cont, R. (2001).</strong> <a href="http://www-stat.wharton.upenn.edu/~steele/Resources/FTSResources/StylizedFacts/Cont2001.pdf">“Empirical
-Properties of Asset Returns: Stylized Facts and Statistical Issues.”</a>
-<em>Quantitative Finance</em> 1(2), 223–236. — The canonical
-stylized-facts list used in §4.3, and the best single paper on what
-return data looks like.</li>
-</ul>
-<h3 id="growth-optimality-and-the-debate-about-it">13.6 Growth
-optimality, and the debate about it</h3>
-<p>This subsection is worth reading on its own. It is the clearest
-instance in finance of an unresolved disagreement between first-rate
-researchers.</p>
-<ul>
-<li><strong>Kelly, J. L., Jr. (1956).</strong> <a href="https://www.princeton.edu/~wbialek/rome/refs/kelly_56.pdf">“A New
-Interpretation of Information Rate.”</a> <em>Bell System Technical
-Journal</em> 35(4), 917–926. — The origin. The paper develops the result
-in information theory.</li>
-<li><strong>Latané, H. A. (1959).</strong> <a href="https://www.jstor.org/stable/1826282">“Criteria for Choice Among
-Risky Ventures.”</a> <em>Journal of Political Economy</em> 67(2),
-144–155. [[paywalled]] — The independent finance-side derivation.</li>
-<li><strong>Samuelson, P. A. (1971).</strong> <a href="https://finance.martinsewell.com/money-management/Samuelson1971.pdf">“The
-‘Fallacy’ of Maximizing the Geometric Mean in Long Sequences of
-Investing or Gambling.”</a> <em>Proceedings of the National Academy of
-Sciences</em> 68, 2493–2496. — The criticism of the criterion.</li>
-<li>Merton, R. C. &amp; Samuelson, P. A. (1974). <a href="https://doi.org/10.1016/0304-405X(74)90009-9">“Fallacy of the
-Log-Normal Approximation to Optimal Portfolio Decision-Making Over Many
-Periods.”</a> <em>Journal of Financial Economics</em> 1(1), 67–94.
-[[paywalled]] — The formal version of that criticism.</li>
-<li><strong>Markowitz, H. M. (1976).</strong> <a href="https://doi.org/10.1111/j.1540-6261.1976.tb03213.x">“Investment
-for the Long Run: New Evidence for an Old Rule.”</a> <em>Journal of
-Finance</em> 31(5), 1273–1286. [[paywalled]] — The defence of the
-criterion.</li>
-<li><strong>Samuelson, P. A. (1979).</strong> <a href="http://www-stat.wharton.upenn.edu/~steele/Courses/434F2005/Context/Kelly%20Resources/Samuelson1979.pdf">“Why
-We Should Not Make Mean Log of Wealth Big Though Years to Act Are
-Long.”</a> <em>Journal of Banking and Finance</em> 3(4), 305–307. —
-Written entirely in words of one syllable, except the last. Read it for
-the argument and for the performance.</li>
-</ul>
-<h3 id="retransformation-and-the-log-dependent-variable-problem">13.7
-Retransformation and the log-dependent-variable problem</h3>
-<p>This literature comes from health economics, not finance, and §11.5
-draws on it. Finance has largely not imported it.</p>
-<ul>
-<li><strong>Duan, N. (1983).</strong> <a href="https://people.stat.sc.edu/hoyen/PastTeaching/STAT704-2022/Notes/Smearing.pdf">“Smearing
-Estimate: A Nonparametric Retransformation Method.”</a> <em>Journal of
-the American Statistical Association</em> 78(383), 605–610. — The
-smearing estimator.</li>
-<li><strong>Manning, W. G. (1998).</strong> <a href="https://ideas.repec.org/a/eee/jhecon/v17y1998i3p283-295.html">“The
-Logged Dependent Variable, Heteroscedasticity, and the Retransformation
-Problem.”</a> <em>Journal of Health Economics</em> 17(3), 283–295. —
-Shows heteroskedasticity breaks smearing too. This paper maps most
-directly onto the finance problem, because finance is heteroskedastic by
-construction.</li>
-</ul>
-<h3 id="compounding-diversification-and-skewness">13.8 Compounding,
-diversification, and skewness</h3>
-<ul>
-<li>Booth, D. G. &amp; Fama, E. F. (1992). <a href="https://doi.org/10.2469/faj.v48.n3.26">“Diversification Returns
-and Asset Contributions.”</a> <em>Financial Analysts Journal</em> 48(3),
-26–32. [[paywalled]] — The diversification return of §2.3. The authors
-have an interest in the topic: Booth co-founded Dimensional Fund
-Advisors, which sells diversified portfolios. [Contested] The authors
-agree on the arithmetic but differ in how they interpret its investment
-relevance. The identity is not in question. Its interpretation as a
-“return” is.</li>
-<li><strong>Willenbrock, S. (2011).</strong> <a href="https://arxiv.org/abs/1109.1256">“Diversification Return,
-Portfolio Rebalancing, and the Commodity Return Puzzle.”</a>
-<em>Financial Analysts Journal</em> 67(4), 42–49. — The clearest
-exposition of the same identity. It states explicitly that the
-diversification return is a rebalancing artefact and not a gain obtained
-at no cost.</li>
-<li><strong>Bessembinder, H. (2018).</strong> <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2900447">“Do
-Stocks Outperform Treasury Bills?”</a> <em>Journal of Financial
-Economics</em> 129(3), 440–457. — The most vivid illustration of
-compound-return skewness. The majority of individual US stocks have
-lifetime buy-and-hold returns below Treasury bills. A small minority
-accounts for the entire net gain. This is §3.3’s induced skewness at a
-30-year horizon.</li>
-</ul>
-<h3 id="machine-learning">13.9 Machine learning</h3>
-<ul>
-<li>Gu, S., Kelly, B. &amp; Xiu, D. (2020). <a href="https://www.nber.org/papers/w25398">“Empirical Asset Pricing via
-Machine Learning.”</a> <em>Review of Financial Studies</em> 33(5),
-2223–2273. — The benchmark study. Their target construction and
-preprocessing choices are more consequential than their model
-choices.</li>
-<li>Grinsztajn, L., Oyallon, E. &amp; Varoquaux, G. (2022). <a href="https://proceedings.neurips.cc/paper_files/paper/2022/file/0378c7692da36807bdec87ab043cdadc-Paper-Datasets_and_Benchmarks.pdf">“Why
-Do Tree-Based Models Still Outperform Deep Learning on Typical Tabular
-Data?”</a> <em>NeurIPS Datasets and Benchmarks.</em> — The
-inductive-bias analysis behind §11.2 and §11.3. Their
-rotation-invariance argument is the converse of the one used here. An
-axis-aligned tree is invariant to per-feature monotone transforms and
-sensitive to rotations of the feature basis. An MLP is invariant to
-rotations and sensitive to the transform. Tabular data has meaningful
-individual columns and no meaningful rotations. So the tree’s bias is
-the better match.</li>
-<li><strong>Shwartz-Ziv, R. &amp; Armon, A. (2022).</strong> <a href="https://arxiv.org/abs/2106.03253">“Tabular Data: Deep Learning Is
-Not All You Need.”</a> <em>Information Fusion</em> 81, 84–90. — A
-companion benchmarking study.</li>
-</ul>
-<h3 id="selected-readings">13.10 Selected readings</h3>
-<p>In order:</p>
-<ol type="1">
-<li><strong><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1586656" target="_blank">Meucci (2010)</a></strong>, three pages, for the
-dichotomy.</li>
-<li><a href="https://press.princeton.edu/books/hardcover/9780691043012/the-econometrics-of-financial-markets" target="_blank">Campbell, Lo &amp; MacKinlay (1997)</a>, Chapter 1, for
-the definitions done carefully.</li>
-<li><strong><a href="http://www-stat.wharton.upenn.edu/~steele/Resources/FTSResources/StylizedFacts/Cont2001.pdf" target="_blank">Cont (2001)</a></strong>, for what the data looks
-like.</li>
-<li><strong><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1549328" target="_blank">Hudson &amp; Gregoriou (2015)</a></strong>, for the
-empirical consequences of the choice.</li>
-<li><strong><a href="https://ideas.repec.org/a/eee/jhecon/v17y1998i3p283-295.html" target="_blank">Manning (1998)</a></strong>, for the retransformation
-problem, which finance papers repeatedly re-derive.</li>
-</ol>
-<p>For work on machine-learning features, substitute <a href="https://proceedings.neurips.cc/paper_files/paper/2022/file/0378c7692da36807bdec87ab043cdadc-Paper-Datasets_and_Benchmarks.pdf" target="_blank">Grinsztajn et al. (2022)</a> for item 3.</p>
-<blockquote>
-<h3 id="key-takeaways-12">§13 Key takeaways</h3>
-<ol type="1">
-<li>The literature written directly on this question is small: <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1586656" target="_blank">Meucci (2010)</a>, <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1549328" target="_blank">Hudson &amp; Gregoriou (2015)</a>, <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=302811" target="_blank">Dorfleitner (2003)</a>, and <a href="https://doi.org/10.1016/0304-405X(83)90056-9" target="_blank">Blume &amp; Stambaugh (1983)</a> are most of it.</li>
-<li>Health economists solved the retransformation problem in the 1980s.
-Finance has largely not imported the solution. <a href="https://people.stat.sc.edu/hoyen/PastTeaching/STAT704-2022/Notes/Smearing.pdf" target="_blank">Duan (1983)</a> and <a href="https://ideas.repec.org/a/eee/jhecon/v17y1998i3p283-295.html" target="_blank">Manning (1998)</a> are worth the hour.</li>
-<li>The growth-optimality debate is an open disagreement. Kelly and
-Latané are on one side, Samuelson and Merton on the other, and Markowitz
-defends the criterion. Reading both sides is more useful than reading
-either.</li>
-<li>Practitioner sources on the diversification return come from firms
-that sell diversification. The arithmetic is not in dispute. The framing
-as a “return” is.</li>
-</ol>
-</blockquote>
-<hr />
-<h2 id="14-synthesis">14. Synthesis</h2>
-<h3 id="the-framework-restated">14.1 The framework, restated</h3>
+<h2 id="14-synthesis">13. Synthesis</h2>
+<h3 id="the-framework-restated">13.1 The framework, restated</h3>
 <p>The rest of this chapter follows from three ideas.</p>
 <p><strong>One.</strong> The gross return <span class="math inline">\(G_t = W_t/W_{t-1}\)</span> is the primitive.
 Simple and log returns are two coordinates for it. The strictly
@@ -5596,11 +5318,11 @@ the term on sight (§2.6).</p>
 Closure under aggregation (§4.2) is why only log returns admit a
 time-consistent distributional model. Monotone invariance (§11.2) is why
 tree models cannot distinguish the two at all.</p>
-<h3 id="the-decision-tree">14.2 The decision tree</h3>
+<h3 id="the-decision-tree">13.2 The decision tree</h3>
 <p>The decision tree turns the framework into named choices, one per use
 of a return.</p>
 <p><img src="data:image/svg+xml;base64,PHN2ZyBpZD0ibXktc3ZnIiB3aWR0aD0iMTAwJSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgc3R5bGU9Im1heC13aWR0aDogMTkwOC41NHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiB3aGl0ZTsiIHZpZXdCb3g9Ii04IC04IDE5MDguNTM3MTA5Mzc1IDcyNC4xNzk2ODc1IiByb2xlPSJncmFwaGljcy1kb2N1bWVudCBkb2N1bWVudCIgYXJpYS1yb2xlZGVzY3JpcHRpb249ImZsb3djaGFydC12MiI+PHN0eWxlPiNteS1zdmd7Zm9udC1mYW1pbHk6InRyZWJ1Y2hldCBtcyIsdmVyZGFuYSxhcmlhbCxzYW5zLXNlcmlmO2ZvbnQtc2l6ZToxNnB4O2ZpbGw6IzMzMzt9I215LXN2ZyAuZXJyb3ItaWNvbntmaWxsOiM1NTIyMjI7fSNteS1zdmcgLmVycm9yLXRleHR7ZmlsbDojNTUyMjIyO3N0cm9rZTojNTUyMjIyO30jbXktc3ZnIC5lZGdlLXRoaWNrbmVzcy1ub3JtYWx7c3Ryb2tlLXdpZHRoOjJweDt9I215LXN2ZyAuZWRnZS10aGlja25lc3MtdGhpY2t7c3Ryb2tlLXdpZHRoOjMuNXB4O30jbXktc3ZnIC5lZGdlLXBhdHRlcm4tc29saWR7c3Ryb2tlLWRhc2hhcnJheTowO30jbXktc3ZnIC5lZGdlLXBhdHRlcm4tZGFzaGVke3N0cm9rZS1kYXNoYXJyYXk6Mzt9I215LXN2ZyAuZWRnZS1wYXR0ZXJuLWRvdHRlZHtzdHJva2UtZGFzaGFycmF5OjI7fSNteS1zdmcgLm1hcmtlcntmaWxsOiMzMzMzMzM7c3Ryb2tlOiMzMzMzMzM7fSNteS1zdmcgLm1hcmtlci5jcm9zc3tzdHJva2U6IzMzMzMzMzt9I215LXN2ZyBzdmd7Zm9udC1mYW1pbHk6InRyZWJ1Y2hldCBtcyIsdmVyZGFuYSxhcmlhbCxzYW5zLXNlcmlmO2ZvbnQtc2l6ZToxNnB4O30jbXktc3ZnIC5sYWJlbHtmb250LWZhbWlseToidHJlYnVjaGV0IG1zIix2ZXJkYW5hLGFyaWFsLHNhbnMtc2VyaWY7Y29sb3I6IzMzMzt9I215LXN2ZyAuY2x1c3Rlci1sYWJlbCB0ZXh0e2ZpbGw6IzMzMzt9I215LXN2ZyAuY2x1c3Rlci1sYWJlbCBzcGFuLCNteS1zdmcgcHtjb2xvcjojMzMzO30jbXktc3ZnIC5sYWJlbCB0ZXh0LCNteS1zdmcgc3BhbiwjbXktc3ZnIHB7ZmlsbDojMzMzO2NvbG9yOiMzMzM7fSNteS1zdmcgLm5vZGUgcmVjdCwjbXktc3ZnIC5ub2RlIGNpcmNsZSwjbXktc3ZnIC5ub2RlIGVsbGlwc2UsI215LXN2ZyAubm9kZSBwb2x5Z29uLCNteS1zdmcgLm5vZGUgcGF0aHtmaWxsOiNFQ0VDRkY7c3Ryb2tlOiM5MzcwREI7c3Ryb2tlLXdpZHRoOjFweDt9I215LXN2ZyAuZmxvd2NoYXJ0LWxhYmVsIHRleHR7dGV4dC1hbmNob3I6bWlkZGxlO30jbXktc3ZnIC5ub2RlIC5rYXRleCBwYXRoe2ZpbGw6IzAwMDtzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MXB4O30jbXktc3ZnIC5ub2RlIC5sYWJlbHt0ZXh0LWFsaWduOmNlbnRlcjt9I215LXN2ZyAubm9kZS5jbGlja2FibGV7Y3Vyc29yOnBvaW50ZXI7fSNteS1zdmcgLmFycm93aGVhZFBhdGh7ZmlsbDojMzMzMzMzO30jbXktc3ZnIC5lZGdlUGF0aCAucGF0aHtzdHJva2U6IzMzMzMzMztzdHJva2Utd2lkdGg6Mi4wcHg7fSNteS1zdmcgLmZsb3djaGFydC1saW5re3N0cm9rZTojMzMzMzMzO2ZpbGw6bm9uZTt9I215LXN2ZyAuZWRnZUxhYmVse2JhY2tncm91bmQtY29sb3I6I2U4ZThlODt0ZXh0LWFsaWduOmNlbnRlcjt9I215LXN2ZyAuZWRnZUxhYmVsIHJlY3R7b3BhY2l0eTowLjU7YmFja2dyb3VuZC1jb2xvcjojZThlOGU4O2ZpbGw6I2U4ZThlODt9I215LXN2ZyAubGFiZWxCa2d7YmFja2dyb3VuZC1jb2xvcjpyZ2JhKDIzMiwgMjMyLCAyMzIsIDAuNSk7fSNteS1zdmcgLmNsdXN0ZXIgcmVjdHtmaWxsOiNmZmZmZGU7c3Ryb2tlOiNhYWFhMzM7c3Ryb2tlLXdpZHRoOjFweDt9I215LXN2ZyAuY2x1c3RlciB0ZXh0e2ZpbGw6IzMzMzt9I215LXN2ZyAuY2x1c3RlciBzcGFuLCNteS1zdmcgcHtjb2xvcjojMzMzO30jbXktc3ZnIGRpdi5tZXJtYWlkVG9vbHRpcHtwb3NpdGlvbjphYnNvbHV0ZTt0ZXh0LWFsaWduOmNlbnRlcjttYXgtd2lkdGg6MjAwcHg7cGFkZGluZzoycHg7Zm9udC1mYW1pbHk6InRyZWJ1Y2hldCBtcyIsdmVyZGFuYSxhcmlhbCxzYW5zLXNlcmlmO2ZvbnQtc2l6ZToxMnB4O2JhY2tncm91bmQ6aHNsKDgwLCAxMDAlLCA5Ni4yNzQ1MDk4MDM5JSk7Ym9yZGVyOjFweCBzb2xpZCAjYWFhYTMzO2JvcmRlci1yYWRpdXM6MnB4O3BvaW50ZXItZXZlbnRzOm5vbmU7ei1pbmRleDoxMDA7fSNteS1zdmcgLmZsb3djaGFydFRpdGxlVGV4dHt0ZXh0LWFuY2hvcjptaWRkbGU7Zm9udC1zaXplOjE4cHg7ZmlsbDojMzMzO30jbXktc3ZnIDpyb290ey0tbWVybWFpZC1mb250LWZhbWlseToidHJlYnVjaGV0IG1zIix2ZXJkYW5hLGFyaWFsLHNhbnMtc2VyaWY7fTwvc3R5bGU+PGc+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC1wb2ludEVuZCIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iNiIgcmVmWT0iNSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iMTIiIG1hcmtlckhlaWdodD0iMTIiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTSAwIDAgTCAxMCA1IEwgMCAxMCB6IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAxOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtcG9pbnRTdGFydCIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iNC41IiByZWZZPSI1IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSIxMiIgbWFya2VySGVpZ2h0PSIxMiIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNIDAgNSBMIDEwIDEwIEwgMTAgMCB6IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAxOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtY2lyY2xlRW5kIiBjbGFzcz0ibWFya2VyIGZsb3djaGFydCIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSIxMSIgcmVmWT0iNSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iMTEiIG1hcmtlckhlaWdodD0iMTEiIG9yaWVudD0iYXV0byI+PGNpcmNsZSBjeD0iNSIgY3k9IjUiIHI9IjUiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHN0eWxlPSJzdHJva2Utd2lkdGg6IDE7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC1jaXJjbGVTdGFydCIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iLTEiIHJlZlk9IjUiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjExIiBtYXJrZXJIZWlnaHQ9IjExIiBvcmllbnQ9ImF1dG8iPjxjaXJjbGUgY3g9IjUiIGN5PSI1IiByPSI1IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAxOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtY3Jvc3NFbmQiIGNsYXNzPSJtYXJrZXIgY3Jvc3MgZmxvd2NoYXJ0IiB2aWV3Qm94PSIwIDAgMTEgMTEiIHJlZlg9IjEyIiByZWZZPSI1LjIiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjExIiBtYXJrZXJIZWlnaHQ9IjExIiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0gMSwxIGwgOSw5IE0gMTAsMSBsIC05LDkiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHN0eWxlPSJzdHJva2Utd2lkdGg6IDI7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC1jcm9zc1N0YXJ0IiBjbGFzcz0ibWFya2VyIGNyb3NzIGZsb3djaGFydCIgdmlld0JveD0iMCAwIDExIDExIiByZWZYPSItMSIgcmVmWT0iNS4yIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSIxMSIgbWFya2VySGVpZ2h0PSIxMSIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNIDEsMSBsIDksOSBNIDEwLDEgbCAtOSw5IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAyOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxnIGNsYXNzPSJyb290Ij48ZyBjbGFzcz0iY2x1c3RlcnMiLz48ZyBjbGFzcz0iZWRnZVBhdGhzIj48cGF0aCBkPSJNNTI1LjYyMyw2OC4zODZMNDU5Ljg1OCw3OS4wNzJDMzk0LjA5NCw4OS43NTcsMjYyLjU2NCwxMTEuMTI5LDE5Ni44LDEyNS4wOThDMTMxLjAzNSwxMzkuMDY3LDEzMS4wMzUsMTQ1LjYzMywxMzEuMDM1LDE0OC45MTdMMTMxLjAzNSwxNTIuMiIgaWQ9IkwtUTAtQTEtMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtUTAgTEUtQTEiIHN0eWxlPSJmaWxsOm5vbmU7IiBtYXJrZXItZW5kPSJ1cmwoI215LXN2Z19mbG93Y2hhcnQtcG9pbnRFbmQpIi8+PHBhdGggZD0iTTU4NC4zNTIsNzAuNUw1NjUuMDEyLDgwLjgzM0M1NDUuNjcyLDkxLjE2Nyw1MDYuOTkyLDExMS44MzMsNDg3LjY1MiwxMjUuNDVDNDY4LjMxMywxMzkuMDY3LDQ2OC4zMTMsMTQ1LjYzMyw0NjguMzEzLDE0OC45MTdMNDY4LjMxMywxNTIuMiIgaWQ9IkwtUTAtQTItMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtUTAgTEUtQTIiIHN0eWxlPSJmaWxsOm5vbmU7IiBtYXJrZXItZW5kPSJ1cmwoI215LXN2Z19mbG93Y2hhcnQtcG9pbnRFbmQpIi8+PHBhdGggZD0iTTY0Ny4wNTEsNzAuNUw2NjYuMzksODAuODMzQzY4NS43Myw5MS4xNjcsNzI0LjQxLDExMS44MzMsNzQzLjc1LDEyOC41MzNDNzYzLjA5LDE0NS4yMzMsNzYzLjA5LDE1Ny45NjcsNzYzLjA5LDE2NC4zMzNMNzYzLjA5LDE3MC43IiBpZD0iTC1RMC1BMy0wIiBjbGFzcz0iZWRnZS10aGlja25lc3Mtbm9ybWFsIGVkZ2UtcGF0dGVybi1zb2xpZCBmbG93Y2hhcnQtbGluayBMUy1RMCBMRS1BMyIgc3R5bGU9ImZpbGw6bm9uZTsiIG1hcmtlci1lbmQ9InVybCgjbXktc3ZnX2Zsb3djaGFydC1wb2ludEVuZCkiLz48cGF0aCBkPSJNNzA1Ljc3OSw2My40ODhMODEyLjE4LDc0Ljk5QzkxOC41ODEsODYuNDkyLDExMzEuMzgzLDEwOS40OTYsMTIzNy43ODUsMTI3LjM2NUMxMzQ0LjE4NiwxNDUuMjMzLDEzNDQuMTg2LDE1Ny45NjcsMTM0NC4xODYsMTY0LjMzM0wxMzQ0LjE4NiwxNzAuNyIgaWQ9IkwtUTAtQTQtMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtUTAgTEUtQTQiIHN0eWxlPSJmaWxsOm5vbmU7IiBtYXJrZXItZW5kPSJ1cmwoI215LXN2Z19mbG93Y2hhcnQtcG9pbnRFbmQpIi8+PHBhdGggZD0iTTEzMS4wMzUsMjI4TDEzMS4wMzUsMjMyLjE2N0MxMzEuMDM1LDIzNi4zMzMsMTMxLjAzNSwyNDQuNjY3LDEzMS4wMzUsMjY4Ljk2NUMxMzEuMDM1LDI5My4yNjMsMTMxLjAzNSwzMzMuNTI3LDEzMS4wMzUsMzUzLjY1OEwxMzEuMDM1LDM3My43OSIgaWQ9IkwtQTEtTDEtMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtQTEgTEUtTDEiIHN0eWxlPSJmaWxsOm5vbmU7IiBtYXJrZXItZW5kPSJ1cmwoI215LXN2Z19mbG93Y2hhcnQtcG9pbnRFbmQpIi8+PHBhdGggZD0iTTQ2OC4zMTMsMjI4TDQ2OC4zMTMsMjMyLjE2N0M0NjguMzEzLDIzNi4zMzMsNDY4LjMxMywyNDQuNjY3LDQ2OC4zMTMsMjY4Ljk2NUM0NjguMzEzLDI5My4yNjMsNDY4LjMxMywzMzMuNTI3LDQ2OC4zMTMsMzUzLjY1OEw0NjguMzEzLDM3My43OSIgaWQ9IkwtQTItUzEtMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtQTIgTEUtUzEiIHN0eWxlPSJmaWxsOm5vbmU7IiBtYXJrZXItZW5kPSJ1cmwoI215LXN2Z19mbG93Y2hhcnQtcG9pbnRFbmQpIi8+PHBhdGggZD0iTTc2My4wOSwyMDkuNUw3NjMuMDksMjE2Ljc1Qzc2My4wOSwyMjQsNzYzLjA5LDIzOC41LDc2My4xNTYsMjQ5LjExN0M3NjMuMjIyLDI1OS43MzQsNzYzLjM1NCwyNjYuNDY3LDc2My40MiwyNjkuODM0TDc2My40ODYsMjczLjIwMSIgaWQ9IkwtQTMtUTEtMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtQTMgTEUtUTEiIHN0eWxlPSJmaWxsOm5vbmU7IiBtYXJrZXItZW5kPSJ1cmwoI215LXN2Z19mbG93Y2hhcnQtcG9pbnRFbmQpIi8+PHBhdGggZD0iTTcwMC41MTEsNDg4LjEwMUw2ODYuNDYxLDUwNC4yMzlDNjcyLjQxLDUyMC4zNzcsNjQ0LjMxLDU1Mi42NTMsNjMwLjI1OSw1NzMuNjE3QzYxNi4yMDksNTk0LjU4LDYxNi4yMDksNjA0LjIzLDYxNi4yMDksNjA5LjA1NUw2MTYuMjA5LDYxMy44OCIgaWQ9IkwtUTEtRTEtMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtUTEgTEUtRTEiIHN0eWxlPSJmaWxsOm5vbmU7IiBtYXJrZXItZW5kPSJ1cmwoI215LXN2Z19mbG93Y2hhcnQtcG9pbnRFbmQpIi8+PHBhdGggZD0iTTgyNi42NjksNDg4LjEwMUw4NDAuNTUyLDUwNC4yMzlDODU0LjQzNiw1MjAuMzc3LDg4Mi4yMDMsNTUyLjY1Myw4OTYuMDg3LDU3My42MTdDOTA5Ljk3MSw1OTQuNTgsOTA5Ljk3MSw2MDQuMjMsOTA5Ljk3MSw2MDkuMDU1TDkwOS45NzEsNjEzLjg4IiBpZD0iTC1RMS1MMi0wIiBjbGFzcz0iZWRnZS10aGlja25lc3Mtbm9ybWFsIGVkZ2UtcGF0dGVybi1zb2xpZCBmbG93Y2hhcnQtbGluayBMUy1RMSBMRS1MMiIgc3R5bGU9ImZpbGw6bm9uZTsiIG1hcmtlci1lbmQ9InVybCgjbXktc3ZnX2Zsb3djaGFydC1wb2ludEVuZCkiLz48cGF0aCBkPSJNMTM0NC4xODYsMjA5LjVMMTM0NC4xODYsMjE2Ljc1QzEzNDQuMTg2LDIyNCwxMzQ0LjE4NiwyMzguNSwxMzQ0LjI2MywyNTcuMDE1QzEzNDQuMzQsMjc1LjUzLDEzNDQuNDk1LDI5OC4wNiwxMzQ0LjU3MiwzMDkuMzI2TDEzNDQuNjQ5LDMyMC41OTEiIGlkPSJMLUE0LVEyLTAiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGZsb3djaGFydC1saW5rIExTLUE0IExFLVEyIiBzdHlsZT0iZmlsbDpub25lOyIgbWFya2VyLWVuZD0idXJsKCNteS1zdmdfZmxvd2NoYXJ0LXBvaW50RW5kKSIvPjxwYXRoIGQ9Ik0xMzA0Ljg1LDQ2My45NTRMMTI4OC4zNDUsNDg0LjExNkMxMjcxLjg0MSw1MDQuMjc5LDEyMzguODMyLDU0NC42MDQsMTIyMi4zMjcsNTcyLjY3NUMxMjA1LjgyMiw2MDAuNzQ2LDEyMDUuODIyLDYxNi41NjMsMTIwNS44MjIsNjI0LjQ3MUwxMjA1LjgyMiw2MzIuMzgiIGlkPSJMLVEyLUwzLTAiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGZsb3djaGFydC1saW5rIExTLVEyIExFLUwzIiBzdHlsZT0iZmlsbDpub25lOyIgbWFya2VyLWVuZD0idXJsKCNteS1zdmdfZmxvd2NoYXJ0LXBvaW50RW5kKSIvPjxwYXRoIGQ9Ik0xMzg0LjUyMSw0NjMuOTU0TDE0MDAuODU5LDQ4NC4xMTZDMTQxNy4xOTcsNTA0LjI3OSwxNDQ5Ljg3Myw1NDQuNjA0LDE0NjYuMjExLDU3Mi42NzVDMTQ4Mi41NDksNjAwLjc0NiwxNDgyLjU0OSw2MTYuNTYzLDE0ODIuNTQ5LDYyNC40NzFMMTQ4Mi41NDksNjMyLjM4IiBpZD0iTC1RMi1TMi0wIiBjbGFzcz0iZWRnZS10aGlja25lc3Mtbm9ybWFsIGVkZ2UtcGF0dGVybi1zb2xpZCBmbG93Y2hhcnQtbGluayBMUy1RMiBMRS1TMiIgc3R5bGU9ImZpbGw6bm9uZTsiIG1hcmtlci1lbmQ9InVybCgjbXktc3ZnX2Zsb3djaGFydC1wb2ludEVuZCkiLz48cGF0aCBkPSJNMTQwOC4wMTIsNDQwLjQ2MkwxNDY3LjY0NSw0NjQuNTRDMTUyNy4yNzcsNDg4LjYxOCwxNjQ2LjU0Miw1MzYuNzc0LDE3MDYuMTc0LDU2OC43NkMxNzY1LjgwNyw2MDAuNzQ2LDE3NjUuODA3LDYxNi41NjMsMTc2NS44MDcsNjI0LjQ3MUwxNzY1LjgwNyw2MzIuMzgiIGlkPSJMLVEyLUUyLTAiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGZsb3djaGFydC1saW5rIExTLVEyIExFLUUyIiBzdHlsZT0iZmlsbDpub25lOyIgbWFya2VyLWVuZD0idXJsKCNteS1zdmdfZmxvd2NoYXJ0LXBvaW50RW5kKSIvPjwvZz48ZyBjbGFzcz0iZWRnZUxhYmVscyI+PGcgY2xhc3M9ImVkZ2VMYWJlbCI+PGcgY2xhc3M9ImxhYmVsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLCAwKSI+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjAiIGhlaWdodD0iMCI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJlZGdlTGFiZWwiPjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0iZWRnZUxhYmVsIj48ZyBjbGFzcz0ibGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIDApIj48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMCIgaGVpZ2h0PSIwIj48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogaW5saW5lLWJsb2NrOyB3aGl0ZS1zcGFjZTogbm93cmFwOyI+PHNwYW4gY2xhc3M9ImVkZ2VMYWJlbCI+PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWwiPjxnIGNsYXNzPSJsYWJlbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCwgMCkiPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIwIiBoZWlnaHQ9IjAiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7Ij48c3BhbiBjbGFzcz0iZWRnZUxhYmVsIj48L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9ImVkZ2VMYWJlbCI+PGcgY2xhc3M9ImxhYmVsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLCAwKSI+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjAiIGhlaWdodD0iMCI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJlZGdlTGFiZWwiPjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0iZWRnZUxhYmVsIj48ZyBjbGFzcz0ibGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIDApIj48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMCIgaGVpZ2h0PSIwIj48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogaW5saW5lLWJsb2NrOyB3aGl0ZS1zcGFjZTogbm93cmFwOyI+PHNwYW4gY2xhc3M9ImVkZ2VMYWJlbCI+PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWwiPjxnIGNsYXNzPSJsYWJlbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCwgMCkiPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIwIiBoZWlnaHQ9IjAiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7Ij48c3BhbiBjbGFzcz0iZWRnZUxhYmVsIj48L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9ImVkZ2VMYWJlbCI+PGcgY2xhc3M9ImxhYmVsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLCAwKSI+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjAiIGhlaWdodD0iMCI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJlZGdlTGFiZWwiPjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0iZWRnZUxhYmVsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MTYuMjA4OTg0Mzc1LCA1ODQuOTI5Njg3NSkiPjxnIGNsYXNzPSJsYWJlbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTEwNC43ODEyNSwgLTkuMjUpIj48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMjA5LjU2MjUiIGhlaWdodD0iMTguNSI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJlZGdlTGFiZWwiPk5vOiByYXcgb3IgY3VtdWxhdGl2ZSByZXR1cm48L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9ImVkZ2VMYWJlbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTA5Ljk3MDcwMzEyNSwgNTg0LjkyOTY4NzUpIj48ZyBjbGFzcz0ibGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xMS4zMjQyMTg3NSwgLTkuMjUpIj48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMjIuNjQ4NDM3NSIgaGVpZ2h0PSIxOC41Ij48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogaW5saW5lLWJsb2NrOyB3aGl0ZS1zcGFjZTogbm93cmFwOyI+PHNwYW4gY2xhc3M9ImVkZ2VMYWJlbCI+WWVzPC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWwiPjxnIGNsYXNzPSJsYWJlbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCwgMCkiPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIwIiBoZWlnaHQ9IjAiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7Ij48c3BhbiBjbGFzcz0iZWRnZUxhYmVsIj48L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9ImVkZ2VMYWJlbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTIwNS44MjIyNjU2MjUsIDU4NC45Mjk2ODc1KSI+PGcgY2xhc3M9ImxhYmVsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTAzLjk2ODc1LCAtOS4yNSkiPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIyMDcuOTM3NSIgaGVpZ2h0PSIxOC41Ij48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogaW5saW5lLWJsb2NrOyB3aGl0ZS1zcGFjZTogbm93cmFwOyI+PHNwYW4gY2xhc3M9ImVkZ2VMYWJlbCI+TG9uZy1ydW4gZ3Jvd3RoLCBLZWxseSBzaXppbmc8L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9ImVkZ2VMYWJlbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQ4Mi41NDg4MjgxMjUsIDU4NC45Mjk2ODc1KSI+PGcgY2xhc3M9ImxhYmVsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtOTEuODQzNzUsIC05LjI1KSI+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjE4My42ODc1IiBoZWlnaHQ9IjE4LjUiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7Ij48c3BhbiBjbGFzcz0iZWRnZUxhYmVsIj5PbmUtcGVyaW9kIGRvbGxhciBQIGFuZCBMPC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE3NjUuODA2NjQwNjI1LCA1ODQuOTI5Njg3NSkiPjxnIGNsYXNzPSJsYWJlbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTg4LjUwMzkwNjI1LCAtOS4yNSkiPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxNzcuMDA3ODEyNSIgaGVpZ2h0PSIxOC41Ij48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogaW5saW5lLWJsb2NrOyB3aGl0ZS1zcGFjZTogbm93cmFwOyI+PHNwYW4gY2xhc3M9ImVkZ2VMYWJlbCI+QSBjcm9zcy1zZWN0aW9uYWwgcmFua2luZzwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48L2c+PGcgY2xhc3M9Im5vZGVzIj48ZyBjbGFzcz0ibm9kZSBkZWZhdWx0IGRlZmF1bHQgZmxvd2NoYXJ0LWxhYmVsIiBpZD0iZmxvd2NoYXJ0LVEwLTAiIGRhdGEtbm9kZT0idHJ1ZSIgZGF0YS1pZD0iUTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYxNS43MDExNzE4NzUsIDUzLjc1KSI+PHJlY3QgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciIgc3R5bGU9IiIgcng9IjAiIHJ5PSIwIiB4PSItOTAuMDc4MTI1IiB5PSItMTYuNzUiIHdpZHRoPSIxODAuMTU2MjUiIGhlaWdodD0iMzMuNSIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9IiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTgyLjU3ODEyNSwgLTkuMjUpIj48cmVjdC8+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjE2NS4xNTYyNSIgaGVpZ2h0PSIxOC41Ij48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogaW5saW5lLWJsb2NrOyB3aGl0ZS1zcGFjZTogbm93cmFwOyI+PHNwYW4gY2xhc3M9Im5vZGVMYWJlbCI+V2hhdCBpcyB0aGlzIHJldHVybiBmb3I/PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJub2RlIGRlZmF1bHQgZGVmYXVsdCBmbG93Y2hhcnQtbGFiZWwiIGlkPSJmbG93Y2hhcnQtQTEtMiIgZGF0YS1ub2RlPSJ0cnVlIiBkYXRhLWlkPSJBMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTMxLjAzNTE1NjI1LCAxOTIuNzUpIj48cmVjdCBjbGFzcz0iYmFzaWMgbGFiZWwtY29udGFpbmVyIiBzdHlsZT0iIiByeD0iMCIgcnk9IjAiIHg9Ii0xMzEuMDM1MTU2MjUiIHk9Ii0zNS4yNSIgd2lkdGg9IjI2Mi4wNzAzMTI1IiBoZWlnaHQ9IjcwLjUiLz48ZyBjbGFzcz0ibGFiZWwiIHN0eWxlPSIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xMjMuNTM1MTU2MjUsIC0yNy43NSkiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMjQ3LjA3MDMxMjUiIGhlaWdodD0iNTUuNSI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJub2RlTGFiZWwiPk1vZGVsbGluZyBhIHByb2Nlc3MgdGhyb3VnaCB0aW1lOjxiciAvPkdBUkNILCBjb2ludGVncmF0aW9uLCBzaW11bGF0aW9uLDxiciAvPm9wdGlvbiBwcmljaW5nLCByZWFsaXplZCB2YXJpYW5jZTwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0ibm9kZSBkZWZhdWx0IGRlZmF1bHQgZmxvd2NoYXJ0LWxhYmVsIiBpZD0iZmxvd2NoYXJ0LUEyLTQiIGRhdGEtbm9kZT0idHJ1ZSIgZGF0YS1pZD0iQTIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ2OC4zMTI1LCAxOTIuNzUpIj48cmVjdCBjbGFzcz0iYmFzaWMgbGFiZWwtY29udGFpbmVyIiBzdHlsZT0iIiByeD0iMCIgcnk9IjAiIHg9Ii0xNTYuMjQyMTg3NSIgeT0iLTM1LjI1IiB3aWR0aD0iMzEyLjQ4NDM3NSIgaGVpZ2h0PSI3MC41Ii8+PGcgY2xhc3M9ImxhYmVsIiBzdHlsZT0iIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTQ4Ljc0MjE4NzUsIC0yNy43NSkiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMjk3LjQ4NDM3NSIgaGVpZ2h0PSI1NS41Ij48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogaW5saW5lLWJsb2NrOyB3aGl0ZS1zcGFjZTogbm93cmFwOyI+PHNwYW4gY2xhc3M9Im5vZGVMYWJlbCI+QWdncmVnYXRpbmcgcG9zaXRpb25zIG9yIGNvdW50aW5nIGRvbGxhcnM6PGJyIC8+cG9ydGZvbGlvIHJldHVybiwgYXR0cmlidXRpb24sIFAgYW5kIEwsPGJyIC8+Y29zdHMsIGxldmVyYWdlLCBjbGllbnQgcmVwb3J0aW5nPC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJub2RlIGRlZmF1bHQgZGVmYXVsdCBmbG93Y2hhcnQtbGFiZWwiIGlkPSJmbG93Y2hhcnQtQTMtNiIgZGF0YS1ub2RlPSJ0cnVlIiBkYXRhLWlkPSJBMyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzYzLjA4OTg0Mzc1LCAxOTIuNzUpIj48cmVjdCBjbGFzcz0iYmFzaWMgbGFiZWwtY29udGFpbmVyIiBzdHlsZT0iIiByeD0iMCIgcnk9IjAiIHg9Ii02NS4yNSIgeT0iLTE2Ljc1IiB3aWR0aD0iMTMwLjUiIGhlaWdodD0iMzMuNSIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9IiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTU3Ljc1LCAtOS4yNSkiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTE1LjUiIGhlaWdodD0iMTguNSI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJub2RlTGFiZWwiPkEgbW9kZWwgZmVhdHVyZTwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0ibm9kZSBkZWZhdWx0IGRlZmF1bHQgZmxvd2NoYXJ0LWxhYmVsIiBpZD0iZmxvd2NoYXJ0LUE0LTgiIGRhdGEtbm9kZT0idHJ1ZSIgZGF0YS1pZD0iQTQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEzNDQuMTg1NTQ2ODc1LCAxOTIuNzUpIj48cmVjdCBjbGFzcz0iYmFzaWMgbGFiZWwtY29udGFpbmVyIiBzdHlsZT0iIiByeD0iMCIgcnk9IjAiIHg9Ii02MC43NDYwOTM3NSIgeT0iLTE2Ljc1IiB3aWR0aD0iMTIxLjQ5MjE4NzUiIGhlaWdodD0iMzMuNSIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9IiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTUzLjI0NjA5Mzc1LCAtOS4yNSkiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTA2LjQ5MjE4NzUiIGhlaWdodD0iMTguNSI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJub2RlTGFiZWwiPkEgbW9kZWwgdGFyZ2V0PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJub2RlIGRlZmF1bHQgZGVmYXVsdCBmbG93Y2hhcnQtbGFiZWwiIGlkPSJmbG93Y2hhcnQtTDEtMTAiIGRhdGEtbm9kZT0idHJ1ZSIgZGF0YS1pZD0iTDEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEzMS4wMzUxNTYyNSwgNDE0LjMzOTg0Mzc1KSI+PHJlY3QgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciIgc3R5bGU9ImZpbGw6IzBiNmU0ZjsiIHJ4PSIwIiByeT0iMCIgeD0iLTEyMi41OTM3NSIgeT0iLTM1LjI1IiB3aWR0aD0iMjQ1LjE4NzUiIGhlaWdodD0iNzAuNSIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9ImNvbG9yOiNmZmY7IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTE1LjA5Mzc1LCAtMjcuNzUpIj48cmVjdC8+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjIzMC4xODc1IiBoZWlnaHQ9IjU1LjUiPjxkaXYgc3R5bGU9ImNvbG9yOiByZ2IoMjU1LCAyNTUsIDI1NSk7IGRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIj48c3BhbiBjbGFzcz0ibm9kZUxhYmVsIiBzdHlsZT0iY29sb3I6I2ZmZjsiPjxiPkxPRzwvYj48YnIgLz5Ob24tbmVnb3RpYWJsZS4gVGhlIGFsdGVybmF0aXZlPGJyIC8+aGFzIG5vIGNvcnJlY3QgZm9ybXVsYXRpb24uPC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJub2RlIGRlZmF1bHQgZGVmYXVsdCBmbG93Y2hhcnQtbGFiZWwiIGlkPSJmbG93Y2hhcnQtUzEtMTIiIGRhdGEtbm9kZT0idHJ1ZSIgZGF0YS1pZD0iUzEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ2OC4zMTI1LCA0MTQuMzM5ODQzNzUpIj48cmVjdCBjbGFzcz0iYmFzaWMgbGFiZWwtY29udGFpbmVyIiBzdHlsZT0iZmlsbDojOGIyZjVmOyIgcng9IjAiIHJ5PSIwIiB4PSItMTA4LjQzNzUiIHk9Ii0zNS4yNSIgd2lkdGg9IjIxNi44NzUiIGhlaWdodD0iNzAuNSIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9ImNvbG9yOiNmZmY7IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTAwLjkzNzUsIC0yNy43NSkiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMjAxLjg3NSIgaGVpZ2h0PSI1NS41Ij48ZGl2IHN0eWxlPSJjb2xvcjogcmdiKDI1NSwgMjU1LCAyNTUpOyBkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCI+PHNwYW4gY2xhc3M9Im5vZGVMYWJlbCIgc3R5bGU9ImNvbG9yOiNmZmY7Ij48Yj5TSU1QTEU8L2I+PGJyIC8+Tm9uLW5lZ290aWFibGUuIExvZ3MgZG8gbm90PGJyIC8+YWdncmVnYXRlIGFjcm9zcyBwb3NpdGlvbnMuPC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJub2RlIGRlZmF1bHQgZGVmYXVsdCBmbG93Y2hhcnQtbGFiZWwiIGlkPSJmbG93Y2hhcnQtUTEtMTQiIGRhdGEtbm9kZT0idHJ1ZSIgZGF0YS1pZD0iUTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc2My4wODk4NDM3NSwgNDE0LjMzOTg0Mzc1KSI+PHBvbHlnb24gcG9pbnRzPSIxMzYuMzM5ODQzNzUsMCAyNzIuNjc5Njg3NSwtMTM2LjMzOTg0Mzc1IDEzNi4zMzk4NDM3NSwtMjcyLjY3OTY4NzUgMCwtMTM2LjMzOTg0Mzc1IiBjbGFzcz0ibGFiZWwtY29udGFpbmVyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTM2LjMzOTg0Mzc1LDEzNi4zMzk4NDM3NSkiIHN0eWxlPSIiLz48ZyBjbGFzcz0ibGFiZWwiIHN0eWxlPSIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC05My41ODk4NDM3NSwgLTI3Ljc1KSI+PHJlY3QvPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxODcuMTc5Njg3NSIgaGVpZ2h0PSI1NS41Ij48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogaW5saW5lLWJsb2NrOyB3aGl0ZS1zcGFjZTogbm93cmFwOyI+PHNwYW4gY2xhc3M9Im5vZGVMYWJlbCI+RG9lcyB0aGUgZmVhdHVyZSBhdmVyYWdlLDxiciAvPmRpZmZlcmVuY2UsIG9yIGFnZ3JlZ2F0ZTxiciAvPmFjcm9zcyBvYnNlcnZhdGlvbnM/PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJub2RlIGRlZmF1bHQgZGVmYXVsdCBmbG93Y2hhcnQtbGFiZWwiIGlkPSJmbG93Y2hhcnQtRTEtMTYiIGRhdGEtbm9kZT0idHJ1ZSIgZGF0YS1pZD0iRTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYxNi4yMDg5ODQzNzUsIDY2My42Nzk2ODc1KSI+PHJlY3QgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciIgc3R5bGU9IiIgcng9IjAiIHJ5PSIwIiB4PSItMTE4LjEwOTM3NSIgeT0iLTQ0LjUiIHdpZHRoPSIyMzYuMjE4NzUiIGhlaWdodD0iODkiLz48ZyBjbGFzcz0ibGFiZWwiIHN0eWxlPSIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xMTAuNjA5Mzc1LCAtMzcpIj48cmVjdC8+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjIyMS4yMTg3NSIgaGVpZ2h0PSI3NCI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJub2RlTGFiZWwiPjxiPkVJVEhFUjwvYj48YnIgLz5UcmVlczogcHJvdmFibHkgaWRlbnRpY2FsLjxiciAvPk5ldHdvcmtzOiB0aGUgc2NhbGluZyBtYXR0ZXJzLDxiciAvPm5vdCB0aGUgdHJhbnNmb3JtLjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0ibm9kZSBkZWZhdWx0IGRlZmF1bHQgZmxvd2NoYXJ0LWxhYmVsIiBpZD0iZmxvd2NoYXJ0LUwyLTE4IiBkYXRhLW5vZGU9InRydWUiIGRhdGEtaWQ9IkwyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5MDkuOTcwNzAzMTI1LCA2NjMuNjc5Njg3NSkiPjxyZWN0IGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiIHN0eWxlPSJmaWxsOiMwYjZlNGY7IiByeD0iMCIgcnk9IjAiIHg9Ii0xMjUuNjUyMzQzNzUiIHk9Ii00NC41IiB3aWR0aD0iMjUxLjMwNDY4NzUiIGhlaWdodD0iODkiLz48ZyBjbGFzcz0ibGFiZWwiIHN0eWxlPSJjb2xvcjojZmZmOyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTExOC4xNTIzNDM3NSwgLTM3KSI+PHJlY3QvPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIyMzYuMzA0Njg3NSIgaGVpZ2h0PSI3NCI+PGRpdiBzdHlsZT0iY29sb3I6IHJnYigyNTUsIDI1NSwgMjU1KTsgZGlzcGxheTogaW5saW5lLWJsb2NrOyB3aGl0ZS1zcGFjZTogbm93cmFwOyIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiPjxzcGFuIGNsYXNzPSJub2RlTGFiZWwiIHN0eWxlPSJjb2xvcjojZmZmOyI+PGI+TE9HPC9iPjxiciAvPlRoZSBtZWFuIG9mIGxvZyByZXR1cm5zIGlzIGE8YnIgLz5ncm93dGggcmF0ZS4gVGhlIG1lYW4gb2Ygc2ltcGxlPGJyIC8+cmV0dXJucyBpcyBub3QgYSBncm93dGggcmF0ZS48L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9Im5vZGUgZGVmYXVsdCBkZWZhdWx0IGZsb3djaGFydC1sYWJlbCIgaWQ9ImZsb3djaGFydC1RMi0yMCIgZGF0YS1ub2RlPSJ0cnVlIiBkYXRhLWlkPSJRMiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTM0NC4xODU1NDY4NzUsIDQxNC4zMzk4NDM3NSkiPjxwb2x5Z29uIHBvaW50cz0iODguOTQ5MjE4NzUsMCAxNzcuODk4NDM3NSwtODguOTQ5MjE4NzUgODguOTQ5MjE4NzUsLTE3Ny44OTg0Mzc1IDAsLTg4Ljk0OTIxODc1IiBjbGFzcz0ibGFiZWwtY29udGFpbmVyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtODguOTQ5MjE4NzUsODguOTQ5MjE4NzUpIiBzdHlsZT0iIi8+PGcgY2xhc3M9ImxhYmVsIiBzdHlsZT0iIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNTUuNDQ5MjE4NzUsIC0xOC41KSI+PHJlY3QvPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxMTAuODk4NDM3NSIgaGVpZ2h0PSIzNyI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJub2RlTGFiZWwiPldoYXQgY29uc3VtZXM8YnIgLz50aGUgcHJlZGljdGlvbj88L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9Im5vZGUgZGVmYXVsdCBkZWZhdWx0IGZsb3djaGFydC1sYWJlbCIgaWQ9ImZsb3djaGFydC1MMy0yMiIgZGF0YS1ub2RlPSJ0cnVlIiBkYXRhLWlkPSJMMyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTIwNS44MjIyNjU2MjUsIDY2My42Nzk2ODc1KSI+PHJlY3QgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciIgc3R5bGU9ImZpbGw6IzBiNmU0ZjsiIHJ4PSIwIiByeT0iMCIgeD0iLTEyMC4xOTkyMTg3NSIgeT0iLTI2IiB3aWR0aD0iMjQwLjM5ODQzNzUiIGhlaWdodD0iNTIiLz48ZyBjbGFzcz0ibGFiZWwiIHN0eWxlPSJjb2xvcjojZmZmOyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTExMi42OTkyMTg3NSwgLTE4LjUpIj48cmVjdC8+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjIyNS4zOTg0Mzc1IiBoZWlnaHQ9IjM3Ij48ZGl2IHN0eWxlPSJjb2xvcjogcmdiKDI1NSwgMjU1LCAyNTUpOyBkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCI+PHNwYW4gY2xhc3M9Im5vZGVMYWJlbCIgc3R5bGU9ImNvbG9yOiNmZmY7Ij48Yj5MT0c8L2I+PGJyIC8+VGhlIGxvZyByZXR1cm4gaXMgdGhlIG9iamVjdGl2ZS48L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9Im5vZGUgZGVmYXVsdCBkZWZhdWx0IGZsb3djaGFydC1sYWJlbCIgaWQ9ImZsb3djaGFydC1TMi0yNCIgZGF0YS1ub2RlPSJ0cnVlIiBkYXRhLWlkPSJTMiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQ4Mi41NDg4MjgxMjUsIDY2My42Nzk2ODc1KSI+PHJlY3QgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciIgc3R5bGU9ImZpbGw6IzhiMmY1ZjsiIHJ4PSIwIiByeT0iMCIgeD0iLTEwNi41MjczNDM3NSIgeT0iLTI2IiB3aWR0aD0iMjEzLjA1NDY4NzUiIGhlaWdodD0iNTIiLz48ZyBjbGFzcz0ibGFiZWwiIHN0eWxlPSJjb2xvcjojZmZmOyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTk5LjAyNzM0Mzc1LCAtMTguNSkiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTk4LjA1NDY4NzUiIGhlaWdodD0iMzciPjxkaXYgc3R5bGU9ImNvbG9yOiByZ2IoMjU1LCAyNTUsIDI1NSk7IGRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIj48c3BhbiBjbGFzcz0ibm9kZUxhYmVsIiBzdHlsZT0iY29sb3I6I2ZmZjsiPjxiPlNJTVBMRTwvYj4sIG9yIGxvZyBwbHVzIGFuPGJyIC8+ZXhwbGljaXQgdmFyaWFuY2UgY29ycmVjdGlvbjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0ibm9kZSBkZWZhdWx0IGRlZmF1bHQgZmxvd2NoYXJ0LWxhYmVsIiBpZD0iZmxvd2NoYXJ0LUUyLTI2IiBkYXRhLW5vZGU9InRydWUiIGRhdGEtaWQ9IkUyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNzY1LjgwNjY0MDYyNSwgNjYzLjY3OTY4NzUpIj48cmVjdCBjbGFzcz0iYmFzaWMgbGFiZWwtY29udGFpbmVyIiBzdHlsZT0iIiByeD0iMCIgcnk9IjAiIHg9Ii0xMjYuNzMwNDY4NzUiIHk9Ii0yNiIgd2lkdGg9IjI1My40NjA5Mzc1IiBoZWlnaHQ9IjUyIi8+PGcgY2xhc3M9ImxhYmVsIiBzdHlsZT0iIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTE5LjIzMDQ2ODc1LCAtMTguNSkiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMjM4LjQ2MDkzNzUiIGhlaWdodD0iMzciPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7Ij48c3BhbiBjbGFzcz0ibm9kZUxhYmVsIj48Yj5FSVRIRVI8L2I+IOKAlCB0aGVuIG5vcm1hbGlzZTxiciAvPmJ5IHZvbGF0aWxpdHksIHdoaWNoIG1hdHRlcnMgbW9yZTwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0ibm9kZSBkZWZhdWx0IGRlZmF1bHQgZmxvd2NoYXJ0LWxhYmVsIiBpZD0iZmxvd2NoYXJ0LUFMTC0yNyIgZGF0YS1ub2RlPSJ0cnVlIiBkYXRhLWlkPSJBTEwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk2OS43MDUwNzgxMjUsIDUzLjc1KSI+PHJlY3QgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciIgc3R5bGU9ImZpbGw6IzFmM2E1ZjsiIHJ4PSIwIiByeT0iMCIgeD0iLTIxMy45MjU3ODEyNSIgeT0iLTUzLjc1IiB3aWR0aD0iNDI3Ljg1MTU2MjUiIGhlaWdodD0iMTA3LjUiLz48ZyBjbGFzcz0ibGFiZWwiIHN0eWxlPSJjb2xvcjojZmZmOyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTIwNi40MjU3ODEyNSwgLTQ2LjI1KSI+PHJlY3QvPjxmb3JlaWduT2JqZWN0IHdpZHRoPSI0MTIuODUxNTYyNSIgaGVpZ2h0PSI5Mi41Ij48ZGl2IHN0eWxlPSJjb2xvcjogcmdiKDI1NSwgMjU1LCAyNTUpOyBkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCI+PHNwYW4gY2xhc3M9Im5vZGVMYWJlbCIgc3R5bGU9ImNvbG9yOiNmZmY7Ij48Yj5SZWdhcmRsZXNzIG9mIGJyYW5jaDwvYj48YnIgLz5Ob3JtYWxpc2UgYnkgdm9sYXRpbGl0eSBmaXJzdC48YnIgLz5TY3JlZW4gb3V0bGllcnMgaW4gc2ltcGxlIHNwYWNlLCB0aGVuIHRyYW5zZm9ybS48YnIgLz5OYW1lIGV2ZXJ5IGNvbHVtbiBmb3IgaXRzIGNvbnZlbnRpb24uPGJyIC8+QWdncmVnYXRlIGFjcm9zcyBhc3NldHMgYmVmb3JlIGNvbXBvdW5kaW5nIGFjcm9zcyB0aW1lLjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48L2c+PC9nPjwvZz48L3N2Zz4=" alt /></p>
-<h3 id="a-roadmap-for-building-this-correctly">14.3 A roadmap for
+<h3 id="a-roadmap-for-building-this-correctly">13.3 A roadmap for
 building this correctly</h3>
 <p>The roadmap has six stages, with a gate at the end of each. Stages 0
 through 2 establish consistent data and return calculations for the
@@ -5652,7 +5374,7 @@ Sharpe ratio in the tearsheet exceeds the compound growth of the equity
 curve by <span class="math inline">\(\hat\sigma_{\text{ann}}^2/2\)</span>.
 Equivalently, recomputing that Sharpe on log returns lowers it by <span class="math inline">\(\hat\sigma_{\text{ann}}/2\)</span> (§8.3). The
 team can state this without checking.</p>
-<h3 id="advice-for-someone-starting-today">14.4 Advice for someone
+<h3 id="advice-for-someone-starting-today">13.4 Advice for someone
 starting today</h3>
 <p>These recommendations condense the chapter for a practitioner
 starting work in this area.</p>
@@ -5692,7 +5414,7 @@ understates the early moves in any long price history.</li>
 worth more basis points than everything else in this chapter
 combined.</li>
 </ol>
-<h3 id="what-is-and-is-not-known">14.5 What is and is not known</h3>
+<h3 id="what-is-and-is-not-known">13.5 What is and is not known</h3>
 <p>This subsection states the epistemic status of the chapter as a
 whole.</p>
 <p><strong>Settled.</strong> All of Part I. The impossibility theorem,
@@ -5708,12 +5430,12 @@ finiteness are themselves fragile. The defensible position is that
 finite variance is a working assumption that fits daily liquid-equity
 data adequately. No one should rely on it for tail risk. The second
 question is whether maximising expected log wealth is a normative
-criterion (§7.1). Samuelson’s objection is mathematically correct. The
-practical case for fractional Kelly is nonetheless strong. The two
-positions do not contradict each other. The third question is whether
-the log-versus-level distinction in cointegration matters empirically
-for pairs trading (§6.4). Practitioners disagree, and the published
-evidence is thin.</p>
+criterion (§7.1). The objection from expected utility is mathematically
+correct. The practical case for fractional Kelly is nonetheless strong.
+The two positions do not contradict each other. The third question is
+whether the log-versus-level distinction in cointegration matters
+empirically for pairs trading (§6.4). Practitioners disagree, and the
+published evidence is thin.</p>
 <p><strong>Unknown, and the largest gap.</strong> No systematic
 empirical study of the log-versus-simple choice in machine-learning
 pipelines for finance appears in the published literature. Section 11
@@ -5735,7 +5457,7 @@ consequences are well understood. The machine-learning question, which
 is the one most practitioners are asking in 2026, rests more on
 inference than on evidence.</p>
 <blockquote>
-<h3 id="key-takeaways-13">§14 Key takeaways</h3>
+<h3 id="key-takeaways-12">§13 Key takeaways</h3>
 <ol type="1">
 <li>The subject rests on one bijection, one impossibility theorem, and
 one correction term.</li>
@@ -5754,6 +5476,318 @@ normative status of Kelly are not, and the machine-learning question has
 almost no direct published evidence behind it.</li>
 </ol>
 </blockquote>
+<hr />
+<h2 id="literature">14. Literature</h2>
+<p>This section records where the chapter’s results come from and where
+the sources disagree. The body does not depend on it. The literature
+written directly on the choice between the two conventions is small. <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1586656" target="_blank">Meucci (2010)</a>, <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1549328" target="_blank">Hudson &amp; Gregoriou (2015)</a>, <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=302811" target="_blank">Dorfleitner (2003)</a> and <a href="https://doi.org/10.1016/0304-405X(83)90056-9" target="_blank">Blume &amp; Stambaugh (1983)</a> are most of it. For the
+definitions, <a href="https://press.princeton.edu/books/hardcover/9780691043012/the-econometrics-of-financial-markets" target="_blank">Campbell, Lo &amp; MacKinlay (1997)</a> treat them in
+Chapter 1 and are the standard reference for the empirical methods of
+§6. <a href="https://onlinelibrary.wiley.com/doi/book/10.1002/9780470644560" target="_blank">Tsay (2010)</a> covers the definitions and the
+volatility models, and is the most directly usable of the books for
+implementation.</p>
+<p>§1. <a href="https://www.numdam.org/item/ASENS_1900_3_17__21_0/" target="_blank">Bachelier (1900)</a> modelled the price as an arithmetic
+Brownian motion and noted himself that this permits negative prices. <a href="https://doi.org/10.1287/opre.7.2.145" target="_blank">Osborne
+(1959)</a>, writing in <em>Operations Research</em>, argued for the log
+price on psychophysical grounds. <a href="https://www.jstor.org/stable/2350970" target="_blank">Mandelbrot
+(1963)</a> found fat tails in cotton prices and challenged the
+assumption of finite variance. <a href="https://doi.org/10.1142/9789814566926_0002" target="_blank">Samuelson (1965)</a> gave the martingale formalisation
+of efficiency and the geometric Brownian motion framing. <a href="https://www.jstor.org/stable/2350752" target="_blank">Fama
+(1965)</a> was the empirical companion. Through it the log convention
+became standard in empirical finance. <a href="https://www.jstor.org/stable/1831029" target="_blank">Black &amp;
+Scholes (1973)</a> and <a href="https://econpapers.repec.org/RePEc:rje:bellje:v:4:y:1973:i:spring:p:141-183" target="_blank">Merton (1973)</a> built option pricing on lognormal
+prices. <a href="https://www.jstor.org/stable/1912773" target="_blank">Engle (1982)</a> made the conditional variance of log
+returns the modelled object. <a href="https://archive.org/details/randomcharactero00coot" target="_blank">Cootner (1964)</a> collected the random-walk literature,
+including the first English translation of Bachelier. The transformation
+family of §1.4 is due to <a href="https://www.jstor.org/stable/2984418" target="_blank">Box &amp; Cox (1964)</a>.</p>
+<p>§2. <a href="https://archive.org/details/lecturesonfuncti0000jacz" target="_blank">Aczél (1966)</a> is the standard reference for the
+Cauchy equations in the impossibility proof. <a href="https://doi.org/10.2469/faj.v48.n3.26" target="_blank">Booth &amp;
+Fama (1992)</a> set out the diversification return, and <a href="https://arxiv.org/abs/1109.1256" target="_blank">Willenbrock
+(2011)</a> gives the clearest exposition of the identity and argues that
+it is an artefact of rebalancing. Booth co-founded Dimensional Fund
+Advisors, which sells diversified portfolios. Practitioner sources on
+this quantity come from firms that sell diversification, and that
+interest bears on their framing of it as a “return”. The arithmetic is
+not in dispute.</p>
+<p>§3 and §4. <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2900447" target="_blank">Bessembinder (2018)</a> documents the skewness of
+compound stock returns over long horizons. <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1549328" target="_blank">Hudson &amp; Gregoriou (2015)</a> work through the
+empirical consequences of the convention on real data, and <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=302811" target="_blank">Dorfleitner (2003)</a> shows that conclusions about
+distributions can reverse with it. <a href="http://www-stat.wharton.upenn.edu/~steele/Resources/FTSResources/StylizedFacts/Cont2001.pdf" target="_blank">Cont (2001)</a> is the usual list of stylized facts. <a href="https://link.springer.com/book/10.1007/978-1-4939-2614-5" target="_blank">Ruppert &amp; Matteson (2015)</a> cover transformations
+and distributions with R code. <a href="https://www.cambridge.org/core/books/theory-of-financial-risk-and-derivative-pricing/1F3EBA5D6D3D4C2BA30ABEEEBAB50B03" target="_blank">Bouchaud &amp; Potters (2003)</a> give a physicist’s
+account of how badly the Gaussian assumption fails, and <a href="https://press.princeton.edu/books/hardcover/9780691166278/quantitative-risk-management" target="_blank">McNeil, Frey &amp; Embrechts (2015)</a> treat tail
+modelling and the convention question in risk-factor mapping.</p>
+<p>§6. Fractional differencing comes from <a href="https://doi.org/10.1111/j.1467-9892.1980.tb00297.x" target="_blank">Granger &amp; Joyeux (1980)</a> and <a href="https://doi.org/10.1093/biomet/68.1.165" target="_blank">Hosking
+(1981)</a>, and <a href="https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086" target="_blank">López de Prado (2018)</a> applied it to finance. <a href="https://www.jstor.org/stable/1912773" target="_blank">Engle
+(1982)</a> and <a href="https://doi.org/10.1016/0304-4076(86)90063-1" target="_blank">Bollerslev (1986)</a> give ARCH and GARCH. <a href="https://www.jstor.org/stable/2938260" target="_blank">Nelson
+(1991)</a> gives EGARCH, and <a href="https://ideas.repec.org/a/jae/japmet/v20y2005i7p873-889.html" target="_blank">Hansen &amp; Lunde (2005)</a> test how hard GARCH(1,1)
+is to beat out of sample. <a href="https://www.nber.org/papers/w6961" target="_blank">Andersen, Bollerslev, Diebold &amp; Labys (2001)</a>
+report that log realized volatility is close to Gaussian, their 2003
+paper develops the forecasting framework, and <a href="https://ideas.repec.org/p/oxf/wpaper/71.html" target="_blank">Barndorff-Nielsen &amp; Shephard (2002)</a> give the
+asymptotic theory. <a href="https://doi.org/10.1093/jjfinec/nbp001" target="_blank">Corsi (2009)</a> gives the HAR model. <a href="https://link.springer.com/book/10.1007/978-0-387-40101-0" target="_blank">Shreve (2004)</a> covers the Itô calculus. Cointegration
+follows <a href="https://www.jstor.org/stable/1913236" target="_blank">Engle &amp; Granger (1987)</a> and <a href="https://www.jstor.org/stable/2938278" target="_blank">Johansen
+(1991)</a>. <a href="https://pages.stern.nyu.edu/~dbackus/GE_asset_pricing/CampbellShiller%20RFS%2088.PDF" target="_blank">Campbell &amp; Shiller (1988)</a> log-linearised the
+present-value relation, <a href="https://www.jstor.org/stable/2233809" target="_blank">Campbell (1991)</a> used it to decompose return
+variance, and <a href="https://doi.org/10.1111/j.1540-6261.2011.01671.x" target="_blank">Cochrane (2011)</a> gives a later synthesis. The
+inference tools come from <a href="https://doi.org/10.1093/rfs/1.1.41" target="_blank">Lo &amp; MacKinlay (1988)</a>, <a href="https://www.jstor.org/stable/1837056" target="_blank">Hansen &amp;
+Hodrick (1980)</a>, <a href="https://www.jstor.org/stable/1913610" target="_blank">Newey &amp; West (1987)</a> and <a href="https://doi.org/10.1016/S0304-405X(99)00041-0" target="_blank">Stambaugh (1999)</a>.</p>
+<p>§7. <a href="https://www.princeton.edu/~wbialek/rome/refs/kelly_56.pdf" target="_blank">Kelly (1956)</a> derived the growth criterion in
+information theory, and <a href="https://www.jstor.org/stable/1826282" target="_blank">Latané (1959)</a> derived it independently in finance.
+<a href="https://finance.martinsewell.com/money-management/Samuelson1971.pdf" target="_blank">Samuelson (1971)</a> criticised it, <a href="https://doi.org/10.1016/0304-405X(74)90009-9" target="_blank">Merton &amp; Samuelson (1974)</a> formalised the
+criticism, and <a href="http://www-stat.wharton.upenn.edu/~steele/Courses/434F2005/Context/Kelly%20Resources/Samuelson1979.pdf" target="_blank">Samuelson (1979)</a> restated it in words of one
+syllable, except the last. <a href="https://doi.org/10.1111/j.1540-6261.1976.tb03213.x" target="_blank">Markowitz (1976)</a> defended the criterion, and <a href="https://gwern.net/doc/statistics/decision/2006-thorp.pdf" target="_blank">Thorp (2006)</a> makes the applied case for fractional
+sizing. The disagreement among these authors remains open, and reading
+both sides is more useful than reading either. The invariant, projection
+and pricing pipeline comes from <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1586656" target="_blank">Meucci (2010)</a>. <a href="https://link.springer.com/book/10.1007/978-3-540-27904-4" target="_blank">Meucci (2005)</a> develops it systematically, and <a href="https://www.jstor.org/stable/1831028" target="_blank">Fama &amp;
+MacBeth (1973)</a> give the cross-sectional regression method that
+requires simple returns.</p>
+<p>§9. <a href="https://doi.org/10.1016/0304-405X(83)90056-9" target="_blank">Blume &amp; Stambaugh (1983)</a> showed that the
+computation of returns can create an apparent size effect. <a href="https://doi.org/10.1016/0304-405X(83)90055-7" target="_blank">Roll
+(1983)</a>, in the same journal issue, is the companion paper. The
+idiosyncratic-volatility results of <a href="https://doi.org/10.1111/j.1540-6261.2006.00836.x" target="_blank">Ang, Hodrick, Xing &amp; Zhang (2006)</a> use simple
+returns.</p>
+<p>§11. The retransformation literature that the chapter draws on comes
+mainly from outside finance. <a href="https://www.jstor.org/stable/1909517" target="_blank">Goldberger
+(1968)</a> stated the lognormal bias, <a href="https://people.stat.sc.edu/hoyen/PastTeaching/STAT704-2022/Notes/Smearing.pdf" target="_blank">Duan (1983)</a> proposed the smearing estimator, and <a href="https://ideas.repec.org/a/eee/jhecon/v17y1998i3p283-295.html" target="_blank">Manning (1998)</a> showed that heteroskedasticity breaks
+smearing too. This work, from health economics, maps most directly onto
+the finance case, and finance has largely not imported it. <a href="https://arxiv.org/abs/1603.02754" target="_blank">Chen &amp;
+Guestrin (2016)</a> and <a href="https://papers.nips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html" target="_blank">Ke et al. (2017)</a> document the histogram construction
+behind the invariance argument. <a href="https://proceedings.neurips.cc/paper_files/paper/2022/file/0378c7692da36807bdec87ab043cdadc-Paper-Datasets_and_Benchmarks.pdf" target="_blank">Grinsztajn et al. (2022)</a> analyse why tree models and
+neural networks differ on tabular data, and <a href="https://arxiv.org/abs/2106.03253" target="_blank">Shwartz-Ziv
+&amp; Armon (2022)</a> is a companion benchmark. <a href="https://www.nber.org/papers/w25398" target="_blank">Gu, Kelly
+&amp; Xiu (2020)</a> is the benchmark study of machine learning in asset
+pricing. Its treatment of the inputs, which ranks each characteristic
+cross-sectionally and maps it to <span class="math inline">\([-1,
+1]\)</span>, is as much a part of the benchmark as its comparison of
+models. <a href="https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086" target="_blank">López de Prado (2018)</a> also covers purged
+cross-validation. The book is idiosyncratic and sometimes
+over-claims.</p>
+<p>§12. The RiskMetrics technical document (<a href="https://www.msci.com/documents/10199/5915b101-4206-4ba0-aee2-3449d5c7e95a" target="_blank">J.P. Morgan / Reuters, 1996</a>) is the founding
+document of modern market-risk practice. It is a firm’s technical
+document.</p>
+<p><strong>Recommended reading</strong></p>
+<ol type="1">
+<li><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1586656" target="_blank">Meucci (2010)</a>, for the distinction between
+aggregation across securities and across time, in three pages.</li>
+<li><a href="https://press.princeton.edu/books/hardcover/9780691043012/the-econometrics-of-financial-markets" target="_blank">Campbell, Lo &amp; MacKinlay (1997)</a>, Chapter 1, for
+careful definitions.</li>
+<li><a href="http://www-stat.wharton.upenn.edu/~steele/Resources/FTSResources/StylizedFacts/Cont2001.pdf" target="_blank">Cont (2001)</a>, for the empirical properties of return
+data. For work on machine-learning features, read <a href="https://proceedings.neurips.cc/paper_files/paper/2022/file/0378c7692da36807bdec87ab043cdadc-Paper-Datasets_and_Benchmarks.pdf" target="_blank">Grinsztajn et al. (2022)</a> instead.</li>
+<li><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1549328" target="_blank">Hudson &amp; Gregoriou (2015)</a>, for the empirical
+consequences of the choice.</li>
+<li><a href="https://ideas.repec.org/a/eee/jhecon/v17y1998i3p283-295.html" target="_blank">Manning (1998)</a>, for the retransformation
+problem.</li>
+</ol>
+<hr />
+<h2 id="13-foundational-references">15. References</h2>
+<p>The list contains every work cited in this chapter and further works
+on its subjects.</p>
+<h3 id="books">Books</h3>
+<ul>
+<li><strong>Aczél, J. (1966).</strong> <a href="https://archive.org/details/lecturesonfuncti0000jacz"><em>Lectures
+on Functional Equations and Their Applications.</em></a> Academic
+Press.</li>
+<li><strong>Bouchaud, J.-P. &amp; Potters, M. (2003).</strong> <a href="https://www.cambridge.org/core/books/theory-of-financial-risk-and-derivative-pricing/1F3EBA5D6D3D4C2BA30ABEEEBAB50B03"><em>Theory
+of Financial Risk and Derivative Pricing</em>, 2nd ed.</a> Cambridge
+University Press.</li>
+<li><strong>Campbell, J. Y., Lo, A. W. &amp; MacKinlay, A. C.
+(1997).</strong> <a href="https://press.princeton.edu/books/hardcover/9780691043012/the-econometrics-of-financial-markets"><em>The
+Econometrics of Financial Markets.</em></a> Princeton University
+Press.</li>
+<li><strong>Cootner, P. H., ed. (1964).</strong> <a href="https://archive.org/details/randomcharactero00coot"><em>The Random
+Character of Stock Market Prices.</em></a> MIT Press.</li>
+<li><strong>J.P. Morgan / Reuters (1996).</strong> <a href="https://www.msci.com/documents/10199/5915b101-4206-4ba0-aee2-3449d5c7e95a"><em>RiskMetrics
+— Technical Document</em>, 4th ed.</a></li>
+<li><strong>López de Prado, M. (2018).</strong> <a href="book-summaries/advances_in_financial_machine_learning.html" class="book-summary" title="Book abstract">📖</a> <a href="https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086"><em>Advances
+in Financial Machine Learning.</em></a> Wiley.</li>
+<li><strong>McNeil, A. J., Frey, R. &amp; Embrechts, P. (2015).</strong>
+<a href="book-summaries/quantitative_risk_management.html" class="book-summary" title="Book abstract">📖</a> <a href="https://press.princeton.edu/books/hardcover/9780691166278/quantitative-risk-management"><em>Quantitative
+Risk Management</em>, revised ed.</a> Princeton University Press.</li>
+<li><strong>Meucci, A. (2005).</strong> <a href="https://link.springer.com/book/10.1007/978-3-540-27904-4"><em>Risk
+and Asset Allocation.</em></a> Springer.</li>
+<li><strong>Ruppert, D. &amp; Matteson, D. S. (2015).</strong> <a href="https://link.springer.com/book/10.1007/978-1-4939-2614-5"><em>Statistics
+and Data Analysis for Financial Engineering</em>, 2nd ed.</a>
+Springer.</li>
+<li><strong>Shreve, S. E. (2004).</strong> <a href="https://link.springer.com/book/10.1007/978-0-387-40101-0"><em>Stochastic
+Calculus for Finance II: Continuous-Time Models.</em></a> Springer.</li>
+<li><strong>Tsay, R. S. (2010).</strong> <a href="https://onlinelibrary.wiley.com/doi/book/10.1002/9780470644560"><em>Analysis
+of Financial Time Series</em>, 3rd ed.</a> Wiley.</li>
+</ul>
+<h3 id="papers">Papers</h3>
+<ul>
+<li><strong>Andersen, T. G., Bollerslev, T., Diebold, F. X. &amp; Labys,
+P. (2001).</strong> <a href="https://www.nber.org/papers/w6961">“The
+Distribution of Realized Exchange Rate Volatility.”</a> <em>Journal of
+the American Statistical Association</em> 96(453), 42–55.</li>
+<li><strong>Andersen, T. G., Bollerslev, T., Diebold, F. X. &amp; Labys,
+P. (2003).</strong> <a href="https://www.nber.org/papers/w8160">“Modeling and Forecasting
+Realized Volatility.”</a> <em>Econometrica</em> 71(2), 579–625.</li>
+<li><strong>Ang, A., Hodrick, R. J., Xing, Y. &amp; Zhang, X.
+(2006).</strong> <a href="https://doi.org/10.1111/j.1540-6261.2006.00836.x">“The
+Cross-Section of Volatility and Expected Returns.”</a> <em>Journal of
+Finance</em> 61(1), 259–299. [[paywalled]]</li>
+<li><strong>Bachelier, L. (1900).</strong> <a href="https://www.numdam.org/item/ASENS_1900_3_17__21_0/">“Théorie de la
+spéculation.”</a> <em>Annales scientifiques de l’École Normale
+Supérieure</em> (3) 17, 21–86.</li>
+<li><strong>Barndorff-Nielsen, O. E. &amp; Shephard, N. (2002).</strong>
+<a href="https://ideas.repec.org/p/oxf/wpaper/71.html">“Econometric
+Analysis of Realised Volatility and Its Use in Estimating Stochastic
+Volatility Models.”</a> <em>Journal of the Royal Statistical Society,
+Series B</em> 64(2), 253–280.</li>
+<li><strong>Bessembinder, H. (2018).</strong> <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2900447">“Do
+Stocks Outperform Treasury Bills?”</a> <em>Journal of Financial
+Economics</em> 129(3), 440–457.</li>
+<li><strong>Black, F. &amp; Scholes, M. (1973).</strong> <a href="https://www.jstor.org/stable/1831029">“The Pricing of Options and
+Corporate Liabilities.”</a> <em>Journal of Political Economy</em> 81(3),
+637–654. [[paywalled]]</li>
+<li><strong>Blume, M. E. &amp; Stambaugh, R. F. (1983).</strong> <a href="https://doi.org/10.1016/0304-405X(83)90056-9">“Biases in Computed
+Returns: An Application to the Size Effect.”</a> <em>Journal of
+Financial Economics</em> 12(3), 387–404. [[paywalled]]</li>
+<li><strong>Bollerslev, T. (1986).</strong> <a href="https://doi.org/10.1016/0304-4076(86)90063-1">“Generalized
+Autoregressive Conditional Heteroskedasticity.”</a> <em>Journal of
+Econometrics</em> 31(3), 307–327. [[paywalled]]</li>
+<li><strong>Booth, D. G. &amp; Fama, E. F. (1992).</strong> <a href="https://doi.org/10.2469/faj.v48.n3.26">“Diversification Returns
+and Asset Contributions.”</a> <em>Financial Analysts Journal</em> 48(3),
+26–32. [[paywalled]]</li>
+<li><strong>Box, G. E. P. &amp; Cox, D. R. (1964).</strong> <a href="https://www.jstor.org/stable/2984418">“An Analysis of
+Transformations.”</a> <em>Journal of the Royal Statistical Society,
+Series B</em> 26(2), 211–252. [[paywalled]]</li>
+<li><strong>Campbell, J. Y. &amp; Shiller, R. J. (1988).</strong> <a href="https://pages.stern.nyu.edu/~dbackus/GE_asset_pricing/CampbellShiller%20RFS%2088.PDF">“The
+Dividend-Price Ratio and Expectations of Future Dividends and Discount
+Factors.”</a> <em>Review of Financial Studies</em> 1(3), 195–228. Also
+<a href="https://www.nber.org/papers/w2100">NBER w2100</a>.</li>
+<li><strong>Campbell, J. Y. (1991).</strong> <a href="https://www.jstor.org/stable/2233809">“A Variance Decomposition
+for Stock Returns.”</a> <em>The Economic Journal</em> 101(405), 157–179.
+[[paywalled]]</li>
+<li><strong>Chen, T. &amp; Guestrin, C. (2016).</strong> <a href="https://arxiv.org/abs/1603.02754">“XGBoost: A Scalable Tree
+Boosting System.”</a> <em>KDD ’16</em>, 785–794.</li>
+<li><strong>Cochrane, J. H. (2011).</strong> <a href="https://doi.org/10.1111/j.1540-6261.2011.01671.x">“Presidential
+Address: Discount Rates.”</a> <em>Journal of Finance</em> 66(4),
+1047–1108.</li>
+<li><strong>Cont, R. (2001).</strong> <a href="http://www-stat.wharton.upenn.edu/~steele/Resources/FTSResources/StylizedFacts/Cont2001.pdf">“Empirical
+Properties of Asset Returns: Stylized Facts and Statistical Issues.”</a>
+<em>Quantitative Finance</em> 1(2), 223–236.</li>
+<li><strong>Corsi, F. (2009).</strong> <a href="https://doi.org/10.1093/jjfinec/nbp001">“A Simple Approximate
+Long-Memory Model of Realized Volatility.”</a> <em>Journal of Financial
+Econometrics</em> 7(2), 174–196. [[paywalled]]</li>
+<li><strong>Dorfleitner, G. (2003).</strong> <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=302811">“Why
+the Return Notion Matters.”</a> <em>International Journal of Theoretical
+and Applied Finance</em> 6(1), 73–88.</li>
+<li><strong>Duan, N. (1983).</strong> <a href="https://people.stat.sc.edu/hoyen/PastTeaching/STAT704-2022/Notes/Smearing.pdf">“Smearing
+Estimate: A Nonparametric Retransformation Method.”</a> <em>Journal of
+the American Statistical Association</em> 78(383), 605–610.</li>
+<li><strong>Engle, R. F. &amp; Granger, C. W. J. (1987).</strong> <a href="https://www.jstor.org/stable/1913236">“Co-integration and Error
+Correction: Representation, Estimation, and Testing.”</a>
+<em>Econometrica</em> 55(2), 251–276. [[paywalled]]</li>
+<li><strong>Engle, R. F. (1982).</strong> <a href="https://www.jstor.org/stable/1912773">“Autoregressive Conditional
+Heteroscedasticity with Estimates of the Variance of United Kingdom
+Inflation.”</a> <em>Econometrica</em> 50(4), 987–1007.
+[[paywalled]]</li>
+<li><strong>Fama, E. F. &amp; MacBeth, J. D. (1973).</strong> <a href="https://www.jstor.org/stable/1831028">“Risk, Return, and
+Equilibrium: Empirical Tests.”</a> <em>Journal of Political Economy</em>
+81(3), 607–636. [[paywalled]]</li>
+<li><strong>Fama, E. F. (1965).</strong> <a href="https://www.jstor.org/stable/2350752">“The Behavior of
+Stock-Market Prices.”</a> <em>Journal of Business</em> 38(1), 34–105.
+[[paywalled]]</li>
+<li><strong>Goldberger, A. S. (1968).</strong> <a href="https://www.jstor.org/stable/1909517">“The Interpretation and
+Estimation of Cobb-Douglas Functions.”</a> <em>Econometrica</em> 36(3),
+464–472. [[paywalled]]</li>
+<li><strong>Granger, C. W. J. &amp; Joyeux, R. (1980).</strong> <a href="https://doi.org/10.1111/j.1467-9892.1980.tb00297.x">“An
+Introduction to Long-Memory Time Series Models and Fractional
+Differencing.”</a> <em>Journal of Time Series Analysis</em> 1(1), 15–29.
+[[paywalled]]</li>
+<li><strong>Grinsztajn, L., Oyallon, E. &amp; Varoquaux, G.
+(2022).</strong> <a href="https://proceedings.neurips.cc/paper_files/paper/2022/file/0378c7692da36807bdec87ab043cdadc-Paper-Datasets_and_Benchmarks.pdf">“Why
+Do Tree-Based Models Still Outperform Deep Learning on Typical Tabular
+Data?”</a> <em>NeurIPS Datasets and Benchmarks.</em></li>
+<li><strong>Gu, S., Kelly, B. &amp; Xiu, D. (2020).</strong> <a href="https://www.nber.org/papers/w25398">“Empirical Asset Pricing via
+Machine Learning.”</a> <em>Review of Financial Studies</em> 33(5),
+2223–2273.</li>
+<li><strong>Hansen, L. P. &amp; Hodrick, R. J. (1980).</strong> <a href="https://www.jstor.org/stable/1837056">“Forward Exchange Rates as
+Optimal Predictors of Future Spot Rates.”</a> <em>Journal of Political
+Economy</em> 88(5), 829–853. [[paywalled]]</li>
+<li><strong>Hansen, P. R. &amp; Lunde, A. (2005).</strong> <a href="https://ideas.repec.org/a/jae/japmet/v20y2005i7p873-889.html">“A
+Forecast Comparison of Volatility Models: Does Anything Beat a
+GARCH(1,1)?”</a> <em>Journal of Applied Econometrics</em> 20(7),
+873–889.</li>
+<li><strong>Hosking, J. R. M. (1981).</strong> <a href="https://doi.org/10.1093/biomet/68.1.165">“Fractional
+Differencing.”</a> <em>Biometrika</em> 68(1), 165–176.
+[[paywalled]]</li>
+<li><strong>Hudson, R. S. &amp; Gregoriou, A. (2015).</strong> <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1549328">“Calculating
+and Comparing Security Returns Is Harder Than You Think: A Comparison
+Between Logarithmic and Simple Returns.”</a> <em>International Review of
+Financial Analysis</em> 38, 151–162. <a href="https://doi.org/10.1016/j.irfa.2014.10.008">[DOI]</a></li>
+<li><strong>Johansen, S. (1991).</strong> <a href="https://www.jstor.org/stable/2938278">“Estimation and Hypothesis
+Testing of Cointegration Vectors in Gaussian Vector Autoregressive
+Models.”</a> <em>Econometrica</em> 59(6), 1551–1580. [[paywalled]]</li>
+<li><strong>Ke, G. et al. (2017).</strong> <a href="https://papers.nips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html">“LightGBM:
+A Highly Efficient Gradient Boosting Decision Tree.”</a> <em>NeurIPS
+30.</em></li>
+<li><strong>Kelly, J. L., Jr. (1956).</strong> <a href="https://www.princeton.edu/~wbialek/rome/refs/kelly_56.pdf">“A New
+Interpretation of Information Rate.”</a> <em>Bell System Technical
+Journal</em> 35(4), 917–926.</li>
+<li><strong>Latané, H. A. (1959).</strong> <a href="https://www.jstor.org/stable/1826282">“Criteria for Choice Among
+Risky Ventures.”</a> <em>Journal of Political Economy</em> 67(2),
+144–155. [[paywalled]]</li>
+<li><strong>Lo, A. W. &amp; MacKinlay, A. C. (1988).</strong> <a href="https://doi.org/10.1093/rfs/1.1.41">“Stock Market Prices Do Not
+Follow Random Walks: Evidence from a Simple Specification Test.”</a>
+<em>Review of Financial Studies</em> 1(1), 41–66.</li>
+<li><strong>Mandelbrot, B. (1963).</strong> <a href="https://www.jstor.org/stable/2350970">“The Variation of Certain
+Speculative Prices.”</a> <em>Journal of Business</em> 36(4), 394–419.
+[[paywalled]]</li>
+<li><strong>Manning, W. G. (1998).</strong> <a href="https://ideas.repec.org/a/eee/jhecon/v17y1998i3p283-295.html">“The
+Logged Dependent Variable, Heteroscedasticity, and the Retransformation
+Problem.”</a> <em>Journal of Health Economics</em> 17(3), 283–295.</li>
+<li><strong>Markowitz, H. M. (1976).</strong> <a href="https://doi.org/10.1111/j.1540-6261.1976.tb03213.x">“Investment
+for the Long Run: New Evidence for an Old Rule.”</a> <em>Journal of
+Finance</em> 31(5), 1273–1286. [[paywalled]]</li>
+<li><strong>Merton, R. C. &amp; Samuelson, P. A. (1974).</strong> <a href="https://doi.org/10.1016/0304-405X(74)90009-9">“Fallacy of the
+Log-Normal Approximation to Optimal Portfolio Decision-Making Over Many
+Periods.”</a> <em>Journal of Financial Economics</em> 1(1), 67–94.
+[[paywalled]]</li>
+<li><strong>Merton, R. C. (1973).</strong> <a href="https://econpapers.repec.org/RePEc:rje:bellje:v:4:y:1973:i:spring:p:141-183">“Theory
+of Rational Option Pricing.”</a> <em>Bell Journal of Economics and
+Management Science</em> 4(1), 141–183.</li>
+<li><strong>Meucci, A. (2010).</strong> <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1586656">“Quant
+Nugget 2: Linear vs. Compounded Returns — Common Pitfalls in Portfolio
+Management.”</a> <em>GARP Risk Professional</em>, April 2010,
+49–51.</li>
+<li><strong>Nelson, D. B. (1991).</strong> <a href="https://www.jstor.org/stable/2938260">“Conditional
+Heteroskedasticity in Asset Returns: A New Approach.”</a>
+<em>Econometrica</em> 59(2), 347–370. [[paywalled]]</li>
+<li><strong>Newey, W. K. &amp; West, K. D. (1987).</strong> <a href="https://www.jstor.org/stable/1913610">“A Simple, Positive
+Semi-Definite, Heteroskedasticity and Autocorrelation Consistent
+Covariance Matrix.”</a> <em>Econometrica</em> 55(3), 703–708.
+[[paywalled]]</li>
+<li><strong>Osborne, M. F. M. (1959).</strong> <a href="https://doi.org/10.1287/opre.7.2.145">“Brownian Motion in the
+Stock Market.”</a> <em>Operations Research</em> 7(2), 145–173.
+[[paywalled]]</li>
+<li><strong>Roll, R. (1983).</strong> <a href="https://doi.org/10.1016/0304-405X(83)90055-7">“On Computing Mean
+Returns and the Small Firm Premium.”</a> <em>Journal of Financial
+Economics</em> 12(3), 371–386. [[paywalled]]</li>
+<li><strong>Samuelson, P. A. (1965).</strong> <a href="https://doi.org/10.1142/9789814566926_0002">“Proof That Properly
+Anticipated Prices Fluctuate Randomly.”</a> <em>Industrial Management
+Review</em> 6(2), 41–49. [[paywalled]] The link is to the World
+Scientific reprint. The original journal is not online.</li>
+<li><strong>Samuelson, P. A. (1971).</strong> <a href="https://finance.martinsewell.com/money-management/Samuelson1971.pdf">“The
+‘Fallacy’ of Maximizing the Geometric Mean in Long Sequences of
+Investing or Gambling.”</a> <em>Proceedings of the National Academy of
+Sciences</em> 68, 2493–2496.</li>
+<li><strong>Samuelson, P. A. (1979).</strong> <a href="http://www-stat.wharton.upenn.edu/~steele/Courses/434F2005/Context/Kelly%20Resources/Samuelson1979.pdf">“Why
+We Should Not Make Mean Log of Wealth Big Though Years to Act Are
+Long.”</a> <em>Journal of Banking and Finance</em> 3(4), 305–307.</li>
+<li><strong>Shwartz-Ziv, R. &amp; Armon, A. (2022).</strong> <a href="https://arxiv.org/abs/2106.03253">“Tabular Data: Deep Learning Is
+Not All You Need.”</a> <em>Information Fusion</em> 81, 84–90.</li>
+<li><strong>Stambaugh, R. F. (1999).</strong> <a href="https://doi.org/10.1016/S0304-405X(99)00041-0">“Predictive
+Regressions.”</a> <em>Journal of Financial Economics</em> 54(3),
+375–421. [[paywalled]]</li>
+<li><strong>Thorp, E. O. (2006).</strong> <a href="https://gwern.net/doc/statistics/decision/2006-thorp.pdf">“The
+Kelly Criterion in Blackjack, Sports Betting, and the Stock Market.”</a>
+In <em>Handbook of Asset and Liability Management</em>, Vol. 1, 385–428.
+North-Holland.</li>
+<li><strong>Willenbrock, S. (2011).</strong> <a href="https://arxiv.org/abs/1109.1256">“Diversification Return,
+Portfolio Rebalancing, and the Commodity Return Puzzle.”</a>
+<em>Financial Analysts Journal</em> 67(4), 42–49.</li>
+</ul>
 <hr />
 <h2 id="appendix-a-concepts-and-prerequisites">Appendix A: Concepts and
 prerequisites</h2>
@@ -5818,12 +5852,12 @@ invariance</a></td>
 </tr>
 <tr>
 <td><a href="#a10">A.10 Heavy tails and the tail index</a></td>
-<td>§1.5, §4.3, §14.5</td>
+<td>§1.5, §4.3, §13.5</td>
 </tr>
 <tr>
 <td><a href="#a11">A.11 Infinite divisibility and Lévy
 processes</a></td>
-<td>§4.2, §14.1</td>
+<td>§4.2, §13.1</td>
 </tr>
 <tr>
 <td><a href="#a12">A.12 Likelihood ratios and the power of a
@@ -6213,9 +6247,9 @@ a regularly varying right tail with tail index <span class="math inline">\(\alph
 equity returns are typically <span class="math inline">\(\alpha \approx
 3\)</span>–<span class="math inline">\(5\)</span>. The variance is
 finite, and the fourth moment is marginal.</p>
-<p><strong>Why it appears here.</strong> §1.5 presents Mandelbrot’s
-stable-Paretian challenge, under which <span class="math inline">\(\alpha &lt; 2\)</span> and the variance is
-infinite. §4.3 gives the modern estimates, and §14.5 flags finite
+<p><strong>Why it appears here.</strong> §1.5 presents the
+stable-Paretian alternative, under which <span class="math inline">\(\alpha &lt; 2\)</span> and the variance is
+infinite. §4.3 gives the modern estimates, and §13.5 flags finite
 variance as an assumption needed for its variance-based
 approximations.</p>
 <p><strong>Deeper.</strong> Embrechts, Klüppelberg &amp; Mikosch,
@@ -6249,7 +6283,7 @@ increments).</p>
 <p><strong>Why it appears here.</strong> §4.2 uses it as the decisive
 argument. Consistency across horizons requires the <em>additive</em>
 quantity to be infinitely divisible, and only log returns are additive.
-§14.1 restates the closure result among the consequences of the
+§13.1 restates the closure result among the consequences of the
 chapter’s three generative ideas.</p>
 <p><strong>Deeper.</strong> Sato, <em>Lévy Processes and Infinitely
 Divisible Distributions</em>; Cont &amp; Tankov, <em>Financial Modelling
@@ -6949,101 +6983,6 @@ is rally-sensitive. It notes that Huber and quantile losses shrink the
 difference by down-weighting the tails in both conventions.</p>
 <p><strong>Deeper.</strong> Huber, <em>Robust Statistics</em>, 2nd ed.;
 Koenker, <em>Quantile Regression</em>.</p>
-<hr />
-<h2 id="appendix-b-additional-works-cited">Appendix B: Additional works
-cited</h2>
-<p>This appendix lists works cited in passing in the main text that do
-not appear in §13.</p>
-<ul>
-<li><strong>Aczél, J. (1966).</strong> <a href="https://archive.org/details/lecturesonfuncti0000jacz"><em>Lectures
-on Functional Equations and Their Applications.</em></a> Academic Press.
-— The standard reference for the Cauchy equations used in the
-impossibility proof of §2.2, including the regularity conditions that
-allow measurability to replace continuity.</li>
-<li>Andersen, T. G., Bollerslev, T., Diebold, F. X. &amp; Labys, P.
-(2001). <a href="https://www.nber.org/papers/w6961">“The Distribution of
-Realized Exchange Rate Volatility.”</a> <em>Journal of the American
-Statistical Association</em> 96(453), 42–55. — The empirical companion
-to their 2003 <em>Econometrica</em> paper. The paper is the source of
-the observation that log realized volatility is close to Gaussian
-(§6.2).</li>
-<li>Ang, A., Hodrick, R. J., Xing, Y. &amp; Zhang, X. (2006). <a href="https://doi.org/10.1111/j.1540-6261.2006.00836.x">“The
-Cross-Section of Volatility and Expected Returns.”</a> <em>Journal of
-Finance</em> 61(1), 259–299. [[paywalled]] — The
-idiosyncratic-volatility puzzle referenced in §9.3. The authors compute
-it on simple returns, so the bias described there does not apply.</li>
-<li>Box, G. E. P. &amp; Cox, D. R. (1964). <a href="https://www.jstor.org/stable/2984418">“An Analysis of
-Transformations.”</a> <em>Journal of the Royal Statistical Society,
-Series B</em> 26(2), 211–252. [[paywalled]] — The transformation family
-of §1.4, and the general theory of variance-stabilising transforms
-behind §2.5.</li>
-<li><strong>Campbell, J. Y. (1991).</strong> <a href="https://www.jstor.org/stable/2233809">“A Variance Decomposition
-for Stock Returns.”</a> <em>The Economic Journal</em> 101(405), 157–179.
-[[paywalled]] — Decomposes realised return variance into cash-flow news
-and discount-rate news using the log-linearisation of §6.5.</li>
-<li><strong>Chen, T. &amp; Guestrin, C. (2016).</strong> <a href="https://arxiv.org/abs/1603.02754">“XGBoost: A Scalable Tree
-Boosting System.”</a> <em>KDD ’16</em>, 785–794. — Documents the
-weighted quantile sketch whose order-statistic basis preserves the
-monotone invariance of §11.2.</li>
-<li><strong>Cochrane, J. H. (2011).</strong> <a href="https://doi.org/10.1111/j.1540-6261.2011.01671.x">“Presidential
-Address: Discount Rates.”</a> <em>Journal of Finance</em> 66(4),
-1047–1108. — The modern synthesis of the log-linear present-value
-framework of §6.5.</li>
-<li><strong>Corsi, F. (2009).</strong> <a href="https://doi.org/10.1093/jjfinec/nbp001">“A Simple Approximate
-Long-Memory Model of Realized Volatility.”</a> <em>Journal of Financial
-Econometrics</em> 7(2), 174–196. [[paywalled]] — The HAR model, usually
-fit on log realized variance (§6.2).</li>
-<li>Fama, E. F. &amp; MacBeth, J. D. (1973). <a href="https://www.jstor.org/stable/1831028">“Risk, Return, and
-Equilibrium: Empirical Tests.”</a> <em>Journal of Political Economy</em>
-81(3), 607–636. [[paywalled]] — The cross-sectional regression
-methodology that requires simple returns (§7.2).</li>
-<li><strong>Goldberger, A. S. (1968).</strong> <a href="https://www.jstor.org/stable/1909517">“The Interpretation and
-Estimation of Cobb-Douglas Functions.”</a> <em>Econometrica</em> 36(3),
-464–472. [[paywalled]] — The earliest widely cited statement of the
-lognormal retransformation bias of §11.5.</li>
-<li>Hansen, L. P. &amp; Hodrick, R. J. (1980). <a href="https://www.jstor.org/stable/1837056">“Forward Exchange Rates as
-Optimal Predictors of Future Spot Rates.”</a> <em>Journal of Political
-Economy</em> 88(5), 829–853. [[paywalled]] — Standard errors for
-overlapping-observation regressions (§6.6).</li>
-<li>Hansen, P. R. &amp; Lunde, A. (2005). <a href="https://ideas.repec.org/a/jae/japmet/v20y2005i7p873-889.html">“A
-Forecast Comparison of Volatility Models: Does Anything Beat a
-GARCH(1,1)?”</a> <em>Journal of Applied Econometrics</em> 20(7),
-873–889. — The 330-model comparison behind the claim in §A.20 that
-GARCH(1,1) is hard to beat out-of-sample.</li>
-<li><strong>Hosking, J. R. M. (1981).</strong> <a href="https://doi.org/10.1093/biomet/68.1.165">“Fractional
-Differencing.”</a> <em>Biometrika</em> 68(1), 165–176. [[paywalled]] —
-With Granger &amp; Joyeux (1980), the basis for §6.1.</li>
-<li><strong>Johansen, S. (1991).</strong> <a href="https://www.jstor.org/stable/2938278">“Estimation and Hypothesis
-Testing of Cointegration Vectors in Gaussian Vector Autoregressive
-Models.”</a> <em>Econometrica</em> 59(6), 1551–1580. [[paywalled]] — The
-multivariate cointegration procedure referenced in §6.1 and §6.4.</li>
-<li><strong>Ke, G. et al. (2017).</strong> <a href="https://papers.nips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html">“LightGBM:
-A Highly Efficient Gradient Boosting Decision Tree.”</a> <em>NeurIPS
-30.</em> — Histogram construction over sorted feature values. See
-§11.2.</li>
-<li>Newey, W. K. &amp; West, K. D. (1987). <a href="https://www.jstor.org/stable/1913610">“A Simple, Positive
-Semi-Definite, Heteroskedasticity and Autocorrelation Consistent
-Covariance Matrix.”</a> <em>Econometrica</em> 55(3), 703–708.
-[[paywalled]] — §6.6.</li>
-<li><strong>J.P. Morgan / Reuters (1996).</strong> <a href="https://www.msci.com/documents/10199/5915b101-4206-4ba0-aee2-3449d5c7e95a"><em>RiskMetrics
-— Technical Document</em>, 4th ed.</a> — The founding document of modern
-market-risk practice, and an early instance of the
-invariant/projection/pricing discipline of §7.3.</li>
-<li><strong>Roll, R. (1983).</strong> <a href="https://doi.org/10.1016/0304-405X(83)90055-7">“On Computing Mean
-Returns and the Small Firm Premium.”</a> <em>Journal of Financial
-Economics</em> 12(3), 371–386. [[paywalled]] — Companion to Blume &amp;
-Stambaugh (1983). It shows how the choice of return-computation method
-changes a measured anomaly.</li>
-<li><strong>Stambaugh, R. F. (1999).</strong> <a href="https://doi.org/10.1016/S0304-405X(99)00041-0">“Predictive
-Regressions.”</a> <em>Journal of Financial Economics</em> 54(3),
-375–421. [[paywalled]] — The small-sample bias in regressions with a
-persistent predictor (§6.6).</li>
-<li><strong>Thorp, E. O. (2006).</strong> <a href="https://gwern.net/doc/statistics/decision/2006-thorp.pdf">“The
-Kelly Criterion in Blackjack, Sports Betting, and the Stock Market.”</a>
-In <em>Handbook of Asset and Liability Management</em>, Vol. 1, 385–428.
-North-Holland. — The applied defence of fractional Kelly referenced in
-§7.1.</li>
-</ul>
 <hr />
 <p>These documents were generated in whole or in part with the help of a
 large language model. Dedicated to the public domain under the <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0

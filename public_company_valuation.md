@@ -41,7 +41,7 @@ Professional practice combines financial reconstruction, operating forecasts, va
 
 This chapter develops an estimate of the value of common shares from public information. The main setting is a listed operating company reporting under US generally accepted accounting principles (GAAP). International Financial Reporting Standards (IFRS), financial institutions, and special situations require adjustments discussed below. All numerical companies, rates, and prices are fictional illustrations, not current market observations. Source verification date: October 20, 2026.
 
-Sections 1–3 explain the economic claim, accounting inputs, and forecasts. Sections 4–6 compare methods and construct a complete numerical valuation. Sections 7–9 cover professional workflow, sector adjustments, and limits of inference. Section 10 gives a decision procedure. The concepts appendix supplies prerequisites. A practitioner with limited time can start with Sections 2, 6, 7, and 10, then return to the derivations.
+Sections 1–3 explain the economic claim, accounting inputs, and forecasts. Sections 4–6 compare methods and construct a complete numerical valuation. Sections 7–9 cover professional workflow, sector adjustments, and limits of inference. Section 10 gives a decision procedure. A Literature section and the References follow it. The body does not depend on the Literature section, so a reader can skip it. The concepts appendix supplies prerequisites. A practitioner with limited time can start with Sections 2, 6, 7, and 10, then return to the derivations.
 
 **Objectives.** Reconstruct usable financial statements, connect growth to reinvestment, select a model, reconcile enterprise and equity value, and document a range of conditional estimates. Separate an estimate of value from a forecast of price and from a trading decision.
 
@@ -87,7 +87,8 @@ Appendix entries define their additional local symbols where they appear.
 - [8. Sector adaptations and recurring errors](#sectors)
 - [9. Limits of knowledge and evaluation](#limits)
 - [10. Synthesis and implementation roadmap](#synthesis)
-- [Bibliography](#bibliography)
+- [Literature](#literature)
+- [References](#bibliography)
 - [Concepts and prerequisites](#concepts)
 - [Subject index](#subject-index)
 
@@ -131,9 +132,9 @@ Published enterprise-value statistics often include all reported cash and use ve
 
 Present-value models make future distributions explicit. Cash-flow models reorganize those distributions around operating performance and financing. Accounting-based models use book capital and profits in excess of a required return. Relative valuation uses observed prices of other claims to infer a price for the subject claim. These approaches differ in which variables the analyst forecasts most directly.
 
-The historical shift toward cash-flow analysis clarified the role of investment, but did not remove estimation problems. Forecasting distant cash flows can require more unsupported detail than forecasting near-term earnings and book equity. [Penman and Sougiannis (1998)](https://business.columbia.edu/faculty/research/comparison-dividend-cash-flow-and-earnings-approaches-equity-valuation){target="_blank"} compare finite-horizon dividend, cash-flow, and earnings implementations. Their evidence compares forecast implementations while preserving the underlying present-value identities. Section 4 explains the assumptions under which the representations agree.
+The historical shift toward cash-flow analysis clarified the role of investment, but did not remove estimation problems. Forecasting distant cash flows can require more unsupported detail than forecasting near-term earnings and book equity. A comparison of finite-horizon dividend, cash-flow, and earnings implementations tests the forecasts that each one uses. It leaves the underlying present-value identities intact. Section 4 explains the assumptions under which the representations agree.
 
-The [CFA Institute valuation-process reading](https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/equity-valuation-applications-and-processes){target="_blank"} distinguishes valuation purposes and model selection. Professional labels do not guarantee a model is suitable for a particular company. The economic claim and available evidence determine that choice.
+A valuation process distinguishes the purpose of the valuation from the selection of the model. Professional labels do not guarantee a model is suitable for a particular company. The economic claim and available evidence determine that choice.
 
 ```{=latex}
 \begin{samepage}
@@ -155,7 +156,7 @@ The [CFA Institute valuation-process reading](https://www.cfainstitute.org/insig
 
 ### 2.1 The source hierarchy
 
-A valuation begins with a dated record of evidence. For a US issuer, the annual report on Form 10-K provides audited statements and notes. Quarterly reports on Form 10-Q update them. Current reports, earnings releases, proxy statements, and investor presentations add events, management forecasts, compensation terms, and operating measures. Foreign issuers may use Form 20-F and Form 6-K. The [SEC financial-statement guide](https://www.sec.gov/investor/pubs/begfinstmtguide.htm){target="_blank"} explains the statements and the role of management discussion.
+A valuation begins with a dated record of evidence. For a US issuer, the annual report on Form 10-K provides audited statements and notes. Quarterly reports on Form 10-Q update them. Current reports, earnings releases, proxy statements, and investor presentations add events, management forecasts, compensation terms, and operating measures. Foreign issuers may use Form 20-F and Form 6-K.
 
 **[Practice]** Use filings as the reference for reported accounts, then use presentations and calls to understand the operating drivers. An audit gives assurance about financial reporting within its scope. It does not validate a growth forecast or establish realizable asset values. Management guidance is an attributed forecast, even when a manager states it confidently.
 
@@ -177,7 +178,7 @@ Reconstruct at least several annual periods and recent quarters when available. 
 
 **Normalization** estimates sustainable operating performance by separating accounting timing, unusual events, and activities outside the forecasted business. Every adjustment needs a reconciliation to reported results. Keep reported, management-adjusted, and analyst-adjusted measures in separate columns.
 
-The SEC's [non-GAAP guidance](https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures){target="_blank"} discusses misleading adjustments and presentation. Compliance alone does not make an adjusted measure economically suitable for valuation. A company can incur different restructuring programs every year. Removing every program would omit a recurring expected cost.
+Regulatory staff guidance on non-GAAP measures addresses misleading adjustments and presentation. Compliance alone does not make an adjusted measure economically suitable for valuation. A company can incur different restructuring programs every year. Removing every program would omit a recurring expected cost.
 
 A finite legal settlement may justify removing its expense from future operating margins while retaining the unpaid settlement as a cash claim. A plant closure can reduce future costs, but its severance and remediation payments still reduce value. A realized gain from selling an investment belongs outside recurring operating income. Its cash proceeds must appear only once in the reconciliation.
 
@@ -299,7 +300,7 @@ The methods below share an economic objective but differ in forecasting burden. 
 
 **Idea.** Value the operations before dividing their value among financing claims.
 
-**Definition.** Forecast free cash flow to the firm (FCFF), $F_t$, using Equation (3), discount it at the weighted average cost of capital (WACC), and apply Equation (2). The [CFA Institute FCFF reading](https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/free-cash-flow-valuation){target="_blank"} presents the standard firm and equity cash-flow models.
+**Definition.** Forecast free cash flow to the firm (FCFF), $F_t$, using Equation (3), discount it at the weighted average cost of capital (WACC), and apply Equation (2).
 
 **Assumptions.** Operating cash flows exclude financing payments. WACC reflects the financing policy, cash-flow risk, and currency. A constant WACC approximates those relationships over the forecast. Major changes in leverage can make that approximation unsuitable.
 
@@ -352,7 +353,7 @@ E_0=B_0+\sum_{t=1}^{T}\frac{RI_t}{(1+k_e)^t}
 +\frac{E_T-B_T}{(1+k_e)^T}. \tag{6}
 $$
 
-Thus book equity is a starting accounting quantity, and future residual income explains the excess or shortfall in economic value. At a finite horizon, the terminal term vanishes only if terminal equity value equals terminal book equity. An infinite-horizon version instead requires the discounted difference to approach zero, as Appendix A.3 specifies. The [CFA Institute residual-income reading](https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/residual-income-valuation){target="_blank"} develops this framework and its accounting qualifications.
+Thus book equity is a starting accounting quantity, and future residual income explains the excess or shortfall in economic value. At a finite horizon, the terminal term vanishes only if terminal equity value equals terminal book equity. An infinite-horizon version instead requires the discounted difference to approach zero, as Appendix A.3 specifies.
 
 **Assumptions.** Earnings and book equity must reconcile. Items recognized directly in equity require adjustments, and the terminal residual must remain consistent with the distribution model.
 
@@ -374,7 +375,7 @@ An enterprise version starts with operating invested capital $K_0$ and discounts
 
 **Idea.** Infer a value from the prices paid for similar financial claims.
 
-**Definition.** Multiply a selected earnings, revenue, cash-flow, or asset measure by a comparable ratio. Price-to-earnings (P/E) pairs common equity value with common earnings. Enterprise value to earnings before interest, tax, depreciation, and amortization (EV/EBITDA) pairs operating value with a pre-financing measure. The [CFA Institute multiples reading](https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/market-based-valuation-price-enterprise-value-multiples){target="_blank"} surveys these ratios and adjustments.
+**Definition.** Multiply a selected earnings, revenue, cash-flow, or asset measure by a comparable ratio. Price-to-earnings (P/E) pairs common equity value with common earnings. Enterprise value to earnings before interest, tax, depreciation, and amortization (EV/EBITDA) pairs operating value with a pre-financing measure.
 
 **Assumptions.** Peers have comparable growth, returns on capital, risk, accounting, and measurement periods. Their prices provide a relevant reference. Identical industry codes do not establish those conditions.
 
@@ -510,7 +511,7 @@ The risk-free rate $r$ matches the cash-flow currency and relevant horizon. Equi
 
 **[Practice]** CAPM supplies a reproducible rate estimate, but its inputs remain estimates. Historical beta depends on the benchmark, sample, frequency, and leverage. An industry beta can reduce dependence on one company's noisy history, provided the analyst adjusts for financing and business differences. A corporate hurdle rate can exceed estimated market cost of capital. That hurdle expresses an investment policy and should not automatically become a claim about market value.
 
-[Graham and Harvey (2001)](https://scholars.duke.edu/publication/774079){target="_blank"} document corporate finance practices through a CFO survey. Such evidence supports statements about corporate methods, not their accuracy in valuing listed shares. [Graham (2022)](https://www.nber.org/papers/w29841){target="_blank"} documents continued differences between theoretical prescriptions and managerial rules. These surveys establish adoption rates rather than valuation accuracy.
+Surveys of chief financial officers record corporate finance practice ([Graham & Harvey, 2001](https://scholars.duke.edu/publication/774079){target="_blank"}). Such evidence supports statements about corporate methods, not their accuracy in valuing listed shares. Managerial rules continue to differ from theoretical prescriptions ([Graham, 2022](https://www.nber.org/papers/w29841){target="_blank"}). These surveys establish adoption rates rather than valuation accuracy.
 
 Currency and inflation must match. Nominal dollar cash flows require a nominal dollar rate. A real model removes inflation from both cash flows and rates. Valuing foreign revenue with a domestic rate while ignoring exchange-rate and country exposure can create an inconsistent estimate. Company domicile alone does not identify the currency risk of its operations.
 
@@ -531,7 +532,7 @@ TV_T=\frac{F_{T+1}}{k-g}
 =\frac{A_{T+1}(1-g/q)}{k-g}. \tag{9}
 $$
 
-The second equality uses Equation (4) and assumes stable operating profitability and return on new capital. Damodaran's [growth discussion](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/growth.htm){target="_blank"} and [terminal-growth discussion](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/stablegrowthrate.htm){target="_blank"} describe the required links between growth and reinvestment.
+The second equality uses Equation (4) and assumes stable operating profitability and return on new capital.
 
 A terminal growth rate must fit the currency's long-run inflation and the company's eventual scale. A company cannot outgrow its relevant economy indefinitely while remaining a bounded share of that economy. A negative rate can fit a declining business, but a finite asset-life model may describe its closure and liabilities more clearly.
 
@@ -683,9 +684,9 @@ The companion [calculation script](https://github.com/rmahfoud/quant-research/bl
 
 ### 7.1 Evidence about professional methods
 
-Professional analysts use both present-value methods and market multiples. [Pinto, Robinson, and Stowe (2019)](https://onlinelibrary.wiley.com/doi/10.1002/rfe.1040){target="_blank"} study valuation practice using 1,980 completed questionnaires. Their survey supports the coexistence of methods. It does not establish that the most frequently selected model produces the best forecasts or investment returns.
+Professional analysts use both present-value methods and market multiples. A survey of valuation practice with 1,980 completed questionnaires supports the coexistence of methods ([Pinto, Robinson & Stowe, 2019](https://onlinelibrary.wiley.com/doi/10.1002/rfe.1040){target="_blank"}). It does not establish that the most frequently selected model produces the best forecasts or investment returns.
 
-[Brown, Call, Clement, and Sharp (2015)](https://onlinelibrary.wiley.com/doi/abs/10.1111/1475-679X.12067){target="_blank"} examine sell-side analysts through a survey and interviews. Their work shows that analyst activity includes information gathering and relationships as well as modeling. A research report is the visible output of a broader process. Access to management can clarify operating details, but it also creates dependence on the source whose claims the analyst must evaluate.
+Survey and interview evidence on sell-side analysts shows that their activity includes information gathering and relationships as well as modeling ([Brown, Call, Clement & Sharp, 2015](https://onlinelibrary.wiley.com/doi/abs/10.1111/1475-679X.12067){target="_blank"}). A research report is the visible output of a broader process. Access to management can clarify operating details, but it also creates dependence on the source whose claims the analyst must evaluate.
 
 **[Practice]** A typical fundamental workflow combines historical accounts, operating forecasts, a valuation range, comparisons with expectations, and a written investment thesis. The exact emphasis differs by mandate. A sell-side analyst may publish earnings estimates and a 12-month target. A long-horizon investor may emphasize durable cash generation. An event-focused trader may emphasize the next information release and how positions respond to it. An investment banker may value control or transaction synergies. These are different tasks even when all use a spreadsheet called a valuation model.
 
@@ -748,7 +749,7 @@ Record forecast errors at the driver level. Revenue can meet the forecast while 
 
 ### 8.1 Financial institutions
 
-Banks use financing as part of their operating activity. Deposits fund assets that earn interest, so treating all deposits as ordinary corporate debt in an industrial FCFF model can be uninformative. Equity distributions depend on asset quality, funding cost, and regulatory capital. Damodaran's [financial-services valuation materials](https://people.stern.nyu.edu/adamodar/pdfiles/eqnotes/finsvc.pdf){target="_blank"} explain why equity-based methods often fit these firms better.
+Banks use financing as part of their operating activity. Deposits fund assets that earn interest, so treating all deposits as ordinary corporate debt in an industrial FCFF model can be uninformative. Equity distributions depend on asset quality, funding cost, and regulatory capital. For these reasons, equity-based methods often fit these firms better.
 
 For a bank, forecast net interest income, fees, operating costs, credit losses, and required capital. Growth in lending can require retained equity even when accounting earnings are positive. Residual income can connect book equity to profitability, but loan-loss estimates and securities marks determine whether the book measure is informative. A low price-to-book ratio can reflect expected losses or returns below the cost of equity.
 
@@ -758,7 +759,7 @@ Insurance requires a related but distinct model. Premium receipts precede uncert
 
 Real estate valuation can use property cash flows, capitalization rates, and net asset value. A capitalization rate divides stabilized annual property operating income by property value. It is not interchangeable with a DCF discount rate because growth and future investment affect the relationship.
 
-Nareit's [FFO definition](https://www.reit.com/glossary/funds-operation-ffo){target="_blank"} supplies an industry convention for funds from operations. Nareit is an industry association, so this source defines its measure rather than providing independent evidence of valuation performance. FFO adjusts accounting earnings for specified real estate items, but it does not equal cash available after every maintenance cost. Adjusted FFO measures require checking company-specific deductions for recurring capital spending, leasing commissions, and tenant improvements.
+Funds from operations (FFO) is an industry convention ([Nareit definition](https://www.reit.com/glossary/funds-operation-ffo){target="_blank"}). Nareit is an industry association, so its definition states the measure and provides no independent evidence of valuation performance. FFO adjusts accounting earnings for specified real estate items, but it does not equal cash available after every maintenance cost. Adjusted FFO measures require checking company-specific deductions for recurring capital spending, leasing commissions, and tenant improvements.
 
 A mine, oil field, patent, or concession may have a finite economic life. Forecast production or revenue over that life, include closure or restoration obligations, and value residual assets explicitly. Applying a positive perpetual growth rate to an exhaustible asset requires an additional reinvestment strategy and the cost of obtaining replacement assets.
 
@@ -850,9 +851,9 @@ Monte Carlo simulation samples chosen distributions and propagates them through 
 
 ### 9.2 Market efficiency and disagreement
 
-**[Contested]** A low market price relative to a valuation model can reflect mispricing, omitted risk, or mistaken forecasts. Observed returns alone rarely identify which explanation dominated. [Fama and French (2004)](https://www.aeaweb.org/articles?id=10.1257/0895330042162430){target="_blank"} review the empirical problems of CAPM. Those problems weaken confidence in precise discount-rate estimates, but they do not imply that risk has no price.
+**[Contested]** A low market price relative to a valuation model can reflect mispricing, omitted risk, or mistaken forecasts. Observed returns alone rarely identify which explanation dominated. CAPM has empirical problems. Those problems weaken confidence in precise discount-rate estimates, but they do not imply that risk has no price.
 
-[Shleifer and Vishny (1997)](https://web.stanford.edu/~piazzesi/Reading/ShleiferVishny1997.pdf){target="_blank"} explain how financing constraints and interim losses can limit arbitrage. [Gromb and Vayanos (2010)](https://www.nber.org/papers/w15821){target="_blank"} review this theory. These mechanisms permit pricing discrepancies to persist. These constraints alone establish neither a pricing error in a particular stock nor an opportunity to profit before the discrepancy changes.
+Financing constraints and interim losses can limit arbitrage. These mechanisms permit pricing discrepancies to persist. These constraints alone establish neither a pricing error in a particular stock nor an opportunity to profit before the discrepancy changes.
 
 An individual investor can possess useful local or industry knowledge, but a claimed advantage needs an observable implication. **[Hypothesis]** A practitioner who understands a customer's purchasing cycle may forecast near-term demand more accurately than a model based on aggregate sales. The practitioner can test that claim by recording demand forecasts before results and comparing errors with a simple baseline. Familiarity with a product alone does not establish knowledge of shareholder returns.
 
@@ -970,42 +971,59 @@ Public information can support disciplined valuation without revealing an exact 
 \end{samepage}
 ```
 
-## Bibliography {#bibliography}
+## Literature {#literature}
 
-### Financial reporting and model references
+The body does not depend on this section. It records the sources behind each part of the chapter and what each one covers. The CFA Institute readings have free public summaries, and the full readings require authorization.
 
-- **SEC.** [Beginners' Guide to Financial Statement](https://www.sec.gov/investor/pubs/begfinstmtguide.htm). Explains the statements and their distinct purposes.
-- **SEC.** [EDGAR Application Programming Interfaces](https://www.sec.gov/search-filings/edgar-application-programming-interfaces). Documents public submission and XBRL data access.
-- **SEC.** [Non-GAAP Financial Measures](https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures). Provides staff interpretations relevant to adjusted performance measures.
-- **CFA Institute (2026).** [Equity Valuation: Applications and Processes](https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/equity-valuation-applications-and-processes). Defines valuation purposes and the analyst's process. The public summary is free. Full curriculum access requires authorization.
-- **CFA Institute (2026).** [Free Cash Flow Valuation](https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/free-cash-flow-valuation). Supplies FCFF and FCFE conventions. Public summary, restricted full reading.
-- **CFA Institute (2026).** [Residual Income Valuation](https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/residual-income-valuation). Explains accounting-based value and capital charges. Public summary, restricted full reading.
-- **CFA Institute (2026).** [Market-Based Valuation: Price and Enterprise Value Multiples](https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/market-based-valuation-price-enterprise-value-multiples). Organizes multiples and their denominator choices. Public summary, restricted full reading.
-- **Damodaran, A.** [Valuation teaching materials](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valuation/val.htm). Freely available lectures, examples, and spreadsheets across valuation approaches.
-- **Damodaran, A.** [The Fundamental Determinants of Growth](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/growth.htm). Connects growth to reinvestment and returns on capital.
-- **Damodaran, A.** [The Stable Growth Rate](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/stablegrowthrate.htm). Explains conditions for perpetual growth and terminal calculations.
-- **Damodaran, A.** [The Valuation of Financial Service Firms](https://people.stern.nyu.edu/adamodar/pdfiles/eqnotes/finsvc.pdf). Explains funding and regulatory-capital differences in financial institutions.
-- **Nareit.** [Funds From Operation (FFO)](https://www.reit.com/glossary/funds-operation-ffo). Defines an industry performance convention. The author represents the real estate investment trust industry.
+§1. The [CFA Institute valuation-process reading](https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/equity-valuation-applications-and-processes){target="_blank"} defines valuation purposes and the analyst's process. [Penman and Sougiannis (1998)](https://business.columbia.edu/faculty/research/comparison-dividend-cash-flow-and-earnings-approaches-equity-valuation){target="_blank"} compare finite-horizon implementations of theoretically related dividend, cash-flow, and earnings models.
 
-### Evidence on professional practice
+§2. The [SEC financial-statement guide](https://www.sec.gov/investor/pubs/begfinstmtguide.htm){target="_blank"} explains the statements, their distinct purposes, and the role of management discussion. The SEC also documents [public access to submissions and XBRL data](https://www.sec.gov/search-filings/edgar-application-programming-interfaces){target="_blank"}. Its [staff interpretations on non-GAAP measures](https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures){target="_blank"} apply to adjusted performance measures.
 
-- **Pinto, J. E., Robinson, T. R., and Stowe, J. D. (2019).** [Equity valuation: A survey of professional practice](https://onlinelibrary.wiley.com/doi/10.1002/rfe.1040). *Review of Financial Economics*. Documents professional model usage. Publisher access may require a subscription.
-- **Brown, L. D., Call, A. C., Clement, M. B., and Sharp, N. Y. (2015).** [Inside the “Black Box” of Sell-Side Financial Analysts](https://onlinelibrary.wiley.com/doi/abs/10.1111/1475-679X.12067). *Journal of Accounting Research*. Studies analysts' information gathering and incentives. Publisher access may require a subscription.
-- **Graham, J. R., and Harvey, C. R. (2001).** [The theory and practice of corporate finance: Evidence from the field](https://scholars.duke.edu/publication/774079). *Journal of Financial Economics*. Surveys CFOs on capital budgeting, capital structure, and cost of capital. Institutional record links the publication.
-- **Graham, J. R. (2022).** [Presidential Address: Corporate Finance and Reality](https://www.nber.org/papers/w29841). NBER working-paper version. Studies managerial practice and its differences from theoretical prescriptions.
+§3 and §5. Damodaran's [growth discussion](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/growth.htm){target="_blank"} connects growth to reinvestment and returns on capital. His [terminal-growth discussion](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/stablegrowthrate.htm){target="_blank"} explains the conditions for perpetual growth. [Graham and Harvey (2001)](https://scholars.duke.edu/publication/774079){target="_blank"} survey chief financial officers on capital budgeting, capital structure, and the cost of capital. [Graham (2022)](https://www.nber.org/papers/w29841){target="_blank"} studies how managerial practice differs from theoretical prescriptions.
 
-### Critiques, equivalence, and limits
+§4. Three CFA Institute readings supply the conventions for the main methods. The [cash-flow reading](https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/free-cash-flow-valuation){target="_blank"} presents FCFF and FCFE. The [residual-income reading](https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/residual-income-valuation){target="_blank"} develops accounting-based value, capital charges, and the related accounting qualifications. The [multiples reading](https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/market-based-valuation-price-enterprise-value-multiples){target="_blank"} organizes the ratios, their denominator choices, and adjustments. Damodaran's [valuation teaching materials](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valuation/val.htm){target="_blank"} offer lectures, examples, and spreadsheets across valuation approaches.
 
-- **Penman, S., and Sougiannis, T. (1998).** [A Comparison of Dividend, Cash Flow, and Earnings Approaches to Equity Valuation](https://business.columbia.edu/faculty/research/comparison-dividend-cash-flow-and-earnings-approaches-equity-valuation). Compares finite-horizon implementations of theoretically related models. Institutional research record.
-- **Fama, E. F., and French, K. R. (2004).** [The Capital Asset Pricing Model: Theory and Evidence](https://www.aeaweb.org/articles?id=10.1257/0895330042162430). *Journal of Economic Perspectives*. Reviews empirical difficulties in the model commonly used for discount rates.
-- **Shleifer, A., and Vishny, R. W. (1997).** [The Limits of Arbitrage](https://web.stanford.edu/~piazzesi/Reading/ShleiferVishny1997.pdf). *Journal of Finance*. Explains why funding and interim losses can limit correction of pricing discrepancies.
-- **Gromb, D., and Vayanos, D. (2010).** [Limits of Arbitrage: The State of the Theory](https://www.nber.org/papers/w15821). Reviews constraints that prevent frictionless arbitrage arguments from describing actual implementation.
+§7. [Pinto, Robinson, and Stowe (2019)](https://onlinelibrary.wiley.com/doi/10.1002/rfe.1040){target="_blank"} document which models professional analysts use. [Brown, Call, Clement, and Sharp (2015)](https://onlinelibrary.wiley.com/doi/abs/10.1111/1475-679X.12067){target="_blank"} study the information gathering and incentives of sell-side analysts. Publisher access to both articles may require a subscription.
 
-- **Gneiting, T., and Raftery, A. E. (2007).** [Strictly Proper Scoring Rules, Prediction, and Estimation](https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf). *Journal of the American Statistical Association*. Develops proper scoring rules for probabilistic forecasts. Author-hosted full text.
+§8. Damodaran's [financial-services materials](https://people.stern.nyu.edu/adamodar/pdfiles/eqnotes/finsvc.pdf){target="_blank"} explain the funding and regulatory-capital differences of financial institutions, and why equity-based methods often fit them. Nareit defines FFO. Nareit represents the real estate investment trust industry, so it has an interest in the measure.
 
-### A short reading sequence
+§9. [Fama and French (2004)](https://www.aeaweb.org/articles?id=10.1257/0895330042162430){target="_blank"} review the empirical difficulties of CAPM, the model commonly used for discount rates. [Shleifer and Vishny (1997)](https://web.stanford.edu/~piazzesi/Reading/ShleiferVishny1997.pdf){target="_blank"} explain why funding constraints and interim losses can limit the correction of pricing discrepancies. [Gromb and Vayanos (2010)](https://www.nber.org/papers/w15821){target="_blank"} review the theory of these constraints. [Gneiting and Raftery (2007)](https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf){target="_blank"} develop proper scoring rules for probabilistic forecasts, which Appendix A.8 uses.
 
-Read the SEC statement guide first to establish the accounting objects. Next use the CFA cash-flow and residual-income summaries to compare claims and representations. Work through Damodaran's growth materials while rebuilding Section 6. Read Pinto and coauthors for evidence on practice, then Penman and Sougiannis for implementation differences. Finish with Shleifer and Vishny to separate a valuation discrepancy from a feasible trade.
+**Recommended reading**
+
+1. The [SEC financial-statement guide](https://www.sec.gov/investor/pubs/begfinstmtguide.htm){target="_blank"}, for the accounting objects.
+2. The CFA Institute [cash-flow](https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/free-cash-flow-valuation){target="_blank"} and [residual-income](https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/residual-income-valuation){target="_blank"} summaries, to compare claims and representations.
+3. Damodaran's [growth materials](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/growth.htm){target="_blank"}, to work through while rebuilding §6.
+4. [Pinto, Robinson, and Stowe (2019)](https://onlinelibrary.wiley.com/doi/10.1002/rfe.1040){target="_blank"}, for evidence on professional practice.
+5. [Penman and Sougiannis (1998)](https://business.columbia.edu/faculty/research/comparison-dividend-cash-flow-and-earnings-approaches-equity-valuation){target="_blank"}, for differences between model implementations.
+6. [Shleifer and Vishny (1997)](https://web.stanford.edu/~piazzesi/Reading/ShleiferVishny1997.pdf){target="_blank"}, to separate a valuation discrepancy from a feasible trade.
+
+## References {#bibliography}
+
+- **Brown, L. D., Call, A. C., Clement, M. B., and Sharp, N. Y. (2015).** [Inside the “Black Box” of Sell-Side Financial Analysts](https://onlinelibrary.wiley.com/doi/abs/10.1111/1475-679X.12067). *Journal of Accounting Research*.
+- **CFA Institute (2026).** [Equity Valuation: Applications and Processes](https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/equity-valuation-applications-and-processes).
+- **CFA Institute (2026).** [Free Cash Flow Valuation](https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/free-cash-flow-valuation).
+- **CFA Institute (2026).** [Market-Based Valuation: Price and Enterprise Value Multiples](https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/market-based-valuation-price-enterprise-value-multiples).
+- **CFA Institute (2026).** [Residual Income Valuation](https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/residual-income-valuation).
+- **Damodaran, A.** [The Fundamental Determinants of Growth](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/growth.htm).
+- **Damodaran, A.** [The Stable Growth Rate](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/stablegrowthrate.htm).
+- **Damodaran, A.** [The Valuation of Financial Service Firms](https://people.stern.nyu.edu/adamodar/pdfiles/eqnotes/finsvc.pdf).
+- **Damodaran, A.** [Valuation teaching materials](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valuation/val.htm).
+- **Fama, E. F., and French, K. R. (2004).** [The Capital Asset Pricing Model: Theory and Evidence](https://www.aeaweb.org/articles?id=10.1257/0895330042162430). *Journal of Economic Perspectives*.
+- **Gneiting, T., and Raftery, A. E. (2007).** [Strictly Proper Scoring Rules, Prediction, and Estimation](https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf). *Journal of the American Statistical Association*.
+- **Graham, J. R. (2022).** [Presidential Address: Corporate Finance and Reality](https://www.nber.org/papers/w29841). NBER working-paper version.
+- **Graham, J. R., and Harvey, C. R. (2001).** [The theory and practice of corporate finance: Evidence from the field](https://scholars.duke.edu/publication/774079). *Journal of Financial Economics*.
+- **Gromb, D., and Vayanos, D. (2010).** [Limits of Arbitrage: The State of the Theory](https://www.nber.org/papers/w15821).
+- **Penman, S., and Sougiannis, T. (1998).** [A Comparison of Dividend, Cash Flow, and Earnings Approaches to Equity Valuation](https://business.columbia.edu/faculty/research/comparison-dividend-cash-flow-and-earnings-approaches-equity-valuation).
+- **Pinto, J. E., Robinson, T. R., and Stowe, J. D. (2019).** [Equity valuation: A survey of professional practice](https://onlinelibrary.wiley.com/doi/10.1002/rfe.1040). *Review of Financial Economics*.
+- **Shleifer, A., and Vishny, R. W. (1997).** [The Limits of Arbitrage](https://web.stanford.edu/~piazzesi/Reading/ShleiferVishny1997.pdf). *Journal of Finance*.
+
+### Data and official sources
+
+- **Nareit.** [Funds From Operation (FFO)](https://www.reit.com/glossary/funds-operation-ffo).
+- **SEC.** [Beginners' Guide to Financial Statements](https://www.sec.gov/investor/pubs/begfinstmtguide.htm).
+- **SEC.** [EDGAR Application Programming Interfaces](https://www.sec.gov/search-filings/edgar-application-programming-interfaces).
+- **SEC.** [Non-GAAP Financial Measures](https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures).
 
 ## Concepts and prerequisites {#concepts}
 
@@ -1040,7 +1058,7 @@ A discount factor converts a future payment into a present amount under a specif
 
 A geometric series adds terms with a constant ratio. For first term $a$ and ratio $z$ with $|z|<1$, its sum is $a/(1-z)$. The terminal cash flows in §5.3 have first discounted term $F_{T+1}/(1+k)$ and ratio $(1+g)/(1+k)$. Substitution produces Equation (9). The convergence condition prevents assigning a finite value to a perpetuity whose discounted payments fail to decline.
 
-**Deeper source.** [Damodaran, The Stable Growth Rate](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/stablegrowthrate.htm){target="_blank"}.
+**Where to go deeper.** [Damodaran, The Stable Growth Rate](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/stablegrowthrate.htm){target="_blank"}.
 
 ### A.2 Accruals, working capital, and invested capital {#prereq-capital}
 
@@ -1050,7 +1068,7 @@ Invested operating capital adds longer-lived operating assets and deducts operat
 
 These definitions connect the statements in §2.2 to the operating cash flow and economic-profit models in §3.2 and §4.3.
 
-**Deeper sources.** [SEC financial-statement guide](https://www.sec.gov/investor/pubs/begfinstmtguide.htm){target="_blank"} and [Damodaran, The Fundamental Determinants of Growth](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/growth.htm){target="_blank"}.
+**Where to go deeper.** [SEC financial-statement guide](https://www.sec.gov/investor/pubs/begfinstmtguide.htm){target="_blank"} and [Damodaran, The Fundamental Determinants of Growth](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/growth.htm){target="_blank"}.
 
 ### A.3 Clean surplus and terminal conditions {#prereq-surplus}
 
@@ -1064,7 +1082,7 @@ $$
 
 This *transversality condition* says that the discounted terminal difference vanishes. It does not require future residual income to become zero at a particular date. Section 4.3 depends on this distinction when comparing truncated models.
 
-**Deeper source.** [CFA Institute, Residual Income Valuation](https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/residual-income-valuation){target="_blank"}.
+**Where to go deeper.** [CFA Institute, Residual Income Valuation](https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/residual-income-valuation){target="_blank"}.
 
 ### A.4 Expected value, covariance, and CAPM beta {#prereq-risk}
 
@@ -1079,7 +1097,7 @@ $$
 
 Here $\operatorname{Var}(M)=\mathbb E[(M-\mathbb E[M])^2]>0$. Returns must use the same periods. CAPM relates expected return to this market exposure under its equilibrium assumptions. Beta measures market co-movement rather than total uncertainty or failure probability. This distinction explains why §5.2 separates expected losses from market risk premiums.
 
-**Deeper source.** [Fama and French (2004), The Capital Asset Pricing Model: Theory and Evidence](https://www.aeaweb.org/articles?id=10.1257/0895330042162430){target="_blank"}.
+**Where to go deeper.** [Fama and French (2004), The Capital Asset Pricing Model: Theory and Evidence](https://www.aeaweb.org/articles?id=10.1257/0895330042162430){target="_blank"}.
 
 ### A.5 Physical and risk-neutral probabilities {#prereq-probability}
 
@@ -1089,7 +1107,7 @@ In a one-period model with replicable payoff $X$, constant risk-free rate $r$, a
 
 Incomplete trading opportunities can leave several pricing measures consistent with traded assets. Consequently, subjective corporate-project probabilities do not by themselves determine an option price. Sections 4.6 and 6.4 require this qualification when combining scenarios and discount rates. This entry uses expected value from [A.4](#prereq-risk).
 
-**Deeper source.** [Damodaran's valuation teaching materials, contingent-claim valuation](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valuation/val.htm){target="_blank"}.
+**Where to go deeper.** [Damodaran's valuation teaching materials, contingent-claim valuation](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valuation/val.htm){target="_blank"}.
 
 ### A.6 Sensitivity and parameter identification {#prereq-identification}
 
@@ -1099,7 +1117,7 @@ Write per-share value as $v=f(\theta)$, where $\theta$ is the tuple of forecast 
 
 Section 6.5 holds all inputs except margin fixed. Its solution therefore identifies a conditional margin within that specification, rather than an independently observed market forecast.
 
-**Deeper source.** The collection's [Foundations of Econometrics](econometrics_foundations.html) develops identification and inference.
+**Where to go deeper.** The collection's [Foundations of Econometrics](econometrics_foundations.html) develops identification and inference.
 
 ### A.7 Monte Carlo and confidence intervals {#prereq-simulation}
 
@@ -1109,7 +1127,7 @@ A frequentist confidence interval is a data-dependent procedure with a coverage 
 
 Section 9.1 relies on the distinction between model-implied dispersion and empirically supported uncertainty. This entry uses the model notation of [A.6](#prereq-identification).
 
-**Deeper source.** [Foundations of Econometrics](econometrics_foundations.html).
+**Where to go deeper.** [Foundations of Econometrics](econometrics_foundations.html).
 
 ### A.8 Calibration and proper scoring {#prereq-calibration}
 
@@ -1123,7 +1141,7 @@ $$
 
 Lower scores indicate smaller squared probability errors. If the true event probability is $a$, the expected one-case loss is $(p-a)^2+a(1-a)$. The minimum occurs at $p=a$, making this a strictly proper score. A lower score on a few outcomes does not establish calibration or forecasting skill. Section 9.3 can use the score to preserve a forecast record and compare methods on the same cases.
 
-**Deeper source.** [Gneiting and Raftery (2007), Strictly Proper Scoring Rules, Prediction, and Estimation](https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf){target="_blank"}.
+**Where to go deeper.** [Gneiting and Raftery (2007), Strictly Proper Scoring Rules, Prediction, and Estimation](https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf){target="_blank"}.
 
 ### A.9 Point-in-time data and selection biases {#prereq-history}
 
@@ -1133,7 +1151,7 @@ Look-ahead bias uses information before that date. Survivorship bias selects fir
 
 Sections 2.1 and 9.4 require availability dates, earlier data versions, delisted firms, and a record of attempted model choices.
 
-**Deeper sources.** [SEC EDGAR APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces){target="_blank"} for filing records and [Foundations of Econometrics](econometrics_foundations.html) for selection and evaluation.
+**Where to go deeper.** [SEC EDGAR APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces){target="_blank"} for filing records and [Foundations of Econometrics](econometrics_foundations.html) for selection and evaluation.
 
 ### A.10 Tangible book and regulatory capital {#prereq-bank}
 
@@ -1143,7 +1161,7 @@ Regulatory capital measures resources that financial regulation recognizes as av
 
 Retaining profit can increase eligible capital and support asset growth. Section 8.1 therefore forecasts distributable equity cash after satisfying capital needs, while §7.3 uses tangible book as a comparison denominator. This entry builds on accounting capital in [A.2](#prereq-capital).
 
-**Deeper source.** [Damodaran, The Valuation of Financial Service Firms](https://people.stern.nyu.edu/adamodar/pdfiles/eqnotes/finsvc.pdf){target="_blank"}.
+**Where to go deeper.** [Damodaran, The Valuation of Financial Service Firms](https://people.stern.nyu.edu/adamodar/pdfiles/eqnotes/finsvc.pdf){target="_blank"}.
 
 ### A.11 Property capitalization rates and FFO {#prereq-property}
 
@@ -1153,7 +1171,7 @@ Funds from operations (FFO) adjusts GAAP net income under Nareit's real estate c
 
 Section 8.2 uses these measures as property-sector inputs. Neither automatically deducts every recurring capital outlay or leasing cost. A forecast still needs those cash requirements.
 
-**Deeper sources.** [Nareit, Funds From Operation](https://www.reit.com/glossary/funds-operation-ffo){target="_blank"} and [Damodaran's valuation materials](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valuation/val.htm){target="_blank"}.
+**Where to go deeper.** [Nareit, Funds From Operation](https://www.reit.com/glossary/funds-operation-ffo){target="_blank"} and [Damodaran's valuation materials](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valuation/val.htm){target="_blank"}.
 
 ### A.12 Capitalized intangibles and customer cohorts {#prereq-intangibles}
 
@@ -1163,7 +1181,7 @@ A customer cohort groups customers by a shared starting period or acquisition ch
 
 Section 8.4 depends on these definitions when evaluating software spending and retention. Changing the accounting representation or extrapolating cohort performance requires consistent cash assumptions.
 
-**Deeper source.** [Damodaran's valuation teaching materials](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valuation/val.htm){target="_blank"}.
+**Where to go deeper.** [Damodaran's valuation teaching materials](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valuation/val.htm){target="_blank"}.
 
 ### A.13 Priority, limited liability, and dilution {#prereq-claims}
 
@@ -1173,7 +1191,7 @@ Dilution changes participation in future distributions. Issuing $n$ shares raise
 
 Sections 1.2, 2.4, and 8.5 use these distinctions to reconcile employee awards, minority interests, and distressed claims. Noncontrolling interests are other investors' ownership claims in consolidated subsidiaries.
 
-**Deeper source.** [Damodaran's valuation teaching materials](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valuation/val.htm){target="_blank"}.
+**Where to go deeper.** [Damodaran's valuation teaching materials](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valuation/val.htm){target="_blank"}.
 
 ### A.14 Market efficiency and limits of arbitrage {#prereq-arbitrage}
 
@@ -1183,7 +1201,7 @@ A strict arbitrage has no positive initial cost, no negative future payoff in an
 
 Financing constraints can require an investor to close a position before a price discrepancy narrows. Short sellers can also face a borrow recall, meaning the lender requires return of the shares. Sections 7.4 and 9.2 therefore treat price convergence, interim losses, and feasible funding as part of the investment decision.
 
-**Deeper sources.** [Shleifer and Vishny (1997), The Limits of Arbitrage](https://web.stanford.edu/~piazzesi/Reading/ShleiferVishny1997.pdf){target="_blank"} and [Gromb and Vayanos (2010), Limits of Arbitrage](https://www.nber.org/papers/w15821){target="_blank"}.
+**Where to go deeper.** [Shleifer and Vishny (1997), The Limits of Arbitrage](https://web.stanford.edu/~piazzesi/Reading/ShleiferVishny1997.pdf){target="_blank"} and [Gromb and Vayanos (2010), Limits of Arbitrage](https://www.nber.org/papers/w15821){target="_blank"}.
 
 ```{=latex}
 \ifdim\dimexpr\pagegoal-\pagetotal\relax<0.25\textheight

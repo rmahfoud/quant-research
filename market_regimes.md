@@ -46,26 +46,27 @@ year. This chapter separates these meanings. It defines what a regime model is
 mathematically. It states what sixty years of literature have established and
 which results hold on out-of-sample data. It shows how to fit the central model
 of the field, the hidden Markov model, using data available at each forecast date. It shows how to use the model's
-output for sizing, risk and forecasting without fooling independently or wasting the
+output for sizing, risk and forecasting without misleading results or wasted
 effort.
 
-**How to read it.** Part I (§1–§8) covers the models. It explains what a regime
-is and why one might exist. It traces how the field arrived here. It presents the
-formal models, the hidden Markov model in practice, and the taxonomy that reduces
-the formal models to one small design space. It ends with an assessment of
-what works. Part II (§9–§13) covers use. It gives the statistical framing that
-tells practitioners *which* scheme the problem calls for when a forecasting model consumes
-the regime. It then presents the schemes themselves, the research and evaluation
-protocol, and what to do in live trading.
+**How to read it.** Part I (§1–§6) covers the models. It explains what a regime
+is and why one might exist. It presents the formal models, the hidden Markov
+model in practice, and the taxonomy that reduces the formal models to one small
+design space. It ends with an assessment of what works. Part II (§7–§11) covers
+use. It gives the statistical framing that tells practitioners *which* scheme the
+problem calls for when a forecasting model consumes the regime. It then presents
+the schemes themselves, the research and evaluation protocol, and what to do in
+live trading. §12 records the literature and §13 lists the references. The body
+does not depend on §12, so a reader can skip it.
 
 Appendix A defines every concept the main text uses without explaining. It orders
 the concepts so that each builds on the earlier ones, rather than as a glossary.
-§5, §6 and §10 rely on it most.
+§3, §4 and §8 rely on it most.
 
-Read three sections first. §8.1 shows why regime models identify volatility
-and not returns, with the simulation. §6.11 gives the same result on a century
-of US equity returns, fitted walk-forward with Student-t emissions. §11.2 lists
-the eight ways regime research leaks. If practitioners are implementing, §6, §10 and §11 are
+Read three sections first. §6.1 shows why regime models identify volatility
+and not returns, with the simulation. §4.11 gives the same result on a century
+of US equity returns, fitted walk-forward with Student-t emissions. §9.2 lists
+the eight ways regime research leaks. If practitioners are implementing, §4, §8 and §9 are
 the working sections and the rest is reference.
 
 What practitioners will be able to do. After this chapter practitioners should be able to:
@@ -102,7 +103,7 @@ stands alone.
 
 Untagged sentences are definitions, derivations, or arithmetic. Several results
 come from simulations run for this chapter. The chapter labels them **[Simulated]**.
-The worked example of §6.11 uses real data. The repository holds the generating
+The worked example of §4.11 uses real data. The repository holds the generating
 code for both, alongside this document, in
 [`figures/`](https://github.com/rmahfoud/quant-research/tree/master/figures){target="_blank"}. Practitioners can change the parameters and rerun it.
 
@@ -117,13 +118,13 @@ number of regimes. The asset price $S_t$ of the other notes does not appear in
 this chapter. $\mathbf{P}$ is the $K \times K$ transition matrix with
 entries $p_{jk} = \Pr(s_{t+1} = k \mid s_t = j)$. $\boldsymbol{\pi}$ is its
 stationary distribution, and $\lambda_2$ is its second-largest eigenvalue in
-modulus. $\psi$ collects the parameters of the state process. In §6.6 the vectors
+modulus. $\psi$ collects the parameters of the state process. In §4.6 the vectors
 $\psi_{jk}$ are the coefficients that tie transitions to lagged covariates
 $z_{t-1}$. $\theta_k$ collects the parameters of the observation (emission) distribution in
 state $k$. For Gaussian emissions these are the mean $\mu_k$ and standard deviation
-$\sigma_k$. For Student-t emissions (§6.3) they are the location $\mu_k$, the scale
+$\sigma_k$. For Student-t emissions (§4.3) they are the location $\mu_k$, the scale
 $\sigma_k$ and the degrees of freedom $\nu_k$. $D_k$ is the length of a visit
-to state $k$ (§6.5).
+to state $k$ (§4.5).
 
 Three different state beliefs recur throughout. They are never interchangeable:
 
@@ -137,14 +138,14 @@ $$
 
 Each is a $K$-vector of probabilities, and $\xi_{t|t}^{(k)}$ denotes its $k$-th
 component. $T$ is the last observation in the sample. Confusing these three
-objects is the single largest source of false results in this field. §5.1 treats
+objects is the single largest source of false results in this field. §3.1 treats
 the distinction in full. The pairwise smoothed probability of a transition,
 $\xi_{t-1,t|T}^{(jk)} = \Pr(s_{t-1} = j, s_t = k \mid \mathcal{F}_T)$, appears in
-estimation (§6.1).
+estimation (§4.1).
 
 On the forecasting side, $x_t \in \mathbb{R}^d$ is the feature vector known
 at $t$, $y_t$ is the prediction target realised over $(t, t+h]$, and $h$ is the
-forecast horizon in bars. In §5 and §6, the HMM's observation is not a
+forecast horizon in bars. In §3 and §4, the HMM's observation is not a
 forecasting target. There $y_t$ is the observation at $t$ (usually $r_t$).
 $f(\cdot)$ is the fitted model, and $m(x) = \mathbb{E}[y \mid x]$ is the true
 conditional mean. When $f$ carries a parameter argument — $f(\cdot \mid
@@ -162,12 +163,12 @@ regimes, never a kernel or a Kalman gain.
 Matrices and constant vectors are bold: $\mathbf{P}$, $\boldsymbol{\pi}$, and
 $\mathbf{1}$, the vector of ones. Every other vector ($\xi$, $x_t$, $z_t$,
 $\theta_k$) is plain, and the context says which it is. The one bold exception is
-the cross-asset return vector $\mathbf{r}_t$ of §5.9. The text defines symbols that
+the cross-asset return vector $\mathbf{r}_t$ of §3.9. The text defines symbols that
 belong to a single model ($\beta$, $\omega$, $c$, $\gamma$ and similar) where the
 model appears. A few letters change meaning between models. Watch $\lambda$ in
-particular. It is the second eigenvalue ($\lambda_2$), the jump penalty (§5.7, §7.2)
-or an exponential decay factor (§6.8, §6.11, §10.3), and each use says which.
-In §12 and A.45–A.46 a plain $\pi_t$ is a position size. It is not a component of the
+particular. It is the second eigenvalue ($\lambda_2$), the jump penalty (§3.7, §5.2)
+or an exponential decay factor (§4.8, §4.11, §8.3), and each use says which.
+In §10 and A.45–A.46 a plain $\pi_t$ is a position size. It is not a component of the
 stationary distribution, which is always $\boldsymbol{\pi}$ or $\pi_k$, indexed by state.
 
 ---
@@ -180,26 +181,29 @@ Part I — What a regime is, and what is known about it
 
 1. [What a market regime is](#1-what-a-market-regime-is)
 2. [Why regimes could exist](#2-why-regimes-could-exist)
-3. [How the field evolved](#3-how-the-field-evolved)
-4. [Foundational references](#4-foundational-references)
-5. [The formal models](#5-the-formal-models)
-6. [Hidden Markov models in practice](#6-hidden-markov-models-in-practice)
-7. [Taxonomy and equivalences](#7-taxonomy-and-equivalences)
-8. [What is known to work, and what is not](#8-what-is-known-to-work-and-what-is-not)
+3. [The formal models](#5-the-formal-models)
+4. [Hidden Markov models in practice](#6-hidden-markov-models-in-practice)
+5. [Taxonomy and equivalences](#7-taxonomy-and-equivalences)
+6. [What is known to work, and what is not](#8-what-is-known-to-work-and-what-is-not)
 
 Part II — Using a regime model
 
-9. [Types of distribution shift](#9-which-shift-do-you-have)
-10. [Conditioning a forecasting model on the regime](#10-conditioning-a-forecasting-model)
-11. [Research and evaluation](#11-research-and-evaluation)
-12. [Trading a regime-aware model](#12-trading-a-regime-aware-model)
-13. [Synthesis](#13-synthesis)
+7. [Types of distribution shift](#9-which-shift-do-you-have)
+8. [Conditioning a forecasting model on the regime](#10-conditioning-a-forecasting-model)
+9. [Research and evaluation](#11-research-and-evaluation)
+10. [Trading a regime-aware model](#12-trading-a-regime-aware-model)
+11. [Synthesis](#13-synthesis)
+
+Sources
+
+12. [Literature](#literature)
+13. [References](#4-foundational-references)
 
 Appendix
 
 - [A. Concepts and prerequisites](#appendix-a-concepts-and-prerequisites) — every
   advanced idea the main text leans on, built from first principles and ordered by
-  dependency. Start here if a term in §5, §6 or §10 is unfamiliar.
+  dependency. Start here if a term in §3, §4 or §8 is unfamiliar.
 
 ---
 
@@ -209,9 +213,9 @@ Appendix
 
 A market regime is a state in a specified model of returns or other observations. Its definition depends on the number of states, their conditional distributions and their transition dynamics. Labels such as risk-on or high-inflation describe these modelling choices; they are not observations like a quoted index price.
 
-Different state specifications can describe the same return history. A two-state Gaussian mixture may distinguish calm and turbulent periods. [Guidolin and Timmermann (2007)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=940652){target="_blank"} fit four states to joint stock and bond returns and interpret them as crash, slow growth, bull and recovery. Adding states increases the flexibility of a mixture and can improve its in-sample likelihood without establishing that the market has that number of distinct states.
+Different state specifications can describe the same return history. A two-state Gaussian mixture may distinguish calm and turbulent periods. A fit of four states to joint stock and bond returns reads them as crash, slow growth, bull and recovery ([Guidolin & Timmermann, 2007](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=940652){target="_blank"}). Adding states increases the flexibility of a mixture and can improve its in-sample likelihood without establishing that the market has that number of distinct states.
 
-A testable regime specification fixes the number of states and their dynamics, then evaluates their predictions out of sample. Comparing state counts requires care because the usual likelihood-ratio test does not have its standard null distribution (§8.2).
+A testable regime specification fixes the number of states and their dynamics, then evaluates their predictions out of sample. Comparing state counts requires care because the usual likelihood-ratio test does not have its standard null distribution (§6.2).
 
 ## 1.2 A conditional density with discrete states
 
@@ -233,10 +237,10 @@ distribution that state implies. Three points follow:
   compute the state itself.
 - The predictive density retains uncertainty about the state. Collapsing
   $\xi_{t|t-1}$ to its argmax and treating that label as data discards the
-  confidence the model itself reports.  §10.1 says what to use instead.
+  confidence the model itself reports.  §8.1 says what to use instead.
 - The model is worth using only if it beats the alternatives. The alternatives
   are a single distribution ($K = 1$) and a continuously varying parameter
-  (stochastic volatility, GARCH). The model often does not beat them (§8.7).
+  (stochastic volatility, GARCH). The model often does not beat them (§6.7).
 
 The key term is the discrete bottleneck. Asserting $K$ regimes asserts that
 everything relevant about the conditional distribution of returns reduces to which
@@ -244,7 +248,7 @@ of $K$ states holds. This reduction gains statistical efficiency, because every
 observation assigned to state $k$ helps estimate the single parameter vector
 $\theta_k$. It loses fidelity, because the world need not consist of a fixed number of discrete states.
 Whether the trade-off is worth making is an empirical question. The answer is
-usually yes for volatility and usually no for expected returns. §8 explains why.
+usually yes for volatility and usually no for expected returns. §6 explains why.
 
 ## 1.3 Persistence and the forecast horizon
 
@@ -291,7 +295,7 @@ $\lambda_2^{60} = 0.046$, so the deviation from the stationary distribution fall
 
 ## 1.4 The master form
 
-Generalising §1.2 to cover everything in §5, a regime model has two parts. One is
+Generalising §1.2 to cover everything in §3, a regime model has two parts. One is
 a state process. The other is a state-conditional observation model:
 
 $$
@@ -305,7 +309,7 @@ $$
 
 Here $\psi$ collects the parameters of the state process. $z_{t-1}$ is any
 observable that may drive transitions, and $x_t$ is any observable that may drive
-the observation. Four slots vary. Every model in §5 makes one choice for each
+the observation. Four slots vary. Every model in §3 makes one choice for each
 slot:
 
 | Slot | Question | Range of choices |
@@ -318,8 +322,8 @@ slot:
 Two points follow. First, the *inference and use* slot belongs to the research
 protocol, not to the model. Yet its effect on measured performance is larger than
 the effect of the other three slots. Second, most of the literature varies slots 1
-and 2 and holds slots 3 and 4 fixed. This is why the set of models in §5 looks
-larger than the design space of §7 turns out to be.
+and 2 and holds slots 3 and 4 fixed. This is why the set of models in §3 looks
+larger than the design space of §5 turns out to be.
 
 ## 1.5 What a regime is not
 
@@ -343,7 +347,7 @@ untradable at the dates it labels. Any backtest that conditions on NBER
 recession dates without lagging them by the actual announcement delay reports
 results that no trader could have earned.
 
-GARCH and stochastic volatility provide continuous alternatives to discrete-state models. Comparing against these alternatives tests whether discretisation improves forecasts or decisions. Regime models can provide interpretable categories, but a finite number of states may approximate continuously varying conditions only coarsely (§8.7).
+GARCH and stochastic volatility provide continuous alternatives to discrete-state models. Comparing against these alternatives tests whether discretisation improves forecasts or decisions. Regime models can provide interpretable categories, but a finite number of states may approximate continuously varying conditions only coarsely (§6.7).
 
 > ### §1 Key takeaways
 >
@@ -368,7 +372,7 @@ Before fitting anything, ask what would have to be true of the world for a
 *discrete* state model to describe it correctly. Most proposed mechanisms predict
 *continuous* variation in conditional moments. A discrete model fitted to a
 continuous mechanism produces unstable, sample-dependent state estimates, which
-§8 documents.
+§6 documents.
 
 Only one mechanism family predicts discreteness, and it is not the one
 usually cited.
@@ -383,12 +387,8 @@ is exactly zero when the constraint is slack and strictly positive when it binds
 The constraint multiplier defines whether the constraint binds. It arises
 from the complementary-slackness condition of an optimisation problem.
 
-The consequences are asymmetric and fast. Brunnermeier and Pedersen (2009) model
-the feedback between market liquidity and funding liquidity. A shock that
-tightens funding forces deleveraging. Deleveraging widens spreads, and wider
-spreads tighten funding further. He and Krishnamurthy (2013) and Adrian, Etula
-and Muir (2014) develop the asset-pricing consequences. Intermediary net worth is
-a priced state variable, and its effect on risk premia is strongly nonlinear near
+The consequences are asymmetric and fast. The feedback between market liquidity and funding liquidity is one case of this. A shock that tightens funding forces deleveraging. Deleveraging widens spreads, and wider
+spreads tighten funding further. The asset-pricing consequence is that intermediary net worth is a priced state variable, and its effect on risk premia is strongly nonlinear near
 the constraint. **[Contested]** — the mechanism is well formalised, and the
 intermediary-capital factor prices assets in-sample. Whether the
 constraint-binding indicator is *measurable in real time* well enough to trade is
@@ -405,25 +405,18 @@ currency basis, dealer balance sheets) before it is visible in returns.
 ## 2.2 Family B — policy and institutional regimes
 
 Central-bank reaction functions do change, discretely, when the committee
-or the mandate changes. Sims and Zha (2006) fit a multivariate regime-switching
-model to U.S. monetary policy and find three coefficient regimes roughly matching
-the periods that narrative accounts identify. Their headline result is more
-informative than the existence of the regimes, and it recurs throughout this
-document. The best-fitting specification allowed time variation in
-disturbance variances only. When they allowed coefficients to switch as well,
-the improvement was modest. The regime differences were too small to explain
+or the mandate changes. A multivariate regime-switching model of U.S. monetary policy finds three coefficient regimes roughly matching the periods that narrative accounts identify (Sims & Zha, 2006). A second result from the same model is more informative than the existence of the regimes, and it recurs throughout this document. The best-fitting specification allowed time variation in disturbance variances only. Allowing coefficients to switch as well improved the fit only modestly. The regime differences were too small to explain
 the inflation of the 1970s–80s. **[Fact]**
 
 Regulatory changes (Reg NMS, Basel III, the Volcker Rule), index-methodology
 changes, and market-structure changes (decimalisation, the rise of ETFs) are the
 same kind of event. Each is discrete, dated and externally observable.
 If the regime is externally observable, practitioners should condition on the observable
-directly rather than infer a latent state from returns (§5.5, §7.4).
+directly rather than infer a latent state from returns (§3.5, §5.4).
 
 ## 2.3 Family C — the leverage cycle and multiple equilibria
 
-Geanakoplos's leverage cycle and the limits-to-arbitrage literature (Shleifer and
-Vishny, 1997) describe positive feedback. Falling prices reduce collateral value.
+The leverage cycle and limits to arbitrage both involve positive feedback. Falling prices reduce collateral value.
 Lower collateral value forces sales, and the sales lower prices further. Positive
 feedback loops admit multiple equilibria, and multiple equilibria are discrete by
 construction. **[Hypothesis]**
@@ -433,8 +426,7 @@ system" using return data alone.
 
 ## 2.4 Family D — investor composition and beliefs
 
-Barberis, Shleifer and Vishny (1998) model investor sentiment *as* a
-regime-switching process. In their model the representative investor believes
+A model of investor sentiment can take the form *of* a regime-switching process. In that model the representative investor believes
 earnings follow either a mean-reverting regime or a trending regime. Bayesian
 updating between the two regimes generates under- and over-reaction. This is a
 rare case where the regime model is the economic theory, not a statistical
@@ -444,22 +436,13 @@ systematic-strategy crowding and dealer gamma positioning. **[Contested]**
 
 ## 2.5 Family E — the business cycle
 
-Expected returns vary with business conditions. Fama and French (1989) show that
-dividend yields and term spreads forecast returns with cyclical patterns.
-Cochrane's (2011) survey argues that essentially all of the variation in asset
-prices is discount-rate variation, which is cyclical. Henkel, Martin and Nardari
-(2011) turn this into a regime statement: short-horizon return predictability
-is concentrated in recessions and close to zero in expansions.
-[Farmer, Schmidt and Timmermann (2023)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3152386){target="_blank"} find the same pattern without imposing a
-cycle. Predictability appears in short, localised "pockets".
+Expected returns vary with business conditions. Dividend yields and term spreads forecast returns with cyclical patterns. Essentially all of the variation in asset prices comes from discount-rate variation, which is cyclical (Cochrane, 2011). Stated as a regime, short-horizon return predictability is concentrated in recessions and close to zero in expansions. A method that imposes no cycle finds a related pattern: predictability appears in short, localised "pockets" ([Farmer, Schmidt & Timmermann, 2023](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3152386){target="_blank"}).
 
 This is the strongest economic case for regime-conditional *return* models, and
 it has two caveats. First, business-cycle phases are long. A model with
 cycle-length persistence has perhaps 10–15 independent observations in a
-post-war sample. This is the identification problem of §8.1 in its most acute
-form. Second, Cakici and co-authors challenged the pockets result. Their
-replication, published in the *Journal of Finance* in 2025, disputes the
-out-of-sample economic significance. **[Contested]**
+post-war sample. This is the identification problem of §6.1 in its most acute
+form. Second, a replication published in the *Journal of Finance* in 2025 disputes the out-of-sample economic significance of the pockets result ([Cakici et al., 2025](https://onlinelibrary.wiley.com/doi/abs/10.1111/jofi.13484){target="_blank"}). **[Contested]**
 
 ## 2.6 Family F — there are no regimes
 
@@ -469,14 +452,9 @@ consistent with the evidence and the one most rarely tested.
 A single process with persistent stochastic volatility and heavy tails has no
 discrete states anywhere. A regime model still describes its sample paths with two
 to four states, convincing-looking state plots and a significant-looking
-likelihood improvement. [Diebold and Inoue (2001)](https://www.nber.org/papers/t0264){target="_blank"} prove a
-version of this analytically: stochastic regime switching and long memory are
-easily confused, even asymptotically. A process with occasional breaks
+likelihood improvement. A version of this result is analytical: a researcher can easily confuse stochastic regime switching with long memory, even asymptotically. A process with occasional breaks
 generates estimated long-memory parameters. A long-memory process generates
-apparent breaks. Granger and Hyung (2004) demonstrate the same confusion
-empirically on S&P 500 absolute returns. Perron (1989) set the precedent. He
-showed that a trend-stationary series with one break is nearly indistinguishable
-from a unit root.
+apparent breaks. The same confusion appears empirically in S&P 500 absolute returns (Granger & Hyung, 2004). The precedent comes from unit-root testing: a trend-stationary series with one break is nearly indistinguishable from a unit root.
 
 In practice, a likelihood improvement from adding regimes does not show that
 regimes exist. It shows that the single-state model was misspecified, which practitioners
@@ -499,8 +477,7 @@ predictions, and practitioners can test a few of them on data practitioners alre
 † A stochastic-volatility null generates correlation increases in high-volatility
 periods. The cause is purely mechanical. Correlations estimated over
 high-variance windows are biased upward when the common factor's variance rises
-faster than the idiosyncratic variance. [Forbes and Rigobon (2002)](https://www.nber.org/papers/w7267){target="_blank"} made this point
-about "contagion", and it applies here unchanged: an increase in measured
+faster than the idiosyncratic variance. This is the Forbes–Rigobon point about "contagion": an increase in measured
 correlation during a crisis is partly an artefact of the volatility increase. It
 is not independent evidence of a regime.
 
@@ -513,7 +490,7 @@ can run in an afternoon:
 2. The continuous-model comparison. Fit a GARCH or stochastic-volatility
    model and a regime model, and compare *out-of-sample predictive
    log-likelihood*, not in-sample fit. In most published comparisons, and in the
-   worked example of §6.11, the continuous model wins on volatility and the two
+   worked example of §4.11, the continuous model wins on volatility and the two
    are hard to separate on everything else. **[Practice]**
 
 A third test is worth more than both: make the state predict something it was
@@ -528,7 +505,7 @@ real than a state that explains only the series used to estimate it.
 >    complementary-slackness condition literally is a two-state system.
 > 2. Policy regimes are real, dated and externally observable. This favours
 >    conditioning on the observable over filtering a latent state.
-> 3. Sims and Zha's result generalises. When practitioners let both means and variances
+> 3. The U.S. monetary-policy result of §2.2 generalises. When practitioners let both means and variances
 >    switch, variance switching accounts for nearly all of the effect. This
 >    pattern recurs at every level of this document.
 > 4. Return predictability is concentrated in bad times. This is the best economic
@@ -541,762 +518,20 @@ real than a state that explains only the series used to estimate it.
 >    $K$ is stable across subsamples. Check whether a continuous-state model beats
 >    the discrete one out of sample. Run both before building anything.
 > 7. Rising correlations in crises are partly a mechanical artefact of rising
->    volatility ([Forbes and Rigobon, 2002](https://www.nber.org/papers/w7267){target="_blank"}), not independent evidence of a regime.
+>    volatility, and are not independent evidence of a regime.
 
 ---
 
-# 3. How the field evolved {#3-how-the-field-evolved}
-
-The history explains the current literature. It explains why the econometrics is
-deep and the trading evidence is thin. It also explains why the
-speech-recognition and machine-learning communities developed the same objects
-under different names.
-
-```mermaid
-timeline
-    title Regime modelling, seven eras
-    1900-1957 : One distribution : Bachelier, Gaussian random walk
-    1963-1972 : Fat tails noticed : Mandelbrot stable laws : Fama
-    1958-1988 : Switching regressions : Quandt : Goldfeld-Quandt : mixtures, no dynamics
-    1989      : The Hamilton filter : recursive state posterior : ML becomes tractable
-    1989-2002 : Financial adoption : SWARCH : MS-GARCH : asymmetric correlations
-    2002-2012 : Allocation era : multivariate switching : turbulence indices : practitioners
-    2012-     : Machine learning : jump models : deep state space : latent state absorbed
-```
-
-## 3.1 Era I — One distribution (1900–1957)
-
-Contribution. Bachelier's 1900 thesis modelled prices as Brownian motion. The
-mid-century finance literature adopted the Gaussian random walk as the baseline.
-
-What changed. The idea took hold that price changes are draws from a *fixed*
-distribution. Every later era has argued against this null.
-
-Limitations. The model is empirically wrong in the second and fourth moments,
-as the next era established.
-
-Lasting influence. The influence is enormous, mostly as a baseline to argue
-against. Every regime paper's introduction varies the claim that "returns are not
-i.i.d. Gaussian".
-
-## 3.2 Era II — Fat tails, and the first alternative to regimes (1963–1972)
-
-Contribution. Mandelbrot (1963) documented that speculative price changes
-have far heavier tails than the Gaussian and proposed stable Paretian
-distributions. Fama (1965) confirmed and extended the evidence for U.S. stocks.
-
-What changed. The field accepted non-normality. The initial explanation used a single heavy-tailed distribution. Mandelbrot's
-alternative was a single law with infinite variance, rather than two laws that
-alternate.
-
-Limitations. Stable laws with $\alpha < 2$ imply infinite variance. This is
-awkward for portfolio theory and, on the evidence of later work, does not match
-the data. The tails are heavy, but the variance appears finite.
-
-Lasting influence. The important legacy is an unresolved question. Returns
-may come from one fat-tailed process or from two thin-tailed processes that take
-turns. The profession never settled which. It moved on to models that do not need
-an answer. §2.6 and §8.7 address the question, which is still open.
-
-## 3.3 Era III — Switching regressions (1958–1988)
-
-Contribution. Quandt (1958) estimated a linear regression obeying two
-separate regimes with an unknown switch point. Goldfeld and Quandt (1973)
-introduced a Markov model for switching regressions.
-
-What changed. Regimes became estimable objects rather than narrative
-descriptions.
-
-Limitations. The estimation was awkward. In the mixture versions the state
-carried no persistence, so the models had no forecasting content (§1.3). No
-efficient recursion existed for the state posterior. This made likelihood
-evaluation expensive and multivariate extensions impractical.
-
-Lasting influence. The influence is direct. Hamilton's paper explicitly solves
-the computational problem this era posed.
-
-## 3.4 Era IV — The Hamilton filter (1989)
-
-Contribution. [Hamilton (1989)](https://www.econometricsociety.org/publications/econometrica/1989/03/01/new-approach-economic-analysis-nonstationary-time-series-and){target="_blank"} gave a recursive algorithm for the state posterior
-in a Markov-switching autoregression. The algorithm needs one forward pass. It
-made maximum likelihood estimation tractable. It also made the distinction
-between filtered and smoothed inference explicit and computable. [Kim (1994)](<https://doi.org/10.1016/0304-4076(94)90036-1>){target="_blank"}
-supplied the efficient backward smoother that completes the pair.
-
-What changed. Almost everything. This is the founding moment of the modern
-field, and every implementation still runs the filter. Its structure is
-identical to the Kalman filter with a discrete state space: predict, then update
-on the new observation. This is why the machine-learning literature's
-forward-backward algorithm for HMMs ([Baum et al., 1970](https://doi.org/10.1214/aoms/1177697196){target="_blank"}; [Rabiner, 1989](https://doi.org/10.1109/5.18626){target="_blank"}) is the
-same algorithm, discovered a generation earlier in a different community.
-
-Limitations. Hamilton's own application was to U.S. GNP growth, a
-low-frequency, low-noise series. Financial returns are high-frequency and
-high-noise. The transfer to finance succeeded less than the enthusiasm of the
-following decade suggested.
-
-Lasting influence. The influence is total. Any regime model fitted today runs
-Hamilton's recursion.
-
-## 3.5 Era V — Financial adoption, and the discovery that it is about variance (1989–2002)
-
-Contribution. [Turner, Startz and Nelson (1989)](https://www.nber.org/papers/w2818){target="_blank"} applied switching to stock
-returns. [Hamilton and Susmel (1994)](<https://doi.org/10.1016/0304-4076(94)90067-1>){target="_blank"} combined switching with ARCH (SWARCH). [Gray
-(1996)](<https://doi.org/10.1016/0304-405X(96)00875-6>){target="_blank"} and [Haas, Mittnik and Paolella (2004)](https://doi.org/10.1093/jjfinec/nbh020){target="_blank"} solved the path-dependence problem
-that makes MS-GARCH with an unrestricted dependence on state history inestimable. [Ang and Bekaert (2002)](https://business.columbia.edu/sites/default/files-efs/pubfiles/1971/1137.pdf){target="_blank"} built the
-international asset-allocation application. Longin and Solnik (2001) and [Ang and
-Chen (2002)](https://doi.org/10.1016/S0304-405X(02)00068-5){target="_blank"} documented that correlations rise in down markets.
-
-What changed. Two things changed, in opposite directions. Positively, the
-field established that regime models describe second moments well, because
-volatility states are large, persistent and estimable. Negatively, critiques
-arrived and nobody answered them. [Hansen (1992)](https://users.ssc.wisc.edu/~behansen/papers/jae_92.html){target="_blank"} showed that the likelihood-ratio test for
-the number of regimes has no standard distribution, because the
-transition probabilities are unidentified under the null. Applying his bound to
-Hamilton's own GNP model, the switching specification could not reject a plain
-AR(4). [Dacco and Satchell (1999)](<https://onlinelibrary.wiley.com/doi/abs/10.1002/(SICI)1099-131X(199901)18:1%3C1::AID-FOR685%3E3.0.CO;2-B>){target="_blank"} showed that regime-switching models fit
-exchange rates very well in sample and lose to a random walk out of sample. They
-also explained *why*, a part that readers usually forget. The loss function is
-asymmetric in the state-classification error. So even a model with correctly
-estimated parameters forecasts worse than a constant if it misclassifies the
-state often enough.
-
-Limitations. The era's applied work systematically reported smoothed state
-probabilities and in-sample fit.
-
-Lasting influence. The second-moment result is the durable one. The
-first-moment results from this era have mostly not replicated.
-
-## 3.6 Era VI — Multivariate models and the allocation application (2002–2012)
-
-Contribution. [Guidolin and Timmermann (2007)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=940652){target="_blank"} fitted four-state models to
-joint stock and bond returns and solved the resulting dynamic portfolio problem.
-Pelletier (2006) built regime-switching dynamic correlations. Kritzman and Li
-(2010) introduced the Mahalanobis "turbulence" index. [Kritzman, Page and
-Turkington (2012)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2066848){target="_blank"} built the practitioner framework on it. [Bulla and co-authors
-(2011)](https://mpra.ub.uni-muenchen.de/21154/){target="_blank"} ran the honest out-of-sample test of a Markov-switching allocation rule,
-including transaction costs.
-
-What changed. The application shifted from *predicting returns* to *managing
-risk*, which is where the evidence supports regime models. Kritzman, Page and
-Turkington framed the value as avoiding large losses, not picking direction. This
-is the correct reading of the previous era's results.
-
-Limitations. Much of the practitioner work in this era comes from firms that
-sell regime-based products. That does not make it wrong, because these authors
-have data and implementation experience that academics lack. But the backtests
-are prone to selection bias, and the reported improvements typically do not
-adjust for the number of specifications tried.
-
-Lasting influence. The influence is high. Most institutional allocators still
-use this era's framing.
-
-## 3.7 Era VII — Machine learning, and the disappearing regime (2012–present)
-
-Contribution. Several strands developed at once. Unsupervised methods
-replaced likelihood-based HMMs where the emission model was the weakest part.
-These methods include Gaussian mixtures, $k$-means on engineered features, and
-Wasserstein clustering of correlation matrices. Statistical jump models ([Bemporad et al., 2018](https://arxiv.org/abs/1711.09220){target="_blank"}; [Nystrup, Kolm
-and Lindström, 2020](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3594875){target="_blank"}) replaced the probabilistic state process with an explicit
-jump *penalty*. This gives three things. Dynamic programming solves the state
-assignment of the objective exactly (§5.7). Persistence has a tunable parameter.
-And, by the authors' simulations, classification accuracy is better than a
-correctly specified maximum-likelihood HMM. Deep latent-variable models (recurrent
-switching linear dynamical systems, deep state-space models) brought
-neural-network emissions to the same graphical structure.
-
-What changed. Recent work also evaluates whether explicit regimes are needed. The dominant
-machine-learning approach to asset pricing uses no explicit regime model. [Gu, Kelly and Xiu (2020)](https://www.nber.org/papers/w25398){target="_blank"} handle time variation by interacting stock
-characteristics with a small set of observable macro predictors. The function
-approximator then finds whatever conditional structure exists. [Chen, Pelger
-and Zhu (2024)](https://arxiv.org/abs/1904.00745){target="_blank"} learn a latent macro state with a recurrent network as part of an
-end-to-end asset-pricing objective, rather than fitting it separately. The latent
-state remains, but the approximator absorbs it. The approximator estimates the
-state jointly with the quantity of interest. It does not receive the state from a
-separately fitted model with its own errors.
-
-Meanwhile the likelihood-based HMM kept improving. This period refined
-several extensions and brought them to financial returns (§6; several have older
-roots, §4). The extensions are Student-t emissions, semi-Markov durations,
-covariate-driven transitions, Bayesian estimation with persistence priors, and
-adaptive estimation with forgetting. Each addresses a specific failure of the
-1989 model. The era leaves a
-practical choice. The regime can be a separate model whose output practitioners use
-directly or feed in, or a structure that a forecasting model discovers for
-itself. §6.10 covers direct use. §9 and §10 cover the choice between the two,
-and the answer is that it depends on which distribution is shifting. §10.9 ranks
-the options.
-
-Limitations. The ML era has largely not engaged with the identification
-critiques of Era V. A deep switching model has all of Hamilton's identification
-problems plus its own, and the papers rarely report the diagnostics of §2.7
-and §8.2.
-
-> ### §3 Key takeaways
->
-> 1. [Hamilton (1989)](https://www.econometricsociety.org/publications/econometrica/1989/03/01/new-approach-economic-analysis-nonstationary-time-series-and){target="_blank"} is the founding technical contribution. Every implementation
->    since runs his recursion. The recursion is the discrete-state Kalman filter
->    and the same object as the HMM forward algorithm from speech recognition.
-> 2. The first proposed explanation for non-normal returns was one heavy-tailed
->    distribution, not two alternating ones. Nobody settled that debate. The field
->    bypassed it, and it is still the live null.
-> 3. The critiques arrived early, and nobody answered them. [Hansen (1992)](https://users.ssc.wisc.edu/~behansen/papers/jae_92.html){target="_blank"} showed the
->    number-of-regimes test is non-standard and that Hamilton's own model could
->    not reject an AR(4). [Dacco and Satchell (1999)](<https://onlinelibrary.wiley.com/doi/abs/10.1002/(SICI)1099-131X(199901)18:1%3C1::AID-FOR685%3E3.0.CO;2-B>){target="_blank"} showed out-of-sample failure
->    and explained the mechanism.
-> 4. The durable empirical finding across every era is that regimes describe
->    second moments well and first moments badly.
-> 5. The 2002–2012 practitioner era got the framing right: use regimes for risk,
->    not direction. But interested parties produce most of its evidence base.
-> 6. The modern machine-learning answer is usually to skip the explicit regime
->    model and let the approximator learn the conditioning. Whether that is right
->    depends on which distribution is shifting (§9). The HMM meanwhile gained
->    refinements that address its original failures (§6): heavy tails, durations,
->    covariates and priors.
-
----
-
-# 4. Foundational references {#4-foundational-references}
-
-The list groups entries by kind, because readers use each kind differently. Each
-entry says why it matters. Where a free copy exists, the title links to it.
-The list marks entries available only behind a paywall.
-
-## 4.1 The founding econometrics
-
-- Quandt, R. E. (1958). "The Estimation of the Parameters of a Linear
-  Regression System Obeying Two Separate Regimes." *Journal of the American
-  Statistical Association* 53(284), 873–880. — The origin. Two regimes, one
-  unknown switch point, no state process.
-- Goldfeld, S. M. & Quandt, R. E. (1973). "A Markov Model for Switching
-  Regressions." *Journal of Econometrics* 1(1), 3–15. — Adds the Markov chain.
-  The model exists, but the estimation is still impractical.
-- Hamilton, J. D. (1989). ["A New Approach to the Economic Analysis of
-  Nonstationary Time Series and the Business
-  Cycle."](https://www.econometricsociety.org/publications/econometrica/1989/03/01/new-approach-economic-analysis-nonstationary-time-series-and)
-  *Econometrica* 57(2), 357–384. — The paper. It gives the recursive filter that makes
-  everything else computable. Read §2–3 of it even if practitioners read nothing else in
-  this list.
-- Hamilton, J. D. (1990). ["Analysis of Time Series Subject to Changes in
-  Regime."](https://doi.org/10.1016/0304-4076(90)90093-9) *Journal of
-  Econometrics* 45(1–2), 39–70. [publisher — paywalled] — The EM algorithm for
-  Markov-switching models, in the notation econometricians use (§6.1).
-- Hamilton, J. D. (1994). *Time Series Analysis.* Princeton University Press,
-  chapter 22. — The textbook treatment of the filter, the smoother, and the
-  EM algorithm, worked in full. It provides a detailed implementation reference.
-- Kim, C.-J. (1994). ["Dynamic Linear Models with
-  Markov-Switching."](https://doi.org/10.1016/0304-4076(94)90036-1) *Journal of Econometrics* 60(1–2), 1–22. — The efficient backward smoother.
-  Necessary for estimation, but dangerous if practitioners use its output as a signal (§5.1).
-- Kim, C.-J. & Nelson, C. R. (1999). [*State-Space Models with Regime
-  Switching.*](https://doi.org/10.7551/mitpress/6444.001.0001) MIT Press. — The systematic treatment, including the Bayesian
-  versions and the approximations that make multivariate models tractable.
-- Diebold, F. X., Lee, J.-H. & Weinbach, G. C. (1994). ["Regime Switching
-  with Time-Varying Transition
-  Probabilities."](https://doi.org/10.1093/oso/9780198773917.003.0010) In C. P.
-  Hargreaves, ed., *Nonstationary Time Series Analysis and Cointegration*, Oxford
-  University Press, 283–302. [publisher — paywalled] — Transition probabilities
-  that depend on observables, with an EM algorithm. The origin of §6.6.
-- Filardo, A. J. (1994). ["Business-Cycle Phases and Their Transitional
-  Dynamics."](https://doi.org/10.1080/07350015.1994.10524545) *Journal of
-  Business & Economic Statistics* 12(3), 299–308. [publisher — paywalled] —
-  Time-varying transitions driven by leading indicators. It is the standard applied
-  template.
-- Durland, J. M. & McCurdy, T. H. (1994). ["Duration-Dependent Transitions in
-  a Markov Model of U.S. GNP
-  Growth."](https://doi.org/10.1080/07350015.1994.10524543) *Journal of
-  Business & Economic Statistics* 12(3), 279–288. [publisher — paywalled] —
-  Transition probabilities that depend on how long the state has lasted (§6.5).
-- Hamilton, J. D. (2016). ["Macroeconomic Regimes and Regime
-  Shifts."](https://www.nber.org/papers/w21863) In J. B. Taylor & H. Uhlig,
-  eds., *Handbook of Macroeconomics* vol. 2A, Elsevier, 163–201. — The founder's
-  own retrospective: what the models have and have not delivered in
-  macroeconomics.
-
-## 4.2 Inference methods from the other community
-
-The speech-recognition and machine-learning literature developed the same
-algorithms independently, and its expositions are often clearer.
-
-- Baum, L. E., Petrie, T., Soules, G. & Weiss, N. (1970). ["A Maximization
-  Technique Occurring in the Statistical Analysis of Probabilistic Functions of
-  Markov Chains."](https://doi.org/10.1214/aoms/1177697196) *Annals of Mathematical Statistics* 41(1), 164–171. — The EM
-  algorithm for HMMs, nineteen years before Hamilton and in a different field.
-- Rabiner, L. R. (1989). ["A Tutorial on Hidden Markov Models and Selected
-  Applications in Speech Recognition."](https://doi.org/10.1109/5.18626) *Proceedings of the IEEE* 77(2), 257–286.
-  — Still the best single exposition of forward-backward, Viterbi, and
-  Baum-Welch. If Hamilton's notation is hard to follow, read this instead.
-- Zucchini, W., MacDonald, I. L. & Langrock, R. (2016). [*Hidden Markov Models
-  for Time Series: An Introduction Using R*](https://doi.org/10.1201/b20790), 2nd ed. Chapman & Hall/CRC. — The
-  practical book. Numerical stability, scaling, label switching, model checking.
-- Frühwirth-Schnatter, S. (2006). [*Finite Mixture and Markov Switching
-  Models.*](https://doi.org/10.1007/978-0-387-35768-3) Springer. — The Bayesian reference, and the best treatment of the
-  label-switching and identification problems.
-- Cappé, O., Moulines, E. & Rydén, T. (2005). [*Inference in Hidden Markov
-  Models.*](https://doi.org/10.1007/0-387-28982-8) Springer. — The theory: consistency, asymptotics, and which quantities
-  the data can and cannot identify.
-- Fox, E. B., Sudderth, E. B., Jordan, M. I. & Willsky, A. S. (2011).
-  ["A Sticky HDP-HMM with Application to Speaker
-  Diarization."](https://arxiv.org/abs/0905.2592) *Annals of Applied Statistics*
-  5(2A), 1020–1056. — Nonparametric $K$ plus an explicit persistence prior. The
-  right answer to "how many regimes" if practitioners insist on a Bayesian one, and the
-  origin of the "stickiness" idea that jump models later made explicit.
-- Albert, J. H. & Chib, S. (1993). ["Bayes Inference via Gibbs Sampling of
-  Autoregressive Time Series Subject to Markov Mean and Variance
-  Shifts."](https://doi.org/10.1080/07350015.1993.10509929) *Journal of
-  Business & Economic Statistics* 11(1), 1–15. [publisher — paywalled] — The
-  first Gibbs sampler for Markov-switching models, drawing one state at a time.
-- Carter, C. K. & Kohn, R. (1994). ["On Gibbs Sampling for State Space
-  Models."](https://doi.org/10.1093/biomet/81.3.541) *Biometrika* 81(3),
-  541–553. [publisher — paywalled] — Forward filtering, backward sampling: draw
-  the whole latent path at once.
-- Chib, S. (1996). ["Calculating Posterior Distributions and Modal Estimates
-  in Markov Mixture Models."](https://doi.org/10.1016/0304-4076(95)01770-4)
-  *Journal of Econometrics* 75(1), 79–97. [publisher — paywalled] — The
-  joint-path sampler for HMMs, which mixes far better than single-site sampling
-  (§6.7).
-- Stephens, M. (2000). ["Dealing with Label Switching in Mixture
-  Models."](https://doi.org/10.1111/1467-9868.00265) *Journal of the Royal
-  Statistical Society: Series B* 62(4), 795–809. [publisher — paywalled] —
-  Relabelling MCMC draws after the fact.
-- Frühwirth-Schnatter, S. (2001). ["Markov Chain Monte Carlo Estimation of
-  Classical and Dynamic Switching and Mixture
-  Models."](https://doi.org/10.1198/016214501750333063) *Journal of the
-  American Statistical Association* 96(453), 194–209. [publisher — paywalled] —
-  The random permutation sampler, and identification by ordering constraints.
-- Scott, S. L. (2002). ["Bayesian Methods for Hidden Markov Models: Recursive
-  Computing in the 21st Century."](https://doi.org/10.1198/016214502753479464)
-  *Journal of the American Statistical Association* 97(457), 337–351.
-  [publisher — paywalled] — The clearest review of the recursions behind Bayesian
-  HMM computation.
-- Celeux, G. & Durand, J.-B. (2008). ["Selecting Hidden Markov Model State
-  Number with Cross-Validated
-  Likelihood."](https://doi.org/10.1007/s00180-007-0097-1) *Computational
-  Statistics* 23(4), 541–564. [publisher — paywalled] — Choosing $K$ by held-out
-  likelihood rather than by an information criterion.
-- Langrock, R. & Zucchini, W. (2011). ["Hidden Markov Models with Arbitrary
-  State Dwell-Time Distributions."](https://doi.org/10.1016/j.csda.2010.06.015)
-  *Computational Statistics & Data Analysis* 55(1), 715–724. [publisher —
-  paywalled] — Semi-Markov durations approximated by an ordinary HMM with
-  expanded states, so the standard algorithms still apply (§6.5).
-- Cappé, O. (2011). ["Online EM Algorithm for Hidden Markov
-  Models."](https://arxiv.org/abs/0908.2359) *Journal of Computational and
-  Graphical Statistics* 20(3), 728–749. — Recursive updating of HMM parameters as
-  data arrive (§6.8).
-- Pohle, J., Langrock, R., van Beest, F. M. & Schmidt, N. M. (2017).
-  ["Selecting the Number of States in Hidden Markov Models: Pragmatic Solutions
-  Illustrated Using Animal Movement."](https://arxiv.org/abs/1701.08673)
-  *Journal of Agricultural, Biological and Environmental Statistics* 22(3),
-  270–293. — Why information criteria over-select states, and a practical
-  procedure. The application is ecology, but the argument is general.
-- Software. Visser, I. & Speekenbrink, M. (2010), ["depmixS4: An R
-  Package for Hidden Markov Models"](https://doi.org/10.18637/jss.v036.i07),
-  *Journal of Statistical Software* 36(7); O'Connell, J. & Højsgaard, S.
-  (2011), ["Hidden Semi Markov Models for Multiple Observation Sequences: The
-  mhsmm Package for R"](https://doi.org/10.18637/jss.v039.i04), *Journal of
-  Statistical Software* 39(4); and Ardia, D., Bluteau, K., Boudt, K., Catania,
-  L. & Trottier, D.-A. (2019), ["Markov-Switching GARCH Models in R: The
-  MSGARCH Package"](https://doi.org/10.18637/jss.v091.i04), *Journal of
-  Statistical Software* 91(4). — The packages of §6.12.
-
-## 4.3 Regime models in finance — the empirical case
-
-- Turner, C. M., Startz, R. & Nelson, C. R. (1989). ["A Markov Model of
-  Heteroskedasticity, Risk, and Learning in the Stock
-  Market."](https://www.nber.org/papers/w2818) *Journal of
-  Financial Economics* 25(1), 3–22. — The first serious equity application.
-- Hamilton, J. D. & Susmel, R. (1994). ["Autoregressive Conditional
-  Heteroskedasticity and Changes in
-  Regime."](https://doi.org/10.1016/0304-4076(94)90067-1) *Journal of Econometrics* 64(1–2),
-  307–333. — SWARCH: switching plus ARCH. It shows that most of what
-  looks like ARCH persistence is regime persistence.
-- Gray, S. F. (1996). ["Modeling the Conditional Distribution of Interest
-  Rates as a Regime-Switching Process."](https://doi.org/10.1016/0304-405X(96)00875-6)
-  *Journal of Financial Economics* 42(1), 27–62. [publisher — paywalled] — Solves
-  the path-dependence problem that makes MS-GARCH with an unrestricted dependence on state history impossible to estimate.
-- Haas, M., Mittnik, S. & Paolella, M. S. (2004). ["A New Approach to
-  Markov-Switching GARCH Models."](https://doi.org/10.1093/jjfinec/nbh020) *Journal of Financial Econometrics* 2(4),
-  493–530. — The cleaner solution, and the one now generally used.
-- Ang, A. & Bekaert, G. (2002). ["International Asset Allocation With Regime
-  Shifts."](https://business.columbia.edu/sites/default/files-efs/pubfiles/1971/1137.pdf)
-  *Review of Financial Studies* 15(4), 1137–1187. — The canonical allocation
-  application: correlations and volatilities rise together in the bad state, and
-  what that does to optimal portfolios.
-- Longin, F. & Solnik, B. (2001). "Extreme Correlation of International
-  Equity Markets." *Journal of Finance* 56(2), 649–676. — Correlation varies
-  in the tails. The paper establishes this with extreme-value theory rather than by
-  splitting the sample.
-- Ang, A. & Chen, J. (2002). "Asymmetric Correlations of Equity Portfolios."
-  *Journal of Financial Economics* 63(3), 443–494. — The same asymmetry
-  domestically, with a statistic designed to avoid the conditioning bias.
-- Guidolin, M. & Timmermann, A. (2007). ["Asset Allocation under Multivariate
-  Regime Switching."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=940652)
-  *Journal of Economic Dynamics and Control* 31(11), 3503–3544. — Four states for
-  stocks and bonds jointly, and the dynamic programme that uses them.
-- Ang, A. & Timmermann, A. (2012). ["Regime Changes and Financial
-  Markets."](https://www.nber.org/papers/w17182) *Annual Review of Financial
-  Economics* 4, 313–337. — The single best entry point. Balanced, current
-  enough, and honest about what the models do not deliver.
-- Sims, C. A. & Zha, T. (2006). "Were There Regime Switches in U.S. Monetary
-  Policy?" *American Economic Review* 96(1), 54–81. — Rigorous multivariate
-  switching applied to policy, with the recurring result: variances switch,
-  and coefficients barely do. [publisher — paywalled]
-- Henkel, S. J., Martin, J. S. & Nardari, F. (2011). "Time-Varying
-  Short-Horizon Predictability." *Journal of Financial Economics* 99(3), 560–580.
-  — Return predictability concentrated in recessions. The strongest published
-  case for regime-conditional expected returns.
-- Schaller, H. & van Norden, S. (1997). ["Regime Switching in Stock Market
-  Returns."](https://doi.org/10.1080/096031097333745) *Applied Financial
-  Economics* 7(2), 177–191. [publisher — paywalled] — Stock-market regimes whose
-  transitions depend on deviations from fundamentals.
-- Rydén, T., Teräsvirta, T. & Åsbrink, S. (1998). ["Stylized Facts of Daily
-  Return Series and the Hidden Markov
-  Model."](https://doi.org/10.1002/(SICI)1099-1255(199805/06)13:3%3C217::AID-JAE476%3E3.0.CO;2-V)
-  *Journal of Applied Econometrics* 13(3), 217–244. [publisher — paywalled] —
-  What a Gaussian HMM reproduces in daily returns, and the one fact it misses:
-  the slow decay of autocorrelation in absolute returns.
-- Maheu, J. M. & McCurdy, T. H. (2000). ["Identifying Bull and Bear Markets in
-  Stock Returns."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=146531)
-  *Journal of Business & Economic Statistics* 18(1), 100–112. — Duration-dependent
-  switching on 160 years of monthly data. Bull markets have a declining hazard.
-- Perez-Quiros, G. & Timmermann, A. (2000). ["Firm Size and Cyclical
-  Variations in Stock Returns."](https://doi.org/10.1111/0022-1082.00246)
-  *Journal of Finance* 55(3), 1229–1262. [publisher — paywalled] — Time-varying
-  transitions driven by monetary indicators, with small firms most exposed to the
-  recession state.
-- Hardy, M. R. (2001). ["A Regime-Switching Model of Long-Term Stock
-  Returns."](https://doi.org/10.1080/10920277.2001.10595984) *North American
-  Actuarial Journal* 5(2), 41–53. [publisher — paywalled] — The two-state
-  regime-switching lognormal model, used for long-dated equity guarantees (§6.10).
-- Lunde, A. & Timmermann, A. (2004). ["Duration Dependence in Stock Prices:
-  An Analysis of Bull and Bear
-  Markets."](https://doi.org/10.1198/073500104000000136) *Journal of Business &
-  Economic Statistics* 22(3), 253–273. [publisher — paywalled] — Duration
-  dependence in bull and bear markets dated by price rules.
-- Bulla, J. & Bulla, I. (2006). ["Stylized Facts of Financial Time Series and
-  Hidden Semi-Markov
-  Models."](https://ideas.repec.org/a/eee/csdana/v51y2006i4p2192-2209.html)
-  *Computational Statistics & Data Analysis* 51(4), 2192–2209. — Negative
-  binomial sojourns reproduce the autocorrelation of squared returns better than
-  geometric ones.
-- Kim, C.-J., Piger, J. & Startz, R. (2008). ["Estimation of Markov
-  Regime-Switching Regression Models with Endogenous
-  Switching."](https://ideas.repec.org/p/fip/fedlwp/2003-015.html) *Journal of
-  Econometrics* 143(2), 263–273. — What changes when the state is correlated
-  with the shocks, and how to test for it.
-- Bulla, J. (2011). ["Hidden Markov Models with t Components. Increased
-  Persistence and Other Aspects."](https://doi.org/10.1080/14697681003685563)
-  *Quantitative Finance* 11(3), 459–475. [publisher — paywalled] — Student-t
-  emissions make the fitted states more persistent. A refinement for modelling heavy-tailed daily data (§6.3).
-- Guidolin, M. (2011). ["Markov Switching Models in Empirical
-  Finance."](https://doi.org/10.1108/S0731-9053(2011)000027B004) *Advances in
-  Econometrics* 27B, 1–86. [publisher — paywalled] — A long survey of the
-  applications, model by model.
-- Nystrup, P., Madsen, H. & Lindström, E. (2015). ["Stylised Facts of
-  Financial Time Series and Hidden Markov Models in Continuous
-  Time."](https://ideas.repec.org/a/taf/quantf/v15y2015i9p1531-1541.html)
-  *Quantitative Finance* 15(9), 1531–1541. — Documents how fitted HMM parameters
-  drift through time.
-- Nystrup, P., Madsen, H. & Lindström, E. (2017). ["Long Memory of Financial
-  Time Series and Hidden Markov Models with Time-Varying
-  Parameters."](https://orbit.dtu.dk/en/publications/long-memory-of-financial-time-series-and-hidden-markov-models-wit-2/)
-  *Journal of Forecasting* 36(8), 989–1002. — Adaptive estimation with
-  exponential forgetting. Time-varying parameters reproduce long memory and
-  improve density forecasts (§6.8).
-- Kole, E. & van Dijk, D. (2017). ["How to Identify and Forecast Bull and
-  Bear Markets?"](https://doi.org/10.1002/jae.2511) *Journal of Applied
-  Econometrics* 32(1), 120–139. [publisher — paywalled] — Price rules date
-  regimes better in sample. Regime-switching models forecast better.
-- Farmer, L. E., Schmidt, L. & Timmermann, A. (2023). ["Pockets of
-  Predictability."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3152386)
-  *Journal of Finance* 78(3), 1279–1341. — Predictability arrives in short local
-  episodes rather than as a stable relationship. Read with the replication in
-  §4.4.
-
-## 4.4 The critiques — read these next to §4.3
-
-A bibliography that lists only a field's successes gives a one-sided view. These
-papers limit what practitioners should believe.
-
-- Hansen, B. E. (1992). ["The Likelihood Ratio Test under Nonstandard
-  Conditions: Testing the Markov Switching Model of
-  GNP."](https://users.ssc.wisc.edu/~behansen/papers/jae_92.html) *Journal of
-  Applied Econometrics* 7(S1), S61–S82. — A standard LR test cannot test
-  the number of regimes, because the transition probabilities are unidentified
-  under the null. Applying a valid bound, Hamilton's own model does not reject
-  a plain AR(4). This critique identifies limits on the interpretation of fitted regimes.
-- Garcia, R. (1998). ["Asymptotic Null Distribution of the Likelihood Ratio
-  Test in Markov Switching Models."](https://doi.org/10.2307/2527399) *International Economic Review* 39(3),
-  763–788. — Works out the correct asymptotics in specific cases.
-- Cho, J. S. & White, H. (2007). ["Testing for Regime
-  Switching."](https://doi.org/10.1111/j.1468-0262.2007.00809.x) *Econometrica* 75(6), 1671–1720. — The modern treatment of the same problem.
-- Dacco, R. & Satchell, S. (1999). ["Why Do Regime-Switching Models Forecast
-  So Badly?"](https://onlinelibrary.wiley.com/doi/abs/10.1002/(SICI)1099-131X(199901)18:1%3C1::AID-FOR685%3E3.0.CO;2-B)
-  *Journal of Forecasting* 18(1), 1–16. — The models fit excellently in sample and forecast
-  worse than a random walk out of sample. The paper analyses *why*: state misclassification
-  costs more than correct state parameters gain. [publisher — paywalled]
-- Diebold, F. X. & Inoue, A. (2001). ["Long Memory and Regime
-  Switching."](https://www.nber.org/papers/t0264) *Journal of Econometrics*
-  105(1), 131–159. — Regime switching and long memory are analytically confusable
-  even asymptotically. The observational-equivalence problem stated precisely.
-- Granger, C. W. J. & Hyung, N. (2004). "Occasional Structural Breaks and
-  Long Memory with an Application to the S&P 500 Absolute Stock Returns."
-  *Journal of Empirical Finance* 11(3), 399–421. — The same confusion,
-  demonstrated on real data.
-- Perron, P. (1989). "The Great Crash, the Oil Price Shock, and the Unit Root
-  Hypothesis." *Econometrica* 57(6), 1361–1401. — The precedent from a different
-  literature: breaks and persistence are nearly indistinguishable in finite
-  samples. The lesson generalises.
-- Forbes, K. J. & Rigobon, R. (2002). ["No Contagion, Only Interdependence:
-  Measuring Stock Market Comovements."](https://www.nber.org/papers/w7267)
-  *Journal of Finance* 57(5), 2223–2261. — Correlation measured on
-  high-volatility subsamples is biased upward for mechanical reasons. Correct for
-  it before claiming a correlation regime.
-- Psaradakis, Z. & Spagnolo, N. (2003). ["On the Determination of the Number
-  of Regimes in Markov-Switching Autoregressive
-  Models."](https://doi.org/10.1111/1467-9892.00305) *Journal of Time Series
-  Analysis* 24(2), 237–252. — Information criteria for $K$, and how badly they
-  behave.
-- Cakici, N. et al. (2025). ["Pockets of Predictability: A
-  Replication."](https://onlinelibrary.wiley.com/doi/abs/10.1111/jofi.13484)
-  *Journal of Finance* 80(6), 3771–3790. — Disputes the economic significance of the Farmer et al.
-  result. Cite the original and this together or neither.
-
-## 4.5 Structural breaks and change-point detection
-
-Structural breaks are a different object from regimes. The literature is adjacent and frequently supplies the better tool (§5.6).
-
-- Chow, G. C. (1960). "Tests of Equality Between Sets of Coefficients in Two
-  Linear Regressions." *Econometrica* 28(3), 591–605. — The break test everyone
-  learns first. It requires a known break date, which practitioners never have.
-- Andrews, D. W. K. (1993). "Tests for Parameter Instability and Structural
-  Change with Unknown Change Point." *Econometrica* 61(4), 821–856. — The
-  sup-Wald test that fixes that.
-- Bai, J. & Perron, P. (1998). "Estimating and Testing Linear Models with
-  Multiple Structural Changes." *Econometrica* 66(1), 47–78. — Multiple unknown
-  breaks, with a dynamic programme to locate them.
-- Adams, R. P. & MacKay, D. J. C. (2007). ["Bayesian Online Changepoint
-  Detection."](https://arxiv.org/abs/0710.3742) arXiv:0710.3742. — It is online and exact.
-  The run-length posterior it produces is a useful
-  real-time quantity. The recommended default when the question is "did something just change"
-  rather than "which of $K$ states are we in".
-- Killick, R., Fearnhead, P. & Eckley, I. A. (2012). ["Optimal Detection of
-  Changepoints with a Linear Computational
-  Cost."](https://arxiv.org/abs/1101.1438) *Journal of the American Statistical
-  Association* 107(500), 1590–1598. — PELT. Exact segmentation in
-  linear time. It is the standard tool for offline analysis.
-- Truong, C., Oudre, L. & Vayatis, N. (2020). "Selective Review of Offline
-  Change Point Detection Methods." *Signal Processing* 167, 107299. — The survey,
-  and the paper behind the `ruptures` package.
-
-## 4.6 Practitioner and allocation work
-
-This material is often the most directly usable, and its authors often sell the
-product it describes. The entries note these interests.
-
-- Chow, G., Jacquier, E., Kritzman, M. & Lowry, K. (1999). "Optimal
-  Portfolios in Good Times and Bad." *Financial Analysts Journal* 55(3), 65–73. —
-  The original "split the sample by turbulence and optimise separately" idea.
-- Kritzman, M. & Li, Y. (2010). "Skulls, Financial Turbulence, and Risk
-  Management." *Financial Analysts Journal* 66(5), 30–41. — The Mahalanobis
-  turbulence index: a single scalar regime indicator with no latent state and no
-  estimation problem. Underrated because it is simple.
-- Kritzman, M., Page, S. & Turkington, D. (2012). ["Regime Shifts:
-  Implications for Dynamic
-  Strategies."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2066848)
-  *Financial Analysts Journal* 68(3), 22–39. — The practitioner framework.
-  **[Contested]** — the authors' firm sells regime-based analytics, and the
-  backtests do not adjust for specification search.
-- Kritzman, M., Li, Y., Page, S. & Rigobon, R. (2011). "Principal Components
-  as a Measure of Systemic Risk." *Journal of Portfolio Management* 37(4),
-  112–126. — The absorption ratio. A regime indicator built from the eigenvalue
-  concentration of the correlation matrix rather than from returns.
-- Bulla, J., Mergner, S., Bulla, I., Sesboüé, A. & Chesneau, C. (2011).
-  ["Markov-Switching Asset Allocation: Do Profitable Strategies
-  Exist?"](https://mpra.ub.uni-muenchen.de/21154/) *Journal of Asset Management*
-  12(5), 310–321. — An honest out-of-sample test with transaction costs across
-  three markets and forty years. The answer is a qualified yes, and the mechanism
-  is volatility avoidance, not return prediction.
-- Ang, A. & Bekaert, G. (2004). ["How Regimes Affect Asset
-  Allocation."](https://www.nber.org/papers/w10080) *Financial Analysts Journal*
-  60(2), 86–99. — The practitioner version of their 2002 paper: regime-switching
-  allocation with a risk-free asset available.
-- Nystrup, P., Hansen, B. W., Madsen, H. & Lindström, E. (2015).
-  ["Regime-Based Versus Static Asset Allocation: Letting the Data
-  Speak."](https://doi.org/10.3905/jpm.2015.42.1.103) *Journal of Portfolio
-  Management* 42(1), 103–109. [publisher — paywalled] — Two-state regime
-  inference driving allocation, against a static benchmark.
-- Nystrup, P., Madsen, H. & Lindström, E. (2018). "Dynamic Portfolio
-  Optimization Across Hidden Market Regimes." *Quantitative Finance* 18(1),
-  83–95. — Careful work on the allocation problem with adaptive estimation.
-  [publisher — paywalled]
-- Nystrup, P., Kolm, P. N. & Lindström, E. (2020). ["Greedy Online
-  Classification of Persistent Market States Using Realized Intraday Volatility
-  Features."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3594875)
-  *Journal of Financial Data Science* 2(3), 25–39. — The statistical jump model
-  applied online, with the striking claim that it beats a correctly specified
-  maximum-likelihood HMM on classification accuracy. **[Contested]**, and worth
-  replicating independently. The likely source of the advantage is that a jump
-  penalty is a better-conditioned way to impose persistence than a transition
-  matrix estimated from few transitions (§7.2).
-- Bemporad, A., Breschi, V., Piga, D. & Boyd, S. (2018). ["Fitting Jump
-  Models."](https://arxiv.org/abs/1711.09220) *Automatica* 96, 11–21. — The
-  method itself, from the control literature. Read this before the finance
-  applications.
-- Asness, C., Ilmanen, A. & Maloney, T. (2017). "Market Timing: Sin a
-  Little." *Journal of Investment Management* 15(3), 23–40. — The best statement
-  of the sceptical practitioner position on conditioning: timing works a bit,
-  and much less than it appears to. **[Contested]** — AQR sells the strategies
-  that do not require timing.
-
-## 4.7 Dataset shift, conditioning, and learned states
-
-- Quiñonero-Candela, J., Sugiyama, M., Schwaighofer, A. & Lawrence, N. D., eds.
-  (2009). *Dataset Shift in Machine Learning.* MIT Press. — The source of the
-  covariate-shift and concept-drift terms that §9 uses.
-- Shimodaira, H. (2000). "Improving Predictive Inference under Covariate
-  Shift by Weighting the Log-Likelihood Function." *Journal of Statistical
-  Planning and Inference* 90(2), 227–244. — Importance weighting, and the precise
-  conditions under which it helps. It helps less often than people assume.
-- Gama, J., Žliobaitė, I., Bifet, A., Pechenizkiy, M. & Bouchachia, A. (2014).
-  ["A Survey on Concept Drift
-  Adaptation."](https://mpechen.win.tue.nl/publications/pubs/Gama_ACMCS_AdaptationCD_accepted.pdf)
-  *ACM Computing Surveys* 46(4), article 44. — The taxonomy of drift types and
-  adaptation strategies. Almost everything finance calls "regime handling" is in
-  here under another name, usually with more careful evaluation.
-- Jacobs, R. A., Jordan, M. I., Nowlan, S. J. & Hinton, G. E. (1991).
-  "Adaptive Mixtures of Local Experts." *Neural Computation* 3(1), 79–87. — The
-  original mixture of experts. A gated regime model in everything but name, and
-  thirty years older than the finance papers that reinvent it.
-- Peters, J., Bühlmann, P. & Meinshausen, N. (2016). ["Causal Inference by
-  Using Invariant Prediction: Identification and Confidence
-  Intervals."](https://web.math.ku.dk/~peters/jonas_files/InvariantCausalPrediction.pdf)
-  *Journal of the Royal Statistical Society: Series B* 78(5), 947–1012. — The
-  inverse of regime modelling. Instead of adapting to each regime, it finds the
-  relationship that is *invariant* across them. §9.6 argues that practitioners underuse it,
-  and §10.6 rates it the best-value scheme for a model meant to run for years.
-- Arjovsky, M., Bottou, L., Gulrajani, I. & Lopez-Paz, D. (2019).
-  ["Invariant Risk Minimization."](https://arxiv.org/abs/1907.02893)
-  arXiv:1907.02893. — The deep-learning version. Read with Rosenfeld,
-  Ravikumar and Risteski, ["The Risks of Invariant Risk
-  Minimization"](https://arxiv.org/abs/2010.05761) (ICLR 2021), which shows it
-  can fail badly outside its assumptions.
-- Grinsztajn, L., Oyallon, E. & Varoquaux, G. (2022). ["Why Do Tree-Based
-  Models Still Outperform Deep Learning on Typical Tabular
-  Data?"](https://arxiv.org/abs/2207.08815) NeurIPS Datasets and Benchmarks. —
-  Why tree ensembles beat networks on tabular data, mechanistically: trees handle
-  irregular target functions and tolerate uninformative features. Both properties
-  matter for regime features (§10.8).
-- Gu, S., Kelly, B. & Xiu, D. (2020). ["Empirical Asset Pricing via Machine
-  Learning."](https://www.nber.org/papers/w25398) *Review of Financial Studies*
-  33(5), 2223–2273. — The benchmark ML asset-pricing study. It handles
-  regimes by interacting characteristics with eight observable macro predictors
-  and letting trees and networks find the structure. It uses no latent state model.
-- Chen, L., Pelger, M. & Zhu, J. (2024). ["Deep Learning in Asset
-  Pricing."](https://arxiv.org/abs/1904.00745) *Management Science* 70(2),
-  714–750. — Learns a latent macroeconomic state with an LSTM as part of an
-  end-to-end no-arbitrage objective. The most sophisticated published example of
-  the "let the network find the regime" approach.
-- Kelly, B., Malamud, S. & Zhou, K. (2024). ["The Virtue of Complexity in
-  Return Prediction."](https://www.nber.org/papers/w30217) *Journal of Finance*
-  79(1), 459–503. — Argues against the instinct that instability demands simple
-  models. Heavily overparameterised models with strong shrinkage do better than
-  parsimonious ones, even in short samples. **[Contested]** and directly relevant
-  to whether practitioners should be subsetting the data by regime at all (§10.4).
-- Linderman, S. et al. (2017). ["Bayesian Learning and Inference in Recurrent
-  Switching Linear Dynamical
-  Systems."](https://proceedings.mlr.press/v54/linderman17a.html) AISTATS. —
-  Latent discrete states whose transitions depend on the continuous state.
-  The most natural modern generalisation of Hamilton's model, from neuroscience.
-- Perez, E., Strub, F., de Vries, H., Dumoulin, V. & Courville, A. (2018).
-  ["FiLM: Visual Reasoning with a General Conditioning
-  Layer."](https://ojs.aaai.org/index.php/AAAI/article/view/11671) *AAAI*. —
-  Feature-wise linear modulation: conditioning information produces a per-channel
-  scale and shift on hidden activations. The correct way to inject a regime into
-  a network (§10.8), from a completely unrelated field.
-- Shazeer, N. et al. (2017). ["Outrageously Large Neural Networks: The
-  Sparsely-Gated Mixture-of-Experts Layer."](https://arxiv.org/abs/1701.06538)
-  ICLR. — Mixture of experts at scale, with the load-balancing and
-  expert-collapse problems that §10.5 warns about, solved at a much larger
-  scale.
-- Gibbs, I. & Candès, E. (2021). ["Adaptive Conformal Inference Under
-  Distribution Shift."](https://arxiv.org/abs/2106.00170) NeurIPS. — Prediction
-  intervals with coverage guarantees under the specified forms of distribution shift. A stronger
-  guarantee than anything else in this document, and directly usable for sizing.
-
-## 4.8 Evaluation and backtesting
-
-- Diebold, F. X. & Mariano, R. S. (1995). "Comparing Predictive Accuracy."
-  *Journal of Business & Economic Statistics* 13(3), 253–263. — The base test.
-- Diebold, F. X., Gunther, T. A. & Tay, A. S. (1998). ["Evaluating Density
-  Forecasts with Applications to Financial Risk
-  Management."](https://www.nber.org/papers/t0215) *International Economic
-  Review* 39(4), 863–883. — The probability integral transform as a check of a
-  whole predictive density. It is the basis of HMM pseudo-residuals (§6.9).
-- Giacomini, R. & White, H. (2006). "Tests of Conditional Predictive
-  Ability." *Econometrica* 74(6), 1545–1578. — Tests whether model A beats model
-  B *given the current state*, which is exactly the regime question. Should be
-  standard in this literature and is not.
-- Giacomini, R. & Rossi, B. (2010). ["Forecast Comparisons in Unstable
-  Environments."](https://ideas.repec.org/p/duk/dukeec/08-4.html) *Journal of
-  Applied Econometrics* 25(4), 595–620. — The fluctuation test, which asks whether the relative
-  performance of two models changes over time. A diagnostic for incremental regime information (§11.6).
-- White, H. (2000). "A Reality Check for Data Snooping." *Econometrica*
-  68(5), 1097–1126. — And Hansen, P. R. (2005), "A Test for Superior
-  Predictive Ability," *JBES* 23(4), 365–380, which fixes its power problem.
-- Bailey, D. H. & López de Prado, M. (2014). ["The Deflated Sharpe
-  Ratio."](https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf) *Journal
-  of Portfolio Management* 40(5), 94–107. — Adjusts a Sharpe ratio for the number
-  of trials and for non-normality. Essential once practitioners start slicing by regime,
-  which multiplies trials fast (§11.6).
-- Harvey, C. R., Liu, Y. & Zhu, H. (2016). "…and the Cross-Section of
-  Expected Returns." *Review of Financial Studies* 29(1), 5–68. — The multiple-
-  testing problem in finance, with the recommended $t > 3$ threshold.
-- Pesaran, M. H. & Timmermann, A. (2007). ["Selection of Estimation Window in
-  the Presence of
-  Breaks."](https://rady.ucsd.edu/_files/faculty-research/timmermann/estimation-window.pdf)
-  *Journal of Econometrics* 137(1), 134–161. — How much history to train on when
-  the data-generating process changes. The formal version of the question every
-  practitioner answers by guessing.
-- López de Prado, M. (2018). [📖](book-summaries/advances_in_financial_machine_learning.html "Book abstract"){.book-summary} *Advances in Financial Machine Learning.*
-  Wiley. — Purged and embargoed cross-validation, combinatorial purged CV,
-  triple-barrier labelling. **[Contested]** in places, because the book
-  asserts several claims without demonstrating them. But the cross-validation methods in chapters 7 and 12
-  are correct, necessary, and not available elsewhere in one place.
-- Arnott, R., Harvey, C. R. & Markowitz, H. (2019). "A Backtesting Protocol
-  in the Era of Machine Learning." *Journal of Financial Data Science* 1(1),
-  64–74. — A short checklist worth rereading annually.
-
-## 4.9 Eight starting references
-
-In this order:
-
-1. [Ang & Timmermann (2012)](https://www.nber.org/papers/w17182){target="_blank"} — the survey. Two hours, and practitioners will have an
-   overview of the field.
-2. [Hamilton (1989)](https://www.econometricsociety.org/publications/econometrica/1989/03/01/new-approach-economic-analysis-nonstationary-time-series-and){target="_blank"}, §2–3 — the filter, from the source.
-3. [Zucchini, MacDonald & Langrock (2016)](https://doi.org/10.1201/b20790){target="_blank"} — the practical HMM book:
-   estimation, model checking, and the extensions of §6, worked in code.
-4. [Hansen (1992)](https://users.ssc.wisc.edu/~behansen/papers/jae_92.html){target="_blank"} — the non-standard null distribution for tests of state count.
-5. [Dacco & Satchell (1999)](<https://onlinelibrary.wiley.com/doi/abs/10.1002/(SICI)1099-131X(199901)18:1%3C1::AID-FOR685%3E3.0.CO;2-B>){target="_blank"} — why in-sample fit does not transfer.
-6. [Diebold & Inoue (2001)](https://www.nber.org/papers/t0264){target="_blank"} — the observational similarity between switching and long-memory models.
-7. [Gama et al. (2014)](https://mpechen.win.tue.nl/publications/pubs/Gama_ACMCS_AdaptationCD_accepted.pdf){target="_blank"} — the machine-learning terms for the same problem,
-   with better evaluation discipline.
-8. [Bulla et al. (2011)](https://mpra.ub.uni-muenchen.de/21154/){target="_blank"} — what an honest out-of-sample regime backtest looks
-   like, and how modest the answer is.
-
-Items 4, 5 and 6 explain identification and evaluation limits that affect the research design.
-
----
-
-# 5. The formal models {#5-the-formal-models}
-
-§5 presents the formal models. §7 reduces them to a four-slot design space, so
-read §5 for the mechanics and §7 for the overview. The hidden Markov model of §5.2
-and §5.3 is the central model, and §6 treats it in depth. §6 covers how to
+# 3. The formal models {#5-the-formal-models}
+
+§3 presents the formal models. §5 reduces them to a four-slot design space, so
+read §3 for the mechanics and §5 for the overview. The hidden Markov model of §3.2
+and §3.3 is the central model, and §4 treats it in depth. §4 covers how to
 estimate it, which refinements improve results, and how to use its output.
 
 One rule governs all of the models, and it comes before them.
 
-## 5.1 The filtration ladder
+## 3.1 The filtration ladder
 
 Every regime model produces a belief about the state. The information set that this belief conditions on is the single largest determinant of measured performance. The information set is part of the research protocol. Getting it wrong invalidates more regime research than all modelling errors combined.
 
@@ -1327,7 +562,7 @@ Smoothed versus filtered. $\xi_{t|T} = \Pr(s_t \mid \mathcal{F}_T)$ uses the *en
 
 Filtered versus predicted. $\xi_{t|t}$ conditions on $r_t$. Practitioners must set the position for bar $t$ before observing $r_t$. So $\xi_{t|t}$ is unavailable, and practitioners need $\xi_{t|t-1} = \mathbf{P}^{\top}
 \xi_{t-1|t-1}$. The gap is one application of the transition matrix, which sounds
-trivial but is large. §8.3 measures it at roughly a quarter of the Sharpe ratio in a well-specified simulation where the states are easy to tell apart.
+trivial but is large. §6.3 measures it at roughly a quarter of the Sharpe ratio in a well-specified simulation where the states are easy to tell apart.
 
 Parameter leakage. Predicted probabilities can also contain parameter leakage. Suppose practitioners carefully use only $\xi_{t|t-1}$, but practitioners estimated $\theta$ and $\mathbf{P}$ by maximum likelihood on the whole sample. Then $\xi_{t|t-1}$ depends on the future through $\hat\theta$, and the dependence is large. The fitted state means and variances define what "the turbulent state" means. The fit chose them using every turbulent episode in the sample. A model that "discovers" a crash state has therefore used the dates of the crashes.
 
@@ -1335,7 +570,7 @@ Label leakage. This leak is related to parameter leakage and is worse. State $k$
 
 > The protocol. Label every reported number with its rung. Report rung 5 as the headline. Also report rung 2, as a *diagnostic*. The comparison indicates how strongly the result depends on information available only in hindsight. Suppose rung 2 looks strong and rung 5 looks like noise. Then practitioners have found that the regime is identifiable only in hindsight. That is a valid finding. **[Practice]**
 
-## 5.2 The Hamilton filter
+## 3.2 The Hamilton filter
 
 The recursion has two lines. Writing them out makes the whole filter clear.
 
@@ -1351,7 +586,7 @@ $$
 \end{aligned}
 $$
 
-Here $\odot$ is elementwise multiplication. Start the recursion at $\xi_{0|0} = \boldsymbol{\pi}$ (the stationary distribution) or at a diffuse $1/K$ for each state. The filter has two steps. First it propagates the belief forward through the chain. Then it reweights the belief by how well each state explains the new observation. This is the Kalman filter with a discrete state space. It is also the forward pass of the HMM forward-backward algorithm.
+Here $\odot$ is elementwise multiplication. Without this recursion, evaluating the likelihood means summing over every state path. That cost made early switching regressions expensive to estimate and multivariate extensions impractical. Start the recursion at $\xi_{0|0} = \boldsymbol{\pi}$ (the stationary distribution) or at a diffuse $1/K$ for each state. The filter has two steps. First it propagates the belief forward through the chain. Then it reweights the belief by how well each state explains the new observation. This is the Kalman filter with a discrete state space. It is also the forward pass of the HMM forward-backward algorithm.
 
 Expand the denominator:
 
@@ -1367,9 +602,9 @@ $$
 \ell(\theta, \mathbf{P}) = \sum_{t=1}^{T} \ln p(y_t \mid \mathcal{F}_{t-1}),
 $$
 
-the sum of one-step-ahead predictive log-densities. Maximum likelihood for a regime model therefore optimises one-step-ahead density forecasting and nothing else. Suppose the decision problem is $h$-step-ahead, or asymmetric in the cost of state errors, or depends on a functional of the distribution rather than the whole density. Then maximum likelihood optimises the wrong objective. [Dacco and Satchell (1999)](<https://onlinelibrary.wiley.com/doi/abs/10.1002/(SICI)1099-131X(199901)18:1%3C1::AID-FOR685%3E3.0.CO;2-B>){target="_blank"} identified this mechanism as the reason these models forecast badly. §8.5 returns to this.
+the sum of one-step-ahead predictive log-densities. Maximum likelihood for a regime model therefore optimises one-step-ahead density forecasting and nothing else. Suppose the decision problem is $h$-step-ahead, or asymmetric in the cost of state errors, or depends on a functional of the distribution rather than the whole density. Then maximum likelihood optimises the wrong objective. This mismatch of objectives is the reason these models forecast badly. §6.5 returns to this.
 
-Smoothing. At the last date, filtered and smoothed probabilities coincide. The [Kim (1994)](<https://doi.org/10.1016/0304-4076(94)90036-1>){target="_blank"} backward recursion starts from $\xi_{T|T}$ and runs from $t = T-1$ down:
+Smoothing. At the last date, filtered and smoothed probabilities coincide. Kim's backward recursion starts from $\xi_{T|T}$ and runs from $t = T-1$ down:
 
 $$
 \xi_{t|T}^{(j)} = \xi_{t|t}^{(j)} \sum_{k=1}^{K}
@@ -1380,9 +615,9 @@ The formula reweights the filtered belief at $t$ by how much the future supporte
 
 Numerical practice. Three numerical problems arise. (i) The elementwise products underflow for long series. Either rescale $\xi$ to sum to one at every step, as written above, or work in log space with `logsumexp`. Rescaling loses nothing. The log of each denominator is the term $\ln p(y_t \mid \mathcal{F}_{t-1})$ of $\ell$, so the log-likelihood is the running sum of those logs. (ii) The likelihood is multimodal, and EM converges to a local optimum. Restart from many initialisations and keep the best. (iii) Any state can collapse onto a single observation with $\sigma_k \to 0$ and likelihood $\to \infty$. This is the classic degeneracy of Gaussian mixtures. Bound $\sigma_k$ from below or put a prior on it. On daily financial returns with $K \ge 3$ this happens routinely.
 
-## 5.3 Markov-switching regressions {#53-markov-switching-regressions}
+## 3.3 Markov-switching regressions {#53-markov-switching-regressions}
 
-**Intuition.** The data follow $K$ different relationships, and a hidden Markov chain selects which one is active. This is the hidden Markov model with regressions as its emissions. §6 covers estimation and the practical refinements.
+**Intuition.** The data follow $K$ different relationships, and a hidden Markov chain selects which one is active. This is the hidden Markov model with regressions as its emissions. §4 covers estimation and the practical refinements.
 
 **Definition.** For a regression target $y_t$ and predictors $x_t$,
 
@@ -1392,25 +627,25 @@ y_t = x_t^{\top}\beta_{s_t} + \sigma_{s_t}\varepsilon_t, \qquad
 \Pr(s_t = k \mid s_{t-1} = j) = p_{jk}.
 $$
 
-Three special cases follow. $x_t = 1$ gives switching means. $x_t = (1, y_{t-1}, \dots)$ gives the Markov-switching autoregression of [Hamilton (1989)](https://www.econometricsociety.org/publications/econometrica/1989/03/01/new-approach-economic-analysis-nonstationary-time-series-and){target="_blank"}. A vector $y_t$ gives MS-VAR.
+Three special cases follow. $x_t = 1$ gives switching means. $x_t = (1, y_{t-1}, \dots)$ gives Hamilton's Markov-switching autoregression. A vector $y_t$ gives MS-VAR.
 
-**Assumptions.** Four assumptions apply. The chain is first-order and homogeneous, meaning the transition probabilities are constant through time. The state is independent of the innovation given the past. $K$ is known. The emission family is correctly specified. The first and third assumptions are the ones that fail. Transition probabilities can vary with observable conditions. §6.6 solves the problem within this framework by letting the transition probabilities depend on lagged observables. §5.5 avoids it by dropping the latent Markov chain. It uses a state that is an explicit function of an observable $z$.
+**Assumptions.** Four assumptions apply. The chain is first-order and homogeneous, meaning the transition probabilities are constant through time. The state is independent of the innovation given the past. $K$ is known. The emission family is correctly specified. The first and third assumptions are the ones that fail. Transition probabilities can vary with observable conditions. §4.6 solves the problem within this framework by letting the transition probabilities depend on lagged observables. §3.5 avoids it by dropping the latent Markov chain. It uses a state that is an explicit function of an observable $z$.
 
 **Strengths.** The model is interpretable and likelihood-based. It gives a full predictive density, and the filter is exact. It handles the idea of a different relationship in different conditions directly, rather than through interactions.
 
-**Weaknesses.** The parameter count grows as $K$ times (the number of regression coefficients, plus one for $\sigma_k$), plus $K^2$ transition parameters. Strictly, only $K(K-1)$ of the transition parameters are free, because every row of $\mathbf{P}$ sums to one. This chapter uses "$K^2$" as shorthand. Identification is weak (§8.1). Standard methods cannot test the number of states (§8.2).
+**Weaknesses.** The parameter count grows as $K$ times (the number of regression coefficients, plus one for $\sigma_k$), plus $K^2$ transition parameters. Strictly, only $K(K-1)$ of the transition parameters are free, because every row of $\mathbf{P}$ sums to one. This chapter uses "$K^2$" as shorthand. Identification is weak (§6.1). Standard methods cannot test the number of states (§6.2).
 
-**Cost.** A likelihood evaluation costs $O(TK^2)$. EM with $I$ iterations costs $O(TK^2 I)$ (§6.1). This is trivial for $K \le 5$ and $T$ in the tens of thousands.
+**Cost.** A likelihood evaluation costs $O(TK^2)$. EM with $I$ iterations costs $O(TK^2 I)$ (§4.1). This is trivial for $K \le 5$ and $T$ in the tens of thousands.
 
 **Failure modes.** (i) A state collapses onto outliers and becomes a "crash detector" that signals once and never generalises. (ii) With $K \ge 3$ and Gaussian emissions on financial data, the extra states almost always split the volatility dimension further. They do not find new mean behaviour. Check this before interpreting them. (iii) Estimated transition probabilities near 1 produce near-absorbing states. The model then fits a one-time break rather than a recurrent regime, and the out-of-sample state belief stays in one state.
 
-**When preferred.** Use this model under three conditions. Practitioners have a real economic reason to expect a small number of discrete relationship regimes. Practitioners want a density forecast rather than a point forecast. And $K \le 3$. For daily returns, start from the variance-only version with Student-t emissions (§6.3).
+**When preferred.** Use this model under three conditions. Practitioners have a real economic reason to expect a small number of discrete relationship regimes. Practitioners want a density forecast rather than a point forecast. And $K \le 3$. For daily returns, start from the variance-only version with Student-t emissions (§4.3).
 
 ```{=latex}
 \newpage
 ```
 
-## 5.4 Switching volatility: SWARCH and MS-GARCH
+## 3.4 Switching volatility: SWARCH and MS-GARCH
 
 **Intuition.** Volatility clusters *and* jumps between levels. GARCH captures the clustering. A regime captures the level shifts. Combining the two is natural but technically difficult.
 
@@ -1420,11 +655,11 @@ $$
 \sigma_t^2 = \omega_{s_t} + \alpha_{s_t}a_{t-1}^2 + \beta_{s_t}\sigma_{t-1}^2,
 $$
 
-Here $a_t = \sigma_t\varepsilon_t$ is the unstandardised innovation, and $\omega$, $\alpha$ and $\beta$ are GARCH coefficients. This $\beta$ is not the regression coefficient of §5.3. The model is inestimable. $\sigma_{t-1}^2$ depends on $s_{t-1}$ and on $\sigma_{t-2}^2$. That term depends on $s_{t-2}$ and on $\sigma_{t-3}^2$, and so on back to the start of the sample. Evaluating the likelihood at time $t$ therefore requires summing over all $K^t$ state paths. This path dependence made MS-GARCH hard to estimate for a decade. [Gray (1996)](<https://doi.org/10.1016/0304-405X(96)00875-6>){target="_blank"} solves it by collapsing the conditional variance across states at each step. [Haas, Mittnik and Paolella (2004)](https://doi.org/10.1093/jjfinec/nbh020){target="_blank"} solve it more cleanly. They run $K$ *parallel*, non-interacting GARCH recursions and let the state select which one is observed.
+Here $a_t = \sigma_t\varepsilon_t$ is the unstandardised innovation, and $\omega$, $\alpha$ and $\beta$ are GARCH coefficients. This $\beta$ is not the regression coefficient of §3.3. The model is inestimable. $\sigma_{t-1}^2$ depends on $s_{t-1}$ and on $\sigma_{t-2}^2$. That term depends on $s_{t-2}$ and on $\sigma_{t-3}^2$, and so on back to the start of the sample. Evaluating the likelihood at time $t$ therefore requires summing over all $K^t$ state paths. This path dependence made MS-GARCH hard to estimate for a decade. The Gray formulation solves it by collapsing the conditional variance across states at each step. The Haas–Mittnik–Paolella formulation solves it more cleanly. It runs $K$ *parallel*, non-interacting GARCH recursions and lets the state select which one is observed.
 
-**Assumptions.** The assumptions of §5.3 apply, plus a GARCH functional form within each state.
+**Assumptions.** The assumptions of §3.3 apply, plus a GARCH functional form within each state.
 
-**Strengths.** [Hamilton and Susmel's (1994)](<https://doi.org/10.1016/0304-4076(94)90067-1>){target="_blank"} central finding is that a large part of what a single-regime GARCH interprets as extreme volatility persistence is regime persistence. Fit GARCH to a series with two volatility levels, and practitioners get $\alpha + \beta \approx 0.99$. This is an integrated process, and its forecasts revert far too slowly. Allowing the level to switch returns the within-regime persistence to plausible values.
+**Strengths.** A large part of what a single-regime GARCH interprets as extreme volatility persistence is regime persistence. Fit GARCH to a series with two volatility levels, and practitioners get $\alpha + \beta \approx 0.99$. This is an integrated process, and its forecasts revert far too slowly. Allowing the level to switch returns the within-regime persistence to plausible values.
 
 **Weaknesses.** The model has many parameters ($K$ GARCH triples plus $K^2$ transitions), and the estimation is badly conditioned. **[Contested]** In head-to-head out-of-sample volatility forecasting, simple alternatives such as HAR on realised volatility or an EWMA are hard to beat. The published comparisons are sensitive to the loss function and the sample.
 
@@ -1434,7 +669,7 @@ Here $a_t = \sigma_t\varepsilon_t$ is the unstandardised innovation, and $\omega
 
 **When preferred.** Use this model when practitioners need a *density* forecast whose shape changes with the state, not just a variance forecast. If practitioners need only the variance, use HAR or EWMA. They are simpler. **[Practice]**
 
-## 5.5 Observable-threshold models: TAR, SETAR, STAR
+## 3.5 Observable-threshold models: TAR, SETAR, STAR
 
 **Intuition.** Treat the state as observable. Define it as a function of a quantity practitioners can see.
 
@@ -1448,8 +683,8 @@ x_t^{\top}\beta_2 + \sigma_2\varepsilon_t & \text{if } z_{t-\kappa} > c
 \end{cases}
 $$
 
-The model has threshold $c$ and delay $\kappa \ge 1$, so the regime is known before bar $t$ opens. A grid search over the likelihood estimates both. When $z$ is a lag of $y$ itself, this is a *self-exciting* TAR (SETAR; Tong, 1983). The *smooth
-transition* version (STAR; Teräsvirta, 1994) replaces the indicator with a logistic or exponential function of $(z_{t-\kappa} - c)$. This gives a continuous blend between the two regimes:
+The model has threshold $c$ and delay $\kappa \ge 1$, so the regime is known before bar $t$ opens. A grid search over the likelihood estimates both. When $z$ is a lag of $y$ itself, this is a *self-exciting* TAR (SETAR). The *smooth
+transition* version (STAR) replaces the indicator with a logistic or exponential function of $(z_{t-\kappa} - c)$. This gives a continuous blend between the two regimes:
 
 $$
 y_t = \big(1 - G(z_{t-\kappa}; \gamma, c)\big) \, x_t^{\top}\beta_1
@@ -1468,43 +703,42 @@ The weight $G$ rises from 0 to 1 as $z$ crosses $c$, and $\gamma > 0$ sets how f
 
 **Cost.** The cost is $O(T \cdot |C| \cdot |L|)$ for a grid $C$ of thresholds and a grid $L$ of delays. This is cheap.
 
-**Failure modes.** (i) The threshold is unstable. Refit on a new sample and $c$ moves, so the historical labelling changes retroactively. Fix $c$ at a round number chosen a priori, and practitioners lose fit but keep the other advantages of the model. (ii) A threshold on a *non-stationary* $z$, such as a price level or an unnormalised spread, gives a regime definition that drifts out of range. Always threshold a normalised quantity. (iii) The hard-indicator version produces one-day round trips when $z$ stays at the threshold. See hysteresis in §12.2.
+**Failure modes.** (i) The threshold is unstable. Refit on a new sample and $c$ moves, so the historical labelling changes retroactively. Fix $c$ at a round number chosen a priori, and practitioners lose fit but keep the other advantages of the model. (ii) A threshold on a *non-stationary* $z$, such as a price level or an unnormalised spread, gives a regime definition that drifts out of range. Always threshold a normalised quantity. (iii) The hard-indicator version produces one-day round trips when $z$ stays at the threshold. See hysteresis in §10.2.
 
 **When preferred.** Recommendation. Start with an observable-threshold baseline. If practitioners can name the observable that defines the regime, a threshold or smooth-transition model provides state-dependent behaviour without latent-state filtering. The smooth version also removes the choppiness at no extra cost. Use a latent-state model only after practitioners have tried this model and found that the observable is unavailable. **[Practice]**
 
-## 5.6 Structural breaks and change-point detection
+## 3.6 Structural breaks and change-point detection
 
 **Intuition.** This method asks a different question. It asks "did the process change, and when", not "which of $K$ recurring states are we in".
 
-**Definition.** Offline, the multiple-break model of Bai and Perron (1998)
+**Definition.** Offline, the Bai–Perron multiple-break model
 partitions $1..T$ into $m+1$ segments with constant parameters within each.
 It chooses break dates by dynamic programming to minimise the sum of segment
-residual sums of squares plus a penalty. PELT ([Killick et al., 2012](https://arxiv.org/abs/1101.1438){target="_blank"}) does the
+residual sums of squares plus a penalty. PELT does the
 same in $O(T)$. It prunes candidate break dates that can never be optimal, under a
 mild condition on the segment cost. Online, Bayesian online
-changepoint detection ([Adams & MacKay, 2007](https://arxiv.org/abs/0710.3742){target="_blank"}) maintains a posterior over the *run
+changepoint detection (BOCPD) maintains a posterior over the *run
 length* $\rho_t$, which is the time since the last change. It uses a message-passing
 recursion. It gives $p(y_{t+1} \mid y_{1:t})$ as a run-length-weighted mixture.
 
 **Assumptions.** A structural-break model treats parameter changes as permanent. Segments are independent
 given the break structure.
 
-**Strengths.** BOCPD in particular produces an output that a regime model does not. It gives a posterior probability of a recent change under the specified observation and hazard models. The answer is available in real time and needs no specification of $K$. Its run-length posterior is a useful input to a sizing rule (§12.1).
+**Strengths.** BOCPD in particular produces an output that a regime model does not. It gives a posterior probability of a recent change under the specified observation and hazard models. The answer is available in real time and needs no specification of $K$. Its run-length posterior is a useful input to a sizing rule (§10.1).
 
 **Weaknesses.** Non-recurrence is the fundamental limitation. After a break, practitioners
 have no data on the new regime. Any model that
-needs $\theta_{\text{new}}$ must start from scratch. [Pesaran and Timmermann
-(2007)](https://rady.ucsd.edu/_files/faculty-research/timmermann/estimation-window.pdf){target="_blank"} show an important consequence: it can be optimal to
+needs $\theta_{\text{new}}$ must start from scratch. An important consequence is that it can be optimal to
 include pre-break data in estimation. The bias from the old regime is
 sometimes smaller than the variance from a short post-break sample.
 
 **Cost.** Bai-Perron costs $O(T^2)$. PELT costs $O(T)$ amortised. BOCPD with run-length truncation costs $O(1)$ per step and $O(T)$ in total. Without truncation it costs $O(t)$ per step and $O(T^2)$ in total.
 
-**Failure modes.** (i) Every change-point method detects volatility changes and almost never detects mean changes. This is the same asymmetry as in §8.1, for the same reason. (ii) The penalty parameter directly controls how many breaks practitioners find, and researchers nearly always tune it by eye. (iii) Detection of end-of-sample breaks is delayed by construction. Those are the breaks practitioners most need to detect.
+**Failure modes.** (i) Every change-point method detects volatility changes and almost never detects mean changes. This is the same asymmetry as in §6.1, for the same reason. (ii) The penalty parameter directly controls how many breaks practitioners find, and researchers nearly always tune it by eye. (iii) Detection of end-of-sample breaks is delayed by construction. Those are the breaks practitioners most need to detect.
 
-**When preferred.** Use change-point detection when the question is "has something changed", not "which state are we in". Examples are model monitoring, deciding when to retrain (§12.6) and detecting that a strategy has stopped working. For these jobs it clearly beats an HMM.
+**When preferred.** Use change-point detection when the question is "has something changed", not "which state are we in". Examples are model monitoring, deciding when to retrain (§10.6) and detecting that a strategy has stopped working. For these jobs it clearly beats an HMM.
 
-## 5.7 Statistical jump models
+## 3.7 Statistical jump models
 
 **Intuition.** Keep the discrete state and the persistence, and drop the probability model. Penalise switching directly instead of using a transition matrix.
 
@@ -1520,23 +754,21 @@ tunable $\lambda$ that controls persistence. The optimisation alternates between
 recursion carries $V_t(k)$, the lowest cost of any path that ends in state $k$ at
 $t$:
 $V_t(k) = \lVert u_t - c_k \rVert^2 + \min\{V_{t-1}(k),\ \min_{j \ne k} V_{t-1}(j) + \lambda\}$.
-Staying has no cost, and switching costs $\lambda$. [Bemporad
-et al. (2018)](https://arxiv.org/abs/1711.09220){target="_blank"} develop the general form. [Nystrup, Kolm and Lindström (2020)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3594875){target="_blank"} apply
-it online to market states.
+Staying has no cost, and switching costs $\lambda$. The general form is the jump model of the control literature. The finance application applies it online to market states.
 
 **Assumptions.** The regime is characterised by the *location* of a feature vector. A single scalar can impose persistence, in place of a $K \times K$ matrix.
 
-**Strengths.** The model has three strengths. (i) It uses one persistence parameter instead of $K^2$. A validation objective selects the switching penalty. This is the specific fix for the small-sample problem of §6.1. (ii) It makes no explicit distributional assumption on returns. §7.2 shows the implicit assumption. So it has no Gaussian-mixture degeneracy and no sensitivity to fat tails. (iii) Practitioners choose the feature space. Practitioners can put realised volatility, drawdown and dispersion in directly, instead of hoping that a Gaussian mixture on returns recovers them. **[Contested]** Nystrup et al. report that the jump model beats a *correctly specified* maximum-likelihood HMM on classification accuracy in simulation. This is a strong claim from an interested source. The mechanism is plausible, and §7.2 shows why it should hold.
+**Strengths.** The model has three strengths. (i) It uses one persistence parameter instead of $K^2$. A validation objective selects the switching penalty. This is the specific fix for the small-sample problem of §4.1. (ii) It makes no explicit distributional assumption on returns. §5.2 shows the implicit assumption. So it has no Gaussian-mixture degeneracy and no sensitivity to fat tails. (iii) Practitioners choose the feature space. Practitioners can put realised volatility, drawdown and dispersion in directly, instead of hoping that a Gaussian mixture on returns recovers them. **[Contested]** In simulation, the jump model beats a *correctly specified* maximum-likelihood HMM on classification accuracy ([Nystrup, Kolm & Lindström, 2020](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3594875){target="_blank"}). This is a strong claim from an interested source. The mechanism is plausible, and §5.2 shows why it should hold.
 
 **Weaknesses.** The model has no predictive density, no likelihood, no principled way to compare $K$ and no probabilistic state. It gives a hard label unless practitioners build a soft variant. Feature scaling matters a great deal, and it is an easily overlooked researcher degree of freedom.
 
 **Cost.** Each sweep costs $O\!\left(TK(K+d)\right)$. Scoring every observation against every centroid costs $O(TKd)$, and the dynamic programme costs $O(TK^2)$. The method needs a handful of sweeps. It is fast enough to refit daily on decades of data.
 
-**Failure modes.** (i) Features on different scales determine the clustering. Standardise inside the training window. (ii) Tuning $\lambda$ on the same data used to evaluate is a leak. The leak is powerful because $\lambda$ controls turnover and therefore costs. (iii) The state path solves a global optimisation, so the *offline* fitted path is smoothed. Using it directly is rung 2 of §5.1. The online variant avoids this problem, so use it.
+**Failure modes.** (i) Features on different scales determine the clustering. Standardise inside the training window. (ii) Tuning $\lambda$ on the same data used to evaluate is a leak. The leak is powerful because $\lambda$ controls turnover and therefore costs. (iii) The state path solves a global optimisation, so the *offline* fitted path is smoothed. Using it directly is rung 2 of §3.1. The online variant avoids this problem, so use it.
 
-**When preferred.** Use the jump model as the default latent-state method for trading applications that need a hard label. It gives up the density forecast. In return it protects against two problems that cause freely estimated HMMs to fail in practice: transition estimation from few events, and emission misspecification. A regularised HMM with Student-t emissions and a sticky prior (§6.3, §6.7) provides much of the same protection and keeps the probabilities. **[Practice]**
+**When preferred.** Use the jump model as the default latent-state method for trading applications that need a hard label. It gives up the density forecast. In return it protects against two problems that cause freely estimated HMMs to fail in practice: transition estimation from few events, and emission misspecification. A regularised HMM with Student-t emissions and a sticky prior (§4.3, §4.7) provides much of the same protection and keeps the probabilities. **[Practice]**
 
-## 5.8 Clustering-based regimes
+## 3.8 Clustering-based regimes
 
 **Intuition.** Regimes are groups of similar days. Cluster the days.
 
@@ -1552,16 +784,16 @@ it online to market states.
 
 **Failure modes.** (i) Post-hoc label smoothing uses future data. (ii) Clustering on full-sample-standardised features is a leak. (iii) Cluster identity is not stable across refits, so "regime 2" means something different each month.
 
-**When preferred.** Use clustering as an exploratory tool, before committing to a model, to test whether the feature space has any group structure. It is rarely suitable as the production state estimator. Add the persistence term and the method becomes §5.7.
+**When preferred.** Use clustering as an exploratory tool, before committing to a model, to test whether the feature space has any group structure. It is rarely suitable as the production state estimator. Add the persistence term and the method becomes §3.7.
 
-## 5.9 Scalar regime indices
+## 3.9 Scalar regime indices
 
 **Intuition.** Skip the state. Build one number that rises in bad times, and condition on it.
 
 **Definition.** Three scalar indices are worth knowing:
 
-- Financial turbulence (Kritzman & Li, 2010): the squared Mahalanobis distance of today's cross-asset return vector $\mathbf{r}_t$ from its historical mean, $d_t = (\mathbf{r}_t - \mu)^{\top}\Sigma^{-1}(\mathbf{r}_t - \mu)$. This return vector is not the scalar $r_t$ of the notation block. A trailing window estimates $\mu$ and $\Sigma$. The index is large when returns are individually extreme *or* when the cross-sectional pattern is unusual. The unusual pattern is the informative case. A day where every asset moves a normal amount but in the wrong relative directions scores high.
-- Absorption ratio (Kritzman, Li, Page & Rigobon, 2011): the fraction of total cross-sectional variance explained by the first $n$ principal components. High absorption means few factors drive the market. It indicates fragility.
+- Financial turbulence: the squared Mahalanobis distance of today's cross-asset return vector $\mathbf{r}_t$ from its historical mean, $d_t = (\mathbf{r}_t - \mu)^{\top}\Sigma^{-1}(\mathbf{r}_t - \mu)$. This return vector is not the scalar $r_t$ of the notation block. A trailing window estimates $\mu$ and $\Sigma$. The index is large when returns are individually extreme *or* when the cross-sectional pattern is unusual. The unusual pattern is the informative case. A day where every asset moves a normal amount but in the wrong relative directions scores high.
+- Absorption ratio: the fraction of total cross-sectional variance explained by the first $n$ principal components. High absorption means few factors drive the market. It indicates fragility.
 - Implied volatility level and term structure: VIX, and the sign of the VIX futures basis. These measures are crude and observable, and they are hard to beat.
 
 **Assumptions.** A scalar suffices, and its trailing normalisation is adequate.
@@ -1574,44 +806,49 @@ it online to market states.
 
 **When preferred.** Use a scalar index first, and often last. If a scalar turbulence index gives 90% of the benefit of a four-state MS-VAR, and it usually does, the MS-VAR is a research project rather than a trading edge. **[Practice]**
 
-## 5.10 Deep latent-state models
+## 3.10 Deep latent-state models
 
 **Intuition.** Keep the graphical structure of the HMM, a latent state and observations that depend on it. Let neural networks parameterise its components.
 
 **Definition.** Four variants belong to this class:
 
-- HMM with neural emissions. $f(y_t \mid s_t = k)$ becomes a network. The filter is unchanged. This is rarely worth the cost, because a Student-t usually fixes emission misspecification more cheaply (§6.3).
-- Recurrent switching linear dynamical systems ([Linderman et al., 2017](https://proceedings.mlr.press/v54/linderman17a.html){target="_blank"}). A
+- HMM with neural emissions. $f(y_t \mid s_t = k)$ becomes a network. The filter is unchanged. This is rarely worth the cost, because a Student-t usually fixes emission misspecification more cheaply (§4.3).
+- Recurrent switching linear dynamical systems (rSLDS). A
   discrete state selects a linear dynamical system for a continuous latent
   state $h_t$ (a hidden state, not the forecast horizon $h$). The discrete
   transitions depend on that state: $\Pr(s_t \mid s_{t-1}, h_{t-1})$. This generalises Hamilton's model in the
-  direction of §6.6, with a latent covariate.
+  direction of §4.6, with a latent covariate.
 - Deep state-space models (deep Kalman filters, structured inference
   networks). These models have a continuous latent state with amortised variational inference.
   They are not regime models in the discrete sense, but they serve the same purpose.
-- A learned state inside a task network ([Chen, Pelger & Zhu, 2024](https://arxiv.org/abs/1904.00745){target="_blank"}). A
+- A learned state inside a task network. A
   recurrent network compresses macro series into a low-dimensional state. The state
   feeds an asset-pricing objective, and the whole network trains end to end. No separate regime model
-  exists. The state takes whatever form serves the task (§10.7).
+  exists. The state takes whatever form serves the task (§8.7). The latent
+  state remains, but the function approximator absorbs it. The network estimates
+  it jointly with the quantity of interest, instead of receiving it from a
+  separately fitted model with its own errors. A forecasting model can also
+  dispense with a latent state and interact its features with observable macro
+  predictors (§8.1).
 
-**Strengths.** The models are expressive and allow state-dependent transitions. In the end-to-end case, training optimises the state for the decision, not for one-step density forecasting (§5.2).
+**Strengths.** The models are expressive and allow state-dependent transitions. In the end-to-end case, training optimises the state for the decision, not for one-step density forecasting (§3.2).
 
-**Weaknesses.** These models have all of the identification problems of §8, plus variational approximation error, plus many more hyperparameters. The samples support none of this. The financial applications rarely report the stability diagnostics of §2.7.
+**Weaknesses.** These models have all of the identification problems of §6, plus variational approximation error, plus many more hyperparameters. The samples support none of this. The financial applications rarely report the diagnostics of §2.7 and §6.2.
 
 **Failure modes.** (i) Posterior collapse. The model ignores the latent state and becomes a plain autoregression, and the loss shows no symptom. (ii) The learned state is a noisy proxy for realised volatility. Regress it on volatility before claiming anything else. (iii) The specification search is large and unadjusted.
 
 **When preferred.** Use the end-to-end form when practitioners have a large panel and a clear downstream objective. As a standalone state estimator for a single series, essentially never use these models, because the data do not support them.
 
-## 5.11 Supervised regime labels
+## 3.11 Supervised regime labels
 
 **Intuition.** Define the regime by what happened next, then train a classifier
 to predict it.
 
-**Definition.** Construct a label from forward information. Three examples follow. A volatility label is "the next 20 days had realised volatility above the 80th percentile". A trend-scanning label fits a line over a forward window and takes the sign of its $t$-statistic. A triple-barrier label (López de Prado, 2018) records which of a profit-taking, stop-loss or time barrier the path hit first. Then train a supervised model to predict that label from $\mathcal{F}_t$ features.
+**Definition.** Construct a label from forward information. Three examples follow. A volatility label is "the next 20 days had realised volatility above the 80th percentile". A trend-scanning label fits a line over a forward window and takes the sign of its $t$-statistic. A triple-barrier label records which of a profit-taking, stop-loss or time barrier the path hit first. Then train a supervised model to predict that label from $\mathcal{F}_t$ features.
 
 **Strengths.** The method makes the target explicit and decision-relevant. This is a real advantage over unsupervised states, whose meaning is whatever the likelihood found. It also converts the problem into standard supervised learning, which brings standard evaluation tools.
 
-Weaknesses and the central problem. The label spans $(t, t+h]$ while the features stop at $t$. So adjacent training examples share outcome data and are massively dependent. Standard $k$-fold cross-validation on such a dataset is meaningless, not slightly optimistic, because a fold boundary at $t$ puts overlapping labels on both sides. Purging and embargo solve this problem (§11.3). It is *the* reason financial ML papers with 0.9 AUC fail on live data.
+Weaknesses and the central problem. The label spans $(t, t+h]$ while the features stop at $t$. So adjacent training examples share outcome data and are massively dependent. Standard $k$-fold cross-validation on such a dataset is meaningless, not slightly optimistic, because a fold boundary at $t$ puts overlapping labels on both sides. Purging and embargo solve this problem (§9.3). It is *the* reason financial ML papers with 0.9 AUC fail on live data.
 
 **Failure modes.** (i) Unpurged CV, as above. (ii) Labels defined with full-sample percentile thresholds, such as "the top quintile of forward volatility". The threshold itself is look-ahead, so use an expanding-window quantile. (iii) Class balance shifts across time, so the classifier learns the base rate of the training era rather than the signal.
 
@@ -1621,32 +858,32 @@ Weaknesses and the central problem. The label spans $(t, t+h]$ while the feature
 \newpage
 ```
 
-## 5.12 Comparison
+## 3.12 Comparison
 
-The ratings are this chapter's assessment. They are not measured quantities. "Real-time" means the state estimate at $t$ uses only $\mathcal{F}_t$ without additional computation. The table lists the three HMM refinements of §6 with the other methods, because they change the attributes that distinguish the methods.
+The ratings are this chapter's assessment. They are not measured quantities. "Real-time" means the state estimate at $t$ uses only $\mathcal{F}_t$ without additional computation. The table lists the three HMM refinements of §4 with the other methods, because they change the attributes that distinguish the methods.
 
 | Method | State type | Persistence | Real-time | Params | Density forecast | Main failure |
 |---|---|---|---|---|---|---|
-| MS regression (§5.3) | latent, soft | Markov | filter needed | $K(d+1) + K^2$ | yes | weak identification |
-| HMM, Student-t, sticky prior (§6.3, §6.7) | latent, soft | Markov, regularised | filter needed | $3K + K^2$ | yes | constant hazard |
-| Hidden semi-Markov (§6.5) | latent, soft | explicit durations | filter needed | $4K + K^2$ | yes | few spells to fit durations |
-| HMM with TVTP (§6.6) | latent, soft | Markov, driven by $z$ | filter needed | $2K + K^2\dim(z)$ | yes | overfits transitions |
-| MS-GARCH (§5.4) | latent, soft | Markov | filter needed | $3K + K^2$ | yes | over-parameterised |
-| Threshold / STAR (§5.5) | observed | via $z$ | yes | $2d + 4$ | yes | must choose $z$ |
-| Change-point (§5.6) | run length | by construction | yes (BOCPD) | few | yes (BOCPD) | non-recurrent |
-| Jump model (§5.7) | latent, hard | jump penalty | yes (online) | $Kd + 1$ | no | no likelihood |
-| Clustering (§5.8) | latent, hard | none | yes | $Kd$ | no | switches back and forth |
-| Scalar index (§5.9) | observed | via window | yes | 0–2 | no | not a model |
-| Deep latent (§5.10) | latent, soft | learned | filter needed | many | yes | needs much data |
-| Supervised label (§5.11) | defined | by label span | yes | model-dep. | no | CV leakage |
+| MS regression (§3.3) | latent, soft | Markov | filter needed | $K(d+1) + K^2$ | yes | weak identification |
+| HMM, Student-t, sticky prior (§4.3, §4.7) | latent, soft | Markov, regularised | filter needed | $3K + K^2$ | yes | constant hazard |
+| Hidden semi-Markov (§4.5) | latent, soft | explicit durations | filter needed | $4K + K^2$ | yes | few spells to fit durations |
+| HMM with TVTP (§4.6) | latent, soft | Markov, driven by $z$ | filter needed | $2K + K^2\dim(z)$ | yes | overfits transitions |
+| MS-GARCH (§3.4) | latent, soft | Markov | filter needed | $3K + K^2$ | yes | over-parameterised |
+| Threshold / STAR (§3.5) | observed | via $z$ | yes | $2d + 4$ | yes | must choose $z$ |
+| Change-point (§3.6) | run length | by construction | yes (BOCPD) | few | yes (BOCPD) | non-recurrent |
+| Jump model (§3.7) | latent, hard | jump penalty | yes (online) | $Kd + 1$ | no | no likelihood |
+| Clustering (§3.8) | latent, hard | none | yes | $Kd$ | no | switches back and forth |
+| Scalar index (§3.9) | observed | via window | yes | 0–2 | no | not a model |
+| Deep latent (§3.10) | latent, soft | learned | filter needed | many | yes | needs much data |
+| Supervised label (§3.11) | defined | by label span | yes | model-dep. | no | CV leakage |
 
-Parameter counts assume Gaussian emissions unless the row says Student-t. They count $K^2$ for the transition matrix, which is the shorthand of §5.3.
+Parameter counts assume Gaussian emissions unless the row says Student-t. They count $K^2$ for the transition matrix, which is the shorthand of §3.3.
 
-> ### §5 Key takeaways
+> ### §3 Key takeaways
 >
 > 1. The filtration ladder has five rungs: oracle, smoothed, filtered with leaked parameters, filtered and predicted. The rung determines the measured performance more than the model choice does. Label every reported number with its rung.
 > 2. The Hamilton filter has two steps. It propagates the belief through the chain, then reweights it by the observation likelihood. Its normalising constant is the predictive density. So maximum likelihood optimises one-step density forecasting and nothing else.
-> 3. The hidden Markov model, known in econometrics as the Markov-switching regression, is the central method among those compared. §6 covers how to fit and use it.
+> 3. The hidden Markov model, known in econometrics as the Markov-switching regression, is the central method among those compared. §4 covers how to fit and use it.
 > 4. The estimation of transition probabilities depends on the number of *transitions*, not on the number of observations. Twenty years of daily data may contain forty regime changes. For this reason every useful refinement adds persistence cheaply.
 > 5. If practitioners can name the observable that defines the regime, use a threshold or smooth-transition model. It avoids latent-state inference when the defining observable is available. Practitioner regime definitions are already threshold models.
 > 6. Two defaults exist for a latent state. A statistical jump model gives a hard label from one persistence parameter, with no distributional assumption. A regularised HMM, with Student-t emissions and a sticky prior, gives calibrated probabilities and a predictive density. Both beat a freely estimated Gaussian HMM.
@@ -1655,27 +892,26 @@ Parameter counts assume Gaussian emissions unless the row says Student-t. They c
 
 ---
 
-# 6. Hidden Markov models in practice {#6-hidden-markov-models-in-practice}
+# 4. Hidden Markov models in practice {#6-hidden-markov-models-in-practice}
 
-§5.2 and §5.3 defined the hidden Markov model and its filter. This section covers how to fit one and use it. The topics, in order, are estimation, the choice among the four state beliefs, the emission model, and the number of states. They continue with how long states last, transitions that respond to observables, and Bayesian and adaptive estimation. The last topics are model checking, direct use for forecasting and allocation, a worked example on a century of US equity returns, and software.
+§3.2 and §3.3 defined the hidden Markov model and its filter. This section covers how to fit one and use it. The topics, in order, are estimation, the choice among the four state beliefs, the emission model, and the number of states. They continue with how long states last, transitions that respond to observables, and Bayesian and adaptive estimation. The last topics are model checking, direct use for forecasting and allocation, a worked example on a century of US equity returns, and software.
 
-Two terms need definition first. A hidden Markov model (HMM) is any model with a latent Markov chain $s_t$ and an observation density that depends on the current state. A Markov-switching model is the econometric name for the same object, usually with regressions as the state-conditional densities (§5.3). §7.2 shows the identity is exact. This section says HMM throughout.
+Two terms need definition first. A hidden Markov model (HMM) is any model with a latent Markov chain $s_t$ and an observation density that depends on the current state. A Markov-switching model is the econometric name for the same object, usually with regressions as the state-conditional densities (§3.3). §5.2 shows the identity is exact. This section says HMM throughout.
 
 Three ideas organise the section. Every refinement below serves one of them:
 
 1. Transitions are scarce. A twenty-year daily sample holds a few dozen visits to the rarer regime, so it holds a few dozen exits from each regime. Every parameter that governs the state process is estimated from those few dozen events. The useful refinements are the ones that add persistence and stability cheaply: heavy-tailed emissions, priors and restrictions.
-2. State variances are identified, and state means are not. §8.1 makes this precise. Restrict the parameters practitioners cannot estimate, and use the model's free parameters on volatility.
+2. State variances are identified, and state means are not. §6.1 makes this precise. Restrict the parameters practitioners cannot estimate, and use the model's free parameters on volatility.
 3. Only the predicted belief, computed with parameters estimated on past data,
-   is tradable (§5.1). Several standard software functions return a different
+   is tradable (§3.1). Several standard software functions return a different
    object by default.
 
-## 6.1 Estimation by EM and its failure modes
+## 4.1 Estimation by EM and its failure modes
 
 The algorithm. Maximum likelihood for an HMM is almost always computed by the
-expectation–maximisation algorithm in its HMM form. This form is Baum–Welch ([Baum et al.,
-1970](https://doi.org/10.1214/aoms/1177697196){target="_blank"}; [Hamilton, 1990](https://doi.org/10.1016/0304-4076(90)90093-9){target="_blank"}, for the econometric version). Each iteration has two steps.
+expectation–maximisation algorithm in its HMM form. This form is Baum–Welch, and econometrics uses the same algorithm for Markov-switching models. Each iteration has two steps.
 
-The E-step runs the forward filter of §5.2 and the backward smoother. Under the current parameters, it obtains two sets of posteriors. The first set is the smoothed state probabilities $\xi_{t|T}^{(k)} = \Pr(s_t = k \mid \mathcal{F}_T)$. The second set is the pairwise probabilities of each transition,
+The E-step runs the forward filter of §3.2 and the backward smoother. Under the current parameters, it obtains two sets of posteriors. The first set is the smoothed state probabilities $\xi_{t|T}^{(k)} = \Pr(s_t = k \mid \mathcal{F}_T)$. The second set is the pairwise probabilities of each transition,
 
 $$
 \xi_{t-1,t|T}^{(jk)} = \Pr(s_{t-1} = j,\ s_t = k \mid \mathcal{F}_T)
@@ -1701,8 +937,8 @@ The transition estimate is the expected number of $j \to k$ moves divided by the
 The four things that go wrong.
 
 1. Local optima. The likelihood is multimodal in $(\theta, \mathbf{P})$. Use at least fifty random restarts.
-2. Label switching. The likelihood is invariant under permutation of state labels, so the mapping from "state 1" to "the calm state" is arbitrary and can change between refits. Impose an identifying restriction and apply it *inside* every window (§5.1). Sorting by $\sigma_k$ is the standard restriction and the most stable one.
-3. Degeneracy. The likelihood is unbounded as $\sigma_k \to 0$. One state can collapse onto a single observation. Constrain $\sigma_k$ from below or put a prior on it (§6.7).
+2. Label switching. The likelihood is invariant under permutation of state labels, so the mapping from "state 1" to "the calm state" is arbitrary and can change between refits. Impose an identifying restriction and apply it *inside* every window (§3.1). Sorting by $\sigma_k$ is the standard restriction and the most stable one.
+3. Degeneracy. The likelihood is unbounded as $\sigma_k \to 0$. One state can collapse onto a single observation. Constrain $\sigma_k$ from below or put a prior on it (§4.7).
 4. Small effective sample. This problem matters most. The information about $\theta_k$ comes only from observations assigned to state $k$. The information about $p_{jk}$ comes only from observed *transitions*. A 20-year daily sample with a 25-day turbulent state entered twice a year contains about 40 turbulent spells, so 40 entries and 40 exits. Practitioners are estimating a transition probability from forty events, not from five thousand observations. The standard error scales accordingly.
 
 The fourth problem needs a number. Take a turbulent state occupied for 1,000 days, which is 40 spells of 25 days, with $p_{22} = 0.96$. This gives 1,000 stay-or-leave trials. So $\hat p_{22}$ has a standard error of roughly $\sqrt{0.96 \times 0.04 / 1{,}000} = 0.0062$. The expected spell length $1/(1 - p_{22}) = 25$ days is a smooth function of $p_{22}$. The standard error of a smooth function is its derivative times the standard error of its argument (the delta method). The derivative is $1/(1-p_{22})^2 = 625$. So the standard error is about $625 \times 0.0062 \approx 3.9$ days, or 16% of its value. The spells give the same answer directly. A geometric spell has a standard deviation close to its mean (24.5 against 25 days). So the average of 40 spells has a standard error of about $24.5/\sqrt{40} \approx 3.9$ days. That is the *best* case, with the state path known. With the path inferred, the error is larger, and the half-life of §1.3 carries all of that error.
@@ -1710,27 +946,27 @@ The fourth problem needs a number. Take a turbulent state occupied for 1,000 day
 Initialisation. **[Practice]** Start the volatilities at quantiles of $|y_t|$, spread across the range. Start the means near the sample mean. Start the transition matrix sticky, with $p_{kk}$ between 0.95 and 0.98. Run many random perturbations of that start, and add one start from a cheap clustering of a trailing-volatility feature. Keep the best likelihood, then look at the spread of the others. Several distinct optima within a few log-likelihood points of each other mean the data do not identify the model, so no single fit should be trusted.
 
 Direct maximisation as the alternative. The log-likelihood is the sum of
-log predictive densities that the filter already computes (§5.2), so practitioners can
+log predictive densities that the filter already computes (§3.2), so practitioners can
 pass it directly to a quasi-Newton optimiser after reparameterising. Use logits for
 each transition row and logs for the scales. EM is robust far from the optimum and
 slow near it. Quasi-Newton is slow far from the optimum and fast near it. The usual combination is EM to get
-close, then a few Newton steps to finish ([Zucchini, MacDonald & Langrock, 2016](https://doi.org/10.1201/b20790){target="_blank"}).
-Direct maximisation is also the easy route for the extensions of §6.5 and §6.6,
+close, then a few Newton steps to finish.
+Direct maximisation is also the easy route for the extensions of §4.5 and §4.6,
 whose M-steps have no closed form. **[Practice]**
 
-Standard errors. The cheap route is the inverse of the negative of the numerically differentiated Hessian of the log-likelihood at the optimum. This is the inverse of the observed information. It is unreliable when $\hat p_{kk}$ is near 1, because the parameter is near the boundary of its space. In that case, report standard errors for the logit of $p_{kk}$, not for $p_{kk}$ itself. Alternatively, use the parametric bootstrap, which simulates from the fitted model, refits, and measures the spread of the estimates. The bootstrap is the safer default. It is the same method §8.2 recommends for testing $K$.
+Standard errors. The cheap route is the inverse of the negative of the numerically differentiated Hessian of the log-likelihood at the optimum. This is the inverse of the observed information. It is unreliable when $\hat p_{kk}$ is near 1, because the parameter is near the boundary of its space. In that case, report standard errors for the logit of $p_{kk}$, not for $p_{kk}$ itself. Alternatively, use the parametric bootstrap, which simulates from the fitted model, refits, and measures the spread of the estimates. The bootstrap is the safer default. It is the same method §6.2 recommends for testing $K$.
 
 **Cost.** Each E-step costs $O(TK^2)$, so the full fit costs $O(TK^2 I R)$ for $I$ iterations and $R$ restarts. For $K \le 3$ and decades of daily data, this takes seconds in compiled code. A walk-forward study refits the model once per period, which multiplies the cost by the number of refits. Warm-starting each refit from the previous parameters cuts the iterations to a handful.
 
-## 6.2 State probabilities and information sets
+## 4.2 State probabilities and information sets
 
 An HMM can report four different things about the state. They answer different questions. The table puts them side by side. The first three are the $\xi$ objects of the notation block.
 
 | Object | Definition | Conditions on | Use | Tradable at the open of bar $t$? |
 |---|---|---|---|---|
 | Predicted | $\xi_{t\|t-1} = \mathbf{P}^{\top}\xi_{t-1\|t-1}$ | $\mathcal{F}_{t-1}$ | positions, forecasts | yes |
-| Filtered | $\xi_{t\|t}$ (§5.2) | $\mathcal{F}_{t}$ | end-of-bar reporting | no; it uses $y_t$ |
-| Smoothed | $\xi_{t\|T}$ (§5.2) | $\mathcal{F}_{T}$ | describing history, EM | never |
+| Filtered | $\xi_{t\|t}$ (§3.2) | $\mathcal{F}_{t}$ | end-of-bar reporting | no; it uses $y_t$ |
+| Smoothed | $\xi_{t\|T}$ (§3.2) | $\mathcal{F}_{T}$ | describing history, EM | never |
 | Viterbi path | $\arg\max_{s_{1:T}} \Pr(s_{1:T} \mid \mathcal{F}_T)$ | $\mathcal{F}_{T}$ | labelling episodes | never |
 
 The Viterbi path is the single most probable *sequence* of states. The forward recursion with $\max$ in place of $\sum$ computes it:
@@ -1741,13 +977,13 @@ $$
 
 Here $\delta_t(k)$ is the probability of the best path that ends in state $k$ at $t$, together with the data through $t$. The recursion starts at $\delta_1(k) = \pi_k f(y_1 \mid \theta_k)$. Tracing back the maximising $j$ from the best final state then recovers the path. The path is not the same as taking the most probable state at each date from $\xi_{t|T}$. The two can differ for long stretches, because the path must be coherent as a whole. For example, the path can omit a one-day visit to a state that the marginal probabilities favour for that day alone. The visit costs two transitions, and no single path containing it need be the most probable one. Like the smoother, the Viterbi path is revised as data arrive. Its value at $t$ computed with data through $T > t$ is look-ahead. Its *terminal* value, recomputed each day with data through that day, is $\mathcal{F}_t$-measurable. But it is a hard label with the defects §1.2 describes.
 
-The software default. **[Fact]** Common libraries return the smoothed or Viterbi object by default, because speech recognition and bioinformatics need those objects. In `hmmlearn`, `predict` returns the Viterbi path and `predict_proba` returns smoothed posteriors over the supplied observation array. Passing the full history and taking the value at $t$ is rung 2 of the filtration ladder. In `statsmodels`, a fitted Markov-switching model exposes `predicted_marginal_probabilities`, `filtered_marginal_probabilities` and `smoothed_marginal_probabilities` as separate attributes. Only the first is tradable, and only with parameters estimated on data before $t$. Writing the forward filter independently takes twenty lines (§5.2) and removes the ambiguity. §6.12 lists the packages.
+The software default. **[Fact]** Common libraries return the smoothed or Viterbi object by default, because speech recognition and bioinformatics need those objects. In `hmmlearn`, `predict` returns the Viterbi path and `predict_proba` returns smoothed posteriors over the supplied observation array. Passing the full history and taking the value at $t$ is rung 2 of the filtration ladder. In `statsmodels`, a fitted Markov-switching model exposes `predicted_marginal_probabilities`, `filtered_marginal_probabilities` and `smoothed_marginal_probabilities` as separate attributes. Only the first is tradable, and only with parameters estimated on data before $t$. Writing the forward filter independently takes twenty lines (§3.2) and removes the ambiguity. §4.12 lists the packages.
 
-## 6.3 Choosing the emission model
+## 4.3 Choosing the emission model
 
 The emission density $f(y_t \mid \theta_k)$ defines what a state is. Three choices matter. They are the distribution family, which observables enter $y_t$, and which parameters switch.
 
-Gaussian emissions. Gaussian emissions are the default, and they cause two practical problems. First, a Gaussian calm state assigns a tiny density to a single large return. One outlier can therefore push the filter into the turbulent state for a day and out again. The model then reports a switch where nothing persistent happened. Second, with $K \ge 3$ the likelihood often assigns a state to a handful of outliers. This is the degeneracy of §6.1 in a milder form.
+Gaussian emissions. Gaussian emissions are the default, and they cause two practical problems. First, a Gaussian calm state assigns a tiny density to a single large return. One outlier can therefore push the filter into the turbulent state for a day and out again. The model then reports a switch where nothing persistent happened. Second, with $K \ge 3$ the likelihood often assigns a state to a handful of outliers. This is the degeneracy of §4.1 in a milder form.
 
 Student-t emissions. They fix both problems. Within state $k$,
 
@@ -1768,64 +1004,51 @@ $$
 
 which is below 1 for any return more than one scale $\sigma_k$ from $\mu_k$ and falls towards 0 for outliers. The M-step uses $\xi_{t|T}^{(k)}\omega_{tk}$ as the weight in the mean and in the numerator of the scale update. The scale update still divides by $\sum_t \xi_{t|T}^{(k)}$. The M-step maximises over $\nu_k$ numerically. In effect, the M-step computes each state's moments with outliers automatically downweighted.
 
-**[Fact]** [Bulla (2011)](https://doi.org/10.1080/14697681003685563){target="_blank"} documents the consequence on daily index returns. Student-t components
-make the fitted states markedly more persistent, because the transitions that
+**[Fact]** On daily index returns, Student-t components make the fitted states markedly more persistent ([Bulla, 2011](https://doi.org/10.1080/14697681003685563){target="_blank"}), because the transitions that
 Gaussian components used on outliers disappear. The worked example of
-§6.11 reproduces this result on US data from 1926 to 2025. Moving from Gaussian to
+§4.11 reproduces this result on US data from 1926 to 2025. Moving from Gaussian to
 Student-t emissions roughly doubles both expected spell lengths. The calm state rises from 71 to 144 days, and the turbulent state rises from 23 to 56 days. It also halves the number of regime switches in the
 smoothed path, from 4.6 to 2.1 a year. §1.3 says persistence carries all
-the forecasting content. §12.3 says turnover decides whether a
+the forecasting content. §10.3 says turnover decides whether a
 strategy is profitable. Recommendation: use Student-t emissions for daily returns. The
 cost is one parameter per state.
 
-Which observables enter $y_t$. A univariate HMM on returns can define states only by the distribution of returns. A multivariate emission on a feature vector defines states by joint behaviour. The choice of features is the choice of what a regime means. Four rules apply. First, include what practitioners want the state to track. Log realised volatility from intraday data sharpens the identification of volatility states far beyond what daily returns allow. This is part of why the jump-model applications of §5.7 use realised-volatility features. Second, transform features toward symmetry, for example log volatility and changes in spreads rather than levels. Then a Gaussian or Student-t emission is not grossly wrong. Third, standardise inside the training window, never on the full sample (§11.2, leak 4). Fourth, watch the parameter count. A full covariance per state costs $K\,d(d+1)/2$ parameters for $d$ features. Beyond three or four features, use a diagonal or factor covariance.
+Which observables enter $y_t$. A univariate HMM on returns can define states only by the distribution of returns. A multivariate emission on a feature vector defines states by joint behaviour. The choice of features is the choice of what a regime means. Four rules apply. First, include what practitioners want the state to track. Log realised volatility from intraday data sharpens the identification of volatility states far beyond what daily returns allow. This is part of why the jump-model applications of §3.7 use realised-volatility features. Second, transform features toward symmetry, for example log volatility and changes in spreads rather than levels. Then a Gaussian or Student-t emission is not grossly wrong. Third, standardise inside the training window, never on the full sample (§9.2, leak 4). Fourth, watch the parameter count. A full covariance per state costs $K\,d(d+1)/2$ parameters for $d$ features. Beyond three or four features, use a diagonal or factor covariance.
 
-Which parameters switch. Every parameter allowed to vary by state is estimated from that state's observations alone. §8.1 shows that state means are estimated with an error larger than the differences practitioners hope to find. State variances are estimated precisely. Two consequences follow. First, a model with a common mean, $\mu_k = \mu$, loses little likelihood and removes $K - 1$ noisy parameters. Second, the in-sample mean spread that a free-mean model reports is not a forecast. The worked example of §6.11 finds a 42-point annualised gap between the Student-t states' fitted means. The realised gap between the days the walk-forward model predicted to be calm and turbulent is $-2.5$ points, with standard error 5.3. Recommendation: start with variance-only switching. Allow the means to switch only if the out-of-sample log score improves.
+Which parameters switch. Every parameter allowed to vary by state is estimated from that state's observations alone. §6.1 shows that state means are estimated with an error larger than the differences practitioners hope to find. State variances are estimated precisely. Two consequences follow. First, a model with a common mean, $\mu_k = \mu$, loses little likelihood and removes $K - 1$ noisy parameters. Second, the in-sample mean spread that a free-mean model reports is not a forecast. The worked example of §4.11 finds a 42-point annualised gap between the Student-t states' fitted means. The realised gap between the days the walk-forward model predicted to be calm and turbulent is $-2.5$ points, with standard error 5.3. Recommendation: start with variance-only switching. Allow the means to switch only if the out-of-sample log score improves.
 
-Autoregressive emissions. Hamilton's original model lets the autoregressive coefficients switch. For daily returns the autoregressive terms are negligible, and they add parameters with no benefit. For macroeconomic growth rates and realised volatility they matter. §5.3 covers them.
+Autoregressive emissions. Hamilton's original model lets the autoregressive coefficients switch. For daily returns the autoregressive terms are negligible, and they add parameters with no benefit. For macroeconomic growth rates and realised volatility they matter. §3.3 covers them.
 
-## 6.4 How many states
+## 4.4 How many states
 
 The likelihood-ratio test for $K$ versus $K+1$ does not have a $\chi^2$
 distribution. Under the null, the extra state's parameters are
-unidentified, and the transition probabilities involving it lie on the boundary
-([Hansen, 1992](https://users.ssc.wisc.edu/~behansen/papers/jae_92.html){target="_blank"}; [Garcia, 1998](https://doi.org/10.2307/2527399){target="_blank"}; [Cho & White, 2007](https://doi.org/10.1111/j.1468-0262.2007.00809.x){target="_blank"}; §8.2). Researchers routinely use information criteria instead.
-These criteria are known to over-select in this setting ([Psaradakis
-& Spagnolo, 2003](https://doi.org/10.1111/1467-9892.00305){target="_blank"}). [Pohle et al. (2017)](https://arxiv.org/abs/1701.08673){target="_blank"} explain why in general terms. Any
+unidentified, and the transition probabilities involving it lie on the boundary (§6.2). Researchers routinely use information criteria instead.
+These criteria are known to over-select in this setting. Any
 misspecification of the emission or the dynamics appears as extra structure,
 and an additional state is the cheapest way for the likelihood to absorb it.
 **[Fact]**
 
-The worked example shows the pattern. On a century of daily US returns, BIC improves from the two-state Gaussian model to the two-state Student-t model, then to the three-state Gaussian, then to the three-state Student-t. Nothing indicates that it would stop improving there. The three-state Gaussian model finds no new kind of market. It splits the volatility axis into three levels, 8.1%, 16.5% and 41.5% annualised (§6.11).
+The worked example shows the pattern. On a century of daily US returns, BIC improves from the two-state Gaussian model to the two-state Student-t model, then to the three-state Gaussian, then to the three-state Student-t. Nothing indicates that it would stop improving there. The three-state Gaussian model finds no new kind of market. It splits the volatility axis into three levels, 8.1%, 16.5% and 41.5% annualised (§4.11).
 
 The recommended procedure, in order of preference:
 
 1. Fix $K$ a priori from the decision problem. If the portfolio has two settings, $K = 2$. This approach is legitimate, because $K$ is a modelling choice (§1.1) and the decision problem supplies a reason for choosing it.
 2. Out-of-sample predictive log-likelihood on a walk-forward split, or
-   cross-validated likelihood over blocks of the sample ([Celeux and Durand,
-   2008](https://doi.org/10.1007/s00180-007-0097-1){target="_blank"}). It is slow, but it evaluates out of sample and is directly relevant.
+   cross-validated likelihood over blocks of the sample. It is slow, but it evaluates out of sample and is directly relevant.
 3. Stability across subsamples. If $K = 3$ is right, fitting it on halves should give recognisably the same three states. If it does not, the model is using $K$ to absorb misspecification.
-4. Inspect the states, then choose pragmatically. [Pohle et al. (2017)](https://arxiv.org/abs/1701.08673){target="_blank"}
-   recommend fitting a range of $K$, checking each model's states and residuals
-   (§6.9), and reporting more than one model when no choice is clearly better.
-5. Nonparametric $K$ via a sticky HDP-HMM ([Fox et al., 2011](https://arxiv.org/abs/0905.2592){target="_blank"}). It puts a
+4. Inspect the states, then choose pragmatically. Fit a range of $K$, check each model's states and residuals
+   (§4.9), and report more than one model when no choice is clearly better.
+5. Nonparametric $K$ via a sticky HDP-HMM. It puts a
    prior over $K$ and a separate prior on persistence. It is principled and expensive,
    and it tends to return more states than a trading decision can use.
 
-## 6.5 How long states last: durations and semi-Markov models
+## 4.5 How long states last: durations and semi-Markov models
 
 The problem. A first-order Markov chain implies *geometric* sojourn times. The probability of remaining in state $k$ for exactly $d$ periods is $p_{kk}^{d-1}(1-p_{kk})$. So the modal duration is always 1, and the hazard of leaving is constant ([sojourn times](#a6)). Under the model, a crisis that has lasted six months is exactly as likely to end tomorrow as one that started yesterday.
 
-The evidence. [Rydén, Teräsvirta and Åsbrink (1998)](https://doi.org/10.1002/(SICI)1099-1255(199805/06)13:3%3C217::AID-JAE476%3E3.0.CO;2-V){target="_blank"} found that Gaussian HMMs
-reproduce most stylised facts of daily returns. They do not reproduce the slow decay of the
-autocorrelation of absolute returns. This failure concerns durations, because a
-geometric sojourn decays too fast. [Bulla and Bulla (2006)](https://ideas.repec.org/a/eee/csdana/v51y2006i4p2192-2209.html){target="_blank"} show that
-hidden semi-Markov models with negative binomial sojourns reproduce that
-autocorrelation better. Direct tests of duration dependence point the same way.
-[Durland and McCurdy (1994)](https://doi.org/10.1080/07350015.1994.10524543){target="_blank"} test GNP growth. [Maheu and McCurdy (2000)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=146531){target="_blank"}
-find that bull markets have a declining hazard in over 160 years of monthly
-US returns. [Lunde and Timmermann (2004)](https://doi.org/10.1198/073500104000000136){target="_blank"} test bull and bear markets
-defined by price rules. **[Fact]** The constant hazard is rejected.
+The evidence. Gaussian HMMs reproduce most stylised facts of daily returns. They do not reproduce the slow decay of the autocorrelation of absolute returns ([Rydén, Teräsvirta & Åsbrink, 1998](https://doi.org/10.1002/(SICI)1099-1255(199805/06)13:3%3C217::AID-JAE476%3E3.0.CO;2-V){target="_blank"}). This failure concerns durations, because a
+geometric sojourn decays too fast. Hidden semi-Markov models with negative binomial sojourns reproduce that autocorrelation better. Direct tests of duration dependence, on GNP growth, on monthly US returns and on bull and bear markets defined by price rules, point the same way. Bull markets have a declining hazard in over 160 years of monthly US returns ([Maheu & McCurdy, 2000](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=146531){target="_blank"}). **[Fact]** The constant hazard is rejected.
 **[Contested]** The shape of the hazard is disputed, since each study measures it on a few
 dozen spells.
 
@@ -1836,13 +1059,13 @@ $$
 \qquad d = 1, 2, \dots ,
 $$
 
-Here $m_k > 0$ is the shape and $q_k \in (0, 1)$ is the success probability. At $m_k = 1$ the distribution is geometric with $q_k = 1 - p_{kk}$, so the HMM is nested. For $m_k > 1$ the hazard rises with duration: the longer the spell, the likelier it ends. For $m_k < 1$ the hazard falls, as in Maheu and McCurdy's bull markets. For integer $m_k$, $D_k - 1$ is the sum of $m_k$ independent geometric waiting times. So the spell must pass through $m_k$ stages in sequence and rarely ends early. With $m_k = 2$ and $q_k = 0.5$, the hazard at $d = 1, 2, 3, 4$ is $0.25, 0.33, 0.375,
+Here $m_k > 0$ is the shape and $q_k \in (0, 1)$ is the success probability. At $m_k = 1$ the distribution is geometric with $q_k = 1 - p_{kk}$, so the HMM is nested. For $m_k > 1$ the hazard rises with duration: the longer the spell, the likelier it ends. For $m_k < 1$ the hazard falls, as in the bull markets above. For integer $m_k$, $D_k - 1$ is the sum of $m_k$ independent geometric waiting times. So the spell must pass through $m_k$ stages in sequence and rarely ends early. With $m_k = 2$ and $q_k = 0.5$, the hazard at $d = 1, 2, 3, 4$ is $0.25, 0.33, 0.375,
 0.40$. It climbs towards $q_k$ from below. The mean duration is $1 + m_k(1 - q_k)/q_k$, which is $1/q_k$ at $m_k = 1$.
 
 Estimation. Two routes are available. The explicit-duration forward recursion tracks the
 pair (state, time in state). It costs $O(TK D_{\max})$ for a maximum duration
 $D_{\max}$, which must be long enough to cover the longest plausible spell.
-The cheaper route is due to [Langrock and Zucchini (2011)](https://doi.org/10.1016/j.csda.2010.06.015){target="_blank"}. It represents state
+The cheaper route represents state
 $k$ by a block of $M_k$ sub-states that the chain moves through in order. The
 block's internal transitions reproduce any duration distribution exactly up to
 $M_k$ periods, with a geometric tail beyond. The result is an ordinary HMM with
@@ -1850,20 +1073,19 @@ $\sum_k M_k$ states. So the filter, the predicted probabilities and direct
 likelihood maximisation all work unchanged. Summing the sub-state probabilities
 recovers the probability of each regime.
 
-Duration-dependent switching ([Durland & McCurdy, 1994](https://doi.org/10.1080/07350015.1994.10524543){target="_blank"}; [Maheu & McCurdy,
-2000](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=146531){target="_blank"}) is a closely related model. It keeps the Markov chain but lets $p_{kk}$
+Duration-dependent switching is a closely related model. It keeps the Markov chain but lets $p_{kk}$
 depend on the current spell length through a logistic function. The
 filter handles this by augmenting the state with a duration counter up to a cap.
 
 **Failure modes.** (i) The duration shape is estimated from the number of *spells*, a few dozen at best. So $m_k$ is weakly identified, and its confidence interval routinely spans 1. (ii) The current spell is right-censored in real time. Practitioners know how long it has lasted but not how long it will last, and the duration model is meant to supply exactly that quantity. (iii) Setting $D_{\max}$ too short forces long spells to end.
 
-Cheaper ways to add persistence. Student-t emissions (§6.3) remove the outlier-driven switches that make spells look short. A stickiness prior on the diagonal of $\mathbf{P}$ (§6.7) or a jump penalty (§5.7) raises self-transition probabilities without modelling duration. Practitioners can also give a downstream model the time since the last transition as a feature (§10.1). This supplies the duration information directly.
+Cheaper ways to add persistence. Student-t emissions (§4.3) remove the outlier-driven switches that make spells look short. A stickiness prior on the diagonal of $\mathbf{P}$ (§4.7) or a jump penalty (§3.7) raises self-transition probabilities without modelling duration. Practitioners can also give a downstream model the time since the last transition as a feature (§8.1). This supplies the duration information directly.
 
-**Recommendation.** If the fitted state path flickers, check the geometric-duration assumption first. HMMs with Gaussian emissions and geometric durations can switch state frequently. Trading on each switch raises turnover and transaction costs (§12.2). Try Student-t emissions and a stickiness prior first. Fit an HSMM only if those leave a measurable gap in out-of-sample log score. Judge the HSMM on that score rather than on the likelihood. **[Practice]**
+**Recommendation.** If the fitted state path flickers, check the geometric-duration assumption first. HMMs with Gaussian emissions and geometric durations can switch state frequently. Trading on each switch raises turnover and transaction costs (§10.2). Try Student-t emissions and a stickiness prior first. Fit an HSMM only if those leave a measurable gap in out-of-sample log score. Judge the HSMM on that score rather than on the likelihood. **[Practice]**
 
-## 6.6 Transitions that depend on observables
+## 4.6 Transitions that depend on observables
 
-§5.3 lists constant transition probabilities among the assumptions that fail in
+§3.3 lists constant transition probabilities among the assumptions that fail in
 practice. The direct fix is to let them depend on lagged observables.
 
 **Definition.** With a vector of $\mathcal{F}_{t-1}$-measurable covariates
@@ -1879,22 +1101,17 @@ $$
 Here the coefficient vectors $\psi_{jk}$ are the state-process parameters $\psi$ of the master form (§1.4), now driven by a covariate. Setting $\psi_{jj} = 0$ makes staying the baseline, because adding the same number to every score in a row would leave the probabilities unchanged. For $K = 2$ each row has a single free coefficient vector, $\psi_j \equiv \psi_{jk}$ for the one $k \ne j$, and the multinomial logit reduces to a logistic function. The probability of leaving state $j$ is $1/(1 + \exp(-z_{t-1}^{\top}\psi_j))$, so the probability of staying is $p_{jj,t} = 1/(1 + \exp(z_{t-1}^{\top}\psi_j))$. A positive coefficient raises the chance of leaving. Flip its sign to parameterise persistence directly. With $z_{t-1}$ equal to a constant alone, this is the constant-$\mathbf{P}$ model. The filter is unchanged except that $\mathbf{P}$ becomes $\mathbf{P}_t$:
 $\xi_{t|t-1} = \mathbf{P}_t^{\top}\xi_{t-1|t-1}$.
 
-[Diebold, Lee and Weinbach (1994)](https://doi.org/10.1093/oso/9780198773917.003.0010){target="_blank"} introduced the model with an EM algorithm.
-[Filardo (1994)](https://doi.org/10.1080/07350015.1994.10524545){target="_blank"} applied it to business-cycle phases driven by leading
-indicators. In finance, [Schaller and van Norden (1997)](https://doi.org/10.1080/096031097333745){target="_blank"} let stock-market
-transitions depend on deviations of prices from fundamentals.
-[Perez-Quiros and Timmermann (2000)](https://doi.org/10.1111/0022-1082.00246){target="_blank"} used interest rates and money growth to
-drive recession probabilities in small- and large-firm returns.
+Leading indicators can drive the transitions between business-cycle phases. In finance, stock-market transitions can depend on deviations of prices from fundamentals. Interest rates and money growth can drive recession probabilities in small- and large-firm returns.
 
 Estimation. The E-step is unchanged. The M-step for $\psi$ becomes a weighted
 multinomial logistic regression of the pairwise posteriors
 $\xi_{t-1,t|T}^{(jk)}$ on $z_{t-1}$ and has no closed form. Direct maximisation of
-the likelihood (§6.1) is usually simpler.
+the likelihood (§4.1) is usually simpler.
 
-Effect. TVTP connects the latent and observable branches of §7.1. The filter still estimates the state from the data, so the model can find a regime that the covariate does not name. The regime's dynamics now respond to something practitioners can see. In one limit the two branches coincide. Suppose the transition probabilities do not depend on the current state, so $p_{jk,t} = g_k(z_{t-1})$ for every $j$. Then $\Pr(s_t = k \mid \mathcal{F}_{t-1})
-= g_k(z_{t-1})$, and the model is a mixture of experts with an observable gate (§7.2).
+Effect. TVTP connects the latent and observable branches of §5.1. The filter still estimates the state from the data, so the model can find a regime that the covariate does not name. The regime's dynamics now respond to something practitioners can see. In one limit the two branches coincide. Suppose the transition probabilities do not depend on the current state, so $p_{jk,t} = g_k(z_{t-1})$ for every $j$. Then $\Pr(s_t = k \mid \mathcal{F}_{t-1})
+= g_k(z_{t-1})$, and the model is a mixture of experts with an observable gate (§5.2).
 
-Choosing $z$. Use few covariates, lagged and normalised. Examples are a trailing volatility rank, the slope of the VIX futures curve, a credit spread change, and the term spread for macro regimes. Every covariate must be $\mathcal{F}_{t-1}$-measurable. Macroeconomic covariates must come from real-time vintages (§11.2, leak 8). Every covariate must also be stationary, because a logit of a trending level drifts toward 0 or 1.
+Choosing $z$. Use few covariates, lagged and normalised. Examples are a trailing volatility rank, the slope of the VIX futures curve, a credit spread change, and the term spread for macro regimes. Every covariate must be $\mathcal{F}_{t-1}$-measurable. Macroeconomic covariates must come from real-time vintages (§9.2, leak 8). Every covariate must also be stationary, because a logit of a trending level drifts toward 0 or 1.
 
 **Failure modes.**
 
@@ -1904,22 +1121,19 @@ Choosing $z$. Use few covariates, lagged and normalised. Examples are a trailing
    implied volatility is turbulence. It does not predict entries before they
    start. Check whether the covariate improves the forecast of transitions *into*
    the turbulent state, not just of staying there.
-3. Degeneration into a threshold rule. If the fitted logit is steep, the latent state becomes a near-deterministic function of $z$. Then the threshold or smooth-transition model of §5.5 is the accurate description, and it is simpler.
+3. Degeneration into a threshold rule. If the fitted logit is steep, the latent state becomes a near-deterministic function of $z$. Then the threshold or smooth-transition model of §3.5 is the accurate description, and it is simpler.
 4. Endogenous switching. If the covariate responds to the same shocks that
-   drive the state, the standard likelihood is misspecified. [Kim, Piger and
-   Startz (2008)](https://ideas.repec.org/p/fip/fedlwp/2003-015.html){target="_blank"} develop the estimator that allows for it.
+   drive the state, the standard likelihood is misspecified. An
+   endogenous-switching estimator allows for this.
 
 The evidence. In-sample improvements from TVTP are common and large.
-Out-of-sample improvements are rarer. [Kole and van Dijk (2017)](https://doi.org/10.1002/jae.2511){target="_blank"} compare
-rule-based and regime-switching identification of bull and bear markets.
-They find that rules date states better in sample. They find that regime-switching models,
-including versions with predictors, forecast better. **[Contested]**
+Out-of-sample improvements are rarer. Compare rule-based with regime-switching identification of bull and bear markets. Rules date states better in sample. Regime-switching models, including versions with predictors, forecast better ([Kole & van Dijk, 2017](https://doi.org/10.1002/jae.2511){target="_blank"}). **[Contested]**
 
-**Recommendation.** Use one or two normalised covariates and a ridge penalty on $\psi$. Judge the model by out-of-sample log score against the constant-$\mathbf{P}$ model. §8.6 scores "predict regime transitions ahead of time" as not working. TVTP is the principled attempt at this task. The model requires out-of-sample evidence of incremental forecasting accuracy.
+**Recommendation.** Use one or two normalised covariates and a ridge penalty on $\psi$. Judge the model by out-of-sample log score against the constant-$\mathbf{P}$ model. §6.6 scores "predict regime transitions ahead of time" as not working. TVTP is the principled attempt at this task. The model requires out-of-sample evidence of incremental forecasting accuracy.
 
-## 6.7 Bayesian estimation
+## 4.7 Bayesian estimation
 
-Why. A Bayesian treatment addresses the failures of §6.1 in three ways. A prior on each $\sigma_k^2$ removes the degeneracy. A prior on each row of $\mathbf{P}$ regularises transition probabilities estimated from forty events and encodes the belief that regimes persist. The posterior over parameters lets the predictive density integrate over parameter uncertainty instead of plugging in point estimates. This matters most for the poorly determined parameters: the state means and the transition probabilities.
+Why. A Bayesian treatment addresses the failures of §4.1 in three ways. A prior on each $\sigma_k^2$ removes the degeneracy. A prior on each row of $\mathbf{P}$ regularises transition probabilities estimated from forty events and encodes the belief that regimes persist. The posterior over parameters lets the predictive density integrate over parameter uncertainty instead of plugging in point estimates. This matters most for the poorly determined parameters: the state means and the transition probabilities.
 
 The priors. Conjugate choices keep the algebra closed. Each transition row
 gets a Dirichlet prior, $(p_{j1}, \dots, p_{jK}) \sim \mathrm{Dirichlet}(a_{j1},
@@ -1935,24 +1149,20 @@ The Gibbs sampler. Bayesian HMMs are estimated by Markov chain Monte Carlo,
 alternating three draws:
 
 1. The whole state path at once, by forward filtering, backward sampling
-   (FFBS). Run the filter of §5.2 forward. Draw $s_T$ from $\xi_{T|T}$. Then, for
+   (FFBS). Run the filter of §3.2 forward. Draw $s_T$ from $\xi_{T|T}$. Then, for
    $t = T-1$ down to 1, draw $s_t$ from
    $\Pr(s_t = j \mid s_{t+1}, \mathcal{F}_t) \propto \xi_{t|t}^{(j)}\, p_{j s_{t+1}}$.
-   [Carter and Kohn (1994)](https://doi.org/10.1093/biomet/81.3.541){target="_blank"} introduced the idea for state-space models and
-   [Chib (1996)](https://doi.org/10.1016/0304-4076(95)01770-4){target="_blank"} for Markov mixtures.
 2. Each transition row from its Dirichlet posterior, using the transition
    counts of the sampled path.
 3. Each state's emission parameters from their conjugate posteriors, using
    the observations the sampled path assigns to that state.
 
-Drawing the path jointly matters. The earlier single-site sampler of [Albert and
-Chib (1993)](https://doi.org/10.1080/07350015.1993.10509929){target="_blank"} draws each $s_t$ given its neighbours. With persistent states
+Drawing the path jointly matters. The earlier single-site sampler draws each $s_t$ given its neighbours. With persistent states
 it mixes very slowly. With its neighbours held fixed, a day inside a spell almost
 always keeps its state. So a spell can change length only at its edges, one day at
-a time. [Scott (2002)](https://doi.org/10.1198/016214502753479464){target="_blank"} reviews the recursions and
-recommends the forward–backward sampler. **[Fact]**
+a time. The forward–backward sampler is the recommended one. **[Fact]**
 
-Label switching, again. Under a symmetric prior the posterior is invariant to relabelling the states. So the sampler can swap labels between sweeps, and posterior means of "state 1" average two different states. Three remedies exist. The first is to impose the ordering $\sigma_1 < \dots < \sigma_K$ inside the sampler. The second is the random permutation sampler of [Frühwirth-Schnatter (2001)](https://doi.org/10.1198/016214501750333063){target="_blank"}, which permutes labels deliberately and then post-processes. The third is to relabel the draws afterwards ([Stephens, 2000](https://doi.org/10.1111/1467-9868.00265){target="_blank"}).
+Label switching, again. Under a symmetric prior the posterior is invariant to relabelling the states. So the sampler can swap labels between sweeps, and posterior means of "state 1" average two different states. Three remedies exist. The first is to impose the ordering $\sigma_1 < \dots < \sigma_K$ inside the sampler. The second is the random permutation sampler, which permutes labels deliberately and then post-processes. The third is to relabel the draws afterwards.
 
 The cheap version. EM computes the posterior *mode* under these priors with one change to the M-step: add the prior pseudo-counts to the expected counts. The mode of a Dirichlet distribution with parameters $b_1, \dots, b_K$ is $(b_k - 1)/(\sum_l b_l - K)$. So the pseudo-counts that enter are $a_{jk} - 1$, one fewer than the prior's parameters. The formula needs $a_{jk} \ge 1$. The transition update becomes
 
@@ -1960,15 +1170,13 @@ $$
 \hat p_{jk} = \frac{\sum_{t} \xi_{t-1,t|T}^{(jk)} + a_{jk} - 1}{\sum_{t} \xi_{t-1|T}^{(j)} + \sum_{l}(a_{jl} - 1)} ,
 $$
 
-so the sticky prior above adds 48 stays and no exits to the expected counts. The variance update gains a floor from the inverse-gamma prior. Recommendation: use this penalised EM, with a weak sticky prior and a variance prior, as the default fitting routine. It adds no cost and fixes degeneracy and erratic transitions. Reserve full MCMC for cases where the predictive distribution must carry parameter uncertainty, as in allocation (§6.10). **[Practice]**
+so the sticky prior above adds 48 stays and no exits to the expected counts. The variance update gains a floor from the inverse-gamma prior. Recommendation: use this penalised EM, with a weak sticky prior and a variance prior, as the default fitting routine. It adds no cost and fixes degeneracy and erratic transitions. Reserve full MCMC for cases where the predictive distribution must carry parameter uncertainty, as in allocation (§4.10). **[Practice]**
 
-**Failure modes.** (i) The prior dominates any rarely visited state, and that state is often the one practitioners care about. Report how much the posterior moved from the prior. (ii) MCMC convergence is not guaranteed and must be checked across chains. (iii) A walk-forward study needs a full MCMC run per refit. Researchers tend to fit once on the full sample because the repeated runs are expensive. That fit is leak 2 of §11.2.
+**Failure modes.** (i) The prior dominates any rarely visited state, and that state is often the one practitioners care about. Report how much the posterior moved from the prior. (ii) MCMC convergence is not guaranteed and must be checked across chains. (iii) A walk-forward study needs a full MCMC run per refit. Researchers tend to fit once on the full sample because the repeated runs are expensive. That fit is leak 2 of §9.2.
 
-## 6.8 Adaptive and online estimation
+## 4.8 Adaptive and online estimation
 
-The problem. HMM parameters fitted to financial returns drift. [Rydén,
-Teräsvirta and Åsbrink (1998)](https://doi.org/10.1002/(SICI)1099-1255(199805/06)13:3%3C217::AID-JAE476%3E3.0.CO;2-V){target="_blank"} found different parameters across
-subperiods of the same index. An expanding-window refit gives the 1930s the
+The problem. HMM parameters fitted to financial returns drift. Subperiods of the same index give different parameters ([Rydén, Teräsvirta & Åsbrink, 1998](https://doi.org/10.1002/(SICI)1099-1255(199805/06)13:3%3C217::AID-JAE476%3E3.0.CO;2-V){target="_blank"}). An expanding-window refit gives the 1930s the
 same weight as last year. Three responses follow, in increasing order of continuity:
 
 - Rolling windows. Refit on the last $W$ observations. This is simple, but parameters jump when a large observation leaves the window.
@@ -1976,22 +1184,19 @@ same weight as last year. Three responses follow, in increasing order of continu
   contribution of observation $t$ is discounted by $\lambda^{T-t}$ for a
   forgetting factor $\lambda < 1$. The weights sum to $1/(1 - \lambda)$, which is
   the effective memory in observations ($\lambda = 0.998$ gives 500).
-  [Nystrup, Madsen and Lindström (2017)](https://orbit.dtu.dk/en/publications/long-memory-of-financial-time-series-and-hidden-markov-models-wit-2/){target="_blank"}
-  estimate a two-state Gaussian HMM this way. They find that the time-varying
-  parameters reproduce the long memory of squared daily returns. Constant-parameter HMMs fail to reproduce this
-  stylised fact (§6.5). The time-varying parameters also improve one-step density
-  forecasts. [Nystrup, Madsen and Lindström (2015)](https://ideas.repec.org/a/taf/quantf/v15y2015i9p1531-1541.html){target="_blank"} document the
-  parameter drift that motivates it.
+  In a two-state Gaussian HMM estimated this way, the time-varying
+  parameters reproduce the long memory of squared daily returns ([Nystrup, Madsen & Lindström, 2017](https://orbit.dtu.dk/en/publications/long-memory-of-financial-time-series-and-hidden-markov-models-wit-2/){target="_blank"}). Constant-parameter HMMs fail to reproduce this
+  stylised fact (§4.5). The time-varying parameters also improve one-step density
+  forecasts. 
 - Online EM. Update the expected sufficient statistics recursively as each
-  observation arrives, with a step size that shrinks over time or stays constant
-  ([Cappé, 2011](https://arxiv.org/abs/0908.2359){target="_blank"}). A constant step size is exponential forgetting in
+  observation arrives, with a step size that shrinks over time or stays constant. A constant step size is exponential forgetting in
   recursive form.
 
-The trade-off repeats the identification asymmetry. Forgetting reduces the effective sample. §8.1 says that volatilities have less sampling error than means and transition probabilities in the calibration. A memory of 500 days with a turbulent state occupying 20% of the time contains about 100 turbulent days and perhaps four spells, hence four entries and four exits. The state volatilities are estimable from that. The transition probabilities are not. Recommendation: forget fast for the emission scales, and forget slowly, or use a prior, for the transition matrix and the means. **[Practice]**
+The trade-off repeats the identification asymmetry. Forgetting reduces the effective sample. §6.1 says that volatilities have less sampling error than means and transition probabilities in the calibration. A memory of 500 days with a turbulent state occupying 20% of the time contains about 100 turbulent days and perhaps four spells, hence four entries and four exits. The state volatilities are estimable from that. The transition probabilities are not. Recommendation: forget fast for the emission scales, and forget slowly, or use a prior, for the transition matrix and the means. **[Practice]**
 
-**Failure modes.** (i) The forgetting factor is a hyperparameter. Tuning it on the evaluation period is leak 7 of §11.2. (ii) Short memories make label switching between refits more likely. Track the state identity across refits (§12.6). (iii) Parameters that jump between refits make positions jump. §7.2 records that exponential weighting is approximately a break model with the break date integrated out, so the same smoothing logic applies.
+**Failure modes.** (i) The forgetting factor is a hyperparameter. Tuning it on the evaluation period is leak 7 of §9.2. (ii) Short memories make label switching between refits more likely. Track the state identity across refits (§10.6). (iii) Parameters that jump between refits make positions jump. §5.2 records that exponential weighting is approximately a break model with the break date integrated out, so the same smoothing logic applies.
 
-## 6.9 Model checking
+## 4.9 Model checking
 
 A good likelihood does not show that a model is adequate. §2.6 shows how a model with no regimes can fit well. Four checks test adequacy.
 
@@ -2003,24 +1208,23 @@ $$
   = \sum_{k=1}^{K} \xi_{t|t-1}^{(k)}\, F(y_t \mid \theta_k) ,
 $$
 
-is independent and uniform on $[0, 1]$ ([Diebold, Gunther & Tay, 1998](https://www.nber.org/papers/t0215){target="_blank"}),
+is independent and uniform on $[0, 1]$,
 where $F(\cdot \mid \theta_k)$ is the state-$k$ distribution function. The
 pseudo-residual $e_t = \Phi^{-1}(\mathrm{PIT}_t)$, with $\Phi$ the standard
-normal distribution function, should then be independent standard normal
-([Zucchini, MacDonald & Langrock, 2016](https://doi.org/10.1201/b20790){target="_blank"}). Three diagnostics apply. The first is a
+normal distribution function, should then be independent standard normal. Three diagnostics apply. The first is a
 quantile–quantile plot of $e_t$ against the normal. Tail miscalibration indicates a mismatch between the emission family and the observed extremes. The second is the autocorrelation of $e_t^2$ or $|e_t|$. Remaining
 volatility clustering means the state process is too simple, with too few states,
 the wrong durations or constant transitions. The third is the same statistics by
-subperiod, which reveal parameter drift (§6.8). Compute them from predicted probabilities and
+subperiod, which reveal parameter drift (§4.8). Compute them from predicted probabilities and
 walk-forward parameters, so that the check is itself out of sample.
 
-2. Benchmark comparison. Compare the average one-step log predictive density out of sample against continuous benchmarks. The benchmarks are an EWMA volatility with normal and Student-t innovations, and a GARCH. Test the difference with a Diebold–Mariano statistic and a HAC standard error (§11.6). §2.7 recommends this experiment, and the worked example runs it.
+2. Benchmark comparison. Compare the average one-step log predictive density out of sample against continuous benchmarks. The benchmarks are an EWMA volatility with normal and Student-t innovations, and a GARCH. Test the difference with a Diebold–Mariano statistic and a HAC standard error (§9.6). §2.7 recommends this experiment, and the worked example runs it.
 
-3. Stability across refits. Track each parameter across walk-forward refits against its bootstrap interval. Also track the correlation of overlapping state paths between consecutive refits (§12.6).
+3. Stability across refits. Track each parameter across walk-forward refits against its bootstrap interval. Also track the correlation of overlapping state paths between consecutive refits (§10.6).
 
-4. The decoded history. Count switches per year and look at the spell lengths. A state that the model repeatedly enters and leaves within days is flicker, not a regime. §6.3 and §6.5 say what to change.
+4. The decoded history. Count switches per year and look at the spell lengths. A state that the model repeatedly enters and leaves within days is flicker, not a regime. §4.3 and §4.5 say what to change.
 
-## 6.10 Using the model directly: forecasts and allocation
+## 4.10 Using the model directly: forecasts and allocation
 
 An HMM is a complete predictive model, and it can drive decisions without any
 downstream learner.
@@ -2033,36 +1237,31 @@ $$
   + \operatorname{Var}\!\left(\sum_{i=1}^{h} \mu_{s_{t+i}} \,\Big|\, \mathcal{F}_t\right) .
 $$
 
-The first term is the expected within-state variance along the path. Given the path, the returns are independent, so their variances add. The second term is the uncertainty about which means the path will visit. It includes covariances between dates, because a persistent chain that is in the bad state on one day is likely to be there the next. §12.1 shows that for single-asset daily data the second term is negligible until the horizon reaches years. An HMM forecasts the variance term well.
+The first term is the expected within-state variance along the path. Given the path, the returns are independent, so their variances add. The second term is the uncertainty about which means the path will visit. It includes covariances between dates, because a persistent chain that is in the bad state on one day is likely to be there the next. §10.1 shows that for single-asset daily data the second term is negligible until the horizon reaches years. An HMM forecasts the variance term well.
 
-Sizing a single asset. §12.1 derives the mean-variance position from the mixture's first two moments and shows that it de-risks smoothly as the turbulent probability rises. This is the HMM used directly. On the worked example it is the best of the four strategies tested, but the sample cannot distinguish the margin (§6.11).
+Sizing a single asset. §10.1 derives the mean-variance position from the mixture's first two moments and shows that it de-risks smoothly as the turbulent probability rises. This is the HMM used directly. On the worked example it is the best of the four strategies tested, but the sample cannot distinguish the margin (§4.11).
 
 Multi-asset allocation. With a vector of returns, each state has its own mean
-vector and covariance matrix. The allocation problem conditions on the predicted state probabilities. [Ang and Bekaert (2002)](https://business.columbia.edu/sites/default/files-efs/pubfiles/1971/1137.pdf){target="_blank"} fit this to
-international equity returns and find a bear state with higher volatilities and
-higher correlations. Their allocation result is the useful one. The cost of
+vector and covariance matrix. The allocation problem conditions on the predicted state probabilities. On international equity returns, this
+model finds a bear state with higher volatilities and
+higher correlations ([Ang & Bekaert, 2002](https://business.columbia.edu/sites/default/files-efs/pubfiles/1971/1137.pdf){target="_blank"}). The allocation result is the useful one. The cost of
 ignoring regimes is small for an all-equity portfolio, because diversification
 still helps in both states. The cost is large when a risk-free asset can be held, because
-the model then moves into cash in the bad state. [Ang and Bekaert (2004)](https://www.nber.org/papers/w10080){target="_blank"}
-give the practitioner version. [Guidolin and Timmermann (2007)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=940652){target="_blank"} solve the
-dynamic problem with four states for stocks and bonds. They find optimal weights
-that depend strongly on the current state and on the investment horizon, because
-the state forecast reverts to $\boldsymbol{\pi}$ as the horizon lengthens.
-**[Contested]** [Nystrup, Hansen, Madsen and Lindström (2015)](https://doi.org/10.3905/jpm.2015.42.1.103){target="_blank"} report that regime-based
-allocation adds value over a static benchmark out of sample. The backtests in the allocation literature share the specification-search problem of
-§3.6.
+the model then moves into cash in the bad state. The dynamic problem with four states for stocks and bonds gives optimal weights that depend strongly on the current state and on the investment horizon. The horizon matters because the state forecast reverts to $\boldsymbol{\pi}$ as it lengthens ([Guidolin & Timmermann, 2007](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=940652){target="_blank"}).
+
+**[Contested]** Regime-based allocation adds value over a static benchmark out of sample ([Nystrup et al., 2015](https://doi.org/10.3905/jpm.2015.42.1.103){target="_blank"}). Much of the allocation evidence comes from firms that sell regime-based products. Its backtests are prone to selection bias and typically do not adjust for the number of specifications tried. Most institutional allocators still frame regimes as a way to avoid large losses rather than to pick direction.
 
 Long-horizon tail risk. Actuaries use the HMM for a different job. The
-two-state regime-switching lognormal model of [Hardy (2001)](https://doi.org/10.1080/10920277.2001.10595984){target="_blank"} prices long-dated equity guarantees. For these guarantees the left tail of cumulative
+two-state regime-switching lognormal model prices long-dated equity guarantees. For these guarantees the left tail of cumulative
 returns over ten years or more matters most. A persistent high-volatility state makes that
 tail heavier than a single lognormal does. The model became standard in actuarial
 work on such guarantees. **[Practice]** This application uses exactly
 what the HMM estimates well: the volatility states and their persistence. It uses
 none of what the HMM estimates badly.
 
-Parameter uncertainty. Plug-in allocations treat $\hat\mu_k$ as known, and §8.1 shows that the estimates are noise. Two remedies exist. The first is to integrate over the posterior (§6.7). The second is to apply the pooling rule of §9.5, which sets the state means equal while letting the covariance matrices switch. Recommendation: in allocation, switch the covariance and pool the mean unless out-of-sample evidence supports switching means.
+Parameter uncertainty. Plug-in allocations treat $\hat\mu_k$ as known, and §6.1 shows that the estimates are noise. Two remedies exist. The first is to integrate over the posterior (§4.7). The second is to apply the pooling rule of §7.5, which sets the state means equal while letting the covariance matrices switch. Recommendation: in allocation, switch the covariance and pool the mean unless out-of-sample evidence supports switching means.
 
-## 6.11 A worked example: a century of US equity returns
+## 4.11 A worked example: a century of US equity returns
 
 The example fits the models of this section to daily returns on the US stock
 market. It fits them as a researcher would have fitted them in real time. It
@@ -2079,11 +1278,11 @@ Gaussian and Student-t models are refitted at the start of every year from 1946
 on. Each refit uses an expanding window of all earlier data and is warm-started
 from the previous one. States are sorted by volatility inside every fit. Every
 out-of-sample number uses only the predicted probability $\xi_{t|t-1}$ computed
-with that year's parameters. That is rung 5 of §5.1, over 20,337 days. The
-script [`figures/regime_hmm_worked.py`](https://github.com/rmahfoud/quant-research/blob/master/figures/regime_hmm_worked.py){target="_blank"} prints every number. It implements the EM of §6.1
-with the Student-t extension of §6.3 in numpy. It uses plain EM with a variance
-floor and no priors (§6.7). For each full-sample fit it keeps the best of eight
-random starts, fewer than §6.1 advises, to keep the run to a few minutes.
+with that year's parameters. That is rung 5 of §3.1, over 20,337 days. The
+script [`figures/regime_hmm_worked.py`](https://github.com/rmahfoud/quant-research/blob/master/figures/regime_hmm_worked.py){target="_blank"} prints every number. It implements the EM of §4.1
+with the Student-t extension of §4.3 in numpy. It uses plain EM with a variance
+floor and no priors (§4.7). For each full-sample fit it keeps the best of eight
+random starts, fewer than §4.1 advises, to keep the run to a few minutes.
 
 ```{=latex}
 \newpage
@@ -2162,7 +1361,7 @@ previous close. The first is buy and hold. The second is a gate that stays out o
 the market whenever the predicted turbulent probability exceeds one half. The
 other two are volatility targets aiming at 15% a year with leverage capped at 2.
 One uses the EWMA volatility and the other uses the HMM's predictive variance
-(§12.1).
+(§10.1).
 
 | Strategy | Return | Volatility | Sharpe | Max drawdown | Turnover per year |
 |---|---|---|---|---|---|
@@ -2192,18 +1391,18 @@ over 81 years is about 0.12.
    day $t$. Large negative returns arrive with rising volatility (the leverage
    effect), so the models assign them to the turbulent state *after the fact*. A
    prediction made before the day cannot use that association. These results are
-   §8.1 and §8.4 on real data.
+   §6.1 and §6.4 on real data.
 3. Changing the emission family changes the fitted state dynamics as well as the tail fit. Student-t
    emissions double the expected spells and halve the smoothed switching rate
-   (§6.3).
+   (§4.3).
 4. BIC keeps favouring larger models. Each larger model wins, and the third
-   state subdivides the volatility axis (§6.4).
+   state subdivides the volatility axis (§4.4).
 5. The continuous model wins the density forecast. An EWMA volatility with
    Student-t innovations beats the Student-t HMM by 0.016 log points a day, with a
    standard error of 0.003. Heavy tails matter more than regimes here. Student-t
    innovations add 0.035 to the EWMA and 0.026 to the HMM. The regime structure
    adds nothing. The Gaussian HMM trails the Gaussian EWMA by 0.007, and the
-   Student-t HMM trails the Student-t EWMA by 0.016. §2.7 and §8.7 predict this
+   Student-t HMM trails the Student-t EWMA by 0.016. §2.7 and §6.7 predict this
    result.
 6. Every overlay helps a little, and the sample cannot rank them. All three
    overlays raise the Sharpe ratio from 0.52 to between 0.57 and 0.62. That is a
@@ -2220,53 +1419,53 @@ over 81 years is about 0.12.
    sees the whole crisis and draws one block. The filter re-decides every day.
    These crossings set the gate's turnover of 9.5 a year, one full position change
    per crossing. They also carry into the HMM volatility target's turnover of
-   14.2, against 8.7 for the EWMA target. §12.2 and §12.3 say what to do about it.
+   14.2, against 8.7 for the EWMA target. §10.2 and §10.3 say what to do about it.
    In February 2020 the predicted probability crossed one half on the 25th, four
    trading days after the market's peak on the 19th.
 
-The caveats are the ones §11.5 stresses. The example covers one market and one
+The caveats are the ones §9.5 stresses. The example covers one market and one
 history, with perhaps a few dozen independent turbulent episodes in the
 out-of-sample period. The target volatility, the leverage cap and the refit
 schedule were set once and not tuned. But someone who knew the history set them.
 
-## 6.12 Software and an implementation checklist
+## 4.12 Software and an implementation checklist
 
 | Package | Language | Models | State beliefs exposed | Watch for |
 |---|---|---|---|---|
 | `statsmodels` (`MarkovRegression`, `MarkovAutoregression`) | Python | Gaussian switching regressions and autoregressions, switching variance, TVTP through `exog_tvtp` | predicted, filtered, smoothed, as separate attributes | Gaussian only. It fits the supplied sample once; walk-forward evaluation requires an explicit refitting loop |
 | `hmmlearn` | Python | Gaussian, Gaussian-mixture and discrete emissions | smoothed (`predict_proba`), Viterbi (`predict`) | no filtered or predicted output. Both defaults look ahead |
 | `depmixS4` ([Visser & Speekenbrink, 2010](https://doi.org/10.18637/jss.v036.i07){target="_blank"}) | R | GLM emissions, covariates on transitions and emissions | filtered and smoothed | covariate-driven transitions overfit easily |
-| `MSGARCH` ([Ardia et al., 2019](https://doi.org/10.18637/jss.v091.i04){target="_blank"}) | R | Markov-switching GARCH (§5.4), Student-t and skewed emissions, ML and MCMC | filtered, smoothed, predictive | many parameters per state |
-| `mhsmm` ([O'Connell & Højsgaard, 2011](https://doi.org/10.18637/jss.v039.i04){target="_blank"}) | R | hidden semi-Markov models (§6.5) | smoothed | duration distributions need many spells |
+| `MSGARCH` ([Ardia et al., 2019](https://doi.org/10.18637/jss.v091.i04){target="_blank"}) | R | Markov-switching GARCH (§3.4), Student-t and skewed emissions, ML and MCMC | filtered, smoothed, predictive | many parameters per state |
+| `mhsmm` ([O'Connell & Højsgaard, 2011](https://doi.org/10.18637/jss.v039.i04){target="_blank"}) | R | hidden semi-Markov models (§4.5) | smoothed | duration distributions need many spells |
 
 None of them runs a walk-forward study, sorts states inside each window, or
 refuses to return a smoothed probability. The forward filter is short enough to
 write independently. Test it against a library on the same parameters. The script of
-§6.11 is a numpy reference implementation.
+§4.11 is a numpy reference implementation.
 
 The checklist.
 
-1. Write down the decision the state will serve and fix $K$ from it (§6.4).
+1. Write down the decision the state will serve and fix $K$ from it (§4.4).
 2. Compute the half-life of the fitted $|\lambda_2|$ and compare it to the
    holding period (§1.3).
 3. Use Student-t emissions on daily returns. Start with variance-only switching
-   (§6.3).
+   (§4.3).
 4. Fit by penalised EM with a weak sticky prior and a variance floor, from many
-   starts. Keep the best and inspect the spread of the rest (§6.1, §6.7).
-5. Sort states by volatility inside every estimation window (§6.1).
+   starts. Keep the best and inspect the spread of the rest (§4.1, §4.7).
+5. Sort states by volatility inside every estimation window (§4.1).
 6. Refit on an expanding or exponentially weighted window. Never use
-   full-sample parameters out of sample (§6.8, §11.2).
+   full-sample parameters out of sample (§4.8, §9.2).
 7. Emit $\xi_{t|t-1}$ only, and label every reported number with its rung
-   (§5.1, §6.2).
-8. Check pseudo-residuals from the walk-forward fit (§6.9).
+   (§3.1, §4.2).
+8. Check pseudo-residuals from the walk-forward fit (§4.9).
 9. Compare the model with an EWMA with Student-t innovations on out-of-sample
-   log score (§6.9).
-10. Count switches per year and turnover before costing anything (§6.11,
-    §12.3).
-11. Add durations (§6.5) or covariates (§6.6) only when the simple model fails a
+   log score (§4.9).
+10. Count switches per year and turnover before costing anything (§4.11,
+    §10.3).
+11. Add durations (§4.5) or covariates (§4.6) only when the simple model fails a
     specific check, and judge them out of sample.
 
-> ### §6 Key takeaways
+> ### §4 Key takeaways
 >
 > 1. An HMM estimates its transition probabilities from the transitions in the
 >    data, a few dozen in twenty years of daily data. The expected spell length
@@ -2301,14 +1500,14 @@ The checklist.
 ---
 
 
-# 7. Taxonomy and equivalences {#7-taxonomy-and-equivalences}
+# 5. Taxonomy and equivalences {#7-taxonomy-and-equivalences}
 
-§5 listed nine families. This section argues three points. The families are one
+§3 listed nine families. This section argues three points. The families are one
 model with four slots (§1.4). Several of them are provably identical. One slot,
-inference and use, matters far more than the other three. §7.4 splits the four
+inference and use, matters far more than the other three. §5.4 splits the four
 slots into seven finer design choices and ranks them.
 
-## 7.1 The design space is a product, not a tree
+## 5.1 The design space is a product, not a tree
 
 Recall the master form of §1.4. Filling in the first three slots for each
 family gives a coordinate table, not a taxonomy. The fourth slot, inference and
@@ -2332,7 +1531,7 @@ separately. The empty cells identify combinations not represented in this survey
 The table shows two structural features. First, the "driver" column is close to
 binary in practice. The state is either a function of something practitioners can see, or
 it is inferred from the series itself. The observable branch is systematically
-underused relative to how well it performs (§5.5). Second, the persistence
+underused relative to how well it performs (§3.5). Second, the persistence
 mechanism varies more than the literature acknowledges. A Markov chain, a jump
 penalty, a run-length prior and a trailing window each impose the assumption
 that the state does not change every day. Their statistical costs differ widely.
@@ -2362,11 +1561,11 @@ which has no persistence mechanism and so needs a persistence term added.
 
 Two modifiers are *orthogonal*. They are not branches of this tree,
 and they apply to every leaf. They are (a) the information set the state
-estimate conditions on (§5.1), and (b) whether the downstream consumer
+estimate conditions on (§3.1), and (b) whether the downstream consumer
 receives a hard label or a full posterior. Both are protocol choices. Both apply
 to every model. Both matter more than the choice of leaf.
 
-## 7.2 Equivalences
+## 5.2 Equivalences
 
 The table compares modelling choices on a common set of criteria. It lists methods that look
 different and are the same. It marks an identity exact where it holds
@@ -2378,13 +1577,13 @@ without approximation.
 | Kim smoother $=$ HMM forward-backward posterior | exact (discrete state only) | Both compute $\Pr(s_t \mid \mathcal{F}_T)$ with a different factorisation and the same number. With a continuous state as well, Kim's smoother collapses mixtures and is approximate |
 | Gaussian mixture model $=$ HMM with $\mathbf{P} = \mathbf{1}\boldsymbol{\pi}^{\top}$ | exact | A mixture is an HMM with no memory, so it forecasts nothing (§1.3) |
 | Jump model $=$ MAP state path of a restricted HMM | exact for the path given the centroids | Derived below. This is the important one |
-| HSMM with geometric durations $=$ HMM | exact | The geometric is the semi-Markov duration with constant hazard (§6.5) |
+| HSMM with geometric durations $=$ HMM | exact | The geometric is the semi-Markov duration with constant hazard (§4.5) |
 | HSMM $\approx$ HMM on an expanded state space | approximate | Exact up to $M_k$ periods of duration, geometric beyond ([Langrock & Zucchini, 2011](https://doi.org/10.1016/j.csda.2010.06.015){target="_blank"}) |
-| TVTP HMM whose transitions ignore the current state $=$ mixture of experts gated on $z$ | exact | If $p_{jk,t} = g_k(z_{t-1})$ for every $j$, then $\Pr(s_t = k \mid \mathcal{F}_{t-1}) = g_k(z_{t-1})$ (§6.6) |
-| Student-t emission $=$ Gaussian emission with a gamma-distributed latent precision | exact | The scale-mixture representation that makes EM work (§6.3) |
-| Penalised EM with Dirichlet transition priors $=$ posterior-mode Bayesian HMM | exact | The prior pseudo-counts are added to the expected counts (§6.7) |
-| STAR with logistic transition $=$ two-expert mixture of experts with a logistic gate on one input | exact for the conditional mean | Same blended point forecast, proposed independently twice (§10.5). The densities differ. STAR is one Gaussian with a blended mean. A density mixture of experts is a two-component mixture |
-| Regime dummy interacted with every feature $=$ separate models per regime | exact for least squares, approximate for a deep tree | Least squares with the full set of interactions returns the per-regime coefficients. A deep tree can represent the same pair of fits and does so if it splits on the dummy first (§9.3, §10.4) |
+| TVTP HMM whose transitions ignore the current state $=$ mixture of experts gated on $z$ | exact | If $p_{jk,t} = g_k(z_{t-1})$ for every $j$, then $\Pr(s_t = k \mid \mathcal{F}_{t-1}) = g_k(z_{t-1})$ (§4.6) |
+| Student-t emission $=$ Gaussian emission with a gamma-distributed latent precision | exact | The scale-mixture representation that makes EM work (§4.3) |
+| Penalised EM with Dirichlet transition priors $=$ posterior-mode Bayesian HMM | exact | The prior pseudo-counts are added to the expected counts (§4.7) |
+| STAR with logistic transition $=$ two-expert mixture of experts with a logistic gate on one input | exact for the conditional mean | Same blended point forecast, proposed independently twice (§8.5). The densities differ. STAR is one Gaussian with a blended mean. A density mixture of experts is a two-component mixture |
+| Regime dummy interacted with every feature $=$ separate models per regime | exact for least squares, approximate for a deep tree | Least squares with the full set of interactions returns the per-regime coefficients. A deep tree can represent the same pair of fits and does so if it splits on the dummy first (§7.3, §8.4) |
 | Vol-targeted position sizing $=$ regime conditioning with $K = \infty$ and a $1/\hat\sigma$ response | interpretation | Every vol-targeted strategy is already regime-conditional |
 | $K=2$ HMM differing only in variance $\Rightarrow$ unconditional return distribution is a scale mixture of normals | exact | So the distribution is symmetric, leptokurtic, and indistinguishable from a fat-tailed i.i.d. law on unconditional moments alone (§2.6) |
 | Single GARCH with near-unit persistence $\approx$ MS-GARCH with lower within-regime persistence plus level shifts | approximate | [Hamilton & Susmel (1994)](<https://doi.org/10.1016/0304-4076(94)90067-1>){target="_blank"} show that apparent IGARCH is partly unmodelled regime switching |
@@ -2431,7 +1630,7 @@ $$
 $$
 
 Multiplying by $2\sigma^2$ and flipping the sign turns this maximisation into the
-minimisation of §5.7, with
+minimisation of §3.7, with
 
 $$
 \boxed{\ \lambda = 2\sigma^2 \ln\!\frac{p\,(K-1)}{1-p} \ }
@@ -2441,7 +1640,7 @@ Two limits check the result. $\lambda > 0$ exactly when $p > 1/K$. That is
 exactly when the chain is *sticky*, meaning it is more likely to stay in a state
 than an independent uniform draw would be. At $p = 1/K$ the states are i.i.d.,
 $\lambda = 0$, and the objective is plain $k$-means, with the frequent switching
-of §5.8. As $p \to 1$, $\lambda \to \infty$ and no switch is ever worth its
+of §3.8. As $p \to 1$, $\lambda \to \infty$ and no switch is ever worth its
 penalty, which leaves one state for the whole path.
 
 So the statistical jump model is the Viterbi decode of an HMM whose emissions
@@ -2451,14 +1650,14 @@ is exact for the path given the centroids and $\lambda$. The jump model also
 chooses the centroids by minimising the same objective over path and centroids
 together. Maximum likelihood for the HMM sums over paths instead, so the two
 fitted centroids can differ. This changes how to read the jump model's empirical
-advantage (§5.7). The jump model wins by imposing restrictions on the
+advantage (§3.7). The jump model wins by imposing restrictions on the
 probabilistic framework, not by escaping it. It replaces $K^2$ transition
 parameters, estimated from a few dozen observed transitions, with one penalty
 tuned on a validation objective. This is a bias-variance trade made in the right
 direction for the sample sizes available in finance. It is a much better reason
 to use the jump model than "clustering is simpler than likelihood".
 
-## 7.3 Same name, different thing
+## 5.3 Same name, different thing
 
 This table is the inverse of the last. It lists terms that authors use for
 different things, which is a common source of miscommunication.
@@ -2466,44 +1665,44 @@ different things, which is a common source of miscommunication.
 | Term | Sense A | Sense B | Why it matters |
 |---|---|---|---|
 | Regime | macro state (inflationary, tightening); horizon: years | volatility state (calm, turbulent); horizon: weeks | Differ by two orders of magnitude in persistence. A model fitted for one cannot serve the other (§1.3) |
-| Regime detection | "which of $K$ states are we in now" | "did the process just change" | Different questions; §5.6 answers the second much better than §5.3 does |
+| Regime detection | "which of $K$ states are we in now" | "did the process just change" | Different questions; §3.6 answers the second much better than §3.3 does |
 | Clustering into regimes | partition of *time* | partition of *assets* | Both use $k$-means. Only the first is a regime |
 | Bull / bear market | a latent state | a $\pm 20\%$ drawdown rule | The drawdown rule is assigned retroactively and is a look-ahead by construction |
-| Regime probability | $\xi_{t\|t-1}$, tradable | $\xi_{t\|T}$, historical | The two differ by the entire value of the research (§5.1) |
+| Regime probability | $\xi_{t\|t-1}$, tradable | $\xi_{t\|T}$, historical | The two differ by the entire value of the research (§3.1) |
 | Turbulence | squared Mahalanobis distance of the return vector | realised volatility | Correlated at 0.7–0.9 in most samples. Test the increment before claiming novelty |
-| Regime-switching model | states switch parameters | states switch *the model itself* (gating) | Statistically similar, computationally and organisationally very different (§10.5) |
+| Regime-switching model | states switch parameters | states switch *the model itself* (gating) | Statistically similar, computationally and organisationally very different (§8.5) |
 
-## 7.4 Which design choice matters
+## 5.4 Which design choice matters
 
 This is the practical result of the taxonomy. The list ranks the design
 choices in descending order of effect on realised out-of-sample performance. The
 effect is the amount measured results move when the choice changes:
 
-1. The information set (§5.1). **[Practice]**, held with high confidence.
+1. The information set (§3.1). **[Practice]**, held with high confidence.
    This choice dominates. The difference between rung 2 and rung 5 is routinely
-   larger than the difference between the best and worst model in §5.12. Measuring both quantities allows their effects to be compared directly.
+   larger than the difference between the best and worst model in §3.12. Measuring both quantities allows their effects to be compared directly.
 2. Whether variance switches. **[Fact]** Variance switches in every published
-   study and in the worked example of §6.11. This is the one thing regime models
+   study and in the worked example of §4.11. This is the one thing regime models
    reliably find.
 3. Whether the driver is observable. An observable driver removes the
    filtering problem, the label-switching problem, and most of the estimation
    error. When one exists, use it.
 4. The persistence mechanism. A jump penalty, a sticky prior or a run-length
    prior beats a freely estimated transition matrix at realistic sample sizes,
-   for the parameter-counting reason in §7.2.
-5. Whether the mean switches. Assume it does not (§8.1). If practitioners must, demand
-   out-of-sample evidence at the standard of §11, not a likelihood improvement.
+   for the parameter-counting reason in §5.2.
+5. Whether the mean switches. Assume it does not (§6.1). If practitioners must, demand
+   out-of-sample evidence at the standard of §9, not a likelihood improvement.
 6. The number of states. This matters less than every choice above it, which
    surprises people. **[Practice]** Beyond $K = 2$ or $3$, additional states
    almost always subdivide the volatility axis. Their marginal decision value is
    near zero.
 7. The emission family. This matters least for *where* the states sit.
    Gaussian and Student-t fits agree on the state volatilities to within two
-   points on US data (§6.11). It matters a great deal for *persistence*, which
+   points on US data (§4.11). It matters a great deal for *persistence*, which
    places it inside choice 4. Heavy tails stop single outliers from forcing
    switches and halve the switching rate. Student-t emissions can reduce outlier-induced state changes.
 
-> ### §7 Key takeaways
+> ### §5 Key takeaways
 >
 > 1. The model families combine choices in four dimensions. The empty
 >    cells are combinations nobody has tried, and some of them are good.
@@ -2515,7 +1714,7 @@ effect is the amount measured results move when the choice changes:
 >    beyond the unconditional distribution.
 > 4. Every volatility-targeted strategy is already a regime-conditional strategy
 >    with a continuum of states. Many people who say they do not use regime
->    models use the quantity estimated more precisely in §8.1.
+>    models use the quantity estimated more precisely in §6.1.
 > 5. Long memory, stochastic volatility, and regime switching are mutually
 >    confusable. Do not treat a likelihood improvement as evidence for one over
 >    the others.
@@ -2530,11 +1729,11 @@ effect is the amount measured results move when the choice changes:
 
 ---
 
-# 8. What is known to work, and what is not {#8-what-is-known-to-work-and-what-is-not}
+# 6. What is known to work, and what is not {#8-what-is-known-to-work-and-what-is-not}
 
 The sampling error of state means and variances differs substantially. This difference affects model selection and the decisions a regime forecast can support.
 
-## 8.1 The identification asymmetry
+## 6.1 The identification asymmetry
 
 The claim. In the calibration below, state variance estimates have much less relative sampling error than state mean estimates. Increasing sampling frequency can improve variance estimation under the stated assumptions, while precision of the annualised mean depends on the calendar span.
 
@@ -2560,8 +1759,7 @@ Sampling faster shrinks $\Delta$ and raises $n$, and leaves $\tau = n\Delta$
 unchanged. The standard error of the mean therefore depends only on the
 *calendar span* $\tau$. Going from daily to five-minute data does not reduce it
 at all. The *relative* error of the variance shrinks with the *number of
-observations*, so higher frequency reduces it directly. This is Merton's (1980)
-observation.  For regimes, a state occupied for two years' worth of days gives
+observations*, so higher frequency reduces it directly. For regimes, a state occupied for two years' worth of days gives
 thousands of observations to estimate $\sigma_k$ and two years of calendar time
 to estimate $\mu_k$.
 
@@ -2612,7 +1810,7 @@ holds 20% of the sample and has 2.67 times the volatility. Its mean standard
 error is therefore larger by $2.67 \times \sqrt{0.8/0.2} = 5.3$. The measured
 ratio is 5.4. The turbulent-state mean is less precise because that state is both rare and volatile. More frequent sampling over the same calendar span does not resolve this limitation under the assumptions above.
 
-## 8.2 Testing the number of regimes
+## 6.2 Testing the number of regimes
 
 The likelihood-ratio statistic for $K$ versus $K+1$ regimes does not have a
 $\chi^2$ null distribution. Two problems arise together. Under the null that
@@ -2620,9 +1818,7 @@ state $K+1$ does not exist, its parameters $\theta_{K+1}$ are completely
 unidentified, since any value gives the same likelihood. The transition
 probabilities into that state also lie on the boundary of the parameter space.
 Standard asymptotics assume that neither problem occurs.
-[Hansen (1992)](https://users.ssc.wisc.edu/~behansen/papers/jae_92.html){target="_blank"} developed a valid bound
-using empirical-process theory and applied it to Hamilton's own GNP model.
-**[Fact]** The switching specification did not reject a plain AR(4).
+**[Fact]** Under a valid bound built with empirical-process theory, the switching specification of Hamilton's GNP model does not reject a plain AR(4) ([Hansen, 1992](https://users.ssc.wisc.edu/~behansen/papers/jae_92.html){target="_blank"}).
 
 The practical consequences:
 
@@ -2630,19 +1826,19 @@ The practical consequences:
   raises the likelihood. The relevant question is how much it raises it relative
   to a correct null, and practitioners generally cannot compute that.
 - AIC and BIC over-select. They assume the regularity conditions that fail
-  here. [Psaradakis and Spagnolo (2003)](https://doi.org/10.1111/1467-9892.00305){target="_blank"} document the behaviour.
+  here.
 - Parametric bootstrap is the practical route. Simulate from the fitted
   $K$-state model, refit $K$ and $K+1$, and build the null distribution of the LR
   statistic empirically. The method requires repeated fits and relies on the fitted null model. It provides a practical reference distribution for assessing evidence about $K$.
-- Alternatively, select $K$ for the downstream decision (§6.4). This is the recommended
+- Alternatively, select $K$ for the downstream decision (§4.4). This is the recommended
   route. $K$ is a modelling choice (§1.1), so choose it for the decision it
   serves and validate the whole pipeline out of sample.
 
-## 8.3 What the filtration ladder costs
+## 6.3 What the filtration ladder costs
 
 This analysis uses the same simulation with the true parameters known, so it
 measures only the information-set effect and not estimation error. It reports
-what each rung of §5.1 is worth. The strategy is deliberately crude. It is long
+what each rung of §3.1 is worth. The strategy is deliberately crude. It is long
 when the predicted state is calm and flat when it is turbulent.
 
 ```{=html}
@@ -2688,7 +1884,7 @@ inside each fit.
 
 The table supports two readings. First, in the top row parameter leakage costs
 essentially nothing. The Sharpe ratio is 0.54 with the whole sample in hand and
-0.53 without, with standard errors around 0.03. The reason is §8.1 again. The
+0.53 without, with standard errors around 0.03. The reason is §6.1 again. The
 parameters that drive this strategy are the state volatilities. The data
 determine them within a couple of years, so knowing the rest of the sample adds
 nothing. Parameter leakage matters where the fitted parameters are poorly
@@ -2698,7 +1894,7 @@ work.
 Second, the bottom row shows the main risk. A pipeline applied to a mean-only
 regime turns a 0.50 Sharpe buy-and-hold into zero. The full-sample smoothed
 version, the one every paper plots, does no better. The mechanism is label
-switching (§6.1). Identifying states by fitted volatility is the correct
+switching (§4.1). Identifying states by fitted volatility is the correct
 convention. But when the states do not differ in volatility, the sort order is
 arbitrary. "State 1" then means something different in each refit, and the
 position series is close to random. A regime pipeline can be much worse than no
@@ -2707,13 +1903,13 @@ pipeline, and label switching is how.
 The generalisation matters more than any of the four findings: the gap between
 smoothed and filtered grows as state separation shrinks. Strong separation
 makes smoothing unnecessary. Weak separation makes the gap enormous and makes the
-whole exercise futile anyway. §8.4 gives the central table.
+whole exercise futile anyway. §6.4 gives the central table.
 
 ```{=latex}
 \newpage
 ```
 
-## 8.4 Conditions for gains from regime information
+## 6.4 Conditions for gains from regime information
 
 This analysis uses the same simulation, with true parameters known throughout,
 200 runs of 15 years, and four calibrations. The calibrations differ in *what
@@ -2741,7 +1937,7 @@ against 0.26 for buy and hold, and the tradable version earns 0.29. Perfect
 foresight of a 2.67$\times$ volatility regime adds three hundredths of a Sharpe
 ratio. The entire gain is the mechanical one of avoiding high-variance periods
 that have the same mean. That is a *sizing* effect, not a timing effect, and
-§12.1 shows that sizing captures it more cheaply.
+§10.1 shows that sizing captures it more cheaply.
 
 (b) When the states differ only in the mean, practitioners cannot find them. In row 4
 the oracle earns 0.84, a large edge, and the tradable version earns 0.55,
@@ -2757,9 +1953,9 @@ annual mean difference is not visible in daily returns, because it amounts to
 cannot detect the states that would pay. Every real regime strategy sits in
 row 1 or row 3. There the mean difference accompanies the volatility difference,
 so practitioners detect the state through volatility and earn the return through the mean.
-That is a real effect. Daniel and Moskowitz's (2016) momentum crashes are an
+That is a real effect. Momentum crashes are an
 example. But the edge then depends entirely on the mean-volatility association
-continuing to hold, and §8.1 says practitioners cannot measure that association.
+continuing to hold, and §6.1 says practitioners cannot measure that association.
 
 (d) Row 3 is the realistic case, and its value is 0.08 Sharpe. A 15% versus
 22% volatility split with a mild mean difference is roughly what equity index
@@ -2770,11 +1966,9 @@ $K$. The detection lag is 7.7 days against a 25-day spell, so practitioners spen
 third of every regime before the filter identifies the new state. Estimating parameters and selecting the specification can reduce this simulated 0.08 Sharpe improvement further. Use 0.08 as the benchmark when practitioners evaluate a regime backtest
 that adds 0.5 Sharpe.
 
-## 8.5 The out-of-sample forecasting record
+## 6.5 The out-of-sample forecasting record
 
-**[Fact]** Regime-switching models fit well in sample and forecast badly. This
-has been the finding since [Dacco and Satchell (1999)](<https://onlinelibrary.wiley.com/doi/abs/10.1002/(SICI)1099-131X(199901)18:1%3C1::AID-FOR685%3E3.0.CO;2-B>){target="_blank"}, and later work has
-not overturned it. Their diagnosis identifies the source of forecasting errors. The loss from
+**[Fact]** Regime-switching models fit well in sample and forecast badly. The first evidence came from exchange rates, where the models lost to a random walk out of sample ([Dacco & Satchell, 1999](<https://onlinelibrary.wiley.com/doi/abs/10.1002/(SICI)1099-131X(199901)18:1%3C1::AID-FOR685%3E3.0.CO;2-B>){target="_blank"}). Later work has not overturned it. The original application of the switching autoregression was to U.S. GNP growth, a low-frequency, low-noise series. Financial returns are high-frequency and high-noise, and the transfer to finance succeeded less than the enthusiasm of the 1990s suggested. The diagnosis identifies the source of forecasting errors. The loss from
 misclassifying the state exceeds the gain from having the right parameters
 conditional on classifying correctly. So a model can have every parameter right
 and still lose to a constant forecast.
@@ -2791,28 +1985,26 @@ pays the full variance penalty.
 The following results *have* replicated:
 
 - Volatility forecasting improves. Regime models beat single-regime GARCH on
-  volatility, mostly by fixing the spurious near-integration (§5.4). **[Fact]**
+  volatility, mostly by fixing the spurious near-integration (§3.4). **[Fact]**
   HAR and realised-volatility models beat both. **[Contested]**
 - Density and tail forecasts improve over a constant-parameter model. The
   mixture helps when practitioners need the shape of the conditional distribution, for
   options, for VaR or for a utility-based allocation. **[Fact]** It does not help
   against a continuous volatility model with heavy-tailed innovations. On US
   equities the EWMA with Student-t innovations wins the density forecast
-  (§6.11).
-- Correlation and co-movement structure improves ([Ang and Bekaert (2002)](https://business.columbia.edu/sites/default/files-efs/pubfiles/1971/1137.pdf){target="_blank"},
-  Longin and Solnik (2001)). The bad state has higher correlations, and modelling
+  (§4.11).
+- Correlation and co-movement structure improves. The bad state has higher correlations, and modelling
   that changes optimal portfolios materially. **[Fact]**, with the Forbes-Rigobon
   caveat that part of the effect is a volatility artefact.
 - Drawdown reduction is real. Return improvement is not. **[Fact]**
-  [Bulla et al. (2011)](https://mpra.ub.uni-muenchen.de/21154/){target="_blank"}
-  find volatility down 41% on average with modest excess returns, across three
-  markets and forty years, after costs. This summarises the entire applied
+  Volatility falls 41% on average with modest excess returns, across three
+  markets and forty years, after costs ([Bulla et al., 2011](https://mpra.ub.uni-muenchen.de/21154/){target="_blank"}). This summarises the entire applied
   literature.
 
 **[Fact]** Regime-conditional expected-return prediction as a standalone source of
 alpha has not replicated.
 
-## 8.6 The scorecard
+## 6.6 The scorecard
 
 The table gives this chapter's assessment of each claimed use, with the evidence
 status.
@@ -2824,22 +2016,22 @@ status.
 | Improve density and tail forecasts | Works | **[Fact]** |
 | Reduce drawdown and realised volatility | Works. This is the main benefit | **[Fact]** |
 | Decide *when to retrain* a model | Works, and is underused | **[Practice]** |
-| Size positions (risk targeting) | Works. A continuous vol model does about as well (§6.11) | **[Fact]** |
+| Size positions (risk targeting) | Works. A continuous vol model does about as well (§4.11) | **[Fact]** |
 | Time direction from a latent state | Does not work standalone | **[Fact]** |
 | Predict regime *transitions* ahead of time | Does not work | **[Fact]** |
 | Select among strategies by regime | Contested. The claim is plausible, and the evidence is mostly in-sample | **[Contested]** |
-| Improve a forecasting model's conditional mean | Contested. The result depends entirely on §9 | **[Contested]** |
+| Improve a forecasting model's conditional mean | Contested. The result depends entirely on §7 | **[Contested]** |
 | Explain history | Works, and is worth doing for its own sake | — |
 
-## 8.7 Discrete and continuous models
+## 6.7 Discrete and continuous models
 
 A regime model should be compared with continuous alternatives that use the same information. Two baselines are EWMA or GARCH volatility with positions scaled by inverse forecast volatility, and a continuous conditioning variable entered directly as a regressor or feature.
 
-The worked example in §6.11 shows that continuous volatility models can match the risk-management benefits of the fitted HMM. A discrete model may still be useful when the application requires categories, such as activating a strategy, changing a hedge or escalating a decision for human review. A calibrated state probability can inform those choices, but discrete actions do not by themselves establish that the underlying process has discrete states.
+The worked example in §4.11 shows that continuous volatility models can match the risk-management benefits of the fitted HMM. A discrete model may still be useful when the application requires categories, such as activating a strategy, changing a hedge or escalating a decision for human review. A calibrated state probability can inform those choices, but discrete actions do not by themselves establish that the underlying process has discrete states.
 
-**Recommendation.** Retain continuous inputs when the downstream model can use them. Discretisation discards within-category variation. A discrete state representation needs an out-of-sample benefit that justifies that loss (§10.1).
+**Recommendation.** Retain continuous inputs when the downstream model can use them. Discretisation discards within-category variation. A discrete state representation needs an out-of-sample benefit that justifies that loss (§8.1).
 
-> ### §8 Key takeaways
+> ### §6 Key takeaways
 >
 > 1. The identification asymmetry follows from arithmetic. The standard error of
 >    a mean depends on calendar span. The standard error of a variance depends on
@@ -2869,21 +2061,21 @@ The worked example in §6.11 shows that continuous volatility models can match t
 
 ---
 
-# 9. Types of distribution shift {#9-which-shift-do-you-have}
+# 7. Types of distribution shift {#9-which-shift-do-you-have}
 
 Part I covered estimating a regime. Part II covers using one. A regime estimate
 has three possible consumers: a position rule, a risk model, and a forecasting
-model that predicts returns or some other target. §6.10 showed an HMM driving
-the first two on its own, and §12 returns to them. This section and the next
+model that predicts returns or some other target. §4.10 showed an HMM driving
+the first two on its own, and §10 returns to them. This section and the next
 cover the third consumer. They apply to any forecasting model, such as a linear
 regression, a regularised regression with interactions, a tree ensemble or a
-network. §10.8 collects the few points that depend on the model family.
+network. §8.8 collects the few points that depend on the model family.
 
 This section first identifies which distribution is changing.
 Almost nobody asks this, and it determines everything downstream. The answer
 picks the integration scheme. A wrong answer leads to work that cannot help. One example is adding a regime feature when the problem concerns target scaling or the loss function.
 
-## 9.1 The three shifts, and what each demands
+## 7.1 The three shifts, and what each demands
 
 Write the joint distribution of features and target as
 $p(x, y) = p(x)\,p(y \mid x)$. It can change over time in three ways, and the
@@ -2912,14 +2104,13 @@ The remedies do not overlap:
 | Shift | What changes | Right response | Common wrong response |
 |---|---|---|---|
 | Covariate | $p(x)$ | Usually nothing. Ensure feature coverage and consider more capacity | Importance weighting, which adds variance for no bias reduction |
-| Conditional-scale | $\operatorname{Var}(y \mid x)$ | Normalise the target by conditional scale, or weight by $1/\hat\sigma^2$ (they are different: §9.4) | Add a volatility feature and hope the model figures it out |
-| Concept | $\mathbb{E}[y \mid x]$ | Condition: interactions, gating, separate models, or a shorter window | Add a regime dummy (§9.3) |
+| Conditional-scale | $\operatorname{Var}(y \mid x)$ | Normalise the target by conditional scale, or weight by $1/\hat\sigma^2$ (they are different: §7.4) | Add a volatility feature and hope the model figures it out |
+| Concept | $\mathbb{E}[y \mid x]$ | Condition: interactions, gating, separate models, or a shorter window | Add a regime dummy (§7.3) |
 
 The covariate-shift row is the counterintuitive one. Suppose
 $p(y \mid x)$ is unchanged and the model class contains the truth. Then
 covariate shift causes no loss asymptotically, because the model learns the same
-function whatever the input distribution. **[Fact]** Shimodaira's (2000) result
-is that importance weighting helps only under misspecification or in finite
+function whatever the input distribution. **[Fact]** Importance weighting helps only under misspecification or in finite
 samples. It always costs variance. The effective sample size falls to
 $\left(\sum_i w_i\right)^2 / \sum_i w_i^2$, which for realistic financial weights
 is often less than half the nominal sample.
@@ -2929,7 +2120,7 @@ small bias reduction for a large variance increase. In the sample sizes
 available in finance the trade is usually bad. Diagnose the shift before
 reaching for the remedy.
 
-## 9.2 Six places regime information can enter
+## 7.2 Six places regime information can enter
 
 Regime information can enter a forecasting model at exactly six points. They are not
 substitutes.
@@ -2953,17 +2144,17 @@ flowchart LR
 |---|---|---|---|---|
 | 3 | Target normalisation | conditional-scale drift | near zero | do this first, always |
 | 6 | Output scaling (position sizing) | conditional-scale drift | near zero | do this second |
-| 2 | Input feature | concept drift, weakly | near zero | cheap, usually ineffective (§9.3) |
+| 2 | Input feature | concept drift, weakly | near zero | cheap, usually ineffective (§7.3) |
 | 5 | Sample weights | covariate shift, scale drift | variance | situational |
 | 1 | Data subsetting / window | concept drift, strongly | large variance cost | only with strong evidence |
 | 4 | Model structure (gating, MoE) | concept drift, strongly | complexity, overfitting | last, and only if subsetting (channel 1) works |
 
 The ordering is the practical content of this document's second half. The two
-channels that reliably help address *scale*, which practitioners can measure (§8.1). The
+channels that reliably help address *scale*, which practitioners can measure (§6.1). The
 channels that address the conditional *mean* are ranked last. The evidence that
 the conditional mean changes is weak, and acting on a false positive is costly.
 
-## 9.3 Why adding a regime dummy usually does nothing
+## 7.3 Why adding a regime dummy usually does nothing
 
 This section gives the mechanism, because every practitioner observes the effect
 and is surprised by it independently.
@@ -3013,12 +2204,11 @@ What helps, in descending order:
 2. Give it the posterior, not the label, if practitioners insist on the state
    ($\xi_{t|t-1}^{(k)}$ as a real number in $[0,1]$).
 3. Build the interaction explicitly as a feature $x_j \cdot \xi^{(k)}$,
-   rather than hoping the model discovers it. [Gu, Kelly and Xiu
-   (2020)](https://www.nber.org/papers/w25398){target="_blank"} do this
-   with their macro predictors, and this is why their approach works without any
-   latent state.
+   rather than hoping the model discovers it. Asset-pricing
+   models that interact stock characteristics with observable macro predictors
+   do this, which is why they work without any latent state.
 
-## 9.4 Normalisation is not weighting
+## 7.4 Normalisation is not weighting
 
 Two ways to handle conditional-scale drift look interchangeable. They assume
 different things about the world. Using the wrong one changes what practitioners
@@ -3056,14 +2246,11 @@ each bucket. Under Model A the slope is the same in every bucket. Under Model B
 it rises in proportion to $\sigma$. Fitting a separate model per bucket would
 give a slope of one in both cases, because each fit absorbs its own bucket's
 scale. Run the diagnostic on the data. The answer differs by signal and by
-asset class, and the published evidence is divided. **[Contested]** Moreira and
-Muir, 2017, argue that risk and return are not proportional, which favours
-Model A for the market factor. Cederburg et al., 2020, dispute the out-of-sample
-implementability.
+asset class, and the published evidence is divided. **[Contested]** For the market factor, the evidence that risk and return are not proportional favours Model A (Moreira & Muir, 2017). Researchers dispute whether an investor can implement that result out of sample (Cederburg et al., 2020).
 
 Regardless of which model holds, normalise anyway, for a reason independent
 of both. An unweighted squared loss on raw returns implicitly weights each
-observation by its conditional variance. Take the calibration from §8: 80% of
+observation by its conditional variance. Take the calibration from §6: 80% of
 days at 12% volatility and 20% at 32%. The turbulent days contribute this share
 of total squared error:
 
@@ -3079,9 +2266,9 @@ every configuration has the same problem. Normalising the target by a trailing
 volatility estimate, $\tilde y_t = y_t / \hat\sigma_t$, removes the implicit
 reweighting. **[Practice]**, held strongly. This change prevents high-volatility periods from dominating the squared-error objective solely through their scale.
 
-## 9.5 Pooling: the identification asymmetry, restated as a decision rule
+## 7.5 Pooling: the identification asymmetry, restated as a decision rule
 
-§8.1 gives a rule here that practitioners can act on.
+§6.1 gives a rule here that practitioners can act on.
 
 Suppose the true parameter in regime $k$ is $\beta_k = \beta + \delta_k$ with
 $\operatorname{Var}(\delta_k) = \tau^2$, so $\tau^2$ measures how much regimes
@@ -3098,11 +2285,11 @@ $$
 Fitting separate models per regime sets $w = 1$. Ignoring regimes entirely sets
 $w = 0$. Adding a regime feature to a regularised model sets $w$ somewhere in
 between, implicitly through the regularisation. The right value of $w$ depends
-on the ratio of between-regime variation to estimation noise. §8.1 gives that
+on the ratio of between-regime variation to estimation noise. §6.1 gives that
 ratio directly:
 
 - For means, $\tau^2$ is no larger than $v$ for the rare, volatile state
-  whose mean matters most. Even in the generous simulation of §8.1, the mean
+  whose mean matters most. Even in the generous simulation of §6.1, the mean
   spread has a signal-to-noise ratio of 1 in a decade of data, and real spreads
   are smaller. So $w$ is small. Pool. Do not fit separate mean models per
   regime.
@@ -3115,14 +2302,14 @@ pattern in practitioner behaviour that otherwise looks inconsistent. Firms that
 use regimes successfully use them in the risk model and not in the alpha model.
 Those firms follow the arithmetic above.
 
-## 9.6 The inverse framing: invariance instead of adaptation
+## 7.6 The inverse framing: invariance instead of adaptation
 
 Every scheme so far adapts the model to the regime. An opposite strategy exists,
 and it is underused.
 
 Treat each regime as an environment. Look for the predictor whose
 conditional distribution $p(y \mid x_{\mathcal{S}})$ is the same in every
-environment. [Peters, Bühlmann and Meinshausen's (2016)](https://web.math.ku.dk/~peters/jonas_files/InvariantCausalPrediction.pdf){target="_blank"} invariant causal
+environment. Invariant causal
 prediction formalises this. Under assumptions, the features that appear in every
 invariant set are, with a stated confidence, direct causes. They are a
 conservative subset of the direct causes, since a cause can go undetected. A
@@ -3131,18 +2318,18 @@ future regimes that do not resemble any past one.
 
 The practical version needs no causal theory. Fit the model separately in each
 regime. Keep the features whose effect has a consistent sign and comparable
-magnitude in all of them. Refit on pooled data with only those features. §10.6
+magnitude in all of them. Refit on pooled data with only those features. §8.6
 gives the procedure and its failure modes.
 
 **[Practice]** This approach uses the regime decomposition as a *robustness
 filter* rather than as a conditioning variable. That matches what regime
-estimates can support far better. It also answers §8's scorecard. Practitioners cannot
+estimates can support far better. It also answers §6's scorecard. Practitioners cannot
 reliably predict which regime practitioners will be in, so prefer a model that does not
 depend on the regime. The caveat is the usual one for induction. A feature that
 is stable across the regimes *in the sample* may not be stable across the next
 one.
 
-> ### §9 Key takeaways
+> ### §7 Key takeaways
 >
 > 1. Diagnose the shift before choosing the remedy. Covariate shift, conditional-
 >    scale drift, and concept drift demand different and non-overlapping actions.
@@ -3168,22 +2355,22 @@ one.
 
 ---
 
-# 10. Conditioning a forecasting model on the regime {#10-conditioning-a-forecasting-model}
+# 8. Conditioning a forecasting model on the regime {#10-conditioning-a-forecasting-model}
 
 This section describes seven schemes. Each has the same fields: what it does,
 how to build it, which shift it addresses, what it costs, how it fails, and a
 verdict. The first six apply to any forecasting model. The seventh collects the
-variants that only a network can implement. §10.8 lists what changes with the
-model family, and §10.9 ranks everything.
+variants that only a network can implement. §8.8 lists what changes with the
+model family, and §8.9 ranks everything.
 
 Throughout, $\hat\xi_t$ is the regime posterior available when the forecast is
 made at the end of bar $t$ for a target over $(t, t+h]$. It is the filtered
 $\xi_{t|t}$, or equivalently the predicted belief $\xi_{t+1|t}$ for the first bar
-of the target, computed with expanding-window parameters (§5.1). Anything that
+of the target, computed with expanding-window parameters (§3.1). Anything that
 uses data after $t$, in the state belief or in the parameters, is a leak. This
 section does not repeat the warning.
 
-## 10.1 Scheme 1 — regime as a feature
+## 8.1 Scheme 1 — regime as a feature
 
 What it does. The scheme adds regime information to $x_t$ and lets the
 learner use it.
@@ -3197,31 +2384,30 @@ How. Use one of four encodings, in increasing order of usefulness:
    This is strictly more informative at no extra cost.
 3. The continuous source variable. This is the variable the regime was
    derived from, such as trailing realised volatility, the turbulence index or
-   the VIX term-structure slope. It usually beats both of the above (§9.3).
+   the VIX term-structure slope. It usually beats both of the above (§7.3).
 4. Explicit interactions. Use $x_j \cdot \hat\xi_t^{(k)}$ for the signals
-   $x_j$ practitioners believe are regime-dependent. [Gu, Kelly and Xiu
-   (2020)](https://www.nber.org/papers/w25398){target="_blank"} do this with macro
-   predictors, and this is why their models capture conditional structure without
-   any latent state.
+   $x_j$ practitioners believe are regime-dependent. Asset-pricing models
+   with macro predictors do this, which is why they capture conditional structure
+   without any latent state.
 
 Two features are more useful than the state itself and are almost never
 included:
 
 - Time since the last transition, $t - \max\{u \le t : \hat s_u \ne \hat s_{u-1}\}$.
   This carries the duration information that the geometric-sojourn assumption
-  (§6.5) discards. The feature is continuous and lets the model learn that early
+  (§4.5) discards. The feature is continuous and lets the model learn that early
   and late in a regime behave differently. **[Practice]**
 - Posterior entropy, $-\sum_k \hat\xi_t^{(k)} \ln \hat\xi_t^{(k)}$. This
   directly measures how uncertain the model is about the state, which is exactly
   the condition under which practitioners want to reduce risk. It feeds naturally into
-  §12.1.
+  §10.1.
 
 Addresses. Concept drift, weakly.
 
 **Cost.** Negligible. One to three columns.
 
 **Failure modes.** (i) Near-zero feature importance next to the continuous
-source variable. This is expected and not a bug (§9.3). (ii) Look-ahead through
+source variable. This is expected and not a bug (§7.3). (ii) Look-ahead through
 the state estimate, which is the default unless practitioners built rung 5. (iii) The
 label's *meaning* changes between refits (label switching), so the same column
 encodes different things at different times. This corrupts the model,
@@ -3230,7 +2416,7 @@ and no standard diagnostic reveals it.
 **Assessment.** The scheme is cheap, so use it, but expect little. Include the
 posterior and the time since the last transition. Skip the hard label.
 
-## 10.2 Scheme 2 — regime-conditional target normalisation
+## 8.2 Scheme 2 — regime-conditional target normalisation
 
 What it does. The scheme divides the target by a conditional scale estimate,
 so the loss weights every period equally.
@@ -3264,7 +2450,7 @@ produces spectacular backtests. Use a trailing estimator and lag it explicitly.
 **Assessment.** Do this first, before anything else in this section. If practitioners take
 one thing from Part II, take this.
 
-## 10.3 Scheme 3 — sample weighting and window selection
+## 8.3 Scheme 3 — sample weighting and window selection
 
 What it does. The scheme changes how much each historical observation counts,
 so the fit reflects conditions resembling the present.
@@ -3276,15 +2462,14 @@ How. Three variants:
   data.
 - Regime-similarity weighting. $w_t = \hat\xi_t^{\top} \hat\xi_T$. This
   weights each historical observation by how much its regime posterior resembles
-  today's. **[Practice]** It is a *soft* version of subsetting (§10.4) and
+  today's. **[Practice]** It is a *soft* version of subsetting (§8.4) and
   behaves strictly better, because it degrades continuously instead of
   discarding 80% of the sample at a threshold.
-- Window selection. [Pesaran and Timmermann (2007)](https://rady.ucsd.edu/_files/faculty-research/timmermann/estimation-window.pdf){target="_blank"} give the formal treatment.
-  The optimal window trades the bias from including pre-break data against the
+- Window selection. The optimal window trades the bias from including pre-break data against the
   variance from a short post-break sample. The useful result is that
   including some pre-break data is often optimal. Discarding all observations before the last regime change reduces the estimation sample even when those observations remain informative.
 
-Addresses. Covariate shift (weakly, see §9.1), conditional-scale drift, and
+Addresses. Covariate shift (weakly, see §7.1), conditional-scale drift, and
 concept drift under a slow-drift model.
 
 **Cost.** The cost is variance. Always report the effective sample size
@@ -3308,7 +2493,7 @@ is larger and less predictable than in a linear model.
 Exponential decay is a reasonable default. Hard window truncation is usually
 worse than both.
 
-## 10.4 Scheme 4 — subsetting and per-regime models
+## 8.4 Scheme 4 — subsetting and per-regime models
 
 What it does. Fits a separate model in each regime.
 
@@ -3327,13 +2512,13 @@ offset (`init_score` in LightGBM, `base_margin` in XGBoost). Use a small tree
 budget and strong regularisation. In a network, the same structure is a shared
 trunk with small per-regime heads and weight decay on the heads. Each version gives
 hierarchical shrinkage by construction. The correction's regularisation sets the
-shrinkage weight $w$ of §9.5, so practitioners can see it and tune it.
+shrinkage weight $w$ of §7.5, so practitioners can see it and tune it.
 
 Addresses. Concept drift, strongly.
 
 **Cost.** The variance cost is severe and is the main cost. With $K$ regimes,
 per-regime sample sizes fall by roughly $K$. They fall by more when regimes are unequal.
-The rare regime, the one practitioners care about, gets the smallest sample. §9.5 gives
+The rare regime, the one practitioners care about, gets the smallest sample. §7.5 gives
 the calculation. This scheme is worth it only when between-regime variation exceeds estimation noise.
 
 **Failure modes.** (i) Practitioners fit the rare-regime model on a few hundred
@@ -3344,26 +2529,25 @@ must pick a model. Hard selection at a boundary produces large, discontinuous
 changes in the prediction.
 
 **Assessment.** For risk models, yes. Variances and correlations differ enough
-between regimes to justify it (§9.5). For alpha models, no, unless practitioners have
-out-of-sample evidence at the standard of §11. If practitioners use this scheme, use it as partial
+between regimes to justify it (§7.5). For alpha models, no, unless practitioners have
+out-of-sample evidence at the standard of §9. If practitioners use this scheme, use it as partial
 pooling, never as hard subsetting.
 
-## 10.5 Scheme 5 — gating and mixture of experts
+## 8.5 Scheme 5 — gating and mixture of experts
 
 What it does. Runs several models and blends their predictions by a
-regime-dependent gate. It generalises §10.4 to soft assignment.
+regime-dependent gate. It generalises §8.4 to soft assignment.
 
 How. $\hat y = \sum_k g_k(z) f_k(x)$ with $\sum_k g_k = 1$. The gate $g$ can
 take three forms. It can be the regime posterior itself ($g_k = \hat\xi^{(k)}$, no extra parameters).
 It can be a learned logistic function of observables. In a network, it can be a learned softmax
-trained end to end with the experts (Jacobs et al., 1991; sparsely-gated at scale
-in Shazeer et al., 2017).
+trained end to end with the experts (sparsely gated at scale).
 
 Soft gating strictly dominates hard selection. At a transition the posterior moves
 continuously from one expert to another, so the
 prediction path is continuous and the turnover is bounded. Hard selection jumps,
 and the jump is largest when practitioners are least sure. This is the same
-argument as smooth-transition versus threshold models (§5.5), and it has the same
+argument as smooth-transition versus threshold models (§3.5), and it has the same
 answer.
 
 Addresses. Concept drift, strongly.
@@ -3381,18 +2565,18 @@ confirming that they still respond to the inputs rather than to the calendar.
 **Assessment.** This scheme is worth it when practitioners have different *strategies* to switch
 between. An example is a trend model and a mean-reversion model. It is not worth it for different parameters of one model. In the first case the gate performs
 strategy allocation, which is a real problem with real evidence behind it. To add
-capacity to a single model, use §10.1 interactions instead. They are cheaper and less
+capacity to a single model, use §8.1 interactions instead. They are cheaper and less
 fragile.
 
-## 10.6 Scheme 6 — invariance filtering
+## 8.6 Scheme 6 — invariance filtering
 
 What it does. Inverts the objective. Instead of adapting the model to each
-regime, it keeps only the relationships that do not change across regimes (§9.6).
+regime, it keeps only the relationships that do not change across regimes (§7.6).
 
 How.
 
 1. Partition history into regimes by any reasonable method. A scalar index
-   (§5.9) or a two-state HMM (§6) is fine.
+   (§3.9) or a two-state HMM (§4) is fine.
 2. Fit the model separately in each regime.
 3. Keep the features whose effect has a consistent sign and comparable
    magnitude in every regime. Measure the effect by a regression coefficient, a partial-dependence
@@ -3401,9 +2585,8 @@ How.
 
 Networks have two heavier versions. One is an adversarial head that makes the
 regime unpredictable from the shared representation. The other is the invariant risk
-minimisation penalty ([Arjovsky et al., 2019](https://arxiv.org/abs/1907.02893){target="_blank"}). Both need more environments
-than finance supplies. Rosenfeld, Ravikumar and Risteski (2021) show that
-invariant risk minimisation can select the wrong features when environments are
+minimisation penalty. Both need more environments
+than finance supplies. Invariant risk minimisation can select the wrong features when environments are
 few. **[Contested]**
 
 Addresses. All three shifts, because the retained relationships do not depend on the regime.
@@ -3417,10 +2600,10 @@ next one. (iii) With noisy per-regime estimates, "consistent sign" fails by
 chance. Compare effects relative to their standard errors.
 
 **Assessment.** This is the best-value idea in this section for any model meant to run for
-years. It requires of the regime estimate only what §8 says it can deliver: a
+years. It requires of the regime estimate only what §6 says it can deliver: a
 rough partition of history into environments. **[Practice]**
 
-## 10.7 Scheme 7 — representation-learning variants
+## 8.7 Scheme 7 — representation-learning variants
 
 Four schemes need a network's shared representation or its training loop. They
 share a verdict: the methods are correct, but they need sample sizes that rarely exist.
@@ -3428,31 +2611,30 @@ share a verdict: the methods are correct, but they need sample sizes that rarely
 - Regime as an auxiliary task. Add a second output head that predicts the
   regime. Train it jointly, with a weight $\alpha$ on its loss, and discard the head
   at inference. The auxiliary target may be the forward-looking regime label of
-  §5.11. The model never uses this label at inference, so it creates no look-ahead in
+  §3.11. The model never uses this label at inference, so it creates no look-ahead in
   deployment. It only shapes the representation. This scheme is cheap and low-risk. If $\alpha$
   is too large, the trunk optimises for classifying regimes instead of
   predicting returns.
 - A learned latent state. Feed the conditioning series to a recurrent or
-  attention encoder. The encoder builds whatever state serves the objective
-  ([Chen, Pelger & Zhu, 2024](https://arxiv.org/abs/1904.00745){target="_blank"}; §5.10). The encoder optimises the state for the decision
+  attention encoder. The encoder builds whatever state serves the objective (§3.10). The encoder optimises the state for the decision
   rather than for one-step density forecasting, which is the appeal. The method needs a
   large cross-section. It can collapse into an unused latent with no symptom in
   the loss. The learned state is usually a noisy proxy for realised
   volatility. Ablate it and regress it on volatility before claiming novelty.
 - Adversarial invariance. This is the opposite of the auxiliary task. Train the trunk
-  so that a head *cannot* predict the regime (§10.6). Which of the two practitioners want
+  so that a head *cannot* predict the regime (§8.6). Which of the two practitioners want
   depends on whether practitioners judge the regime-specific component to be signal or
   noise.
 - Meta-learning. Train the model so that a few gradient steps on recent data adapt it.
   The adaptation set is tiny and noisy. Fast adaptation to a genuine
   break happens at the worst moment. Periodic retraining with exponentially
-  decayed weights (§10.3) captures most of the benefit at a fraction of the
+  decayed weights (§8.3) captures most of the benefit at a fraction of the
   risk.
 
 **Assessment.** Try the auxiliary task before gating if practitioners are already building a
 network. Treat the rest as research projects. **[Practice]**
 
-## 10.8 What changes with the model family
+## 8.8 What changes with the model family
 
 The schemes above are model-agnostic, but a few details depend on the model family.
 
@@ -3488,7 +2670,7 @@ Tree ensembles.
   and less predictable than in a linear model. Inspect the fitted tree splits alongside the validation loss.
 - *Monotone constraints are a cheap robustness device.* If a feature's effect
   should have a stable sign across regimes, impose it (LightGBM and XGBoost both
-  support per-feature constraints). This encodes the invariance of §10.6 without
+  support per-feature constraints). This encodes the invariance of §8.6 without
   any extra components.
 
 Networks.
@@ -3496,29 +2678,28 @@ Networks.
 - *Concatenating the regime to the input is the weakest way to inject it.* The stronger
   way is multiplicative. Let the regime posterior produce a scale and shift for
   hidden activations, $a^{(\ell)} \leftarrow \gamma^{(\ell)}(\hat\xi) \odot
-  a^{(\ell)} + \beta^{(\ell)}(\hat\xi)$. This is feature-wise linear modulation
-  ([FiLM](#a35); [Perez et al., 2018](https://ojs.aaai.org/index.php/AAAI/article/view/11671){target="_blank"}). The regime can then switch pathways
+  a^{(\ell)} + \beta^{(\ell)}(\hat\xi)$. This is feature-wise linear modulation ([FiLM](#a35)). The regime can then switch pathways
   instead of shifting a sum.
 - *Batch normalisation is an easily overlooked shift hazard.* Its running statistics fit the
   training regime. Layer normalisation uses no cross-sample
   statistics and is safer.
 - *Recurrent models can encode the calendar period.* A hidden state can encode "this is
-  the 2013 low-volatility era". Evaluate on held-out episodes (§11.3) and ablate
+  the 2013 low-volatility era". Evaluate on held-out episodes (§9.3) and ablate
   the recurrent state.
 - *Cheap uncertainty is worth having.* Deep ensembles widen their spread in
   unfamiliar conditions, which is a regime-aware sizing input obtained without a
   regime model.
 
-For every family, adaptive conformal prediction ([Gibbs & Candès, 2021](https://arxiv.org/abs/2106.00170){target="_blank"})
+For every family, adaptive conformal prediction
 turns any point forecast into prediction intervals whose long-run coverage holds under
 distribution shift. It is the only tool in this document whose guarantee holds
-*under* shift. The interval's width is a direct sizing input (§12.1).
+*under* shift. The interval's width is a direct sizing input (§10.1).
 
 ```{=latex}
 \newpage
 ```
 
-## 10.9 Comparison and effort ordering
+## 8.9 Comparison and effort ordering
 
 | Scheme | Shift addressed | Effort | Data cost | Fragility | Verdict |
 |---|---|---|---|---|---|
@@ -3532,25 +2713,25 @@ distribution shift. It is the only tool in this document whose guarantee holds
 
 The recommended ordering, with the gate at each step:
 
-1. Normalise the target by trailing volatility (§10.2). Gate: out-of-sample
+1. Normalise the target by trailing volatility (§8.2). Gate: out-of-sample
    information coefficient improves. It almost always does.
-2. Make every feature regime-stationary (§10.8) with trailing z-scores or ranks.
+2. Make every feature regime-stationary (§8.8) with trailing z-scores or ranks.
    Gate: performance in the most extreme out-of-sample period improves.
-3. Size positions by predicted volatility (§12.1). Gate: the strategy's realised
+3. Size positions by predicted volatility (§10.1). Gate: the strategy's realised
    volatility stabilises.
 4. Add the continuous conditioning variables as features: volatility,
-   turbulence and term structure (§10.1, encoding 3). Gate: incremental out-of-sample
+   turbulence and term structure (§8.1, encoding 3). Gate: incremental out-of-sample
    information coefficient over step 1.
-5. Run the invariance filter (§10.6). Gate: the reduced feature set holds
+5. Run the invariance filter (§8.6). Gate: the reduced feature set holds
    up better in the worst out-of-sample regime.
-6. Only now, add a fitted regime posterior and its interactions (§10.1,
-   encodings 2 and 4). Gate: §11's ablation ladder, in full.
+6. Only now, add a fitted regime posterior and its interactions (§8.1,
+   encodings 2 and 4). Gate: §9's ablation ladder, in full.
 7. Only if 6 clearly passes, consider partial pooling or gating.
 
 Steps 1–3 are not regime modelling, and they deliver most of the benefit that people
 attribute to regime modelling. This summarises the section.
 
-> ### §10 Key takeaways
+> ### §8 Key takeaways
 >
 > 1. Normalise the target by a trailing volatility estimate. It is the cheapest
 >    change available, and it addresses the shift that dominates.
@@ -3576,12 +2757,12 @@ attribute to regime modelling. This summarises the section.
 
 ---
 
-# 11. Research and evaluation {#11-research-and-evaluation}
+# 9. Research and evaluation {#11-research-and-evaluation}
 
 Regime research fails at evaluation more often than at modelling. The failures are
 specific enough to enumerate. This section sets out a protocol.
 
-## 11.1 The evaluation ladder
+## 9.1 The evaluation ladder
 
 Apply cheap filters first. They reject most ideas before practitioners have spent a week on them.
 
@@ -3603,18 +2784,18 @@ transition matrix and compare it to the rebalancing horizon. Step 1 tests whethe
 the elaborate state estimate beats the single feature "trailing 20-day realised
 volatility, ranked". If it does not, stop. It frequently does not.
 
-## 11.2 The eight leaks
+## 9.2 The eight leaks
 
 Every one of these leaks improves the backtest. This is why they persist.
 
 | # | Leak | Where it occurs | Fix |
 |---|---|---|---|
-| 1 | Smoothed states | $\xi_{t\|T}$ used as a signal | Use $\xi_{t\|t-1}$ (§5.1) |
+| 1 | Smoothed states | $\xi_{t\|T}$ used as a signal | Use $\xi_{t\|t-1}$ (§3.1) |
 | 2 | Full-sample parameters | $\hat\theta$, $\hat{\mathbf{P}}$ fitted once on everything | Expanding-window refit |
 | 3 | Full-sample labelling | states sorted by fitted mean or volatility over the whole sample | Sort inside each window, by a stable quantity |
 | 4 | Full-sample scaling | feature z-scores, percentile thresholds, $K$, the jump penalty $\lambda$, the decay half-life | All chosen inside the training window |
 | 5 | Label-window normalisation | $\hat\sigma_t$ computed over $[t, t+h]$ | Trailing estimator, explicitly lagged |
-| 6 | Overlapping labels in CV | any $h > 1$ target with $k$-fold | Purge and embargo (§11.3) |
+| 6 | Overlapping labels in CV | any $h > 1$ target with $k$-fold | Purge and embargo (§9.3) |
 | 7 | Tuning on the test period | $K$, $\lambda$, half-life, thresholds | Nested validation, or pre-register |
 | 8 | Revised macro vintages | GDP, payrolls, industrial production as regime inputs | Real-time vintage data |
 
@@ -3632,10 +2813,10 @@ under the likelihood, so practitioners must impose an identification rule. Suppo
 on the full sample, for example "state 2 is the one with the lower mean over 1990–2024".
 Then practitioners have used the whole history to decide which state is the bad one. The
 fix is to sort by a quantity that is (a) stable and (b) computed inside the
-window, such as fitted volatility, ascending. As §8.3 shows, when the states do not
+window, such as fitted volatility, ascending. As §6.3 shows, when the states do not
 differ in volatility, no rule works and the pipeline is worse than nothing.
 
-## 11.3 Cross-validation design
+## 9.3 Cross-validation design
 
 Standard $k$-fold cross-validation is invalid here for three independent reasons.
 Each one alone disqualifies it:
@@ -3670,7 +2851,7 @@ arises. The options are:
 
 - Walk-forward is the correct default. Train on $[0, T_i]$, test on
   $(T_i, T_{i+1}]$, and roll forward. Every test period is in the future.
-- Combinatorial purged CV (López de Prado, 2018) constructs many
+- Combinatorial purged CV constructs many
   train/test path combinations from the same data and applies purging
   throughout. It gives a *distribution* of backtest outcomes rather than a single
   path. Use it to answer the question whether the walk-forward result is consistent with sampling variation. The implementation cost
@@ -3684,7 +2865,7 @@ arises. The options are:
   the question practitioners care about: "how will this behave in a bad
   period it has not seen".
 
-## 11.4 The ablation ladder
+## 9.4 The ablation ladder
 
 The ablation ladder is a specific experiment sequence. Every rung uses the *same* purged
 walk-forward split, the same test period and the same evaluation metric, so that
@@ -3694,8 +2875,8 @@ the increments are comparable. Report each increment with a standard error.
 |---|---|---|
 | A0 | Unconditional constant | the null |
 | A1 | Base model, raw target, raw features | the actual baseline |
-| A2 | A1 + target volatility normalisation | conditional-scale drift (§10.2) |
-| A3 | A2 + regime-stationary features (trailing ranks) | feature-range shift (§10.8) |
+| A2 | A1 + target volatility normalisation | conditional-scale drift (§8.2) |
+| A3 | A2 + regime-stationary features (trailing ranks) | feature-range shift (§8.8) |
 | A4 | A3 + continuous conditioning variables | observable state, no latent model |
 | A5 | A4 + regime posterior as a feature | what the latent model adds |
 | A6 | A5 + regime $\times$ signal interactions | explicit concept-drift conditioning |
@@ -3713,7 +2894,7 @@ percentile rank of trailing 20-day realised volatility", use the volatility rank
 The volatility rank has no identification problem, no label switching, no filtering, and no
 $K$.
 
-## 11.5 Performance by regime and episode
+## 9.5 Performance by regime and episode
 
 Report any regime-conditional claim stratified by regime, with:
 
@@ -3744,14 +2925,14 @@ not the thousand days, and its standard error is correspondingly worse. The two
 numbers do not conflict. They limit the precision of different quantities, and the episode
 count limits the one that matters.
 
-This is the same identification problem as §8.1. It applies as strongly
+This is the same identification problem as §6.1. It applies as strongly
 to the *evaluation* of a regime strategy as to the *estimation* of a regime model.
 
-## 11.6 Formal tests worth running
+## 9.6 Formal tests worth running
 
 Four tests are worth running, in order of value per hour spent:
 
-Giacomini-Rossi fluctuation test (2010). Compute the rolling relative
+Giacomini-Rossi fluctuation test. Compute the rolling relative
 out-of-sample loss of model A versus model B. Compare its path against
 critical values that account for looking at the maximum
 over time. This directly answers whether relative forecast accuracy changes over time, which
@@ -3760,33 +2941,33 @@ model is better, its advantage should concentrate in the regime practitioners
 designed it for, and the fluctuation test will show practitioners that. If the advantage
 varies with no relation to the regime, it has another source.
 
-Giacomini-White conditional predictive ability (2006). This test checks whether A beats
+Giacomini-White conditional predictive ability. This test checks whether A beats
 B *conditional on the current state* rather than on average. This is the quantity of
 interest, and it should be standard in this literature. It is not standard.
 
-Deflated Sharpe ratio (Bailey & López de Prado, 2014). This adjusts an observed
+Deflated Sharpe ratio. This adjusts an observed
 Sharpe for the number of trials and for skew and kurtosis. It is necessary here because
 regime slicing multiplies trials fast. The count is $K$ regimes $\times$ $M$
 specifications $\times$ $W$ window choices, and each combination practitioners looked at is
 a trial whether or not practitioners reported it. The expected maximum of
 20 independent standard normal draws is about 1.87, and of 100 about 2.51. With
-a within-regime Sharpe standard error of 0.53 (§11.5), twenty honest trials
+a within-regime Sharpe standard error of 0.53 (§9.5), twenty honest trials
 produce an expected best-of-sample crisis Sharpe of about 1.0 from pure noise.
 That Sharpe is higher than most published regime results report.
 
-Stationary bootstrap (Politis & Romano, 1994) gives confidence intervals on
+Stationary bootstrap. It gives confidence intervals on
 path-dependent statistics. Block length should exceed the regime persistence.
 Otherwise the bootstrap removes dependence that the test needs to preserve. This error is subtle and common.
 Resampling in blocks shorter than the regime half-life produces a null in
 which regimes do not exist, and that null makes any regime strategy look better than it is.
 
-## 11.7 Synthetic data: two tests, both essential
+## 9.7 Synthetic data: two tests, both essential
 
 Practitioners have a generative model. Use it.
 
 Test 1 — recovery. Simulate from a known regime process and run the entire
 pipeline end to end. Check that it recovers the truth. Check that the reported
-confidence intervals have the coverage they claim. Everything in §8 came from
+confidence intervals have the coverage they claim. Everything in §6 came from
 this exercise, and every surprise in it was informative.
 
 Test 2 — the null. Simulate from a process with no regimes at all, such as a
@@ -3800,7 +2981,7 @@ check. It operationalises §2.6 directly. If a no-regime
 process yields a regime strategy that appears to work, the positive result
 on real data is uninformative.
 
-## 11.8 The protocol, condensed
+## 9.8 The protocol, condensed
 
 1. Fit the state model on the training window only. Refit on an expanding
    schedule. Never touch the test period.
@@ -3818,7 +2999,7 @@ on real data is uninformative.
 10. Run the synthetic null. Confirm no edge.
 11. Evaluate with paper trading before allocating capital.
 
-> ### §11 Key takeaways
+> ### §9 Key takeaways
 >
 > 1. Two checks that cost under an hour reject most regime ideas. They are the
 >    transition-matrix half-life against the horizon, and beating trailing
@@ -3843,12 +3024,12 @@ on real data is uninformative.
 
 ---
 
-# 12. Trading a regime-aware model {#12-trading-a-regime-aware-model}
+# 10. Trading a regime-aware model {#12-trading-a-regime-aware-model}
 
 Practitioners have a state posterior, and perhaps a forecasting model that uses it. This
 section covers trading it. This step loses most of the theoretical gain.
 
-## 12.1 Position sizing from predictive moments
+## 10.1 Position sizing from predictive moments
 
 The instinctive use of a regime model is an on-off switch. In the risk-on state, the strategy holds its position. In the risk-off state, it goes flat.
 A better use scales the position continuously. The correct use is neither:
@@ -3871,7 +3052,7 @@ and the mean-variance position is $\pi_t = \bar\mu_t / (\gamma \operatorname{Var
 
 The position shrinks by itself, through the first term. As the posterior
 shifts toward the turbulent state, the within-state term rises from
-$\sigma_1^2$ to $\sigma_2^2$. With the §8 calibration, the predictive
+$\sigma_1^2$ to $\sigma_2^2$. With the §6 calibration, the predictive
 volatility is 12.0%, 19.1%, 24.2%, 28.4% and 32.0% as $\xi^{(2)}_{t|t-1}$ goes
 0, 0.25, 0.5, 0.75 and 1. Position scales as $1/\operatorname{Var}$, not
 $1/\sigma$. So the mean-variance position at full turbulence is
@@ -3894,13 +3075,13 @@ So the between-state term overtakes the within-state term only at a horizon of
 roughly $4\sigma^2/(\Delta\mu)^2 \approx 940$ bars, about 3.7 years. Here
 $\sigma^2$ and $\Delta\mu$ are per bar, and the 4 is $1/[\xi(1-\xi)]$ at a 50/50
 posterior. A state that mean-reverts, as these do, only pushes the crossover
-later. This is the identification asymmetry (§8.1) again. Uncertainty about *which mean* practitioners face is negligible next to
+later. This is the identification asymmetry (§6.1) again. Uncertainty about *which mean* practitioners face is negligible next to
 uncertainty about *how volatile* things are, until practitioners hold for years.
 
 This answers §1.2's warning about argmax labels in operational terms.
 Use predictive moments in the position rule.
 
-The measurement. The table below comes from the same simulation as §8.4. It compares a hard gate
+The measurement. The table below comes from the same simulation as §6.4. It compares a hard gate
 (flat when the predicted state is turbulent), volatility sizing
 (scale by $1/\sqrt{\operatorname{Var}}$) and the combination of the two.
 
@@ -3917,14 +3098,14 @@ Gating beats sizing when the states differ in mean. Sizing beats gating
 when they differ only in volatility. The combination wins or ties in every row. But
 the more useful reading compares what each column's
 advantage depends on, not which column is larger. Gating's edge depends entirely on $\mu_1 - \mu_2$, the
-quantity §8.1 says practitioners cannot estimate. Sizing's edge depends on
+quantity §6.1 says practitioners cannot estimate. Sizing's edge depends on
 $\sigma_2/\sigma_1$, the quantity practitioners can estimate to within a few percent.
 Under parameter uncertainty, which is the real world, sizing is the robust
 choice, because its benefit does not depend on the number practitioners cannot measure.
 The simulation above supplies both quantities to the strategy. The
 backtest will not supply them.
 
-On real data, the worked example of §6.11 runs the same comparison on US
+On real data, the worked example of §4.11 runs the same comparison on US
 equities from 1946 to 2025, with walk-forward parameters. The gate earns a Sharpe
 ratio of 0.60 and the HMM volatility target earns 0.62. Buy and hold earns 0.52.
 The standard error is about 0.12, so the sample cannot rank the gate and the volatility target. They
@@ -3934,7 +3115,7 @@ points of annual return against buy and hold, because the days it stayed flat ha
 the same average return as the days it held. The gate's gain came entirely from lower
 volatility, which sizing captures without taking a position on the mean.
 
-## 12.2 Hysteresis, buffering, and the cube-root rule
+## 10.2 Hysteresis, buffering, and the cube-root rule
 
 A hard threshold at $\xi = 0.5$ produces rapid switching whenever the posterior stays
 near a half. This is when the evidence is weakest and trading is least
@@ -3945,13 +3126,13 @@ justified. Three fixes follow, in increasing order of quality:
    boundary cannot make such a switch change state repeatedly. Enter the defensive state at
    $\xi > 0.7$ and leave it at $\xi < 0.3$. This is crude and effective, and it adds one extra parameter.
    It also introduces path dependence, which practitioners must then model in the backtest.
-2. Continuous sizing (§12.1). This produces no switching by construction, because the
+2. Continuous sizing (§10.1). This produces no switching by construction, because the
    position is a continuous function of a continuous posterior. The cost moves
-   from a few large trades to many small ones. In the §8.4 calibration, that reduction materially lowers trading costs. Total annual turnover falls from 8.8
+   from a few large trades to many small ones. In the §6.4 calibration, that reduction materially lowers trading costs. Total annual turnover falls from 8.8
    units under the hard gate to 4.0 under continuous sizing. **[Simulated]**
 3. A no-trade band. Trade only when the target position differs from the
    current one by more than a band $\delta$. Under proportional transaction
-   costs $\varepsilon$ (Constantinides, 1986; and the continuous-time treatments that followed),
+   costs $\varepsilon$,
    the classical result is that the optimal no-trade
    half-width scales as
 
@@ -3961,16 +3142,15 @@ justified. Three fixes follow, in increasing order of quality:
    trading costs widens the optimal band by only $10^{1/3} \approx 2.15$. People
    consistently over-widen bands in response to cost estimates. The correct
    response is much milder than intuition suggests. Under *quadratic* costs the
-   answer is different and equally clean. Gârleanu and Pedersen (2013) show that the optimal
+   answer is different and equally clean. The optimal
    policy is to trade a constant fraction of the way toward an aim
-   portfolio. The aim portfolio tilts toward slower-decaying signals. In their words: "aim in front of the
-   target, and trade partially towards the aim". Regime signals decay fast
+   portfolio. The aim portfolio tilts toward slower-decaying signals. In short, "aim in front of the target, and trade partially towards the aim" (Gârleanu & Pedersen, 2013). Regime signals decay fast
    (§1.3). Under this framework they get *less* weight in the aim than their
    raw strength suggests.
 
-## 12.3 Overlay returns after costs
+## 10.3 Overlay returns after costs
 
-Do this arithmetic before building anything. Use the numbers from §8.4 and the
+Do this arithmetic before building anything. Use the numbers from §6.4 and the
 turnover from the same simulation.
 
 **[Simulated]** The mild-volatility calibration, which is the realistic one, gives a
@@ -4004,14 +3184,14 @@ industry applies them there, for the same reason. Second, if practitioners must 
 an overlay to a less liquid book, apply it at the *portfolio* level, on
 aggregate exposure rather than instrument by instrument. Then the book pays the turnover once, on the cheapest hedging instrument. Third, continuous sizing turns over 4.0 units a year
 against the hard gate's 8.8, so its trading cost is 45% of the gate's. This is the cost argument
-for §12.1's recommendation. Its
-gross Sharpe in this calibration is lower (0.45 against 0.50, §12.1), but it does
+for §10.1's recommendation. Its
+gross Sharpe in this calibration is lower (0.45 against 0.50, §10.1), but it does
 not depend on the mean spread. The saving is not automatic. The order reverses on the real data of
-§6.11. There the HMM volatility target turns over 14.2 units
+§4.11. There the HMM volatility target turns over 14.2 units
 a year against the gate's 9.5. Measure the turnover of the sizing rule
 before costing it.
 
-## 12.4 Where regimes help most: the covariance matrix
+## 10.4 Where regimes help most: the covariance matrix
 
 For a multi-asset book, the regime-conditional *covariance* matters more than the
 regime-conditional mean. Diversification weakens in crises, when it is most needed.
@@ -4020,32 +3200,29 @@ A covariance matrix estimated on a full sample understates crisis co-movement.
 Practical approaches, in ascending order of ambition:
 
 - Two-state covariance blending. Estimate $\Sigma_{\text{calm}}$ and
-  $\Sigma_{\text{stress}}$ on turbulence-sorted subsamples (Chow, Jacquier,
-  Kritzman & Lowry, 1999) and use
+  $\Sigma_{\text{stress}}$ on turbulence-sorted subsamples and use
   $\Sigma_t = \xi^{(1)}_t \Sigma_{\text{calm}} + \xi^{(2)}_t \Sigma_{\text{stress}}$.
-  This is cheap and captures most of the effect. It is §9.5's "subset the risk
+  This is cheap and captures most of the effect. It is §7.5's "subset the risk
   model" prescription made concrete.
 - Stress-weighted shrinkage. Shrink the sample covariance toward the stress
   covariance rather than toward the identity or a constant-correlation target.
   This is a one-line change to a standard pipeline, and it gives a much better prior.
-- Regime-switching DCC (Pelletier, 2006) gives a full dynamic model. It is more
+- Regime-switching DCC gives a full dynamic model. It is more
   correct and considerably more complex.
 
 A caveat applies to this recommendation. Part of the measured correlation
-increase in crises is a mechanical artefact of the volatility increase ([Forbes &
-Rigobon, 2002](https://www.nber.org/papers/w7267){target="_blank"}). Apply their correction before practitioners conclude that correlations
+increase in crises is a mechanical artefact of the volatility increase. Apply the Forbes–Rigobon correction before practitioners conclude that correlations
 rose. Otherwise practitioners will double-count. The volatility model already captured
 the variance increase, and the "correlation regime" practitioners then add on top partly repeats
 the same effect.
 
-## 12.5 Capacity, crowding, and reflexivity
+## 10.5 Capacity, crowding, and reflexivity
 
 Regime signals have one uncomfortable property: they are public, and
 they all give the same signal at the same time. Realised volatility, the VIX,
 the 200-day moving average and every fitted two-state HMM agree, because they
-all measure the same underlying quantity (§7.2). The de-risking trade is
+all measure the same underlying quantity (§5.2). The de-risking trade is
 therefore among the most crowded trades in existence. It arrives as a
-simultaneous, mechanical, price-insensitive flow.
 simultaneous, mechanical, price-insensitive flow.
 
 §2.1 implies a reflexive consequence: the regime overlay is a
@@ -4058,13 +3235,13 @@ large, but researchers contest attributing specific episodes to it.
 In practice:
 
 - Assume the exits are correlated with everyone else's, and cost them at stress
-  levels rather than at average levels. The cost table in §12.3 is optimistic for
+  levels rather than at average levels. The cost table in §10.3 is optimistic for
   exactly the days when the overlay triggers.
 - Prefer signals with idiosyncratic timing where practitioners can find them. A slower or
   faster horizon than the industry standard is a real, if small, edge.
 - Size for the possibility that practitioners cannot exit at all.
 
-## 12.6 Monitoring model failures
+## 10.6 Monitoring model failures
 
 A deployed regime model has specific failure modes with specific detectors.
 
@@ -4075,19 +3252,19 @@ A deployed regime model has specific failure modes with specific detectors.
 | The model no longer describes the data | posterior entropy $-\sum_k \xi^{(k)}\ln\xi^{(k)}$ | sustained rise above its historical range |
 | Occupancy drift | realised time in each state vs the stationary $\boldsymbol{\pi}$ | large or sustained divergence |
 | Turnover surge | realised versus backtested turnover | ratio above ~1.5 |
-| Feature extrapolation (trees) | share of predictions at a boundary leaf | any material rise (§10.8) |
+| Feature extrapolation (trees) | share of predictions at a boundary leaf | any material rise (§8.8) |
 | The strategy itself is failing | BOCPD run-length posterior on the strategy's own returns | run-length posterior collapsing |
 
 Run the last row regardless of everything else in this document. A
 change-point detector applied to the P&L is the most direct available answer to
 "has this stopped working". It is model-free. It is a much better use of
-change-point methods than using them to detect market regimes (§5.6).
+change-point methods than using them to detect market regimes (§3.6).
 
 Set the response in advance and make it graduated. Reduce size on entropy or
 occupancy alarms. Retrain on parameter drift. Halt and escalate on a
 turnover surge or run-length collapse. Thresholds decided during a drawdown tend to get overridden.
 
-## 12.7 A reference architecture
+## 10.7 A reference architecture
 
 The diagram shows the pipeline with the filtration boundary drawn explicitly.
 Everything to the left of it may use only $\mathcal{F}_{t-1}$.
@@ -4121,11 +3298,11 @@ This diagram has three properties. The state model and the
 feature scaling sit inside the same causal boundary. Both must be refit on
 expanding windows, and people forget the feature scaling. The target
 normalisation happens before the model, and the position scaling after it.
-So the volatility estimate appears twice, and both appearances are correct (§10.2).
+So the volatility estimate appears twice, and both appearances are correct (§8.2).
 The position rule uses the posterior predictive moments. So
-state uncertainty automatically reduces size (§12.1).
+state uncertainty automatically reduces size (§10.1).
 
-> ### §12 Key takeaways
+> ### §10 Key takeaways
 >
 > 1. Use the mixture's predictive moments in the position rule. State
 >    uncertainty then inflates predictive variance and shrinks the position
@@ -4152,9 +3329,9 @@ state uncertainty automatically reduces size (§12.1).
 
 ---
 
-# 13. Synthesis {#13-synthesis}
+# 11. Synthesis {#13-synthesis}
 
-## 13.1 The framework in one loop
+## 11.1 The framework in one loop
 
 Six links generate everything in this document. Each link follows from the one before.
 
@@ -4171,7 +3348,7 @@ flowchart TD
     style C fill:#0b6e4f,color:#fff
 ```
 
-The model specifies a finite-state approximation to the conditional return distribution. With fixed emissions, state persistence determines the variation in its forecasts. Under the sampling assumptions in §8.1, variance precision improves with observation count while annualised mean precision depends on calendar span. The simulations and US application consequently support risk estimation more strongly than state-dependent return forecasts.
+The model specifies a finite-state approximation to the conditional return distribution. With fixed emissions, state persistence determines the variation in its forecasts. Under the sampling assumptions in §6.1, variance precision improves with observation count while annualised mean precision depends on calendar span. The simulations and US application consequently support risk estimation more strongly than state-dependent return forecasts.
 
 **Recommendation.** Evaluate predictive moments for position sizing and covariance estimation against continuous volatility baselines. Begin with pooled means and switching variances when state-specific means are poorly estimated. Heavy-tailed emissions and persistence priors can reduce sensitivity to outliers and short state histories, but their benefits require validation. At each trade date, use probabilities and fitted parameters based only on observations already available.
 
@@ -4179,7 +3356,7 @@ The model specifies a finite-state approximation to the conditional return distr
 \newpage
 ```
 
-## 13.2 Decision tree
+## 11.2 Decision tree
 
 The tree asks the four questions that change the answer. Each branch ends in a named choice.
 
@@ -4188,12 +3365,12 @@ flowchart TB
     Q0("Start: you want to<br/>condition on market state") --> Q1("Is the state's half-life<br/>longer than your<br/>rebalancing horizon?")
     Q1 -->|no| STOP["STOP. The model cannot<br/>inform this decision.<br/>Section 1.3"]
     Q1 -->|yes| Q2("Can you name the<br/>observable that defines<br/>your regime?")
-    Q2 -->|yes| T1["Threshold or<br/>smooth-transition rule<br/>on that observable.<br/>Section 5.5"]
+    Q2 -->|yes| T1["Threshold or<br/>smooth-transition rule<br/>on that observable.<br/>Section 3.5"]
     Q2 -->|no| Q3("Is the downstream<br/>decision genuinely<br/>discrete?")
-    Q3 -->|no| T2["Continuous state:<br/>trailing volatility,<br/>turbulence index, EWMA.<br/>Section 5.9"]
+    Q3 -->|no| T2["Continuous state:<br/>trailing volatility,<br/>turbulence index, EWMA.<br/>Section 3.9"]
     Q3 -->|yes| Q4("Do you need calibrated<br/>probabilities or a<br/>predictive density?")
-    Q4 -->|yes| T3["Regularised HMM:<br/>Student-t emissions,<br/>sticky prior.<br/>Section 6"]
-    Q4 -->|no| T4["Statistical jump model,<br/>online variant.<br/>Section 5.7"]
+    Q4 -->|yes| T3["Regularised HMM:<br/>Student-t emissions,<br/>sticky prior.<br/>Section 4"]
+    Q4 -->|no| T4["Statistical jump model,<br/>online variant.<br/>Section 3.7"]
     style STOP fill:#8b1a1a,color:#fff
     style T1 fill:#0b6e4f,color:#fff
     style T2 fill:#0b6e4f,color:#fff
@@ -4210,7 +3387,7 @@ These situations are fewer than the volume of literature suggests. Of the two la
 must be a probability. Examples are a position sized from mixture moments, a covariance
 blended by state weight, or a decision that weighs the cost of being wrong.
 
-## 13.3 A staged build, with gates
+## 11.3 A staged build, with gates
 
 Each stage has a gate. If a stage fails its prespecified criterion, stop and reassess before proposing a separately evaluated revision.
 
@@ -4238,10 +3415,10 @@ over Stage 2, with a standard error.*
 
 Stage 4 — A state model (three weeks). Fit a two-state HMM with Student-t
 emissions, variance-only switching and a sticky prior by penalised EM
-(§6.3, §6.7). Alternatively, fit a statistical jump model on volatility features, online variant
-(§5.7). Refit on an expanding window and identify states by fitted volatility. Emit
+(§4.3, §4.7). Alternatively, fit a statistical jump model on volatility features, online variant
+(§3.7). Refit on an expanding window and identify states by fitted volatility. Emit
 $\xi_{t|t-1}$. Check pseudo-residuals and compare the HMM against an EWMA with
-Student-t innovations (§6.9). *Gate: the model beats Stage 3 and beats control C3, the
+Student-t innovations (§4.9). *Gate: the model beats Stage 3 and beats control C3, the
 trailing volatility rank. Most projects should end here, having failed this
 gate. That outcome is a success, because it saves the three weeks that Stage 5 would
 have cost.*
@@ -4249,20 +3426,20 @@ have cost.*
 Stage 5 — Conditioning on the state (three weeks). Add the posterior as a feature, with
 time-since-transition and entropy. Add interactions with signals. Add a regime-conditional
 covariance for the portfolio. If practitioners use the HMM directly rather than through a
-forecasting model, this stage is the direct use of §6.10. *Gate: the full ablation ladder of §11.4, including
+forecasting model, this stage is the direct use of §4.10. *Gate: the full ablation ladder of §9.4, including
 the shuffled-regime control C1. If C1 matches, stop.*
 
 Stage 6 — Sizing and execution (two weeks). Feed mixture moments into the position
-rule. Set the no-trade band from the cube-root rule. Compute the cost table of §12.3
+rule. Set the no-trade band from the cube-root rule. Compute the cost table of §10.3
 with the costs. *Gate: net of realistic stressed costs, the overlay still
 earns a positive return.*
 
-Stage 7 — Monitoring (one week, and never finished). Use the table in §12.6, with
+Stage 7 — Monitoring (one week, and never finished). Use the table in §10.6, with
 pre-agreed graduated responses.
 
 Stages 0 through 2 establish the data protocol, comparison baseline and target scaling. Later modelling choices require improvement over these stages.
 
-## 13.4 Recommendations for a first implementation
+## 11.4 Recommendations for a first implementation
 
 1. Compute the second eigenvalue and compare the implied persistence with the rebalancing horizon. A short half-life reduces the separation between long-horizon state forecasts.
 2. Test normalisation by trailing volatility when target scale changes over time. In the calibration, one fifth of observations contributes about two thirds of unnormalised squared error.
@@ -4275,17 +3452,180 @@ Stages 0 through 2 establish the data protocol, comparison baseline and target s
 9. Evaluate pooled means, switching variances and heavy-tailed emissions against simpler baselines. Heavy tails can reduce outlier-induced switching.
 10. Test the complete pipeline on simulated data without discrete regimes. Apparent gains require investigation for selection effects, leakage or benefits unrelated to a discrete-state process.
 
-## 13.5 What is known, what is not, and where the evidence points
+## 11.5 What is known, what is not, and where the evidence points
 
 **Known.** **[Fact]** Volatility stays at one level for long stretches. Models that represent this, whether discrete or continuous, forecast better than models that do not. Correlations rise in stressed periods. Part of the rise is mechanical and part is not. Regime-aware position sizing reduced volatility and drawdown in the worked example; performance in other samples requires evaluation. The usual chi-squared reference distribution for a likelihood-ratio test of state count is invalid. The calibration produces large standard errors on regime-conditional means.
 
-**Not known.** The evidence does not settle whether financial "regimes" are discrete or a discretisation of a continuous latent process. The evidence is compatible with both. [Diebold and Inoue (2001)](https://www.nber.org/papers/t0264){target="_blank"} showed that the two are analytically confusable, so return data may never resolve the question. The evidence also does not settle whether regime-conditional expected returns exist in a form stable enough to trade. The recession-predictability results are real in sample and contested out of sample. Finally, nobody has demonstrated whether the crowding of systematic de-risking has changed the dynamics of the regimes themselves. The idea is plausible. **[Hypothesis]**
+**Not known.** The evidence does not settle whether financial "regimes" are discrete or a discretisation of a continuous latent process. The evidence is compatible with both. The two are analytically confusable (§2.6), so return data may never resolve the question. The evidence also does not settle whether regime-conditional expected returns exist in a form stable enough to trade. The recession-predictability results are real in sample and contested out of sample. Finally, nobody has demonstrated whether the crowding of systematic de-risking has changed the dynamics of the regimes themselves. The idea is plausible. **[Hypothesis]**
 
-Where the evidence points. The following recommendations are the author's assessment. Volatility-normalised targets, volatility-scaled positions and stable predictive features provide baselines for evaluating the incremental value of a regime model. When a fitted state model is worth using at all, use it to supply moments to a sizing rule and a covariance to a portfolio optimiser. Prefer probabilities or continuous inputs when the classifier can use them, and test whether hard labels improve the intended decision. The worked example of §6.11 is consistent with all of this. On a century of US data, the HMM's states separate volatility by a factor of 2.3 out of sample and do not separate returns at all. The gain from using them is a modest Sharpe improvement and a large drawdown reduction. An additional research direction is to use regimes as environments for testing whether predictive relationships remain stable. Its value relative to regime-specific adaptation requires comparison on held-out episodes.
+Where the evidence points. The following recommendations are the author's assessment. Volatility-normalised targets, volatility-scaled positions and stable predictive features provide baselines for evaluating the incremental value of a regime model. When a fitted state model is worth using at all, use it to supply moments to a sizing rule and a covariance to a portfolio optimiser. Prefer probabilities or continuous inputs when the classifier can use them, and test whether hard labels improve the intended decision. The worked example of §4.11 is consistent with all of this. On a century of US data, the HMM's states separate volatility by a factor of 2.3 out of sample and do not separate returns at all. The gain from using them is a modest Sharpe improvement and a large drawdown reduction. An additional research direction is to use regimes as environments for testing whether predictive relationships remain stable. Its value relative to regime-specific adaptation requires comparison on held-out episodes.
 
-**Evidence limitations.** As in trend-following, the provenance of empirical evidence requires attention. The long-history evidence that regime overlays add value comes disproportionately from firms that sell them. The academic evidence is dominated by in-sample fits and smoothed state probabilities. A study applying the protocol of §11 across many markets and long histories would provide a broader empirical comparison. It would use rung-5 states, shuffled-regime controls, episode-counted standard errors and realistic stressed costs. Such a study would help separate predictive benefits from evaluation choices.
+**Evidence limitations.** As in trend-following, the provenance of empirical evidence requires attention. The long-history evidence that regime overlays add value comes disproportionately from firms that sell them. The academic evidence is dominated by in-sample fits and smoothed state probabilities. A study applying the protocol of §9 across many markets and long histories would provide a broader empirical comparison. It would use rung-5 states, shuffled-regime controls, episode-counted standard errors and realistic stressed costs. Such a study would help separate predictive benefits from evaluation choices.
 
 The simulations illustrate why volatility states are easier to estimate than state-dependent means. This supports evaluating risk forecasts and position sizing first, while requiring separate out-of-sample evidence for directional forecasts.
+
+---
+
+# 12. Literature {#literature}
+
+The chapter body does not depend on this section. It records where the results come from, how the field developed and where the sources disagree, and a reader can skip it. It follows the order of the body.
+
+§1 takes the four-state reading of stock and bond returns from [Guidolin & Timmermann (2007)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=940652){target="_blank"}. [Ang & Timmermann (2012)](https://www.nber.org/papers/w17182){target="_blank"} survey regime models in financial markets, and [Hamilton (2016)](https://www.nber.org/papers/w21863){target="_blank"} reviews what they have delivered in macroeconomics.
+
+§2 draws each mechanism from a different literature. Brunnermeier & Pedersen (2009) model the feedback between market and funding liquidity, and He & Krishnamurthy (2013) and Adrian, Etula & Muir (2014) develop the asset-pricing consequences of intermediary constraints. Sims & Zha (2006) supply the policy evidence. Shleifer & Vishny (1997) is the source on limits to arbitrage, and the leverage cycle is Geanakoplos's. Barberis, Shleifer & Vishny (1998) model sentiment as a regime-switching process. On the business cycle, Fama & French (1989) report that dividend yields and term spreads forecast returns. Cochrane (2011) attributes price variation to discount rates, and Henkel, Martin & Nardari (2011) place short-horizon predictability in recessions. [Farmer, Schmidt & Timmermann (2023)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3152386){target="_blank"} report local "pockets" of predictability, and [Cakici et al. (2025)](https://onlinelibrary.wiley.com/doi/abs/10.1111/jofi.13484){target="_blank"} dispute their economic significance. A reader should cite the two papers together.
+
+The case for no regimes is older than most regime models. Bachelier's 1900 thesis modelled prices as Brownian motion, and mid-century finance adopted the Gaussian random walk as its baseline. Mandelbrot (1963) documented heavy tails and proposed one stable Paretian law, and Fama (1965) extended the evidence for U.S. stocks. Perron (1989), [Diebold & Inoue (2001)](https://www.nber.org/papers/t0264){target="_blank"} and Granger & Hyung (2004) show that breaks, switching and long memory are hard to tell apart. [Forbes & Rigobon (2002)](https://www.nber.org/papers/w7267){target="_blank"} raise the related problem for correlations during crises.
+
+§3 and §4 use a method that two communities developed without reading each other. Quandt (1958) estimated a regression with two regimes and an unknown switch point, and Goldfeld & Quandt (1973) added a Markov chain. [Baum et al. (1970)](https://doi.org/10.1214/aoms/1177697196){target="_blank"} had meanwhile given the EM algorithm for hidden Markov models, and [Rabiner (1989)](https://doi.org/10.1109/5.18626){target="_blank"} is the clearest exposition from speech recognition. [Hamilton (1989)](https://www.econometricsociety.org/publications/econometrica/1989/03/01/new-approach-economic-analysis-nonstationary-time-series-and){target="_blank"} gave econometrics the recursive filter that made maximum likelihood tractable, [Hamilton (1990)](<https://doi.org/10.1016/0304-4076(90)90093-9>){target="_blank"} the EM algorithm and [Kim (1994)](<https://doi.org/10.1016/0304-4076(94)90036-1>){target="_blank"} the backward smoother. [Hamilton (1994)](<https://doi.org/10.1016/0304-4076(94)90067-1>){target="_blank"}, [Kim & Nelson (1999)](https://doi.org/10.7551/mitpress/6444.001.0001){target="_blank"}, [Cappé, Moulines & Rydén (2005)](https://doi.org/10.1007/0-387-28982-8){target="_blank"}, [Frühwirth-Schnatter (2006)](https://doi.org/10.1007/978-0-387-35768-3){target="_blank"} and [Zucchini, MacDonald & Langrock (2016)](https://doi.org/10.1201/b20790){target="_blank"} are the book-length treatments. [Guidolin (2011)](<https://doi.org/10.1108/S0731-9053(2011)000027B004>){target="_blank"} surveys the financial applications.
+
+Financial adoption in §3 began with [Turner, Startz & Nelson (1989)](https://www.nber.org/papers/w2818){target="_blank"} on stock returns. [Hamilton & Susmel (1994)](<https://doi.org/10.1016/0304-4076(94)90067-1>){target="_blank"} combined switching with ARCH, and [Gray (1996)](<https://doi.org/10.1016/0304-405X(96)00875-6>){target="_blank"} and [Haas, Mittnik & Paolella (2004)](https://doi.org/10.1093/jjfinec/nbh020){target="_blank"} solved the path dependence of switching GARCH. Threshold and smooth-transition models come from Tong (1983) and Teräsvirta (1994). Chow (1960) tests for a break at a known date, Andrews (1993) at an unknown one, and Bai & Perron (1998) locate several. [Killick, Fearnhead & Eckley (2012)](https://arxiv.org/abs/1101.1438){target="_blank"}, [Adams & MacKay (2007)](https://arxiv.org/abs/0710.3742){target="_blank"} and Truong, Oudre & Vayatis (2020) cover faster, online and offline change-point detection. The turbulence index is due to Kritzman & Li (2010) and the absorption ratio to Kritzman et al. (2011).
+
+After 2012, part of the field replaced likelihood-based models. [Bemporad et al. (2018)](https://arxiv.org/abs/1711.09220){target="_blank"} set out jump models in the control literature, and [Nystrup, Kolm & Lindström (2020)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3594875){target="_blank"} apply them to market states. They claim that the method beats a correctly specified hidden Markov model. The claim comes from an interested source, and this chapter tags it as contested. [Linderman et al. (2017)](https://proceedings.mlr.press/v54/linderman17a.html){target="_blank"} developed recurrent switching systems, and [Chen, Pelger & Zhu (2024)](https://arxiv.org/abs/1904.00745){target="_blank"} learn a macro state inside an asset-pricing network. [Gu, Kelly & Xiu (2020)](https://www.nber.org/papers/w25398){target="_blank"} use observable macro predictors and no latent state. This work has largely not engaged with the identification critiques.
+
+§4 extends the 1989 model in several directions, some with older roots. [Rydén, Teräsvirta & Åsbrink (1998)](<https://doi.org/10.1002/(SICI)1099-1255(199805/06)13:3%3C217::AID-JAE476%3E3.0.CO;2-V>){target="_blank"} documented what Gaussian models reproduce in daily returns and what they miss. [Bulla (2011)](https://doi.org/10.1080/14697681003685563){target="_blank"} studied Student-t emissions. On durations, the sources are [Durland & McCurdy (1994)](https://doi.org/10.1080/07350015.1994.10524543){target="_blank"}, [Maheu & McCurdy (2000)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=146531){target="_blank"}, [Lunde & Timmermann (2004)](https://doi.org/10.1198/073500104000000136){target="_blank"}, [Bulla & Bulla (2006)](https://ideas.repec.org/a/eee/csdana/v51y2006i4p2192-2209.html){target="_blank"} and [Langrock & Zucchini (2011)](https://doi.org/10.1016/j.csda.2010.06.015){target="_blank"}. [Diebold, Lee & Weinbach (1994)](https://doi.org/10.1093/oso/9780198773917.003.0010){target="_blank"} and [Filardo (1994)](https://doi.org/10.1080/07350015.1994.10524545){target="_blank"} made transitions depend on observables, and [Schaller & van Norden (1997)](https://doi.org/10.1080/096031097333745){target="_blank"} and [Perez-Quiros & Timmermann (2000)](https://doi.org/10.1111/0022-1082.00246){target="_blank"} applied this to stocks. [Kim, Piger & Startz (2008)](https://ideas.repec.org/p/fip/fedlwp/2003-015.html){target="_blank"} treat endogenous switching, and [Kole & van Dijk (2017)](https://doi.org/10.1002/jae.2511){target="_blank"} compare rules with switching models.
+
+Bayesian computation for §4 runs from [Albert & Chib (1993)](https://doi.org/10.1080/07350015.1993.10509929){target="_blank"} through [Carter & Kohn (1994)](https://doi.org/10.1093/biomet/81.3.541){target="_blank"} and [Chib (1996)](<https://doi.org/10.1016/0304-4076(95)01770-4>){target="_blank"} to the review by [Scott (2002)](https://doi.org/10.1198/016214502753479464){target="_blank"}. [Stephens (2000)](https://doi.org/10.1111/1467-9868.00265){target="_blank"} and [Frühwirth-Schnatter (2001)](https://doi.org/10.1198/016214501750333063){target="_blank"} address label switching, and [Fox et al. (2011)](https://arxiv.org/abs/0905.2592){target="_blank"} put a nonparametric prior on the number of states. [Celeux & Durand (2008)](https://doi.org/10.1007/s00180-007-0097-1){target="_blank"} and [Pohle et al. (2017)](https://arxiv.org/abs/1701.08673){target="_blank"} address state selection. [Nystrup, Madsen & Lindström (2015)](https://ideas.repec.org/a/taf/quantf/v15y2015i9p1531-1541.html){target="_blank"} document parameter drift, [Nystrup, Madsen & Lindström (2017)](https://orbit.dtu.dk/en/publications/long-memory-of-financial-time-series-and-hidden-markov-models-wit-2/){target="_blank"} estimate with forgetting, and [Cappé (2011)](https://arxiv.org/abs/0908.2359){target="_blank"} gives online EM. The software references are [Visser & Speekenbrink (2010)](https://doi.org/10.18637/jss.v036.i07){target="_blank"}, [O'Connell & Højsgaard (2011)](https://doi.org/10.18637/jss.v039.i04){target="_blank"} and [Ardia et al. (2019)](https://doi.org/10.18637/jss.v091.i04){target="_blank"}.
+
+The allocation work behind §4 and §6 shifted the aim from predicting returns to managing risk. [Ang & Bekaert (2002)](https://business.columbia.edu/sites/default/files-efs/pubfiles/1971/1137.pdf){target="_blank"} built the international application, [Ang & Bekaert (2004)](https://www.nber.org/papers/w10080){target="_blank"} wrote its practitioner version, and [Nystrup et al. (2015)](https://doi.org/10.3905/jpm.2015.42.1.103){target="_blank"} and Nystrup, Madsen & Lindström (2018) continued it. [Hardy (2001)](https://doi.org/10.1080/10920277.2001.10595984){target="_blank"} applied the two-state model to long-dated equity guarantees. Longin & Solnik (2001) and [Ang & Chen (2002)](<https://doi.org/10.1016/S0304-405X(02)00068-5>){target="_blank"} document higher correlations in falling markets. [Kritzman, Page & Turkington (2012)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2066848){target="_blank"} built a practitioner framework on the turbulence index. Their firm sells regime-based analytics, and their backtests do not adjust for specification search. [Bulla et al. (2011)](https://mpra.ub.uni-muenchen.de/21154/){target="_blank"} test a switching allocation rule out of sample with costs.
+
+§5 sets the model families side by side and relies on the sources of §3 and §4. §6 states the limits. Merton (1980) is the source of the difference between estimating means and variances. [Hansen (1992)](https://users.ssc.wisc.edu/~behansen/papers/jae_92.html){target="_blank"} showed that the test for the number of regimes is non-standard. [Garcia (1998)](https://doi.org/10.2307/2527399){target="_blank"} and [Cho & White (2007)](https://doi.org/10.1111/j.1468-0262.2007.00809.x){target="_blank"} derived its asymptotics, and [Psaradakis & Spagnolo (2003)](https://doi.org/10.1111/1467-9892.00305){target="_blank"} studied information criteria. [Dacco & Satchell (1999)](<https://onlinelibrary.wiley.com/doi/abs/10.1002/(SICI)1099-131X(199901)18:1%3C1::AID-FOR685%3E3.0.CO;2-B>){target="_blank"} explained the out-of-sample failures. Daniel & Moskowitz (2016) supply the momentum-crash example. These critiques arrived early, and much of the applied work of the following years reported smoothed probabilities and in-sample fit.
+
+§7 and §8 draw on machine learning. Quiñonero-Candela et al. (2009) and [Gama et al. (2014)](https://mpechen.win.tue.nl/publications/pubs/Gama_ACMCS_AdaptationCD_accepted.pdf){target="_blank"} give the terms of dataset shift, and Shimodaira (2000) the result on importance weighting. Moreira & Muir (2017) and Cederburg et al. (2020) disagree about scaling market exposure by volatility. [Peters, Bühlmann & Meinshausen (2016)](https://web.math.ku.dk/~peters/jonas_files/InvariantCausalPrediction.pdf){target="_blank"} introduced invariant prediction, [Arjovsky et al. (2019)](https://arxiv.org/abs/1907.02893){target="_blank"} its gradient-based relaxation, and [Rosenfeld, Ravikumar & Risteski (2021)](https://arxiv.org/abs/2010.05761){target="_blank"} its failure cases. [Pesaran & Timmermann (2007)](https://rady.ucsd.edu/_files/faculty-research/timmermann/estimation-window.pdf){target="_blank"} treat window choice. Jacobs et al. (1991) and [Shazeer et al. (2017)](https://arxiv.org/abs/1701.06538){target="_blank"} are the sources on mixtures of experts. [Perez et al. (2018)](https://ojs.aaai.org/index.php/AAAI/article/view/11671){target="_blank"}, [Gibbs & Candès (2021)](https://arxiv.org/abs/2106.00170){target="_blank"} and [Grinsztajn et al. (2022)](https://arxiv.org/abs/2207.08815){target="_blank"} cover feature-wise modulation, adaptive conformal intervals and tree models on tabular data. [Kelly, Malamud & Zhou (2024)](https://www.nber.org/papers/w30217){target="_blank"} argue that heavily overparameterised models with strong shrinkage do better than parsimonious ones, even in short samples. The claim is contested, and it bears on whether to subset the data by regime at all (§8.4).
+
+§9 takes purged cross-validation from López de Prado (2018). That book asserts several claims without demonstrating them, but its cross-validation methods are sound. The tests come from two groups. Forecast comparison and density checks come from Diebold & Mariano (1995), Giacomini & White (2006), [Giacomini & Rossi (2010)](https://ideas.repec.org/p/duk/dukeec/08-4.html){target="_blank"}, [Diebold, Gunther & Tay (1998)](https://www.nber.org/papers/t0215){target="_blank"} and Politis & Romano (1994). Corrections for data snooping come from White (2000), Hansen (2005) and [Bailey & López de Prado (2014)](https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf){target="_blank"}. Harvey, Liu & Zhu (2016) and Arnott, Harvey & Markowitz (2019) treat multiple testing and research protocol.
+
+§10 takes the proportional-cost band from Constantinides (1986) and the aim portfolio from Gârleanu & Pedersen (2013). The stressed-covariance method is from Chow et al. (1999), and Pelletier (2006) gives switching correlations. Asness, Ilmanen & Maloney (2017) state a sceptical practitioner view of market timing. Their firm, AQR, sells strategies that do not require timing.
+
+§11 leaves three questions open: whether regimes are discrete at all, whether a trader can use regime-conditional expected returns, and whether crowded de-risking has changed regime dynamics. Much of the long-history evidence for regime overlays comes from firms that sell them.
+
+**Recommended reading**, in this order:
+
+1. [Ang & Timmermann (2012)](https://www.nber.org/papers/w17182){target="_blank"}, for a survey of the field.
+2. [Hamilton (1989)](https://www.econometricsociety.org/publications/econometrica/1989/03/01/new-approach-economic-analysis-nonstationary-time-series-and){target="_blank"}, §2–3, for the filter from the source.
+3. [Zucchini, MacDonald & Langrock (2016)](https://doi.org/10.1201/b20790){target="_blank"}, for estimation, model checking and extensions, worked in code.
+4. [Hansen (1992)](https://users.ssc.wisc.edu/~behansen/papers/jae_92.html){target="_blank"}, for the non-standard test of the state count.
+5. [Dacco & Satchell (1999)](<https://onlinelibrary.wiley.com/doi/abs/10.1002/(SICI)1099-131X(199901)18:1%3C1::AID-FOR685%3E3.0.CO;2-B>){target="_blank"}, for why in-sample fit does not transfer.
+6. [Diebold & Inoue (2001)](https://www.nber.org/papers/t0264){target="_blank"}, for the similarity between switching and long memory.
+7. [Gama et al. (2014)](https://mpechen.win.tue.nl/publications/pubs/Gama_ACMCS_AdaptationCD_accepted.pdf){target="_blank"}, for the machine-learning terms for the same problem, with stricter evaluation.
+8. [Bulla et al. (2011)](https://mpra.ub.uni-muenchen.de/21154/){target="_blank"}, for an out-of-sample regime backtest with costs and a modest result.
+
+---
+
+# 13. References {#4-foundational-references}
+
+## Books
+
+- Cappé, O., Moulines, E. & Rydén, T. (2005). [*Inference in Hidden Markov Models.*](https://doi.org/10.1007/0-387-28982-8) Springer.
+- Frühwirth-Schnatter, S. (2006). [*Finite Mixture and Markov Switching Models.*](https://doi.org/10.1007/978-0-387-35768-3) Springer.
+- Hamilton, J. D. (1994). *Time Series Analysis.* Princeton University Press, chapter 22.
+- Kim, C.-J. & Nelson, C. R. (1999). [*State-Space Models with Regime Switching.*](https://doi.org/10.7551/mitpress/6444.001.0001) MIT Press.
+- López de Prado, M. (2018). [📖](book-summaries/advances_in_financial_machine_learning.html "Book abstract"){.book-summary} *Advances in Financial Machine Learning.* Wiley.
+- Quiñonero-Candela, J., Sugiyama, M., Schwaighofer, A. & Lawrence, N. D., eds. (2009). *Dataset Shift in Machine Learning.* MIT Press.
+- Zucchini, W., MacDonald, I. L. & Langrock, R. (2016). [*Hidden Markov Models for Time Series: An Introduction Using R*](https://doi.org/10.1201/b20790), 2nd ed. Chapman & Hall/CRC.
+
+## Papers
+
+- Adams, R. P. & MacKay, D. J. C. (2007). ["Bayesian Online Changepoint Detection."](https://arxiv.org/abs/0710.3742) arXiv:0710.3742.
+- Albert, J. H. & Chib, S. (1993). ["Bayes Inference via Gibbs Sampling of Autoregressive Time Series Subject to Markov Mean and Variance Shifts."](https://doi.org/10.1080/07350015.1993.10509929) *Journal of Business & Economic Statistics* 11(1), 1–15. [publisher — paywalled]
+- Andrews, D. W. K. (1993). "Tests for Parameter Instability and Structural Change with Unknown Change Point." *Econometrica* 61(4), 821–856.
+- Ang, A. & Bekaert, G. (2002). ["International Asset Allocation With Regime Shifts."](https://business.columbia.edu/sites/default/files-efs/pubfiles/1971/1137.pdf) *Review of Financial Studies* 15(4), 1137–1187.
+- Ang, A. & Bekaert, G. (2004). ["How Regimes Affect Asset Allocation."](https://www.nber.org/papers/w10080) *Financial Analysts Journal* 60(2), 86–99.
+- Ang, A. & Chen, J. (2002). ["Asymmetric Correlations of Equity Portfolios."](<https://doi.org/10.1016/S0304-405X(02)00068-5>) *Journal of Financial Economics* 63(3), 443–494.
+- Ang, A. & Timmermann, A. (2012). ["Regime Changes and Financial Markets."](https://www.nber.org/papers/w17182) *Annual Review of Financial Economics* 4, 313–337.
+- Ardia, D., Bluteau, K., Boudt, K., Catania, L. & Trottier, D.-A. (2019). ["Markov-Switching GARCH Models in R: The MSGARCH Package."](https://doi.org/10.18637/jss.v091.i04) *Journal of Statistical Software* 91(4).
+- Arjovsky, M., Bottou, L., Gulrajani, I. & Lopez-Paz, D. (2019). ["Invariant Risk Minimization."](https://arxiv.org/abs/1907.02893) arXiv:1907.02893.
+- Arnott, R., Harvey, C. R. & Markowitz, H. (2019). "A Backtesting Protocol in the Era of Machine Learning." *Journal of Financial Data Science* 1(1), 64–74.
+- Asness, C., Ilmanen, A. & Maloney, T. (2017). "Market Timing: Sin a Little." *Journal of Investment Management* 15(3), 23–40.
+- Bai, J. & Perron, P. (1998). "Estimating and Testing Linear Models with Multiple Structural Changes." *Econometrica* 66(1), 47–78.
+- Bailey, D. H. & López de Prado, M. (2014). ["The Deflated Sharpe Ratio."](https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf) *Journal of Portfolio Management* 40(5), 94–107.
+- Baum, L. E., Petrie, T., Soules, G. & Weiss, N. (1970). ["A Maximization Technique Occurring in the Statistical Analysis of Probabilistic Functions of Markov Chains."](https://doi.org/10.1214/aoms/1177697196) *Annals of Mathematical Statistics* 41(1), 164–171.
+- Bemporad, A., Breschi, V., Piga, D. & Boyd, S. (2018). ["Fitting Jump Models."](https://arxiv.org/abs/1711.09220) *Automatica* 96, 11–21.
+- Bulla, J. & Bulla, I. (2006). ["Stylized Facts of Financial Time Series and Hidden Semi-Markov Models."](https://ideas.repec.org/a/eee/csdana/v51y2006i4p2192-2209.html) *Computational Statistics & Data Analysis* 51(4), 2192–2209.
+- Bulla, J. (2011). ["Hidden Markov Models with t Components. Increased Persistence and Other Aspects."](https://doi.org/10.1080/14697681003685563) *Quantitative Finance* 11(3), 459–475. [publisher — paywalled]
+- Bulla, J., Mergner, S., Bulla, I., Sesboüé, A. & Chesneau, C. (2011). ["Markov-Switching Asset Allocation: Do Profitable Strategies Exist?"](https://mpra.ub.uni-muenchen.de/21154/) *Journal of Asset Management* 12(5), 310–321.
+- Cakici, N. et al. (2025). ["Pockets of Predictability: A Replication."](https://onlinelibrary.wiley.com/doi/abs/10.1111/jofi.13484) *Journal of Finance* 80(6), 3771–3790.
+- Cappé, O. (2011). ["Online EM Algorithm for Hidden Markov Models."](https://arxiv.org/abs/0908.2359) *Journal of Computational and Graphical Statistics* 20(3), 728–749.
+- Carter, C. K. & Kohn, R. (1994). ["On Gibbs Sampling for State Space Models."](https://doi.org/10.1093/biomet/81.3.541) *Biometrika* 81(3), 541–553. [publisher — paywalled]
+- Celeux, G. & Durand, J.-B. (2008). ["Selecting Hidden Markov Model State Number with Cross-Validated Likelihood."](https://doi.org/10.1007/s00180-007-0097-1) *Computational Statistics* 23(4), 541–564. [publisher — paywalled]
+- Chen, L., Pelger, M. & Zhu, J. (2024). ["Deep Learning in Asset Pricing."](https://arxiv.org/abs/1904.00745) *Management Science* 70(2), 714–750.
+- Chib, S. (1996). ["Calculating Posterior Distributions and Modal Estimates in Markov Mixture Models."](https://doi.org/10.1016/0304-4076(95)01770-4) *Journal of Econometrics* 75(1), 79–97. [publisher — paywalled]
+- Cho, J. S. & White, H. (2007). ["Testing for Regime Switching."](https://doi.org/10.1111/j.1468-0262.2007.00809.x) *Econometrica* 75(6), 1671–1720.
+- Chow, G. C. (1960). "Tests of Equality Between Sets of Coefficients in Two Linear Regressions." *Econometrica* 28(3), 591–605.
+- Chow, G., Jacquier, E., Kritzman, M. & Lowry, K. (1999). "Optimal Portfolios in Good Times and Bad." *Financial Analysts Journal* 55(3), 65–73.
+- Dacco, R. & Satchell, S. (1999). ["Why Do Regime-Switching Models Forecast So Badly?"](https://onlinelibrary.wiley.com/doi/abs/10.1002/(SICI)1099-131X(199901)18:1%3C1::AID-FOR685%3E3.0.CO;2-B) *Journal of Forecasting* 18(1), 1–16. [publisher — paywalled]
+- Diebold, F. X. & Inoue, A. (2001). ["Long Memory and Regime Switching."](https://www.nber.org/papers/t0264) *Journal of Econometrics* 105(1), 131–159.
+- Diebold, F. X. & Mariano, R. S. (1995). "Comparing Predictive Accuracy." *Journal of Business & Economic Statistics* 13(3), 253–263.
+- Diebold, F. X., Gunther, T. A. & Tay, A. S. (1998). ["Evaluating Density Forecasts with Applications to Financial Risk Management."](https://www.nber.org/papers/t0215) *International Economic Review* 39(4), 863–883.
+- Diebold, F. X., Lee, J.-H. & Weinbach, G. C. (1994). ["Regime Switching with Time-Varying Transition Probabilities."](https://doi.org/10.1093/oso/9780198773917.003.0010) In C. P. Hargreaves, ed., *Nonstationary Time Series Analysis and Cointegration*, Oxford University Press, 283–302. [publisher — paywalled]
+- Durland, J. M. & McCurdy, T. H. (1994). ["Duration-Dependent Transitions in a Markov Model of U.S. GNP Growth."](https://doi.org/10.1080/07350015.1994.10524543) *Journal of Business & Economic Statistics* 12(3), 279–288. [publisher — paywalled]
+- Farmer, L. E., Schmidt, L. & Timmermann, A. (2023). ["Pockets of Predictability."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3152386) *Journal of Finance* 78(3), 1279–1341.
+- Filardo, A. J. (1994). ["Business-Cycle Phases and Their Transitional Dynamics."](https://doi.org/10.1080/07350015.1994.10524545) *Journal of Business & Economic Statistics* 12(3), 299–308. [publisher — paywalled]
+- Forbes, K. J. & Rigobon, R. (2002). ["No Contagion, Only Interdependence: Measuring Stock Market Comovements."](https://www.nber.org/papers/w7267) *Journal of Finance* 57(5), 2223–2261.
+- Fox, E. B., Sudderth, E. B., Jordan, M. I. & Willsky, A. S. (2011). ["A Sticky HDP-HMM with Application to Speaker Diarization."](https://arxiv.org/abs/0905.2592) *Annals of Applied Statistics* 5(2A), 1020–1056.
+- Frühwirth-Schnatter, S. (2001). ["Markov Chain Monte Carlo Estimation of Classical and Dynamic Switching and Mixture Models."](https://doi.org/10.1198/016214501750333063) *Journal of the American Statistical Association* 96(453), 194–209. [publisher — paywalled]
+- Gama, J., Žliobaitė, I., Bifet, A., Pechenizkiy, M. & Bouchachia, A. (2014). ["A Survey on Concept Drift Adaptation."](https://mpechen.win.tue.nl/publications/pubs/Gama_ACMCS_AdaptationCD_accepted.pdf) *ACM Computing Surveys* 46(4), article 44.
+- Garcia, R. (1998). ["Asymptotic Null Distribution of the Likelihood Ratio Test in Markov Switching Models."](https://doi.org/10.2307/2527399) *International Economic Review* 39(3), 763–788.
+- Giacomini, R. & Rossi, B. (2010). ["Forecast Comparisons in Unstable Environments."](https://ideas.repec.org/p/duk/dukeec/08-4.html) *Journal of Applied Econometrics* 25(4), 595–620.
+- Giacomini, R. & White, H. (2006). "Tests of Conditional Predictive Ability." *Econometrica* 74(6), 1545–1578.
+- Gibbs, I. & Candès, E. (2021). ["Adaptive Conformal Inference Under Distribution Shift."](https://arxiv.org/abs/2106.00170) NeurIPS.
+- Goldfeld, S. M. & Quandt, R. E. (1973). "A Markov Model for Switching Regressions." *Journal of Econometrics* 1(1), 3–15.
+- Granger, C. W. J. & Hyung, N. (2004). "Occasional Structural Breaks and Long Memory with an Application to the S&P 500 Absolute Stock Returns." *Journal of Empirical Finance* 11(3), 399–421.
+- Gray, S. F. (1996). ["Modeling the Conditional Distribution of Interest Rates as a Regime-Switching Process."](https://doi.org/10.1016/0304-405X(96)00875-6) *Journal of Financial Economics* 42(1), 27–62. [publisher — paywalled]
+- Grinsztajn, L., Oyallon, E. & Varoquaux, G. (2022). ["Why Do Tree-Based Models Still Outperform Deep Learning on Typical Tabular Data?"](https://arxiv.org/abs/2207.08815) NeurIPS Datasets and Benchmarks.
+- Gu, S., Kelly, B. & Xiu, D. (2020). ["Empirical Asset Pricing via Machine Learning."](https://www.nber.org/papers/w25398) *Review of Financial Studies* 33(5), 2223–2273.
+- Guidolin, M. & Timmermann, A. (2007). ["Asset Allocation under Multivariate Regime Switching."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=940652) *Journal of Economic Dynamics and Control* 31(11), 3503–3544.
+- Guidolin, M. (2011). ["Markov Switching Models in Empirical Finance."](https://doi.org/10.1108/S0731-9053(2011)000027B004) *Advances in Econometrics* 27B, 1–86. [publisher — paywalled]
+- Haas, M., Mittnik, S. & Paolella, M. S. (2004). ["A New Approach to Markov-Switching GARCH Models."](https://doi.org/10.1093/jjfinec/nbh020) *Journal of Financial Econometrics* 2(4), 493–530.
+- Hamilton, J. D. (1989). ["A New Approach to the Economic Analysis of Nonstationary Time Series and the Business Cycle."](https://www.econometricsociety.org/publications/econometrica/1989/03/01/new-approach-economic-analysis-nonstationary-time-series-and) *Econometrica* 57(2), 357–384.
+- Hamilton, J. D. (1990). ["Analysis of Time Series Subject to Changes in Regime."](https://doi.org/10.1016/0304-4076(90)90093-9) *Journal of Econometrics* 45(1–2), 39–70. [publisher — paywalled]
+- Hamilton, J. D. (2016). ["Macroeconomic Regimes and Regime Shifts."](https://www.nber.org/papers/w21863) In J. B. Taylor & H. Uhlig, eds., *Handbook of Macroeconomics* vol. 2A, Elsevier, 163–201.
+- Hamilton, J. D. & Susmel, R. (1994). ["Autoregressive Conditional Heteroskedasticity and Changes in Regime."](<https://doi.org/10.1016/0304-4076(94)90067-1>) *Journal of Econometrics* 64(1–2), 307–333.
+- Hansen, B. E. (1992). ["The Likelihood Ratio Test under Nonstandard Conditions: Testing the Markov Switching Model of GNP."](https://users.ssc.wisc.edu/~behansen/papers/jae_92.html) *Journal of Applied Econometrics* 7(S1), S61–S82.
+- Hansen, P. R. (2005). "A Test for Superior Predictive Ability." *Journal of Business & Economic Statistics* 23(4), 365–380.
+- Hardy, M. R. (2001). ["A Regime-Switching Model of Long-Term Stock Returns."](https://doi.org/10.1080/10920277.2001.10595984) *North American Actuarial Journal* 5(2), 41–53. [publisher — paywalled]
+- Harvey, C. R., Liu, Y. & Zhu, H. (2016). "…and the Cross-Section of Expected Returns." *Review of Financial Studies* 29(1), 5–68.
+- Henkel, S. J., Martin, J. S. & Nardari, F. (2011). "Time-Varying Short-Horizon Predictability." *Journal of Financial Economics* 99(3), 560–580.
+- Jacobs, R. A., Jordan, M. I., Nowlan, S. J. & Hinton, G. E. (1991). "Adaptive Mixtures of Local Experts." *Neural Computation* 3(1), 79–87.
+- Kelly, B., Malamud, S. & Zhou, K. (2024). ["The Virtue of Complexity in Return Prediction."](https://www.nber.org/papers/w30217) *Journal of Finance* 79(1), 459–503.
+- Killick, R., Fearnhead, P. & Eckley, I. A. (2012). ["Optimal Detection of Changepoints with a Linear Computational Cost."](https://arxiv.org/abs/1101.1438) *Journal of the American Statistical Association* 107(500), 1590–1598.
+- Kim, C.-J. (1994). ["Dynamic Linear Models with Markov-Switching."](https://doi.org/10.1016/0304-4076(94)90036-1) *Journal of Econometrics* 60(1–2), 1–22.
+- Kim, C.-J., Piger, J. & Startz, R. (2008). ["Estimation of Markov Regime-Switching Regression Models with Endogenous Switching."](https://ideas.repec.org/p/fip/fedlwp/2003-015.html) *Journal of Econometrics* 143(2), 263–273.
+- Kole, E. & van Dijk, D. (2017). ["How to Identify and Forecast Bull and Bear Markets?"](https://doi.org/10.1002/jae.2511) *Journal of Applied Econometrics* 32(1), 120–139. [publisher — paywalled]
+- Kritzman, M. & Li, Y. (2010). "Skulls, Financial Turbulence, and Risk Management." *Financial Analysts Journal* 66(5), 30–41.
+- Kritzman, M., Li, Y., Page, S. & Rigobon, R. (2011). "Principal Components as a Measure of Systemic Risk." *Journal of Portfolio Management* 37(4), 112–126.
+- Kritzman, M., Page, S. & Turkington, D. (2012). ["Regime Shifts: Implications for Dynamic Strategies."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2066848) *Financial Analysts Journal* 68(3), 22–39.
+- Langrock, R. & Zucchini, W. (2011). ["Hidden Markov Models with Arbitrary State Dwell-Time Distributions."](https://doi.org/10.1016/j.csda.2010.06.015) *Computational Statistics & Data Analysis* 55(1), 715–724. [publisher — paywalled]
+- Linderman, S. et al. (2017). ["Bayesian Learning and Inference in Recurrent Switching Linear Dynamical Systems."](https://proceedings.mlr.press/v54/linderman17a.html) AISTATS.
+- Longin, F. & Solnik, B. (2001). "Extreme Correlation of International Equity Markets." *Journal of Finance* 56(2), 649–676.
+- Lunde, A. & Timmermann, A. (2004). ["Duration Dependence in Stock Prices: An Analysis of Bull and Bear Markets."](https://doi.org/10.1198/073500104000000136) *Journal of Business & Economic Statistics* 22(3), 253–273. [publisher — paywalled]
+- Maheu, J. M. & McCurdy, T. H. (2000). ["Identifying Bull and Bear Markets in Stock Returns."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=146531) *Journal of Business & Economic Statistics* 18(1), 100–112.
+- Nystrup, P., Hansen, B. W., Madsen, H. & Lindström, E. (2015). ["Regime-Based Versus Static Asset Allocation: Letting the Data Speak."](https://doi.org/10.3905/jpm.2015.42.1.103) *Journal of Portfolio Management* 42(1), 103–109. [publisher — paywalled]
+- Nystrup, P., Kolm, P. N. & Lindström, E. (2020). ["Greedy Online Classification of Persistent Market States Using Realized Intraday Volatility Features."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3594875) *Journal of Financial Data Science* 2(3), 25–39.
+- Nystrup, P., Madsen, H. & Lindström, E. (2015). ["Stylised Facts of Financial Time Series and Hidden Markov Models in Continuous Time."](https://ideas.repec.org/a/taf/quantf/v15y2015i9p1531-1541.html) *Quantitative Finance* 15(9), 1531–1541.
+- Nystrup, P., Madsen, H. & Lindström, E. (2017). ["Long Memory of Financial Time Series and Hidden Markov Models with Time-Varying Parameters."](https://orbit.dtu.dk/en/publications/long-memory-of-financial-time-series-and-hidden-markov-models-wit-2/) *Journal of Forecasting* 36(8), 989–1002.
+- Nystrup, P., Madsen, H. & Lindström, E. (2018). "Dynamic Portfolio Optimization Across Hidden Market Regimes." *Quantitative Finance* 18(1), 83–95. [publisher — paywalled]
+- O'Connell, J. & Højsgaard, S. (2011). ["Hidden Semi Markov Models for Multiple Observation Sequences: The mhsmm Package for R."](https://doi.org/10.18637/jss.v039.i04) *Journal of Statistical Software* 39(4).
+- Perez, E., Strub, F., de Vries, H., Dumoulin, V. & Courville, A. (2018). ["FiLM: Visual Reasoning with a General Conditioning Layer."](https://ojs.aaai.org/index.php/AAAI/article/view/11671) *AAAI*.
+- Perez-Quiros, G. & Timmermann, A. (2000). ["Firm Size and Cyclical Variations in Stock Returns."](https://doi.org/10.1111/0022-1082.00246) *Journal of Finance* 55(3), 1229–1262. [publisher — paywalled]
+- Perron, P. (1989). "The Great Crash, the Oil Price Shock, and the Unit Root Hypothesis." *Econometrica* 57(6), 1361–1401.
+- Pesaran, M. H. & Timmermann, A. (2007). ["Selection of Estimation Window in the Presence of Breaks."](https://rady.ucsd.edu/_files/faculty-research/timmermann/estimation-window.pdf) *Journal of Econometrics* 137(1), 134–161.
+- Peters, J., Bühlmann, P. & Meinshausen, N. (2016). ["Causal Inference by Using Invariant Prediction: Identification and Confidence Intervals."](https://web.math.ku.dk/~peters/jonas_files/InvariantCausalPrediction.pdf) *Journal of the Royal Statistical Society: Series B* 78(5), 947–1012.
+- Pohle, J., Langrock, R., van Beest, F. M. & Schmidt, N. M. (2017). ["Selecting the Number of States in Hidden Markov Models: Pragmatic Solutions Illustrated Using Animal Movement."](https://arxiv.org/abs/1701.08673) *Journal of Agricultural, Biological and Environmental Statistics* 22(3), 270–293.
+- Psaradakis, Z. & Spagnolo, N. (2003). ["On the Determination of the Number of Regimes in Markov-Switching Autoregressive Models."](https://doi.org/10.1111/1467-9892.00305) *Journal of Time Series Analysis* 24(2), 237–252.
+- Quandt, R. E. (1958). "The Estimation of the Parameters of a Linear Regression System Obeying Two Separate Regimes." *Journal of the American Statistical Association* 53(284), 873–880.
+- Rabiner, L. R. (1989). ["A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition."](https://doi.org/10.1109/5.18626) *Proceedings of the IEEE* 77(2), 257–286.
+- Rosenfeld, Ravikumar & Risteski (2021). ["The Risks of Invariant Risk Minimization."](https://arxiv.org/abs/2010.05761) ICLR.
+- Rydén, T., Teräsvirta, T. & Åsbrink, S. (1998). ["Stylized Facts of Daily Return Series and the Hidden Markov Model."](https://doi.org/10.1002/(SICI)1099-1255(199805/06)13:3%3C217::AID-JAE476%3E3.0.CO;2-V) *Journal of Applied Econometrics* 13(3), 217–244. [publisher — paywalled]
+- Schaller, H. & van Norden, S. (1997). ["Regime Switching in Stock Market Returns."](https://doi.org/10.1080/096031097333745) *Applied Financial Economics* 7(2), 177–191. [publisher — paywalled]
+- Scott, S. L. (2002). ["Bayesian Methods for Hidden Markov Models: Recursive Computing in the 21st Century."](https://doi.org/10.1198/016214502753479464) *Journal of the American Statistical Association* 97(457), 337–351. [publisher — paywalled]
+- Shazeer, N. et al. (2017). ["Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer."](https://arxiv.org/abs/1701.06538) ICLR.
+- Shimodaira, H. (2000). "Improving Predictive Inference under Covariate Shift by Weighting the Log-Likelihood Function." *Journal of Statistical Planning and Inference* 90(2), 227–244.
+- Sims, C. A. & Zha, T. (2006). "Were There Regime Switches in U.S. Monetary Policy?" *American Economic Review* 96(1), 54–81. [publisher — paywalled]
+- Stephens, M. (2000). ["Dealing with Label Switching in Mixture Models."](https://doi.org/10.1111/1467-9868.00265) *Journal of the Royal Statistical Society: Series B* 62(4), 795–809. [publisher — paywalled]
+- Truong, C., Oudre, L. & Vayatis, N. (2020). "Selective Review of Offline Change Point Detection Methods." *Signal Processing* 167, 107299.
+- Turner, C. M., Startz, R. & Nelson, C. R. (1989). ["A Markov Model of Heteroskedasticity, Risk, and Learning in the Stock Market."](https://www.nber.org/papers/w2818) *Journal of Financial Economics* 25(1), 3–22.
+- Visser, I. & Speekenbrink, M. (2010). ["depmixS4: An R Package for Hidden Markov Models."](https://doi.org/10.18637/jss.v036.i07) *Journal of Statistical Software* 36(7).
+- White, H. (2000). "A Reality Check for Data Snooping." *Econometrica* 68(5), 1097–1126.
 
 ---
 
@@ -4297,29 +3637,29 @@ This appendix covers the concepts the main text uses without explaining them. En
 
 | Concept | First used | Concept | First used |
 |---|---|---|---|
-| [Filtration and measurability](#a1) | §1.2 | [Bayesian nonparametrics](#a24) | §6.4 |
-| [Predictive density](#a2) | §1.2 | [Sharpe ratio and its error](#a25) | §5.1 |
-| [PIT and pseudo-residuals](#a3) | §6.9 | [Risk premia and priced factors](#a26) | §2.1 |
+| [Filtration and measurability](#a1) | §1.2 | [Bayesian nonparametrics](#a24) | §4.4 |
+| [Predictive density](#a2) | §1.2 | [Sharpe ratio and its error](#a25) | §3.1 |
+| [PIT and pseudo-residuals](#a3) | §4.9 | [Risk premia and priced factors](#a26) | §2.1 |
 | [Markov chains and mixing](#a4) | §1.3 | [Limits to arbitrage](#a27) | §2.3 |
-| [Covariate-dependent transitions](#a5) | §6.6 | [Complementary slackness](#a28) | §2.1 |
-| [Sojourn times and the constant hazard](#a6) | §6.5 | [Dataset shift](#a29) | §9.1 |
-| [Mixture distributions](#a7) | §1.1 | [Importance weighting and ESS](#a30) | §9.1 |
-| [Heavy tails and stable laws](#a8) | §3.2 | [Partial pooling and shrinkage](#a31) | §6.10 |
-| [Student-t as a scale mixture](#a9) | §6.3 | [Invariant prediction](#a32) | §9.6 |
-| [Latent variables and HMMs](#a10) | §1.2 | [Gradient boosting](#a33) | §9.3 |
-| [Filtering, smoothing and Viterbi](#a11) | §5.1 | [Neural-network components](#a34) | §3.7 |
-| [Maximum likelihood and EM](#a12) | §5.2 | [Conditioning a network](#a35) | §10.8 |
-| [Standard errors for latent models](#a13) | §6.1 | [Mixture of experts](#a36) | §6.6 |
-| [Online EM and forgetting](#a14) | §6.8 | [Variational inference](#a37) | §5.10 |
-| [Identification and label switching](#a15) | §5.1 | [Posterior collapse](#a38) | §5.10 |
-| [Bayesian computation for HMMs](#a16) | §6.7 | [Purging, embargo, CPCV](#a39) | §5.11 |
-| [Non-standard LR tests](#a17) | §1.1 | [Multiple testing](#a40) | §3.6 |
-| [ARCH, GARCH, realised vol](#a18) | §1.2 | [Block bootstrap](#a41) | §11.4 |
-| [Long memory](#a19) | §2.6 | [Forecast-comparison tests](#a42) | §6.9 |
-| [Unit roots and breaks](#a20) | §2.6 | [Conformal prediction](#a43) | §10.8 |
-| [Change points and run length](#a21) | §5.6 | [Real-time data vintages](#a44) | §1.5 |
-| [Clustering and distances](#a22) | §1.5 | [Mean-variance sizing](#a45) | §6.10 |
-| [Mahalanobis distance and PCA](#a23) | §3.6 | [Transaction-cost models](#a46) | §12.2 |
+| [Covariate-dependent transitions](#a5) | §4.6 | [Complementary slackness](#a28) | §2.1 |
+| [Sojourn times and the constant hazard](#a6) | §4.5 | [Dataset shift](#a29) | §7.1 |
+| [Mixture distributions](#a7) | §1.1 | [Importance weighting and ESS](#a30) | §7.1 |
+| [Heavy tails and stable laws](#a8) | §2.6 | [Partial pooling and shrinkage](#a31) | §4.10 |
+| [Student-t as a scale mixture](#a9) | §4.3 | [Invariant prediction](#a32) | §7.6 |
+| [Latent variables and HMMs](#a10) | §1.2 | [Gradient boosting](#a33) | §7.3 |
+| [Filtering, smoothing and Viterbi](#a11) | §3.1 | [Neural-network components](#a34) | §3.10 |
+| [Maximum likelihood and EM](#a12) | §3.2 | [Conditioning a network](#a35) | §8.8 |
+| [Standard errors for latent models](#a13) | §4.1 | [Mixture of experts](#a36) | §4.6 |
+| [Online EM and forgetting](#a14) | §4.8 | [Variational inference](#a37) | §3.10 |
+| [Identification and label switching](#a15) | §3.1 | [Posterior collapse](#a38) | §3.10 |
+| [Bayesian computation for HMMs](#a16) | §4.7 | [Purging, embargo, CPCV](#a39) | §3.11 |
+| [Non-standard LR tests](#a17) | §1.1 | [Multiple testing](#a40) | §3.5 |
+| [ARCH, GARCH, realised vol](#a18) | §1.2 | [Block bootstrap](#a41) | §9.4 |
+| [Long memory](#a19) | §2.6 | [Forecast-comparison tests](#a42) | §4.9 |
+| [Unit roots and breaks](#a20) | §2.6 | [Conformal prediction](#a43) | §8.8 |
+| [Change points and run length](#a21) | §3.6 | [Real-time data vintages](#a44) | §1.5 |
+| [Clustering and distances](#a22) | §1.5 | [Mean-variance sizing](#a45) | §4.10 |
+| [Mahalanobis distance and PCA](#a23) | §3.9 | [Transaction-cost models](#a46) | §10.2 |
 
 ---
 
@@ -4334,7 +3674,7 @@ Equivalently, $\{X \le x\} \in \mathcal{F}_t$ for every $x$.
 A process $\{X_t\}$ is adapted if $X_t$ is $\mathcal{F}_t$-measurable for
 every $t$, and predictable if $X_t$ is $\mathcal{F}_{t-1}$-measurable.
 
-**Why it appears here.** The entire filtration ladder of §5.1 states which $\sigma$-algebra each state estimate is measurable with respect to.
+**Why it appears here.** The entire filtration ladder of §3.1 states which $\sigma$-algebra each state estimate is measurable with respect to.
 $\xi_{t|t-1}$ is $\mathcal{F}_{t-1}$-measurable, so it is tradable at the
 open of bar $t$. $\xi_{t|t}$ is only $\mathcal{F}_t$-measurable. $\xi_{t|T}$ depends on
 information that will not exist for years. "Look-ahead
@@ -4362,8 +3702,8 @@ proper: reporting the true predictive
 density maximises it in expectation, so a forecaster cannot gain by shading the forecast. Maximum likelihood
 maximises the in-sample average log score.
 
-**Why it appears here.** §1.2 defines a regime model *as* a predictive density with a particular structure. §5.2 shows that the normalising constant of the Hamilton filter's update step is exactly this density. So maximising
-the likelihood maximises one-step predictive performance and nothing else. §6.4, §6.9 and §6.11 compare models by their out-of-sample average log score.
+**Why it appears here.** §1.2 defines a regime model *as* a predictive density with a particular structure. §3.2 shows that the normalising constant of the Hamilton filter's update step is exactly this density. So maximising
+the likelihood maximises one-step predictive performance and nothing else. §4.4, §4.9 and §4.11 compare models by their out-of-sample average log score.
 
 **Deeper.** Gneiting & Katzfuss, "Probabilistic Forecasting," *Annual Review of
 Statistics and Its Application* 1 (2014), 125–151.
@@ -4376,19 +3716,18 @@ random number between 0 and 1 each day. This diagnostic assesses the predictive 
 **Formally.** For a continuous predictive distribution function
 $F_t(y) = \Pr(y_t \le y \mid \mathcal{F}_{t-1})$, the probability integral
 transform is $\mathrm{PIT}_t = F_t(y_t)$. If $F_t$ is the true conditional
-distribution, the $\mathrm{PIT}_t$ are independent and uniform on $[0,1]$
-([Diebold, Gunther & Tay, 1998](https://www.nber.org/papers/t0215){target="_blank"}). Applying the inverse standard normal
+distribution, the $\mathrm{PIT}_t$ are independent and uniform on $[0,1]$. Applying the inverse standard normal
 distribution function gives pseudo-residuals $e_t = \Phi^{-1}(\mathrm{PIT}_t)$.
 These are then independent standard normal. Normal quantile plots and
 autocorrelation functions of $e_t$, $e_t^2$ and $|e_t|$ test the tails and the
 dynamics separately. For an HMM, $F_t$ is the mixture
 $\sum_k \xi_{t|t-1}^{(k)} F(\cdot \mid \theta_k)$.
 
-**Why it appears here.** §6.9 uses pseudo-residuals as the main model check for
+**Why it appears here.** §4.9 uses pseudo-residuals as the main model check for
 an HMM. It computes them from predicted probabilities and walk-forward parameters, so the
 check is itself out of sample.
 
-**Deeper.** [Zucchini, MacDonald & Langrock (2016)](https://doi.org/10.1201/b20790){target="_blank"}, chapter 6, in §4.2.
+**Deeper.** [Zucchini, MacDonald & Langrock (2016)](https://doi.org/10.1201/b20790){target="_blank"}, chapter 6.
 
 ## A.4 Markov chains, transition matrices, and the second eigenvalue {#a4}
 **The idea.** A Markov chain is the simplest model of a system that moves between
@@ -4413,7 +3752,7 @@ Within any realistic sample, a fitted $\hat p_{kk}$ very close to 1 behaves almo
 **Why it appears here.** §1.3 uses $|\lambda_2|$ to set an upper limit on the
 horizon at which a regime model can inform a decision. Beyond a few multiples of
 $\ln 2 / (-\ln|\lambda_2|)$ bars, the state forecast has reverted to the
-unconditional distribution and carries no information. §5.3 warns that near-absorbing fitted states mean the model has found a break, not a recurring regime.
+unconditional distribution and carries no information. §3.3 warns that near-absorbing fitted states mean the model has found a break, not a recurring regime.
 
 **Deeper.** Levin & Peres, *Markov Chains and Mixing Times*, 2nd ed. (AMS, 2017),
 chapter 12 for the eigenvalue connection.
@@ -4434,10 +3773,10 @@ logistic function $1/(1 + e^{-u})$ of one linear score. The chain is no longer
 homogeneous, so the stationary distribution and the second eigenvalue of §1.3
 become functions of $z$.
 
-**Why it appears here.** §6.6 builds covariate-driven transitions this way,
-and §7.2 records the limit in which they become a mixture of experts.
+**Why it appears here.** §4.6 builds covariate-driven transitions this way,
+and §5.2 records the limit in which they become a mixture of experts.
 
-**Deeper.** [Diebold, Lee & Weinbach (1994)](https://doi.org/10.1093/oso/9780198773917.003.0010){target="_blank"} and [Filardo (1994)](https://doi.org/10.1080/07350015.1994.10524545){target="_blank"}, both in §4.1.
+**Deeper.** [Diebold, Lee & Weinbach (1994)](https://doi.org/10.1093/oso/9780198773917.003.0010){target="_blank"} and [Filardo (1994)](https://doi.org/10.1080/07350015.1994.10524545){target="_blank"}.
 
 ## A.6 Sojourn times and the constant hazard {#a6}
 **The idea.** A Markov chain's self-transition probability alone determines how long it stays in a state before leaving. The resulting distribution is memoryless.
@@ -4464,8 +3803,8 @@ conditional distribution $\Pr(D_k = d + u \mid D_k > d)$ of the remaining
 duration. Under the geometric it is the same for every $d$. Under a
 semi-Markov model it is not.
 
-**Why it appears here.** §6.5 identifies the constant hazard as the reason fitted
-regime paths switch back and forth. §12.2 shows how turnover from this switching can exceed the strategy's gross return. §10.1 recommends time-since-transition as a feature because it restores the duration information that the Markov assumption discards.
+**Why it appears here.** §4.5 identifies the constant hazard as the reason fitted
+regime paths switch back and forth. §10.2 shows how turnover from this switching can exceed the strategy's gross return. §8.1 recommends time-since-transition as a feature because it restores the duration information that the Markov assumption discards.
 
 **Deeper.** Yu, "Hidden Semi-Markov Models," *Artificial Intelligence* 174 (2010),
 215–243.
@@ -4486,7 +3825,7 @@ the $\sigma_k$ differ. Finite mixtures of Gaussians are dense in the space of
 densities, so with enough components they approximate any density.
 
 **Why it appears here.** §1.1 uses the universal-approximation property to argue
-that "the data have regimes" is not, on its own, a testable claim. §7.2 notes that
+that "the data have regimes" is not, on its own, a testable claim. §5.2 notes that
 a two-state model that differs only in variance produces an unconditional
 distribution that is a scale mixture of normals. Unconditional moments alone cannot distinguish this distribution from a
 fat-tailed i.i.d. law. That law is §2.6's null.
@@ -4509,9 +3848,9 @@ independent stable variables are stable. Its parameter is
 $\alpha \in (0, 2]$. The value $\alpha = 2$ gives the Gaussian, and $\alpha < 2$ implies
 $\mathbb{E}[X^2] = \infty$.
 
-**Why it appears here.** In §3.2, Mandelbrot's stable-Paretian proposal was the
-field's first answer to non-normality. It is a *single-regime* answer.
-§2.6 and §7.2 record that the debate was never settled. A two-state scale
+**Why it appears here.** The stable-Paretian proposal was the
+first answer to non-normality. It is a *single-regime* answer.
+Stable laws with $\alpha < 2$ are awkward for portfolio theory, and later evidence indicates that the variance of returns is finite, although the tails are heavy. §2.6 and §5.2 record that the debate between one heavy-tailed law and alternating laws was never settled. A two-state scale
 mixture ([mixtures](#a7)) and a fat-tailed i.i.d. law produce the same
 unconditional moments, so unconditional evidence cannot separate them.
 
@@ -4539,13 +3878,13 @@ small for outlying $y$. Treating $\omega$ as missing data turns maximum
 likelihood for $\mu$ and $\sigma$ into an EM algorithm of weighted least
 squares. The EM algorithm downweights the outliers.
 
-**Why it appears here.** §6.3 recommends Student-t emissions for daily returns.
+**Why it appears here.** §4.3 recommends Student-t emissions for daily returns.
 The weights $\omega_{tk}$ there are this conditional mean, state by state.
-§7.2 lists the representation among the exact equivalences.
+§5.2 lists the representation among the exact equivalences.
 
 **Deeper.** Lange, Little & Taylor, "Robust Statistical Modeling Using the t
 Distribution," *Journal of the American Statistical Association* 84(408)
-(1989), 881–896; [Bulla (2011)](https://doi.org/10.1080/14697681003685563){target="_blank"} in §4.3 for HMMs.
+(1989), 881–896; [Bulla (2011)](https://doi.org/10.1080/14697681003685563){target="_blank"} for HMMs.
 
 ## A.10 Latent variables and hidden Markov models {#a10}
 **The idea.** A latent-variable model explains observed data with an unobserved
@@ -4560,15 +3899,14 @@ observation $y_t$ depends on everything else only through $s_t$. The joint
 density of a path is
 $p(y_{1:T}, s_{1:T}) = \pi_{s_1} f(y_1 \mid \theta_{s_1}) \prod_{t=2}^{T}
 p_{s_{t-1}s_t} f(y_t \mid \theta_{s_t})$. The observed-data likelihood sums this
-density over all $K^T$ paths. That sum is why the recursion of §5.2 matters.
+density over all $K^T$ paths. That sum is why the recursion of §3.2 matters.
 
-**Why it appears here.** Every latent-state model in §5 is an HMM or a
+**Why it appears here.** Every latent-state model in §3 is an HMM or a
 generalisation of one. Hamilton's Markov-switching regression is an HMM whose
 emissions are regressions.
 
 **Deeper.** [Rabiner (1989)](https://doi.org/10.1109/5.18626){target="_blank"} gives the clearest exposition. [Zucchini, MacDonald &
-Langrock (2016)](https://doi.org/10.1201/b20790){target="_blank"} cover practice. [Cappé, Moulines & Rydén (2005)](https://doi.org/10.1007/0-387-28982-8){target="_blank"} cover theory. All are in
-§4.2.
+Langrock (2016)](https://doi.org/10.1201/b20790){target="_blank"} cover practice. [Cappé, Moulines & Rydén (2005)](https://doi.org/10.1007/0-387-28982-8){target="_blank"} cover theory.
 
 ## A.11 Bayes filtering, smoothing, and Viterbi decoding {#a11}
 **The idea.** A latent state supports three different questions, each with its
@@ -4579,7 +3917,7 @@ sequence of states that best explains the whole record.
 **Formally.** Given observations $y_{1:T}$:
 
 - Filtering computes $\Pr(s_t \mid y_{1:t})$ by the forward recursion of
-  §5.2. The recursion predicts through the chain, then reweights by the new
+  §3.2. The recursion predicts through the chain, then reweights by the new
   observation's likelihood. The cost is $O(TK^2)$.
 - Smoothing computes $\Pr(s_t \mid y_{1:T})$ by combining the forward pass
   with a backward pass (Kim's recursion, or the $\alpha$–$\beta$ form). The cost
@@ -4605,9 +3943,9 @@ assignment and offline change-point segmentation are all dynamic
 programmes. Each finds the best path. For every state at every date, it keeps
 only the best way of arriving there.
 
-**Why it appears here.** §5.1's ladder is the distinction between filtering and
-smoothing plus one extra step of prediction. §7.2 shows the statistical jump
-model is a Viterbi decode of a restricted HMM. §6.1 uses the backward variable and the pairwise posteriors in the E-step. §6.2 compares the four state beliefs, including the Viterbi path. §5.6 and §5.7 rely on the same dynamic-programming idea.
+**Why it appears here.** §3.1's ladder is the distinction between filtering and
+smoothing plus one extra step of prediction. §5.2 shows the statistical jump
+model is a Viterbi decode of a restricted HMM. §4.1 uses the backward variable and the pairwise posteriors in the E-step. §4.2 compares the four state beliefs, including the Viterbi path. §3.6 and §3.7 rely on the same dynamic-programming idea.
 
 **Deeper.** Särkkä & Svensson, *Bayesian Filtering and Smoothing*, 2nd ed. (CUP,
 2023). The book is free online and presents the discrete and continuous cases
@@ -4633,10 +3971,10 @@ each transition row through a multinomial logit and each scale through its
 logarithm. Then a quasi-Newton optimiser can search freely. A quasi-Newton
 optimiser builds an approximation to the curvature from successive gradients.
 
-**Why it appears here.** §6.1 lists the practical failures: local optima
+**Why it appears here.** §4.1 lists the practical failures: local optima
 (restart many times), degeneracy as $\sigma_k \to 0$ (the likelihood is
 unbounded, so constrain or regularise), and the small effective sample for
-transition probabilities. §6.1 recommends EM to get close to the optimum and quasi-Newton steps to finish.
+transition probabilities. §4.1 recommends EM to get close to the optimum and quasi-Newton steps to finish.
 
 **Deeper.** Dempster, Laird & Rubin, "Maximum Likelihood from Incomplete Data via
 the EM Algorithm," *JRSS-B* 39(1) (1977), 1–38.
@@ -4664,13 +4002,13 @@ such as the expected spell length $1/(1 - p_{kk})$. For a smooth $g$,
 $\operatorname{se}(g(\hat\theta)) \approx |g'(\hat\theta)|\,\operatorname{se}(\hat\theta)$.
 For a vector $\theta$, use the gradient in place of the derivative.
 
-**Why it appears here.** §6.1 recommends the bootstrap for HMM standard errors
+**Why it appears here.** §4.1 recommends the bootstrap for HMM standard errors
 and shows that a turbulent state's expected spell length is uncertain by about
 16% even when the state path is known.
 
 **Deeper.** Louis, "Finding the Observed Information Matrix When Using the EM
 Algorithm," *Journal of the Royal Statistical Society: Series B* 44(2) (1982),
-226–233. [Zucchini, MacDonald & Langrock (2016)](https://doi.org/10.1201/b20790){target="_blank"}, chapter 3, in §4.2.
+226–233. [Zucchini, MacDonald & Langrock (2016)](https://doi.org/10.1201/b20790){target="_blank"}, chapter 3.
 
 ## A.14 Online EM and exponential forgetting {#a14}
 **The idea.** Online updating avoids refitting a model on the full history
@@ -4689,11 +4027,11 @@ observation from $u$ periods ago by $\gamma(1-\gamma)^u$. This is exponential
 forgetting with factor $\lambda = 1 - \gamma$ and an effective memory of about
 $1/\gamma$ observations. It is the same weighting as an EWMA.
 
-**Why it appears here.** §6.8 uses forgetting to let HMM parameters change over
+**Why it appears here.** §4.8 uses forgetting to let HMM parameters change over
 time. It recommends a shorter memory for volatilities than for transition
 probabilities.
 
-**Deeper.** [Cappé (2011)](https://arxiv.org/abs/0908.2359){target="_blank"} is in §4.2. [Nystrup, Madsen & Lindström (2017)](https://orbit.dtu.dk/en/publications/long-memory-of-financial-time-series-and-hidden-markov-models-wit-2/){target="_blank"}, in §4.3,
+**Deeper.** [Cappé (2011)](https://arxiv.org/abs/0908.2359){target="_blank"} covers online EM. [Nystrup, Madsen & Lindström (2017)](https://orbit.dtu.dk/en/publications/long-memory-of-financial-time-series-and-hidden-markov-models-wit-2/){target="_blank"}
 gives the financial application.
 
 ## A.15 Identification, label switching, and likelihood degeneracy {#a15}
@@ -4712,8 +4050,8 @@ unbounded. Placing one component's mean on a data point and letting its
 variance go to zero sends the likelihood to infinity. So the maximum-likelihood
 estimator does not exist without a constraint or a prior.
 
-**Why it appears here.** §5.1's label leakage, §6.1 and §11.2's leak 3. Sorting states by fitted mean,
-or sorting on the full sample, is a look-ahead. §8.3 measures what happens when
+**Why it appears here.** §3.1's label leakage, §4.1 and §9.2's leak 3. Sorting states by fitted mean,
+or sorting on the full sample, is a look-ahead. §6.3 measures what happens when
 equal volatilities leave the identification rule no basis to order the states.
 The sort order is then arbitrary, and the strategy built on it turns a 0.50
 Sharpe into zero.
@@ -4754,11 +4092,11 @@ autocorrelated, and samplers that update one state at a time mix far more slowly
 than block samplers such as FFBS. The minimum check is to run several chains
 from dispersed starts and compare them.
 
-**Why it appears here.** §6.7 uses these methods for priors that encode
+**Why it appears here.** §4.7 uses these methods for priors that encode
 persistence and remove degeneracy. It recommends their posterior-mode shortcut,
-penalised EM, as the default fitting routine. §6.6 recommends a ridge penalty on the transition coefficients, which is the same idea.
+penalised EM, as the default fitting routine. §4.6 recommends a ridge penalty on the transition coefficients, which is the same idea.
 
-**Deeper.** [Chib (1996)](https://doi.org/10.1016/0304-4076(95)01770-4){target="_blank"} and [Scott (2002)](https://doi.org/10.1198/016214502753479464){target="_blank"} in §4.2.
+**Deeper.** [Chib (1996)](https://doi.org/10.1016/0304-4076(95)01770-4){target="_blank"} and [Scott (2002)](https://doi.org/10.1198/016214502753479464){target="_blank"}.
 [Frühwirth-Schnatter (2006)](https://doi.org/10.1007/978-0-387-35768-3){target="_blank"}, chapters 11–13.
 
 ## A.17 Likelihood-ratio tests when the null is non-standard {#a17}
@@ -4773,10 +4111,9 @@ extra component are unidentified under the null. Any value gives the same
 likelihood, so the information matrix is singular (the *Davies problem*).
 Second, the transition probabilities into the extra state lie on the
 boundary of the parameter space. There the asymptotic normality of the MLE
-fails. [Hansen (1992)](https://users.ssc.wisc.edu/~behansen/papers/jae_92.html){target="_blank"} obtains a
-valid bound by treating the likelihood ratio as an empirical process indexed by
-the nuisance parameters and taking a supremum. [Cho and White (2007)](https://doi.org/10.1111/j.1468-0262.2007.00809.x){target="_blank"} derive the
-limiting distribution under weaker conditions.
+fails. A
+valid bound comes from treating the likelihood ratio as an empirical process indexed by
+the nuisance parameters and taking a supremum. Weaker conditions also yield the limiting distribution.
 
 The test brings in two further terms. Information criteria penalise fit by
 parameter count and are the usual fallback for choosing $K$. They are
@@ -4788,13 +4125,12 @@ many samples *from the fitted $K$-state model* and refit both $K$ and $K+1$ to
 each. The simulations give the null distribution of the likelihood-ratio
 statistic directly, in place of an asymptotic formula.
 
-**Why it appears here.** §1.1 and §3.5 state the problem. §8.2 works it through. In practice, likelihood
+**Why it appears here.** §1.1 states the problem. §6.2 works it through. In practice, likelihood
 improvement is not evidence, information criteria over-select, and the parametric
-bootstrap is the only routinely correct route. §6.4 applies them to choosing the number of states.
+bootstrap is the only routinely correct route. §4.4 applies them to choosing the number of states.
 
 **Deeper.** Davies, "Hypothesis Testing When a Nuisance Parameter Is Present Only
-Under the Alternative," *Biometrika* 74(1) (1987), 33–43. Then [Hansen (1992)](https://users.ssc.wisc.edu/~behansen/papers/jae_92.html){target="_blank"}, in
-§4.4.
+Under the Alternative," *Biometrika* 74(1) (1987), 33–43. Then [Hansen (1992)](https://users.ssc.wisc.edu/~behansen/papers/jae_92.html){target="_blank"}.
 
 ## A.18 ARCH, GARCH, stochastic volatility, and realised volatility {#a18}
 **The idea.** Several models say that volatility varies over time. They differ
@@ -4813,10 +4149,10 @@ $\varepsilon_t \sim (0, 1)$ i.i.d.:
 - Stochastic volatility: $\ln \sigma_t^2$ follows its own latent
   autoregression driven by a separate innovation. Here the model has a latent
   state to filter, and the state is continuous.
-- DCC (dynamic conditional correlation; Engle, 2002) extends GARCH to many
+- DCC (dynamic conditional correlation) extends GARCH to many
   assets. It models each series' variance separately. It then lets the
   *correlation* matrix follow its own GARCH-like recursion. DCC is the
-  multivariate member of this family, and §12.4's regime-switching DCC extends it.
+  multivariate member of this family, and §10.4's regime-switching DCC extends it.
 - Realised volatility: $\mathrm{RV}_t = \sum_{i} r_{t,i}^2$ summed over
   intraday returns. It is a direct estimate rather than a model. The HAR
   (heterogeneous autoregressive) model regresses future RV on its daily, weekly,
@@ -4826,9 +4162,9 @@ $\varepsilon_t \sim (0, 1)$ i.i.d.:
   parameter and needs no estimation. The rest of this list has to beat this
   baseline. Its half-life is $\ln 2 / (-\ln\lambda)$ bars.
 
-**Why it appears here.** §1.2 names GARCH and stochastic volatility as the continuous alternatives to a regime model. §1.5 distinguishes them from regimes. §5.4 notes
-Hamilton and Susmel's finding that apparent IGARCH persistence is partly
-unmodelled regime switching. §8.7 argues that the continuous models usually win.
+**Why it appears here.** §1.2 names GARCH and stochastic volatility as the continuous alternatives to a regime model. §1.5 distinguishes them from regimes. §3.4 notes
+that apparent IGARCH persistence is partly
+unmodelled regime switching. §6.7 argues that the continuous models usually win.
 
 **Deeper.** Andersen, Bollerslev, Christoffersen & Diebold, "Volatility and
 Correlation Forecasting," *Handbook of Economic Forecasting* vol. 1 (2006).
@@ -4845,13 +4181,12 @@ so that $\sum_k |\rho_k| = \infty$. Equivalently, its spectral density diverges
 at the origin. The canonical model is ARFIMA($p,d,q$), which applies the
 fractional differencing operator $(1-L)^d$ with non-integer $d$.
 
-**Why it appears here.** §2.6 and §7.2 use this result. [Diebold and Inoue (2001)](https://www.nber.org/papers/t0264){target="_blank"} prove that
-stochastic regime switching generates estimated long memory and vice versa, even
+**Why it appears here.** §2.6 and §5.2 use this result. Stochastic regime switching generates estimated long memory and vice versa, even
 asymptotically. The two are near-observationally-equivalent, so a
 likelihood improvement from adding regimes is not evidence that regimes exist.
 
 **Deeper.** Beran, Feng, Ghosh & Kulik, *Long-Memory Processes* (Springer, 2013),
-chapter 1. Also [Diebold & Inoue (2001)](https://www.nber.org/papers/t0264){target="_blank"}, in §4.4.
+chapter 1. Also [Diebold & Inoue (2001)](https://www.nber.org/papers/t0264){target="_blank"}.
 
 ## A.20 Unit roots, non-stationarity, and the break/persistence confusion {#a20}
 **The idea.** A series can fail to return to any fixed level for one of two
@@ -4864,13 +4199,12 @@ root when $\rho = 1$. Then shocks are permanent, the variance grows without
 bound, and the process is non-stationary (it has no time-invariant
 distribution). Tests such as augmented Dickey-Fuller test $H_0: \rho = 1$. A
 trend-stationary with breaks alternative instead has $\rho < 1$ around a
-deterministic level that shifts at a few dates. Perron (1989) showed that
-ignoring a genuine break makes the unit-root null very hard to reject, and
+deterministic level that shifts at a few dates. Ignoring a genuine break makes the unit-root null very hard to reject, and
 conversely.
 
-**Why it appears here.** §2.6 and §4.4 use this literature as the precedent for
-the document's central identification worry. In the unit-root literature
-(Perron), the long-memory literature ([long memory](#a19); Diebold and Inoue)
+**Why it appears here.** §2.6 uses this literature as the precedent for
+the document's central identification worry. In the unit-root literature,
+the long-memory literature ([long memory](#a19))
 and the regime literature alike, occasional breaks look like persistence, and
 persistence looks like breaks. The same confusion appears three times.
 
@@ -4895,13 +4229,13 @@ $p(\rho_t, y_{1:t}) = \sum_{\rho_{t-1}} p(\rho_t \mid \rho_{t-1})\,
 p(y_t \mid \rho_{t-1}, y^{(\rho)})\, p(\rho_{t-1}, y_{1:t-1})$.
 The method forecasts by mixing over run lengths.
 
-**Why it appears here.** §5.6 argues that change-point methods answer the "has it
-changed" question better than regime models do. §12.6 recommends running one
+**Why it appears here.** §3.6 argues that change-point methods answer the "has it
+changed" question better than regime models do. §10.6 recommends running one
 on the strategy returns as the cleanest available test of whether the
 strategy has stopped working.
 
 **Deeper.** Truong, Oudre & Vayatis (2020) is the offline survey. [Adams &
-MacKay (2007)](https://arxiv.org/abs/0710.3742){target="_blank"} covers BOCPD. Both are in §4.5.
+MacKay (2007)](https://arxiv.org/abs/0710.3742){target="_blank"} covers BOCPD.
 
 ## A.22 Clustering: k-means, density-based methods, and distances between distributions {#a22}
 **The idea.** Clustering groups observations without labels, and it requires a
@@ -4923,9 +4257,9 @@ measures the minimum cost of transporting one distribution onto the other.
 Unlike a KL divergence, it is finite and well-behaved for distributions with
 different supports.
 
-**Why it appears here.** §1.5 separates regimes (partitions of time) from cross-sectional clusters. §3.7 and §5.8 treat clustering as one route to regime
+**Why it appears here.** §1.5 separates regimes (partitions of time) from cross-sectional clusters. §3.8 treats clustering as one route to regime
 definition. The document's objection is that plain clustering has no
-persistence term. §5.7's jump penalty adds exactly that term.
+persistence term. §3.7's jump penalty adds exactly that term.
 
 **Deeper.** Campello, Moulavi & Sander, "Density-Based Clustering Based on
 Hierarchical Density Estimates," PAKDD (2013), covers HDBSCAN. Peyré & Cuturi,
@@ -4949,15 +4283,14 @@ $\lambda_1 \ge \dots \ge \lambda_N$. The absorption ratio is
 $\sum_{i=1}^{n} \lambda_i / \sum_{i=1}^{N} \lambda_i$ for a chosen $n$. It is the
 share of total variance explained by the leading components.
 
-**Why it appears here.** §3.6 introduces the turbulence index by name. §5.9 presents both measures as scalar regime indices that need no
+**Why it appears here.** §3.9 presents both measures as scalar regime indices that need no
 latent state and no $K$. It says that if such an index captures most of
 the benefit, the latent-state model is a research project rather than an edge.
-§8.7 lists a turbulence index among the continuous alternatives to fit first.
+§6.7 lists a turbulence index among the continuous alternatives to fit first.
 $\Sigma^{-1}$ is unstable when $N$ approaches the estimation window
 length, so shrink it.
 
-**Deeper.** Kritzman & Li (2010) and Kritzman, Li, Page & Rigobon (2011), both in
-§4.6. For the shrinkage, see Ledoit & Wolf, "Honey, I Shrunk the Sample Covariance Matrix," *Journal of
+**Deeper.** Kritzman & Li (2010) and Kritzman, Li, Page & Rigobon (2011). For the shrinkage, see Ledoit & Wolf, "Honey, I Shrunk the Sample Covariance Matrix," *Journal of
 Portfolio Management* 30(4) (2004), 110–119.
 
 ## A.24 Bayesian nonparametrics: Dirichlet processes and the sticky HDP-HMM {#a24}
@@ -4978,14 +4311,13 @@ adds $\kappa$ to the self-transition weight. This encodes a prior belief in
 persistence and prevents the rapid state-switching that plain HDP-HMMs tend to
 produce.
 
-**Why it appears here.** §6.4 offers this as the principled answer to "how many
-regimes". §4.2 recommends [Fox et al. (2011)](https://arxiv.org/abs/0905.2592){target="_blank"}. The document's reservation is
+**Why it appears here.** §4.4 offers this as the principled answer to "how many
+regimes". The document's reservation is
 practical rather than theoretical. The method returns more states than a trading
 decision can use.
 
 **Deeper.** Teh & Jordan, "Hierarchical Bayesian Nonparametric Models with
-Applications," in *Bayesian Nonparametrics* (CUP, 2010). [Fox et al. (2011)](https://arxiv.org/abs/0905.2592){target="_blank"}, in
-§4.2.
+Applications," in *Bayesian Nonparametrics* (CUP, 2010). [Fox et al. (2011)](https://arxiv.org/abs/0905.2592){target="_blank"}.
 
 ## A.25 The Sharpe ratio, the information coefficient, and their standard errors {#a25}
 **The idea.** This entry covers the standard performance measures and, more
@@ -5000,16 +4332,16 @@ years its estimator has approximate standard error
 $$\operatorname{se}(\hat S) \approx \sqrt{\frac{1 + S^2/2}{y}},$$
 
 Under these assumptions, increasing sampling frequency over a fixed calendar span leaves the standard error unchanged.
-This is the same asymmetry as §8.1. Serial correlation and non-normality inflate
+This is the same asymmetry as §6.1. Serial correlation and non-normality inflate
 it further. The
 information coefficient is the cross-sectional correlation between forecast
 and realised return. The fundamental law of active management relates it to
 the achievable information ratio as $\mathrm{IR} \approx \mathrm{IC}\sqrt{N}$ for
 $N$ independent bets.
 
-**Why it appears here.** §5.1 and §6.11 quote Sharpe ratios and their error first. §11.5 shows that four years of turbulent time gives
+**Why it appears here.** §3.1 and §4.11 quote Sharpe ratios and their error first. §9.5 shows that four years of turbulent time gives
 $\operatorname{se}(\hat S) \approx 0.53$, so within-regime performance claims are
-mostly noise. §8.3 and §8.4 report Sharpe ratios throughout. §6.11 quotes the standard error of a Sharpe ratio over 81 years of data.
+mostly noise. §6.3 and §6.4 report Sharpe ratios throughout. §4.11 quotes the standard error of a Sharpe ratio over 81 years of data.
 
 **Deeper.** Lo, "The Statistics of Sharpe Ratios," *Financial Analysts Journal*
 58(4) (2002), 36–52. It includes the correction for serial correlation.
@@ -5032,13 +4364,13 @@ decomposition splits unexpected returns into news about future cash flows and
 news about future discount rates. The empirical finding is that most price
 variation is discount-rate variation. So expected returns move a great deal
 over time. That variation is what makes conditional and regime-based models worth
-considering at all. A no-arbitrage objective in a machine-learning model (§5.10) means
+considering at all. A no-arbitrage objective in a machine-learning model (§3.10) means
 training the model so that its implied $M$ prices the assets, rather than fitting
 returns directly.
 
 **Why it appears here.** §2.1 (intermediary net worth as a priced state
-variable), §2.5 (Fama-French and Cochrane on cyclical expected returns), and
-§5.10 (Chen, Pelger and Zhu's end-to-end objective).
+variable), §2.5 (cyclical expected returns), and
+§3.10 (the end-to-end objective).
 
 **Deeper.** Cochrane, *Asset Pricing*, rev. ed. (Princeton, 2005), chapters 1
 and 20. Cochrane, "Presidential Address: Discount Rates," *Journal of Finance*
@@ -5051,7 +4383,7 @@ money and face margin calls. They can be forced to liquidate exactly when the
 opportunity is best. This can make mispricings self-reinforcing rather than
 self-correcting.
 
-**Formally.** Shleifer and Vishny (1997) model an arbitrageur whose capital
+**Formally.** The standard model has an arbitrageur whose capital
 depends on past performance. An adverse price move causes withdrawals. The
 withdrawals force liquidation, which moves the price further in the same adverse
 direction. This feedback loop amplifies the price impact of a shock instead of
@@ -5093,7 +4425,7 @@ Intermediaries' leverage limits, margin requirements, and VaR budgets are
 inequality constraints. So "constrained" and "unconstrained" are two
 states.
 
-**Deeper.** Boyd & Vandenberghe, *Convex Optimization* (CUP, 2004), section 5.5. Then
+**Deeper.** Boyd & Vandenberghe, *Convex Optimization* (CUP, 2004), section 3.5. Then
 Brunnermeier & Pedersen (2009) for the financial mechanism.
 
 ## A.29 Dataset shift: covariate shift, concept drift, prior shift {#a29}
@@ -5111,18 +4443,18 @@ $p_{\text{te}}(x, y)$, and factor $p(x, y) = p(x)\,p(y \mid x)$. Then:
 - Prior / label shift: $p(y)$ changes with $p(x \mid y)$ fixed. This is the
   reverse factorisation, and the natural model for classification when class
   frequencies move.
-- Conditional-scale drift: §9.1 coins this term, which is not standard
+- Conditional-scale drift: §7.1 coins this term, which is not standard
   terminology, for the
   case where $\mathbb{E}[y \mid x]$ is fixed but $\operatorname{Var}(y \mid x)$
   changes. Formally it is a kind of concept drift under a distributional loss.
   It leaves the conditional *mean* function untouched, and its remedy is
   entirely different. So the document separates it.
 
-**Why it appears here.** §9.1 and §9.2 use this taxonomy as the decision rule for
-choosing an integration scheme. §9.3 explains that a regime feature
+**Why it appears here.** §7.1 and §7.2 use this taxonomy as the decision rule for
+choosing an integration scheme. §7.3 explains that a regime feature
 addresses only concept drift, which is why it so often does nothing.
 
-**Deeper.** Quiñonero-Candela et al. (2009) and [Gama et al. (2014)](https://mpechen.win.tue.nl/publications/pubs/Gama_ACMCS_AdaptationCD_accepted.pdf){target="_blank"}, both in §4.7.
+**Deeper.** Quiñonero-Candela et al. (2009) and [Gama et al. (2014)](https://mpechen.win.tue.nl/publications/pubs/Gama_ACMCS_AdaptationCD_accepted.pdf){target="_blank"}.
 
 ## A.30 Importance weighting and effective sample size {#a30}
 **The idea.** If the training distribution differs from the target distribution,
@@ -5131,7 +4463,7 @@ but expensive. It concentrates the fit on fewer effective observations.
 
 **Formally.** Under covariate shift with $p(y \mid x)$ unchanged, weighting each
 training point by $w(x) = p_{\text{te}}(x)/p_{\text{tr}}(x)$ makes the weighted
-training risk an unbiased estimate of the test risk (Shimodaira, 2000). The
+training risk an unbiased estimate of the test risk. The
 variance of a weighted estimator grows with the dispersion of the weights. The
 standard summary of that dispersion is the effective sample size
 
@@ -5142,12 +4474,12 @@ specified, the unweighted MLE is already consistent under covariate shift.
 Weighting then adds variance and brings no benefit. Weighting helps only under
 misspecification or in finite samples.
 
-**Why it appears here.** §9.1's counterintuitive row, and §10.3. In §10.3,
+**Why it appears here.** §7.1's counterintuitive row, and §8.3. In §8.3,
 $n_{\text{eff}}$ is the number to quote in place of $T$ after any
 weighting scheme. An exponential-decay half-life of 5 years on 20 years of daily
 data leaves roughly 3,200 effective observations out of 5,040.
 
-**Deeper.** Shimodaira (2000) in §4.7. Sugiyama, Krauledat & Müller, "Covariate
+**Deeper.** Shimodaira (2000). Sugiyama, Krauledat & Müller, "Covariate
 Shift Adaptation by Importance Weighted Cross Validation," *JMLR* 8 (2007),
 985–1005.
 
@@ -5170,10 +4502,10 @@ $w_k \to 0$ (complete pooling) when estimation noise dominates. This is the
 James-Stein phenomenon in its interpretable form. Shrinkage toward a common mean
 strictly improves total MSE when groups are numerous and individually noisy.
 
-**Why it appears here.** §6.10 first applies a pooling rule (equal state means,
-switching covariances). §9.5 turns the identification asymmetry into this
+**Why it appears here.** §4.10 first applies a pooling rule (equal state means,
+switching covariances). §7.5 turns the identification asymmetry into this
 decision rule: pool the mean model across regimes ($\tau^2$ small against $v$),
-and subset the risk model ($\tau^2 \gg v$). §10.4 gives methods (linear,
+and subset the risk model ($\tau^2 \gg v$). §8.4 gives methods (linear,
 boosting, network) that implement partial pooling in practice.
 
 **Deeper.** Gelman & Hill, *Data Analysis Using Regression and
@@ -5187,31 +4519,29 @@ ones). A model built on them generalises to environments practitioners have neve
 
 **Formally.** Given data from environments $e \in \mathcal{E}$, invariant
 causal prediction seeks the subsets $\mathcal{S}$ of predictors for which
-$Y^e \mid X^e_{\mathcal{S}} = x$ has the same distribution for all $e$. [Peters,
-Bühlmann and Meinshausen (2016)](https://web.math.ku.dk/~peters/jonas_files/InvariantCausalPrediction.pdf){target="_blank"} test this hypothesis for each candidate subset
-and take the intersection of the accepted ones. This gives conservative
+$Y^e \mid X^e_{\mathcal{S}} = x$ has the same distribution for all $e$. Invariant causal prediction tests this hypothesis for each candidate subset
+and takes the intersection of the accepted ones. This gives conservative
 confidence sets for the causal predictors. Invariant risk minimization is the
 gradient-based relaxation. It finds a representation $\Phi$ such that a single
 classifier $w$ is simultaneously optimal when applied to $\Phi$ in every
 environment. It enforces this by penalising $\sum_e \lVert \nabla_{w \mid w=1} R^e(w \cdot \Phi)\rVert^2$.
 
-**Why it appears here.** §9.6 and §10.6 argue that this is the best-value
+**Why it appears here.** §7.6 and §8.6 argue that this is the best-value
 underused idea available. It uses regimes as *environments* to filter features
 for robustness, not as conditions to adapt to. That use matches what a
 forty-episode sample can support far better.
 
-**Deeper.** [Peters, Bühlmann & Meinshausen (2016)](https://web.math.ku.dk/~peters/jonas_files/InvariantCausalPrediction.pdf){target="_blank"} and [Arjovsky et al. (2019)](https://arxiv.org/abs/1907.02893){target="_blank"},
-both in §4.7. Rosenfeld, Ravikumar & Risteski (2021) cover IRM's failure
+**Deeper.** [Peters, Bühlmann & Meinshausen (2016)](https://web.math.ku.dk/~peters/jonas_files/InvariantCausalPrediction.pdf){target="_blank"} and [Arjovsky et al. (2019)](https://arxiv.org/abs/1907.02893){target="_blank"}. [Rosenfeld, Ravikumar & Risteski (2021)](https://arxiv.org/abs/2010.05761){target="_blank"} cover IRM's failure
 modes.
 
 ## A.33 Gradient boosting: what the model class can and cannot represent {#a33}
 **The idea.** A boosted tree ensemble builds a prediction as a sum of small
 decision trees, each fitted to the errors of the ones before it. Two structural
-properties of that class drive everything in §10.8. Trees split on thresholds, so
+properties of that class drive everything in §8.8. Trees split on thresholds, so
 they are invariant to monotone rescaling of features. Trees are piecewise
 constant, so they cannot extrapolate.
 
-**Formally.** Gradient boosting (Friedman, 2001) fits
+**Formally.** Gradient boosting fits
 $F_M(x) = F_0(x) + \nu\sum_{m=1}^{M} h_m(x)$, where each $h_m$ is a
 regression tree fitted to the negative gradient of the loss at the current
 prediction and $\nu$ is the learning rate. A tree of depth $d$ represents
@@ -5222,19 +4552,19 @@ supply is exactly representable from $x_j$ alone and adds no function to the
 class. Because leaves hold constants, the prediction for $x_j$ outside the
 training range equals the boundary leaf's value at any distance beyond that range.
 
-**Why it appears here.** §9.3 uses the tree's freedom to place its own threshold to explain why a regime dummy has little importance. §10.8 makes the redundancy of a threshold-derived
+**Why it appears here.** §7.3 uses the tree's freedom to place its own threshold to explain why a regime dummy has little importance. §8.8 makes the redundancy of a threshold-derived
 regime feature precise. It identifies the inability to extrapolate as the
 most serious regime-related weakness of GBTs and prescribes trailing
-normalisation or ranking as the fix. §10.4's `init_score` method uses the fact
+normalisation or ranking as the fix. §8.4's `init_score` method uses the fact
 that boosting starts from an arbitrary offset $F_0$.
 
 **Deeper.** Friedman, "Greedy Function Approximation: A Gradient Boosting
 Machine," *Annals of Statistics* 29(5) (2001), 1189–1232. [Grinsztajn et al.
-(2022)](https://arxiv.org/abs/2207.08815){target="_blank"}, in §4.7, explains why trees keep performing best on tabular data.
+(2022)](https://arxiv.org/abs/2207.08815){target="_blank"}, explains why trees keep performing best on tabular data.
 
 ## A.34 Neural-network components: recurrence, switching dynamics, and ensembles {#a34}
-**The idea.** This entry covers the deep-learning components that §5.10 and
-§10.7 name in passing. None is specific to finance.
+**The idea.** This entry covers the deep-learning components that §3.10 and
+§8.7 name in passing. None is specific to finance.
 
 **Formally.**
 
@@ -5248,7 +4578,7 @@ Machine," *Annals of Statistics* 29(5) (2001), 1189–1232. [Grinsztajn et al.
   dynamical system* over a continuous latent state. Its discrete
   transitions depend on that continuous state: $\Pr(s_t \mid s_{t-1}, h_{t-1})$.
   Hamilton's model is the special case with no continuous state and
-  state-independent transitions. The TVTP model of §6.6 is the case where the
+  state-independent transitions. The TVTP model of §4.6 is the case where the
   continuous driver is observed.
 - Deep ensembles and MC dropout. Deep ensembles train several networks from
   different random initialisations and take the spread of their predictions as an
@@ -5261,14 +4591,14 @@ Machine," *Annals of Statistics* 29(5) (2001), 1189–1232. [Grinsztajn et al.
   meta-learning trains parameters so that a few gradient steps on new data
   perform well, at the cost of a nested optimisation.
 
-**Why it appears here.** §3.7 and §5.10 and §10.7 (learned and switching latent states,
-adversarial invariance, meta-learning) and §10.8 (cheap uncertainty for sizing).
+**Why it appears here.** §3.10 and §8.7 (learned and switching latent states,
+adversarial invariance, meta-learning) and §8.8 (cheap uncertainty for sizing).
 The chapter's verdict on all of them is the same. The methods are correct, but
 the available sample size rarely supports them. Ensembling is a partial
 exception because it is nearly free.
 
 **Deeper.** Hochreiter & Schmidhuber, "Long Short-Term Memory," *Neural
-Computation* 9(8) (1997), 1735–1780. [Linderman et al. (2017)](https://proceedings.mlr.press/v54/linderman17a.html){target="_blank"}, in §4.7.
+Computation* 9(8) (1997), 1735–1780. [Linderman et al. (2017)](https://proceedings.mlr.press/v54/linderman17a.html){target="_blank"}.
 Lakshminarayanan, Pritzel & Blundell, ["Simple and Scalable Predictive
 Uncertainty Estimation Using Deep Ensembles"](https://arxiv.org/abs/1612.01474),
 NeurIPS 2017.
@@ -5291,12 +4621,12 @@ inference. Layer normalisation standardises across the features of a single
 example. So it uses no cross-sample statistics and is unaffected by a shift in
 the input distribution at inference.
 
-**Why it appears here.** §10.8 argues that FiLM is the right injection point for
+**Why it appears here.** §8.8 argues that FiLM is the right injection point for
 a regime posterior. Batch norm's running statistics are calibrated to the
 training regime. This makes batch norm an easily overlooked source of
 distribution-shift failure.
 
-**Deeper.** [Perez et al. (2018)](https://ojs.aaai.org/index.php/AAAI/article/view/11671){target="_blank"}, in §4.7. Dumoulin et al., ["Feature-wise
+**Deeper.** [Perez et al. (2018)](https://ojs.aaai.org/index.php/AAAI/article/view/11671){target="_blank"}. Dumoulin et al., ["Feature-wise
 Transformations"](https://distill.pub/2018/feature-wise-transformations/),
 *Distill* (2018), for the unifying view.
 
@@ -5315,15 +4645,14 @@ Sparse gating keeps only the top few $g_k$ nonzero for efficiency. It then
 needs an auxiliary load-balancing loss to prevent expert collapse, where the
 gate routes everything to one expert.
 
-**Why it appears here.** §10.5. Soft gating dominates hard selection. The
+**Why it appears here.** §8.5. Soft gating dominates hard selection. The
 prediction path stays continuous through a
-transition, so turnover is bounded exactly where confidence is lowest. §7.2
+transition, so turnover is bounded exactly where confidence is lowest. §5.2
 records that a smooth-transition model is exactly (for the conditional mean) a
 two-expert MoE with a logistic gate on one observable. It also records that a covariate-driven HMM whose
-transitions ignore the current state is an MoE too (§6.6).
+transitions ignore the current state is an MoE too (§4.6).
 
-**Deeper.** Jacobs, Jordan, Nowlan & Hinton (1991) and [Shazeer et al. (2017)](https://arxiv.org/abs/1701.06538){target="_blank"},
-both in §4.7.
+**Deeper.** Jacobs, Jordan, Nowlan & Hinton (1991) and [Shazeer et al. (2017)](https://arxiv.org/abs/1701.06538){target="_blank"}.
 
 ## A.37 Variational inference and the evidence lower bound {#a37}
 **The idea.** Exact Bayesian inference over a latent variable requires an
@@ -5344,9 +4673,9 @@ per-datapoint
 optimisation with a neural network $q_\phi(z \mid y)$ that outputs the approximate
 posterior directly. This network is the "encoder" of a variational autoencoder.
 
-**Why it appears here.** §5.10's deep state-space models are trained this way.
-§5.10 warns that variational approximation error adds one more source of
-uncertainty on top of every identification problem in §8. It is also the
+**Why it appears here.** §3.10's deep state-space models are trained this way.
+§3.10 warns that variational approximation error adds one more source of
+uncertainty on top of every identification problem in §6. It is also the
 setting in which [posterior collapse](#a38) occurs.
 
 **Deeper.** Blei, Kucukelbir & McAuliffe, ["Variational Inference: A Review for
@@ -5367,8 +4696,8 @@ information about the data, and the encoder ignores its input.
 The loss does not signal this. The ELBO looks healthy throughout, because the
 decoder alone explains the data.
 
-**Why it appears here.** §5.10 lists it as the first failure mode of learned
-latent-state models. §10.7 gives the diagnostic: ablate the latent and confirm that
+**Why it appears here.** §3.10 lists it as the first failure mode of learned
+latent-state models. §8.7 gives the diagnostic: ablate the latent and confirm that
 performance degrades. In the financial setting the second diagnostic
 matters just as much. Regress the learned state on realised volatility and check
 whether it contains anything beyond a noisy volatility proxy.
@@ -5393,11 +4722,11 @@ splits by choosing $k$ of $N$ contiguous groups as test blocks and applying
 purging and embargo throughout. It thereby yields a *distribution* of backtest
 paths rather than a single one.
 
-**Why it appears here.** In §11.3, the third failure of $k$-fold is persistent
+**Why it appears here.** In §9.3, the third failure of $k$-fold is persistent
 regimes appearing on both sides of every fold boundary. Purging does not fix
-this failure. It requires walk-forward or leave-one-episode-out instead. §5.11 raises the overlapping-label problem first, for supervised regime labels.
+this failure. It requires walk-forward or leave-one-episode-out instead. §3.11 raises the overlapping-label problem first, for supervised regime labels.
 
-**Deeper.** López de Prado (2018), chapters 7 and 12, in §4.8.
+**Deeper.** López de Prado (2018), chapters 7 and 12.
 
 ## A.40 Multiple testing, selection bias, and the deflated Sharpe ratio {#a40}
 **The idea.** If practitioners try many strategies and report the best, the best one looks
@@ -5413,13 +4742,12 @@ computes the probability that an observed Sharpe exceeds what selection alone
 would produce. It adjusts for the number of trials, the variance across trials,
 the sample length, and the skewness and kurtosis of returns.
 
-**Why it appears here.** §3.6 and §5.5 flag unadjusted specification search. §11.6 corrects for it. Regime work multiplies trials fast: $K$ regimes
-times $M$ specifications times $W$ windows. §11.5's standard error of 0.53
+**Why it appears here.** §3.5 flags unadjusted specification search. §9.6 corrects for it. Regime work multiplies trials fast: $K$ regimes
+times $M$ specifications times $W$ windows. §9.5's standard error of 0.53
 for a four-year crisis sample means that twenty honest trials produce an expected best
 crisis Sharpe near 1.0 from pure noise.
 
-**Deeper.** [Bailey & López de Prado (2014)](https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf){target="_blank"} and Harvey, Liu & Zhu (2016), both in
-§4.8.
+**Deeper.** [Bailey & López de Prado (2014)](https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf){target="_blank"} and Harvey, Liu & Zhu (2016).
 
 ## A.41 The block and stationary bootstrap {#a41}
 **The idea.** Resampling observations independently destroys serial dependence.
@@ -5428,12 +4756,12 @@ resample contiguous stretches instead.
 
 **Formally.** The moving block bootstrap resamples blocks of fixed length
 $\ell$ with replacement and concatenates them. The stationary bootstrap
-(Politis & Romano, 1994) uses geometrically distributed block lengths with mean
+uses geometrically distributed block lengths with mean
 $1/q$. This makes the resampled series stationary. Consistency requires
 $\ell \to \infty$ with $\ell/T \to 0$. In practice $\ell$ must exceed the
 dependence horizon practitioners wish to preserve.
 
-**Why it appears here.** §11.4's shuffled-regime control resamples the state path in blocks. §11.6 warns that if the block length is shorter than
+**Why it appears here.** §9.4's shuffled-regime control resamples the state path in blocks. §9.6 warns that if the block length is shorter than
 the regime half-life, the bootstrap null contains no regimes, and any regime
 strategy will look significant against it. The block length defines the
 hypothesis being tested. It is not a nuisance parameter here.
@@ -5469,12 +4797,12 @@ variance. The Newey–West estimator is the standard example. The standard
 error of $\bar d$ then remains valid when the loss differentials are
 serially correlated, as daily ones are.
 
-**Why it appears here.** §11.6 ranks the fluctuation test as the most useful
+**Why it appears here.** §9.6 ranks the fluctuation test as the most useful
 diagnostic in the document. A regime-aware model should have
 its advantage *concentrated in the regime it was designed for*, and the test
-shows whether it does. §6.9 and §6.11 compare density forecasts this way, with Newey–West standard errors.
+shows whether it does. §4.9 and §4.11 compare density forecasts this way, with Newey–West standard errors.
 
-**Deeper.** Giacomini & White (2006) and [Giacomini & Rossi (2010)](https://ideas.repec.org/p/duk/dukeec/08-4.html){target="_blank"}, both in §4.8.
+**Deeper.** Giacomini & White (2006) and [Giacomini & Rossi (2010)](https://ideas.repec.org/p/duk/dukeec/08-4.html){target="_blank"}.
 Rossi, "Forecasting in the Presence of Instabilities," *Journal of Economic
 Literature* 59(4) (2021), 1135–1190, is the survey.
 
@@ -5488,19 +4816,18 @@ non-conformity scores $s_i = |y_i - \hat f(x_i)|$ on it. It forms the interval
 $\hat f(x) \pm \hat q_{1-\alpha}$, where $\hat q_{1-\alpha}$ is the empirical
 $(1-\alpha)$ quantile of the scores. Under exchangeability this has marginal
 coverage at least $1 - \alpha$ regardless of the model. Exchangeability fails
-under distribution shift. So adaptive conformal inference ([Gibbs & Candès,
-2021](https://arxiv.org/abs/2106.00170){target="_blank"}) updates the nominal level online,
+under distribution shift. So adaptive conformal inference updates the nominal level online,
 $\alpha_{t+1} = \alpha_t + \eta(\alpha - \mathbb{1}[y_t \notin C_t])$.
 This recovers the long-run coverage rate without any distributional assumption.
 
-**Why it appears here.** §10.8. It is the only tool in this document that
+**Why it appears here.** §8.8. It is the only tool in this document that
 offers a guarantee holding *under* shift rather than a method that tries to
 adapt to it. Its output is an interval that widens in unfamiliar conditions.
 That interval is directly usable as a sizing input.
 
 **Deeper.** Angelopoulos & Bates, ["A Gentle Introduction to Conformal Prediction
 and Distribution-Free Uncertainty Quantification"](https://arxiv.org/abs/2107.07511),
-arXiv:2107.07511; [Gibbs & Candès (2021)](https://arxiv.org/abs/2106.00170){target="_blank"} in §4.7.
+arXiv:2107.07511; [Gibbs & Candès (2021)](https://arxiv.org/abs/2106.00170){target="_blank"}.
 
 ## A.44 Real-time data vintages {#a44}
 **The idea.** Macroeconomic statistics are estimates, published with a lag and
@@ -5517,8 +4844,8 @@ series' own standard deviation. Statistical agencies revise initial releases of
 quarterly GDP for years.
 
 **Why it appears here.** §1.5's note on NBER recession dates, which are announced
-6–18 months after the turning points they label. §6.6, which requires real-time
-vintages for macro covariates. §11.2's leak 8. Any regime
+6–18 months after the turning points they label. §4.6, which requires real-time
+vintages for macro covariates. §9.2's leak 8. Any regime
 model that conditions on macro data and does not use vintages is conditioning on
 information that did not exist.
 
@@ -5544,10 +4871,10 @@ $\operatorname{Var} = \sum_k \xi^{(k)}\sigma_k^2 + \sum_k \xi^{(k)}(\mu_k - \bar
 The variance is a within-state term plus a between-state term. The between-state
 term reflects uncertainty about which state practitioners are in.
 
-**Why it appears here.** §12.1 argues that a regime posterior should feed these
-moments, not an argmax label. §7.2 records the corollary that
+**Why it appears here.** §10.1 argues that a regime posterior should feed these
+moments, not an argmax label. §5.2 records the corollary that
 every volatility-targeted strategy is already regime-conditional with a continuum
-of states. §6.10 extends the two-moment decomposition, which is the law of total variance, to cumulative returns over $h$ bars.
+of states. §4.10 extends the two-moment decomposition, which is the law of total variance, to cumulative returns over $h$ bars.
 
 **Deeper.** MacLean, Thorp & Ziemba, eds., *The Kelly Capital Growth Investment
 Criterion* (World Scientific, 2011), part I.
@@ -5570,13 +4897,13 @@ linear. Trade a constant fraction of the way toward an aim portfolio. The aim
 portfolio is a weighted average of current and expected future frictionless
 targets, and it overweights slowly decaying signals.
 
-**Why it appears here.** §12.2. The cube-root scaling matters because people
+**Why it appears here.** §10.2. The cube-root scaling matters because people
 consistently over-widen bands in response to cost estimates. The aim-portfolio
 result matters because regime signals decay fast (§1.3). They therefore deserve
 *less* weight in the aim than their raw strength suggests.
 
 **Deeper.** Constantinides (1986) and Gârleanu & Pedersen (2013), both cited in
-§12. Davis & Norman, "Portfolio Selection with Transaction Costs," *Mathematics
+§10. Davis & Norman, "Portfolio Selection with Transaction Costs," *Mathematics
 of Operations Research* 15(4) (1990), 676–713, covers the continuous-time band.
 
 ---

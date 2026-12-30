@@ -58,7 +58,7 @@ The chapter claims that one decomposition organises the whole subject. A bond's 
 - Part VI (§16) — default. What happens when a borrower cannot pay, for companies and for countries.
 - Part VII (§17–§19) — investing. Constructing a bond portfolio, a consolidated list of the ways people lose money in this asset class, and a synthesis.
 
-§20 is the reference list, grouped by kind. Appendix A collects the concepts that the main text relies on without fully developing them. It orders them so that each concept builds on the earlier ones.
+§20 records where the results come from. The body does not depend on it, and a reader can skip it. §21 lists the references. Appendix A collects the concepts that the main text relies on without fully developing them. It orders them so that each concept builds on the earlier ones.
 
 Four sections provide the main prerequisites for portfolio decisions. §1.4 states the three identities that the rest of the chapter builds on. §6.4 explains why yield to maturity is not the expected return. §7.5 defines the cushion, which is how much of a sell-off a bond's yield can absorb. §14 covers what bonds do and do not do for an equity portfolio.
 
@@ -172,7 +172,8 @@ Part VII — Investing
 
 Reference
 
-20. [References](#20-references)
+20. [Literature](#literature)
+21. [References](#20-references)
 - [Appendix A — Concepts and prerequisites](#appendix-a)
 
 ---
@@ -353,9 +354,9 @@ Half of the market's behaviour comes from the borrower's side, which investors u
 
 Governments issue because they spend more than they collect in taxes, and they must fund the difference. A government also issues the currency it borrows in, which no other borrower does. For this reason a government borrowing in its own currency is in a different risk category from every other borrower (§4.2). Governments also issue because investors demand the product. The financial system needs safe, liquid collateral. Persistent evidence shows that investors pay a premium for Treasury securities over and above their cash flows. This "convenience yield" is worth perhaps 70 basis points on average ([Krishnamurthy & Vissing-Jorgensen, 2012](https://doi.org/10.1086/666526){target="_blank"}). **[Fact]**
 
-Companies issue because debt is cheaper than equity, for two reasons. First, interest is tax-deductible in most jurisdictions and dividends are not, which is a direct subsidy. Second, debt is a less risky claim, so investors require less return for it. Debt also has an offsetting cost: the company must service it regardless of circumstances. More debt therefore raises the probability of financial distress. The classical treatment of this trade-off begins with [Modigliani & Miller (1958)](https://www.jstor.org/stable/1809766){target="_blank"} and continues through the agency-cost literature ([Jensen & Meckling, 1976](https://doi.org/10.1016/0304-405X(76)90026-X){target="_blank"}; [Myers, 1977](https://doi.org/10.1016/0304-405X(77)90015-0){target="_blank"}). §5.1 summarises it.
+Companies issue because debt is cheaper than equity, for two reasons. First, interest is tax-deductible in most jurisdictions and dividends are not, which is a direct subsidy. Second, debt is a less risky claim, so investors require less return for it. Debt also has an offsetting cost: the company must service it regardless of circumstances. More debt therefore raises the probability of financial distress. Corporate finance calls this the trade-off theory, and adds the costs of conflicts between shareholders and creditors. §5.1 summarises it.
 
-The timing matters to investors. Companies issue when issuing is cheap. Supply is therefore heaviest when spreads are tight and credit standards are loose. [Greenwood & Hanson (2013)](https://doi.org/10.1093/rfs/hht028){target="_blank"} measure the *quality* of issuers coming to market by the share of issuance from low-rated firms. When that quality deteriorates, subsequent excess returns on corporate bonds are low. **[Fact]** The composition of new supply is a usable signal because issuers know more about the cycle than buyers do. The principle is general: in a market where one side chooses when to transact, that side has an edge.
+The timing matters to investors. Companies issue when issuing is cheap. Supply is therefore heaviest when spreads are tight and credit standards are loose. The share of issuance from low-rated firms measures the *quality* of issuers coming to market. When that quality deteriorates, subsequent excess returns on corporate bonds are low ([Greenwood & Hanson, 2013](https://doi.org/10.1093/rfs/hht028){target="_blank"}). **[Fact]** The composition of new supply is a usable signal because issuers know more about the cycle than buyers do. The principle is general: in a market where one side chooses when to transact, that side has an edge.
 
 > ### §1 Key takeaways
 >
@@ -399,7 +400,7 @@ flowchart TB
 
 Before a bond exists, someone decides its shape. Four decisions determine almost everything about how it will behave.
 
-Maturity. Maturity is the time until the principal is repaid. It is the largest single determinant of price volatility. A 30-year bond moves roughly nine times as much per unit of yield change as a 2-year bond (§7.2). Issuers pick maturity by weighing the cost of long-term funding against the risk of having to refinance at a bad time. The choice matters for the market as a whole, because the government's choice of maturity changes the supply of duration that investors must hold ([Greenwood, Hanson & Stein, 2015](https://doi.org/10.1111/jofi.12253){target="_blank"}).
+Maturity. Maturity is the time until the principal is repaid. It is the largest single determinant of price volatility. A 30-year bond moves roughly nine times as much per unit of yield change as a 2-year bond (§7.2). Issuers pick maturity by weighing the cost of long-term funding against the risk of having to refinance at a bad time. The choice matters for the market as a whole, because the government's choice of maturity changes the supply of duration that investors must hold.
 
 Coupon. The coupon is the periodic payment. Issuers usually set it so that the bond prices at or near 100 on the issue date. A bond issued when 10-year yields are 4% carries roughly a 4% coupon. A bond's coupon therefore records the rate level on the issue date. For this reason, bond portfolios accumulated over decades contain very different coupons. Some bonds pay no coupon and sell at a discount to face. These are zero-coupon bonds, and Treasury STRIPS are the standard example.
 
@@ -425,13 +426,13 @@ Bonds overwhelmingly do not trade on exchanges. This surprises people who come f
 
 Two reasons explain this. One is structural, and one is a consequence.
 
-The structural reason is fragmentation. Apple has one common share. A large company may have 40 outstanding bonds with different maturities, coupons and covenants. Most of them do not trade on a given day. The US market has tens of thousands of distinct corporate bond issues against a few thousand listed stocks. No one can maintain a continuous two-sided market in an instrument that trades twice a month. Search and bargaining take its place. [Duffie, Gârleanu & Pedersen (2005)](https://doi.org/10.1111/j.1468-0262.2005.00639.x){target="_blank"} analyse exactly this setting. Their central result is that investors with worse outside options get worse prices. **[Fact]** Retail investors in corporate bonds pay dramatically more than institutions for the same bond on the same day. Retail investors also pay *more* per bond on small trades, which is the opposite of the pattern in the equity market ([Edwards, Harris & Piwowar, 2007](https://doi.org/10.1111/j.1540-6261.2007.01240.x){target="_blank"}).
+The structural reason is fragmentation. Apple has one common share. A large company may have 40 outstanding bonds with different maturities, coupons and covenants. Most of them do not trade on a given day. The US market has tens of thousands of distinct corporate bond issues against a few thousand listed stocks. No one can maintain a continuous two-sided market in an instrument that trades twice a month. Search and bargaining take its place. In a search market, investors with worse outside options get worse prices. **[Fact]** Retail investors in corporate bonds pay dramatically more than institutions for the same bond on the same day. Retail investors also pay *more* per bond on small trades, which is the opposite of the pattern in the equity market ([Edwards, Harris & Piwowar, 2007](https://doi.org/10.1111/j.1540-6261.2007.01240.x){target="_blank"}).
 
-The consequence is opacity. US regulators addressed it in 2002 by requiring corporate bond trades to be reported to TRACE within minutes. The resulting natural experiment produced one of the cleanest results in market microstructure. Transaction costs fell substantially for bonds that entered the system, with no measurable damage to liquidity ([Bessembinder, Maxwell & Venkataraman, 2006](https://doi.org/10.1016/j.jfineco.2005.11.001){target="_blank"}; [Goldstein, Hotchkiss & Sirri, 2007](https://doi.org/10.1093/rfs/hhl020){target="_blank"}). **[Fact]** Transparency helped investors and cost dealers, which is why dealers opposed it.
+The consequence is opacity. US regulators addressed it in 2002 by requiring corporate bond trades to be reported to TRACE within minutes. The resulting natural experiment produced one of the cleanest results in market microstructure. Transaction costs fell substantially for bonds that entered the system, with no measurable damage to liquidity ([Bessembinder, Maxwell & Venkataraman, 2006](https://doi.org/10.1016/j.jfineco.2005.11.001){target="_blank"}). **[Fact]** Transparency helped investors and cost dealers, which is why dealers opposed it.
 
 Since roughly 2015 the corporate bond market has been electronifying. Trading is moving from telephone negotiation to request-for-quote platforms, where an investor queries several dealers simultaneously. It is increasingly moving to all-to-all venues, where investors trade with each other. The economics are those expected when an auction replaces a search. Competition rises, prices tighten, and the largest benefit falls in the liquid part of the market ([Hendershott & Madhavan, 2015](https://doi.org/10.1111/jofi.12185){target="_blank"}). **[Fact]** Portfolio trading executes a basket of hundreds of bonds in one negotiated transaction. It has grown rapidly, and it is closely tied to the ETF market's ability to price baskets (§17.4). **[Practice]**
 
-The on-the-run distinction. In government markets, the most recently issued bond of a given maturity is on-the-run, and everything older is off-the-run. The on-the-run bond is far more liquid, and trading and hedging activity concentrate in it. It therefore trades at a *lower* yield, because buyers give up a few basis points for the ability to transact in size. The gap is a clean measure of the value of liquidity, and it widens sharply in crises ([Amihud & Mendelson, 1991](https://doi.org/10.1111/j.1540-6261.1991.tb04623.x){target="_blank"}; [Longstaff, 2004](https://doi.org/10.1086/386528){target="_blank"}). **[Fact]** The gap also supports a famous trade. Buy the cheap off-the-run bond, sell the expensive on-the-run bond, and wait for convergence. The trade is correct on average. The trade was also a major component of the trading that destroyed Long-Term Capital Management in 1998. Convergence trades funded with borrowed money can require more capital when capital is scarce.
+The on-the-run distinction. In government markets, the most recently issued bond of a given maturity is on-the-run, and everything older is off-the-run. The on-the-run bond is far more liquid, and trading and hedging activity concentrate in it. It therefore trades at a *lower* yield, because buyers give up a few basis points for the ability to transact in size. The gap is a clean measure of the value of liquidity, and it widens sharply in crises. **[Fact]** The gap also supports a famous trade. Buy the cheap off-the-run bond, sell the expensive on-the-run bond, and wait for convergence. The trade is correct on average. The trade was also a major component of the trading that destroyed Long-Term Capital Management in 1998. Convergence trades funded with borrowed money can require more capital when capital is scarce.
 
 ### 2.4 In circulation: coupons, ratings and index membership
 
@@ -459,7 +460,7 @@ Tender offers and exchanges. An issuer may offer to buy its bonds back. It pays 
 
 Most bonds mature. The issuer pays the face value, and the bond ceases to exist. The holder's return over the whole life depends only on the purchase yield and the reinvestment of coupons.
 
-The rest default. §16 covers what happens then in detail. In summary, default starts a process that ends with creditors owning something: cash, new bonds, or equity in the reorganised business. Default is not a binary wipeout. For a senior unsecured corporate bond, the creditors' holding is worth perhaps 40% of face on average. The variation around the average is enormous. Recoveries are also systematically *lower* in the years when defaults are most numerous ([Altman & Kishore, 1996](https://doi.org/10.2469/faj.v52.n6.2040){target="_blank"}; [Acharya, Bharath & Srinivasan, 2007](https://doi.org/10.1016/j.jfineco.2006.05.011){target="_blank"}). **[Fact]** Defaults and low recoveries arrive together. This co-movement makes credit risk a *systemic* exposure rather than a diversifiable one. It is why a credit portfolio's loss distribution has such a long tail.
+The rest default. §16 covers what happens then in detail. In summary, default starts a process that ends with creditors owning something: cash, new bonds, or equity in the reorganised business. Default is not a binary wipeout. For a senior unsecured corporate bond, the creditors' holding is worth perhaps 40% of face on average. The variation around the average is enormous. Recoveries are also systematically *lower* in the years when defaults are most numerous. **[Fact]** Defaults and low recoveries arrive together. This co-movement makes credit risk a *systemic* exposure rather than a diversifiable one. It is why a credit portfolio's loss distribution has such a long tail.
 
 > ### §2 Key takeaways
 >
@@ -519,7 +520,7 @@ Three further properties make the US Treasury market in particular the global re
 - Liquidity. The on-the-run 10-year note trades with bid-ask spreads measured in fractions of a basis point, and at volumes that no other fixed-income instrument approaches.
 - Collateral status. Treasuries are the dominant collateral in the repo market (§3.4). They are therefore a *money-like* asset as well as an investment, used to fund positions across the entire financial system.
 
-The collateral role lowers the yield. Treasuries serve a purpose beyond paying their cash flows, so investors accept a lower yield than the cash flows alone justify. [Krishnamurthy & Vissing-Jorgensen (2012)](https://doi.org/10.1086/666526){target="_blank"} estimate this convenience yield at roughly 70 basis points on average. They show that it varies inversely with the supply of Treasury debt. When the government issues more, the premium shrinks. **[Fact]** A closely related literature finds that the "true" risk-free rate implied by option markets is *above* the Treasury yield. This is the same fact measured differently ([van Binsbergen, Diamond & Grotteria, 2022](https://doi.org/10.1016/j.jfineco.2021.06.012){target="_blank"}). **[Fact]** The practical consequence is that the Treasury curve is the market's reference rate but is not a clean measure of the risk-free rate. It equals the risk-free rate minus a time-varying convenience premium. Practitioners who need a genuine discount curve increasingly use the overnight indexed swap (OIS) curve instead (§8.2).
+The collateral role lowers the yield. Treasuries serve a purpose beyond paying their cash flows, so investors accept a lower yield than the cash flows alone justify. This convenience yield is roughly 70 basis points on average, and it varies inversely with the supply of Treasury debt ([Krishnamurthy & Vissing-Jorgensen, 2012](https://doi.org/10.1086/666526){target="_blank"}). When the government issues more, the premium shrinks. **[Fact]** The "true" risk-free rate implied by option markets is also *above* the Treasury yield. This is the same fact measured differently ([van Binsbergen, Diamond & Grotteria, 2022](https://doi.org/10.1016/j.jfineco.2021.06.012){target="_blank"}). **[Fact]** The practical consequence is that the Treasury curve is the market's reference rate but is not a clean measure of the risk-free rate. It equals the risk-free rate minus a time-varying convenience premium. Practitioners who need a genuine discount curve increasingly use the overnight indexed swap (OIS) curve instead (§8.2).
 
 ### 3.2 The instrument set
 
@@ -554,9 +555,9 @@ $$
 \;-\; \underbrace{(\ell^{\text{TIPS}} - \ell^{\text{nominal}})}_{\substack{\text{relative}\\\text{liquidity}}}
 $$
 
-The difference is called breakeven inflation, and practitioners widely quote it as "what the market expects inflation to be." Breakeven inflation is not expected inflation alone. It equals expected inflation, *plus* the premium investors demand for bearing inflation uncertainty, *minus* the extra liquidity discount on TIPS. TIPS are a far smaller and less liquid market than nominal Treasuries. **[Fact]** Both correction terms are material, and both vary over time. In the autumn of 2008, TIPS breakevens briefly implied *deflation of several percent per year for a decade*. The implied deflation was implausible as a forecast. It mostly reflected a collapse in TIPS liquidity, because leveraged holders had to sell ([Gürkaynak, Sack & Wright, 2010](https://doi.org/10.1257/mac.2.1.70){target="_blank"}; [Fleckenstein, Longstaff & Lustig, 2014](https://doi.org/10.1111/jofi.12032){target="_blank"}).
+The difference is called breakeven inflation, and practitioners widely quote it as "what the market expects inflation to be." Breakeven inflation is not expected inflation alone. It equals expected inflation, *plus* the premium investors demand for bearing inflation uncertainty, *minus* the extra liquidity discount on TIPS. TIPS are a far smaller and less liquid market than nominal Treasuries. **[Fact]** Both correction terms are material, and both vary over time. In the autumn of 2008, TIPS breakevens briefly implied *deflation of several percent per year for a decade*. The implied deflation was implausible as a forecast. It mostly reflected a collapse in TIPS liquidity, because leveraged holders had to sell.
 
-The Fleckenstein–Longstaff–Lustig result is remarkable. A TIPS combined with an inflation swap replicates a nominal Treasury's cash flows almost exactly. Yet the two packages persistently differ in price, sometimes by more than $20 per $100 of face. **[Fact]** This is a large, documented violation of the law of one price in the world's most liquid market. It persists because arbitraging it requires balance sheet, which is scarce when the gap is widest. The lesson recurs throughout Part V: relative-value gaps in fixed income usually result from funding constraints.
+The law of one price fails here too. A TIPS combined with an inflation swap replicates a nominal Treasury's cash flows almost exactly. Yet the two packages persistently differ in price, sometimes by more than $20 per $100 of face ([Fleckenstein, Longstaff & Lustig, 2014](https://doi.org/10.1111/jofi.12032){target="_blank"}). **[Fact]** This is a large, documented violation of the law of one price in the world's most liquid market. It persists because arbitraging it requires balance sheet, which is scarce when the gap is widest. The lesson recurs throughout Part V: relative-value gaps in fixed income usually result from funding constraints.
 
 The practical guidance has three parts.
 
@@ -574,7 +575,7 @@ Three consequences follow, and each explains a part of market behaviour.
 
 Leverage is cheap and therefore ubiquitous. Repo finances a Treasury position at close to the risk-free rate, so the position requires capital equal only to the haircut, often 1–2% for Treasuries. A hedge fund can therefore run a $50 billion Treasury position on $1 billion of capital. Repo financing makes leveraged bond positions a routine feature of the market. It makes the tiny spreads on very safe instruments worth capturing. It also means that positioning in this market is far larger than the capital behind it, and that forced deleveraging can move prices violently (§13.4).
 
-Specific bonds can go "special". Suppose many investors want to short a particular bond, typically the on-the-run issue, because it is the preferred hedging instrument. The bond then becomes scarce as collateral, and lenders of it can demand a lower repo rate. A bond "on special" effectively earns its holder extra income. The market capitalises that income into a higher price and a lower yield ([Duffie, 1996](https://doi.org/10.1111/j.1540-6261.1996.tb02692.x){target="_blank"}). **[Fact]** Part of the on-the-run premium comes from this effect.
+Specific bonds can go "special". Suppose many investors want to short a particular bond, typically the on-the-run issue, because it is the preferred hedging instrument. The bond then becomes scarce as collateral, and lenders of it can demand a lower repo rate. A bond "on special" effectively earns its holder extra income. The market capitalises that income into a higher price and a lower yield. **[Fact]** Part of the on-the-run premium comes from this effect.
 
 The cash–futures basis trade. Treasury futures usually trade slightly rich to the underlying bonds, because many investors prefer the capital efficiency of futures. A levered fund can sell the future, buy the bond, finance the bond in repo and collect the small difference. The gap is a few basis points, so the trade runs at very high leverage. It has grown to a very large scale ([Barth & Kahn, 2025](https://doi.org/10.1016/j.jmoneco.2025.103823){target="_blank"}). The trade is generally stabilising, because it links the futures and cash markets. But in March 2020 the unwinding of these positions contributed significantly to dysfunction in the Treasury market. It remains a continuing concern of financial stability authorities. **[Contested]** The size of the trade is well documented, and analysts debate its precise contribution to March 2020.
 
@@ -584,9 +585,9 @@ Analysts often treat the Treasury market as a frictionless benchmark. Twice in r
 
 The "flash rally" of October 2014. The 10-year yield moved roughly 37 basis points intraday, most of it in a few minutes, with no news to explain it. The official review found no single cause. It identified changes in market structure as contributing conditions: principal trading firms, self-trading, and the withdrawal of dealer liquidity.
 
-March 2020. Demand for cash became so intense that investors sold Treasuries heavily, although Treasuries are normally the asset investors buy in a crisis. Treasury yields *rose* during the worst of the equity collapse. The mechanism combined foreign official selling, mutual fund redemptions and the forced unwinding of levered relative-value positions. All of it reached dealer balance sheets that post-crisis leverage rules constrained. [He, Nagel & Song (2022)](https://doi.org/10.1016/j.jfineco.2021.06.002){target="_blank"} document the resulting "inconvenience yield". Treasuries traded *cheap* to their own derivatives, and the convenience premium inverted. **[Fact]** The Federal Reserve ended the episode by buying roughly $1 trillion of Treasuries in a matter of weeks ([Vissing-Jorgensen, 2021](https://doi.org/10.1016/j.jmoneco.2021.09.005){target="_blank"}).
+March 2020. Demand for cash became so intense that investors sold Treasuries heavily, although Treasuries are normally the asset investors buy in a crisis. Treasury yields *rose* during the worst of the equity collapse. The mechanism combined foreign official selling, mutual fund redemptions and the forced unwinding of levered relative-value positions. All of it reached dealer balance sheets that post-crisis leverage rules constrained. The result was an "inconvenience yield": Treasuries traded *cheap* to their own derivatives, and the convenience premium inverted ([He, Nagel & Song, 2022](https://doi.org/10.1016/j.jfineco.2021.06.002){target="_blank"}). **[Fact]** The Federal Reserve ended the episode by buying roughly $1 trillion of Treasuries in a matter of weeks ([Vissing-Jorgensen, 2021](https://doi.org/10.1016/j.jmoneco.2021.09.005){target="_blank"}).
 
-The lesson of these episodes is that liquidity is a property of the market's capacity for intermediation, not of the instrument. The episodes do not show that Treasuries are dangerous. The bonds were exactly as safe on 18 March 2020 as on 18 February. The balance sheet available to intermediate between buyers and sellers had changed. Every model that treats liquidity as an attribute of a security, rather than a state of the system, will be wrong at the moment it matters. Policymakers actively debate whether the current structure remains adequate as the debt outstanding grows ([Duffie, 2020](https://www.brookings.edu/wp-content/uploads/2020/05/WP62_Duffie_updated.pdf){target="_blank"}).
+The lesson of these episodes is that liquidity is a property of the market's capacity for intermediation, not of the instrument. The episodes do not show that Treasuries are dangerous. The bonds were exactly as safe on 18 March 2020 as on 18 February. The balance sheet available to intermediate between buyers and sellers had changed. Every model that treats liquidity as an attribute of a security, rather than a state of the system, will be wrong at the moment it matters. Policymakers actively debate whether the current structure remains adequate as the debt outstanding grows.
 
 ### 3.6 Government-adjacent markets
 
@@ -652,7 +653,7 @@ Hard-currency debt is denominated in dollars or euros. It carries genuine defaul
 
 Local-currency debt is denominated in the country's own currency. Default risk is lower, for the same reason it is lower for the US: the government can print the currency. But the investor bears the exchange-rate risk. The yield contains three parts: the country's own real rate, its own expected inflation, and a term premium that reflects the volatility of that inflation. The expected inflation is usually higher and more volatile.
 
-Most developing countries were historically unable to borrow abroad in their own currency. Eichengreen and Hausmann named this problem "original sin", and [Eichengreen, Hausmann & Panizza (2003)](https://www.nber.org/papers/w10036){target="_blank"} set out its consequences. The debt is in dollars and the revenue is in local currency, so a currency depreciation *increases* the real debt burden when the economy is weakening. A shock that a floating exchange rate would have absorbed instead becomes a solvency problem. This mechanism underlies most emerging-market crises of the 1980s and 1990s.
+Most developing countries were historically unable to borrow abroad in their own currency. This problem is called "original sin". The debt is in dollars and the revenue is in local currency, so a currency depreciation *increases* the real debt burden when the economy is weakening. A shock that a floating exchange rate would have absorbed instead becomes a solvency problem. This mechanism underlies most emerging-market crises of the 1980s and 1990s.
 
 Original sin has substantially receded. Many major emerging economies now issue most of their debt domestically, in local currency, with developed frameworks of inflation targeting and deeper domestic investor bases. **[Fact]** The local-currency index is therefore now the larger opportunity set. Currency movements account for much of its risk for foreign investors. That distinction governs how to size it in a portfolio (§15.4).
 
@@ -664,12 +665,12 @@ Why sovereigns repay is a deep question with a substantial literature. The answe
 
 When a company defaults, creditors can seize assets through bankruptcy courts. When a country defaults, creditors mostly cannot. A creditor cannot repossess Argentina. A country's repayment therefore needs an explanation other than seizure.
 
-The first answer was reputation ([Eaton & Gersovitz, 1981](https://doi.org/10.2307/2296886){target="_blank"}). Default means losing access to credit markets, and a country that expects to borrow again will pay to preserve that access. [Bulow & Rogoff (1989)](https://www.nber.org/papers/w2623){target="_blank"} then showed that reputation alone is insufficient. A country that defaults and loses access to future borrowing can save what it would have repaid, in a place no creditor can reach. It can then draw on those savings as it would have drawn on new loans. Once the country can self-insure, losing its reputation costs it nothing. Direct costs must therefore sustain repayment: trade sanctions, seizure of assets abroad, and disruption of trade credit and the domestic banking system. **[Fact]** The modern quantitative models build on this result. They generate default as an optimal decision that becomes attractive when output is low ([Arellano, 2008](https://doi.org/10.1257/aer.98.3.690){target="_blank"}).
+The first answer was reputation. Default means losing access to credit markets, and a country that expects to borrow again will pay to preserve that access. Reputation alone is insufficient, however. A country that defaults and loses access to future borrowing can save what it would have repaid, in a place no creditor can reach. It can then draw on those savings as it would have drawn on new loans. Once the country can self-insure, losing its reputation costs it nothing. Direct costs must therefore sustain repayment: trade sanctions, seizure of assets abroad, and disruption of trade credit and the domestic banking system. **[Fact]** The modern quantitative models build on this result. They generate default as an optimal decision that becomes attractive when output is low.
 
 Three practical consequences follow.
 
 - Sovereign repayment incentives. A government defaults when the cost of paying exceeds the cost of not paying. Political and economic costs enter that comparison. For this reason sovereign credit analysis is more political economy than spreadsheet work, and debt ratios predict default far less well than commonly expected.
-- Default is usually partial and negotiated. The outcome is a restructuring with a haircut, and the size of that haircut is the key variable. [Cruces & Trebesch (2013)](https://doi.org/10.1257/mac.5.3.85){target="_blank"} show that after larger haircuts, borrowing spreads are significantly higher and exclusion from markets lasts longer. Countries therefore face a real trade-off. Aggressive restructurings do raise the borrower's later costs. **[Fact]**
+- Default is usually partial and negotiated. The outcome is a restructuring with a haircut, and the size of that haircut is the key variable. After larger haircuts, borrowing spreads are significantly higher and exclusion from markets lasts longer ([Cruces & Trebesch, 2013](https://doi.org/10.1257/mac.5.3.85){target="_blank"}). Countries therefore face a real trade-off. Aggressive restructurings do raise the borrower's later costs. **[Fact]**
 - The legal terms matter. Fifteen years of litigation followed Argentina's default of 2001. In that litigation, holdout creditors used a *pari passu* clause to block payments to the restructured majority. Issuers then widely adopted collective action clauses, which let a supermajority of bondholders bind the minority. A buyer of a sovereign bond should treat the governing law and the CAC threshold as part of the purchase. **[Practice]**
 
 > ### §4 Key takeaways
@@ -692,9 +693,9 @@ Corporate bonds add the credit term to Identity 2. This adds a second dimension 
 
 A company choosing its capital structure faces a trade-off. The trade-off is easy to state and hard to optimise.
 
-For debt: interest is tax-deductible in most jurisdictions, so the corporate tax rate subsidises each dollar of interest. Debt is also a less risky claim than equity, so it costs less. Debt also imposes discipline. A manager who must service debt has less freedom to spend cash unwisely. This is the "free cash flow" argument of [Jensen (1986)](https://www.jstor.org/stable/1818789){target="_blank"}.
+For debt: interest is tax-deductible in most jurisdictions, so the corporate tax rate subsidises each dollar of interest. Debt is also a less risky claim than equity, so it costs less. Debt also imposes discipline. A manager who must service debt has less freedom to spend cash unwisely. This is the "free cash flow" argument.
 
-Against debt: the firm must service it regardless of circumstances. More debt raises the probability of financial distress. Distress is expensive even short of bankruptcy, because customers leave, suppliers tighten terms and talent departs. A heavily indebted firm also suffers debt overhang ([Myers, 1977](https://doi.org/10.1016/0304-405X(77)90015-0){target="_blank"}). Profitable investments may go unmade, because the gains accrue to creditors while shareholders fund the outlay.
+Against debt: the firm must service it regardless of circumstances. More debt raises the probability of financial distress. Distress is expensive even short of bankruptcy, because customers leave, suppliers tighten terms and talent departs. A heavily indebted firm also suffers debt overhang. Profitable investments may go unmade, because the gains accrue to creditors while shareholders fund the outlay.
 
 For a bond investor, a company's leverage is a choice that shows management's intentions. The direction of change in leverage matters more than the level. A firm that deliberately levers up to buy back stock transfers value from bondholders to shareholders. The bond market prices this as "event risk". Covenants restricting dividends and buybacks are therefore worth paying for.
 
@@ -757,7 +758,7 @@ Convertible bonds are the clearest instance of the decomposition into a bond plu
 
 ### 5.5 The key equivalence: credit is a short put on the firm {#merton}
 
-[Merton (1974)](https://doi.org/10.1111/j.1540-6261.1974.tb03058.x){target="_blank"} derived a payoff decomposition for corporate debt.
+The Merton model gives a payoff decomposition for corporate debt.
 
 Consider a firm whose assets are worth $V$. The firm owes a single payment of $F$ at time $T$. At maturity, one of two things happens. If $V_T \ge F$, the firm pays the debt in full, and shareholders keep $V_T - F$. If $V_T < F$, the firm defaults, creditors take the assets, and shareholders get nothing.
 
@@ -796,7 +797,7 @@ Securitised credit is a large market beside corporate bonds, and it works differ
 
 Agency mortgage-backed securities form a major part of the US securitised mortgage market. Fannie Mae, Freddie Mac or Ginnie Mae guarantee a pool of US residential mortgages against default, and the pool is sold as a pass-through security. Credit risk is essentially absent. A principal remaining risk is that homeowners prepay. They refinance when rates fall and keep their mortgages when rates rise. The investor therefore gets the money back exactly when reinvestment is worst, and does not get it back when reinvestment is best. This is a short option position. It is the $o$ term of Identity 2. It makes agency MBS the canonical negatively convex instrument (§7.6).
 
-The consequences reach beyond the asset class, because MBS investors hedge their changing duration by trading Treasuries. When rates fall, mortgages shorten. A holder targeting a fixed duration must then buy duration to replace what it lost. When rates rise, mortgages extend, and the holder must sell. Buying into rallies and selling into sell-offs amplifies moves in both directions. This convexity hedging is a documented driver of Treasury yield volatility ([Hanson, 2014](https://doi.org/10.1016/j.jfineco.2014.05.002){target="_blank"}; [Malkhozov, Mueller, Vedolin & Venter, 2016](https://doi.org/10.1093/rfs/hhv049){target="_blank"}). **[Fact]** It is one of the clearest cases in markets of one market's hedging demand becoming another market's price dynamics.
+The consequences reach beyond the asset class, because MBS investors hedge their changing duration by trading Treasuries. When rates fall, mortgages shorten. A holder targeting a fixed duration must then buy duration to replace what it lost. When rates rise, mortgages extend, and the holder must sell. Buying into rallies and selling into sell-offs amplifies moves in both directions. This convexity hedging is a documented driver of Treasury yield volatility. **[Fact]** It is one of the clearest cases in markets of one market's hedging demand becoming another market's price dynamics.
 
 Non-agency securitisations take real credit risk and divide it into tranches of differing seniority. Examples are CLOs holding leveraged loans, ABS holding auto loans or credit card receivables, and CMBS holding commercial mortgages. The senior tranche absorbs losses last and carries a AAA rating. The equity tranche absorbs them first. Tranching concentrates correlation risk in the senior tranche and does not remove risk. A AAA tranche is safe unless losses are widely correlated. If they are, the tranche is not safe at all. This is precisely what happened to subprime securitisations in 2007–08. The failure came from the rating agencies' assumptions about correlation. Their assumptions about default were not the cause.
 
@@ -1012,7 +1013,7 @@ Per dollar invested, a 30-year bond carries roughly nine times the interest-rate
 
 The third definition is the least known and the most informative. It explains why the same number serves two apparently unrelated purposes.
 
-§6.4 noted that rising yields lower the price and improve reinvestment. The two effects run in opposite directions. A holding period therefore exists at which they exactly offset. At that horizon, terminal wealth is insensitive to what happens to rates. That horizon is the Macaulay duration. [Redington (1952)](https://www.actuaries.org.uk/documents/review-principles-life-office-valuations){target="_blank"} derived the result and called the resulting strategy immunisation.
+§6.4 noted that rising yields lower the price and improve reinvestment. The two effects run in opposite directions. A holding period therefore exists at which they exactly offset. At that horizon, terminal wealth is insensitive to what happens to rates. That horizon is the Macaulay duration. The resulting strategy is called immunisation.
 
 A numerical demonstration follows. Take the 10-year bond, shock yields immediately to some level and reinvest all coupons at that level. The table shows terminal wealth per 100 invested at various horizons. **[Computed]**
 
@@ -1159,11 +1160,11 @@ Two consequences follow.
 
 Duration measures the effect of a parallel move of the whole curve. Curves do not move in parallel. Three extensions cover most of the gap.
 
-Key-rate durations. Instead of one number, compute the sensitivity to a shift at each of several points on the curve, such as 2, 5, 10 and 30 years. A portfolio can have zero total duration and a large exposure to the curve *steepening*. Key-rate durations show that exposure. Aggregate duration does not show it. Empirically, curve movements decompose almost entirely into three factors, level, slope and curvature. These factors account for the great majority of the variance ([Litterman & Scheinkman, 1991](https://doi.org/10.3905/jfi.1991.692347){target="_blank"}). **[Fact]** Three numbers therefore usually suffice.
+Key-rate durations. Instead of one number, compute the sensitivity to a shift at each of several points on the curve, such as 2, 5, 10 and 30 years. A portfolio can have zero total duration and a large exposure to the curve *steepening*. Key-rate durations show that exposure. Aggregate duration does not show it. Empirically, curve movements decompose almost entirely into three factors, level, slope and curvature. These factors account for the great majority of the variance. **[Fact]** Three numbers therefore usually suffice.
 
 Spread duration. For a credit bond, the sensitivity to a move in its *spread* differs from the sensitivity to a move in the underlying government curve. Both use the same computation. The two move for different reasons and often in opposite directions. A 10-year corporate bond might have 7 years of rate duration and 7 years of spread duration, and lose on one while gaining on the other.
 
-Duration times spread (DTS) is the refinement that matters here. Empirically, spreads move *proportionally* and not in parallel. A bond at 500bp moves about five times as much in basis points as a bond at 100bp. The right risk measure for credit is therefore spread duration multiplied by the spread level, and not spread duration alone ([Ben Dor, Dynkin, Hyman, Houweling, van Leeuwen & Penninga, 2007](https://doi.org/10.3905/jpm.2007.674795){target="_blank"}). **[Fact]** This relationship provides a measure for comparing credit exposures with different spreads. Risk budgeting on spread duration alone systematically understates the risk of low-quality holdings.
+Duration times spread (DTS) is the refinement that matters here. Empirically, spreads move *proportionally* and not in parallel. A bond at 500bp moves about five times as much in basis points as a bond at 100bp. The right risk measure for credit is therefore spread duration multiplied by the spread level, and not spread duration alone. The original study comes from authors at a bank that sold credit analytics, and the result has since replicated widely ([Ben Dor, Dynkin, Hyman, Houweling, van Leeuwen & Penninga, 2007](https://doi.org/10.3905/jpm.2007.674795){target="_blank"}). **[Fact]** This relationship provides a measure for comparing credit exposures with different spreads. Risk budgeting on spread duration alone systematically understates the risk of low-quality holdings.
 
 Empirical duration. For high-yield bonds especially, the *measured* sensitivity to Treasury yields is much lower than analytic duration implies. Credit spreads tend to tighten when government yields rise, because improving growth drives both. A high-yield bond with 4 years of analytic duration may behave as if it had one or two. **[Contested]** The effect is well documented but unstable. It reverses in inflation-driven sell-offs, which are the periods when it is needed. 2022 was such a period. Rates rose and spreads widened together, and high-yield investors bore the full duration they thought they had hedged.
 
@@ -1366,7 +1367,7 @@ Long-run averages from rating-agency studies give roughly 60–80% for senior se
 - Whether the assets have value outside the firm. An airline's aircraft have a liquid resale market. A software company's assets are mostly its people, who leave.
 - The state of the industry. This is the important one.
 
-[Acharya, Bharath & Srinivasan (2007)](https://doi.org/10.1016/j.jfineco.2006.05.011){target="_blank"} show that creditors recover significantly less when the defaulting firm's *industry* is distressed, because the natural buyers of its assets are themselves constrained. **[Fact]** Industries tend to be distressed when many of their firms are defaulting. This produces a systematic negative correlation between default rates and recovery rates. The years with the most defaults are also the years with the worst recoveries. [Altman, Brady, Resti & Sironi (2005)](https://doi.org/10.1086/497044){target="_blank"} estimate this relationship directly. **[Fact]**
+Creditors recover significantly less when the defaulting firm's *industry* is distressed, because the natural buyers of its assets are themselves constrained ([Acharya, Bharath & Srinivasan, 2007](https://doi.org/10.1016/j.jfineco.2006.05.011){target="_blank"}). **[Fact]** Industries tend to be distressed when many of their firms are defaulting. This produces a systematic negative correlation between default rates and recovery rates. The years with the most defaults are also the years with the worst recoveries ([Altman, Brady, Resti & Sironi, 2005](https://doi.org/10.1086/497044){target="_blank"}). **[Fact]**
 
 A credit portfolio's bad years are therefore much worse than a model of independent defaults predicts. Default rates and recovery rates, which a simple model treats as separate, move together against the holder. Any credit risk model that assumes a fixed recovery rate understates tail risk by a large margin.
 
@@ -1392,16 +1393,16 @@ Separating these components is the central empirical problem in credit. It is kn
 
 ### 9.5 The credit spread puzzle
 
-The puzzle. Structural models in the Merton tradition (§5.5), calibrated to match observed default rates, recovery rates and equity premia, predict credit spreads far below the observed ones. The gap is largest for investment grade and at short maturities. [Huang & Huang (2012)](https://doi.org/10.1093/rapstu/ras011){target="_blank"} give the canonical statement. They find that credit risk accounts for only a modest fraction of the spread on investment-grade bonds, and that the share rises as quality falls. **[Fact]**
+The puzzle. Structural models in the Merton tradition (§5.5), calibrated to match observed default rates, recovery rates and equity premia, predict credit spreads far below the observed ones. The gap is largest for investment grade and at short maturities. Credit risk accounts for only a modest fraction of the spread on investment-grade bonds, and the share rises as quality falls ([Huang & Huang, 2012](https://doi.org/10.1093/rapstu/ras011){target="_blank"}). **[Fact]**
 
-A complementary decomposition by [Elton, Gruber, Agrawal & Mann (2001)](https://doi.org/10.1111/0022-1082.00324){target="_blank"} finds that expected default loss explains a surprisingly small part of the spread between corporates and Treasuries. A substantial part is US state taxes, which apply to corporate coupon income but not to Treasury income. Most of the rest behaves like a systematic risk premium and moves with the same factors that price equities. **[Fact]**
+Expected default loss also explains a surprisingly small part of the spread between corporates and Treasuries ([Elton, Gruber, Agrawal & Mann, 2001](https://doi.org/10.1111/0022-1082.00324){target="_blank"}). A substantial part is US state taxes, which apply to corporate coupon income but not to Treasury income. Most of the rest behaves like a systematic risk premium and moves with the same factors that price equities. **[Fact]**
 
 The candidate resolutions each have a real case.
 
-- Defaults cluster in bad states. Losing money on bonds at the same moment that equities fall and jobs are at risk is far worse than losing the same amount at random. [Chen, Collin-Dufresne & Goldstein (2009)](https://doi.org/10.1093/rfs/hhn078){target="_blank"} show that a model with the countercyclical risk aversion needed to explain the equity premium also generates realistic credit spreads. That links the two puzzles into one. It is currently the most persuasive explanation. **[Contested]**
-- Skewness and undiversifiability. A credit portfolio's return is negatively skewed by construction (§5.5). The number of names needed to diversify it is far larger than for equities, so investors reasonably demand a premium ([Amato & Remolona, 2003](https://www.bis.org/publ/qtrpdf/r_qt0312.pdf){target="_blank"}). **[Contested]**
-- Illiquidity. Corporate bonds are hard to trade. The illiquid component of the spread is measurable and large, especially in crises ([Bao, Pan & Wang, 2011](https://doi.org/10.1111/j.1540-6261.2011.01655.x){target="_blank"}; [Dick-Nielsen, Feldhütter & Lando, 2012](https://doi.org/10.1016/j.jfineco.2011.10.009){target="_blank"}). **[Fact]**
-- No puzzle exists. A more recent line of work argues that the puzzle is an artefact of calibration choices, and that it largely disappears with better inputs for default probability. **[Contested]**
+- Defaults cluster in bad states. Losing money on bonds at the same moment that equities fall and jobs are at risk is far worse than losing the same amount at random. A model with the countercyclical risk aversion needed to explain the equity premium also generates realistic credit spreads ([Chen, Collin-Dufresne & Goldstein, 2009](https://doi.org/10.1093/rfs/hhn078){target="_blank"}). That links the two puzzles into one. It is currently the most persuasive explanation. **[Contested]**
+- Skewness and undiversifiability. A credit portfolio's return is negatively skewed by construction (§5.5). The number of names needed to diversify it is far larger than for equities, so investors reasonably demand a premium. **[Contested]**
+- Illiquidity. Corporate bonds are hard to trade. The illiquid component of the spread is measurable and large, especially in crises ([Dick-Nielsen, Feldhütter & Lando, 2012](https://doi.org/10.1016/j.jfineco.2011.10.009){target="_blank"}). **[Fact]**
+- No puzzle exists. On another view, the puzzle is an artefact of calibration choices, and that it largely disappears with better inputs for default probability. **[Contested]**
 
 The view taken here, which is a judgment, is that the explanation is a mixture of these factors. The practically important part is the residual and not the decomposition. Over the long run of history, credit spreads have averaged roughly twice realised default losses ([Giesecke, Longstaff, Schaefer & Strebulaev, 2011](https://doi.org/10.1016/j.jfineco.2011.01.011){target="_blank"}). Credit *has* therefore paid a genuine premium. The premium is considerably smaller than the headline spread. It comes with a return distribution that hurts leveraged holders and forced sellers. **[Fact]** Sizing a credit allocation from the quoted spread, and not from the spread net of expected loss, overstates the compensation available for bearing risk.
 
@@ -1413,7 +1414,7 @@ The mechanism is a feedback loop that runs the same way every time. Spreads are 
 
 Analysts most often underweight that last step. **[Practice]** Many corporate defaults are refinancing failures rather than business failures. A company with a viable business and a bond maturing in a closed market defaults. The same company with the same business and no bond maturing for five years does not. This is why the maturity wall, the schedule of upcoming refinancings, is a useful forward-looking indicator. Central bank actions that reopen credit markets reduce defaults so effectively for the same reason.
 
-Two regularities are usable. First, [Greenwood & Hanson (2013)](https://doi.org/10.1093/rfs/hht028){target="_blank"} show that the *quality* of issuers coming to market predicts subsequent credit excess returns. When the share of junk issuance is high, returns are subsequently low. **[Fact]** Second, spreads themselves are mean-reverting and mildly predictive of their own future returns. That is the credit analogue of the carry effect found across asset classes ([Koijen, Moskowitz, Pedersen & Vrugt, 2018](https://doi.org/10.1016/j.jfineco.2017.11.002){target="_blank"}).
+Two regularities are usable. First, the *quality* of issuers coming to market predicts subsequent credit excess returns ([Greenwood & Hanson, 2013](https://doi.org/10.1093/rfs/hht028){target="_blank"}). When the share of junk issuance is high, returns are subsequently low. **[Fact]** Second, spreads themselves are mean-reverting and mildly predictive of their own future returns. That is the credit analogue of the carry effect found across asset classes.
 
 ### 9.7 How practitioners estimate default risk
 
@@ -1450,7 +1451,7 @@ Part III took yields as given and asked what follows. Part IV asks where yields 
 
 ### 10.1 The first split: real and nominal
 
-A lender's real return depends on the purchasing power of the repayments. A loan at 5% while prices rise 3% gains 2% of real buying power. This gives the Fisher relation ([Fisher, 1930](https://www.econlib.org/library/YPDBooks/Fisher/fshToI.html){target="_blank"}):
+A lender's real return depends on the purchasing power of the repayments. A loan at 5% while prices rise 3% gains 2% of real buying power. This gives the Fisher relation:
 
 $$
 \underbrace{y}_{\text{nominal}} \;\approx\; \underbrace{r}_{\text{real}} \;+\; \underbrace{\pi^e}_{\text{expected inflation}}
@@ -1464,9 +1465,9 @@ Splitting the yield this way is useful because different forces determine the tw
 
 The real interest rate is the price that balances the desire to save against the desire to invest. If people want to save more than firms want to invest, the price of capital falls until the two match.
 
-The natural rate, or $r^*$, is the level of the real rate that prevails when the economy is at full employment with stable inflation. Economists cannot observe it. They infer it from the behaviour of output and inflation. [Laubach & Williams (2003)](https://doi.org/10.1162/003465303772815934){target="_blank"} introduced the standard estimation approach, and [Holston, Laubach & Williams (2017)](https://doi.org/10.1016/j.jinteco.2017.01.004){target="_blank"} extended it internationally. Their central finding is the dominant macro-financial fact of the past 40 years: $r^*$ declined substantially, and in nearly every developed economy simultaneously. **[Fact]** Estimates of the US $r^*$ fell from around 3–4% in the 1980s to below 1% by the mid-2010s.
+The natural rate, or $r^*$, is the level of the real rate that prevails when the economy is at full employment with stable inflation. Economists cannot observe it. They infer it from the behaviour of output and inflation. The dominant macro-financial fact of the past 40 years is that $r^*$ declined substantially, and in nearly every developed economy simultaneously ([Holston, Laubach & Williams, 2017](https://doi.org/10.1016/j.jinteco.2017.01.004){target="_blank"}). **[Fact]** Estimates of the US $r^*$ fell from around 3–4% in the 1980s to below 1% by the mid-2010s.
 
-[Rachel & Summers (2019)](https://doi.org/10.1353/eca.2019.0000){target="_blank"} survey the candidate explanations. Demographics raised desired saving. Slower productivity growth reduced desired investment. Rising inequality concentrated income among high savers. Demand for safe assets increased. They add that the natural rate of the private sector would have fallen further still *without* the offsetting rise in government debt and pension spending. **[Contested]** Researchers agree on the direction but not on the relative weights. The measurement is imprecise, and the confidence bands on $r^*$ are very wide.
+Several forces are candidate explanations. Demographics raised desired saving. Slower productivity growth reduced desired investment. Rising inequality concentrated income among high savers. Demand for safe assets increased. The natural rate of the private sector would also have fallen further still *without* the offsetting rise in government debt and pension spending ([Rachel & Summers, 2019](https://doi.org/10.1353/eca.2019.0000){target="_blank"}). **[Contested]** Researchers agree on the direction but not on the relative weights. The measurement is imprecise, and the confidence bands on $r^*$ are very wide.
 
 Three conclusions follow for an investor. First, the familiar level of yields is not a constant of nature. The level is a slowly moving equilibrium, and it can shift by percentage points over a decade. Second, estimates of $r^*$ are too imprecise to trade on directly. The *direction* of revisions still matters, and in the early 2020s those revisions turned upward. Third, the whole framework concerns the real rate. Inflation shocks do not move $r^*$. They move the other term of the Fisher relation.
 
@@ -1490,9 +1491,9 @@ $$
 
 Why it should be positive, and why it might not be. The standard argument says that a long bond's price is volatile, so a risk-averse investor demands compensation. That argument assumes that the investor cares about short-horizon price volatility. A pension fund with 30-year liabilities faces the *opposite* problem. For it, cash is the risky asset. Rolling short exposes the fund to a fall in rates, and a fall in rates raises the value of its obligations. For such an investor the long bond is the hedge, so the investor might accept a negative term premium to hold it.
 
-The sign of the term premium therefore depends on who is marginal. More fundamentally, it depends on whether bonds hedge or amplify an investor's other risks. This is the same question as the bond–equity correlation of §14, and the match is not a coincidence. Suppose the dominant macro shock is a demand shock. Growth falls, inflation falls, and bonds rally while equities fall. Bonds then hedge equity losses, and the term premium can be negative. Suppose instead that the dominant shock is a supply shock. Inflation rises, growth falls, and bonds *and* equities fall together. Bonds then add risk, and the term premium must be positive. [Campbell, Pflueger & Viceira (2020)](https://doi.org/10.1086/710082){target="_blank"} give the formal version of this argument. The argument links the term premium to the same macroeconomic risks that affect stock–bond correlation.
+The sign of the term premium therefore depends on who is marginal. More fundamentally, it depends on whether bonds hedge or amplify an investor's other risks. This is the same question as the bond–equity correlation of §14, and the match is not a coincidence. Suppose the dominant macro shock is a demand shock. Growth falls, inflation falls, and bonds rally while equities fall. Bonds then hedge equity losses, and the term premium can be negative. Suppose instead that the dominant shock is a supply shock. Inflation rises, growth falls, and bonds *and* equities fall together. Bonds then add risk, and the term premium must be positive. The formal version of this argument links the term premium to the same macroeconomic risks that affect stock–bond correlation.
 
-Measurement, and its difficulties. The term premium is not observable. Analysts compute it as the residual after subtracting an expectation that nobody can observe. Every estimate is therefore a model output. Two standard estimates are the affine model of [Kim & Wright (2005)](https://www.federalreserve.gov/pubs/feds/2005/200533/200533abs.html){target="_blank"} (§11.4 defines "affine") and the regression-based estimator of [Adrian, Crump & Moench (2013)](https://doi.org/10.1016/j.jfineco.2013.04.009){target="_blank"}. The New York Fed maintains a public series of the latter. The two agree on the broad pattern. They disagree on levels by enough to matter.
+Measurement, and its difficulties. The term premium is not observable. Analysts compute it as the residual after subtracting an expectation that nobody can observe. Every estimate is therefore a model output. Two standard estimates are the Kim–Wright affine model (§11.4 defines "affine") and the Adrian–Crump–Moench regression-based estimator. The New York Fed maintains a public series of the latter. The two agree on the broad pattern. They disagree on levels by enough to matter.
 
 The US 10-year term premium fell steadily from the 1980s, and models estimated it as negative for much of the period from 2016 to 2021. **[Fact]** A negative term premium means that investors accepted *less* than the expected average short rate to own a 10-year bond. Investors paid to hold duration instead of receiving payment for holding it. This state is extraordinary. §12 covers its explanations: central bank purchases, regulatory demand for safe assets and a global savings glut all removed duration from the market. The term premium reversed sharply in 2022–23.
 
@@ -1506,7 +1507,7 @@ The policy rate is the overnight rate at which banks lend reserves to each other
 
 Policy transmits through expectations. When a central bank raises rates by 25 basis points, the two-year yield may move 40 basis points or not at all. The outcome depends entirely on what the move tells the market about the *path* of rates. The policy decision matters far less than the signal it sends about the trajectory. For this reason central banks treat communication as a policy instrument in its own right. It also explains why the largest yield moves often happen on days with no policy change.
 
-Quantitative easing is the purchase of long-dated bonds with newly created reserves. It works through two channels. Through the *signalling* channel, buying long bonds commits the bank to keeping short rates low, because raising them would cause losses on its own portfolio. Through the *portfolio-balance* channel, removing duration from the market forces the remaining holders to hold less of it. If investors have preferences over maturities, rather than being indifferent arbitrageurs, that raises the price of what remains ([Vayanos & Vila, 2021](https://doi.org/10.3982/ECTA17440){target="_blank"}). The empirical literature broadly supports material effects ([Gagnon, Raskin, Remache & Sack, 2011](https://www.ijcb.org/journal/ijcb11q1a1.htm){target="_blank"}; [Krishnamurthy & Vissing-Jorgensen, 2011](https://doi.org/10.1353/eca.2011.0019){target="_blank"}; [D'Amico & King, 2013](https://doi.org/10.1016/j.jfineco.2012.11.007){target="_blank"}). The estimates cluster around tens of basis points per few hundred billion of purchases. **[Contested]** Studies firmly establish the sign and existence of the effect. Its magnitude varies by study and by market conditions. It appears larger when markets are under stress and smaller when they are calm.
+Quantitative easing is the purchase of long-dated bonds with newly created reserves. It works through two channels. Through the *signalling* channel, buying long bonds commits the bank to keeping short rates low, because raising them would cause losses on its own portfolio. Through the *portfolio-balance* channel, removing duration from the market forces the remaining holders to hold less of it. If investors have preferences over maturities, rather than being indifferent arbitrageurs, that raises the price of what remains. Measured effects on long yields are material. The estimates cluster around tens of basis points per few hundred billion of purchases. **[Contested]** Studies firmly establish the sign and existence of the effect. Its magnitude varies by study and by market conditions. It appears larger when markets are under stress and smaller when they are calm.
 
 Quantitative tightening is the reverse of QE, and the asymmetry is instructive. The central bank announced QE prominently as a stimulus tool. QT runs and automatically, and the evidence suggests that its effects are smaller and slower. **[Contested]** The plausible reason is that QE's largest channel operates through signalling and the relief of market stress. Neither channel has an equivalent in an orderly runoff.
 
@@ -1516,9 +1517,9 @@ Government borrowing is the supply side of the government bond market. For most 
 
 The stock of debt has grown substantially across developed economies. The composition of holders has also shifted, from price-insensitive official buyers toward price-sensitive private ones (§12.4).
 
-The relationship between $r$ and $g$ has become the centre of the debate. [Blanchard (2019)](https://doi.org/10.1257/aer.109.4.1197){target="_blank"} made an influential argument. When the interest rate on government debt is below the economy's growth rate, the government can roll debt over indefinitely without ever repaying it. The fiscal costs of debt are then much lower than conventionally assumed. **[Contested]** The arithmetic is correct, but economists dispute the policy conclusion. The sharpest objection is that the condition $r < g$ may not persist. The objection adds that the condition fails precisely when its failure is least affordable.
+The relationship between $r$ and $g$ has become the centre of the debate. When the interest rate on government debt is below the economy's growth rate, the government can roll debt over indefinitely without ever repaying it. The fiscal costs of debt are then much lower than conventionally assumed. **[Contested]** The arithmetic is correct, but economists dispute the policy conclusion. The sharpest objection is that the condition $r < g$ may not persist. The objection adds that the condition fails precisely when its failure is least affordable.
 
-The limiting case is fiscal dominance. It is the point at which the debt burden constrains the central bank, because raising rates far enough to control inflation would make the debt unsustainable. [Sargent & Wallace (1981)](https://www.minneapolisfed.org/research/quarterly-review/some-unpleasant-monetarist-arithmetic){target="_blank"} give the classic analysis. Their "unpleasant arithmetic" is that a government committed to deficits eventually forces the central bank to monetise them. Tight money today therefore leads to looser money tomorrow. The modern literature on the fiscal theory develops this into a full theory of the price level ([Cochrane, 2023](https://press.princeton.edu/books/hardcover/9780691242248/the-fiscal-theory-of-the-price-level){target="_blank"}). **[Contested]** The framework is serious and internally consistent. Economists still debate how well the data distinguish it from conventional monetary theory.
+The limiting case is fiscal dominance. It is the point at which the debt burden constrains the central bank, because raising rates far enough to control inflation would make the debt unsustainable. The classic analysis is the "unpleasant monetarist arithmetic". A government committed to deficits eventually forces the central bank to monetise them. Tight money today therefore leads to looser money tomorrow. The fiscal theory of the price level develops this into a full theory of what sets prices. **[Contested]** The framework is serious and internally consistent. Economists still debate how well the data distinguish it from conventional monetary theory.
 
 For an investor, the practical issue is narrower and answerable: the point at which the market prices a deficit as credit risk rather than as supply. The UK showed where that point lies for an advanced economy in September 2022 (§13.4). Suppose a fiscal announcement causes the currency to fall, long yields to rise and equities to fall, all at once. The market has then stopped treating the issuer as risk-free. The simultaneity is the signal, because ordinary supply pressure raises yields while supporting the currency.
 
@@ -1563,13 +1564,13 @@ The hypothesis. In its pure form, long yields are the average of expected future
 
 The hypothesis is false, and it fails systematically. Two classic tests show this.
 
-[Fama & Bliss (1987)](https://www.jstor.org/stable/1814539){target="_blank"} regressed a bond's excess return over the following year on the spread between its forward rate and the current spot rate. Under the expectations hypothesis, that spread is pure forecast and should predict nothing. In fact it predicts strongly, with explanatory power rising with the horizon. **[Fact]** When forward rates are high relative to spot, long bonds subsequently earn high excess returns.
+The Fama–Bliss test regresses a bond's excess return over the following year on the spread between its forward rate and the current spot rate. Under the expectations hypothesis, that spread is pure forecast and should predict nothing. In fact it predicts strongly, with explanatory power rising with the horizon ([Fama & Bliss, 1987](https://www.jstor.org/stable/1814539){target="_blank"}). **[Fact]** When forward rates are high relative to spot, long bonds subsequently earn high excess returns.
 
-[Campbell & Shiller (1991)](https://doi.org/10.2307/2298008){target="_blank"} ran the complementary test, regressing the *change* in long yields on the slope of the curve. The expectations hypothesis predicts a coefficient of $+1$. Under it, a steep curve means that long yields rise. The estimated coefficients are consistently negative. **[Fact]** When the curve is steep, long yields have historically tended to *fall*. This is the opposite of the textbook prediction. It is one of the most robust anomalies in empirical finance.
+The Campbell–Shiller test is the complement. It regresses the *change* in long yields on the slope of the curve. The expectations hypothesis predicts a coefficient of $+1$. Under it, a steep curve means that long yields rise. The estimated coefficients are consistently negative ([Campbell & Shiller, 1991](https://doi.org/10.2307/2298008){target="_blank"}). **[Fact]** When the curve is steep, long yields have historically tended to *fall*. This is the opposite of the textbook prediction. It is one of the most robust anomalies in empirical finance.
 
-[Cochrane & Piazzesi (2005)](https://doi.org/10.1257/0002828053828581){target="_blank"} strengthened the result considerably. A single linear combination of forward rates predicts one-year excess returns on bonds of every maturity, with an $R^2$ of roughly a third. The combination weights forward rates in a tent shape across maturities. **[Fact]** One factor captures the risk premium of the whole curve.
+A single factor strengthens the result considerably. One linear combination of forward rates predicts one-year excess returns on bonds of every maturity, with an $R^2$ of roughly a third ([Cochrane & Piazzesi, 2005](https://doi.org/10.1257/0002828053828581){target="_blank"}). The combination weights forward rates in a tent shape across maturities. **[Fact]** One factor captures the risk premium of the whole curve.
 
-The critique matters. The tests use predictive regressions on overlapping annual returns and a short sample of persistent variables. Standard inference misleads most in that setting. [Bauer & Hamilton (2018)](https://www.nber.org/papers/w23480){target="_blank"} show that the evidence for several proposed predictors of bond returns weakens substantially once the analysis handles small-sample bias and the persistence of the regressors properly. Some of those results lose statistical significance under these tests. **[Contested]** The core Fama–Bliss and Campbell–Shiller results are more robust than the later macro-based extensions. The summary is that bond risk premia are time-varying and predictable, but this is known much less precisely than the published $R^2$ figures suggest.
+The critique matters. The tests use predictive regressions on overlapping annual returns and a short sample of persistent variables. Standard inference misleads most in that setting. The evidence for several proposed predictors of bond returns weakens substantially once the analysis handles small-sample bias and the persistence of the regressors properly ([Bauer & Hamilton, 2018](https://www.nber.org/papers/w23480){target="_blank"}). Some of those results lose statistical significance under these tests. **[Contested]** The core Fama–Bliss and Campbell–Shiller results are more robust than the later macro-based extensions. The summary is that bond risk premia are time-varying and predictable, but this is known much less precisely than the published $R^2$ figures suggest.
 
 What to take from it. The usable conclusion is modest and durable. On average, a steep curve is compensation rather than forecast. A steep curve is therefore a reason to *own* duration, not to avoid it. The converse, that an inverted curve is a reason to avoid duration, is much weaker, because inversion carries a second meaning.
 
@@ -1577,7 +1578,7 @@ What to take from it. The usable conclusion is modest and durable. On average, a
 
 An inverted curve, with short yields above long ones, has predicted recessions in the historical US sample. Analysts also over-interpret it more often than most other indicators.
 
-The record. The spread between the 10-year and three-month Treasury yields has inverted before every US recession since the 1960s, with roughly one false positive ([Estrella & Hardouvelis, 1991](https://doi.org/10.1111/j.1540-6261.1991.tb02674.x){target="_blank"}; [Estrella & Mishkin, 1998](https://doi.org/10.1162/003465398557320){target="_blank"}). **[Fact]** It outperforms most alternatives, including surveys and signals from the equity market.
+The record. The spread between the 10-year and three-month Treasury yields has inverted before every US recession since the 1960s, with roughly one false positive ([Estrella & Mishkin, 1998](https://doi.org/10.1162/003465398557320){target="_blank"}). **[Fact]** It outperforms most alternatives, including surveys and signals from the equity market.
 
 The mechanism. Inversion does not cause recessions. It signals that the market judges policy to be tight now and expects the central bank to ease later. The central bank sets short rates, and it has raised them to slow the economy. Long rates are an average of expected future short rates. If the market expects the cuts, long rates sit below short rates. An inverted curve is a forecast of rate cuts, and rate cuts happen in recessions.
 
@@ -1604,9 +1605,9 @@ Statistical decomposition. Essentially all movement of the curve comes from thre
 
 Together these explain the great majority of the variation in yield changes, and the level factor dominates. **[Fact]** That is why a portfolio's duration, its exposure to the level, is the first risk number anyone computes. It is also why key-rate durations beyond three points rarely add much.
 
-Parametric fitting. To fit a smooth curve to scattered bond prices, the standard method uses the functional form of [Nelson & Siegel (1987)](https://www.jstor.org/stable/2352957){target="_blank"} and its extension by [Svensson (1994)](https://www.nber.org/papers/w4871){target="_blank"}. A small number of parameters produces level, slope and curvature components by construction. The Federal Reserve publishes daily fitted curves on this basis ([Gürkaynak, Sack & Wright, 2007](https://doi.org/10.1016/j.jmoneco.2007.06.029){target="_blank"}). Researchers use that dataset as the standard input.
+Parametric fitting. To fit a smooth curve to scattered bond prices, the standard method uses the Nelson–Siegel functional form and its Svensson extension. A small number of parameters produces level, slope and curvature components by construction. The Federal Reserve publishes daily fitted curves on this basis ([Gürkaynak, Sack & Wright, 2007](https://doi.org/10.1016/j.jmoneco.2007.06.029){target="_blank"}). Researchers use that dataset as the standard input.
 
-Arbitrage-free models. For pricing derivatives, fitting the curve is not enough. The model must rule out arbitrage across maturities and over time. The literature starts with the one-factor equilibrium models of [Vasicek (1977)](https://doi.org/10.1016/0304-405X(77)90016-2){target="_blank"} and [Cox, Ingersoll & Ross (1985)](https://doi.org/10.2307/1911242){target="_blank"}. It continues with models calibrated to fit today's curve exactly ([Ho & Lee, 1986](https://doi.org/10.1111/j.1540-6261.1986.tb02528.x){target="_blank"}; [Hull & White, 1990](https://doi.org/10.1093/rfs/3.4.573){target="_blank"}). It reaches the general framework of [Heath, Jarrow & Morton (1992)](https://doi.org/10.2307/2951677){target="_blank"}, which models the evolution of the entire forward curve. The most widely used class is the affine class, in which yields are linear in a set of state variables ([Duffie & Kan, 1996](https://doi.org/10.1111/j.1467-9965.1996.tb00123.x){target="_blank"}). [Piazzesi (2010)](https://doi.org/10.1016/B978-0-444-50897-3.50015-8){target="_blank"} is the standard survey.
+Arbitrage-free models. For pricing derivatives, fitting the curve is not enough. The model must rule out arbitrage across maturities and over time. The sequence starts with the one-factor equilibrium models, Vasicek and Cox–Ingersoll–Ross. It continues with models calibrated to fit today's curve exactly, such as Ho–Lee and Hull–White. It reaches the general Heath–Jarrow–Morton framework, which models the evolution of the entire forward curve. The most widely used class is the affine class, in which yields are linear in a set of state variables.
 
 **[Practice]** Recommendation: outside a derivatives book, the first level is almost always needed, and the third rarely. Level, slope and curvature, plus a fitted curve, answer most investment questions. Affine models are for pricing options on rates, and their track record at *forecasting* is unimpressive.
 
@@ -1624,7 +1625,7 @@ Because the curve moves in factors, traders can build positions that isolate the
 
 The last trade is the one to understand as an investor, rather than a trader. §7.5 showed that on a normal curve a five-year bond earns 4.37% of carry and roll, and can absorb 122 basis points of sell-off before losing money. A 30-year bond earns 4.62% and can absorb 30. The belly of the curve offers, in a precise sense, the highest return per unit of risk *if the curve does not move*. The curve does not move most of the time, so this is a defensible default. **[Practice]**
 
-Two cautions apply. First, a duration-matched steepener is not risk-free. It has significant exposure to curvature, and duration-matching is valid only for small moves. Second, carry trades in bonds, like carry trades everywhere, have negatively skewed returns. They earn small amounts steadily and lose large amounts occasionally. [Koijen, Moskowitz, Pedersen & Vrugt (2018)](https://doi.org/10.1016/j.jfineco.2017.11.002){target="_blank"} document this general property across asset classes. **[Fact]**
+Two cautions apply. First, a duration-matched steepener is not risk-free. It has significant exposure to curvature, and duration-matching is valid only for small moves. Second, carry trades in bonds, like carry trades everywhere, have negatively skewed returns. They earn small amounts steadily and lose large amounts occasionally. This property holds across asset classes. **[Fact]**
 
 > ### §11 Key takeaways
 >
@@ -1647,9 +1648,9 @@ In a frictionless model, the quantity of bonds outstanding does not affect their
 
 That argument requires arbitrageurs with unlimited capital and no preferences over maturity. Neither condition holds. Real investors have strong maturity preferences arising from their liabilities and their regulators. Real arbitrageurs have finite balance sheets. Once the model includes both facts, quantities matter.
 
-[Modigliani & Sutch (1966)](https://www.jstor.org/stable/1821246){target="_blank"} proposed the preferred habitat theory, and [Vayanos & Vila (2021)](https://doi.org/10.3982/ECTA17440){target="_blank"} formalised it. Investors have preferred maturities. Arbitrageurs connect the maturity segments, but they are risk-averse and capital-constrained. The model's central prediction is that a change in the supply of bonds at one maturity moves yields at that maturity and, by a smaller amount, at other maturities. Central banks designed QE to exploit exactly this effect.
+The preferred habitat theory replaces the frictionless model. Investors have preferred maturities. Arbitrageurs connect the maturity segments, but they are risk-averse and capital-constrained. The model's central prediction is that a change in the supply of bonds at one maturity moves yields at that maturity and, by a smaller amount, at other maturities. Central banks designed QE to exploit exactly this effect.
 
-The empirical support is good. [Greenwood & Vayanos (2014)](https://doi.org/10.1093/rfs/hht133){target="_blank"} show that when the government tilts its debt toward long maturities, long bonds subsequently earn higher excess returns. Investors require more payment to absorb more duration. **[Fact]** [Greenwood, Hanson & Stein (2015)](https://doi.org/10.1111/jofi.12253){target="_blank"} develop the corresponding theory of the optimal maturity of government debt.
+The empirical support is good. When the government tilts its debt toward long maturities, long bonds subsequently earn higher excess returns ([Greenwood & Vayanos, 2014](https://doi.org/10.1093/rfs/hht133){target="_blank"}). Investors require more payment to absorb more duration. **[Fact]** A corresponding theory sets the optimal maturity of government debt.
 
 The general principle extends well beyond bonds. Suppose a large share of a market's holders are price-insensitive, buying for regulatory, mandate or policy reasons rather than because the price is attractive. Prices can then depart from fundamental value. The departure persists until it grows large enough to pay someone to take the other side.
 
@@ -1682,7 +1683,7 @@ A defined-benefit pension fund owes a stream of payments decades into the future
 
 Demand at the long end therefore has a defining feature: pension funds need long bonds most when long bonds are most expensive. Falling yields simultaneously widen their deficit and raise the price of the hedge. The resulting demand function is structurally destabilising and amplifies momentum. This demand explains persistent oddities such as the UK's inverted long end (§4.1).
 
-Insurance regulation has a similar effect. Solvency-style frameworks require insurers to hold capital against duration mismatch. That pushes insurers toward long bonds and toward selling anything downgraded, which is the forced-selling channel of [Ellul, Jotikasthira & Lundblad (2011)](https://doi.org/10.1016/j.jfineco.2011.03.020){target="_blank"}. Bank liquidity rules similarly require holdings of high-quality liquid assets, and government bonds are the primary example. This creates a large regulatory demand that is insensitive to yield.
+Insurance regulation has a similar effect. Solvency-style frameworks require insurers to hold capital against duration mismatch. That pushes insurers toward long bonds and toward selling anything downgraded, which is the forced-selling channel of §2.4. Bank liquidity rules similarly require holdings of high-quality liquid assets, and government bonds are the primary example. This creates a large regulatory demand that is insensitive to yield.
 
 ### 12.4 The shifting holder base
 
@@ -1690,7 +1691,7 @@ Two shifts over several decades have changed how the market behaves.
 
 The rise and partial retreat of official demand. Through the 2000s and 2010s, foreign official reserve accumulation and then central bank QE absorbed enormous quantities of duration. This is the leading candidate explanation for the negative term premium of §10.4. Price-insensitive buyers absorbed the supply, so price-sensitive investors did not need compensation to hold it. The subsequent reversal, QT plus diversification by reserve managers, moves duration back to investors who require compensation. This is a structural argument for a higher term premium. **[Hypothesis]** The mechanism is well supported, and the magnitude of the reversal is not yet established.
 
-The growth of funds and ETFs. Investors hold a growing share of corporate credit through vehicles that offer daily liquidity on an underlying asset that lacks it. This is a genuine structural fragility. [Goldstein, Jiang & Ng (2017)](https://doi.org/10.1016/j.jfineco.2017.09.002){target="_blank"} document that corporate bond funds exhibit a *concave* relationship between flows and performance. Bad performance triggers disproportionate outflows, which indicates a run incentive. **[Fact]** The mechanism is a first-mover advantage. An investor who redeems early exits at today's stale price, while the costs of liquidating fall on those who stay.
+The growth of funds and ETFs. Investors hold a growing share of corporate credit through vehicles that offer daily liquidity on an underlying asset that lacks it. This is a genuine structural fragility. Corporate bond funds exhibit a *concave* relationship between flows and performance ([Goldstein, Jiang & Ng, 2017](https://doi.org/10.1016/j.jfineco.2017.09.002){target="_blank"}). Bad performance triggers disproportionate outflows, which indicates a run incentive. **[Fact]** The mechanism is a first-mover advantage. An investor who redeems early exits at today's stale price, while the costs of liquidating fall on those who stay.
 
 ### 12.5 Index demand
 
@@ -1908,13 +1909,13 @@ The correlation changes over time, and its regime shifts are large and long-live
 | ~1998–2020 | Negative | Growth and deflation fear | Bonds rallied in every equity sell-off. A 60/40 portfolio diversified at no apparent cost |
 | 2021–2023 | Positive | Inflation | 2022: both fell hard, simultaneously |
 
-Research documents the shift around 1998 well. [Campbell, Sunderam & Viceira (2017)](https://doi.org/10.1561/104.00000030){target="_blank"} describe it precisely: nominal bonds moved from being "inflation bets" to "deflation hedges". **[Fact]** Investors built an entire generation of investment practice during the regime of negative correlation, and that practice implicitly assumes the regime. That practice includes the modern 60/40 portfolio, risk parity and the use of Treasuries as the standard equity hedge.
+The shift around 1998 is well documented. Nominal bonds moved from being "inflation bets" to "deflation hedges" ([Campbell, Sunderam & Viceira, 2017](https://doi.org/10.1561/104.00000030){target="_blank"}). **[Fact]** Investors built an entire generation of investment practice during the regime of negative correlation, and that practice implicitly assumes the regime. That practice includes the modern 60/40 portfolio, risk parity and the use of Treasuries as the standard equity hedge.
 
 Bond diversification depends on the sign of the stock–bond correlation and its stability across macroeconomic conditions. The diversification benefit of bonds is a property of the macroeconomic regime, not of bonds.
 
 ### 14.3 Why it flips
 
-[Campbell, Pflueger & Viceira (2020)](https://doi.org/10.1086/710082){target="_blank"} give the mechanism. It is the two-shock framework made rigorous. Two ingredients determine the sign.
+The mechanism is the two-shock framework made rigorous. Two ingredients determine the sign.
 
 Which shocks dominate. Suppose the main disturbances in an economy are demand shocks. Consumers spend less, and investment falls. Growth and inflation then move *together* downward. The central bank eases, bonds rally and equities fall, so the correlation is negative. Suppose instead that the main disturbances are supply shocks, such as energy prices, supply chains and wars. Inflation then rises while growth falls. The central bank tightens, and bonds and equities both fall, so the correlation is positive.
 
@@ -1922,7 +1923,7 @@ How the central bank responds. A central bank that responds aggressively to infl
 
 The regime variable is therefore inflation, and specifically whether inflation is a major concern. The empirical rule is that when inflation is low and stable, bonds hedge equities, and when inflation is the dominant macro risk, they do not. **[Fact]**
 
-A complementary literature finds that the correlation also has a flight-to-quality component that macro fundamentals do not capture. It moves with liquidity and risk appetite, on horizons shorter than any on which macro variables change ([Baele, Bekaert & Inghelbrecht, 2010](https://doi.org/10.1093/rfs/hhq014){target="_blank"}). **[Fact]** Both channels are real. The macro channel sets the multi-year regime, and the flight-to-quality channel drives day-to-day comovement.
+The correlation also has a flight-to-quality component that macro fundamentals do not capture. It moves with liquidity and risk appetite, on horizons shorter than any on which macro variables change ([Baele, Bekaert & Inghelbrecht, 2010](https://doi.org/10.1093/rfs/hhq014){target="_blank"}). **[Fact]** Both channels are real. The macro channel sets the multi-year regime, and the flight-to-quality channel drives day-to-day comovement.
 
 ### 14.4 The joint losses of stocks and bonds in 2022
 
@@ -2001,7 +2002,7 @@ Investors buy foreign bonds for reasons other than yield. They buy them because 
 
 Before 2008, analysts treated CIP as a near-identity. CIP is no longer one.
 
-[Du, Tepper & Verdelhan (2018)](https://doi.org/10.1111/jofi.12620){target="_blank"} document persistent, systematic deviations, called the cross-currency basis. They are large enough to matter. They widen at quarter-ends and year-ends, and they correlate with regulatory constraints on banks. **[Fact]** The mechanism is that the arbitrage requires a bank balance sheet, and post-crisis leverage rules make balance sheet costly. The regulation is the friction.
+Covered parity now shows persistent, systematic deviations, called the cross-currency basis ([Du, Tepper & Verdelhan, 2018](https://doi.org/10.1111/jofi.12620){target="_blank"}). They are large enough to matter. They widen at quarter-ends and year-ends, and they correlate with regulatory constraints on banks. **[Fact]** The mechanism is that the arbitrage requires a bank balance sheet, and post-crisis leverage rules make balance sheet costly. The regulation is the friction.
 
 The consequence is directional and exploitable. For most major currencies, the basis has run in a direction that *penalises* non-dollar investors hedging into dollars, and *rewards* dollar investors hedging into those currencies. A dollar-based investor buying hedged Japanese or European bonds has often earned a few tenths of a percent above the return implied by CIP. A Japanese investor buying hedged Treasuries has paid the same amount. **[Fact]** This is a real, persistent transfer. It is why Japanese life insurers periodically stop buying hedged Treasuries, which moves the US long end.
 
@@ -2011,9 +2012,9 @@ This is the third appearance of the pattern, after TIPS–Treasury (§3.3) and t
 
 An investor who does not hedge bets that the exchange rate will not move as the forward implies. The test of this bet is uncovered interest parity, and the empirical result is one of the oldest anomalies in finance.
 
-UIP says that high-interest-rate currencies should depreciate by the interest differential, leaving expected returns equal. [Fama (1984)](https://doi.org/10.1016/0304-3932(84)90046-1){target="_blank"} showed the opposite. High-interest-rate currencies have historically depreciated *less* than the differential, and often appreciated. **[Fact]** Borrowing in low-rate currencies and lending in high-rate ones, the carry trade, has therefore earned a positive average return.
+UIP says that high-interest-rate currencies should depreciate by the interest differential, leaving expected returns equal. In fact the opposite holds. High-interest-rate currencies have historically depreciated *less* than the differential, and often appreciated ([Fama, 1984](https://doi.org/10.1016/0304-3932(84)90046-1){target="_blank"}). **[Fact]** Borrowing in low-rate currencies and lending in high-rate ones, the carry trade, has therefore earned a positive average return.
 
-The drawback is the shape of those returns. Carry trade returns are strongly negatively skewed. They show long stretches of steady gains, interrupted by sharp losses concentrated in periods of global risk aversion. [Lustig, Roussanov & Verdelhan (2011)](https://doi.org/10.1093/rfs/hhr068){target="_blank"} show that the returns compensate for exposure to a common risk factor and are not a riskless profit. **[Fact]** The distribution has many small gains and occasional large losses. It has the same shape as credit (§5.5) and as bond carry trades (§11.5). This is no coincidence, because they are all short-volatility positions.
+The drawback is the shape of those returns. Carry trade returns are strongly negatively skewed. They show long stretches of steady gains, interrupted by sharp losses concentrated in periods of global risk aversion. The returns compensate for exposure to a common risk factor and are not a riskless profit ([Lustig, Roussanov & Verdelhan, 2011](https://doi.org/10.1093/rfs/hhr068){target="_blank"}). **[Fact]** The distribution has many small gains and occasional large losses. It has the same shape as credit (§5.5) and as bond carry trades (§11.5). This is no coincidence, because they are all short-volatility positions.
 
 ### 15.4 Hedged or unhedged: making the decision
 
@@ -2124,7 +2125,7 @@ Recovery varies far more than average figures suggest. Investors can identify th
 | Jurisdiction | Large | Creditor-friendly regimes recover more. Process length varies widely |
 | Covenant quality | Growing | Weak documents permit collateral to be moved before default |
 
-The second, third and fourth drivers worsen together. [Acharya, Bharath & Srinivasan (2007)](https://doi.org/10.1016/j.jfineco.2006.05.011){target="_blank"} show that industry distress lowers recoveries materially. Industry distress also causes the defaults in the first place. The shared exposure to economic conditions produces this correlation. **[Fact]** A model using a constant recovery rate is not conservative. It understates the losses in exactly the scenario that matters.
+The second, third and fourth drivers worsen together. Industry distress lowers recoveries materially. It also causes the defaults in the first place. The shared exposure to economic conditions produces this correlation. **[Fact]** A model using a constant recovery rate is not conservative. It understates the losses in exactly the scenario that matters.
 
 ### 16.5 Sovereign restructuring
 
@@ -2136,7 +2137,7 @@ Collective action clauses address the holdout problem (§4.4). Modern sovereign 
 
 The official sector runs in parallel. The Paris Club coordinates bilateral government creditors. The IMF provides financing conditional on policy reform. Its lending rules effectively require a restructuring to restore sustainability. Over the past decade, developing countries have increasingly owed a large share of their debt to creditors outside these frameworks. This has made recent restructurings markedly slower.
 
-The costs are real and measurable. [Cruces & Trebesch (2013)](https://doi.org/10.1257/mac.5.3.85){target="_blank"} find that after larger haircuts, spreads are higher and exclusion from markets is longer, with effects that persist for years. **[Fact]** This evidence supports the claim in §4.4 that direct costs sustain repayment. Countries face a genuine trade-off between relief today and access tomorrow. They make that trade visibly.
+The costs are real and measurable. After larger haircuts, spreads are higher and exclusion from markets is longer, with effects that persist for years ([Cruces & Trebesch, 2013](https://doi.org/10.1257/mac.5.3.85){target="_blank"}). **[Fact]** This evidence supports the claim in §4.4 that direct costs sustain repayment. Countries face a genuine trade-off between relief today and access tomorrow. They make that trade visibly.
 
 ### 16.6 Distressed investing
 
@@ -2209,7 +2210,7 @@ For corporate credit, funds are the better choice for almost everyone. Diversify
 
 The flaw. Holding to maturity does not remove the loss from a rate rise. Suppose the holder owns a 4% bond and rates rise to 7%. The holder receives 100 back but has earned 4% for 10 years while the market paid 7%. The opportunity loss is real. The holder has chosen not to mark it. The accounting differs, but the economics do not.
 
-The correct half. A bond *fund* also recovers from a rate shock, and a precise result says how long recovery takes. [Leibowitz, Bova & Kogelman (2014)](https://doi.org/10.2469/faj.v70.n1.5){target="_blank"} show that the annualised return of a portfolio held at a constant duration $D$ converges around its starting yield over a horizon of about $2D - 1$ years. This holds for both the mean and the dispersion of the return. The result also holds across a wide range of rate paths. **[Fact]**
+The correct half. A bond *fund* also recovers from a rate shock, and a precise result says how long recovery takes. The annualised return of a portfolio held at a constant duration $D$ converges around its starting yield over a horizon of about $2D - 1$ years ([Leibowitz, Bova & Kogelman, 2014](https://doi.org/10.2469/faj.v70.n1.5){target="_blank"}). This holds for both the mean and the dispersion of the return. The result also holds across a wide range of rate paths. **[Fact]**
 
 The mechanism is the immunisation logic of §7.3, applied year after year. A rate rise lowers the price now and raises the reinvestment rate afterwards. Over the right horizon, the two effects cancel. Which horizon is "right" depends on the shape of the rate path. Seeing this dependence is more useful than knowing the headline result. The table shows it by simulating a portfolio that rolls a 7-year par bond every year. Its Macaulay duration is 6.17, so $2D-1 \approx 11$. Its starting yield is 4.04% (effective annual). **[Computed]**
 
@@ -2244,7 +2245,7 @@ The mechanism works as follows. Authorised participants can create or redeem ETF
 
 In March 2020, several corporate bond ETFs traded at discounts of several percent to their reported net asset value. Many reports called this a failure. **[Fact]** The better interpretation is the opposite. Matrix-pricing models and stale quotes on bonds that had not traded determine corporate bond NAVs. The ETF price came from a live, executable market. The NAV used stale bond prices. The ETF was not. **[Contested]** This reading is now widely held but not universal. The discounts were also larger than staleness alone explains. This points to genuine liquidity premia as well.
 
-Three lessons follow. First, an ETF's premium or discount carries information about the liquidity of the underlying market. It is not a mispricing to arbitrage. Second, ETFs have become a mechanism of price discovery for the underlying market. Third, funds that deal daily while holding illiquid assets give investors a genuine first-mover advantage on redemption ([Goldstein, Jiang & Ng, 2017](https://doi.org/10.1016/j.jfineco.2017.09.002){target="_blank"}). This is a reason to prefer ETFs over mutual funds for illiquid credit. The ETF holder exits at a market-clearing price. The ETF holder does not push the cost of liquidation onto the investors who stay.
+Three lessons follow. First, an ETF's premium or discount carries information about the liquidity of the underlying market. It is not a mispricing to arbitrage. Second, ETFs have become a mechanism of price discovery for the underlying market. Third, funds that deal daily while holding illiquid assets give investors a genuine first-mover advantage on redemption (§12.4). This is a reason to prefer ETFs over mutual funds for illiquid credit. The ETF holder exits at a market-clearing price. The ETF holder does not push the cost of liquidation onto the investors who stay.
 
 ### 17.5 Ladders, barbells and bullets
 
@@ -2268,7 +2269,7 @@ Taxes. Bonds are more tax-inefficient than equities. Coupon income is taxed annu
 
 - Discount and premium bonds are not tax-equivalent, even at the same yield. The tax treatment of the pull to par (§6.5) depends on the jurisdiction. Where the pull counts as a capital gain taxed below coupon income, a low-coupon bond bought below par beats a high-coupon bond after tax. UK gilts held by individuals are the clearest case. In the US, market discount is generally taxed as ordinary income unless it is very small. That threshold alone moves municipal bond prices ([Ang, Bhansali & Xing, 2010](https://doi.org/10.1111/j.1540-6261.2009.01545.x){target="_blank"}). In both cases, bonds of the same issuer and maturity can trade at slightly different yields because of these rules.
 - Bonds belong in tax-sheltered accounts where the choice exists. Few other improvements in portfolio construction cost nothing.
-- Municipal bonds are exempt from US federal income tax, which is why they yield less. Compare them with taxable bonds on a tax-equivalent basis. The right adjustment is more subtle than dividing by one minus the tax rate ([Ang, Bhansali & Xing, 2010](https://doi.org/10.1111/j.1540-6261.2009.01545.x){target="_blank"}).
+- Municipal bonds are exempt from US federal income tax, which is why they yield less. Compare them with taxable bonds on a tax-equivalent basis. The right adjustment is more subtle than dividing by one minus the tax rate (§3.6).
 - TIPS generate phantom income. The holder owes tax on the inflation adjustment to principal in the year it accrues but receives it only at maturity. In a taxable account, a TIPS can generate a tax bill that exceeds its cash coupon.
 - Treasury interest is exempt from US state and local tax. The exemption has real value in high-tax states. It is part of the reason corporate spreads look wider than pure credit risk justifies (§9.5).
 
@@ -2498,202 +2499,198 @@ The framework itself is solid. Identity 1 is arithmetic. Identity 3 is a Taylor 
 \newpage
 ```
 
-# 20. References {#20-references}
+# 20. Literature {#literature}
 
-The references are grouped by kind, because readers use each kind differently. Every entry carries a link where one exists. Links point to freely readable copies in preference to paywalled publisher pages. Where the published article is paywalled, the entry links the working-paper version.
+The chapter body does not depend on this section. It records where the results come from, in the order of the body, and a reader can skip it.
 
-## 20.1 Five recommended references
+For the subject as a whole, [Tuckman & Serrat (2022)](https://www.wiley.com/en-us/Fixed+Income+Securities%3A+Tools+for+Today%27s+Markets%2C+4th+Edition-p-9781119835554){target="_blank"} cover conventions, curve construction and relative value. [Veronesi (2010)](https://www.wiley.com/en-us/Fixed+Income+Securities%3A+Valuation%2C+Risk%2C+and+Risk+Management-p-9780470109106){target="_blank"} is more model-oriented, and Fabozzi (2021) is a reference for individual instruments. [Ilmanen (2011)](https://www.wiley.com/en-us/Expected+Returns%3A+An+Investor%27s+Guide+to+Harvesting+Market+Rewards-p-9781119990727){target="_blank"} sets out what each risk premium has paid, and Homer & Sylla (2005) give a long history of interest rates. [Jordà, Knoll, Kuvshinov, Schularick & Taylor (2019)](https://doi.org/10.1093/qje/qjz012){target="_blank"} compare long-run bond returns with the returns of other assets.
 
-1. Tuckman & Serrat, *Fixed Income Securities* — the best single technical reference, and the one to own.
-2. [Merton (1974)](https://doi.org/10.1111/j.1540-6261.1974.tb03058.x){target="_blank"} — a short paper that makes credit intelligible.
-3. [Campbell, Pflueger & Viceira (2020)](https://www.nber.org/papers/w20070){target="_blank"} — why bonds sometimes hedge equities and sometimes do not.
-4. Ilmanen, *Expected Returns*, chapters on bonds — the best available synthesis of what each part of a yield has historically paid.
-5. [Leibowitz, Bova & Kogelman (2014)](https://doi.org/10.2469/faj.v70.n1.5){target="_blank"} — the duration-targeting result. It answers the question most bond investors ask, which is what a bond portfolio returns over a holding horizon.
+§1. [Modigliani & Miller (1958)](https://www.jstor.org/stable/1809766){target="_blank"} set the benchmark from which later theories of corporate debt depart. [Jensen & Meckling (1976)](https://doi.org/10.1016/0304-405X(76)90026-X){target="_blank"} treat the conflict between shareholders and creditors, [Jensen (1986)](https://www.jstor.org/stable/1818789){target="_blank"} the disciplining role of debt, and [Myers (1977)](https://doi.org/10.1016/0304-405X(77)90015-0){target="_blank"} debt overhang. [Krishnamurthy & Vissing-Jorgensen (2012)](https://doi.org/10.1086/666526){target="_blank"} measure the convenience yield, and [Greenwood & Hanson (2013)](https://www.nber.org/papers/w17197){target="_blank"} relate issuer quality to later credit returns. [Choi & Kronlund (2018)](https://doi.org/10.1093/rfs/hhx132){target="_blank"} study reaching for yield in bond funds.
 
-## 20.2 Books
+§2. On issuance, [Greenwood, Hanson & Stein (2015)](https://doi.org/10.1111/jofi.12253){target="_blank"} study the government's choice of maturity. [Malvey & Archibald (1998)](https://home.treasury.gov/system/files/136/archive-documents/upas.pdf){target="_blank"} give the Treasury's own evaluation of uniform-price auctions. [Lou, Yan & Zhang (2013)](https://doi.org/10.1093/rfs/hht034){target="_blank"} study prices around auctions, and [Chava & Roberts (2008)](https://doi.org/10.1111/j.1540-6261.2008.01391.x){target="_blank"} study covenant violations. [Duffie, Gârleanu & Pedersen (2005)](https://www.nber.org/papers/w10816){target="_blank"} model search and bargaining in over-the-counter markets. [Edwards, Harris & Piwowar (2007)](https://doi.org/10.1111/j.1540-6261.2007.01240.x){target="_blank"} measure transaction costs. [Bessembinder, Maxwell & Venkataraman (2006)](https://doi.org/10.1016/j.jfineco.2005.11.001){target="_blank"} and [Goldstein, Hotchkiss & Sirri (2007)](https://doi.org/10.1093/rfs/hhl020){target="_blank"} study TRACE, and [Hendershott & Madhavan (2015)](https://doi.org/10.1111/jofi.12185){target="_blank"} electronic trading. [Amihud & Mendelson (1991)](https://doi.org/10.1111/j.1540-6261.1991.tb04623.x){target="_blank"} and [Longstaff (2004)](https://doi.org/10.1086/386528){target="_blank"} measure liquidity premiums in government bonds. [Becker & Milbourn (2011)](https://doi.org/10.1016/j.jfineco.2011.03.012){target="_blank"} report that competition among rating agencies made ratings more favourable. [Altman & Kishore (1996)](https://doi.org/10.2469/faj.v52.n6.2040){target="_blank"} and [Acharya, Bharath & Srinivasan (2007)](https://doi.org/10.1016/j.jfineco.2006.05.011){target="_blank"} study recoveries.
 
-Modern technical references
+§3. [Fleckenstein, Longstaff & Lustig (2014)](https://www.nber.org/papers/w16358){target="_blank"} document the TIPS–Treasury price gap, and [Gürkaynak, Sack & Wright (2010)](https://doi.org/10.1257/mac.2.1.70){target="_blank"} explain why breakevens are not forecasts. [Duffie (1996)](https://doi.org/10.1111/j.1540-6261.1996.tb02692.x){target="_blank"} explains special repo rates, and [Barth & Kahn (2025)](https://doi.org/10.1016/j.jmoneco.2025.103823){target="_blank"} the cash–futures basis trade. [van Binsbergen, Diamond & Grotteria (2022)](https://doi.org/10.1016/j.jfineco.2021.06.012){target="_blank"} measure a risk-free rate from option prices. On March 2020, [He, Nagel & Song (2022)](https://www.nber.org/papers/w27416){target="_blank"}, [Vissing-Jorgensen (2021)](https://doi.org/10.1016/j.jmoneco.2021.09.005){target="_blank"} and [Duffie (2020)](https://www.brookings.edu/wp-content/uploads/2020/05/WP62_Duffie_updated.pdf){target="_blank"} show that Treasuries behave as a safe asset only while intermediaries have balance-sheet capacity. [Gorton & Metrick (2012)](https://doi.org/10.1016/j.jfineco.2011.03.016){target="_blank"} study runs on repo. [Ang, Bhansali & Xing (2010)](https://doi.org/10.1111/j.1540-6261.2009.01545.x){target="_blank"} show how taxes affect municipal bond prices.
 
-- Tuckman, B. & Serrat, A. (2022). [📖](book-summaries/fixed_income_securities.html "Book abstract"){.book-summary} [*Fixed Income Securities: Tools for Today's Markets*, 4th ed.](https://www.wiley.com/en-us/Fixed+Income+Securities%3A+Tools+for+Today%27s+Markets%2C+4th+Edition-p-9781119835554) Wiley. — The standard text that connects practitioner and academic work. It is careful on conventions, curve construction and relative value.
-- Veronesi, P. (2010). [*Fixed Income Securities: Valuation, Risk, and Risk Management*.](https://www.wiley.com/en-us/Fixed+Income+Securities%3A+Valuation%2C+Risk%2C+and+Risk+Management-p-9780470109106) Wiley. — More model-oriented. Good on term-structure models and risk management.
-- Fabozzi, F. J. (ed.) (2021). *The Handbook of Fixed Income Securities*, 9th ed. McGraw-Hill. — An encyclopaedic reference for individual fixed-income topics. It is the place to look up an unfamiliar instrument.
-- Duffie, D. & Singleton, K. (2003). [*Credit Risk: Pricing, Measurement, and Management*.](https://press.princeton.edu/books/hardcover/9780691090467/credit-risk) Princeton University Press. — The standard treatment of reduced-form credit modelling.
-- Ilmanen, A. (2011). [📖](book-summaries/expected_returns.html "Book abstract"){.book-summary} [*Expected Returns: An Investor's Guide to Harvesting Market Rewards*.](https://www.wiley.com/en-us/Expected+Returns%3A+An+Investor%27s+Guide+to+Harvesting+Market+Rewards-p-9781119990727) Wiley. — A detailed account of what each risk premium has paid. The bond chapters are excellent.
+§4. [Eaton & Gersovitz (1981)](https://doi.org/10.2307/2296886){target="_blank"} gave the reputational account of sovereign repayment, and [Bulow & Rogoff (1989)](https://www.nber.org/papers/w2623){target="_blank"} argued that reputation alone is not enough. [Arellano (2008)](https://doi.org/10.1257/aer.98.3.690){target="_blank"} and [Aguiar & Gopinath (2006)](https://doi.org/10.1016/j.jinteco.2005.05.005){target="_blank"} model default quantitatively, and [Cole & Kehoe (2000)](https://doi.org/10.1111/1467-937X.00123){target="_blank"} self-fulfilling debt crises. [Eichengreen, Hausmann & Panizza (2003)](https://www.nber.org/papers/w10036){target="_blank"} set out the consequences of original sin, a term due to Eichengreen and Hausmann. [Longstaff, Pan, Pedersen & Singleton (2011)](https://www.nber.org/papers/w13658){target="_blank"} study the global component of sovereign spreads, and [Cruces & Trebesch (2013)](https://doi.org/10.1257/mac.5.3.85){target="_blank"} the price of haircuts.
 
-Historical and institutional
+§5 and §9. [Merton (1974)](https://doi.org/10.1111/j.1540-6261.1974.tb03058.x){target="_blank"} is the starting point of structural credit modelling. [Black & Cox (1976)](https://doi.org/10.1111/j.1540-6261.1976.tb01891.x){target="_blank"} added default before maturity and covenants, and [Leland (1994)](https://doi.org/10.1111/j.1540-6261.1994.tb02452.x){target="_blank"} optimal leverage. [Jarrow & Turnbull (1995)](https://doi.org/10.1111/j.1540-6261.1995.tb05167.x){target="_blank"}, [Duffie & Singleton (1999)](https://doi.org/10.1093/rfs/12.4.687){target="_blank"} and [Duffie & Singleton (2003)](https://press.princeton.edu/books/hardcover/9780691090467/credit-risk){target="_blank"} develop the reduced-form alternative, and [Altman (1968)](https://doi.org/10.1111/j.1540-6261.1968.tb00843.x){target="_blank"} accounting scores. [Hanson (2014)](https://doi.org/10.1016/j.jfineco.2014.05.002){target="_blank"}, [Malkhozov, Mueller, Vedolin & Venter (2016)](https://doi.org/10.1093/rfs/hhv049){target="_blank"} and [Gabaix, Krishnamurthy & Vigneron (2007)](https://www.nber.org/papers/w11851){target="_blank"} study mortgage securities. [Altman, Brady, Resti & Sironi (2005)](https://doi.org/10.1086/497044){target="_blank"} relate recoveries to default rates. The credit spread puzzle has competing explanations. [Huang & Huang (2012)](https://doi.org/10.1093/rapstu/ras011){target="_blank"} state it. [Elton, Gruber, Agrawal & Mann (2001)](https://doi.org/10.1111/0022-1082.00324){target="_blank"} decompose the spread, and [Duffee (1999)](https://doi.org/10.1093/rfs/12.1.197){target="_blank"} estimates the price of default risk. [Chen, Collin-Dufresne & Goldstein (2009)](https://doi.org/10.1093/rfs/hhn078){target="_blank"} link it to the equity premium puzzle, [Amato & Remolona (2003)](https://www.bis.org/publ/qtrpdf/r_qt0312.pdf){target="_blank"} to the difficulty of diversifying skewed returns. [Bao, Pan & Wang (2011)](https://doi.org/10.1111/j.1540-6261.2011.01655.x){target="_blank"} and [Dick-Nielsen, Feldhütter & Lando (2012)](https://doi.org/10.1016/j.jfineco.2011.10.009){target="_blank"} measure illiquidity. [Collin-Dufresne, Goldstein & Martin (2001)](https://doi.org/10.1111/0022-1082.00402){target="_blank"} raise a second challenge. The variables of structural models explain little of the changes in spreads. [Giesecke, Longstaff, Schaefer & Strebulaev (2011)](https://doi.org/10.1016/j.jfineco.2011.01.011){target="_blank"} give the long record of defaults against spreads.
 
-- Homer, S. & Sylla, R. (2005). *A History of Interest Rates*, 4th ed. Wiley. — Four thousand years of interest rates. It shows that no particular rate level is normal.
-- Garbade, K. (2012). [*Birth of a Market: The U.S. Treasury Securities Market from the Great War to the Great Depression*.](https://direct.mit.edu/books/monograph/2195/Birth-of-a-MarketThe-U-S-Treasury-Securities) MIT Press. — How the US Treasury market developed.
-- Stigum, M. & Crescenzi, A. (2007). [📖](book-summaries/stigums_money_market.html "Book abstract"){.book-summary} *Stigum's Money Market*, 4th ed. McGraw-Hill. — The reference on repo, bills and short-term funding mechanics.
-- Reinhart, C. & Rogoff, K. (2009). [*This Time Is Different: Eight Centuries of Financial Folly*.](https://press.princeton.edu/books/paperback/9780691152646/this-time-is-different) Princeton University Press. — Sovereign default across centuries. **[Contested]** The authors' related debt-threshold work was the subject of a well-known replication dispute. The historical narrative is the durable contribution.
-- Sturzenegger, F. & Zettelmeyer, J. (2006). *Debt Defaults and Lessons from a Decade of Crises*. MIT Press. — An account of how sovereign restructurings work.
-- Cochrane, J. (2023). [*The Fiscal Theory of the Price Level*.](https://press.princeton.edu/books/hardcover/9780691242248/the-fiscal-theory-of-the-price-level) Princeton University Press. — **[Contested]** A complete alternative account of what determines inflation, and therefore nominal yields.
+§6 to §8. [Macaulay (1938)](https://www.nber.org/books/maca38-1){target="_blank"} is the origin of duration, and [Fisher (1930)](https://www.econlib.org/library/YPDBooks/Fisher/fshToI.html){target="_blank"} of the real and nominal split used in §10. [Redington (1952)](https://www.actuaries.org.uk/documents/review-principles-life-office-valuations){target="_blank"} derived immunisation. [Ben Dor, Dynkin, Hyman, Houweling, van Leeuwen & Penninga (2007)](https://doi.org/10.3905/jpm.2007.674795){target="_blank"} give the evidence for duration times spread. Its authors worked at a bank that sold credit analytics, although the result has replicated widely. [Schrimpf & Sushko (2019)](https://www.bis.org/publ/qtrpdf/r_qt1903e.htm){target="_blank"} describe the benchmark rates that replaced LIBOR.
 
-Foundational classics
+§10. [Laubach & Williams (2003)](https://doi.org/10.1162/003465303772815934){target="_blank"} introduced the standard estimate of the natural rate, and [Holston, Laubach & Williams (2017)](https://doi.org/10.1016/j.jinteco.2017.01.004){target="_blank"} extended it internationally. [Rachel & Summers (2019)](https://doi.org/10.1353/eca.2019.0000){target="_blank"} study why it fell. [Kim & Wright (2005)](https://www.federalreserve.gov/pubs/feds/2005/200533/200533abs.html){target="_blank"} and [Adrian, Crump & Moench (2013)](https://doi.org/10.1016/j.jfineco.2013.04.009){target="_blank"} give the two term-premium estimates. [Gagnon, Raskin, Remache & Sack (2011)](https://www.ijcb.org/journal/ijcb11q1a1.htm){target="_blank"}, [Krishnamurthy & Vissing-Jorgensen (2011)](https://doi.org/10.1353/eca.2011.0019){target="_blank"} and [D'Amico & King (2013)](https://doi.org/10.1016/j.jfineco.2012.11.007){target="_blank"} measure the effects of quantitative easing. [Blanchard (2019)](https://www.nber.org/papers/w25621){target="_blank"} argued that low rates reduce the fiscal cost of debt. Economists dispute that conclusion. [Sargent & Wallace (1981)](https://www.minneapolisfed.org/research/quarterly-review/some-unpleasant-monetarist-arithmetic){target="_blank"} analyse fiscal dominance. [Cochrane (2023)](https://press.princeton.edu/books/hardcover/9780691242248/the-fiscal-theory-of-the-price-level){target="_blank"} sets out the fiscal theory of the price level. [Jiang, Lustig, Van Nieuwerburgh & Xiaolan (2024)](https://www.nber.org/papers/w26583){target="_blank"} compare the value of US debt with projected surpluses.
 
-- Macaulay, F. R. (1938). [*Some Theoretical Problems Suggested by the Movements of Interest Rates, Bond Yields and Stock Prices in the United States since 1856*.](https://www.nber.org/books/maca38-1) NBER. — The origin of duration.
-- Fisher, I. (1930). [*The Theory of Interest*.](https://www.econlib.org/library/YPDBooks/Fisher/fshToI.html) Macmillan. — The real/nominal decomposition, and still the clearest statement of it.
-- Hicks, J. R. (1939). *Value and Capital*. Oxford University Press. — The original liquidity-preference argument for a positive term premium.
+§11. Hicks (1939) gave the liquidity-preference argument for a term premium. [Fama & Bliss (1987)](https://www.jstor.org/stable/1814539){target="_blank"}, [Campbell & Shiller (1991)](https://doi.org/10.2307/2298008){target="_blank"} and [Cochrane & Piazzesi (2005)](https://www.nber.org/papers/w9178){target="_blank"} reject the expectations hypothesis, and [Ilmanen (1995)](https://doi.org/10.1111/j.1540-6261.1995.tb04792.x){target="_blank"} finds predictability outside the United States. [Bauer & Hamilton (2018)](https://www.nber.org/papers/w23480){target="_blank"} challenge much of the later predictability evidence, and [Stambaugh (1999)](<https://doi.org/10.1016/S0304-405X(99)00041-0>){target="_blank"} describes the underlying bias. [Estrella & Hardouvelis (1991)](https://doi.org/10.1111/j.1540-6261.1991.tb02674.x){target="_blank"} and [Estrella & Mishkin (1998)](https://doi.org/10.1162/003465398557320){target="_blank"} study inversion and recessions. [Litterman & Scheinkman (1991)](https://doi.org/10.3905/jfi.1991.692347){target="_blank"} identify the three factors. [Nelson & Siegel (1987)](https://www.jstor.org/stable/2352957){target="_blank"}, [Svensson (1994)](https://www.nber.org/papers/w4871){target="_blank"} and [Gürkaynak, Sack & Wright (2007)](https://doi.org/10.1016/j.jmoneco.2007.06.029){target="_blank"} cover curve fitting. The term-structure models come from [Vasicek (1977)](<https://doi.org/10.1016/0304-405X(77)90016-2>){target="_blank"}, [Cox, Ingersoll & Ross (1985)](https://doi.org/10.2307/1911242){target="_blank"}, [Ho & Lee (1986)](https://doi.org/10.1111/j.1540-6261.1986.tb02528.x){target="_blank"}, [Hull & White (1990)](https://doi.org/10.1093/rfs/3.4.573){target="_blank"}, [Heath, Jarrow & Morton (1992)](https://doi.org/10.2307/2951677){target="_blank"} and [Duffie & Kan (1996)](https://doi.org/10.1111/j.1467-9965.1996.tb00123.x){target="_blank"}. [Piazzesi (2010)](https://doi.org/10.1016/B978-0-444-50897-3.50015-8){target="_blank"} surveys the affine class. [Black (1976)](https://doi.org/10.1016/0304-405X(76)90024-6){target="_blank"} gives the option formula.
 
-## 20.3 Yields, curves and term premia
+§12. [Modigliani & Sutch (1966)](https://www.jstor.org/stable/1821246){target="_blank"} proposed preferred habitat, and [Vayanos & Vila (2021)](https://www.nber.org/papers/w15487){target="_blank"} formalised it. [Greenwood & Vayanos (2014)](https://www.nber.org/papers/w13806){target="_blank"} test the effect of bond supply. [Ellul, Jotikasthira & Lundblad (2011)](https://doi.org/10.1016/j.jfineco.2011.03.020){target="_blank"} document forced selling by insurers, and [Goldstein, Jiang & Ng (2017)](https://doi.org/10.1016/j.jfineco.2017.09.002){target="_blank"} the run incentive in corporate bond funds.
 
-- Redington, F. M. (1952). ["Review of the Principles of Life-Office Valuations."](https://www.actuaries.org.uk/documents/review-principles-life-office-valuations) *Journal of the Institute of Actuaries* 78(3), 286–340. [[DOI]](https://doi.org/10.1017/S0020268100052811) — Immunisation. Duration is the horizon where price and reinvestment risk cancel (§7.3).
-- Fama, E. & Bliss, R. (1987). ["The Information in Long-Maturity Forward Rates."](https://www.jstor.org/stable/1814539) *American Economic Review* 77(4). — The first clean evidence against the expectations hypothesis.
-- Campbell, J. & Shiller, R. (1991). ["Yield Spreads and Interest Rate Movements: A Bird's Eye View."](https://doi.org/10.2307/2298008) *Review of Economic Studies* 58(3), 495–514. — The regression whose coefficient has the wrong sign.
-- Cochrane, J. & Piazzesi, M. (2005). ["Bond Risk Premia."](https://www.nber.org/papers/w9178) *American Economic Review* 95(1), 138–160. [[DOI]](https://doi.org/10.1257/0002828053828581) — One tent-shaped factor prices the whole curve's risk premium.
-- Adrian, T., Crump, R. & Moench, E. (2013). ["Pricing the Term Structure with Linear Regressions."](https://doi.org/10.1016/j.jfineco.2013.04.009) *Journal of Financial Economics* 110(1), 110–138. — The term premium estimates the New York Fed publishes. See the [data page](https://www.newyorkfed.org/research/data_indicators/term-premia-tabs).
-- Kim, D. & Wright, J. (2005). ["An Arbitrage-Free Three-Factor Term Structure Model and the Recent Behavior of Long-Term Yields."](https://www.federalreserve.gov/pubs/feds/2005/200533/200533abs.html) FEDS 2005-33. — The other standard term premium series.
-- Litterman, R. & Scheinkman, J. (1991). ["Common Factors Affecting Bond Returns."](https://doi.org/10.3905/jfi.1991.692347) *Journal of Fixed Income* 1(1), 54–61. — Level, slope, curvature. [paywalled]
-- Nelson, C. & Siegel, A. (1987). ["Parsimonious Modeling of Yield Curves."](https://www.jstor.org/stable/2352957) *Journal of Business* 60(4), 473–489. — The functional form still in standard use.
-- Svensson, L. (1994). ["Estimating and Interpreting Forward Interest Rates: Sweden 1992–1994."](https://www.nber.org/papers/w4871) NBER Working Paper 4871. — The standard extension of Nelson–Siegel.
-- Gürkaynak, R., Sack, B. & Wright, J. (2007). ["The U.S. Treasury Yield Curve: 1961 to the Present."](https://doi.org/10.1016/j.jmoneco.2007.06.029) *Journal of Monetary Economics* 54(8), 2291–2304. — The Fed's daily fitted curve dataset, and the standard research input.
-- Gürkaynak, R., Sack, B. & Wright, J. (2010). ["The TIPS Yield Curve and Inflation Compensation."](https://doi.org/10.1257/mac.2.1.70) *American Economic Journal: Macroeconomics* 2(1), 70–92. — Why breakevens are not forecasts (§3.3).
-- Estrella, A. & Hardouvelis, G. (1991). ["The Term Structure as a Predictor of Real Economic Activity."](https://doi.org/10.1111/j.1540-6261.1991.tb02674.x) *Journal of Finance* 46(2), 555–576. — Curve inversion and recessions.
-- Estrella, A. & Mishkin, F. (1998). ["Predicting U.S. Recessions: Financial Variables as Leading Indicators."](https://doi.org/10.1162/003465398557320) *Review of Economics and Statistics* 80(1), 45–61. — The follow-up that established which spread works best.
-- Ilmanen, A. (1995). ["Time-Varying Expected Returns in International Bond Markets."](https://doi.org/10.1111/j.1540-6261.1995.tb04792.x) *Journal of Finance* 50(2), 481–506. — Bond risk premia are predictable outside the US too.
+§13 and §14. [Campbell, Sunderam & Viceira (2017)](https://www.nber.org/papers/w14701){target="_blank"} document the change in the stock–bond relationship. [Campbell, Pflueger & Viceira (2020)](https://www.nber.org/papers/w20070){target="_blank"} explain it through macroeconomic shocks and the policy rule. [Baele, Bekaert & Inghelbrecht (2010)](https://doi.org/10.1093/rfs/hhq014){target="_blank"} find a large role for liquidity and risk appetite. [Fama & French (1993)](<https://doi.org/10.1016/0304-405X(93)90023-5>){target="_blank"} introduced the term and default factors, and [Bai, Bali & Wen (2019)](https://doi.org/10.1016/j.jfineco.2018.08.002){target="_blank"} and [Kelly, Palhares & Pruitt (2023)](https://doi.org/10.1111/jofi.13233){target="_blank"} model the cross-section of corporate bond returns.
 
-Term-structure models
+§15. [Fama (1984)](<https://doi.org/10.1016/0304-3932(84)90046-1>){target="_blank"} established the forward premium puzzle. [Lustig, Roussanov & Verdelhan (2011)](https://www.nber.org/papers/w14082){target="_blank"} interpret carry returns as payment for common risk, and [Du, Tepper & Verdelhan (2018)](https://www.nber.org/papers/w23170){target="_blank"} document the cross-currency basis. [Koijen, Moskowitz, Pedersen & Vrugt (2018)](https://doi.org/10.1016/j.jfineco.2017.11.002){target="_blank"} treat carry across asset classes.
 
-- Vasicek, O. (1977). ["An Equilibrium Characterization of the Term Structure."](https://doi.org/10.1016/0304-405X(77)90016-2) *Journal of Financial Economics* 5(2), 177–188. — The first tractable one-factor model.
-- Cox, J., Ingersoll, J. & Ross, S. (1985). ["A Theory of the Term Structure of Interest Rates."](https://doi.org/10.2307/1911242) *Econometrica* 53(2), 385–407. — The general-equilibrium version, with rates that cannot go negative.
-- Ho, T. & Lee, S. (1986). ["Term Structure Movements and Pricing Interest Rate Contingent Claims."](https://doi.org/10.1111/j.1540-6261.1986.tb02528.x) *Journal of Finance* 41(5), 1011–1029. — The first model calibrated to fit today's curve exactly.
-- Hull, J. & White, A. (1990). ["Pricing Interest-Rate-Derivative Securities."](https://doi.org/10.1093/rfs/3.4.573) *Review of Financial Studies* 3(4), 573–592. — The standard model for pricing rate options.
-- Heath, D., Jarrow, R. & Morton, A. (1992). ["Bond Pricing and the Term Structure of Interest Rates: A New Methodology."](https://doi.org/10.2307/2951677) *Econometrica* 60(1), 77–105. — Models the evolution of the whole forward curve. The general framework.
-- Black, F. (1976). ["The Pricing of Commodity Contracts."](https://doi.org/10.1016/0304-405X(76)90024-6) *Journal of Financial Economics* 3(1–2), 167–179. — The formula for options on forwards. It underlies the market's convention for quoting interest rate options. [paywalled]
-- Duffie, D. & Kan, R. (1996). ["A Yield-Factor Model of Interest Rates."](https://doi.org/10.1111/j.1467-9965.1996.tb00123.x) *Mathematical Finance* 6(4), 379–406. — The affine class, which contains almost everything used in practice.
-- Piazzesi, M. (2010). ["Affine Term Structure Models."](https://doi.org/10.1016/B978-0-444-50897-3.50015-8) In *Handbook of Financial Econometrics*, 691–766. — The standard survey. [paywalled]
+§16. Sturzenegger & Zettelmeyer (2006) describe how sovereign restructurings work. [Reinhart & Rogoff (2009)](https://press.princeton.edu/books/paperback/9780691152646/this-time-is-different){target="_blank"} cover centuries of sovereign default. The authors' related work on debt thresholds was the subject of a well-known replication dispute, so their historical narrative is the more durable contribution.
 
-## 20.4 Credit
+§17 and §18. [Leibowitz, Bova & Kogelman (2014)](https://doi.org/10.2469/faj.v70.n1.5){target="_blank"} give the duration-targeting result, and [Koont, Ma, Pástor & Zeng (2025)](https://doi.org/10.1093/rfs/hhaf034){target="_blank"} show how bond ETFs manage liquidity mismatch. People who sell the products under study produce much of the practitioner research, and much of the implementation evidence exists nowhere else. [Asvanunt & Richardson (2017)](https://doi.org/10.3905/jfi.2017.26.3.006){target="_blank"} write from AQR, which runs credit strategies, and the same interest applies to [Israel, Palhares & Richardson (2018)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2576784){target="_blank"}. [Houweling & van Zundert (2017)](https://doi.org/10.2469/faj.v73.n2.1){target="_blank"} are at Robeco, an asset manager.
 
-- Merton, R. (1974). ["On the Pricing of Corporate Debt: The Risk Structure of Interest Rates."](https://doi.org/10.1111/j.1540-6261.1974.tb03058.x) *Journal of Finance* 29(2), 449–470. — Equity is a call on the firm, and risky debt is a risk-free bond minus a put (§5.5). The starting point of credit modelling.
-- Black, F. & Cox, J. (1976). ["Valuing Corporate Securities: Some Effects of Bond Indenture Provisions."](https://doi.org/10.1111/j.1540-6261.1976.tb01891.x) *Journal of Finance* 31(2), 351–367. — Merton extended to default before maturity and to covenants.
-- Leland, H. (1994). ["Corporate Debt Value, Bond Covenants, and Optimal Capital Structure."](https://doi.org/10.1111/j.1540-6261.1994.tb02452.x) *Journal of Finance* 49(4), 1213–1252. — Endogenous default and optimal leverage in one framework.
-- Jarrow, R. & Turnbull, S. (1995). ["Pricing Derivatives on Financial Securities Subject to Credit Risk."](https://doi.org/10.1111/j.1540-6261.1995.tb05167.x) *Journal of Finance* 50(1), 53–85. — The reduced-form alternative: default as a jump with an intensity.
-- Duffie, D. & Singleton, K. (1999). ["Modeling Term Structures of Defaultable Bonds."](https://doi.org/10.1093/rfs/12.4.687) *Review of Financial Studies* 12(4), 687–720. — The reduced-form framework in its standard form.
-- Duffee, G. (1999). ["Estimating the Price of Default Risk."](https://doi.org/10.1093/rfs/12.1.197) *Review of Financial Studies* 12(1), 197–226. — Early evidence that spreads contain a large risk premium.
-- Elton, E., Gruber, M., Agrawal, D. & Mann, C. (2001). ["Explaining the Rate Spread on Corporate Bonds."](https://doi.org/10.1111/0022-1082.00324) *Journal of Finance* 56(1), 247–277. — Decomposes the spread. Expected loss is a small part of it. Taxes and a systematic premium are large parts.
-- Collin-Dufresne, P., Goldstein, R. & Martin, J. S. (2001). ["The Determinants of Credit Spread Changes."](https://doi.org/10.1111/0022-1082.00402) *Journal of Finance* 56(6), 2177–2207. — Structural variables explain little of spread *changes*. A common factor explains most of them.
-- Huang, J.-Z. & Huang, M. (2012). ["How Much of the Corporate-Treasury Yield Spread Is Due to Credit Risk?"](https://doi.org/10.1093/rapstu/ras011) *Review of Asset Pricing Studies* 2(2), 153–202. — The canonical statement of the credit spread puzzle.
-- Amato, J. & Remolona, E. (2003). ["The Credit Spread Puzzle."](https://www.bis.org/publ/qtrpdf/r_qt0312.pdf) *BIS Quarterly Review*, December 2003. — The skewness-and-undiversifiability explanation, clearly argued.
-- Chen, L., Collin-Dufresne, P. & Goldstein, R. (2009). ["On the Relation Between the Credit Spread Puzzle and the Equity Premium Puzzle."](https://doi.org/10.1093/rfs/hhn078) *Review of Financial Studies* 22(9), 3367–3409. — The most persuasive resolution. One mechanism explains both.
-- Giesecke, K., Longstaff, F., Schaefer, S. & Strebulaev, I. (2011). ["Corporate Bond Default Risk: A 150-Year Perspective."](https://doi.org/10.1016/j.jfineco.2011.01.011) *Journal of Financial Economics* 102(2), 233–250. — The long-run record of defaults against spreads. Essential calibration.
-- Altman, E. (1968). ["Financial Ratios, Discriminant Analysis and the Prediction of Corporate Bankruptcy."](https://doi.org/10.1111/j.1540-6261.1968.tb00843.x) *Journal of Finance* 23(4), 589–609. — The Z-score, and the origin of quantitative default prediction.
-- Altman, E. & Kishore, V. (1996). ["Almost Everything You Wanted to Know about Recoveries on Defaulted Bonds."](https://doi.org/10.2469/faj.v52.n6.2040) *Financial Analysts Journal* 52(6), 57–64. — The reference recovery statistics.
-- Altman, E., Brady, B., Resti, A. & Sironi, A. (2005). ["The Link between Default and Recovery Rates."](https://doi.org/10.1086/497044) *Journal of Business* 78(6), 2203–2228. — Recoveries fall when defaults rise, quantified.
-- Acharya, V., Bharath, S. & Srinivasan, A. (2007). ["Does Industry-wide Distress Affect Defaulted Firms? Evidence from Creditor Recoveries."](https://doi.org/10.1016/j.jfineco.2006.05.011) *Journal of Financial Economics* 85(3), 787–821. — Why the correlation between default rates and recoveries is structural.
-- Asquith, P., Mullins, D. & Wolff, E. (1989). ["Original Issue High Yield Bonds: Aging Analyses of Defaults, Exchanges, and Calls."](https://doi.org/10.1111/j.1540-6261.1989.tb02631.x) *Journal of Finance* 44(4), 923–952. — Established that cumulative high-yield default rates are far higher than annual rates suggest.
-- Becker, B. & Milbourn, T. (2011). ["How Did Increased Competition Affect Credit Ratings?"](https://doi.org/10.1016/j.jfineco.2011.03.012) *Journal of Financial Economics* 101(3), 493–514. — Competition among agencies made ratings *more* favourable, not more accurate.
-- Ellul, A., Jotikasthira, C. & Lundblad, C. (2011). ["Regulatory Pressure and Fire Sales in the Corporate Bond Market."](https://doi.org/10.1016/j.jfineco.2011.03.020) *Journal of Financial Economics* 101(3), 596–620. — The forced-selling effect at the investment-grade boundary.
-- Greenwood, R. & Hanson, S. (2013). ["Issuer Quality and Corporate Bond Returns."](https://www.nber.org/papers/w17197) *Review of Financial Studies* 26(6), 1483–1525. [[DOI]](https://doi.org/10.1093/rfs/hht028) — The composition of issuance predicts credit returns.
-- Bai, J., Bali, T. & Wen, Q. (2019). ["Common Risk Factors in the Cross-Section of Corporate Bond Returns."](https://doi.org/10.1016/j.jfineco.2018.08.002) *Journal of Financial Economics* 131(3), 619–642. — A factor model for credit, with downside risk central.
-- Kelly, B., Palhares, D. & Pruitt, S. (2023). ["Modeling Corporate Bond Returns."](https://doi.org/10.1111/jofi.13233) *Journal of Finance* 78(4), 1967–2008. — A modern, high-dimensional treatment of the credit cross-section.
+§19. The open questions are those of §19.5: the size of the term premium, the decomposition of credit spreads, the out-of-sample strength of bond-return predictors and the timing of correlation regimes.
 
-## 20.5 Market structure, liquidity and funding
+**Recommended reading**
 
-- Duffie, D., Gârleanu, N. & Pedersen, L. H. (2005). ["Over-the-Counter Markets."](https://www.nber.org/papers/w10816) *Econometrica* 73(6), 1815–1847. [[DOI]](https://doi.org/10.1111/j.1468-0262.2005.00639.x) — Search and bargaining. A trader's outside option determines the price the trader gets.
-- Edwards, A., Harris, L. & Piwowar, M. (2007). ["Corporate Bond Market Transaction Costs and Transparency."](https://doi.org/10.1111/j.1540-6261.2007.01240.x) *Journal of Finance* 62(3), 1421–1451. — Retail investors pay far more. Costs are highest on small trades.
-- Bessembinder, H., Maxwell, W. & Venkataraman, K. (2006). ["Market Transparency, Liquidity Externalities, and Institutional Trading Costs in Corporate Bonds."](https://doi.org/10.1016/j.jfineco.2005.11.001) *Journal of Financial Economics* 82(2), 251–288. — The TRACE natural experiment.
-- Goldstein, M., Hotchkiss, E. & Sirri, E. (2007). ["Transparency and Liquidity: A Controlled Experiment on Corporate Bonds."](https://doi.org/10.1093/rfs/hhl020) *Review of Financial Studies* 20(2), 235–273. — The controlled version of the same experiment.
-- Hendershott, T. & Madhavan, A. (2015). ["Click or Call? Auction versus Search in the Over-the-Counter Market."](https://doi.org/10.1111/jofi.12185) *Journal of Finance* 70(1), 419–447. — Electronic request-for-quote against telephone search.
-- Bao, J., Pan, J. & Wang, J. (2011). ["The Illiquidity of Corporate Bonds."](https://doi.org/10.1111/j.1540-6261.2011.01655.x) *Journal of Finance* 66(3), 911–946. — Measuring the illiquidity component of the spread.
-- Dick-Nielsen, J., Feldhütter, P. & Lando, D. (2012). ["Corporate Bond Liquidity Before and After the Onset of the Subprime Crisis."](https://doi.org/10.1016/j.jfineco.2011.10.009) *Journal of Financial Economics* 103(3), 471–492. — How much of the crisis spread widening was liquidity.
-- Feldhütter, P. (2012). ["The Same Bond at Different Prices."](https://doi.org/10.1093/rfs/hhr093) *Review of Financial Studies* 25(4), 1155–1206. — Identical claims trading at different prices, and why.
-- Amihud, Y. & Mendelson, H. (1991). ["Liquidity, Maturity, and the Yields on U.S. Treasury Securities."](https://doi.org/10.1111/j.1540-6261.1991.tb04623.x) *Journal of Finance* 46(4), 1411–1425. — The on-the-run premium, measured.
-- Longstaff, F. (2004). ["The Flight-to-Liquidity Premium in U.S. Treasury Bond Prices."](https://doi.org/10.1086/386528) *Journal of Business* 77(3), 511–526. — Treasuries against agency bonds isolate the pure liquidity premium.
-- Ang, A., Bhansali, V. & Xing, Y. (2010). ["Taxes on Tax-Exempt Bonds."](https://doi.org/10.1111/j.1540-6261.2009.01545.x) *Journal of Finance* 65(2), 565–601. — How the tax treatment of market discount moves municipal bond prices.
-- Duffie, D. (1996). ["Special Repo Rates."](https://doi.org/10.1111/j.1540-6261.1996.tb02692.x) *Journal of Finance* 51(2), 493–526. — Why a bond in demand to short trades rich.
-- Hu, G. X., Pan, J. & Wang, J. (2013). ["Noise as Information for Illiquidity."](https://www.nber.org/papers/w16468) *Journal of Finance* 68(6), 2341–2382. [[DOI]](https://doi.org/10.1111/jofi.12083) — Deviations from a smooth curve as a measure of arbitrage capital.
-- Gorton, G. & Metrick, A. (2012). ["Securitized Banking and the Run on Repo."](https://doi.org/10.1016/j.jfineco.2011.03.016) *Journal of Financial Economics* 104(3), 425–451. — How a funding market stops functioning.
-- Malvey, P. & Archibald, C. (1998). ["Uniform-Price Auctions: Update of the Treasury Experience."](https://home.treasury.gov/system/files/136/archive-documents/upas.pdf) US Treasury, Office of Market Finance. — The Treasury's own evaluation of the switch to uniform-price auctions (§2.2).
-- Lou, D., Yan, H. & Zhang, J. (2013). ["Anticipated and Repeated Shocks in Liquid Markets."](https://doi.org/10.1093/rfs/hht034) *Review of Financial Studies* 26(8), 1891–1912. — The price pattern around the Treasury auction cycle.
-- He, Z., Nagel, S. & Song, Z. (2022). ["Treasury Inconvenience Yields during the COVID-19 Crisis."](https://www.nber.org/papers/w27416) *Journal of Financial Economics* 143(1), 57–79. [[DOI]](https://doi.org/10.1016/j.jfineco.2021.06.002) — When the convenience yield inverted.
-- Vissing-Jorgensen, A. (2021). ["The Treasury Market in Spring 2020 and the Response of the Federal Reserve."](https://doi.org/10.1016/j.jmoneco.2021.09.005) *Journal of Monetary Economics* 124, 19–47. — What failed, and what restored function.
-- Duffie, D. (2020). ["Still the World's Safe Haven? Redesigning the U.S. Treasury Market After the COVID-19 Crisis."](https://www.brookings.edu/wp-content/uploads/2020/05/WP62_Duffie_updated.pdf) Brookings. — The structural diagnosis and the proposed fixes.
-- Barth, D. & Kahn, R. J. (2025). ["Hedge Funds and the Treasury Cash-Futures Basis Trade."](https://doi.org/10.1016/j.jmoneco.2025.103823) *Journal of Monetary Economics* 155. — Sizing and mechanics of the levered basis trade.
-- van Binsbergen, J., Diamond, W. & Grotteria, M. (2022). ["Risk-Free Interest Rates."](https://doi.org/10.1016/j.jfineco.2021.06.012) *Journal of Financial Economics* 143(1), 1–29. — A risk-free rate measured from options, above the Treasury yield.
-- Fleckenstein, M., Longstaff, F. & Lustig, H. (2014). ["The TIPS–Treasury Bond Puzzle."](https://www.nber.org/papers/w16358) *Journal of Finance* 69(5), 2151–2197. [[DOI]](https://doi.org/10.1111/jofi.12032) — A large and persistent violation of the law of one price.
-- Shleifer, A. & Vishny, R. (1997). ["The Limits of Arbitrage."](https://doi.org/10.1111/j.1540-6261.1997.tb03807.x) *Journal of Finance* 52(1), 35–55. — Why arbitrageurs who invest other people's money cut positions exactly when mispricing is widest.
-- Schrimpf, A. & Sushko, V. (2019). ["Beyond LIBOR: A Primer on the New Benchmark Rates."](https://www.bis.org/publ/qtrpdf/r_qt1903e.htm) *BIS Quarterly Review*, March 2019. — What replaced LIBOR and why it matters for discounting.
+1. [Tuckman & Serrat (2022)](https://www.wiley.com/en-us/Fixed+Income+Securities%3A+Tools+for+Today%27s+Markets%2C+4th+Edition-p-9781119835554){target="_blank"}, the best single technical reference and the one to own.
+2. [Merton (1974)](https://doi.org/10.1111/j.1540-6261.1974.tb03058.x){target="_blank"}, a short paper that makes credit intelligible.
+3. [Campbell, Pflueger & Viceira (2020)](https://www.nber.org/papers/w20070){target="_blank"}, for why bonds sometimes hedge equities and sometimes do not.
+4. [Ilmanen (2011)](https://www.wiley.com/en-us/Expected+Returns%3A+An+Investor%27s+Guide+to+Harvesting+Market+Rewards-p-9781119990727){target="_blank"}, the chapters on bonds, for what each part of a yield has historically paid.
+5. [Leibowitz, Bova & Kogelman (2014)](https://doi.org/10.2469/faj.v70.n1.5){target="_blank"}, for what a bond portfolio returns over a holding horizon.
 
-## 20.6 Macro, policy, supply and demand
+---
 
-- Laubach, T. & Williams, J. (2003). ["Measuring the Natural Rate of Interest."](https://doi.org/10.1162/003465303772815934) *Review of Economics and Statistics* 85(4), 1063–1070. — The standard $r^*$ estimator.
-- Holston, K., Laubach, T. & Williams, J. (2017). ["Measuring the Natural Rate of Interest: International Trends and Determinants."](https://doi.org/10.1016/j.jinteco.2017.01.004) *Journal of International Economics* 108, S59–S75. — The decline is global and synchronised.
-- Rachel, Ł. & Summers, L. (2019). ["On Secular Stagnation in the Industrialized World."](https://doi.org/10.1353/eca.2019.0000) *Brookings Papers on Economic Activity* 2019(1), 1–76. — Why private-sector $r^*$ fell further than the observed rate.
-- Modigliani, F. & Sutch, R. (1966). ["Innovations in Interest Rate Policy."](https://www.jstor.org/stable/1821246) *American Economic Review*, Papers and Proceedings. — The original preferred-habitat argument.
-- Vayanos, D. & Vila, J.-L. (2021). ["A Preferred-Habitat Model of the Term Structure of Interest Rates."](https://www.nber.org/papers/w15487) *Econometrica* 89(1), 77–112. [[DOI]](https://doi.org/10.3982/ECTA17440) — Preferred habitat made rigorous. The theoretical basis for QE.
-- Greenwood, R. & Vayanos, D. (2014). ["Bond Supply and Excess Bond Returns."](https://www.nber.org/papers/w13806) *Review of Financial Studies* 27(3), 663–713. [[DOI]](https://doi.org/10.1093/rfs/hht133) — More long-maturity supply, higher subsequent long-bond returns.
-- Greenwood, R., Hanson, S. & Stein, J. (2015). ["A Comparative-Advantage Approach to Government Debt Maturity."](https://doi.org/10.1111/jofi.12253) *Journal of Finance* 70(4), 1683–1722. — How a government should choose its maturity profile, and what that does to the market.
-- Krishnamurthy, A. & Vissing-Jorgensen, A. (2012). ["The Aggregate Demand for Treasury Debt."](https://doi.org/10.1086/666526) *Journal of Political Economy* 120(2), 233–267. — The convenience yield, measured.
-- Krishnamurthy, A. & Vissing-Jorgensen, A. (2011). ["The Effects of Quantitative Easing on Interest Rates."](https://doi.org/10.1353/eca.2011.0019) *Brookings Papers on Economic Activity* 2011(2), 215–287. — Which channels QE works through.
-- Gagnon, J., Raskin, M., Remache, J. & Sack, B. (2011). ["The Financial Market Effects of the Federal Reserve's Large-Scale Asset Purchases."](https://www.ijcb.org/journal/ijcb11q1a1.htm) *International Journal of Central Banking* 7(1), 3–43. — The first systematic event study of QE.
-- D'Amico, S. & King, T. (2013). ["Flow and Stock Effects of Large-Scale Treasury Purchases."](https://doi.org/10.1016/j.jfineco.2012.11.007) *Journal of Financial Economics* 108(2), 425–448. — Separating the temporary flow effect from the permanent stock effect.
-- Blanchard, O. (2019). ["Public Debt and Low Interest Rates."](https://www.nber.org/papers/w25621) *American Economic Review* 109(4), 1197–1229. [[DOI]](https://doi.org/10.1257/aer.109.4.1197) — What $r<g$ means for the fiscal cost of debt. **[Contested]**
-- Sargent, T. & Wallace, N. (1981). ["Some Unpleasant Monetarist Arithmetic."](https://www.minneapolisfed.org/research/quarterly-review/some-unpleasant-monetarist-arithmetic) Federal Reserve Bank of Minneapolis *Quarterly Review* 5(3). — The original fiscal dominance argument.
-- Jiang, Z., Lustig, H., Van Nieuwerburgh, S. & Xiaolan, M. (2024). ["The U.S. Public Debt Valuation Puzzle."](https://www.nber.org/papers/w26583) *Econometrica* 92(4), 1309–1347. [[DOI]](https://doi.org/10.3982/ECTA20497) — Compares the market value of US debt with the present value of projected surpluses. The two do not reconcile.
-- Goldstein, I., Jiang, H. & Ng, D. (2017). ["Investor Flows and Fragility in Corporate Bond Funds."](https://doi.org/10.1016/j.jfineco.2017.09.002) *Journal of Financial Economics* 126(3), 592–613. — The concave flow-performance relationship and the run incentive.
-- Choi, J. & Kronlund, M. (2018). ["Reaching for Yield in Corporate Bond Mutual Funds."](https://doi.org/10.1093/rfs/hhx132) *Review of Financial Studies* 31(5), 1930–1965. — Funds reach for yield to attract flows, especially when rates are low. The tilt earns higher raw returns and inflows, but negative risk-adjusted returns.
-- Koont, N., Ma, Y., Pástor, Ľ. & Zeng, Y. (2025). ["Steering a Ship in Illiquid Waters: Active Management of Passive Funds."](https://doi.org/10.1093/rfs/hhaf034) *Review of Financial Studies* 38(10), 2887–2935. — How bond ETFs manage liquidity mismatch.
+```{=latex}
+\newpage
+```
 
-## 20.7 Cross-asset, currency and sovereign
+# 21. References {#20-references}
 
-- Campbell, J., Sunderam, A. & Viceira, L. (2017). ["Inflation Bets or Deflation Hedges? The Changing Risks of Nominal Bonds."](https://www.nber.org/papers/w14701) *Critical Finance Review* 6(2), 263–301. [[DOI]](https://doi.org/10.1561/104.00000030) — Documenting the sign change in bonds' equity beta.
-- Campbell, J., Pflueger, C. & Viceira, L. (2020). ["Macroeconomic Drivers of Bond and Equity Risks."](https://www.nber.org/papers/w20070) *Journal of Political Economy* 128(8), 3148–3185. [[DOI]](https://doi.org/10.1086/710082) — Why the correlation flips, and how the monetary policy rule drives it. Evidence on the correlation regimes discussed in §14.
-- Baele, L., Bekaert, G. & Inghelbrecht, K. (2010). ["The Determinants of Stock and Bond Return Comovements."](https://doi.org/10.1093/rfs/hhq014) *Review of Financial Studies* 23(6), 2374–2428. — Macro fundamentals explain less of the comovement than liquidity and risk appetite.
-- Fama, E. (1984). ["Forward and Spot Exchange Rates."](https://doi.org/10.1016/0304-3932(84)90046-1) *Journal of Monetary Economics* 14(3), 319–338. — The forward premium puzzle, which is the failure of uncovered interest parity.
-- Lustig, H., Roussanov, N. & Verdelhan, A. (2011). ["Common Risk Factors in Currency Markets."](https://www.nber.org/papers/w14082) *Review of Financial Studies* 24(11), 3731–3777. [[DOI]](https://doi.org/10.1093/rfs/hhr068) — Carry returns as compensation for a common risk factor.
-- Du, W., Tepper, A. & Verdelhan, A. (2018). ["Deviations from Covered Interest Rate Parity."](https://www.nber.org/papers/w23170) *Journal of Finance* 73(3), 915–957. [[DOI]](https://doi.org/10.1111/jofi.12620) — The cross-currency basis. Regulation is the friction that sustains it.
-- Eaton, J. & Gersovitz, M. (1981). ["Debt with Potential Repudiation: Theoretical and Empirical Analysis."](https://doi.org/10.2307/2296886) *Review of Economic Studies* 48(2), 289–309. — The reputational theory of sovereign repayment.
-- Bulow, J. & Rogoff, K. (1989). ["Sovereign Debt: Is to Forgive to Forget?"](https://www.nber.org/papers/w2623) *American Economic Review* 79(1). — Reputation alone is not enough. Direct costs of default must sustain repayment.
-- Arellano, C. (2008). ["Default Risk and Income Fluctuations in Emerging Economies."](https://doi.org/10.1257/aer.98.3.690) *American Economic Review* 98(3), 690–712. — The modern quantitative sovereign default model.
-- Aguiar, M. & Gopinath, G. (2006). ["Defaultable Debt, Interest Rates and the Current Account."](https://doi.org/10.1016/j.jinteco.2005.05.005) *Journal of International Economics* 69(1), 64–83. — Default driven by trend growth shocks.
-- Cole, H. & Kehoe, T. (2000). ["Self-Fulfilling Debt Crises."](https://doi.org/10.1111/1467-937X.00123) *Review of Economic Studies* 67(1), 91–116. — The standard model of a run on a sovereign.
-- Cruces, J. & Trebesch, C. (2013). ["Sovereign Defaults: The Price of Haircuts."](https://doi.org/10.1257/mac.5.3.85) *American Economic Journal: Macroeconomics* 5(3), 85–117. — Bigger haircuts, higher subsequent spreads, longer exclusion.
-- Longstaff, F., Pan, J., Pedersen, L. H. & Singleton, K. (2011). ["How Sovereign Is Sovereign Credit Risk?"](https://www.nber.org/papers/w13658) *American Economic Journal: Macroeconomics* 3(2), 75–103. [[DOI]](https://doi.org/10.1257/mac.3.2.75) — Global risk appetite dominates country fundamentals.
-- Eichengreen, B., Hausmann, R. & Panizza, U. (2003). ["Currency Mismatches, Debt Intolerance and Original Sin."](https://www.nber.org/papers/w10036) NBER Working Paper 10036. — Why borrowing in a foreign currency is dangerous.
-- Jordà, Ò., Knoll, K., Kuvshinov, D., Schularick, M. & Taylor, A. (2019). ["The Rate of Return on Everything, 1870–2015."](https://doi.org/10.1093/qje/qjz012) *Quarterly Journal of Economics* 134(3), 1225–1298. — The long-run return record for bonds alongside every other asset. The best available calibration of long-horizon expectations.
+Links point to freely readable copies in preference to paywalled publisher pages, and to the working-paper version where the publisher charges for the published article.
 
-## 20.8 Corporate finance and capital structure
+## Books
 
-- Modigliani, F. & Miller, M. (1958). ["The Cost of Capital, Corporation Finance and the Theory of Investment."](https://www.jstor.org/stable/1809766) *American Economic Review* 48(3), 261–297. — The irrelevance benchmark that every later theory departs from.
-- Jensen, M. & Meckling, W. (1976). ["Theory of the Firm: Managerial Behavior, Agency Costs and Ownership Structure."](https://doi.org/10.1016/0304-405X(76)90026-X) *Journal of Financial Economics* 3(4), 305–360. — Why the conflict between shareholders and creditors shapes debt contracts.
-- Jensen, M. (1986). ["Agency Costs of Free Cash Flow, Corporate Finance, and Takeovers."](https://www.jstor.org/stable/1818789) *American Economic Review* 76(2), 323–329. — The disciplining role of debt.
-- Myers, S. (1977). ["Determinants of Corporate Borrowing."](https://doi.org/10.1016/0304-405X(77)90015-0) *Journal of Financial Economics* 5(2), 147–175. — Debt overhang. Too much debt makes a firm pass up good investments.
-- Chava, S. & Roberts, M. (2008). ["How Does Financing Impact Investment? The Role of Debt Covenants."](https://doi.org/10.1111/j.1540-6261.2008.01391.x) *Journal of Finance* 63(5), 2085–2121. — Covenant violations transfer control and change behaviour, measurably.
-- Bradley, M. & Roberts, M. (2015). ["The Structure and Pricing of Corporate Debt Covenants."](https://doi.org/10.1142/S2010139215500019) *Quarterly Journal of Finance* 5(2). — What covenants are worth in yield terms.
+- Cochrane, J. (2023). [*The Fiscal Theory of the Price Level*.](https://press.princeton.edu/books/hardcover/9780691242248/the-fiscal-theory-of-the-price-level) Princeton University Press.
+- Duffie, D. & Singleton, K. (2003). [*Credit Risk: Pricing, Measurement, and Management*.](https://press.princeton.edu/books/hardcover/9780691090467/credit-risk) Princeton University Press.
+- Fabozzi, F. J. (ed.) (2021). *The Handbook of Fixed Income Securities*, 9th ed. McGraw-Hill.
+- Fisher, I. (1930). [*The Theory of Interest*.](https://www.econlib.org/library/YPDBooks/Fisher/fshToI.html) Macmillan.
+- Garbade, K. (2012). [*Birth of a Market: The U.S. Treasury Securities Market from the Great War to the Great Depression*.](https://direct.mit.edu/books/monograph/2195/Birth-of-a-MarketThe-U-S-Treasury-Securities) MIT Press.
+- Hicks, J. R. (1939). *Value and Capital*. Oxford University Press.
+- Homer, S. & Sylla, R. (2005). *A History of Interest Rates*, 4th ed. Wiley.
+- Ilmanen, A. (2011). [📖](book-summaries/expected_returns.html "Book abstract"){.book-summary} [*Expected Returns: An Investor's Guide to Harvesting Market Rewards*.](https://www.wiley.com/en-us/Expected+Returns%3A+An+Investor%27s+Guide+to+Harvesting+Market+Rewards-p-9781119990727) Wiley.
+- Macaulay, F. R. (1938). [*Some Theoretical Problems Suggested by the Movements of Interest Rates, Bond Yields and Stock Prices in the United States since 1856*.](https://www.nber.org/books/maca38-1) NBER.
+- Reinhart, C. & Rogoff, K. (2009). [*This Time Is Different: Eight Centuries of Financial Folly*.](https://press.princeton.edu/books/paperback/9780691152646/this-time-is-different) Princeton University Press.
+- Stigum, M. & Crescenzi, A. (2007). [📖](book-summaries/stigums_money_market.html "Book abstract"){.book-summary} *Stigum's Money Market*, 4th ed. McGraw-Hill.
+- Sturzenegger, F. & Zettelmeyer, J. (2006). *Debt Defaults and Lessons from a Decade of Crises*. MIT Press.
+- Tuckman, B. & Serrat, A. (2022). [📖](book-summaries/fixed_income_securities.html "Book abstract"){.book-summary} [*Fixed Income Securities: Tools for Today's Markets*, 4th ed.](https://www.wiley.com/en-us/Fixed+Income+Securities%3A+Tools+for+Today%27s+Markets%2C+4th+Edition-p-9781119835554) Wiley.
+- Veronesi, P. (2010). [*Fixed Income Securities: Valuation, Risk, and Risk Management*.](https://www.wiley.com/en-us/Fixed+Income+Securities%3A+Valuation%2C+Risk%2C+and+Risk+Management-p-9780470109106) Wiley.
 
-## 20.9 Mortgages and securitised credit
+## Papers
 
-- Gabaix, X., Krishnamurthy, A. & Vigneron, O. (2007). ["Limits of Arbitrage: Theory and Evidence from the Mortgage-Backed Securities Market."](https://www.nber.org/papers/w11851) *Journal of Finance* 62(2), 557–595. [[DOI]](https://doi.org/10.1111/j.1540-6261.2007.01217.x) — Prepayment risk is priced because the marginal investor is specialised and constrained.
-- Hanson, S. (2014). ["Mortgage Convexity."](https://doi.org/10.1016/j.jfineco.2014.05.002) *Journal of Financial Economics* 113(2), 270–299. — MBS hedging as a driver of Treasury yield dynamics.
-- Malkhozov, A., Mueller, P., Vedolin, A. & Venter, G. (2016). ["Mortgage Risk and the Yield Curve."](https://doi.org/10.1093/rfs/hhv049) *Review of Financial Studies* 29(5), 1220–1253. — The same mechanism, in the term structure.
+- Acharya, V., Bharath, S. & Srinivasan, A. (2007). ["Does Industry-wide Distress Affect Defaulted Firms? Evidence from Creditor Recoveries."](https://doi.org/10.1016/j.jfineco.2006.05.011) *Journal of Financial Economics* 85(3), 787–821.
+- Adrian, T., Crump, R. & Moench, E. (2013). ["Pricing the Term Structure with Linear Regressions."](https://doi.org/10.1016/j.jfineco.2013.04.009) *Journal of Financial Economics* 110(1), 110–138.
+- Aguiar, M. & Gopinath, G. (2006). ["Defaultable Debt, Interest Rates and the Current Account."](https://doi.org/10.1016/j.jinteco.2005.05.005) *Journal of International Economics* 69(1), 64–83.
+- Altman, E. & Kishore, V. (1996). ["Almost Everything You Wanted to Know about Recoveries on Defaulted Bonds."](https://doi.org/10.2469/faj.v52.n6.2040) *Financial Analysts Journal* 52(6), 57–64.
+- Altman, E. (1968). ["Financial Ratios, Discriminant Analysis and the Prediction of Corporate Bankruptcy."](https://doi.org/10.1111/j.1540-6261.1968.tb00843.x) *Journal of Finance* 23(4), 589–609.
+- Altman, E., Brady, B., Resti, A. & Sironi, A. (2005). ["The Link between Default and Recovery Rates."](https://doi.org/10.1086/497044) *Journal of Business* 78(6), 2203–2228.
+- Amato, J. & Remolona, E. (2003). ["The Credit Spread Puzzle."](https://www.bis.org/publ/qtrpdf/r_qt0312.pdf) *BIS Quarterly Review*, December 2003.
+- Amihud, Y. & Mendelson, H. (1991). ["Liquidity, Maturity, and the Yields on U.S. Treasury Securities."](https://doi.org/10.1111/j.1540-6261.1991.tb04623.x) *Journal of Finance* 46(4), 1411–1425.
+- Ang, A., Bhansali, V. & Xing, Y. (2010). ["Taxes on Tax-Exempt Bonds."](https://doi.org/10.1111/j.1540-6261.2009.01545.x) *Journal of Finance* 65(2), 565–601.
+- Arellano, C. (2008). ["Default Risk and Income Fluctuations in Emerging Economies."](https://doi.org/10.1257/aer.98.3.690) *American Economic Review* 98(3), 690–712.
+- Asquith, P., Mullins, D. & Wolff, E. (1989). ["Original Issue High Yield Bonds: Aging Analyses of Defaults, Exchanges, and Calls."](https://doi.org/10.1111/j.1540-6261.1989.tb02631.x) *Journal of Finance* 44(4), 923–952.
+- Asvanunt, A. & Richardson, S. (2017). ["The Credit Risk Premium."](https://doi.org/10.3905/jfi.2017.26.3.006) *Journal of Fixed Income* 26(3), 6–24.
+- Baele, L., Bekaert, G. & Inghelbrecht, K. (2010). ["The Determinants of Stock and Bond Return Comovements."](https://doi.org/10.1093/rfs/hhq014) *Review of Financial Studies* 23(6), 2374–2428.
+- Bai, J., Bali, T. & Wen, Q. (2019). ["Common Risk Factors in the Cross-Section of Corporate Bond Returns."](https://doi.org/10.1016/j.jfineco.2018.08.002) *Journal of Financial Economics* 131(3), 619–642.
+- Bao, J., Pan, J. & Wang, J. (2011). ["The Illiquidity of Corporate Bonds."](https://doi.org/10.1111/j.1540-6261.2011.01655.x) *Journal of Finance* 66(3), 911–946.
+- Barth, D. & Kahn, R. J. (2025). ["Hedge Funds and the Treasury Cash-Futures Basis Trade."](https://doi.org/10.1016/j.jmoneco.2025.103823) *Journal of Monetary Economics* 155.
+- Bauer, M. & Hamilton, J. (2018). ["Robust Bond Risk Premia."](https://www.nber.org/papers/w23480) *Review of Financial Studies* 31(2).
+- Becker, B. & Milbourn, T. (2011). ["How Did Increased Competition Affect Credit Ratings?"](https://doi.org/10.1016/j.jfineco.2011.03.012) *Journal of Financial Economics* 101(3), 493–514.
+- Ben Dor, A., Dynkin, L., Hyman, J., Houweling, P., van Leeuwen, E. & Penninga, O. (2007). ["DTS (Duration Times Spread)."](https://doi.org/10.3905/jpm.2007.674795) *Journal of Portfolio Management* 33(2), 77–100. [paywalled]
+- Bessembinder, H., Maxwell, W. & Venkataraman, K. (2006). ["Market Transparency, Liquidity Externalities, and Institutional Trading Costs in Corporate Bonds."](https://doi.org/10.1016/j.jfineco.2005.11.001) *Journal of Financial Economics* 82(2), 251–288.
+- Black, F. & Cox, J. (1976). ["Valuing Corporate Securities: Some Effects of Bond Indenture Provisions."](https://doi.org/10.1111/j.1540-6261.1976.tb01891.x) *Journal of Finance* 31(2), 351–367.
+- Black, F. (1976). ["The Pricing of Commodity Contracts."](https://doi.org/10.1016/0304-405X(76)90024-6) *Journal of Financial Economics* 3(1–2), 167–179. [paywalled]
+- Blanchard, O. (2019). ["Public Debt and Low Interest Rates."](https://www.nber.org/papers/w25621) *American Economic Review* 109(4), 1197–1229. [[DOI]](https://doi.org/10.1257/aer.109.4.1197)
+- Bradley, M. & Roberts, M. (2015). ["The Structure and Pricing of Corporate Debt Covenants."](https://doi.org/10.1142/S2010139215500019) *Quarterly Journal of Finance* 5(2).
+- Bulow, J. & Rogoff, K. (1989). ["Sovereign Debt: Is to Forgive to Forget?"](https://www.nber.org/papers/w2623) *American Economic Review* 79(1).
+- Campbell, J. & Shiller, R. (1991). ["Yield Spreads and Interest Rate Movements: A Bird's Eye View."](https://doi.org/10.2307/2298008) *Review of Economic Studies* 58(3), 495–514.
+- Campbell, J., Pflueger, C. & Viceira, L. (2020). ["Macroeconomic Drivers of Bond and Equity Risks."](https://www.nber.org/papers/w20070) *Journal of Political Economy* 128(8), 3148–3185. [[DOI]](https://doi.org/10.1086/710082)
+- Campbell, J., Sunderam, A. & Viceira, L. (2017). ["Inflation Bets or Deflation Hedges? The Changing Risks of Nominal Bonds."](https://www.nber.org/papers/w14701) *Critical Finance Review* 6(2), 263–301. [[DOI]](https://doi.org/10.1561/104.00000030)
+- Chava, S. & Roberts, M. (2008). ["How Does Financing Impact Investment? The Role of Debt Covenants."](https://doi.org/10.1111/j.1540-6261.2008.01391.x) *Journal of Finance* 63(5), 2085–2121.
+- Chen, L., Collin-Dufresne, P. & Goldstein, R. (2009). ["On the Relation Between the Credit Spread Puzzle and the Equity Premium Puzzle."](https://doi.org/10.1093/rfs/hhn078) *Review of Financial Studies* 22(9), 3367–3409.
+- Choi, J. & Kronlund, M. (2018). ["Reaching for Yield in Corporate Bond Mutual Funds."](https://doi.org/10.1093/rfs/hhx132) *Review of Financial Studies* 31(5), 1930–1965.
+- Cochrane, J. & Piazzesi, M. (2005). ["Bond Risk Premia."](https://www.nber.org/papers/w9178) *American Economic Review* 95(1), 138–160. [[DOI]](https://doi.org/10.1257/0002828053828581)
+- Cole, H. & Kehoe, T. (2000). ["Self-Fulfilling Debt Crises."](https://doi.org/10.1111/1467-937X.00123) *Review of Economic Studies* 67(1), 91–116.
+- Collin-Dufresne, P., Goldstein, R. & Martin, J. S. (2001). ["The Determinants of Credit Spread Changes."](https://doi.org/10.1111/0022-1082.00402) *Journal of Finance* 56(6), 2177–2207.
+- Cox, J., Ingersoll, J. & Ross, S. (1985). ["A Theory of the Term Structure of Interest Rates."](https://doi.org/10.2307/1911242) *Econometrica* 53(2), 385–407.
+- Cruces, J. & Trebesch, C. (2013). ["Sovereign Defaults: The Price of Haircuts."](https://doi.org/10.1257/mac.5.3.85) *American Economic Journal: Macroeconomics* 5(3), 85–117.
+- D'Amico, S. & King, T. (2013). ["Flow and Stock Effects of Large-Scale Treasury Purchases."](https://doi.org/10.1016/j.jfineco.2012.11.007) *Journal of Financial Economics* 108(2), 425–448.
+- Dick-Nielsen, J., Feldhütter, P. & Lando, D. (2012). ["Corporate Bond Liquidity Before and After the Onset of the Subprime Crisis."](https://doi.org/10.1016/j.jfineco.2011.10.009) *Journal of Financial Economics* 103(3), 471–492.
+- Du, W., Tepper, A. & Verdelhan, A. (2018). ["Deviations from Covered Interest Rate Parity."](https://www.nber.org/papers/w23170) *Journal of Finance* 73(3), 915–957. [[DOI]](https://doi.org/10.1111/jofi.12620)
+- Duffee, G. (1999). ["Estimating the Price of Default Risk."](https://doi.org/10.1093/rfs/12.1.197) *Review of Financial Studies* 12(1), 197–226.
+- Duffie, D. & Kan, R. (1996). ["A Yield-Factor Model of Interest Rates."](https://doi.org/10.1111/j.1467-9965.1996.tb00123.x) *Mathematical Finance* 6(4), 379–406.
+- Duffie, D. & Singleton, K. (1999). ["Modeling Term Structures of Defaultable Bonds."](https://doi.org/10.1093/rfs/12.4.687) *Review of Financial Studies* 12(4), 687–720.
+- Duffie, D. (1996). ["Special Repo Rates."](https://doi.org/10.1111/j.1540-6261.1996.tb02692.x) *Journal of Finance* 51(2), 493–526.
+- Duffie, D. (2020). ["Still the World's Safe Haven? Redesigning the U.S. Treasury Market After the COVID-19 Crisis."](https://www.brookings.edu/wp-content/uploads/2020/05/WP62_Duffie_updated.pdf) Brookings.
+- Duffie, D., Gârleanu, N. & Pedersen, L. H. (2005). ["Over-the-Counter Markets."](https://www.nber.org/papers/w10816) *Econometrica* 73(6), 1815–1847. [[DOI]](https://doi.org/10.1111/j.1468-0262.2005.00639.x)
+- Eaton, J. & Gersovitz, M. (1981). ["Debt with Potential Repudiation: Theoretical and Empirical Analysis."](https://doi.org/10.2307/2296886) *Review of Economic Studies* 48(2), 289–309.
+- Edwards, A., Harris, L. & Piwowar, M. (2007). ["Corporate Bond Market Transaction Costs and Transparency."](https://doi.org/10.1111/j.1540-6261.2007.01240.x) *Journal of Finance* 62(3), 1421–1451.
+- Eichengreen, B., Hausmann, R. & Panizza, U. (2003). ["Currency Mismatches, Debt Intolerance and Original Sin."](https://www.nber.org/papers/w10036) NBER Working Paper 10036.
+- Ellul, A., Jotikasthira, C. & Lundblad, C. (2011). ["Regulatory Pressure and Fire Sales in the Corporate Bond Market."](https://doi.org/10.1016/j.jfineco.2011.03.020) *Journal of Financial Economics* 101(3), 596–620.
+- Elton, E., Gruber, M., Agrawal, D. & Mann, C. (2001). ["Explaining the Rate Spread on Corporate Bonds."](https://doi.org/10.1111/0022-1082.00324) *Journal of Finance* 56(1), 247–277.
+- Estrella, A. & Hardouvelis, G. (1991). ["The Term Structure as a Predictor of Real Economic Activity."](https://doi.org/10.1111/j.1540-6261.1991.tb02674.x) *Journal of Finance* 46(2), 555–576.
+- Estrella, A. & Mishkin, F. (1998). ["Predicting U.S. Recessions: Financial Variables as Leading Indicators."](https://doi.org/10.1162/003465398557320) *Review of Economics and Statistics* 80(1), 45–61.
+- Fama, E. & Bliss, R. (1987). ["The Information in Long-Maturity Forward Rates."](https://www.jstor.org/stable/1814539) *American Economic Review* 77(4).
+- Fama, E. & French, K. (1993). ["Common Risk Factors in the Returns on Stocks and Bonds."](https://doi.org/10.1016/0304-405X(93)90023-5) *Journal of Financial Economics* 33(1), 3–56.
+- Fama, E. (1984). ["Forward and Spot Exchange Rates."](https://doi.org/10.1016/0304-3932(84)90046-1) *Journal of Monetary Economics* 14(3), 319–338.
+- Feldhütter, P. (2012). ["The Same Bond at Different Prices."](https://doi.org/10.1093/rfs/hhr093) *Review of Financial Studies* 25(4), 1155–1206.
+- Fleckenstein, M., Longstaff, F. & Lustig, H. (2014). ["The TIPS–Treasury Bond Puzzle."](https://www.nber.org/papers/w16358) *Journal of Finance* 69(5), 2151–2197. [[DOI]](https://doi.org/10.1111/jofi.12032)
+- Frazzini, A. & Pedersen, L. H. (2014). ["Betting Against Beta."](https://doi.org/10.1016/j.jfineco.2013.10.005) *Journal of Financial Economics* 111(1), 1–25.
+- Gabaix, X., Krishnamurthy, A. & Vigneron, O. (2007). ["Limits of Arbitrage: Theory and Evidence from the Mortgage-Backed Securities Market."](https://www.nber.org/papers/w11851) *Journal of Finance* 62(2), 557–595. [[DOI]](https://doi.org/10.1111/j.1540-6261.2007.01217.x)
+- Gagnon, J., Raskin, M., Remache, J. & Sack, B. (2011). ["The Financial Market Effects of the Federal Reserve's Large-Scale Asset Purchases."](https://www.ijcb.org/journal/ijcb11q1a1.htm) *International Journal of Central Banking* 7(1), 3–43.
+- Giesecke, K., Longstaff, F., Schaefer, S. & Strebulaev, I. (2011). ["Corporate Bond Default Risk: A 150-Year Perspective."](https://doi.org/10.1016/j.jfineco.2011.01.011) *Journal of Financial Economics* 102(2), 233–250.
+- Goldstein, I., Jiang, H. & Ng, D. (2017). ["Investor Flows and Fragility in Corporate Bond Funds."](https://doi.org/10.1016/j.jfineco.2017.09.002) *Journal of Financial Economics* 126(3), 592–613.
+- Goldstein, M., Hotchkiss, E. & Sirri, E. (2007). ["Transparency and Liquidity: A Controlled Experiment on Corporate Bonds."](https://doi.org/10.1093/rfs/hhl020) *Review of Financial Studies* 20(2), 235–273.
+- Gorton, G. & Metrick, A. (2012). ["Securitized Banking and the Run on Repo."](https://doi.org/10.1016/j.jfineco.2011.03.016) *Journal of Financial Economics* 104(3), 425–451.
+- Greenwood, R. & Hanson, S. (2013). ["Issuer Quality and Corporate Bond Returns."](https://www.nber.org/papers/w17197) *Review of Financial Studies* 26(6), 1483–1525. [[DOI]](https://doi.org/10.1093/rfs/hht028)
+- Greenwood, R. & Vayanos, D. (2014). ["Bond Supply and Excess Bond Returns."](https://www.nber.org/papers/w13806) *Review of Financial Studies* 27(3), 663–713. [[DOI]](https://doi.org/10.1093/rfs/hht133)
+- Greenwood, R., Hanson, S. & Stein, J. (2015). ["A Comparative-Advantage Approach to Government Debt Maturity."](https://doi.org/10.1111/jofi.12253) *Journal of Finance* 70(4), 1683–1722.
+- Gürkaynak, R., Sack, B. & Wright, J. (2007). ["The U.S. Treasury Yield Curve: 1961 to the Present."](https://doi.org/10.1016/j.jmoneco.2007.06.029) *Journal of Monetary Economics* 54(8), 2291–2304.
+- Gürkaynak, R., Sack, B. & Wright, J. (2010). ["The TIPS Yield Curve and Inflation Compensation."](https://doi.org/10.1257/mac.2.1.70) *American Economic Journal: Macroeconomics* 2(1), 70–92.
+- Hanson, S. (2014). ["Mortgage Convexity."](https://doi.org/10.1016/j.jfineco.2014.05.002) *Journal of Financial Economics* 113(2), 270–299.
+- He, Z., Nagel, S. & Song, Z. (2022). ["Treasury Inconvenience Yields during the COVID-19 Crisis."](https://www.nber.org/papers/w27416) *Journal of Financial Economics* 143(1), 57–79. [[DOI]](https://doi.org/10.1016/j.jfineco.2021.06.002)
+- Heath, D., Jarrow, R. & Morton, A. (1992). ["Bond Pricing and the Term Structure of Interest Rates: A New Methodology."](https://doi.org/10.2307/2951677) *Econometrica* 60(1), 77–105.
+- Hendershott, T. & Madhavan, A. (2015). ["Click or Call? Auction versus Search in the Over-the-Counter Market."](https://doi.org/10.1111/jofi.12185) *Journal of Finance* 70(1), 419–447.
+- Ho, T. & Lee, S. (1986). ["Term Structure Movements and Pricing Interest Rate Contingent Claims."](https://doi.org/10.1111/j.1540-6261.1986.tb02528.x) *Journal of Finance* 41(5), 1011–1029.
+- Holston, K., Laubach, T. & Williams, J. (2017). ["Measuring the Natural Rate of Interest: International Trends and Determinants."](https://doi.org/10.1016/j.jinteco.2017.01.004) *Journal of International Economics* 108, S59–S75.
+- Houweling, P. & van Zundert, J. (2017). ["Factor Investing in the Corporate Bond Market."](https://doi.org/10.2469/faj.v73.n2.1) *Financial Analysts Journal* 73(2), 100–115.
+- Hu, G. X., Pan, J. & Wang, J. (2013). ["Noise as Information for Illiquidity."](https://www.nber.org/papers/w16468) *Journal of Finance* 68(6), 2341–2382. [[DOI]](https://doi.org/10.1111/jofi.12083)
+- Huang, J.-Z. & Huang, M. (2012). ["How Much of the Corporate-Treasury Yield Spread Is Due to Credit Risk?"](https://doi.org/10.1093/rapstu/ras011) *Review of Asset Pricing Studies* 2(2), 153–202.
+- Hull, J. & White, A. (1990). ["Pricing Interest-Rate-Derivative Securities."](https://doi.org/10.1093/rfs/3.4.573) *Review of Financial Studies* 3(4), 573–592.
+- Ilmanen, A. (1995). ["Time-Varying Expected Returns in International Bond Markets."](https://doi.org/10.1111/j.1540-6261.1995.tb04792.x) *Journal of Finance* 50(2), 481–506.
+- Israel, R., Palhares, D. & Richardson, S. (2018). ["Common Factors in Corporate Bond Returns."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2576784) *Journal of Investment Management* 16(2).
+- Jarrow, R. & Turnbull, S. (1995). ["Pricing Derivatives on Financial Securities Subject to Credit Risk."](https://doi.org/10.1111/j.1540-6261.1995.tb05167.x) *Journal of Finance* 50(1), 53–85.
+- Jensen, M. (1986). ["Agency Costs of Free Cash Flow, Corporate Finance, and Takeovers."](https://www.jstor.org/stable/1818789) *American Economic Review* 76(2), 323–329.
+- Jensen, M. & Meckling, W. (1976). ["Theory of the Firm: Managerial Behavior, Agency Costs and Ownership Structure."](https://doi.org/10.1016/0304-405X(76)90026-X) *Journal of Financial Economics* 3(4), 305–360.
+- Jiang, Z., Lustig, H., Van Nieuwerburgh, S. & Xiaolan, M. (2024). ["The U.S. Public Debt Valuation Puzzle."](https://www.nber.org/papers/w26583) *Econometrica* 92(4), 1309–1347. [[DOI]](https://doi.org/10.3982/ECTA20497)
+- Jordà, Ò., Knoll, K., Kuvshinov, D., Schularick, M. & Taylor, A. (2019). ["The Rate of Return on Everything, 1870–2015."](https://doi.org/10.1093/qje/qjz012) *Quarterly Journal of Economics* 134(3), 1225–1298.
+- Kelly, B., Palhares, D. & Pruitt, S. (2023). ["Modeling Corporate Bond Returns."](https://doi.org/10.1111/jofi.13233) *Journal of Finance* 78(4), 1967–2008.
+- Kim, D. & Wright, J. (2005). ["An Arbitrage-Free Three-Factor Term Structure Model and the Recent Behavior of Long-Term Yields."](https://www.federalreserve.gov/pubs/feds/2005/200533/200533abs.html) FEDS 2005-33.
+- Koijen, R., Moskowitz, T., Pedersen, L. H. & Vrugt, E. (2018). ["Carry."](https://doi.org/10.1016/j.jfineco.2017.11.002) *Journal of Financial Economics* 127(2), 197–225.
+- Koont, N., Ma, Y., Pástor, Ľ. & Zeng, Y. (2025). ["Steering a Ship in Illiquid Waters: Active Management of Passive Funds."](https://doi.org/10.1093/rfs/hhaf034) *Review of Financial Studies* 38(10), 2887–2935.
+- Krishnamurthy, A. & Vissing-Jorgensen, A. (2011). ["The Effects of Quantitative Easing on Interest Rates."](https://doi.org/10.1353/eca.2011.0019) *Brookings Papers on Economic Activity* 2011(2), 215–287.
+- Krishnamurthy, A. & Vissing-Jorgensen, A. (2012). ["The Aggregate Demand for Treasury Debt."](https://doi.org/10.1086/666526) *Journal of Political Economy* 120(2), 233–267.
+- Laubach, T. & Williams, J. (2003). ["Measuring the Natural Rate of Interest."](https://doi.org/10.1162/003465303772815934) *Review of Economics and Statistics* 85(4), 1063–1070.
+- Leibowitz, M., Bova, A. & Kogelman, S. (2014). ["Long-Term Bond Returns under Duration Targeting."](https://doi.org/10.2469/faj.v70.n1.5) *Financial Analysts Journal* 70(1), 31–51.
+- Leland, H. (1994). ["Corporate Debt Value, Bond Covenants, and Optimal Capital Structure."](https://doi.org/10.1111/j.1540-6261.1994.tb02452.x) *Journal of Finance* 49(4), 1213–1252.
+- Litterman, R. & Scheinkman, J. (1991). ["Common Factors Affecting Bond Returns."](https://doi.org/10.3905/jfi.1991.692347) *Journal of Fixed Income* 1(1), 54–61. [paywalled]
+- Longstaff, F. (2004). ["The Flight-to-Liquidity Premium in U.S. Treasury Bond Prices."](https://doi.org/10.1086/386528) *Journal of Business* 77(3), 511–526.
+- Longstaff, F., Pan, J., Pedersen, L. H. & Singleton, K. (2011). ["How Sovereign Is Sovereign Credit Risk?"](https://www.nber.org/papers/w13658) *American Economic Journal: Macroeconomics* 3(2), 75–103. [[DOI]](https://doi.org/10.1257/mac.3.2.75)
+- Lou, D., Yan, H. & Zhang, J. (2013). ["Anticipated and Repeated Shocks in Liquid Markets."](https://doi.org/10.1093/rfs/hht034) *Review of Financial Studies* 26(8), 1891–1912.
+- Lustig, H., Roussanov, N. & Verdelhan, A. (2011). ["Common Risk Factors in Currency Markets."](https://www.nber.org/papers/w14082) *Review of Financial Studies* 24(11), 3731–3777. [[DOI]](https://doi.org/10.1093/rfs/hhr068)
+- Malkhozov, A., Mueller, P., Vedolin, A. & Venter, G. (2016). ["Mortgage Risk and the Yield Curve."](https://doi.org/10.1093/rfs/hhv049) *Review of Financial Studies* 29(5), 1220–1253.
+- Malvey, P. & Archibald, C. (1998). ["Uniform-Price Auctions: Update of the Treasury Experience."](https://home.treasury.gov/system/files/136/archive-documents/upas.pdf) US Treasury, Office of Market Finance.
+- Merton, R. (1974). ["On the Pricing of Corporate Debt: The Risk Structure of Interest Rates."](https://doi.org/10.1111/j.1540-6261.1974.tb03058.x) *Journal of Finance* 29(2), 449–470.
+- Modigliani, F. & Miller, M. (1958). ["The Cost of Capital, Corporation Finance and the Theory of Investment."](https://www.jstor.org/stable/1809766) *American Economic Review* 48(3), 261–297.
+- Modigliani, F. & Sutch, R. (1966). ["Innovations in Interest Rate Policy."](https://www.jstor.org/stable/1821246) *American Economic Review*, Papers and Proceedings.
+- Myers, S. (1977). ["Determinants of Corporate Borrowing."](https://doi.org/10.1016/0304-405X(77)90015-0) *Journal of Financial Economics* 5(2), 147–175.
+- Nelson, C. & Siegel, A. (1987). ["Parsimonious Modeling of Yield Curves."](https://www.jstor.org/stable/2352957) *Journal of Business* 60(4), 473–489.
+- Piazzesi, M. (2010). ["Affine Term Structure Models."](https://doi.org/10.1016/B978-0-444-50897-3.50015-8) In *Handbook of Financial Econometrics*, 691–766. [paywalled]
+- Rachel, Ł. & Summers, L. (2019). ["On Secular Stagnation in the Industrialized World."](https://doi.org/10.1353/eca.2019.0000) *Brookings Papers on Economic Activity* 2019(1), 1–76.
+- Redington, F. M. (1952). ["Review of the Principles of Life-Office Valuations."](https://www.actuaries.org.uk/documents/review-principles-life-office-valuations) *Journal of the Institute of Actuaries* 78(3), 286–340. [[DOI]](https://doi.org/10.1017/S0020268100052811)
+- Sargent, T. & Wallace, N. (1981). ["Some Unpleasant Monetarist Arithmetic."](https://www.minneapolisfed.org/research/quarterly-review/some-unpleasant-monetarist-arithmetic) Federal Reserve Bank of Minneapolis *Quarterly Review* 5(3).
+- Schrimpf, A. & Sushko, V. (2019). ["Beyond LIBOR: A Primer on the New Benchmark Rates."](https://www.bis.org/publ/qtrpdf/r_qt1903e.htm) *BIS Quarterly Review*, March 2019.
+- Shleifer, A. & Vishny, R. (1997). ["The Limits of Arbitrage."](https://doi.org/10.1111/j.1540-6261.1997.tb03807.x) *Journal of Finance* 52(1), 35–55.
+- Stambaugh, R. (1999). ["Predictive Regressions."](https://doi.org/10.1016/S0304-405X(99)00041-0) *Journal of Financial Economics* 54(3), 375–421.
+- Svensson, L. (1994). ["Estimating and Interpreting Forward Interest Rates: Sweden 1992–1994."](https://www.nber.org/papers/w4871) NBER Working Paper 4871.
+- van Binsbergen, J., Diamond, W. & Grotteria, M. (2022). ["Risk-Free Interest Rates."](https://doi.org/10.1016/j.jfineco.2021.06.012) *Journal of Financial Economics* 143(1), 1–29.
+- Vasicek, O. (1977). ["An Equilibrium Characterization of the Term Structure."](https://doi.org/10.1016/0304-405X(77)90016-2) *Journal of Financial Economics* 5(2), 177–188.
+- Vayanos, D. & Vila, J.-L. (2021). ["A Preferred-Habitat Model of the Term Structure of Interest Rates."](https://www.nber.org/papers/w15487) *Econometrica* 89(1), 77–112. [[DOI]](https://doi.org/10.3982/ECTA17440)
+- Vissing-Jorgensen, A. (2021). ["The Treasury Market in Spring 2020 and the Response of the Federal Reserve."](https://doi.org/10.1016/j.jmoneco.2021.09.005) *Journal of Monetary Economics* 124, 19–47.
 
-## 20.10 Practitioner research
-
-Practitioners can use this research directly. People who sell the products it studies also produce it. Discount it accordingly, but do not ignore it. Much of the implementation evidence exists nowhere else.
-
-- Leibowitz, M., Bova, A. & Kogelman, S. (2014). ["Long-Term Bond Returns under Duration Targeting."](https://doi.org/10.2469/faj.v70.n1.5) *Financial Analysts Journal* 70(1), 31–51. — The $2D-1$ convergence result of §17.3. The most practically useful bond paper on this list.
-- Ben Dor, A., Dynkin, L., Hyman, J., Houweling, P., van Leeuwen, E. & Penninga, O. (2007). ["DTS (Duration Times Spread)."](https://doi.org/10.3905/jpm.2007.674795) *Journal of Portfolio Management* 33(2), 77–100. — Spreads move proportionally, so risk scales with duration times spread. [paywalled] **[Contested]** The authors worked at a bank that sold credit analytics. The result has nonetheless replicated widely.
-- Asvanunt, A. & Richardson, S. (2017). ["The Credit Risk Premium."](https://doi.org/10.3905/jfi.2017.26.3.006) *Journal of Fixed Income* 26(3), 6–24. — A long-history estimate of what credit has paid over duration-matched Treasuries. **[Contested]** The authors are at AQR, which runs credit strategies.
-- Israel, R., Palhares, D. & Richardson, S. (2018). ["Common Factors in Corporate Bond Returns."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2576784) *Journal of Investment Management* 16(2). — Carry, defensive, momentum and value in credit. **[Contested]** The same interest disclosure applies.
-- Houweling, P. & van Zundert, J. (2017). ["Factor Investing in the Corporate Bond Market."](https://doi.org/10.2469/faj.v73.n2.1) *Financial Analysts Journal* 73(2), 100–115. — An independent replication of credit factors. **[Contested]** The authors are at Robeco, an asset manager.
-- Koijen, R., Moskowitz, T., Pedersen, L. H. & Vrugt, E. (2018). ["Carry."](https://doi.org/10.1016/j.jfineco.2017.11.002) *Journal of Financial Economics* 127(2), 197–225. — Carry as a unified concept across asset classes, including bonds. Academic, with practitioner co-authors.
-- Frazzini, A. & Pedersen, L. H. (2014). ["Betting Against Beta."](https://doi.org/10.1016/j.jfineco.2013.10.005) *Journal of Financial Economics* 111(1), 1–25. — Includes the fixed-income evidence that low-duration bonds have had better risk-adjusted returns, attributed to leverage aversion.
-- Fama, E. & French, K. (1993). ["Common Risk Factors in the Returns on Stocks and Bonds."](https://doi.org/10.1016/0304-405X(93)90023-5) *Journal of Financial Economics* 33(1), 3–56. — The TERM and DEF factors, the original bond risk factors.
-
-## 20.11 Critiques and cautions
-
-A bibliography that lists only a field's successes misleads the reader. The papers below examine limitations of the preceding evidence.
-
-- Bauer, M. & Hamilton, J. (2018). ["Robust Bond Risk Premia."](https://www.nber.org/papers/w23480) *Review of Financial Studies* 31(2). — Much of the bond-return predictability literature loses significance under small-sample inference. Read alongside §11.2.
-- Stambaugh, R. (1999). ["Predictive Regressions."](https://doi.org/10.1016/S0304-405X(99)00041-0) *Journal of Financial Economics* 54(3), 375–421. — The finite-sample bias that inflates a predictive slope when a persistent predictor's shocks are correlated with returns.
-- Huang, J.-Z. & Huang, M. (2012). *(above)* — Structural credit models do not explain observed spreads. The foundational critique of §5.5's framework.
-- [Collin-Dufresne, Goldstein & Martin (2001)](https://doi.org/10.1111/0022-1082.00402){target="_blank"}. *(above)* — Structural variables explain little of spread *changes*. Explaining changes is harder than explaining levels.
-- [Becker & Milbourn (2011)](https://doi.org/10.1016/j.jfineco.2011.03.012){target="_blank"}. *(above)* — Much of the institutional bond market's mechanics depend on ratings. Those ratings respond to competitive pressure.
-- [Amato & Remolona (2003)](https://www.bis.org/publ/qtrpdf/r_qt0312.pdf){target="_blank"}. *(above)* — Argues that the puzzle reflects how hard it is to diversify a negatively skewed portfolio. On this view, it is not mispricing.
-- [He, Nagel & Song (2022)](https://www.nber.org/papers/w27416){target="_blank"}, [Vissing-Jorgensen (2021)](https://doi.org/10.1016/j.jmoneco.2021.09.005){target="_blank"}, [Duffie (2020)](https://www.brookings.edu/wp-content/uploads/2020/05/WP62_Duffie_updated.pdf){target="_blank"} *(above)* — Three independent demonstrations that Treasuries behave as a safe asset only while intermediaries have balance-sheet capacity.
-
-## 20.12 Data and official sources
+## Data and official sources
 
 - [FRED](https://fred.stlouisfed.org/) — Federal Reserve Bank of St. Louis. Yields, spreads, breakevens, and index option-adjusted spreads. The default starting point.
 - [Federal Reserve fitted yield curves](https://www.federalreserve.gov/data/nominal-yield-curve.htm) — the Gürkaynak–Sack–Wright daily zero curve, updated.
@@ -2745,7 +2742,7 @@ What it is. A complete interest rate states its compounding frequency. "4% a yea
 
 **Why it appears here.** The notation table writes $Z(t)$ with annual compounding. §6.3 and §6.6 work with semi-annual yields and warn about converting between conventions. The survival probability $e^{-\lambda t}$ behind the credit triangle (§9.2) is a continuous-time object.
 
-Going deeper. Sections 1 and 3 of [Simple and Log Returns](log_returns.html): a continuously compounded rate is a log return. [Tuckman & Serrat (2022)](https://www.wiley.com/en-us/Fixed+Income+Securities%3A+Tools+for+Today%27s+Markets%2C+4th+Edition-p-9781119835554){target="_blank"} on quoting conventions.
+Where to go deeper. Sections 1 and 3 of [Simple and Log Returns](log_returns.html): a continuously compounded rate is a log return. [Tuckman & Serrat (2022)](https://www.wiley.com/en-us/Fixed+Income+Securities%3A+Tools+for+Today%27s+Markets%2C+4th+Edition-p-9781119835554){target="_blank"} on quoting conventions.
 
 ## A.2 Internal rate of return {#a2}
 
@@ -2755,7 +2752,7 @@ What it is. The internal rate of return (IRR) is the single constant rate that m
 
 **Why it appears here.** Yield to maturity is a bond's IRR (§6.3). The reinvestment assumption is the reason a yield is not an expected return (§1.2, §6.4).
 
-Going deeper. [Tuckman & Serrat (2022)](https://www.wiley.com/en-us/Fixed+Income+Securities%3A+Tools+for+Today%27s+Markets%2C+4th+Edition-p-9781119835554){target="_blank"} on yield measures.
+Where to go deeper. [Tuckman & Serrat (2022)](https://www.wiley.com/en-us/Fixed+Income+Securities%3A+Tools+for+Today%27s+Markets%2C+4th+Edition-p-9781119835554){target="_blank"} on yield measures.
 
 ## A.3 Taylor expansion, and why the return identity is one {#a3}
 
@@ -2772,27 +2769,27 @@ Dividing by $P$, and using $D = -\frac{1}{P}\frac{\partial P}{\partial y}$ and $
 
 **Why it appears here.** Identity 3 (§1.4). Duration and convexity (§7.2, §7.4). The return attribution of §13.2. The remark in §19.5 that Identity 3 is a Taylor expansion.
 
-Going deeper. [Tuckman & Serrat (2022)](https://www.wiley.com/en-us/Fixed+Income+Securities%3A+Tools+for+Today%27s+Markets%2C+4th+Edition-p-9781119835554){target="_blank"} on DV01, duration and convexity.
+Where to go deeper. [Tuckman & Serrat (2022)](https://www.wiley.com/en-us/Fixed+Income+Securities%3A+Tools+for+Today%27s+Markets%2C+4th+Edition-p-9781119835554){target="_blank"} on DV01, duration and convexity.
 
 ## A.4 The law of one price, replication and the limits of arbitrage {#a4}
 
 What it is. Two assets that deliver identical cash flows in every possible future must cost the same today. Otherwise a trader could buy the cheaper asset, sell the dearer one, and keep the difference with no risk. That trade is an *arbitrage*. Fixed-income and derivatives pricing assume that competition removes such opportunities. *Replication* applies this to a single security. A trader builds a portfolio of already-priced instruments that reproduces the security's payoffs. The security must then be worth what the portfolio costs. The *limits of arbitrage* qualify the law. Arbitrage needs capital, financing and patience. A trade that is riskless at maturity can lose heavily before maturity. So price gaps can open wide, and stay open, when capital is scarce.
 
-**Formally.** If a payoff $X$ equals $\sum_i w_i X_i$ in every state, the law of one price requires $\text{price}(X) = \sum_i w_i\,\text{price}(X_i)$. A coupon bond is the portfolio $\sum_t C_t \times (\text{zero-coupon bond maturing at } t)$, so $P = \sum_t C_t\,Z(t)$. This is Identity 1 without default. The limits-of-arbitrage argument of [Shleifer & Vishny (1997)](https://doi.org/10.1111/j.1540-6261.1997.tb03807.x){target="_blank"} has two steps. Arbitrageurs invest other people's money and face withdrawals after losses. So they must cut positions exactly when the mispricing is widest.
+**Formally.** If a payoff $X$ equals $\sum_i w_i X_i$ in every state, the law of one price requires $\text{price}(X) = \sum_i w_i\,\text{price}(X_i)$. A coupon bond is the portfolio $\sum_t C_t \times (\text{zero-coupon bond maturing at } t)$, so $P = \sum_t C_t\,Z(t)$. This is Identity 1 without default. The limits-of-arbitrage argument has two steps. Arbitrageurs invest other people's money and face withdrawals after losses. So they must cut positions exactly when the mispricing is widest.
 
 **Why it appears here.** Coupon bonds as portfolios of zeros, and STRIPS (§3.2, §6.2). The TIPS–Treasury gap (§3.3). The CDS–bond basis (§8.5). Covered interest parity and its failure (§15.1–§15.2). The recurring conclusion that persistent gaps reflect the cost of using balance sheet (§15.2).
 
-Going deeper. [Shleifer & Vishny (1997)](https://doi.org/10.1111/j.1540-6261.1997.tb03807.x){target="_blank"}. [Gabaix, Krishnamurthy & Vigneron (2007)](https://www.nber.org/papers/w11851){target="_blank"} for the mortgage-market evidence. Section 3.2 of [Dealer Hedging and Gamma Exposure](dealer_hedging.html) for replication in options.
+Where to go deeper. [Shleifer & Vishny (1997)](https://doi.org/10.1111/j.1540-6261.1997.tb03807.x){target="_blank"}. [Gabaix, Krishnamurthy & Vigneron (2007)](https://www.nber.org/papers/w11851){target="_blank"} for the mortgage-market evidence. Section 3.2 of [Dealer Hedging and Gamma Exposure](dealer_hedging.html) for replication in options.
 
 ## A.5 Convenience yield {#a5}
 
 What it is. The convenience yield is the part of an asset's return that comes from the services of holding it. It does not come from the asset's cash flows. For a Treasury, those services include posting it as collateral and meeting a liquidity regulation. They also include holding cash safely and selling in size in almost any market. Holders receive these services in kind. So they accept a lower cash yield than the cash flows alone would justify. The term comes from commodity markets, where holding physical inventory carries a similar non-cash benefit.
 
-**Formally.** Let $y^{\text{obs}}$ be the observed yield. Let $y^{\text{cf}}$ be the yield the same cash flows would command without the services, for example on an equally safe but less money-like claim. The convenience yield is $y^{\text{cf}} - y^{\text{obs}}$. [Krishnamurthy & Vissing-Jorgensen (2012)](https://doi.org/10.1086/666526){target="_blank"} measure it from the spread of the highest-quality corporate bonds over Treasuries. They find that it shrinks as the supply of Treasuries grows. That is a downward-sloping demand curve for safety and liquidity.
+**Formally.** Let $y^{\text{obs}}$ be the observed yield. Let $y^{\text{cf}}$ be the yield the same cash flows would command without the services, for example on an equally safe but less money-like claim. The convenience yield is $y^{\text{cf}} - y^{\text{obs}}$. One measure of it is the spread of the highest-quality corporate bonds over Treasuries. That spread shrinks as the supply of Treasuries grows ([Krishnamurthy & Vissing-Jorgensen, 2012](https://doi.org/10.1086/666526){target="_blank"}). That is a downward-sloping demand curve for safety and liquidity.
 
 **Why it appears here.** It explains why the Treasury curve is not a clean risk-free curve (§1.5, §3.1), and why practitioners discount with OIS instead (§8.2). In March 2020 it briefly turned negative (§3.5).
 
-Going deeper. [Krishnamurthy & Vissing-Jorgensen (2012)](https://doi.org/10.1086/666526){target="_blank"}. [He, Nagel & Song (2022)](https://www.nber.org/papers/w27416){target="_blank"}. [van Binsbergen, Diamond & Grotteria (2022)](https://doi.org/10.1016/j.jfineco.2021.06.012){target="_blank"}.
+Where to go deeper. [Krishnamurthy & Vissing-Jorgensen (2012)](https://doi.org/10.1086/666526){target="_blank"}. [He, Nagel & Song (2022)](https://www.nber.org/papers/w27416){target="_blank"}. [van Binsbergen, Diamond & Grotteria (2022)](https://doi.org/10.1016/j.jfineco.2021.06.012){target="_blank"}.
 
 Part 2 — Options
 
@@ -2804,17 +2801,17 @@ What it is. An option is a right without an obligation. A *call* is the right to
 
 **Why it appears here.** Convertible bonds (§1.3, §5.4). Credit as a short put on the firm (§5.5). Callable bonds, where the issuer holds a call on its own debt (§2.5, §7.6). Mortgages, where each homeowner holds a prepayment option (§5.6).
 
-Going deeper. Sections 2.1–2.6 of [Dealer Hedging and Gamma Exposure](dealer_hedging.html), which introduce option terminology from the basics.
+Where to go deeper. Sections 2.1–2.6 of [Dealer Hedging and Gamma Exposure](dealer_hedging.html), which introduce option terminology from the basics.
 
 ## A.7 Volatility and option value {#a7}
 
 What it is. More uncertainty about the underlying helps an option holder, because the payoff is limited on one side. Bigger moves in the favourable direction raise the payoff. Bigger moves in the other direction cannot push it below zero. So an option's value rises with the volatility of its underlying. Nobody can observe volatility directly. Analysts estimate it from history or imply it from option prices. So it is the central and most disputed pricing input.
 
-**Formally.** Take an option on a forward price $F$ with strike $K$, expiry $T$ and lognormal volatility $\sigma$. The [Black (1976)](https://doi.org/10.1016/0304-405X(76)90024-6){target="_blank"} formula values the call at $Z(T)\,[\,F\,N(d_1) - K\,N(d_2)\,]$, with $d_{1,2} = [\ln(F/K) \pm \tfrac{1}{2}\sigma^2 T]/(\sigma\sqrt{T})$ and $N$ the standard normal distribution function. Its sensitivity to $\sigma$ is positive for calls and puts alike. For an option on a bond, the bond's price volatility is approximately its duration times the volatility of its yield. The §7.6 figure uses this conversion to price the callable bond.
+**Formally.** Take an option on a forward price $F$ with strike $K$, expiry $T$ and lognormal volatility $\sigma$. The Black formula values the call at $Z(T)\,[\,F\,N(d_1) - K\,N(d_2)\,]$, with $d_{1,2} = [\ln(F/K) \pm \tfrac{1}{2}\sigma^2 T]/(\sigma\sqrt{T})$ and $N$ the standard normal distribution function. Its sensitivity to $\sigma$ is positive for calls and puts alike. For an option on a bond, the bond's price volatility is approximately its duration times the volatility of its yield. The §7.6 figure uses this conversion to price the callable bond.
 
 **Why it appears here.** Credit spreads widen with the firm's asset volatility (§5.5). Option-adjusted spreads depend on the assumed volatility of rates (§8.4). The callable bond of §7.6.
 
-Going deeper. Sections 3.1–3.3 and 3.7 of [Dealer Hedging and Gamma Exposure](dealer_hedging.html). [Hull & White (1990)](https://doi.org/10.1093/rfs/3.4.573){target="_blank"} for options on interest rates.
+Where to go deeper. Sections 3.1–3.3 and 3.7 of [Dealer Hedging and Gamma Exposure](dealer_hedging.html). [Hull & White (1990)](https://doi.org/10.1093/rfs/3.4.573){target="_blank"} for options on interest rates.
 
 ## A.8 Long and short optionality: convexity, gamma and skew {#a8}
 
@@ -2824,7 +2821,7 @@ What it is. An option owner's gains accelerate when the market moves in their fa
 
 **Why it appears here.** Convexity helps and is priced (§7.4). Negative convexity in callables and mortgages (§7.6). Credit as a short put (§5.5). Carry trades in bonds and currencies (§11.5, §15.3). The diversification argument in the credit spread puzzle (§9.5).
 
-Going deeper. Sections 3.5 and 4.4–4.5 of [Dealer Hedging and Gamma Exposure](dealer_hedging.html). Its identity that a hedged option earns its gamma times the variance surprise is the general form of convexity's payoff.
+Where to go deeper. Sections 3.5 and 4.4–4.5 of [Dealer Hedging and Gamma Exposure](dealer_hedging.html). Its identity that a hedged option earns its gamma times the variance surprise is the general form of convexity's payoff.
 
 Part 3 — Probability and credit
 
@@ -2836,17 +2833,17 @@ What it is. A hazard rate models an event that can occur at any moment without w
 
 **Why it appears here.** The survival term $Q(t)$ of Identity 1 (§1.4). The credit triangle (§9.2). Reduced-form models (§9.7).
 
-Going deeper. [Duffie & Singleton (2003)](https://press.princeton.edu/books/hardcover/9780691090467/credit-risk){target="_blank"}. [Jarrow & Turnbull (1995)](https://doi.org/10.1111/j.1540-6261.1995.tb05167.x){target="_blank"} and [Duffie & Singleton (1999)](https://doi.org/10.1093/rfs/12.4.687){target="_blank"} for the pricing framework. The Poisson process appears in section 9 of [Stochastic Processes](stochastic_processes.html).
+Where to go deeper. [Duffie & Singleton (2003)](https://press.princeton.edu/books/hardcover/9780691090467/credit-risk){target="_blank"}. [Jarrow & Turnbull (1995)](https://doi.org/10.1111/j.1540-6261.1995.tb05167.x){target="_blank"} and [Duffie & Singleton (1999)](https://doi.org/10.1093/rfs/12.4.687){target="_blank"} for the pricing framework. The Poisson process appears in section 9 of [Stochastic Processes](stochastic_processes.html).
 
 ## A.10 Systematic risk and factor models {#a10}
 
 What it is. Only risks that investors cannot diversify away earn a premium. A risk that investors can diversify away earns no premium in equilibrium, because anyone who bears it can shed it at no cost. One company's bad luck is an example. It averages out across a large portfolio. A risk that investors cannot diversify away earns a premium, because someone has to hold it. A recession that hurts almost everything at once is an example. Factor models apply this idea. They write each asset's return as exposures to a few common sources of risk, plus an idiosyncratic remainder. Expected excess returns then compensate only the common exposures.
 
-**Formally.** A linear factor model writes an asset's excess return as $R_i = \alpha_i + \sum_k \beta_{ik} f_k + e_i$. The $f_k$ are common factors, the $\beta_{ik}$ are the asset's exposures to them, and $e_i$ is a residual uncorrelated with the factors and across assets. If the factors capture all priced risk, then $\mathbb{E}[R_i] = \sum_k \beta_{ik}\,\gamma_k$, with $\gamma_k$ the premium per unit of exposure to factor $k$. Then $\alpha_i = 0$: the residual earns nothing, however volatile it is. For bonds, [Fama & French (1993)](https://doi.org/10.1016/0304-405X(93)90023-5){target="_blank"} proposed two such factors. The *term* factor is long government bonds minus bills. The *default* factor is long corporate bonds minus long government bonds.
+**Formally.** A linear factor model writes an asset's excess return as $R_i = \alpha_i + \sum_k \beta_{ik} f_k + e_i$. The $f_k$ are common factors, the $\beta_{ik}$ are the asset's exposures to them, and $e_i$ is a residual uncorrelated with the factors and across assets. If the factors capture all priced risk, then $\mathbb{E}[R_i] = \sum_k \beta_{ik}\,\gamma_k$, with $\gamma_k$ the premium per unit of exposure to factor $k$. Then $\alpha_i = 0$: the residual earns nothing, however volatile it is. For bonds, the Fama–French model has two such factors. The *term* factor is long government bonds minus bills. The *default* factor is long corporate bonds minus long government bonds.
 
 **Why it appears here.** Why a credit spread contains a premium beyond expected loss (§9.4–§9.5). Why sovereign spreads move with global risk appetite (§4.3). The claims that credit, carry trades and currency carry are compensation for exposure to common risk and offer no risk-free profit (§14.5, §15.3).
 
-Going deeper. [Fama & French (1993)](https://doi.org/10.1016/0304-405X(93)90023-5){target="_blank"}. [Bai, Bali & Wen (2019)](https://doi.org/10.1016/j.jfineco.2018.08.002){target="_blank"} for credit. [Lustig, Roussanov & Verdelhan (2011)](https://www.nber.org/papers/w14082){target="_blank"} for currencies.
+Where to go deeper. [Fama & French (1993)](https://doi.org/10.1016/0304-405X(93)90023-5){target="_blank"}. [Bai, Bali & Wen (2019)](https://doi.org/10.1016/j.jfineco.2018.08.002){target="_blank"} for credit. [Lustig, Roussanov & Verdelhan (2011)](https://www.nber.org/papers/w14082){target="_blank"} for currencies.
 
 ## A.11 Risk-neutral and real-world probabilities {#a11}
 
@@ -2856,7 +2853,7 @@ What it is. Two different sets of probabilities describe the same future. *Real-
 
 **Why it appears here.** Default probabilities implied from spreads are risk-neutral, which is why they exceed historical default rates (§9.2, §9.4). The survival term $Q(t)$ in Identity 1 is of this kind (§1.4). The credit spread puzzle asks how large the gap should be (§9.5).
 
-Going deeper. [Duffie & Singleton (2003)](https://press.princeton.edu/books/hardcover/9780691090467/credit-risk){target="_blank"}. [Chen, Collin-Dufresne & Goldstein (2009)](https://doi.org/10.1093/rfs/hhn078){target="_blank"} on why the gap is large. Section 3.2 of [Dealer Hedging and Gamma Exposure](dealer_hedging.html) on how replication leads to risk-neutral pricing.
+Where to go deeper. [Duffie & Singleton (2003)](https://press.princeton.edu/books/hardcover/9780691090467/credit-risk){target="_blank"}. [Chen, Collin-Dufresne & Goldstein (2009)](https://doi.org/10.1093/rfs/hhn078){target="_blank"} on why the gap is large. Section 3.2 of [Dealer Hedging and Gamma Exposure](dealer_hedging.html) on how replication leads to risk-neutral pricing.
 
 ## A.12 Default correlation and the one-factor model {#a12}
 
@@ -2875,7 +2872,7 @@ Raising the correlation makes the typical year *better* and the bad year far wor
 
 **Why it appears here.** The fourth number of credit risk (§9.1). Tranching and the 2007–08 failure (§5.6). The co-movement of default and recovery rates (§9.3).
 
-Going deeper. [Duffie & Singleton (2003)](https://press.princeton.edu/books/hardcover/9780691090467/credit-risk){target="_blank"}.
+Where to go deeper. [Duffie & Singleton (2003)](https://press.princeton.edu/books/hardcover/9780691090467/credit-risk){target="_blank"}.
 
 ## A.13 Distance to default {#a13}
 
@@ -2885,17 +2882,17 @@ What it is. Distance to default turns the Merton model of §5.5 into a single co
 
 **Why it appears here.** §5.5 names it as a direct consequence of the Merton view. §9.7 lists the structural approach among the ways to estimate default risk.
 
-Going deeper. [Merton (1974)](https://doi.org/10.1111/j.1540-6261.1974.tb03058.x){target="_blank"}. [Duffie & Singleton (2003)](https://press.princeton.edu/books/hardcover/9780691090467/credit-risk){target="_blank"}.
+Where to go deeper. [Merton (1974)](https://doi.org/10.1111/j.1540-6261.1974.tb03058.x){target="_blank"}. [Duffie & Singleton (2003)](https://press.princeton.edu/books/hardcover/9780691090467/credit-risk){target="_blank"}.
 
 ## A.14 Discriminant analysis and the Z-score {#a14}
 
 What it is. Discriminant analysis is a classic statistical method for sorting cases into two groups. It finds the weighted combination of measurements that best separates the groups, for example firms that went bankrupt from firms that did not. It then scores new cases by that combination. Altman's Z-score applies it to five accounting ratios. It is still a standard first screen for distress.
 
-**Formally.** Linear discriminant analysis chooses weights $a$ to maximise the distance between the two groups' average scores, relative to the spread within groups. The solution is $a \propto \Sigma_W^{-1}(\bar{x}_1 - \bar{x}_0)$, where $\bar{x}_1, \bar{x}_0$ are the groups' mean ratio vectors and $\Sigma_W$ is their pooled within-group covariance matrix. A firm's score is $a^\top x$, and a threshold classifies it. The weights are proportional to the coefficients of a linear regression of the group label on the ratios. [Altman (1968)](https://doi.org/10.1111/j.1540-6261.1968.tb00843.x){target="_blank"} uses five ratios. Four are working capital, retained earnings, operating earnings and sales, each scaled by total assets. The fifth is the market value of equity relative to total liabilities.
+**Formally.** Linear discriminant analysis chooses weights $a$ to maximise the distance between the two groups' average scores, relative to the spread within groups. The solution is $a \propto \Sigma_W^{-1}(\bar{x}_1 - \bar{x}_0)$, where $\bar{x}_1, \bar{x}_0$ are the groups' mean ratio vectors and $\Sigma_W$ is their pooled within-group covariance matrix. A firm's score is $a^\top x$, and a threshold classifies it. The weights are proportional to the coefficients of a linear regression of the group label on the ratios. Altman's Z-score uses five ratios. Four are working capital, retained earnings, operating earnings and sales, each scaled by total assets. The fifth is the market value of equity relative to total liabilities.
 
 **Why it appears here.** The accounting-score row of the §9.7 table.
 
-Going deeper. [Altman (1968)](https://doi.org/10.1111/j.1540-6261.1968.tb00843.x){target="_blank"}. Section 3.2 of [Foundations of Econometrics](econometrics_foundations.html) on linear projection, of which discriminant analysis is a special case.
+Where to go deeper. [Altman (1968)](https://doi.org/10.1111/j.1540-6261.1968.tb00843.x){target="_blank"}. Section 3.2 of [Foundations of Econometrics](econometrics_foundations.html) on linear projection, of which discriminant analysis is a special case.
 
 Part 4 — Instruments and plumbing
 
@@ -2903,11 +2900,11 @@ Part 4 — Instruments and plumbing
 
 What it is. A repo is a short-term loan secured by a bond, written as a sale plus an agreed repurchase. The cash lender holds the bond as collateral and lends somewhat less than its value. The gap, the *haircut*, protects the lender if the bond falls in price. Most repo is *general collateral*: any bond of a class will do, and the rate sits close to the overnight policy rate. Sometimes a particular bond is in heavy demand, typically to cover short sales. It then trades *special*. Cash lenders accept a lower rate to get that bond specifically.
 
-**Formally.** Against a bond worth $P$ with haircut $h$, the cash lent is $P(1-h)$. For a $d$-day term at the money-market convention, the repurchase price is $P(1-h)(1 + r_{\text{repo}}\,d/360)$. The maximum leverage is roughly $1/h$. A 2% haircut supports a position about 50 times the equity behind it. *Specialness* is the general collateral rate minus the special rate. A bond expected to stay special earns its owner that saving, and is priced higher for it ([Duffie, 1996](https://doi.org/10.1111/j.1540-6261.1996.tb02692.x){target="_blank"}).
+**Formally.** Against a bond worth $P$ with haircut $h$, the cash lent is $P(1-h)$. For a $d$-day term at the money-market convention, the repurchase price is $P(1-h)(1 + r_{\text{repo}}\,d/360)$. The maximum leverage is roughly $1/h$. A 2% haircut supports a position about 50 times the equity behind it. *Specialness* is the general collateral rate minus the special rate. A bond expected to stay special earns its owner that saving, and is priced higher for it.
 
 **Why it appears here.** Financing and leverage in the Treasury market (§3.4). The basis trade (§3.4). LTCM and March 2020 (§2.3, §3.5). Funding costs in the CDS–bond basis (§8.5).
 
-Going deeper. Stigum & Crescenzi (2007). [Duffie (1996)](https://doi.org/10.1111/j.1540-6261.1996.tb02692.x){target="_blank"}. [Gorton & Metrick (2012)](https://doi.org/10.1016/j.jfineco.2011.03.016){target="_blank"} on how repo funding can suffer runs.
+Where to go deeper. Stigum & Crescenzi (2007). [Duffie (1996)](https://doi.org/10.1111/j.1540-6261.1996.tb02692.x){target="_blank"}. [Gorton & Metrick (2012)](https://doi.org/10.1016/j.jfineco.2011.03.016){target="_blank"} on how repo funding can suffer runs.
 
 ## A.16 Margin, collateral and mark-to-market {#a16}
 
@@ -2917,7 +2914,7 @@ What it is. Counterparties revalue derivative and repo positions every day. The 
 
 **Why it appears here.** The UK LDI episode, where rising yields generated collateral calls that forced gilt sales (§13.4). Leverage in repo and futures (§3.4). LTCM (§2.3).
 
-Going deeper. [Duffie (2020)](https://www.brookings.edu/wp-content/uploads/2020/05/WP62_Duffie_updated.pdf){target="_blank"} on dealer balance sheets and market functioning.
+Where to go deeper. [Duffie (2020)](https://www.brookings.edu/wp-content/uploads/2020/05/WP62_Duffie_updated.pdf){target="_blank"} on dealer balance sheets and market functioning.
 
 ## A.17 Bond futures, cheapest-to-deliver and the basis {#a17}
 
@@ -2927,7 +2924,7 @@ What it is. A Treasury futures contract obliges the seller to deliver a governme
 
 **Why it appears here.** The cash–futures basis trade and its role in March 2020 (§3.4). The delivery option as a template for the cheapest-to-deliver option in CDS (§8.5).
 
-Going deeper. [Tuckman & Serrat (2022)](https://www.wiley.com/en-us/Fixed+Income+Securities%3A+Tools+for+Today%27s+Markets%2C+4th+Edition-p-9781119835554){target="_blank"} on note and bond futures. [Barth & Kahn (2025)](https://doi.org/10.1016/j.jmoneco.2025.103823){target="_blank"}.
+Where to go deeper. [Tuckman & Serrat (2022)](https://www.wiley.com/en-us/Fixed+Income+Securities%3A+Tools+for+Today%27s+Markets%2C+4th+Edition-p-9781119835554){target="_blank"} on note and bond futures. [Barth & Kahn (2025)](https://doi.org/10.1016/j.jmoneco.2025.103823){target="_blank"}.
 
 ## A.18 Interest rate swaps and OIS {#a18}
 
@@ -2943,7 +2940,7 @@ which is the par-yield formula of §6.2. A receive-fixed swap is economically a 
 
 **Why it appears here.** OIS as a cleaner discount curve (§3.1, §8.2). The I-spread and the asset swap spread (§8.2). Inflation swaps in the TIPS–Treasury comparison (§3.3). Pension liability hedging (§12.3, §13.4).
 
-Going deeper. [Schrimpf & Sushko (2019)](https://www.bis.org/publ/qtrpdf/r_qt1903e.htm){target="_blank"}. [Tuckman & Serrat (2022)](https://www.wiley.com/en-us/Fixed+Income+Securities%3A+Tools+for+Today%27s+Markets%2C+4th+Edition-p-9781119835554){target="_blank"} on swaps.
+Where to go deeper. [Schrimpf & Sushko (2019)](https://www.bis.org/publ/qtrpdf/r_qt1903e.htm){target="_blank"}. [Tuckman & Serrat (2022)](https://www.wiley.com/en-us/Fixed+Income+Securities%3A+Tools+for+Today%27s+Markets%2C+4th+Edition-p-9781119835554){target="_blank"} on swaps.
 
 ## A.19 Covered and uncovered interest parity {#a19}
 
@@ -2953,7 +2950,7 @@ What it is. These two statements link interest rates and exchange rates. *Covere
 
 **Why it appears here.** The identity that hedging removes a foreign bond's yield pickup (§15.1). The cross-currency basis (§15.2). The carry trade (§15.3).
 
-Going deeper. [Du, Tepper & Verdelhan (2018)](https://www.nber.org/papers/w23170){target="_blank"}. [Fama (1984)](https://doi.org/10.1016/0304-3932(84)90046-1){target="_blank"}. [Lustig, Roussanov & Verdelhan (2011)](https://www.nber.org/papers/w14082){target="_blank"}.
+Where to go deeper. [Du, Tepper & Verdelhan (2018)](https://www.nber.org/papers/w23170){target="_blank"}. [Fama (1984)](https://doi.org/10.1016/0304-3932(84)90046-1){target="_blank"}. [Lustig, Roussanov & Verdelhan (2011)](https://www.nber.org/papers/w14082){target="_blank"}.
 
 ## A.20 Credit default swaps {#a20}
 
@@ -2963,7 +2960,7 @@ What it is. A credit default swap (CDS) is insurance against a borrower's defaul
 
 **Why it appears here.** CDS as the cleanest credit measure, and the CDS–bond basis (§8.5). The three definitions of default, and why a CDS hedges only the contractual one (§16.1).
 
-Going deeper. [Duffie & Singleton (2003)](https://press.princeton.edu/books/hardcover/9780691090467/credit-risk){target="_blank"}.
+Where to go deeper. [Duffie & Singleton (2003)](https://press.princeton.edu/books/hardcover/9780691090467/credit-risk){target="_blank"}.
 
 ## A.21 Uniform-price and pay-as-bid auctions {#a21}
 
@@ -2973,17 +2970,17 @@ What it is. These are two ways to sell a fixed quantity to many bidders. In a *p
 
 **Why it appears here.** The primary market for government bonds (§2.2).
 
-Going deeper. [Malvey & Archibald (1998)](https://home.treasury.gov/system/files/136/archive-documents/upas.pdf){target="_blank"} on the Treasury's own experiment.
+Where to go deeper. [Malvey & Archibald (1998)](https://home.treasury.gov/system/files/136/archive-documents/upas.pdf){target="_blank"} on the Treasury's own experiment.
 
 ## A.22 Over-the-counter markets and search frictions {#a22}
 
 What it is. On an exchange, orders meet in a central book. In an over-the-counter market, trading is bilateral. An investor asks dealers for prices, one at a time or through an electronic request, and bargains. Prices then depend on who the investor is and what alternatives they have. An investor who can easily call 10 dealers gets a better price than one who can call one. A dealer holding inventory charges for the risk and the balance sheet it uses. *Search frictions* are the costs of finding and negotiating with a counterparty.
 
-**Formally.** In the model of [Duffie, Gârleanu & Pedersen (2005)](https://www.nber.org/papers/w10816){target="_blank"}, investors meet dealers at a rate that reflects their search technology. They split the gains from trade by bargaining. The bid–ask spread an investor pays rises with the dealer's bargaining power. It falls with how quickly the investor could find another dealer. So better-connected investors face tighter spreads for the same bond.
+**Formally.** In the Duffie–Gârleanu–Pedersen search model, investors meet dealers at a rate that reflects their search technology. They split the gains from trade by bargaining. The bid–ask spread an investor pays rises with the dealer's bargaining power. It falls with how quickly the investor could find another dealer. So better-connected investors face tighter spreads for the same bond.
 
 **Why it appears here.** Why bonds trade through dealers instead of on exchanges, and why retail investors pay more (§2.3, §17.2). The value of dealer balance sheet in a crisis (§3.5).
 
-Going deeper. [Duffie, Gârleanu & Pedersen (2005)](https://www.nber.org/papers/w10816){target="_blank"}. [Hendershott & Madhavan (2015)](https://doi.org/10.1111/jofi.12185){target="_blank"}. Section 1.2 of [Dealer Hedging and Gamma Exposure](dealer_hedging.html) on what a market maker sells.
+Where to go deeper. [Duffie, Gârleanu & Pedersen (2005)](https://www.nber.org/papers/w10816){target="_blank"}. [Hendershott & Madhavan (2015)](https://doi.org/10.1111/jofi.12185){target="_blank"}. Section 1.2 of [Dealer Hedging and Gamma Exposure](dealer_hedging.html) on what a market maker sells.
 
 ## A.23 ETF creation, redemption and NAV {#a23}
 
@@ -2993,7 +2990,7 @@ What it is. A bond ETF's shares trade on an exchange all day. The bonds it owns 
 
 **Why it appears here.** ETF discounts in March 2020 (§17.4). The run incentive in daily-dealing mutual funds (§12.4).
 
-Going deeper. [Koont, Ma, Pástor & Zeng (2025)](https://doi.org/10.1093/rfs/hhaf034){target="_blank"}. [Goldstein, Jiang & Ng (2017)](https://doi.org/10.1016/j.jfineco.2017.09.002){target="_blank"} for the mutual fund comparison.
+Where to go deeper. [Koont, Ma, Pástor & Zeng (2025)](https://doi.org/10.1093/rfs/hhaf034){target="_blank"}. [Goldstein, Jiang & Ng (2017)](https://doi.org/10.1016/j.jfineco.2017.09.002){target="_blank"} for the mutual fund comparison.
 
 Part 5 — Macro, policy and the curve
 
@@ -3005,7 +3002,7 @@ What it is. Reserves are the deposits that commercial banks hold at the central 
 
 **Why it appears here.** How the policy rate anchors the front of the curve, and how QE and QT work (§10.5).
 
-Going deeper. Stigum & Crescenzi (2007) on money-market plumbing.
+Where to go deeper. Stigum & Crescenzi (2007) on money-market plumbing.
 
 ## A.25 State-space models and the Kalman filter {#a25}
 
@@ -3015,7 +3012,7 @@ What it is. A state-space model estimates something unobservable from things tha
 
 **Why it appears here.** The Laubach–Williams and Holston–Laubach–Williams estimates of $r^*$ (§10.2). Researchers estimate many term-premium models the same way (§10.4).
 
-Going deeper. [Laubach & Williams (2003)](https://doi.org/10.1162/003465303772815934){target="_blank"}. Appendix A.25 of [Foundations of Econometrics](econometrics_foundations.html).
+Where to go deeper. [Laubach & Williams (2003)](https://doi.org/10.1162/003465303772815934){target="_blank"}. Appendix A.25 of [Foundations of Econometrics](econometrics_foundations.html).
 
 ## A.26 Government debt dynamics: $r - g$ {#a26}
 
@@ -3029,9 +3026,9 @@ What it is. Government debt relative to the size of the economy grows with the i
 | 0 | balanced budget excluding interest |
 | +2 points | surplus of 1.96% of GDP |
 
-**Why it appears here.** Blanchard's argument about low rates and fiscal dominance (§10.6). Why the euro-area sovereigns of §4.2 were so sensitive to their own borrowing rate.
+**Why it appears here.** The argument about low rates, and fiscal dominance (§10.6). Why the euro-area sovereigns of §4.2 were so sensitive to their own borrowing rate.
 
-Going deeper. [Blanchard (2019)](https://www.nber.org/papers/w25621){target="_blank"}. [Jiang, Lustig, Van Nieuwerburgh & Xiaolan (2024)](https://www.nber.org/papers/w26583){target="_blank"}. [Sargent & Wallace (1981)](https://www.minneapolisfed.org/research/quarterly-review/some-unpleasant-monetarist-arithmetic){target="_blank"}.
+Where to go deeper. [Blanchard (2019)](https://www.nber.org/papers/w25621){target="_blank"}. [Jiang, Lustig, Van Nieuwerburgh & Xiaolan (2024)](https://www.nber.org/papers/w26583){target="_blank"}. [Sargent & Wallace (1981)](https://www.minneapolisfed.org/research/quarterly-review/some-unpleasant-monetarist-arithmetic){target="_blank"}.
 
 ## A.27 Multiple equilibria and self-fulfilling crises {#a27}
 
@@ -3041,7 +3038,7 @@ What it is. Sometimes expectations as well as fundamentals set an outcome, becau
 
 **Why it appears here.** The euro-area crisis and the ECB's "whatever it takes" (§4.2). The doom loop in the UK LDI episode (§13.4). The run incentive in bond funds (§12.4).
 
-Going deeper. [Cole & Kehoe (2000)](https://doi.org/10.1111/1467-937X.00123){target="_blank"}, the standard model of self-fulfilling debt crises.
+Where to go deeper. [Cole & Kehoe (2000)](https://doi.org/10.1111/1467-937X.00123){target="_blank"}, the standard model of self-fulfilling debt crises.
 
 ## A.28 Principal components of the yield curve {#a28}
 
@@ -3051,17 +3048,17 @@ What it is. Yields at different maturities move together, but not identically. P
 
 **Why it appears here.** Level, slope and curvature (§11.4). Why key-rate durations beyond three points add little (§7.7).
 
-Going deeper. [Litterman & Scheinkman (1991)](https://doi.org/10.3905/jfi.1991.692347){target="_blank"}. Appendix A.28 of [Portfolio Construction and the Covariance Matrix](portfolio_construction.html) on principal component analysis in general.
+Where to go deeper. [Litterman & Scheinkman (1991)](https://doi.org/10.3905/jfi.1991.692347){target="_blank"}. Appendix A.28 of [Portfolio Construction and the Covariance Matrix](portfolio_construction.html) on principal component analysis in general.
 
 ## A.29 Affine term-structure models {#a29}
 
 What it is. In an affine term-structure model, a handful of unobserved factors drive the short-term interest rate. Every bond yield is a linear ("affine") function of those factors. No arbitrage across maturities fixes the coefficients. The linearity makes pricing tractable. The model specifies both how the factors evolve and how they are priced. So it can split each yield into an expected-rate part and a term premium.
 
-**Formally.** Let a state vector $X_t$ follow a Gaussian autoregression, and let the short rate be $r_t = \delta_0 + \delta_1^\top X_t$. Then the price of a zero-coupon bond with $n$ periods to maturity takes the form $\exp(A_n + B_n^\top X_t)$. Its yield, $-(A_n + B_n^\top X_t)/n$, is therefore linear in the state. The coefficients $A_n$ and $B_n$ follow recursions set by the factor dynamics under the pricing (risk-neutral) measure. The term premium is the model yield minus the average of expected future short rates, computed under the real-world dynamics. The simplest member is the one-factor model of [Vasicek (1977)](https://doi.org/10.1016/0304-405X(77)90016-2){target="_blank"}. In it, the short rate follows the mean-reverting process $dr_t = \kappa(\theta - r_t)\,dt + \sigma\,dW_t$.
+**Formally.** Let a state vector $X_t$ follow a Gaussian autoregression, and let the short rate be $r_t = \delta_0 + \delta_1^\top X_t$. Then the price of a zero-coupon bond with $n$ periods to maturity takes the form $\exp(A_n + B_n^\top X_t)$. Its yield, $-(A_n + B_n^\top X_t)/n$, is therefore linear in the state. The coefficients $A_n$ and $B_n$ follow recursions set by the factor dynamics under the pricing (risk-neutral) measure. The term premium is the model yield minus the average of expected future short rates, computed under the real-world dynamics. The simplest member is the one-factor Vasicek model. In it, the short rate follows the mean-reverting process $dr_t = \kappa(\theta - r_t)\,dt + \sigma\,dW_t$.
 
 **Why it appears here.** The Kim–Wright and Adrian–Crump–Moench term premium estimates (§10.4). The modelling lineage of §11.4.
 
-Going deeper. [Piazzesi (2010)](https://doi.org/10.1016/B978-0-444-50897-3.50015-8){target="_blank"}. [Duffie & Kan (1996)](https://doi.org/10.1111/j.1467-9965.1996.tb00123.x){target="_blank"}. [Stochastic Processes](stochastic_processes.html) for the Brownian motion $W_t$.
+Where to go deeper. [Piazzesi (2010)](https://doi.org/10.1016/B978-0-444-50897-3.50015-8){target="_blank"}. [Duffie & Kan (1996)](https://doi.org/10.1111/j.1467-9965.1996.tb00123.x){target="_blank"}. [Stochastic Processes](stochastic_processes.html) for the Brownian motion $W_t$.
 
 Part 6 — Corporate finance and distress
 
@@ -3069,11 +3066,11 @@ Part 6 — Corporate finance and distress
 
 What it is. Modigliani–Miller is the baseline result of corporate finance. Assume a world without taxes, bankruptcy costs or information problems. In that world, how a firm splits its financing between debt and equity cannot change its total value. Everything of interest about corporate debt comes from the ways the real world departs from that baseline. The main departures give the *trade-off theory*. Debt adds value through the tax deductibility of interest. It reduces value through the expected costs of financial distress. A firm sets its debt where the marginal benefit equals the marginal cost.
 
-**Formally.** Without frictions, $V_{\text{levered}} = V_{\text{unlevered}}$. With a corporate tax rate $\phi$ and permanent debt $D_{\text{debt}}$, the tax shield adds $\phi\,D_{\text{debt}}$. The trade-off theory writes $V_{\text{levered}} = V_{\text{unlevered}} + \mathrm{PV}(\text{tax shields}) - \mathrm{PV}(\text{distress costs})$. It puts optimal leverage where the marginal tax benefit equals the marginal expected distress cost. [Leland (1994)](https://doi.org/10.1111/j.1540-6261.1994.tb02452.x){target="_blank"} derives this inside a structural credit model.
+**Formally.** Without frictions, $V_{\text{levered}} = V_{\text{unlevered}}$. With a corporate tax rate $\phi$ and permanent debt $D_{\text{debt}}$, the tax shield adds $\phi\,D_{\text{debt}}$. The trade-off theory writes $V_{\text{levered}} = V_{\text{unlevered}} + \mathrm{PV}(\text{tax shields}) - \mathrm{PV}(\text{distress costs})$. It puts optimal leverage where the marginal tax benefit equals the marginal expected distress cost. The Leland model derives this inside a structural credit model.
 
 **Why it appears here.** Why companies issue debt (§1.5), and how much (§5.1).
 
-Going deeper. [Modigliani & Miller (1958)](https://www.jstor.org/stable/1809766){target="_blank"}. [Leland (1994)](https://doi.org/10.1111/j.1540-6261.1994.tb02452.x){target="_blank"}.
+Where to go deeper. [Modigliani & Miller (1958)](https://www.jstor.org/stable/1809766){target="_blank"}. [Leland (1994)](https://doi.org/10.1111/j.1540-6261.1994.tb02452.x){target="_blank"}.
 
 ## A.31 Agency costs and debt overhang {#a31}
 
@@ -3083,7 +3080,7 @@ What it is. Managers, shareholders and creditors want different things, and the 
 
 **Why it appears here.** The costs of debt (§1.5, §5.1). The value of covenants (§2.1, §5.2). Event risk from debt-funded buybacks (§5.1).
 
-Going deeper. [Jensen & Meckling (1976)](https://doi.org/10.1016/0304-405X(76)90026-X){target="_blank"}. [Myers (1977)](https://doi.org/10.1016/0304-405X(77)90015-0){target="_blank"}. [Chava & Roberts (2008)](https://doi.org/10.1111/j.1540-6261.2008.01391.x){target="_blank"} on covenants in action.
+Where to go deeper. [Jensen & Meckling (1976)](https://doi.org/10.1016/0304-405X(76)90026-X){target="_blank"}. [Myers (1977)](https://doi.org/10.1016/0304-405X(77)90015-0){target="_blank"}. [Chava & Roberts (2008)](https://doi.org/10.1111/j.1540-6261.2008.01391.x){target="_blank"} on covenants in action.
 
 ## A.32 The absolute priority rule and Chapter 11 {#a32}
 
@@ -3093,7 +3090,7 @@ What it is. These are the rules that decide who gets what when a US company reor
 
 **Why it appears here.** The resolution paths, and why absolute priority bends in practice (§16.2–§16.3). The fulcrum security in distressed investing (§16.6).
 
-Going deeper. [Acharya, Bharath & Srinivasan (2007)](https://doi.org/10.1016/j.jfineco.2006.05.011){target="_blank"} on how the process affects recoveries. Sturzenegger & Zettelmeyer (2006) for the sovereign contrast, where no such rules exist.
+Where to go deeper. [Acharya, Bharath & Srinivasan (2007)](https://doi.org/10.1016/j.jfineco.2006.05.011){target="_blank"} on how the process affects recoveries. Sturzenegger & Zettelmeyer (2006) for the sovereign contrast, where no such rules exist.
 
 Part 7 — Statistics and portfolios
 
@@ -3101,11 +3098,11 @@ Part 7 — Statistics and portfolios
 
 What it is. A predictive regression regresses future returns on something known today, such as the slope of the curve or a forward spread, to see whether it forecasts them. The method is simple. The inference is unreliable in exactly the setting of §11.2. The predictors move slowly and the samples are short. Multi-year returns sampled every month overlap, so consecutive observations share most of their information. Each of these features makes the evidence look stronger than it is.
 
-**Formally.** The regression is $r_{t \to t+h} = a + b\,x_t + \varepsilon_{t+h}$. With overlapping $h$-period returns, the errors are serially correlated, and standard errors that assume independent observations understate the uncertainty. Autocorrelation-robust corrections help, but they are unreliable in short samples. Suppose $x_t$ is persistent and its innovations are correlated with returns. Then $\hat{b}$ is biased in finite samples. This is the bias of [Stambaugh (1999)](https://doi.org/10.1016/S0304-405X(99)00041-0){target="_blank"}. For an autoregressive predictor with persistence $\phi$ over $T$ observations, it is approximately $-(\sigma_{uv}/\sigma_v^2)(1+3\phi)/T$. Here $\sigma_{uv}$ is the covariance between the return and predictor innovations, and $\sigma_v^2$ is the predictor innovation's variance. In-sample $R^2$ also rises mechanically with the horizon, even when predictability is modest.
+**Formally.** The regression is $r_{t \to t+h} = a + b\,x_t + \varepsilon_{t+h}$. With overlapping $h$-period returns, the errors are serially correlated, and standard errors that assume independent observations understate the uncertainty. Autocorrelation-robust corrections help, but they are unreliable in short samples. Suppose $x_t$ is persistent and its innovations are correlated with returns. Then $\hat{b}$ is biased in finite samples. This is the Stambaugh bias. For an autoregressive predictor with persistence $\phi$ over $T$ observations, it is approximately $-(\sigma_{uv}/\sigma_v^2)(1+3\phi)/T$. Here $\sigma_{uv}$ is the covariance between the return and predictor innovations, and $\sigma_v^2$ is the predictor innovation's variance. In-sample $R^2$ also rises mechanically with the horizon, even when predictability is modest.
 
 **Why it appears here.** The expectations-hypothesis tests, and the critique of bond-return predictability (§11.2).
 
-Going deeper. Section 6.6 and Appendix A.22 of [Simple and Log Returns](log_returns.html). Section 4.5 of [Foundations of Econometrics](econometrics_foundations.html) on autocorrelation-robust standard errors. [Bauer & Hamilton (2018)](https://www.nber.org/papers/w23480){target="_blank"}.
+Where to go deeper. Section 6.6 and Appendix A.22 of [Simple and Log Returns](log_returns.html). Section 4.5 of [Foundations of Econometrics](econometrics_foundations.html) on autocorrelation-robust standard errors. [Bauer & Hamilton (2018)](https://www.nber.org/papers/w23480){target="_blank"}.
 
 ## A.34 Risk contributions, risk parity and the 60/40 portfolio {#a34}
 
@@ -3123,7 +3120,7 @@ At a negative correlation, the bond sleeve's contribution is itself negative, so
 
 **Why it appears here.** The 60/40 portfolio and risk parity as products of the negative-correlation regime (§14.2), and what 2022 did to them (§14.4).
 
-Going deeper. Section 4.5 of [Portfolio Construction and the Covariance Matrix](portfolio_construction.html) on risk-based portfolios.
+Where to go deeper. Section 5 of [Portfolio Construction and the Covariance Matrix](portfolio_construction.html) on risk-based portfolios.
 
 ---
 

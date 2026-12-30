@@ -42,7 +42,7 @@ The information coefficient, information ratio, Sharpe ratio and t-statistic des
 
 The chapter emphasises intuition and what practitioners compute. The mathematics goes only as far as needed to make the intuition exact. Appendix A collects the underlying information theory, built from scratch, for readers who want it.
 
-**How to read this chapter.** §1 gives the whole argument in brief, with one worked example carried from forecast to P&L. §2 presents the signal-to-noise view. This is the simpler of the two framings, and on its own it corrects most misreadings of a Sharpe ratio. §3 presents the information view, which is the central argument of the chapter. §4 takes the core ratios one at a time in a fixed format. §5 compares the wider family of ratios, such as Sortino, Calmar and Omega, within one framework. §6 covers practice: turning a signal into an expected return, measuring and combining signals, counting breadth, raising the transfer coefficient, sizing, and judging a track record. §7 covers where the framework breaks. §8 gives a short history. §9 is the synthesis. §10 lists the references.
+**How to read this chapter.** §1 gives the whole argument in brief, with one worked example carried from forecast to P&L. §2 presents the signal-to-noise view. This is the simpler of the two framings, and on its own it corrects most misreadings of a Sharpe ratio. §3 presents the information view, which is the central argument of the chapter. §4 takes the core ratios one at a time in a fixed format. §5 compares the wider family of ratios, such as Sortino, Calmar and Omega, within one framework. §6 covers practice: turning a signal into an expected return, measuring and combining signals, counting breadth, raising the transfer coefficient, sizing, and judging a track record. §7 covers where the framework breaks. §8 is the synthesis. §9 places the ideas in the literature. A reader can skip it, because the body does not depend on it. §10 lists the references.
 
 Different readers can start in different places.
 
@@ -74,7 +74,7 @@ Appendix A covers the information theory: entropy, mutual information, relative 
 - **[Hypothesis]** — a proposed mechanism that still needs decisive testing.
 - **[Practice]** — practitioner convention. The evidence may be private or absent. Nobody has shown a [Practice] claim to be false.
 
-Tags appear only where the status changes what a reader should do. A tag governs the sentence or clause it opens. Untagged sentences are definitions, derivations or arithmetic, true by construction rather than by evidence. Some untagged sentences attribute a finding to a named study. The standing of those findings is that of the study.
+Tags appear only where the status changes what a reader should do. A tag governs the sentence or clause it opens. Untagged sentences are definitions, derivations or arithmetic, true by construction rather than by evidence. Some untagged sentences give a finding from the study named in parentheses. The standing of those findings is that of the study.
 
 ---
 
@@ -133,8 +133,8 @@ Bold symbols are vectors and matrices. In §3.3 and Appendix B, $\Sigma$ is a co
 5. [Beyond the standard deviation: alternative performance ratios](#5-the-ratio-zoo)
 6. [Using it](#6-using-it)
 7. [Where it breaks](#7-where-it-breaks)
-8. [How the ideas evolved](#8-how-the-ideas-evolved)
-9. [Synthesis](#9-synthesis)
+8. [Synthesis](#9-synthesis)
+9. [Literature](#literature)
 10. [References](#10-references)
 
 - [Appendix A. Information theory for investors](#appendix-a-information-theory)
@@ -308,7 +308,7 @@ $$
 Signal grows in proportion to the number of bets. Noise grows only in proportion to its square root. Under these independence assumptions, the result applies across time and across assets.
 
 - **In time.** A year is $q$ periods. So an annual Sharpe ratio is the per-period Sharpe ratio times $\sqrt{q}$, and a t-statistic over $T$ years is the annual Sharpe ratio times $\sqrt{T}$.
-- **Across assets.** A year of a strategy is $\mathrm{BR}$ independent bets. Each bet has a signal-to-noise ratio close to $\mathrm{IC}$. A position proportional to the standardised forecast earns $s\,y$. Its mean is $\mathrm{IC}$ and its standard deviation is $\sqrt{1+\mathrm{IC}^2}$, close to one. So the annual information ratio is $\mathrm{IC}\sqrt{\mathrm{BR}}$. This is Grinold's fundamental law of active management ([Grinold, 1989](https://doi.org/10.3905/jpm.1989.409211){target="_blank"}). It is the square-root law with bets in place of periods.
+- **Across assets.** A year of a strategy is $\mathrm{BR}$ independent bets. Each bet has a signal-to-noise ratio close to $\mathrm{IC}$. A position proportional to the standardised forecast earns $s\,y$. Its mean is $\mathrm{IC}$ and its standard deviation is $\sqrt{1+\mathrm{IC}^2}$, close to one. So the annual information ratio is $\mathrm{IC}\sqrt{\mathrm{BR}}$. This is Grinold's fundamental law of active management. It is the square-root law with bets in place of periods.
 
 Under independent normal returns, profitable strategies can frequently lose money over short intervals. A strategy with an annual Sharpe ratio of 1 has a daily Sharpe ratio of $1/\sqrt{252} = 0.063$. Day by day, it makes money on 52.5% of days. It loses money on 47.5% of days, 38.6% of months and 15.9% of years (§2.5). At these horizons, the standard deviation of returns exceeds the mean.
 
@@ -324,7 +324,7 @@ The law requires the noise in the bets to be independent. In markets the noise i
 
 A correlation of 0.01 is far too small to see in any single pair of stocks. It turns 500 bets into 84. Cross-sectional strategies therefore neutralise their positions against market, sector and style factors. Shared factor exposure correlates the surprises in different bets. Removing the exposure pushes $\rho$ toward zero.
 
-**Noise shared across time.** If returns have autocorrelation, a year is not $q$ independent periods. [Lo (2002)](https://doi.org/10.2469/faj.v58.n4.2453){target="_blank"} gives the correct multiplier for annualising a Sharpe ratio:
+**Noise shared across time.** If returns have autocorrelation, a year is not $q$ independent periods. The correct multiplier for annualising a Sharpe ratio, Lo's multiplier, is:
 
 $$
 \eta(q) \;=\; \frac{q}{\sqrt{q + 2\sum_{k=1}^{q-1}(q-k)\,\rho_k}},
@@ -365,7 +365,7 @@ The table supports three conclusions.
 
 ## 2.6 From signal-to-noise to information
 
-Communication theory gives signal-to-noise ratios a natural unit. [Shannon (1948)](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf){target="_blank"} showed that a channel that adds Gaussian noise to a signal, at signal-to-noise ratio $\mathrm{SNR}$, can carry at most
+Communication theory gives signal-to-noise ratios a natural unit. A channel that adds Gaussian noise to a signal, at signal-to-noise ratio $\mathrm{SNR}$, can carry at most
 
 $$
 C \;=\; \tfrac12 \log_2\!\left(1 + \mathrm{SNR}\right) \ \text{bits per use}.
@@ -412,7 +412,7 @@ One difference between the two measures matters later. Mutual information counts
 
 ## 3.2 Kelly: money grows at the rate information arrives
 
-In 1956 John Kelly, a physicist at Bell Labs, asked what a private wire is worth to a gambler who receives tips on horse races over it. The wire is noisy, so the tips are sometimes wrong. His answer appeared in a paper titled *A New Interpretation of Information Rate* ([Kelly, 1956](https://www.princeton.edu/~wbialek/rome/refs/kelly_56.pdf){target="_blank"}). It connects information theory to money. If the odds are fair, the fastest rate at which a gambler's wealth can grow equals exactly the rate at which the wire carries information about the race.
+Kelly's problem asks what a private wire is worth to a gambler who receives tips on horse races over it. The wire is noisy, so the tips are sometimes wrong. The answer connects information theory to money. If the odds are fair, the fastest rate at which a gambler's wealth can grow equals exactly the rate at which the wire carries information about the race.
 
 A two-horse race makes the result concrete. The two horses win equally often. Each pays 2-for-1, which is fair. The wire names the winner correctly 60% of the time. The growth-optimal gambler bets 60% of their wealth on the tipped horse and 40% on the other. When the tip is right, wealth multiplies by $0.6 \times 2 = 1.2$. When the forecasted outcome does not occur, wealth multiplies by $0.8$. The expected growth of log wealth per race is
 
@@ -434,7 +434,7 @@ $$
 |---|---|---|---|---|---|
 | Growth ÷ information | 1.001 | 1.005 | 1.021 | 1.049 | 1.159 |
 
-For every IC a practitioner will meet, growth and information agree to within a fraction of a percent. The small excess at large ICs is an artefact. The formula $\mathrm{SR}^2/2$ rests on a quadratic approximation to log growth. That approximation overstates growth when a single bet's Sharpe ratio, given its forecast, is large. For general markets, [Barron & Cover (1988)](https://doi.org/10.1109/18.21241){target="_blank"} proved an inequality that needs no distributional assumption. Side information can raise the growth rate of wealth by at most its mutual information with the market. A bit can at most double an investor's money.
+For every IC a practitioner will meet, growth and information agree to within a fraction of a percent. The small excess at large ICs is an artefact. The formula $\mathrm{SR}^2/2$ rests on a quadratic approximation to log growth. That approximation overstates growth when a single bet's Sharpe ratio, given its forecast, is large. For general markets, an inequality holds that needs no distributional assumption. Side information can raise the growth rate of wealth by at most its mutual information with the market. A bit can at most double an investor's money.
 
 Converted into information, the Sharpe ratios that practitioners discuss are small amounts:
 
@@ -445,7 +445,7 @@ Converted into information, the Sharpe ratios that practitioners discuss are sma
 
 A Sharpe ratio of one is the level at which a strategy gets funded. Such a strategy learns less than one bit about the market each year. This explains why edges are hard to find, easy to lose, and slow to prove.
 
-This chapter uses Kelly's growth-optimal bet as a reference for comparison, not as a recommendation. Whether anyone should maximise expected log wealth is a separate and contested question ([Samuelson, 1971](https://finance.martinsewell.com/money-management/Samuelson1971.pdf){target="_blank"}). §6.6 covers what practitioners do instead.
+This chapter uses Kelly's growth-optimal bet as a reference for comparison, not as a recommendation. Whether anyone should maximise expected log wealth is a separate and contested question. §6.6 covers what practitioners do instead.
 
 ## 3.3 Squares add: the fundamental law as a sum
 
@@ -474,9 +474,9 @@ The same rule governs every combination of independent sources of edge.
 |---|---|---|---|---|
 | Combined Sharpe | 1.58 | 1.15 | 0.82 | 0.67 |
 
-**Active bets on a benchmark.** [Treynor & Black (1973)](https://doi.org/10.1086/295508){target="_blank"} added active positions to a benchmark portfolio. Their model takes the residual returns of the active positions to be uncorrelated. They showed that the best achievable squared Sharpe ratio equals the benchmark's squared Sharpe ratio plus the sum of the squared **appraisal ratios** of the active positions. An appraisal ratio is residual return over residual risk. So information from security analysis adds to the market's.
+**Active bets on a benchmark.** The Treynor–Black model adds active positions to a benchmark portfolio. It takes the residual returns of the active positions to be uncorrelated. Then the best achievable squared Sharpe ratio equals the benchmark's squared Sharpe ratio plus the sum of the squared **appraisal ratios** of the active positions. An appraisal ratio is residual return over residual risk. So information from security analysis adds to the market's.
 
-**Timing.** [Campbell & Thompson (2008)](https://www.nber.org/papers/w11468){target="_blank"} considered a forecast of the market with predictive $R^2$. They showed that it lets an investor raise the Sharpe ratio $\mathrm{SR}$ of a buy-and-hold position to $\sqrt{(\mathrm{SR}^2 + R^2)/(1-R^2)}$, with the Sharpe ratio and $R^2$ both measured per period. Consider a market whose annual Sharpe ratio is 0.4, or 0.115 a month. Timing it with a monthly $R^2$ of 1% raises the annual Sharpe ratio to 0.53. An $R^2$ of 0.25% raises it to 0.44. An $R^2$ of 1%, which any econometrics course would call negligible, raises the Sharpe ratio by a third. Setting the market's own Sharpe ratio to zero recovers the fundamental law. The formula then gives $R/\sqrt{1-R^2}$, which is close to $R$, the timing forecast's IC. Each period is one bet with a Sharpe ratio of about the IC, so 12 bets a year give $\mathrm{IC}\sqrt{12}$, the fundamental law with a breadth of 12.
+**Timing.** Take a forecast of the market with predictive $R^2$. It lets an investor raise the Sharpe ratio $\mathrm{SR}$ of a buy-and-hold position to $\sqrt{(\mathrm{SR}^2 + R^2)/(1-R^2)}$, with the Sharpe ratio and $R^2$ both measured per period. Consider a market whose annual Sharpe ratio is 0.4, or 0.115 a month. Timing it with a monthly $R^2$ of 1% raises the annual Sharpe ratio to 0.53. An $R^2$ of 0.25% raises it to 0.44. An $R^2$ of 1%, which any econometrics course would call negligible, raises the Sharpe ratio by a third. Setting the market's own Sharpe ratio to zero recovers the fundamental law. The formula then gives $R/\sqrt{1-R^2}$, which is close to $R$, the timing forecast's IC. Each period is one bet with a Sharpe ratio of about the IC, so 12 bets a year give $\mathrm{IC}\sqrt{12}$, the fundamental law with a breadth of 12.
 
 The sum has three practical consequences.
 
@@ -512,7 +512,7 @@ The last two rows are less intuitive. A signal with **no** predictive power of i
 
 Suppose the positions relate to the outcome only through the forecast. The portfolio comes from the forecast plus constraints, costs and noise, and none of these contain any further information about the future. Then the positions cannot carry more information about the outcome than the forecast did. This is the **data-processing inequality** (Appendix A.7). The conclusion requires that portfolio construction introduce no additional information about the outcome.
 
-The **transfer coefficient** measures how closely risk-adjusted positions follow the forecast portfolio. [Clarke, de Silva & Thorley (2002)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=290916){target="_blank"} showed that the fundamental law becomes
+The **transfer coefficient** measures how closely risk-adjusted positions follow the forecast portfolio. With imperfect transfer, the fundamental law becomes
 
 $$
 \mathrm{IR} \;=\; \mathrm{TC} \times \mathrm{IC} \times \sqrt{\mathrm{BR}}
@@ -526,12 +526,12 @@ where $\mathrm{TC}$ is the correlation between the risk-adjusted positions the f
 |---|---|---|---|---|---|---|---|
 | Information kept | 100% | 81% | 64% | 36% | 25% | 16% | 9% |
 
-[Practice] Constrained portfolios commonly run transfer coefficients between about 0.3 and 0.9. [Clarke, de Silva & Thorley (2002)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=290916){target="_blank"} find that the long-only constraint lowers the TC more than any other single restriction. A long-only manager with a TC of 0.4 discards five sixths of their information before making a single trade.
+[Practice] Constrained portfolios commonly run transfer coefficients between about 0.3 and 0.9. The long-only constraint lowers the TC more than any other single restriction. A long-only manager with a TC of 0.4 discards five sixths of their information before making a single trade.
 
 Other implementation effects reduce performance through different mechanisms.
 
 - **Delay.** Forecasts decay. Suppose a signal's IC halves every $h$ days. A delay of $d$ days between forecast and trade multiplies the IC by $2^{-d/h}$, and the information by the square of that factor. A one-day delay on a signal with a five-day half-life keeps 87% of the IC and 76% of the information.
-- **Estimation error.** The alphas fed to the optimiser are estimates. Error in them makes the portfolio partly a bet on the error, which carries no information about returns. [Zhou (2008)](https://www.pm-research.com/content/iijpormgmt/34/4/26){target="_blank"} shows that, left unchecked, estimation error can substantially reduce the performance predicted by the fundamental law.
+- **Estimation error.** The alphas fed to the optimiser are estimates. Error in them makes the portfolio partly a bet on the error, which carries no information about returns. Left unchecked, estimation error can substantially reduce the performance predicted by the fundamental law.
 - **Risk model error.** A misestimated covariance matrix tilts the portfolio toward bets that look diversifying and are not. This is another way of overcounting breadth.
 - **Costs and turnover limits.** Strictly, costs are deductions rather than lost information. A turnover limit, however, has the same effect as a delay. The portfolio trails the forecast, and the gap between them is information not acted on.
 
@@ -619,7 +619,7 @@ Each ratio gets the same six fields in the same order, so a reader can compare t
 
 ## 4.1 The Sharpe ratio
 
-**Intuition.** The Sharpe ratio is return per unit of total risk, measured against cash. It uses returns in excess of cash, so levering a position up or down does not change it. Doubling the position doubles both the excess return and its volatility. This makes it the natural measure for strategies that will be scaled to a common risk level ([Sharpe, 1966](http://www.stat.ucla.edu/~nchristo/statistics_c183_c283/sharpe__mutual_fund_performance.pdf){target="_blank"}; [Sharpe, 1994](https://web.stanford.edu/~wfsharpe/art/sr/sr.htm){target="_blank"}).
+**Intuition.** The Sharpe ratio is return per unit of total risk, measured against cash. It uses returns in excess of cash, so levering a position up or down does not change it. Doubling the position doubles both the excess return and its volatility. This makes it the natural measure for strategies that will be scaled to a common risk level.
 
 **Definition.** $\mathrm{SR} = \mathbb{E}[r]/\sigma(r)$ for excess returns $r$. The sample version divides the sample mean by the sample standard deviation. When returns are independent over time, multiply by $\sqrt{q}$ to annualise it.
 
@@ -627,8 +627,8 @@ Each ratio gets the same six fields in the same order, so a reader can compare t
 
 - Use the **arithmetic** mean of excess returns, over a period short enough that compounding within it does not matter. For a levered strategy, use as the "cash" rate the rate at which the fund finances its leverage.
 - Check the autocorrelation of returns before multiplying by $\sqrt{q}$. If it is material, use Lo's multiplier (§2.4).
-- Report a standard error. For independent normal returns, the per-period Sharpe ratio estimated from $n$ periods has a standard error close to $\sqrt{(1 + \mathrm{SR}_{\text{per period}}^2/2)/n}$ ([Lo, 2002](https://doi.org/10.2469/faj.v58.n4.2453){target="_blank"}; Appendix A.9 derives it). Annualising multiplies it by $\sqrt{q}$. With $n = qT$ periods in $T$ years, the result is close to $1/\sqrt{T}$, because the per-period Sharpe ratio of monthly or daily data is too small for its square to matter.
-- Allow for skew and fat tails. With skewness $\gamma_3$ and kurtosis $\gamma_4$ (3 for a normal distribution), the variance of the per-period estimate becomes $\big(1 - \gamma_3\,\mathrm{SR}_{\text{per period}} + \tfrac{\gamma_4 - 1}{4}\,\mathrm{SR}_{\text{per period}}^2\big)/n$ ([Opdyke, 2007](https://doi.org/10.1057/palgrave.jam.2250084){target="_blank"}). This reduces to the normal case at $\gamma_3 = 0$, $\gamma_4 = 3$. Negative skew widens the error bars on a positive Sharpe ratio. The correction matters for monthly data with strong skew and is negligible for daily data.
+- Report a standard error. For independent normal returns, the per-period Sharpe ratio estimated from $n$ periods has a standard error close to $\sqrt{(1 + \mathrm{SR}_{\text{per period}}^2/2)/n}$ (Appendix A.9 derives it). Annualising multiplies it by $\sqrt{q}$. With $n = qT$ periods in $T$ years, the result is close to $1/\sqrt{T}$, because the per-period Sharpe ratio of monthly or daily data is too small for its square to matter.
+- Allow for skew and fat tails. With skewness $\gamma_3$ and kurtosis $\gamma_4$ (3 for a normal distribution), the variance of the per-period estimate becomes $\big(1 - \gamma_3\,\mathrm{SR}_{\text{per period}} + \tfrac{\gamma_4 - 1}{4}\,\mathrm{SR}_{\text{per period}}^2\big)/n$. This reduces to the normal case at $\gamma_3 = 0$, $\gamma_4 = 3$. Negative skew widens the error bars on a positive Sharpe ratio. The correction matters for monthly data with strong skew and is negligible for daily data.
 
 **Reference values.** [Practice] The rough anchors below are all before fees, and all vary by period:
 
@@ -650,9 +650,9 @@ Treat a backtest above 2 on daily or slower data with suspicion (§7.4).
 
 **Definition.** Regress the strategy's excess returns on the benchmark's excess returns $r_{B,t}$: $r_t = \alpha + \beta\, r_{B,t} + \varepsilon_t$. Here $\beta$ is the strategy's sensitivity to the benchmark and $\varepsilon_t$ is its residual return in period $t$. The residual risk is $\omega = \sigma(\varepsilon)$, and $\mathrm{IR} = \alpha/\omega$, annualised. This is the Grinold–Kahn definition, and the fundamental law uses it. The common alternative divides the mean active return, portfolio minus benchmark, by its standard deviation. Active return equals $\alpha + (\beta - 1)\,r_{B,t} + \varepsilon_t$, so the two definitions agree only when $\beta = 1$ (§3.7). Both denominators go by the name tracking error. Treynor and Black's **appraisal ratio** is the same residual quantity for a single security.
 
-**In practice.** Use the benchmark that determines the manager's pay. If the question is skill beyond known factors, use a factor model instead. Report the IR with its t-statistic, $\mathrm{IR}\sqrt{T}$, since the two express the same estimate. [Goodwin (1998)](https://doi.org/10.2469/faj.v54.n4.2196){target="_blank"} makes this point and compares the ways of annualising the IR. For a market-neutral strategy, the information ratio and the Sharpe ratio are nearly the same number.
+**In practice.** Use the benchmark that determines the manager's pay. If the question is skill beyond known factors, use a factor model instead. Report the IR with its t-statistic, $\mathrm{IR}\sqrt{T}$, since the two express the same estimate. For a market-neutral strategy, the information ratio and the Sharpe ratio are nearly the same number.
 
-**Reference values.** [Practice] Grinold and Kahn's rule of thumb is that an IR of 0.5 is good, 0.75 very good and 1.0 exceptional. A top-quartile manager has an IR around 0.5 before fees. Studies of realised IRs over long windows find these levels harder to sustain than the rule suggests. Few long-only managers keep an IR above 0.5 over 10 years (Goodwin, 1998, reports distributions by style).
+**Reference values.** [Practice] The Grinold–Kahn rule of thumb is that an IR of 0.5 is good, 0.75 very good and 1.0 exceptional. A top-quartile manager has an IR around 0.5 before fees. Realised IRs over long windows show that these levels are harder to sustain than the rule suggests. Few long-only managers keep an IR above 0.5 over 10 years ([Goodwin, 1998](https://doi.org/10.2469/faj.v54.n4.2196){target="_blank"}).
 
 **Failure modes.** A misspecified benchmark turns a style tilt into apparent alpha. A small-cap fund measured against a large-cap index, for example, reports the small-cap premium as skill. Using active return without the beta adjustment rewards high-beta funds in rising markets. A very small tracking error makes the ratio unstable, because fees and small mismatches with the benchmark are then large relative to the denominator. Finally, like the Sharpe ratio, the IR is scale-free. It is the same at any level of active risk. On its own, it cannot say how much active risk to take. That decision also needs a measure of the investor's aversion to active risk. The answer is then proportional to the IR (§6.6).
 
@@ -660,7 +660,7 @@ Treat a backtest above 2 on daily or slower data with suspicion (§7.4).
 
 ## 4.3 The information coefficient
 
-**Intuition.** The information coefficient is the correlation between a forecast and what followed, bet by bet. It scores a signal before any portfolio exists, so it is the researcher's measure. [Ambachtsheer (1974)](https://doi.org/10.3905/jpm.1974.408485){target="_blank"} was an early user and described forecasting skill with it.
+**Intuition.** The information coefficient is the correlation between a forecast and what followed, bet by bet. It scores a signal before any portfolio exists, so it is the researcher's measure.
 
 **Definition.** For a cross-sectional signal, compute $\mathrm{IC}_t = \operatorname{Corr}_i\big(s_{i,t},\, y_{i,t+1}\big)$ across assets $i$ in each period $t$. The **rank IC** uses ranks instead of raw values, which makes it a Spearman correlation. The summary statistics are:
 
@@ -671,7 +671,7 @@ Treat a backtest above 2 on daily or slower data with suspicion (§7.4).
 
 **In practice.** §6.2 gives the full checklist. In short, use residual returns and point-in-time data, choose a forward window that matches the holding period, and prefer ranks to raw values. Examine the whole $\mathrm{IC}_t$ series rather than only its mean, and track how the IC decays as the forward window lengthens.
 
-**Reference values.** [Practice] Grinold and Kahn's calibration is that 0.05 is good, 0.10 great and 0.15 world class. Monthly cross-sectional ICs for published equity factors are mostly 0.02 to 0.05. An IC above 0.15 sustained on a large, liquid universe is more likely a bug or a look-ahead than a discovery. The IC information ratio matters as much as the mean. A signal with mean 0.03 and standard deviation 0.05 is far better than one with mean 0.05 and standard deviation 0.20 (§7.1).
+**Reference values.** [Practice] The Grinold–Kahn calibration is that 0.05 is good, 0.10 great and 0.15 world class. Monthly cross-sectional ICs for published equity factors are mostly 0.02 to 0.05. An IC above 0.15 sustained on a large, liquid universe is more likely a bug or a look-ahead than a discovery. The IC information ratio matters as much as the mean. A signal with mean 0.03 and standard deviation 0.05 is far better than one with mean 0.05 and standard deviation 0.20 (§7.1).
 
 **Failure modes.**
 
@@ -690,7 +690,7 @@ Treat a backtest above 2 on daily or slower data with suspicion (§7.4).
 
 **Definition.** Implicitly, breadth is the number that makes the fundamental law hold. That number is $\mathrm{BR} = (\mathrm{IR}/\mathrm{IC})^2$, or $(\mathrm{IR}/(\mathrm{TC}\cdot\mathrm{IC}))^2$ once the formula includes the transfer coefficient of §3.5. Explicitly, it is the number of assets times the number of independent forecast refreshes per year, discounted for the redundancy among them. For $N$ assets whose surprises have average correlation $\rho$, the divisor is the $1 + (N-1)\rho$ of §2.4. Breadth differs from Meucci's entropy-based effective number of bets (Appendix A.12). That measure describes how evenly risk is spread, not how much information the bets carry.
 
-**In practice.** Never count assets times rebalances. Count **independent** bets. Discount for correlation among the surprises (§2.4), for variation in the IC over time (§7.1), and for rebalances that bring no new information. Rebalancing a slow-moving signal daily makes 252 trades on one forecast, not 252 forecasts. [Buckle (2004)](https://link.springer.com/article/10.1057/palgrave.jam.2240118){target="_blank"} shows how correlation among forecasts enters the count. An alternative count uses realised performance. Divide the realised IR by the product of the realised TC and IC, then square the result (§6.4).
+**In practice.** Never count assets times rebalances. Count **independent** bets. Discount for correlation among the surprises (§2.4), for variation in the IC over time (§7.1), and for rebalances that bring no new information. Rebalancing a slow-moving signal daily makes 252 trades on one forecast, not 252 forecasts. Correlation among the forecasts also enters the count. An alternative count uses realised performance. Divide the realised IR by the product of the realised TC and IC, then square the result (§6.4).
 
 **Reference values.** [Practice] Implied breadth is usually one to two orders of magnitude below the asset-times-rebalance count. The worked example of §1.4 applies only one of the discounts. Variation in the IC alone cuts 6,000 nominal bets to about 1,400, before correlated surprises or slow-moving forecasts cut the count further.
 
@@ -702,12 +702,12 @@ Treat a backtest above 2 on daily or slower data with suspicion (§7.4).
 
 **Intuition.** The transfer coefficient measures how faithfully the portfolio expresses the forecasts.
 
-**Definition.** The TC is the cross-sectional correlation between the risk-adjusted active positions the forecasts call for and the positions held ([Clarke, de Silva & Thorley, 2002](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=290916){target="_blank"}). With a diagonal risk model, it is the correlation across assets between two quantities:
+**Definition.** The TC is the cross-sectional correlation between the risk-adjusted active positions the forecasts call for and the positions held. With a diagonal risk model, it is the correlation across assets between two quantities:
 
 - $\Delta w_i\,\sigma_i$: the active weight (portfolio weight minus benchmark weight) times the asset's residual volatility.
 - $\alpha_i/\sigma_i$: the forecast alpha per unit of volatility, where $\alpha_i$ is the asset's expected residual return (§6.1).
 
-The unconstrained mean-variance portfolio holds $\Delta w_i \propto \alpha_i/\sigma_i^2$. That makes the two quantities proportional and the TC exactly one. Constraints pull the TC below one. The later version, [Clarke, de Silva & Thorley (2006)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=934440){target="_blank"}, handles a full covariance matrix and makes $\mathrm{IR} = \mathrm{TC} \times \mathrm{IC} \times \sqrt{\mathrm{BR}}$ exact.
+The unconstrained mean-variance portfolio holds $\Delta w_i \propto \alpha_i/\sigma_i^2$. That makes the two quantities proportional and the TC exactly one. Constraints pull the TC below one. A version of the definition for a full covariance matrix makes $\mathrm{IR} = \mathrm{TC} \times \mathrm{IC} \times \sqrt{\mathrm{BR}}$ exact.
 
 **In practice.** Compute the TC at each rebalance from the optimiser's unconstrained and constrained solutions, and track it over time. Its square is the share of the forecast's information that the portfolio keeps (§3.5).
 
@@ -737,9 +737,9 @@ The unconstrained mean-variance portfolio holds $\Delta w_i \propto \alpha_i/\si
 
 **Definition.** $t = \mathrm{SR}\sqrt{T}$ for an annual Sharpe ratio over $T$ years. The t-statistic has two known weaknesses, non-normality and selection. Three refinements correct for them:
 
-- The **probabilistic Sharpe ratio** (PSR) is the probability that the true Sharpe ratio exceeds a benchmark level $\mathrm{SR}_0$. It uses the non-normal standard error of §4.1. Solving it for the number of observations instead gives the **minimum track-record length**. This is the number of observations needed for the PSR to reach a chosen confidence ([Bailey & López de Prado, 2012](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1821643){target="_blank"}).
-- The **deflated Sharpe ratio** (DSR) sets $\mathrm{SR}_0$ to the Sharpe ratio that the best of $K$ skill-less trials would be expected to show. It therefore asks whether the winner beat what luck alone would have produced ([Bailey & López de Prado, 2014](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2460551){target="_blank"}).
-- The **haircut Sharpe ratio** adjusts the strategy's p-value for multiple testing. It then converts the adjusted p-value back into the Sharpe ratio that would have that p-value on its own ([Harvey & Liu, 2015](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2345489){target="_blank"}). Based on the number of factors the literature has tested, [Harvey, Liu & Zhu (2016)](https://www.nber.org/papers/w20592){target="_blank"} argue that new factors should clear $t > 3$.
+- The **probabilistic Sharpe ratio** (PSR) is the probability that the true Sharpe ratio exceeds a benchmark level $\mathrm{SR}_0$. It uses the non-normal standard error of §4.1. Solving it for the number of observations instead gives the **minimum track-record length**. This is the number of observations needed for the PSR to reach a chosen confidence.
+- The **deflated Sharpe ratio** (DSR) sets $\mathrm{SR}_0$ to the Sharpe ratio that the best of $K$ skill-less trials would be expected to show. It therefore asks whether the winner beat what luck alone would have produced.
+- The **haircut Sharpe ratio** adjusts the strategy's p-value for multiple testing. It then converts the adjusted p-value back into the Sharpe ratio that would have that p-value on its own. Based on the number of factors that published research has tested, a new factor should clear $t > 3$ ([Harvey, Liu & Zhu, 2016](https://www.nber.org/papers/w20592){target="_blank"}).
 
 **In practice.** Report the t-statistic alongside an honest count of the variants tried, including the abandoned ones. Compute the DSR when that count is known. When it is not, compute the DSR from the known trials and treat the result as understating the problem. Prefer out-of-sample and live evidence, which no correction can replace.
 
@@ -801,7 +801,7 @@ Every ratio in the family puts a measure of reward over a measure of risk. The r
 | STARR, conditional Sharpe | Excess return | Expected shortfall (CVaR) | Tail-sensitive denominator |
 | Gain-to-pain | Sum of period returns | Sum of absolute losing-period returns | Simple and robust in short samples |
 
-The original sources are Treynor (1965), [Jensen (1968)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=244153){target="_blank"}, [Modigliani & Modigliani (1997)](https://doi.org/10.3905/jpm.23.2.45){target="_blank"}, [Sortino & Price (1994)](https://doi.org/10.3905/joi.3.3.59){target="_blank"} and [Keating & Shadwick (2002)](https://people.duke.edu/~charvey/Teaching/BA453_2004/Keating_A_universal_performance.pdf){target="_blank"}. The drawdown-based ratios, gain-to-pain and the expected-shortfall ratio are practitioner conventions without a single canonical source. [Value at Risk](value_at_risk.html) treats expected shortfall at length.
+The drawdown-based ratios, gain-to-pain and the expected-shortfall ratio are practitioner conventions without a single canonical source. [Value at Risk](value_at_risk.html) treats expected shortfall at length.
 
 ## 5.2 Under normality, each is a function of the Sharpe ratio
 
@@ -815,7 +815,7 @@ So under normality these ratios add no information about skill. Everything they 
 
 ## 5.3 What they add when returns are not normal
 
-[Fact] Real returns are skewed and fat-tailed, and some strategies deliberately produce such returns. Selling options, providing liquidity and running carry trades all earn a steady premium and occasionally lose a large multiple of it. Their return distributions have a long left tail that a short sample may not contain. So the sample standard deviation understates the risk, and the Sharpe ratio overstates the skill. [Goetzmann, Ingersoll, Spiegel & Welch (2007)](https://www.ivo-welch.info/research/journalcopy/2007-rfs.pdf){target="_blank"} show that a manager with no skill can raise any measure built on means and variances. The manager does this by trading options to reshape the return distribution. They also derive the only family of measures that resists this manipulation. It is an average of a power utility of the returns, which they call the **manipulation-proof performance measure**.
+[Fact] Real returns are skewed and fat-tailed, and some strategies deliberately produce such returns. Selling options, providing liquidity and running carry trades all earn a steady premium and occasionally lose a large multiple of it. Their return distributions have a long left tail that a short sample may not contain. So the sample standard deviation understates the risk, and the Sharpe ratio overstates the skill. A manager with no skill can raise any measure built on means and variances. The manager does this by trading options to reshape the return distribution. Only one family of measures resists this manipulation. It is an average of a power utility of the returns, called the **manipulation-proof performance measure**.
 
 The downside-based ratios help, but only partially. Sortino and Omega penalise a left tail if the sample contains one. Drawdown ratios penalise it after the event. The expected-shortfall ratio penalises it if the shortfall estimate captures it. None of them can detect a tail that has not happened yet. The available independent observations limit the precision of all these estimates. The remedy is structural. Identify the risk that earns the strategy its return, and stress-test the strategy for that event.
 
@@ -862,7 +862,7 @@ $$
 \alpha_i \;=\; \sigma_i \times \mathrm{IC} \times s_i ,
 $$
 
-where $\alpha_i$ is asset $i$'s forecast residual return over the horizon, $\sigma_i$ is its residual volatility over the same horizon, and $s_i$ is its standardised score ([Grinold, 1994](https://doi.org/10.3905/jpm.1994.409482){target="_blank"}). Here $\alpha_i$ is a per-asset forecast, unlike the strategy-level $\alpha$ of §4.2. The table applies the rule to a stock with 25% annual residual volatility.
+where $\alpha_i$ is asset $i$'s forecast residual return over the horizon, $\sigma_i$ is its residual volatility over the same horizon, and $s_i$ is its standardised score. Here $\alpha_i$ is a per-asset forecast, unlike the strategy-level $\alpha$ of §4.2. The table applies the rule to a stock with 25% annual residual volatility.
 
 | Residual volatility | IC | Score | Monthly alpha | Annualised |
 |---|---|---|---|---|
@@ -888,7 +888,7 @@ Measurement errors can invalidate a signal estimate. The following checklist cov
 3. **A tradable universe.** Apply the liquidity and price filters the live strategy will use, and report the IC by size bucket. Many signals work only in stocks that investors cannot trade in size.
 4. **Ranks first.** Report the rank IC, and compute the Pearson IC as a check. A large gap between them means a few outliers drive the result.
 5. **The whole series.** Compute $\mathrm{IC}_t$ every period. Report its mean, standard deviation, IC information ratio and t-statistic. Plot its cumulative sum as an equity curve. The cumulative series can reveal periods of persistent forecast error or changes in predictive performance.
-6. **Non-overlapping windows.** Suppose the forward window is longer than the sampling interval, as with a 21-day forward return sampled daily. Then consecutive ICs share most of their data. Use non-overlapping windows or autocorrelation-robust standard errors ([Newey & West, 1987](https://www.jstor.org/stable/1913610){target="_blank"}). Otherwise the t-statistic will be several times too large.
+6. **Non-overlapping windows.** Suppose the forward window is longer than the sampling interval, as with a 21-day forward return sampled daily. Then consecutive ICs share most of their data. Use non-overlapping windows or autocorrelation-robust standard errors, such as Newey–West standard errors. Otherwise the t-statistic will be several times too large.
 7. **The decay curve.** Compute the IC against forward returns over several horizons $\tau$, from a day to a quarter. The way the IC changes with $\tau$ shows how the signal's information arrives. The IC over $\tau$ is roughly the return the signal predicts over that horizon divided by the noise over it. The noise grows like $\sqrt{\tau}$. Two cases follow.
    - If the IC grows like $\sqrt{\tau}$, the predicted return grows in proportion to $\tau$. The return accrues steadily, and the signal is slow. Trading it more frequently increases turnover without adding independent forecast information.
    - If the IC falls like $1/\sqrt{\tau}$, the predicted return does not grow at all. It arrives near the start, and the signal is fast. Delay is then expensive (§3.5). Holding past the half-life is also expensive.
@@ -939,7 +939,7 @@ The following measures raise it:
 
 - **Relax the long-only constraint** where the mandate allows. Extension (130/30) structures exist mainly to raise the transfer coefficient.
 - **Neutralise the signal before portfolio construction.** Remove unwanted exposures from the forecast before optimisation (§3.4). The constraints then no longer conflict with it.
-- **Trade toward an aim portfolio.** Instead of capping turnover, use the result of [Gârleanu & Pedersen (2013)](https://nbgarleanu.github.io/DynTrad.pdf){target="_blank"}. They show that the optimal policy under trading costs moves partway each period toward a target that blends current and expected future alphas. For the same cost, it keeps the portfolio closer to the forecast.
+- **Trade toward an aim portfolio.** Instead of capping turnover, move partway each period toward a target that blends current and expected future alphas. This is the optimal policy under trading costs. For the same cost, it keeps the portfolio closer to the forecast.
 - **Prefer penalties to hard bounds.** A penalty lets the optimiser trade a constraint off against information rather than treating it as absolute.
 
 ## 6.6 Sizing: from Sharpe ratio to leverage
@@ -958,7 +958,7 @@ The growth-optimal volatility equals the Sharpe ratio. On this criterion, a stra
 
 [Practice] Practitioners who use Kelly at all use a quarter to a half of it. Most institutions run 10% to 20% volatility on strategies they believe have Sharpe ratios near one, which is a small fraction of Kelly. In information terms, that choice shows how little they trust their own estimate.
 
-**Allocating risk across strategies** follows the arithmetic of §3.3. For uncorrelated strategies, the combination with the highest Sharpe ratio allocates risk in proportion to each strategy's Sharpe ratio. Its squared Sharpe ratio is the sum of theirs. With correlations, the risk allocation is proportional to $\mathbf{C}^{-1}$ times the vector of Sharpe ratios. Here $\mathbf{C}$ is the correlation matrix of the strategies' returns. This is the same formula as for signals in §6.3. It has the same estimation problem and the same remedy, which is to shrink toward equal risk. Grinold and Kahn give the single-manager version. The optimal active risk is proportional to the information ratio. So a manager with twice the IR should take twice the tracking error and should therefore expect four times the alpha.
+**Allocating risk across strategies** follows the arithmetic of §3.3. For uncorrelated strategies, the combination with the highest Sharpe ratio allocates risk in proportion to each strategy's Sharpe ratio. Its squared Sharpe ratio is the sum of theirs. With correlations, the risk allocation is proportional to $\mathbf{C}^{-1}$ times the vector of Sharpe ratios. Here $\mathbf{C}$ is the correlation matrix of the strategies' returns. This is the same formula as for signals in §6.3. It has the same estimation problem and the same remedy, which is to shrink toward equal risk. In the single-manager version, the optimal active risk is proportional to the information ratio. So a manager with twice the IR should take twice the tracking error and should therefore expect four times the alpha.
 
 ## 6.7 Judging a track record
 
@@ -970,7 +970,7 @@ Combining §3.6 with prior probabilities changes the interpretation of a manager
 | 0.5 | 31% | 19% | 13% | 5.7% |
 | 1.0 | 16% | 4.2% | 1.3% | 0.1% |
 
-The same problem arises in reverse. A manager with no skill at all shows a measured IR above 0.5 over three years 19% of the time. That happens exactly as often as a top-quartile manager with a true IR of 0.5 shows a negative one. A three-year review cannot tell them apart. The problem occurs in practice. [Goyal & Wahal (2008)](https://doi.org/10.1111/j.1540-6261.2008.01375.x){target="_blank"} studied the hiring and firing decisions of about 3,400 plan sponsors. Sponsors hired managers after strong returns and fired them after weak ones. The managers they hired then did no better than the fired managers would have.
+The same problem arises in reverse. A manager with no skill at all shows a measured IR above 0.5 over three years 19% of the time. That happens exactly as often as a top-quartile manager with a true IR of 0.5 shows a negative one. A three-year review cannot tell them apart. The problem occurs in practice. In the hiring and firing decisions of about 3,400 plan sponsors, sponsors hired managers after strong returns and fired them after weak ones. The managers they hired then did no better than the fired managers would have ([Goyal & Wahal, 2008](https://doi.org/10.1111/j.1540-6261.2008.01375.x){target="_blank"}).
 
 The following evidence supplements the P&L, or can replace it:
 
@@ -1001,7 +1001,7 @@ The following evidence supplements the P&L, or can replace it:
 
 [Fact] Realised information ratios fall far short of $\mathrm{IC}\sqrt{N q}$, computed from the number of assets $N$ and the number of rebalances a year $q$. This section asks why. §2.4 previewed the answer: the IC varies over time. This section takes the view that this variation is the largest single cause of the shortfall.
 
-[Qian & Hua (2004)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=569281){target="_blank"} stated this precisely. In a given period, the realised IC of a signal across $N$ stocks differs from its long-run mean $\overline{\mathrm{IC}}$ for two reasons:
+In a given period, the realised IC of a signal across $N$ stocks differs from its long-run mean $\overline{\mathrm{IC}}$ for two reasons:
 
 - sampling noise, whose variance is about $1/N$. This is the $1/\sqrt{n}$ standard error of §2.2 with one pair per stock.
 - genuine variation in how well the signal works that period, with standard deviation $\sigma_{\mathrm{IC}}$.
@@ -1013,7 +1013,7 @@ $$
 \;\;\xrightarrow{\;N\to\infty\;}\;\; \sqrt{q}\;\frac{\overline{\mathrm{IC}}}{\sigma_{\mathrm{IC}}} .
 $$
 
-The first expression is the IC information ratio of §4.3, $\overline{\mathrm{IC}}/\hat\sigma_{\mathrm{IC}}$, times $\sqrt{q}$. Splitting its denominator in two shows where breadth stops helping. With $\sigma_{\mathrm{IC}} = 0$, the expression equals $\sqrt{q}\,\overline{\mathrm{IC}}\sqrt{N} = \overline{\mathrm{IC}}\sqrt{Nq}$, which is Grinold's law with $\mathrm{BR} = Nq$. With any variation at all, breadth stops helping once $1/N$ is small next to $\sigma_{\mathrm{IC}}^2$. The information ratio then approaches a ceiling set by the signal's consistency rather than by its universe. Qian and Hua call the extra variance **strategy risk**. Its practical symptom, as they note, is that realised tracking error persistently exceeds what the risk model predicted. The risk model measures the stocks' volatility but not the signal's.
+The first expression is the IC information ratio of §4.3, $\overline{\mathrm{IC}}/\hat\sigma_{\mathrm{IC}}$, times $\sqrt{q}$. Splitting its denominator in two shows where breadth stops helping. With $\sigma_{\mathrm{IC}} = 0$, the expression equals $\sqrt{q}\,\overline{\mathrm{IC}}\sqrt{N} = \overline{\mathrm{IC}}\sqrt{Nq}$, which is Grinold's law with $\mathrm{BR} = Nq$. With any variation at all, breadth stops helping once $1/N$ is small next to $\sigma_{\mathrm{IC}}^2$. The information ratio then approaches a ceiling set by the signal's consistency rather than by its universe. The extra variance is called **strategy risk**. Its practical symptom is that realised tracking error persistently exceeds what the risk model predicted. The risk model measures the stocks' volatility but not the signal's.
 
 The figure shows the ceiling for an average IC of 0.05.
 
@@ -1032,10 +1032,10 @@ With an average monthly IC of 0.05, a standard deviation of 0.10 caps the inform
 
 The other critiques make the same point more precisely.
 
-- [Ding & Martin (2017)](https://pdfs.semanticscholar.org/9cee/6ab8aaefee12ec74487798e04df91033f356.pdf){target="_blank"} rebuild the law with the IC as a random factor return in a cross-sectional model. With standardised signals and outcomes, the slope of each period's cross-sectional regression of outcomes on the signal is that period's IC. They find the same mechanism. A random IC is a component common to every bet in a period. It makes the bets dependent across stocks (§2.4).
-- [Clarke, de Silva & Thorley (2006)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=934440){target="_blank"} give an exact version with a full covariance matrix. In it, the approximation errors of the original disappear and the role of correlation is explicit.
-- [Zhou (2008)](https://www.pm-research.com/content/iijpormgmt/34/4/26){target="_blank"} shows that, if nothing corrects it, error in the estimated alphas can remove most of the promised value. Scaling the active portfolio down recovers much of it.
-- [Buckle (2004)](https://link.springer.com/article/10.1057/palgrave.jam.2240118){target="_blank"} reaches a different conclusion in one respect. In his model, correlation among forecasts can help when it is used rather than ignored. So the effect of correlation on breadth depends on what is correlated with what.
+- **A random IC.** The law can be rebuilt with the IC as a random factor return in a cross-sectional model. With standardised signals and outcomes, the slope of each period's cross-sectional regression of outcomes on the signal is that period's IC. The mechanism is the same. A random IC is a component common to every bet in a period. It makes the bets dependent across stocks (§2.4).
+- **A full covariance matrix.** An exact version of the law uses the full covariance matrix. In it, the approximation errors of the original disappear and the role of correlation is explicit.
+- **Estimation error.** If nothing corrects it, error in the estimated alphas can remove most of the promised value. Scaling the active portfolio down recovers much of it.
+- **Correlated forecasts.** A model that uses the correlation among forecasts, rather than ignoring it, reaches a different conclusion in one respect. There, correlation among forecasts can help. So the effect of correlation on breadth depends on what is correlated with what.
 
 [Contested] The split of the typical gap between IC variation, constraints and costs is not settled, and it varies by strategy. This section takes the view that IC variation dominates for diversified equity signals and costs dominate at short horizons. Neither answer changes the planning rule. [Practice] Recommendation: treat the measured IC information ratio (§4.3) as the input, and treat the asset count as an upper bound on breadth rather than an estimate of it.
 
@@ -1047,7 +1047,7 @@ The chapter has already described three ways of overstating breadth: shared fact
 
 A measured Sharpe ratio can be high for reasons that have nothing to do with information.
 
-- **Smoothing.** Illiquid assets carry stale or appraised prices, which spread a single economic shock over several reporting periods. Measured volatility falls, and returns become positively autocorrelated. [Getmansky, Lo & Makarov (2004)](https://www.nber.org/papers/w9571){target="_blank"} show that this effect explains much of the serial correlation in hedge fund returns, and they give a corrected Sharpe ratio. The table in §2.4 shows how large the overstatement can be.
+- **Smoothing.** Illiquid assets carry stale or appraised prices, which spread a single economic shock over several reporting periods. Measured volatility falls, and returns become positively autocorrelated. This effect explains much of the serial correlation in hedge fund returns, and a corrected Sharpe ratio removes it ([Getmansky, Lo & Makarov, 2004](https://www.nber.org/papers/w9571){target="_blank"}). The table in §2.4 shows how large the overstatement can be.
 - **Selling the tail.** A strategy that sells out-of-the-money options earns a premium most months and occasionally loses many months' worth at once. Over a calm sample, its Sharpe ratio is high and meaningless (§5.3).
 - **Unavailable leverage.** The Sharpe ratio assumes the strategy can be scaled at the cash rate. Consider an investor who cannot borrow, or who faces margin limits. For that investor, a low-volatility strategy with a high Sharpe ratio may deliver less return than a higher-volatility strategy with a lower ratio.
 - **Gross of everything.** Fees, financing spreads, borrow costs for shorts and market impact all come off the numerator. Backtests routinely omit some of them.
@@ -1055,9 +1055,9 @@ A measured Sharpe ratio can be high for reasons that have nothing to do with inf
 
 ## 7.4 How high a Sharpe ratio can plausibly be
 
-Asset-pricing theory puts an upper bound on Sharpe ratios. [Hansen & Jagannathan (1991)](https://doi.org/10.1086/261749){target="_blank"} showed that no portfolio's Sharpe ratio can exceed the volatility of the **stochastic discount factor** $M$ divided by its mean. $M$ is the random variable that prices every payoff. A payoff's price today is $\mathbb{E}[M \times \text{payoff}]$. An excess return $R^e$ has a price of zero, so $0 = \mathbb{E}[M R^e] = \mathbb{E}[M]\,\mathbb{E}[R^e] + \operatorname{Cov}(M, R^e)$. A covariance is never larger in size than the product of the two standard deviations. Hence $\mathbb{E}[R^e]/\sigma(R^e) \le \sigma(M)/\mathbb{E}[M]$.
+Asset-pricing theory puts an upper bound on Sharpe ratios. No portfolio's Sharpe ratio can exceed the volatility of the **stochastic discount factor** $M$ divided by its mean. This is the Hansen–Jagannathan bound. $M$ is the random variable that prices every payoff. A payoff's price today is $\mathbb{E}[M \times \text{payoff}]$. An excess return $R^e$ has a price of zero, so $0 = \mathbb{E}[M R^e] = \mathbb{E}[M]\,\mathbb{E}[R^e] + \operatorname{Cov}(M, R^e)$. A covariance is never larger in size than the product of the two standard deviations. Hence $\mathbb{E}[R^e]/\sigma(R^e) \le \sigma(M)/\mathbb{E}[M]$.
 
-A Sharpe ratio far above the market's therefore implies one of two things. Either the discount factor is far more volatile than economic models can justify, or competition should remove the pricing discrepancy. [Cochrane & Saá-Requejo (2000)](https://www.johnhcochrane.com/research-all/beyond-arbitrage-good-deal-asset-price-bounds-in-incomplete-markets){target="_blank"} developed this idea into **good-deal bounds**. Ruling out arbitrage excludes only deals with an infinite Sharpe ratio. Ruling out Sharpe ratios above a chosen multiple of the market's is a stronger assumption, though far weaker than committing to a full pricing model. It narrows the range of prices a model allows.
+A Sharpe ratio far above the market's therefore implies one of two things. Either the discount factor is far more volatile than economic models can justify, or competition should remove the pricing discrepancy. This idea leads to **good-deal bounds**. Ruling out arbitrage excludes only deals with an infinite Sharpe ratio. Ruling out Sharpe ratios above a chosen multiple of the market's is a stronger assumption, though far weaker than committing to a full pricing model. It narrows the range of prices a model allows.
 
 For a practitioner, the bound translates into a prior. [Practice] High Sharpe ratios exist, but almost always in one of three places:
 
@@ -1078,10 +1078,10 @@ A daily or slower strategy that backtests above 2 at meaningful scale is far mor
 
 The information view misleads in the five cases below.
 
-- The growth–information identity is exact only in Kelly's setting. That setting has fair odds, a complete set of bets, and all wealth wagered. In markets, the identity holds to leading order for small ICs (§3.2). In general it holds as an inequality ([Barron & Cover, 1988](https://doi.org/10.1109/18.21241){target="_blank"}).
-- **Mutual information is hard to measure.** Simple estimators that bin the data are biased upward. The bias is large next to what real signals carry, which is thousandths of a bit per bet. The range is 0.0003 to 0.007 bits for ICs of 0.02 to 0.10 (§3.1). A.13 puts numbers on the bias. Nearest-neighbour estimators ([Kraskov, Stögbauer & Grassberger, 2004](https://arxiv.org/abs/cond-mat/0305641){target="_blank"}) are much better, but they still need very large samples at these levels. This section takes the view that mutual information is the right unit for reasoning and a poor statistic for measuring. Two statistics are more practical for detecting non-linear predictability. A quantile spread is the average outcome of the top bucket of forecasts minus that of the bottom bucket. A tail IC is the IC computed on the most extreme forecasts only.
+- The growth–information identity is exact only in Kelly's setting. That setting has fair odds, a complete set of bets, and all wealth wagered. In markets, the identity holds to leading order for small ICs (§3.2). In general it holds as an inequality.
+- **Mutual information is hard to measure.** Simple estimators that bin the data are biased upward. The bias is large next to what real signals carry, which is thousandths of a bit per bet. The range is 0.0003 to 0.007 bits for ICs of 0.02 to 0.10 (§3.1). A.13 puts numbers on the bias. Nearest-neighbour estimators are much better, but they still need very large samples at these levels. This section takes the view that mutual information is the right unit for reasoning and a poor statistic for measuring. Two statistics are more practical for detecting non-linear predictability. A quantile spread is the average outcome of the top bucket of forecasts minus that of the bottom bucket. A tail IC is the IC computed on the most extreme forecasts only.
 - **Information is not edge.** Costs, market impact and capacity make each unit of information earn less money, and the shortfall grows with size.
-- **Information decays.** Other participants learn it. [McLean & Pontiff (2016)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2156623){target="_blank"} find that the returns to published equity anomalies are 26% lower out of sample and 58% lower after publication. The signal being measured changes while the evidence accumulates.
+- **Information decays.** Other participants learn it. Returns to published equity anomalies are 26% lower out of sample and 58% lower after publication ([McLean & Pontiff, 2016](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2156623){target="_blank"}). The signal being measured changes while the evidence accumulates.
 - **Growth-optimality is not a recommendation.** Kelly's criterion is a way to compare information and growth. Whether to maximise expected log wealth is a question about preferences, and the mathematics does not answer it.
 
 > ### §7 Key takeaways
@@ -1097,47 +1097,9 @@ The information view misleads in the five cases below.
 \newpage
 ```
 
-# 8. How the ideas evolved {#8-how-the-ideas-evolved}
+# 8. Synthesis {#9-synthesis}
 
-The ideas in this chapter came from four communities that mostly worked apart. They are communication engineers, academic students of fund performance, practitioners of quantitative active management, and statisticians of backtests. The history is short enough for one timeline.
-
-| Year | Milestone |
-|---|---|
-| 1948 | Shannon: information, entropy and channel capacity |
-| 1956 | Kelly: the growth rate of wealth equals the information rate |
-| 1965–68 | Treynor, Sharpe and Jensen: risk-adjusted performance |
-| 1973 | Treynor and Black: squared appraisal ratios add |
-| 1974 | Ambachtsheer: the information coefficient |
-| 1988 | Barron and Cover: a bit at most doubles wealth |
-| 1989–94 | Grinold: the fundamental law, and alpha as volatility times IC times score |
-| 2002 | Clarke, de Silva and Thorley: the transfer coefficient; Lo: the statistics of Sharpe ratios |
-| 2004 | Qian and Hua: variation in the IC as strategy risk |
-| 2012–16 | Bailey and López de Prado, Harvey and Liu: Sharpe ratios corrected for selection |
-
-The second table summarises each community's contribution and its limits.
-
-| Community | Contribution | What changed | Limitation | What lasts |
-|---|---|---|---|---|
-| Communication engineers (Shannon, Kelly, Cover) | Information as a measurable quantity; growth of wealth as an information rate | Betting and investing could be analysed as channels | Built for fair odds and stationary sources. Little contact with practitioners | The units, and the growth–information identity |
-| Performance measurement (Treynor, Sharpe, Jensen, Treynor–Black) | Return per unit of risk; residual return; the appraisal ratio | Performance became risk-adjusted and benchmark-relative | Assumed normal returns and a known benchmark | The Sharpe and information ratios, and the additivity of squared ratios |
-| Quantitative active management (Ambachtsheer, Grinold, Kahn, Clarke and colleagues, Qian) | The IC, the fundamental law, the alpha rule, the transfer coefficient | Forecasting skill, breadth and implementation could be priced against each other | The law's breadth term overstates independent bets | The planning framework of §6, with the corrections of §7.1 |
-| Statistics of skill (Lo, Bailey and López de Prado, Harvey and Liu) | Standard errors, selection corrections, minimum track records | Backtests were recognised as searches, and Sharpe ratios as estimates | The number of trials is rarely known | The habit of asking how much evidence a record contains |
-
-The communities rarely connected their results. Kelly's paper concerns information rate, Grinold's concerns breadth and Lo's concerns standard errors. Each community cites the others sparingly. This chapter reads the information view as mostly the observation that all of them computed the same quantity in different units. §3 makes that observation explicit.
-
-> ### §8 Key takeaways
->
-> 1. The information-theoretic work (Shannon, Kelly, Barron and Cover) predates most of performance measurement and developed in parallel with it.
-> 2. Practitioners built the framework of IC, breadth and transfer coefficient between 1974 and 2002. In the 2000s, later work corrected it for IC variation and estimation error.
-> 3. Statistical tests of skill quantify the uncertainty in estimated performance and account for specification searches.
-
-```{=latex}
-\newpage
-```
-
-# 9. Synthesis {#9-synthesis}
-
-## 9.1 The framework on one page
+## 8.1 The framework on one page
 
 The chapter relates measures of predictive accuracy, portfolio performance and statistical evidence under specified models. Several relations involve squared signal-to-noise ratios. Constraints, costs and estimation error limit how predictive accuracy translates into realised performance. The table states each relation and its assumptions.
 
@@ -1175,7 +1137,7 @@ flowchart TB
     style T fill:#A8452B,color:#fff
 ```
 
-## 9.2 A decision tree
+## 8.2 A decision tree
 
 Four questions cover most uses of the framework. Each row says what to compute and what to do with the result.
 
@@ -1188,9 +1150,9 @@ Four questions cover most uses of the framework. Each row says what to compute a
 
 The calculations require estimates of dependence, implementation costs and sampling uncertainty. A high estimated Sharpe ratio also requires checks for data errors, selection effects and unobserved tail risk.
 
-## 9.3 Advice for someone starting today
+## 8.3 Advice for someone starting today
 
-1. Use the squared-ratio relations in §9.1 with their stated assumptions. For optimally weighted uncorrelated strategies, squared Sharpe ratios add.
+1. Use the squared-ratio relations in §8.1 with their stated assumptions. For optimally weighted uncorrelated strategies, squared Sharpe ratios add.
 2. Evaluate IC estimates with their sampling uncertainty. Monthly ICs near 0.03 can be economically useful. Values above 0.15 in a liquid universe warrant checks for leakage and other data errors.
 3. Never use a raw score as an expected return. Multiply it by volatility and the IC first.
 4. Measure both the IC's mean and its standard deviation. The ratio of the two, times $\sqrt{q}$, is the information ratio before construction and costs. It is the ceiling on everything downstream.
@@ -1201,9 +1163,9 @@ The calculations require estimates of dependence, implementation costs and sampl
 9. Under the independent normal-return model, four divided by the squared annual Sharpe ratio gives the years needed for the expected t-statistic to reach two. Specification searches require additional evidence (§4.7).
 10. Investigate the economic source of a high Sharpe ratio, the strategy's exposure to rare losses, and possible data or implementation errors.
 
-## 9.4 What is known, and what is not
+## 8.4 What is known, and what is not
 
-**Known.** The identities of §9.1 are mathematics rather than empirical findings. Given their assumptions, they hold. The scale of real-world skill is well documented. ICs are a few hundredths. Good managers have information ratios of a half to one. Sharpe ratios take years to confirm. Many studies document that realised information ratios fall far short of what asset counts promise. Researchers understand the main mechanism, variation in the IC from period to period. They do not know its share of the gap, relative to constraints and costs (§7.1).
+**Known.** The identities of §8.1 are mathematics rather than empirical findings. Given their assumptions, they hold. The scale of real-world skill is well documented. ICs are a few hundredths. Good managers have information ratios of a half to one. Sharpe ratios take years to confirm. Many studies document that realised information ratios fall far short of what asset counts promise. Researchers understand the main mechanism, variation in the IC from period to period. They do not know its share of the gap, relative to constraints and costs (§7.1).
 
 **Not known.**
 
@@ -1214,7 +1176,7 @@ The calculations require estimates of dependence, implementation costs and sampl
 
 The framework's main value is that it shows these unknowns and states them in one unit, information. A strategy carries a certain number of bits per bet and makes a certain number of bets per year. It keeps part of that information through construction and loses part to costs. It then needs a certain number of years before anyone, including its owner, can tell whether it works.
 
-> ### §9 Key takeaways
+> ### §8 Key takeaways
 >
 > 1. Under the specified models, squared ratios connect predictive accuracy, portfolio growth and statistical evidence.
 > 2. The identities are exact under their stated assumptions. The uncertainty lies in the assumptions about breadth and about the number of trials.
@@ -1224,96 +1186,107 @@ The framework's main value is that it shows these unknowns and states them in on
 \newpage
 ```
 
+# 9. Literature {#literature}
+
+The body of this chapter does not depend on this section. It records where the ideas come from, which results researchers dispute, and what to read next.
+
+**The field as a whole.** The ideas came from four communities that mostly worked apart: communication engineers, academic students of fund performance, practitioners of quantitative active management and statisticians of backtests. [Shannon (1948)](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf){target="_blank"}, [Kelly (1956)](https://www.princeton.edu/~wbialek/rome/refs/kelly_56.pdf){target="_blank"} and [Barron & Cover (1988)](https://doi.org/10.1109/18.21241){target="_blank"} supplied information as a measurable quantity and the growth of wealth as an information rate. Their work assumed fair odds and stationary sources and had little contact with practitioners. Treynor (1965), [Sharpe (1966)](http://www.stat.ucla.edu/~nchristo/statistics_c183_c283/sharpe__mutual_fund_performance.pdf){target="_blank"}, [Jensen (1968)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=244153){target="_blank"} and [Treynor & Black (1973)](https://doi.org/10.1086/295508){target="_blank"} made performance risk-adjusted and benchmark-relative, assuming normal returns and a known benchmark. Practitioners built the framework of the information coefficient, breadth and the transfer coefficient between 1974 and 2002. Work in the 2000s and 2010s corrected it for variation in the IC, estimation error and specification search. Each community cites the others sparingly. This chapter reads the information view mostly as the observation that all of them computed the same quantity in different units.
+
+§1 and §2: the square-root law with bets in place of periods is the fundamental law of [Grinold (1989)](https://doi.org/10.3905/jpm.1989.409211){target="_blank"}. [Lo (2002)](https://doi.org/10.2469/faj.v58.n4.2453){target="_blank"} gives the standard error of a Sharpe ratio and the annualisation multiplier under autocorrelation. [Shannon (1948)](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf){target="_blank"} is the source of the Gaussian channel capacity.
+
+§3: Kelly, a physicist at Bell Labs, stated the growth result in a paper on information theory, and [Barron & Cover (1988)](https://doi.org/10.1109/18.21241){target="_blank"} extended it to general markets as an inequality. [Cover & Thomas (2006)](https://www.wiley.com/en-us/Elements+of+Information+Theory,+2nd+Edition-p-9780471241959){target="_blank"} is the textbook treatment. [Samuelson (1971)](https://finance.martinsewell.com/money-management/Samuelson1971.pdf){target="_blank"} challenged the use of growth optimality as a recommendation, on the ground that maximising the geometric mean is not every investor's objective. The additivity of squared appraisal ratios is due to [Treynor & Black (1973)](https://doi.org/10.1086/295508){target="_blank"}, and the effect of a small predictive $R^2$ on a market timer's Sharpe ratio to [Campbell & Thompson (2008)](https://www.nber.org/papers/w11468){target="_blank"}. [Clarke, de Silva & Thorley (2002)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=290916){target="_blank"} introduced the transfer coefficient and found that the long-only constraint costs more than other restrictions. [Zhou (2008)](https://www.pm-research.com/content/iijpormgmt/34/4/26){target="_blank"} studies what estimation error does to the law.
+
+§4: [Sharpe (1966)](http://www.stat.ucla.edu/~nchristo/statistics_c183_c283/sharpe__mutual_fund_performance.pdf){target="_blank"} introduced the reward-to-variability ratio to rank mutual funds, and [Sharpe (1994)](https://web.stanford.edu/~wfsharpe/art/sr/sr.htm){target="_blank"} restated it on a differential return. [Opdyke (2007)](https://doi.org/10.1057/palgrave.jam.2250084){target="_blank"} gives the standard error under skew and fat tails. [Goodwin (1998)](https://doi.org/10.2469/faj.v54.n4.2196){target="_blank"} treats the information ratio, its t-statistic, its annualisation and its distribution by style. [Ambachtsheer (1974)](https://doi.org/10.3905/jpm.1974.408485){target="_blank"} was an early user of the information coefficient. The calibrations of good ICs and IRs come from [Grinold & Kahn (1999)](https://archive.org/details/activeportfoliom0000grin){target="_blank"}. [Buckle (2004)](https://link.springer.com/article/10.1057/palgrave.jam.2240118){target="_blank"} treats correlation among forecasts in the breadth term, and [Clarke, de Silva & Thorley (2006)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=934440){target="_blank"} extend the transfer coefficient to a full covariance matrix. [Bailey & López de Prado (2012)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1821643){target="_blank"} define the probabilistic Sharpe ratio and minimum track-record length, and [Bailey & López de Prado (2014)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2460551){target="_blank"} the deflated Sharpe ratio. [Harvey & Liu (2015)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2345489){target="_blank"} define the haircut Sharpe ratio. [Harvey, Liu & Zhu (2016)](https://www.nber.org/papers/w20592){target="_blank"} set out the multiple-testing problem in factor research.
+
+§5: the ratios come from Treynor (1965), [Jensen (1968)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=244153){target="_blank"}, [Modigliani & Modigliani (1997)](https://doi.org/10.3905/jpm.23.2.45){target="_blank"}, [Sortino & Price (1994)](https://doi.org/10.3905/joi.3.3.59){target="_blank"} and [Keating & Shadwick (2002)](https://people.duke.edu/~charvey/Teaching/BA453_2004/Keating_A_universal_performance.pdf){target="_blank"}. The drawdown-based ratios, gain-to-pain and the expected-shortfall ratio are practitioner conventions without a single canonical source. [Goetzmann, Ingersoll, Spiegel & Welch (2007)](https://www.ivo-welch.info/research/journalcopy/2007-rfs.pdf){target="_blank"} show how options manipulate mean-variance measures and derive a measure that resists this.
+
+§6: [Grinold (1994)](https://doi.org/10.3905/jpm.1994.409482){target="_blank"} states the rule that alpha is volatility times IC times score. [Newey & West (1987)](https://www.jstor.org/stable/1913610){target="_blank"} give the standard errors for overlapping windows, and [Gârleanu & Pedersen (2013)](https://nbgarleanu.github.io/DynTrad.pdf){target="_blank"} the aim portfolio. [Thorp (2006)](https://gwern.net/doc/statistics/decision/2006-thorp.pdf){target="_blank"} makes the practitioner's case for fractional Kelly. [Goyal & Wahal (2008)](https://doi.org/10.1111/j.1540-6261.2008.01375.x){target="_blank"} study plan sponsors' hiring and firing.
+
+§7: [Qian & Hua (2004)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=569281){target="_blank"} named the variation of the IC strategy risk. [Ding & Martin (2017)](https://pdfs.semanticscholar.org/9cee/6ab8aaefee12ec74487798e04df91033f356.pdf){target="_blank"} rebuild the law with a random IC in a factor model and reach the same mechanism. [Buckle (2004)](https://link.springer.com/article/10.1057/palgrave.jam.2240118){target="_blank"} differs on correlation, which in that model can help. Two questions remain open: the split of the shortfall between IC variation, constraints and costs, and whether the gains from timing signal weights persist out of sample (§6.3). [Getmansky, Lo & Makarov (2004)](https://www.nber.org/papers/w9571){target="_blank"} model smoothed returns. [Hansen & Jagannathan (1991)](https://doi.org/10.1086/261749){target="_blank"} bound Sharpe ratios by the discount factor, and [Cochrane & Saá-Requejo (2000)](https://www.johnhcochrane.com/research-all/beyond-arbitrage-good-deal-asset-price-bounds-in-incomplete-markets){target="_blank"} turn the bound into good-deal bounds. [McLean & Pontiff (2016)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2156623){target="_blank"} measure decay after publication. [Kraskov, Stögbauer & Grassberger (2004)](https://arxiv.org/abs/cond-mat/0305641){target="_blank"} and [Paninski (2003)](https://www.cns.nyu.edu/pub/lcv/paninski-infoEst-2003.pdf){target="_blank"} treat the estimation of mutual information.
+
+**Appendices.** Sheppard (1899) gives the arcsine formula, [Efron & Morris (1977)](https://doi.org/10.1038/scientificamerican0577-119){target="_blank"} explain shrinkage through Stein's paradox, and [Jagannathan & Ma (2003)](https://www.nber.org/papers/w8922){target="_blank"} show that constraints act as shrinkage. [Meucci (2009)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1358533){target="_blank"} defines the entropy-based effective number of bets. [Fama & MacBeth (1973)](https://doi.org/10.1086/260061){target="_blank"} run cross-sectional regressions period by period. [Asness, Moskowitz & Pedersen (2013)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2174501){target="_blank"} study value and momentum across asset classes, [Brunnermeier, Nagel & Pedersen (2008)](https://www.nber.org/papers/w14473){target="_blank"} the crash risk of carry, and [Glosten & Milgrom (1985)](https://milgrom.people.stanford.edu/wp-content/uploads/1984/09/Bid-Ask-and-Transaction-Prices.pdf){target="_blank"} the market maker's spread. [Berk & Green (2004)](https://www.nber.org/papers/w9275){target="_blank"} model decreasing returns to scale in active management, and [Cochrane (2005)](https://press.princeton.edu/books/hardcover/9780691121376/asset-pricing){target="_blank"} covers the discount factor. [Pav (2021)](https://www.routledge.com/The-Sharpe-Ratio-Statistics-and-Applications/Pav/p/book/9781032019307){target="_blank"} treats the sampling distribution of the Sharpe ratio. [Isichenko (2021)](https://www.wiley.com/en-us/Quantitative+Portfolio+Management:+The+Art+and+Science+of+Statistical+Arbitrage-p-9781119821328){target="_blank"} and [Paleologo (2021)](https://openlibrary.org/books/OL33824468M/Advanced_Portfolio_Management){target="_blank"} are practitioners' accounts of forecasting, portfolio construction and risk.
+
+**Interests.** [Frazzini, Israel & Moskowitz (2018)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3229719){target="_blank"} measure trading costs on a large manager's own trades. Their evidence on capacity is [Contested], because the authors' firm runs these strategies.
+
+**Recommended reading**, in order:
+
+1. [Grinold & Kahn (1999)](https://archive.org/details/activeportfoliom0000grin){target="_blank"}, the chapters on the fundamental law and on forecasting, for the framework this chapter reinterprets.
+2. [Kelly (1956)](https://www.princeton.edu/~wbialek/rome/refs/kelly_56.pdf){target="_blank"}, for the 10 pages that connect information to money.
+3. [Qian & Hua (2004)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=569281){target="_blank"}, for why the fundamental law overpromises and what to plan with instead.
+4. [Clarke, de Silva & Thorley (2002)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=290916){target="_blank"}, for the transfer coefficient.
+5. [Lo (2002)](https://doi.org/10.2469/faj.v58.n4.2453){target="_blank"}, for how much a Sharpe ratio is worth as evidence before a search.
+6. [Bailey & López de Prado (2014)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2460551){target="_blank"}, for the same question after a search.
+7. [Cover & Thomas (2006)](https://www.wiley.com/en-us/Elements+of+Information+Theory,+2nd+Edition-p-9780471241959){target="_blank"}, chapters 2 and 6, for entropy, mutual information and the horse race behind Appendix A.
+
+```{=latex}
+\newpage
+```
+
 # 10. References {#10-references}
 
-Each group holds one kind of reference, because readers use each kind differently. Each entry says why the work matters. Where a free copy exists, the link points to it. Entries available only behind a paywall carry the label *Paywalled.* Entries without a link have no stable copy that the author could find.
+Entries available only behind a paywall carry the label *Paywalled.*
 
-## 10.1 Information theory and growth
+## Books
 
-- **Shannon, C. E. (1948).** ["A Mathematical Theory of Communication."](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf) *Bell System Technical Journal* 27, 379–423 and 623–656. [[DOI]](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x) — Entropy, mutual information and channel capacity, including the Gaussian-channel formula of §2.6.
-- **Kelly, J. L., Jr. (1956).** ["A New Interpretation of Information Rate."](https://www.princeton.edu/~wbialek/rome/refs/kelly_56.pdf) *Bell System Technical Journal* 35(4), 917–926. — The growth of a gambler's wealth equals the information rate of their tips (§3.2). The paper develops the result in information theory.
-- Barron, A. R. & Cover, T. M. (1988). ["A Bound on the Financial Value of Information."](https://doi.org/10.1109/18.21241) *IEEE Transactions on Information Theory* 34(5), 1097–1100. *Paywalled.* — Side information raises the growth rate of wealth by at most its mutual information with the market, so a bit can at most double wealth.
-- Cover, T. M. & Thomas, J. A. (2006). [*Elements of Information Theory*, 2nd ed.](https://www.wiley.com/en-us/Elements+of+Information+Theory,+2nd+Edition-p-9780471241959) Wiley. — The standard text. Chapters 2, 7, 8, 9 and 11 cover Appendix A. Chapters 6 and 16 cover gambling and portfolio theory.
-- **Thorp, E. O. (2006).** ["The Kelly Criterion in Blackjack, Sports Betting, and the Stock Market."](https://gwern.net/doc/statistics/decision/2006-thorp.pdf) In *Handbook of Asset and Liability Management*, Vol. 1, 385–428. North-Holland. — The practitioner's case for fractional Kelly (§6.6).
-- Kraskov, A., Stögbauer, H. & Grassberger, P. (2004). ["Estimating Mutual Information."](https://arxiv.org/abs/cond-mat/0305641) *Physical Review E* 69, 066138. — The nearest-neighbour estimator of mutual information (§7.5, A.13).
-- **Paninski, L. (2003).** ["Estimation of Entropy and Mutual Information."](https://www.cns.nyu.edu/pub/lcv/paninski-infoEst-2003.pdf) *Neural Computation* 15(6), 1191–1253. — Why simple estimators of mutual information are biased, and by how much (A.13).
+- Barron, A. R. & Cover, T. M. (1988). ["A Bound on the Financial Value of Information."](https://doi.org/10.1109/18.21241) *IEEE Transactions on Information Theory* 34(5), 1097–1100. *Paywalled.*
+- **Cochrane, J. H. (2005).** [*Asset Pricing*, revised ed.](https://press.princeton.edu/books/hardcover/9780691121376/asset-pricing) Princeton University Press.
+- Cover, T. M. & Thomas, J. A. (2006). [*Elements of Information Theory*, 2nd ed.](https://www.wiley.com/en-us/Elements+of+Information+Theory,+2nd+Edition-p-9780471241959) Wiley.
+- Grinold, R. C. & Kahn, R. N. (1999). [📖](book-summaries/active_portfolio_management.html "Book abstract"){.book-summary} [*Active Portfolio Management*, 2nd ed.](https://archive.org/details/activeportfoliom0000grin) McGraw-Hill.
+- **Isichenko, M. (2021).** [*Quantitative Portfolio Management: The Art and Science of Statistical Arbitrage*.](https://www.wiley.com/en-us/Quantitative+Portfolio+Management:+The+Art+and+Science+of+Statistical+Arbitrage-p-9781119821328) Wiley.
+- **Paleologo, G. A. (2021).** [📖](book-summaries/advanced_portfolio_management.html "Book abstract"){.book-summary} [*Advanced Portfolio Management: A Quant's Guide for Fundamental Investors*.](https://openlibrary.org/books/OL33824468M/Advanced_Portfolio_Management) Wiley.
+- **Pav, S. E. (2021).** [*The Sharpe Ratio: Statistics and Applications*.](https://www.routledge.com/The-Sharpe-Ratio-Statistics-and-Applications/Pav/p/book/9781032019307) Chapman & Hall/CRC.
 
-## 10.2 Performance measurement
+## Papers
 
-- **Treynor, J. L. (1965).** "How to Rate Management of Investment Funds." *Harvard Business Review* 43(1), 63–75. — Excess return per unit of beta (§5.1).
-- **Sharpe, W. F. (1966).** ["Mutual Fund Performance."](http://www.stat.ucla.edu/~nchristo/statistics_c183_c283/sharpe__mutual_fund_performance.pdf) *Journal of Business* 39(1), 119–138. [[DOI]](https://doi.org/10.1086/294846) — The reward-to-variability ratio, introduced to rank mutual funds.
-- **Jensen, M. C. (1968).** ["The Performance of Mutual Funds in the Period 1945–1964."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=244153) *Journal of Finance* 23(2), 389–416. [[DOI]](https://doi.org/10.1111/j.1540-6261.1968.tb00815.x) — Alpha as the intercept of the market regression.
-- Treynor, J. L. & Black, F. (1973). ["How to Use Security Analysis to Improve Portfolio Selection."](https://doi.org/10.1086/295508) *Journal of Business* 46(1), 66–86. *Paywalled.* — The appraisal ratio, and the result that squared appraisal ratios add to the market's squared Sharpe ratio (§3.3).
-- **Sharpe, W. F. (1994).** ["The Sharpe Ratio."](https://web.stanford.edu/~wfsharpe/art/sr/sr.htm) *Journal of Portfolio Management* 21(1), 49–58. [[DOI]](https://doi.org/10.3905/jpm.1994.409501) — The ratio, defined by its author, with the differential-return interpretation that makes it leverage-invariant.
-- Sortino, F. A. & Price, L. N. (1994). ["Performance Measurement in a Downside Risk Framework."](https://doi.org/10.3905/joi.3.3.59) *Journal of Investing* 3(3). *Paywalled.* — Downside deviation in place of standard deviation.
-- **Modigliani, F. & Modigliani, L. (1997).** ["Risk-Adjusted Performance."](https://doi.org/10.3905/jpm.23.2.45) *Journal of Portfolio Management* 23(2), 45–54. *Paywalled.* — M², the Sharpe ratio restated as a return at the benchmark's risk.
-- **Goodwin, T. H. (1998).** ["The Information Ratio."](https://doi.org/10.2469/faj.v54.n4.2196) *Financial Analysts Journal* 54(4), 34–43. *Paywalled.* — The information ratio and its t-statistic, methods of annualising it, and empirical distributions by style (§4.2).
-- Keating, C. & Shadwick, W. F. (2002). ["A Universal Performance Measure."](https://people.duke.edu/~charvey/Teaching/BA453_2004/Keating_A_universal_performance.pdf) *Journal of Performance Measurement* 6(3), 59–84. — The Omega function.
-
-## 10.3 Active management and the fundamental law
-
-- **Ambachtsheer, K. P. (1974).** ["Profit Potential in an 'Almost Efficient' Market."](https://doi.org/10.3905/jpm.1974.408485) *Journal of Portfolio Management* 1(1), 84–87. *Paywalled.* — An early use of the information coefficient to describe forecasting skill.
-- **Grinold, R. C. (1989).** ["The Fundamental Law of Active Management."](https://doi.org/10.3905/jpm.1989.409211) *Journal of Portfolio Management* 15(3), 30–37. *Paywalled.* — IR equals IC times the square root of breadth.
-- **Grinold, R. C. (1994).** ["Alpha is Volatility Times IC Times Score."](https://doi.org/10.3905/jpm.1994.409482) *Journal of Portfolio Management* 20(4), 9–16. *Paywalled.* — The rule for turning scores into expected returns (§6.1).
-- Clarke, R., de Silva, H. & Thorley, S. (2002). ["Portfolio Constraints and the Fundamental Law of Active Management."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=290916) *Financial Analysts Journal* 58(5), 48–66. [[DOI]](https://doi.org/10.2469/faj.v58.n5.2468) — The transfer coefficient, and the finding that the long-only constraint costs more than any other.
-- Clarke, R., de Silva, H. & Thorley, S. (2006). ["The Fundamental Law of Active Portfolio Management."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=934440) *Journal of Investment Management* 4(3). — The exact version with a full covariance matrix.
-- Campbell, J. Y. & Thompson, S. B. (2008). ["Predicting Excess Stock Returns Out of Sample: Can Anything Beat the Historical Average?"](https://www.nber.org/papers/w11468) *Review of Financial Studies* 21(4), 1509–1531. [[DOI]](https://doi.org/10.1093/rfs/hhm055) — How a small predictive $R^2$ becomes a large improvement in Sharpe ratio (§3.3).
-- Gârleanu, N. & Pedersen, L. H. (2013). ["Dynamic Trading with Predictable Returns and Transaction Costs."](https://nbgarleanu.github.io/DynTrad.pdf) *Journal of Finance* 68(6), 2309–2340. — Trading partway toward an aim portfolio (§6.5).
-- **Meucci, A. (2009).** ["Managing Diversification."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1358533) *Risk* 22(5), 74–79. — The effective number of bets as the exponential of an entropy (A.12).
-
-## 10.4 The statistics of skill
-
-- Newey, W. K. & West, K. D. (1987). ["A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix."](https://www.jstor.org/stable/1913610) *Econometrica* 55(3), 703–708. *Paywalled.* — Standard errors for overlapping windows (§6.2).
-- **Efron, B. & Morris, C. (1977).** ["Stein's Paradox in Statistics."](https://doi.org/10.1038/scientificamerican0577-119) *Scientific American* 236(5), 119–127. *Paywalled.* — Why shrinking noisy estimates toward a common value beats using them raw (Appendix B.21).
-- **Jagannathan, R. & Ma, T. (2003).** ["Risk Reduction in Large Portfolios: Why Imposing the Wrong Constraints Helps."](https://www.nber.org/papers/w8922) *Journal of Finance* 58(4), 1651–1684. — Portfolio constraints act as shrinkage on the covariance matrix (Appendix B.41).
-- **Lo, A. W. (2002).** ["The Statistics of Sharpe Ratios."](https://doi.org/10.2469/faj.v58.n4.2453) *Financial Analysts Journal* 58(4), 36–52. *Paywalled.* — The standard error of a Sharpe ratio, and the autocorrelation-corrected annualisation of §2.4.
-- **Opdyke, J. D. (2007).** ["Comparing Sharpe Ratios: So Where Are the p-Values?"](https://doi.org/10.1057/palgrave.jam.2250084) *Journal of Asset Management* 8(5), 308–336. *Paywalled.* — The standard error under skewness and kurtosis (§4.1).
-- **Goyal, A. & Wahal, S. (2008).** ["The Selection and Termination of Investment Management Firms by Plan Sponsors."](https://doi.org/10.1111/j.1540-6261.2008.01375.x) *Journal of Finance* 63(4), 1805–1847. *Paywalled.* — Hiring on past returns does not deliver future returns (§6.7).
-- Bailey, D. H. & López de Prado, M. (2012). ["The Sharpe Ratio Efficient Frontier."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1821643) *Journal of Risk* 15(2), 3–44. [[DOI]](https://doi.org/10.21314/jor.2012.255) — The probabilistic Sharpe ratio and the minimum track-record length.
-- Bailey, D. H. & López de Prado, M. (2014). ["The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting and Non-Normality."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2460551) *Journal of Portfolio Management* 40(5), 94–107. — The Sharpe ratio corrected for the number of trials.
-- Harvey, C. R. & Liu, Y. (2015). ["Backtesting."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2345489) *Journal of Portfolio Management* 42(1), 13–28. [[DOI]](https://doi.org/10.3905/jpm.2015.42.1.013) — Haircutting Sharpe ratios for multiple testing.
-- Harvey, C. R., Liu, Y. & Zhu, H. (2016). ["…and the Cross-Section of Expected Returns."](https://www.nber.org/papers/w20592) *Review of Financial Studies* 29(1), 5–68. — The multiple-testing problem in factor research, and the case for $t > 3$.
-
-## 10.5 Critiques and failure modes
-
-- Hansen, L. P. & Jagannathan, R. (1991). ["Implications of Security Market Data for Models of Dynamic Economies."](https://doi.org/10.1086/261749) *Journal of Political Economy* 99(2), 225–262. *Paywalled.* — The volatility of the discount factor bounds every Sharpe ratio (§7.4).
-- Cochrane, J. H. & Saá-Requejo, J. (2000). ["Beyond Arbitrage: Good-Deal Asset Price Bounds in Incomplete Markets."](https://www.johnhcochrane.com/research-all/beyond-arbitrage-good-deal-asset-price-bounds-in-incomplete-markets) *Journal of Political Economy* 108(1), 79–119. [[DOI]](https://doi.org/10.1086/262112) — Ruling out Sharpe ratios that are too good.
-- **Qian, E. & Hua, R. (2004).** ["Active Risk and Information Ratio."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=569281) *Journal of Investment Management* 2(3). — Variation in the IC as a source of risk that the risk model misses. This variation sets a ceiling on the information ratio (§7.1).
-- **Buckle, D. (2004).** ["How to Calculate Breadth: An Evolution of the Fundamental Law of Active Portfolio Management."](https://link.springer.com/article/10.1057/palgrave.jam.2240118) *Journal of Asset Management* 4(6), 393–405. *Paywalled.* — Correlation among forecasts in the breadth term.
-- Getmansky, M., Lo, A. W. & Makarov, I. (2004). ["An Econometric Model of Serial Correlation and Illiquidity in Hedge Fund Returns."](https://www.nber.org/papers/w9571) *Journal of Financial Economics* 74(3), 529–609. — Smoothed returns, and the Sharpe ratios they inflate (§7.3).
-- Goetzmann, W., Ingersoll, J., Spiegel, M. & Welch, I. (2007). ["Portfolio Performance Manipulation and Manipulation-Proof Performance Measures."](https://www.ivo-welch.info/research/journalcopy/2007-rfs.pdf) *Review of Financial Studies* 20(5), 1503–1546. — Options can game any mean-variance measure. This paper derives the measure that options cannot game (§5.3).
-- **Zhou, G. (2008).** ["On the Fundamental Law of Active Portfolio Management: What Happens If Our Estimates Are Wrong?"](https://www.pm-research.com/content/iijpormgmt/34/4/26) *Journal of Portfolio Management* 34(4), 26–33. *Paywalled.* — Estimation error in alphas, and how scaling recovers value.
-- McLean, R. D. & Pontiff, J. (2016). ["Does Academic Research Destroy Stock Return Predictability?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2156623) *Journal of Finance* 71(1), 5–32. [[DOI]](https://doi.org/10.1111/jofi.12365) — Information decays after publication (§7.5).
-- Ding, Z. & Martin, R. D. (2017). ["The Fundamental Law of Active Management: Redux."](https://pdfs.semanticscholar.org/9cee/6ab8aaefee12ec74487798e04df91033f356.pdf) *Journal of Empirical Finance* 43, 91–114. — The law rebuilt with a random IC in a cross-sectional factor model.
-- **Samuelson, P. A. (1971).** ["The 'Fallacy' of Maximizing the Geometric Mean in Long Sequences of Investing or Gambling."](https://finance.martinsewell.com/money-management/Samuelson1971.pdf) *Proceedings of the National Academy of Sciences* 68, 2493–2496. — Why growth optimality is not a utility recommendation.
-
-## 10.6 Books
-
-- Grinold, R. C. & Kahn, R. N. (1999). [📖](book-summaries/active_portfolio_management.html "Book abstract"){.book-summary} [*Active Portfolio Management*, 2nd ed.](https://archive.org/details/activeportfoliom0000grin) McGraw-Hill. — The practitioner's framework: IC, breadth, the fundamental law, the alpha rule, and the calibration of what good looks like.
-- **Pav, S. E. (2021).** [*The Sharpe Ratio: Statistics and Applications*.](https://www.routledge.com/The-Sharpe-Ratio-Statistics-and-Applications/Pav/p/book/9781032019307) Chapman & Hall/CRC. — The sampling distribution of the Sharpe ratio, treated in full in one place.
-- **Isichenko, M. (2021).** [*Quantitative Portfolio Management: The Art and Science of Statistical Arbitrage*.](https://www.wiley.com/en-us/Quantitative+Portfolio+Management:+The+Art+and+Science+of+Statistical+Arbitrage-p-9781119821328) Wiley. — A practitioner's account of forecasting, combining forecasts and trading them, including the costs.
-- **Paleologo, G. A. (2021).** [📖](book-summaries/advanced_portfolio_management.html "Book abstract"){.book-summary} [*Advanced Portfolio Management: A Quant's Guide for Fundamental Investors*.](https://openlibrary.org/books/OL33824468M/Advanced_Portfolio_Management) Wiley. — Factor models, risk and sizing for discretionary managers, with the same arithmetic in plainer language.
-- Cover, T. M. & Thomas, J. A. (2006). *Elements of Information Theory*, listed in §10.1.
-
-## 10.7 Further sources cited in the appendices
-
-- Fama, E. F. & MacBeth, J. D. (1973). ["Risk, Return, and Equilibrium: Empirical Tests."](https://doi.org/10.1086/260061) *Journal of Political Economy* 81(3), 607–636. *Paywalled.* — Cross-sectional regressions period by period, whose slopes are the ICs of standardised signals (B.38).
-- Glosten, L. R. & Milgrom, P. R. (1985). ["Bid, Ask and Transaction Prices in a Specialist Market with Heterogeneously Informed Traders."](https://milgrom.people.stanford.edu/wp-content/uploads/1984/09/Bid-Ask-and-Transaction-Prices.pdf) *Journal of Financial Economics* 14(1), 71–100. — Why a market maker's spread exists (B.51).
-- Berk, J. B. & Green, R. C. (2004). ["Mutual Fund Flows and Performance in Rational Markets."](https://www.nber.org/papers/w9275) *Journal of Political Economy* 112(6), 1269–1295. — Decreasing returns to scale in active management, and why capacity caps what skill earns (B.46).
-- **Cochrane, J. H. (2005).** [*Asset Pricing*, revised ed.](https://press.princeton.edu/books/hardcover/9780691121376/asset-pricing) Princeton University Press. — The stochastic discount factor, and the bounds it puts on Sharpe ratios (B.52).
-- Brunnermeier, M. K., Nagel, S. & Pedersen, L. H. (2008). ["Carry Trades and Currency Crashes."](https://www.nber.org/papers/w14473) *NBER Macroeconomics Annual* 23, 313–347. — The crash risk behind a carry strategy's smooth returns (B.50).
-- Asness, C. S., Moskowitz, T. J. & Pedersen, L. H. (2013). ["Value and Momentum Everywhere."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2174501) *Journal of Finance* 68(3), 929–985. — Value and momentum across asset classes (B.36).
-- Frazzini, A., Israel, R. & Moskowitz, T. J. (2018). ["Trading Costs."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3229719) Working paper, SSRN 3229719. — Costs measured on a large manager's own trades. [Contested] as evidence on capacity, because the authors' firm runs these strategies (B.43, B.46).
-- **Sheppard, W. F. (1899).** "On the Application of the Theory of Error to Cases of Normal Distribution and Normal Correlation." *Philosophical Transactions of the Royal Society A*. — The arcsine formula for the probability that two correlated normal variables share a sign (B.4).
-
-## 10.8 Selected readings
-
-1. **[Grinold & Kahn (1999)](https://archive.org/details/activeportfoliom0000grin){target="_blank"}**, the chapters on the fundamental law and on forecasting: the framework this chapter reinterprets.
-2. **[Kelly (1956)](https://www.princeton.edu/~wbialek/rome/refs/kelly_56.pdf){target="_blank"}**: 10 pages that connect information to money.
-3. **[Qian & Hua (2004)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=569281){target="_blank"}**: why the fundamental law overpromises, and what to plan with instead.
-4. **[Clarke, de Silva & Thorley (2002)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=290916){target="_blank"}**: the transfer coefficient, the cheapest source of information, which most portfolios ignore.
-5. **[Lo (2002)](https://doi.org/10.2469/faj.v58.n4.2453){target="_blank"}** with **[Bailey & López de Prado (2014)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2460551){target="_blank"}**: how much a Sharpe ratio is worth as evidence, before and after a search.
-6. **[Cover & Thomas (2006)](https://www.wiley.com/en-us/Elements+of+Information+Theory,+2nd+Edition-p-9780471241959){target="_blank"}**, chapters 2 and 6: entropy, mutual information and the horse race, for a reader who wants Appendix A done properly.
+- **Ambachtsheer, K. P. (1974).** ["Profit Potential in an 'Almost Efficient' Market."](https://doi.org/10.3905/jpm.1974.408485) *Journal of Portfolio Management* 1(1), 84–87. *Paywalled.*
+- Asness, C. S., Moskowitz, T. J. & Pedersen, L. H. (2013). ["Value and Momentum Everywhere."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2174501) *Journal of Finance* 68(3), 929–985.
+- Bailey, D. H. & López de Prado, M. (2012). ["The Sharpe Ratio Efficient Frontier."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1821643) *Journal of Risk* 15(2), 3–44. [[DOI]](https://doi.org/10.21314/jor.2012.255)
+- Bailey, D. H. & López de Prado, M. (2014). ["The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting and Non-Normality."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2460551) *Journal of Portfolio Management* 40(5), 94–107.
+- Berk, J. B. & Green, R. C. (2004). ["Mutual Fund Flows and Performance in Rational Markets."](https://www.nber.org/papers/w9275) *Journal of Political Economy* 112(6), 1269–1295.
+- Brunnermeier, M. K., Nagel, S. & Pedersen, L. H. (2008). ["Carry Trades and Currency Crashes."](https://www.nber.org/papers/w14473) *NBER Macroeconomics Annual* 23, 313–347.
+- **Buckle, D. (2004).** ["How to Calculate Breadth: An Evolution of the Fundamental Law of Active Portfolio Management."](https://link.springer.com/article/10.1057/palgrave.jam.2240118) *Journal of Asset Management* 4(6), 393–405. *Paywalled.*
+- Campbell, J. Y. & Thompson, S. B. (2008). ["Predicting Excess Stock Returns Out of Sample: Can Anything Beat the Historical Average?"](https://www.nber.org/papers/w11468) *Review of Financial Studies* 21(4), 1509–1531. [[DOI]](https://doi.org/10.1093/rfs/hhm055)
+- Clarke, R., de Silva, H. & Thorley, S. (2002). ["Portfolio Constraints and the Fundamental Law of Active Management."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=290916) *Financial Analysts Journal* 58(5), 48–66. [[DOI]](https://doi.org/10.2469/faj.v58.n5.2468)
+- Clarke, R., de Silva, H. & Thorley, S. (2006). ["The Fundamental Law of Active Portfolio Management."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=934440) *Journal of Investment Management* 4(3).
+- Cochrane, J. H. & Saá-Requejo, J. (2000). ["Beyond Arbitrage: Good-Deal Asset Price Bounds in Incomplete Markets."](https://www.johnhcochrane.com/research-all/beyond-arbitrage-good-deal-asset-price-bounds-in-incomplete-markets) *Journal of Political Economy* 108(1), 79–119. [[DOI]](https://doi.org/10.1086/262112)
+- Ding, Z. & Martin, R. D. (2017). ["The Fundamental Law of Active Management: Redux."](https://pdfs.semanticscholar.org/9cee/6ab8aaefee12ec74487798e04df91033f356.pdf) *Journal of Empirical Finance* 43, 91–114.
+- **Efron, B. & Morris, C. (1977).** ["Stein's Paradox in Statistics."](https://doi.org/10.1038/scientificamerican0577-119) *Scientific American* 236(5), 119–127. *Paywalled.*
+- Fama, E. F. & MacBeth, J. D. (1973). ["Risk, Return, and Equilibrium: Empirical Tests."](https://doi.org/10.1086/260061) *Journal of Political Economy* 81(3), 607–636. *Paywalled.*
+- Frazzini, A., Israel, R. & Moskowitz, T. J. (2018). ["Trading Costs."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3229719) Working paper, SSRN 3229719.
+- Gârleanu, N. & Pedersen, L. H. (2013). ["Dynamic Trading with Predictable Returns and Transaction Costs."](https://nbgarleanu.github.io/DynTrad.pdf) *Journal of Finance* 68(6), 2309–2340.
+- Getmansky, M., Lo, A. W. & Makarov, I. (2004). ["An Econometric Model of Serial Correlation and Illiquidity in Hedge Fund Returns."](https://www.nber.org/papers/w9571) *Journal of Financial Economics* 74(3), 529–609.
+- Glosten, L. R. & Milgrom, P. R. (1985). ["Bid, Ask and Transaction Prices in a Specialist Market with Heterogeneously Informed Traders."](https://milgrom.people.stanford.edu/wp-content/uploads/1984/09/Bid-Ask-and-Transaction-Prices.pdf) *Journal of Financial Economics* 14(1), 71–100.
+- Goetzmann, W., Ingersoll, J., Spiegel, M. & Welch, I. (2007). ["Portfolio Performance Manipulation and Manipulation-Proof Performance Measures."](https://www.ivo-welch.info/research/journalcopy/2007-rfs.pdf) *Review of Financial Studies* 20(5), 1503–1546.
+- **Goodwin, T. H. (1998).** ["The Information Ratio."](https://doi.org/10.2469/faj.v54.n4.2196) *Financial Analysts Journal* 54(4), 34–43. *Paywalled.*
+- **Goyal, A. & Wahal, S. (2008).** ["The Selection and Termination of Investment Management Firms by Plan Sponsors."](https://doi.org/10.1111/j.1540-6261.2008.01375.x) *Journal of Finance* 63(4), 1805–1847. *Paywalled.*
+- **Grinold, R. C. (1989).** ["The Fundamental Law of Active Management."](https://doi.org/10.3905/jpm.1989.409211) *Journal of Portfolio Management* 15(3), 30–37. *Paywalled.*
+- **Grinold, R. C. (1994).** ["Alpha is Volatility Times IC Times Score."](https://doi.org/10.3905/jpm.1994.409482) *Journal of Portfolio Management* 20(4), 9–16. *Paywalled.*
+- Hansen, L. P. & Jagannathan, R. (1991). ["Implications of Security Market Data for Models of Dynamic Economies."](https://doi.org/10.1086/261749) *Journal of Political Economy* 99(2), 225–262. *Paywalled.*
+- Harvey, C. R. & Liu, Y. (2015). ["Backtesting."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2345489) *Journal of Portfolio Management* 42(1), 13–28. [[DOI]](https://doi.org/10.3905/jpm.2015.42.1.013)
+- Harvey, C. R., Liu, Y. & Zhu, H. (2016). ["…and the Cross-Section of Expected Returns."](https://www.nber.org/papers/w20592) *Review of Financial Studies* 29(1), 5–68.
+- **Jagannathan, R. & Ma, T. (2003).** ["Risk Reduction in Large Portfolios: Why Imposing the Wrong Constraints Helps."](https://www.nber.org/papers/w8922) *Journal of Finance* 58(4), 1651–1684.
+- **Jensen, M. C. (1968).** ["The Performance of Mutual Funds in the Period 1945–1964."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=244153) *Journal of Finance* 23(2), 389–416. [[DOI]](https://doi.org/10.1111/j.1540-6261.1968.tb00815.x)
+- Keating, C. & Shadwick, W. F. (2002). ["A Universal Performance Measure."](https://people.duke.edu/~charvey/Teaching/BA453_2004/Keating_A_universal_performance.pdf) *Journal of Performance Measurement* 6(3), 59–84.
+- **Kelly, J. L., Jr. (1956).** ["A New Interpretation of Information Rate."](https://www.princeton.edu/~wbialek/rome/refs/kelly_56.pdf) *Bell System Technical Journal* 35(4), 917–926.
+- Kraskov, A., Stögbauer, H. & Grassberger, P. (2004). ["Estimating Mutual Information."](https://arxiv.org/abs/cond-mat/0305641) *Physical Review E* 69, 066138.
+- **Lo, A. W. (2002).** ["The Statistics of Sharpe Ratios."](https://doi.org/10.2469/faj.v58.n4.2453) *Financial Analysts Journal* 58(4), 36–52. *Paywalled.*
+- McLean, R. D. & Pontiff, J. (2016). ["Does Academic Research Destroy Stock Return Predictability?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2156623) *Journal of Finance* 71(1), 5–32. [[DOI]](https://doi.org/10.1111/jofi.12365)
+- **Meucci, A. (2009).** ["Managing Diversification."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1358533) *Risk* 22(5), 74–79.
+- **Modigliani, F. & Modigliani, L. (1997).** ["Risk-Adjusted Performance."](https://doi.org/10.3905/jpm.23.2.45) *Journal of Portfolio Management* 23(2), 45–54. *Paywalled.*
+- Newey, W. K. & West, K. D. (1987). ["A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix."](https://www.jstor.org/stable/1913610) *Econometrica* 55(3), 703–708. *Paywalled.*
+- **Opdyke, J. D. (2007).** ["Comparing Sharpe Ratios: So Where Are the p-Values?"](https://doi.org/10.1057/palgrave.jam.2250084) *Journal of Asset Management* 8(5), 308–336. *Paywalled.*
+- **Paninski, L. (2003).** ["Estimation of Entropy and Mutual Information."](https://www.cns.nyu.edu/pub/lcv/paninski-infoEst-2003.pdf) *Neural Computation* 15(6), 1191–1253.
+- **Qian, E. & Hua, R. (2004).** ["Active Risk and Information Ratio."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=569281) *Journal of Investment Management* 2(3).
+- **Samuelson, P. A. (1971).** ["The 'Fallacy' of Maximizing the Geometric Mean in Long Sequences of Investing or Gambling."](https://finance.martinsewell.com/money-management/Samuelson1971.pdf) *Proceedings of the National Academy of Sciences* 68, 2493–2496.
+- **Shannon, C. E. (1948).** ["A Mathematical Theory of Communication."](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf) *Bell System Technical Journal* 27, 379–423 and 623–656. [[DOI]](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x)
+- **Sharpe, W. F. (1966).** ["Mutual Fund Performance."](http://www.stat.ucla.edu/~nchristo/statistics_c183_c283/sharpe__mutual_fund_performance.pdf) *Journal of Business* 39(1), 119–138. [[DOI]](https://doi.org/10.1086/294846)
+- **Sharpe, W. F. (1994).** ["The Sharpe Ratio."](https://web.stanford.edu/~wfsharpe/art/sr/sr.htm) *Journal of Portfolio Management* 21(1), 49–58. [[DOI]](https://doi.org/10.3905/jpm.1994.409501)
+- **Sheppard, W. F. (1899).** "On the Application of the Theory of Error to Cases of Normal Distribution and Normal Correlation." *Philosophical Transactions of the Royal Society A*.
+- Sortino, F. A. & Price, L. N. (1994). ["Performance Measurement in a Downside Risk Framework."](https://doi.org/10.3905/joi.3.3.59) *Journal of Investing* 3(3). *Paywalled.*
+- **Thorp, E. O. (2006).** ["The Kelly Criterion in Blackjack, Sports Betting, and the Stock Market."](https://gwern.net/doc/statistics/decision/2006-thorp.pdf) In *Handbook of Asset and Liability Management*, Vol. 1, 385–428. North-Holland.
+- Treynor, J. L. & Black, F. (1973). ["How to Use Security Analysis to Improve Portfolio Selection."](https://doi.org/10.1086/295508) *Journal of Business* 46(1), 66–86. *Paywalled.*
+- **Treynor, J. L. (1965).** "How to Rate Management of Investment Funds." *Harvard Business Review* 43(1), 63–75.
+- **Zhou, G. (2008).** ["On the Fundamental Law of Active Portfolio Management: What Happens If Our Estimates Are Wrong?"](https://www.pm-research.com/content/iijpormgmt/34/4/26) *Journal of Portfolio Management* 34(4), 26–33. *Paywalled.*
 
 ```{=latex}
 \newpage
@@ -1321,7 +1294,7 @@ Each group holds one kind of reference, because readers use each kind differentl
 
 # Appendix A. Information theory for investors {#appendix-a-information-theory}
 
-The main text uses a handful of results from information theory and states them without proof. This appendix derives them from the basics, in dependency order. A reader who knows probability but has not met information theory can follow it. Each entry gives the idea in words first, then the formal statement, then the reason the main text needs it. A few entries end with a pointer to further reading. Unless another source is given, [Cover & Thomas (2006)](https://www.wiley.com/en-us/Elements+of+Information+Theory,+2nd+Edition-p-9780471241959){target="_blank"} is the reference for all of it. The table lists the entries and the sections that use them.
+The main text uses a handful of results from information theory and states them without proof. This appendix derives them from the basics, in dependency order. A reader who knows probability but has not met information theory can follow it. Each entry gives the idea in words first, then the formal statement, then the reason the main text needs it. A few entries end with a pointer to further reading. Unless another source is given, the results are textbook material ([Cover & Thomas, 2006](https://www.wiley.com/en-us/Elements+of+Information+Theory,+2nd+Edition-p-9780471241959){target="_blank"}). The table lists the entries and the sections that use them.
 
 | Entry | Used in | Entry | Used in |
 |---|---|---|---|
@@ -1335,7 +1308,7 @@ The main text uses a handful of results from information theory and states them 
 
 ## A.1 Surprise and entropy {#a1}
 
-**The idea.** An unlikely event is more informative than a likely one. Learning that the sun rose adds nothing new. Learning that a 1-in-1,000 stock tripled adds a lot. Shannon measured the information in observing an outcome by its **surprise**, the logarithm of one over its probability. The logarithm makes information from independent events add. The probabilities of two independent events multiply, so their surprises add. **Entropy** is the average surprise, the expected amount an observer learns on seeing the outcome. It therefore measures how uncertain the outcome was beforehand.
+**The idea.** An unlikely event is more informative than a likely one. Learning that the sun rose adds nothing new. Learning that a 1-in-1,000 stock tripled adds a lot. Shannon's measure of the information in observing an outcome is its **surprise**, the logarithm of one over its probability. The logarithm makes information from independent events add. The probabilities of two independent events multiply, so their surprises add. **Entropy** is the average surprise, the expected amount an observer learns on seeing the outcome. It therefore measures how uncertain the outcome was beforehand.
 
 **Formally.** For a discrete random variable $X$ with probabilities $p(x)$, the surprise of outcome $x$ is $-\log p(x)$, and the entropy is
 
@@ -1483,7 +1456,7 @@ whatever the odds. With fair odds, $o(x) = 1/p(x)$, the first sum equals $H(X)$,
 
 **Formally.** Hold a fraction $f$ of wealth in a strategy with excess return $\mu$ and volatility $\sigma$, rebalanced continuously. Log wealth grows in excess of cash at $g(f) = f\mu - \tfrac12 f^2\sigma^2$. The growth rate peaks at $f^\ast = \mu/\sigma^2$, where $g^\ast = \mu^2/(2\sigma^2) = \mathrm{SR}^2/2$. At a fraction $c$ of the optimal leverage, $g = (2c - c^2)\,g^\ast$.
 
-Now suppose that a forecast, not a fixed number, gives the strategy's expected return. Write the standardised return as $y = \rho s + \sqrt{1-\rho^2}\,\varepsilon$, as in §2.2. Here $s$ is a standardised normal forecast and $\rho$ is its correlation with a zero-mean return. Given $s$, the return has mean $\rho s$ and variance $1-\rho^2$. So the growth-optimal bettor earns the conditional $\mathrm{SR}^2/2$, which is $\rho^2 s^2/\big(2(1-\rho^2)\big)$. Averaging over $s$, whose mean square is one, gives $\rho^2/\big(2(1-\rho^2)\big) = \rho^2/2 + \rho^4/2 + \dots$ per bet. The mutual information of A.4 is $\rho^2/2 + \rho^4/4 + \dots$, so the two agree to leading order. The table in §3.2 compares them. In general markets, the gain from side information is at most its mutual information ([Barron & Cover, 1988](https://doi.org/10.1109/18.21241){target="_blank"}).
+Now suppose that a forecast, not a fixed number, gives the strategy's expected return. Write the standardised return as $y = \rho s + \sqrt{1-\rho^2}\,\varepsilon$, as in §2.2. Here $s$ is a standardised normal forecast and $\rho$ is its correlation with a zero-mean return. Given $s$, the return has mean $\rho s$ and variance $1-\rho^2$. So the growth-optimal bettor earns the conditional $\mathrm{SR}^2/2$, which is $\rho^2 s^2/\big(2(1-\rho^2)\big)$. Averaging over $s$, whose mean square is one, gives $\rho^2/\big(2(1-\rho^2)\big) = \rho^2/2 + \rho^4/2 + \dots$ per bet. The mutual information of A.4 is $\rho^2/2 + \rho^4/4 + \dots$, so the two agree to leading order. The table in §3.2 compares them. In general markets, the gain from side information is at most its mutual information.
 
 **Why it appears here.** §3.2 and §6.6 use it for the growth rate, the growth-optimal volatility of $\mathrm{SR}$, and the cost of overbetting.
 
@@ -1493,7 +1466,7 @@ Now suppose that a forecast, not a fixed number, gives the strategy's expected r
 
 **The idea.** The exponential of an entropy is an **effective number** of equally likely outcomes. A fair die has entropy $\ln 6$, and $e^{\ln 6} = 6$. A loaded die that almost always shows six has entropy near zero and an effective number near one. The same quantity counts how many independent bets a portfolio holds.
 
-**Formally.** Decompose a portfolio's risk into contributions $p_j$ from $J$ uncorrelated sources, with $p_j \ge 0$ and $\sum_j p_j = 1$. The **effective number of bets** is $\exp\!\big(-\sum_j p_j \ln p_j\big)$. It equals $J$ when risk is spread evenly, and one when risk is concentrated in a single source ([Meucci, 2009](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1358533){target="_blank"}).
+**Formally.** Decompose a portfolio's risk into contributions $p_j$ from $J$ uncorrelated sources, with $p_j \ge 0$ and $\sum_j p_j = 1$. The **effective number of bets** is $\exp\!\big(-\sum_j p_j \ln p_j\big)$. It equals $J$ when risk is spread evenly, and one when risk is concentrated in a single source.
 
 **Why it appears here.** §4.4 distinguishes it from breadth. Meucci's count measures how evenly risk is spread over independent sources. The breadth of the fundamental law counts independent bets, weighted by the information each carries. The two measure different things. Both are smaller, usually much smaller, than the number of positions.
 
@@ -1501,7 +1474,7 @@ Now suppose that a forecast, not a fixed number, gives the strategy's expected r
 
 **The idea.** Mutual information is defined from the true joint distribution, which is unknown. Estimating it from a sample is harder than estimating a correlation, because the simple estimators are biased upward. Any finite sample shows some apparent dependence, even between independent variables.
 
-**Formally.** The plug-in estimator bins both variables and computes the mutual information of the empirical cell frequencies. With $B_X \times B_Y$ bins and $n$ observations, it is biased upward by roughly $(B_X - 1)(B_Y - 1)/(2n)$ nats ([Paninski, 2003](https://www.cns.nyu.edu/pub/lcv/paninski-infoEst-2003.pdf){target="_blank"}). With 10 bins on each axis, the bias equals the 0.00125 nats of an IC-0.05 forecast at about 32,000 observations. It falls to a tenth of that only at about 320,000 observations. Nearest-neighbour estimators ([Kraskov, Stögbauer & Grassberger, 2004](https://arxiv.org/abs/cond-mat/0305641){target="_blank"}) avoid binning and have much smaller bias. At these signal strengths, however, they too need very large samples.
+**Formally.** The plug-in estimator bins both variables and computes the mutual information of the empirical cell frequencies. With $B_X \times B_Y$ bins and $n$ observations, it is biased upward by roughly $(B_X - 1)(B_Y - 1)/(2n)$ nats. With 10 bins on each axis, the bias equals the 0.00125 nats of an IC-0.05 forecast at about 32,000 observations. It falls to a tenth of that only at about 320,000 observations. Nearest-neighbour estimators avoid binning and have much smaller bias. At these signal strengths, however, they too need very large samples.
 
 **Why it appears here.** §7.5 concludes that mutual information is the right unit for reasoning about edge and a poor statistic for measuring it. For a signal that is close to Gaussian, the IC is a far more efficient estimate of the same quantity, through A.4.
 
@@ -1669,7 +1642,7 @@ $$
 \gamma_3 = \frac{\mathbb{E}\big[(r-\mu)^3\big]}{\sigma^3}, \qquad \gamma_4 = \frac{\mathbb{E}\big[(r-\mu)^4\big]}{\sigma^4}.
 $$
 
-A normal distribution has $\gamma_3 = 0$ and $\gamma_4 = 3$. Many sources report **excess kurtosis**, $\gamma_4 - 3$, which is zero for the normal. The main text, like Opdyke's formula in §4.1, uses raw kurtosis. [Fact] Daily returns of most financial assets have kurtosis well above 3.
+A normal distribution has $\gamma_3 = 0$ and $\gamma_4 = 3$. Many sources report **excess kurtosis**, $\gamma_4 - 3$, which is zero for the normal. The main text, including the non-normal standard error of §4.1, uses raw kurtosis. [Fact] Daily returns of most financial assets have kurtosis well above 3.
 
 **Why it appears here.** §4.1 uses it for the non-normal standard error of a Sharpe ratio, and §5.3 for what the many alternative performance ratios add when returns are not normal. In §2.5 and §6.6, fat tails make drawdowns worse and the growth-optimal leverage lower.
 
@@ -1787,7 +1760,7 @@ $$
 
 where $\gamma \approx 0.5772$ is the Euler–Mascheroni constant. The form comes from extreme-value theory. Suitably rescaled, the maximum of many independent normals approaches a Gumbel distribution, whose mean involves $\gamma$. For $K = 100$, the formula gives 2.53. The deflated Sharpe ratio sets its benchmark $\mathrm{SR}_0$ to this value times the standard deviation of the Sharpe ratios across the trials. Over 10 years, a Sharpe ratio's standard error is about $1/\sqrt{10} = 0.32$. So the best of 100 skill-less strategies is expected to show a Sharpe ratio of about 0.8.
 
-**Why it appears here.** §4.7 uses it for the deflated Sharpe ratio, and §3.6 for "the best of $K$ lucky draws".
+**Why it appears here.** §4.7 uses it for the deflated Sharpe ratio, and §3.6 for the best of $K$ random draws.
 
 **Deeper.** [Bailey & López de Prado (2014)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2460551){target="_blank"}.
 
@@ -1833,7 +1806,7 @@ It then uses $\sqrt{\hat S/n}$ as the standard error of the mean ([B.9](#b9)). T
 
 **The idea.** A regression finds the straight line that best predicts one variable from another, where "best" means the smallest average squared error. The slope says how far the prediction moves per unit of the predictor. $R^2$ says what share of the outcome's variance the line explains. For standardised variables ([B.1](#b1)), the slope is the correlation ([B.2](#b2)). So the best forecast of the outcome is the score times the IC. An extreme score predicts a much less extreme outcome, which is regression toward the mean. Out of sample, one judges a forecast against the squared errors of a benchmark forecast that was available instead.
 
-**Formally.** The regression $y = a + b\,x + e$, fitted by **ordinary least squares** (OLS), minimises $\sum_i e_i^2$. This gives $\hat b = \widehat{\operatorname{Cov}}(x,y)/\widehat{\operatorname{Var}}(x)$ and $\hat a = \bar y - \hat b\,\bar x$, with residuals uncorrelated with $x$ by construction. $R^2 = 1 - \operatorname{Var}(e)/\operatorname{Var}(y)$. With one predictor, it equals $\operatorname{Corr}(x,y)^2$. With several, it is the squared correlation between $y$ and its fitted value, the **squared multiple correlation**. Campbell and Thompson's **out-of-sample** $R^2$ compares a forecast $\hat y_t$, made only with data available at the time, with the historical average $\bar y_t$ known then:
+**Formally.** The regression $y = a + b\,x + e$, fitted by **ordinary least squares** (OLS), minimises $\sum_i e_i^2$. This gives $\hat b = \widehat{\operatorname{Cov}}(x,y)/\widehat{\operatorname{Var}}(x)$ and $\hat a = \bar y - \hat b\,\bar x$, with residuals uncorrelated with $x$ by construction. $R^2 = 1 - \operatorname{Var}(e)/\operatorname{Var}(y)$. With one predictor, it equals $\operatorname{Corr}(x,y)^2$. With several, it is the squared correlation between $y$ and its fitted value, the **squared multiple correlation**. The **out-of-sample** $R^2$ compares a forecast $\hat y_t$, made only with data available at the time, with the historical average $\bar y_t$ known then:
 
 $$
 R^2_{\text{OS}} = 1 - \frac{\sum_t (y_t - \hat y_t)^2}{\sum_t (y_t - \bar y_t)^2}.
@@ -1870,9 +1843,9 @@ The middle form is the marginal-IC decomposition. The quantity $(b - \rho a)/\sq
 
 **Formally.** A symmetric matrix with eigenvalues $\lambda_1 \ge \dots \ge \lambda_n > 0$ has an inverse with eigenvalues $1/\lambda_j$. Its **condition number** $\lambda_1/\lambda_n$ bounds the amplification of relative errors in the inputs. Two signals correlated 0.8 have eigenvalues 1.8 and 0.2, a condition number of 9. Their weights carry the factor $1/(1-\rho^2) = 2.8$ of [B.20](#b20). With ICs of 0.04 each, the weights are 0.022. An error of 0.01 in one IC, the standard error from 10,000 bets, moves its weight by 0.028, which is more than the weight itself. A shrinkage estimator is $\tilde\theta = (1-\delta)\,\hat\theta + \delta\,\theta_0$, with target $\theta_0$ and intensity $0 \le \delta \le 1$. Equal weighting is shrinkage all the way to the target.
 
-**Why it appears here.** §3.5 lists estimation error and risk-model error as sources of performance loss, which [Zhou (2008)](https://www.pm-research.com/content/iijpormgmt/34/4/26){target="_blank"} sizes. §6.3 explains why full $\mathbf{C}^{-1}$ weighting is shrunk heavily, and §6.6 shrinks risk allocations toward equal risk.
+**Why it appears here.** §3.5 lists estimation error and risk-model error as sources of performance loss. §6.3 explains why full $\mathbf{C}^{-1}$ weighting is shrunk heavily, and §6.6 shrinks risk allocations toward equal risk.
 
-**Deeper.** [Portfolio Construction and the Covariance Matrix](portfolio_construction.html), sections 2.3 and 5.7 on what inversion does, and section 6.5 on Ledoit–Wolf shrinkage. [Efron & Morris (1977)](https://doi.org/10.1038/scientificamerican0577-119){target="_blank"} covers Stein's paradox, which explains why shrinking beats the raw estimates.
+**Deeper.** [Portfolio Construction and the Covariance Matrix](portfolio_construction.html), sections 2.3 and 3.7 on what inversion does, and section 4.5 on Ledoit–Wolf shrinkage. [Efron & Morris (1977)](https://doi.org/10.1038/scientificamerican0577-119){target="_blank"} covers Stein's paradox, which explains why shrinking beats the raw estimates.
 
 ## B.22 Backtests, overfitting and out-of-sample evidence {#b22}
 
@@ -1882,7 +1855,7 @@ The middle form is the marginal-IC decomposition. The quantity $(b - \rho a)/\sq
 
 **Why it appears here.** §1.3 and §4.7 allow for strategies tried and discarded, and stress that no correction replaces out-of-sample evidence. §6.7 counts only the years since the strategy was fixed.
 
-**Deeper.** [Foundations of Econometrics](econometrics_foundations.html), sections 9.7 and 10.2; [Systematic Trading Strategies](systematic_strategies.html), section 8.
+**Deeper.** [Foundations of Econometrics](econometrics_foundations.html), sections 9.7 and 10.2; [Systematic Trading Strategies](systematic_strategies.html), section 6.
 
 ## B.23 Stationarity and regime change {#b23}
 
@@ -1916,7 +1889,7 @@ Part II — Returns, risk and growth. These entries define the numerator and den
 
 **Why it appears here.** §2.3 uses it for annualisation. §2.5 uses it for the chances of losing periods and for drawdowns in units of annual volatility. §1.4 and §6.6 describe strategies run at a stated tracking error or volatility.
 
-**Deeper.** [Simple and Log Returns](log_returns.html), section 3.5; [Value at Risk](value_at_risk.html), section 5.4, on the square-root-of-time rule.
+**Deeper.** [Simple and Log Returns](log_returns.html), section 3.5; [Value at Risk](value_at_risk.html), section 3.4, on the square-root-of-time rule.
 
 ## B.26 Leverage and leverage invariance {#b26}
 
@@ -1926,7 +1899,7 @@ Part II — Returns, risk and growth. These entries define the numerator and den
 
 **Why it appears here.** §4.1 uses it to explain why the Sharpe ratio is the standard measure for strategies that will be scaled. §6.6 uses it for Kelly leverage, and §7.3 for unavailable leverage and margin limits.
 
-**Deeper.** [Systematic Trading Strategies](systematic_strategies.html), section 7.4, on capital, leverage and shorting.
+**Deeper.** [Systematic Trading Strategies](systematic_strategies.html), section 5.4, on capital, leverage and shorting.
 
 ## B.27 Log returns, compounding and volatility drag {#b27}
 
@@ -1952,7 +1925,7 @@ This is exact for continuous rebalancing of a diffusion. For discrete periods it
 
 **Why it appears here.** The table of §2.5 uses it, together with the warning that large drawdowns are normal. §5.1 and §5.4 present the drawdown ratios and explain why they are the noisiest of the performance ratios.
 
-**Deeper.** [Value at Risk](value_at_risk.html), section 7.7, on drawdown measures.
+**Deeper.** [Value at Risk](value_at_risk.html), section 5.7, on drawdown measures.
 
 ## B.29 Downside deviation, lower partial moments and Omega {#b29}
 
@@ -1978,17 +1951,17 @@ The second form holds because the two expectations differ by $\mu - \tau$. Omega
 
 **Why it appears here.** In §5.1, STARR and the conditional Sharpe ratio divide by expected shortfall. §5.2 shows that under normality they rank strategies exactly as the Sharpe ratio does.
 
-**Deeper.** [Value at Risk](value_at_risk.html), sections 5.6 and 7.1.
+**Deeper.** [Value at Risk](value_at_risk.html), sections 3.6 and 5.1.
 
 ## B.31 Expected utility and risk aversion {#b31}
 
-**The idea.** Economists model choice under risk as maximising the average of a **utility** of wealth: a function that rises with wealth, but ever more slowly. That curvature is **risk aversion**. A risk-averse investor prefers a sure amount to a gamble with the same average. Kelly's criterion is the special case of logarithmic utility, and investors more cautious than that should bet less. Samuelson objected that nothing makes log utility right for everyone. The Kelly bettor ends up richer than any other strategy with probability approaching one. That fact does not imply that another investor prefers the Kelly bet.
+**The idea.** Economists model choice under risk as maximising the average of a **utility** of wealth: a function that rises with wealth, but ever more slowly. That curvature is **risk aversion**. A risk-averse investor prefers a sure amount to a gamble with the same average. Kelly's criterion is the special case of logarithmic utility, and investors more cautious than that should bet less. Nothing makes log utility right for everyone, which is Samuelson's objection. The Kelly bettor ends up richer than any other strategy with probability approaching one. That fact does not imply that another investor prefers the Kelly bet.
 
-**Formally.** An investor chooses $f$ to maximise $\mathbb{E}[U(W)]$. **Relative risk aversion** is $\gamma = -W U''(W)/U'(W)$. **Power** utility, also called constant relative risk aversion (CRRA), is $U(W) = W^{1-\gamma}/(1-\gamma)$. It has the same $\gamma$ at every level of wealth, and $\gamma \to 1$ gives $U = \ln W$. Take a strategy with excess return $\mu$ and volatility $\sigma$ under continuous rebalancing. The optimal fraction is $f^\ast = \mu/(\gamma\sigma^2)$, which is the Kelly fraction of [A.11](#a11) divided by $\gamma$. So half Kelly is optimal for $\gamma = 2$. The manipulation-proof measure of Goetzmann and colleagues is a certainty equivalent of power utility. An uninformed manager cannot raise it by trading derivatives.
+**Formally.** An investor chooses $f$ to maximise $\mathbb{E}[U(W)]$. **Relative risk aversion** is $\gamma = -W U''(W)/U'(W)$. **Power** utility, also called constant relative risk aversion (CRRA), is $U(W) = W^{1-\gamma}/(1-\gamma)$. It has the same $\gamma$ at every level of wealth, and $\gamma \to 1$ gives $U = \ln W$. Take a strategy with excess return $\mu$ and volatility $\sigma$ under continuous rebalancing. The optimal fraction is $f^\ast = \mu/(\gamma\sigma^2)$, which is the Kelly fraction of [A.11](#a11) divided by $\gamma$. So half Kelly is optimal for $\gamma = 2$. The manipulation-proof measure of §5.3 is a certainty equivalent of power utility. An uninformed manager cannot raise it by trading derivatives.
 
 **Why it appears here.** §3.2 and §7.5 use Kelly as a theoretical benchmark subject to the stated distributional assumptions. §6.6 discusses fractional Kelly, and §5.3 the manipulation-proof performance measure.
 
-**Deeper.** [Samuelson (1971)](https://finance.martinsewell.com/money-management/Samuelson1971.pdf){target="_blank"}; [Goetzmann, Ingersoll, Spiegel & Welch (2007)](https://www.ivo-welch.info/research/journalcopy/2007-rfs.pdf){target="_blank"}; [Portfolio Construction and the Covariance Matrix](portfolio_construction.html), section 7.12.
+**Deeper.** [Samuelson (1971)](https://finance.martinsewell.com/money-management/Samuelson1971.pdf){target="_blank"}; [Goetzmann, Ingersoll, Spiegel & Welch (2007)](https://www.ivo-welch.info/research/journalcopy/2007-rfs.pdf){target="_blank"}; [Portfolio Construction and the Covariance Matrix](portfolio_construction.html), section 5.12.
 
 ---
 
@@ -2028,7 +2001,7 @@ It gives residual risk $\omega = \sigma(\varepsilon)$ and splits total variance 
 
 **Why it appears here.** §4.5 defines the transfer coefficient under a diagonal risk model, and its exact version under a full one. §3.5 lists risk-model error as a source of performance loss. §6.3 and §6.6 use the correlation matrices of signals and of strategies. [B.21](#b21) describes what goes wrong when one inverts the matrix.
 
-**Deeper.** [Portfolio Construction and the Covariance Matrix](portfolio_construction.html), sections 5.3 and 6.
+**Deeper.** [Portfolio Construction and the Covariance Matrix](portfolio_construction.html), sections 3.3 and 4.
 
 ## B.35 Factor risk models {#b35}
 
@@ -2044,7 +2017,7 @@ The model's **predicted tracking error** for active weights $\Delta\mathbf{w}$ i
 
 **Why it appears here.** §2.4 neutralises against market, sector and style factors. §4.2 uses a factor model as the benchmark for skill beyond known factors, and §6.2 measures ICs on residual outcomes. In §7.1, realised tracking error above predicted is the sign of strategy risk.
 
-**Deeper.** [Portfolio Construction and the Covariance Matrix](portfolio_construction.html), section 6.8.
+**Deeper.** [Portfolio Construction and the Covariance Matrix](portfolio_construction.html), section 4.8.
 
 ## B.36 Factor premia and the common signal families {#b36}
 
@@ -2062,7 +2035,7 @@ The model's **predicted tracking error** for active weights $\Delta\mathbf{w}$ i
 
 **Why it appears here.** §4.1 gives the Sharpe ratios of single factors and of trend-following. §3.3 notes that strategies exposed to the same factor are one strategy. §6.2 warns about a value signal in a value rally. §4.6 describes the payoff shapes of trend and mean reversion.
 
-**Deeper.** [Systematic Trading Strategies](systematic_strategies.html), section 5; [Momentum in Financial Markets](momentum_deep_dive.html); [Asness, Moskowitz & Pedersen (2013)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2174501){target="_blank"}.
+**Deeper.** [Systematic Trading Strategies](systematic_strategies.html), section 3; [Momentum in Financial Markets](momentum_deep_dive.html); [Asness, Moskowitz & Pedersen (2013)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2174501){target="_blank"}.
 
 ## B.37 Neutralising a signal {#b37}
 
@@ -2092,7 +2065,7 @@ $$
 
 The slope $f_t$ is the return on a portfolio with unit exposure to the signal. For standardised $s$ and $y$, it equals $\mathrm{IC}_t$. The **Fama–MacBeth** procedure averages the slopes over $P$ periods. It takes the standard error from their time series, giving $t = \bar f\big/\big(\operatorname{sd}(f)/\sqrt P\big)$. That is the IC t-statistic of §4.3. It is robust to correlation across assets within a period, because each period contributes a single number.
 
-**Why it appears here.** §1.4 follows a cross-sectional monthly forecast. §3.7 lists the two meanings of IC. §4.3 describes the IC series and its t-statistic. §7.1 cites Ding and Martin's treatment of the IC as a random factor return.
+**Why it appears here.** §1.4 follows a cross-sectional monthly forecast. §3.7 lists the two meanings of IC. §4.3 describes the IC series and its t-statistic. §7.1 treats the IC as a random factor return.
 
 **Deeper.** [Fama & MacBeth (1973)](https://doi.org/10.1086/260061){target="_blank"}; [Foundations of Econometrics](econometrics_foundations.html), section 9.4.
 
@@ -2108,7 +2081,7 @@ The slope $f_t$ is the return on a portfolio with unit exposure to the signal. F
 
 ## B.40 Mean-variance optimisation and the tangency portfolio {#b40}
 
-**The idea.** Markowitz posed this problem. Given expected returns and a covariance matrix ([B.34](#b34)), choose the weights that give the most expected return for the risk taken. Every investor who cares only about mean and variance holds the same mix of risky assets. The investor's appetite for risk scales the mix up or down. That mix is the **tangency**, or maximum-Sharpe, portfolio. It weights each asset by its expected return per unit of variance, corrected for correlation. Its squared Sharpe ratio is the sum of what each independent source of return contributes. This is why squared Sharpe ratios add.
+**The idea.** The Markowitz problem is the following. Given expected returns and a covariance matrix ([B.34](#b34)), choose the weights that give the most expected return for the risk taken. Every investor who cares only about mean and variance holds the same mix of risky assets. The investor's appetite for risk scales the mix up or down. That mix is the **tangency**, or maximum-Sharpe, portfolio. It weights each asset by its expected return per unit of variance, corrected for correlation. Its squared Sharpe ratio is the sum of what each independent source of return contributes. This is why squared Sharpe ratios add.
 
 **Formally.** Take a vector of expected excess returns $\mu$ and a covariance matrix $\Sigma$. Maximising $\mathbf{w}^\top\mu - \tfrac{\lambda}{2}\,\mathbf{w}^\top\Sigma\,\mathbf{w}$ gives
 
@@ -2118,9 +2091,9 @@ $$
 
 The risk aversion $\lambda$ changes only the scale. With uncorrelated assets, $\Sigma$ is diagonal and $w_i^\ast \propto \mu_i/\sigma_i^2$. The risk taken in each asset, $w_i^\ast\sigma_i$, is then proportional to its Sharpe ratio $\mu_i/\sigma_i$, and $\mathrm{SR}_{\max}^2 = \sum_i \mathrm{SR}_i^2$. In terms of a vector of Sharpe ratios $\mathbf{sr}$ and their correlation matrix $\mathbf{C}$, the risk allocation is proportional to $\mathbf{C}^{-1}\mathbf{sr}$, and $\mathrm{SR}_{\max}^2 = \mathbf{sr}^\top\mathbf{C}^{-1}\mathbf{sr}$. This is the algebra of [B.20](#b20) with Sharpe ratios in place of ICs. It has the same sensitivity to estimation error ([B.21](#b21)).
 
-**Why it appears here.** §3.3 uses it to show that squared Sharpe ratios of uncorrelated strategies add, as in Treynor and Black. §4.5 and §6.1 use the unconstrained position $\Delta w_i \propto \alpha_i/\sigma_i^2$, as the reference for measuring the transfer coefficient. §6.3 and §6.6 apply the same formula to signals and to strategies.
+**Why it appears here.** §3.3 uses it to show that squared Sharpe ratios of uncorrelated strategies add, as in the Treynor–Black model. §4.5 and §6.1 use the unconstrained position $\Delta w_i \propto \alpha_i/\sigma_i^2$, as the reference for measuring the transfer coefficient. §6.3 and §6.6 apply the same formula to signals and to strategies.
 
-**Deeper.** [Portfolio Construction and the Covariance Matrix](portfolio_construction.html), sections 5.1 and 5.2; [Treynor & Black (1973)](https://doi.org/10.1086/295508){target="_blank"}.
+**Deeper.** [Portfolio Construction and the Covariance Matrix](portfolio_construction.html), sections 3.1 and 3.2; [Treynor & Black (1973)](https://doi.org/10.1086/295508){target="_blank"}.
 
 ## B.41 Portfolio constraints, hard and soft {#b41}
 
@@ -2137,13 +2110,13 @@ Each binding constraint has a **shadow price**, its Lagrange multiplier. The sha
 
 **Why it appears here.** §1.2 explains how constraints reduce forecast exposure. §4.5 measures their cost with the transfer coefficient. §6.5 lists what lowers the transfer coefficient and prefers penalties to hard bounds.
 
-**Deeper.** [Portfolio Construction and the Covariance Matrix](portfolio_construction.html), section 4.4; [Jagannathan & Ma (2003)](https://www.nber.org/papers/w8922){target="_blank"}, on constraints as shrinkage.
+**Deeper.** [Portfolio Construction and the Covariance Matrix](portfolio_construction.html), section 7.6; [Jagannathan & Ma (2003)](https://www.nber.org/papers/w8922){target="_blank"}, on constraints as shrinkage.
 
 ## B.42 Risk budgeting {#b42}
 
 **The idea.** Allocate a portfolio of strategies or managers in units of risk, not capital. Capital can be levered, while risk measures what each strategy takes on. A **risk budget** says how much volatility or tracking error each strategy receives. Mean-variance logic ([B.40](#b40)) gives each uncorrelated strategy risk in proportion to its Sharpe ratio. **Equal risk** gives every strategy the same. The mean-variance rule says the same when the Sharpe ratios are indistinguishable. So equal risk is the natural target to shrink toward ([B.21](#b21)). For a single manager, the same logic sets the amount of active risk.
 
-**Formally.** Grinold and Kahn's manager maximises value added, $\alpha - \lambda\omega^2$, where $\omega$ is active risk and $\lambda$ is the aversion to it. With $\alpha = \mathrm{IR}\cdot\omega$,
+**Formally.** In the Grinold–Kahn framework, the manager maximises value added, $\alpha - \lambda\omega^2$, where $\omega$ is active risk and $\lambda$ is the aversion to it. With $\alpha = \mathrm{IR}\cdot\omega$,
 
 $$
 \omega^\ast = \frac{\mathrm{IR}}{2\lambda}, \qquad \alpha^\ast = \frac{\mathrm{IR}^2}{2\lambda}, \qquad \text{value added} = \frac{\mathrm{IR}^2}{4\lambda}.
@@ -2153,7 +2126,7 @@ So twice the information ratio justifies twice the tracking error and earns four
 
 **Why it appears here.** §6.6 allocates risk in proportion to Sharpe ratio, shrinks toward equal risk, and sets active risk proportional to the IR. §4.2 notes that the IR alone cannot say how much active risk to take.
 
-**Deeper.** [Grinold & Kahn (1999)](https://archive.org/details/activeportfoliom0000grin){target="_blank"}; [Portfolio Construction and the Covariance Matrix](portfolio_construction.html), section 7.6, on equal risk contribution.
+**Deeper.** [Grinold & Kahn (1999)](https://archive.org/details/activeportfoliom0000grin){target="_blank"}; [Portfolio Construction and the Covariance Matrix](portfolio_construction.html), section 5.6, on equal risk contribution.
 
 ---
 
@@ -2181,7 +2154,7 @@ Part IV — Trading, data and the industry. These entries cover how information 
 
 ## B.45 The aim portfolio {#b45}
 
-**The idea.** With trading costs, trading to the ideal portfolio every period is too expensive, and capping turnover is crude. Gârleanu and Pedersen derived the optimal policy when costs rise with the square of the trade. Each period, move a fixed fraction of the way toward an **aim portfolio**. The aim is a blend of today's ideal portfolio with the ideal portfolios expected in future. Slowly decaying signals ([B.44](#b44)) get more weight in the aim, because positions built on them will still be useful later. Fast signals get less weight, because their edge is gone before the trader builds the position.
+**The idea.** With trading costs, trading to the ideal portfolio every period is too expensive, and capping turnover is crude. When costs rise with the square of the trade, the optimal policy is known. Each period, move a fixed fraction of the way toward an **aim portfolio**. The aim is a blend of today's ideal portfolio with the ideal portfolios expected in future. Slowly decaying signals ([B.44](#b44)) get more weight in the aim, because positions built on them will still be useful later. Fast signals get less weight, because their edge is gone before the trader builds the position.
 
 **Formally.** With quadratic costs ([B.43](#b43)), optimal holdings follow $\mathbf{x}_t = \mathbf{x}_{t-1} + \theta\,\big(\mathbf{aim}_t - \mathbf{x}_{t-1}\big)$, with $0 < \theta < 1$. Here $\mathbf{aim}_t$ is a weighted average of the current mean-variance portfolio ([B.40](#b40)) and the expected future ones. The trading rate $\theta$ rises with risk aversion and falls with the cost of trading.
 
@@ -2212,7 +2185,7 @@ Part IV — Trading, data and the industry. These entries cover how information 
 
 **Why it appears here.** §4.3 and the first item of §6.2 name these biases as sources of an overstated IC. §7.3 warns about survivors in fund databases. §7.4 lists them among the usual mistakes behind a backtested Sharpe ratio above 2.
 
-**Deeper.** [Systematic Trading Strategies](systematic_strategies.html), section 8.4, on the bias catalogue; [Foundations of Econometrics](econometrics_foundations.html), section 9.7.
+**Deeper.** [Systematic Trading Strategies](systematic_strategies.html), section 6.4, on the bias catalogue; [Foundations of Econometrics](econometrics_foundations.html), section 9.7.
 
 ## B.48 Universe construction and quantile portfolios {#b48}
 
@@ -2228,7 +2201,7 @@ Part IV — Trading, data and the industry. These entries cover how information 
 
 **The idea.** An asset without a reliable market price, such as private equity, property or an illiquid bond, gets its value from an appraisal or its last trade. The last trade may be weeks old. A shock then reaches the reported returns gradually, spread over several periods. The reported series is smoother than the true return series. Its volatility is lower, and its returns show positive autocorrelation ([B.7](#b7)). Its Sharpe ratio, computed naively, is higher, although the investor's risk has not changed.
 
-**Formally.** Getmansky, Lo and Makarov model reported returns as a moving average of true ones, $r^\circ_t = \sum_{j=0}^{k}\theta_j\, r_{t-j}$, with $\theta_j \ge 0$ and $\sum_j\theta_j = 1$. The mean is unchanged. The variance falls to $\sigma^2\sum_j\theta_j^2$, and the lag-$m$ autocorrelation is $\sum_j \theta_j\theta_{j+m}\big/\sum_j\theta_j^2$. Spreading each shock evenly over two months, $\theta = (\tfrac12, \tfrac12)$, halves the variance. It raises the measured monthly Sharpe ratio by 41% and gives a first-order autocorrelation of 0.5. Smoothing barely changes sums over many periods. So Lo's multiplier, applied to the smoothed series, roughly recovers the true annual Sharpe ratio.
+**Formally.** The Getmansky–Lo–Makarov model writes reported returns as a moving average of true ones, $r^\circ_t = \sum_{j=0}^{k}\theta_j\, r_{t-j}$, with $\theta_j \ge 0$ and $\sum_j\theta_j = 1$. The mean is unchanged. The variance falls to $\sigma^2\sum_j\theta_j^2$, and the lag-$m$ autocorrelation is $\sum_j \theta_j\theta_{j+m}\big/\sum_j\theta_j^2$. Spreading each shock evenly over two months, $\theta = (\tfrac12, \tfrac12)$, halves the variance. It raises the measured monthly Sharpe ratio by 41% and gives a first-order autocorrelation of 0.5. Smoothing barely changes sums over many periods. So Lo's multiplier, applied to the smoothed series, roughly recovers the true annual Sharpe ratio.
 
 **Why it appears here.** §2.4 treats positive autocorrelation as a sign of smoothing. §7.3 lists smoothing as one way a Sharpe ratio misleads.
 
@@ -2242,17 +2215,17 @@ Part IV — Trading, data and the industry. These entries cover how information 
 
 **Why it appears here.** §5.3 covers selling options, liquidity provision and carry trades, and the manipulation result. §4.6 reads a high hit rate as a sign of a short tail. §7.3 lists selling the tail among the ways a Sharpe ratio misleads.
 
-**Deeper.** [Systematic Trading Strategies](systematic_strategies.html), section 5.7, on volatility selling; [Brunnermeier, Nagel & Pedersen (2008)](https://www.nber.org/papers/w14473){target="_blank"}, on carry trades and currency crashes; [Implied Volatility](implied_volatility.html).
+**Deeper.** [Systematic Trading Strategies](systematic_strategies.html), section 3.7, on volatility selling; [Brunnermeier, Nagel & Pedersen (2008)](https://www.nber.org/papers/w14473){target="_blank"}, on carry trades and currency crashes; [Implied Volatility](implied_volatility.html).
 
 ## B.51 Market making and liquidity provision {#b51}
 
 **The idea.** A market maker quotes a price to buy (the bid) and a slightly higher price to sell (the ask). It earns the difference from traders who want to trade now rather than wait ([B.43](#b43)). Each trade carries a tiny edge, and a market maker makes thousands of trades a day. So by the square-root law ([B.5](#b5)), the Sharpe ratio can be very high. Two risks reduce the income from the spread. **Adverse selection** is trading against someone who knows more. Those trades move the price. **Inventory risk** is holding a position through a sudden move. Capacity is small, because the business grows only as fast as other traders' demand to trade. The tail is real, because inventory grows when prices jump past the quotes.
 
-**Formally.** A round trip that buys at the bid $b$ and sells at the ask $a$ earns $a - b$. Two deductions come from that amount. One is the expected price move against the market maker, given that someone traded with it. The other is the cost of carrying inventory. In Glosten and Milgrom's model, the spread is the level at which gains from uninformed traders exactly cover losses to informed ones.
+**Formally.** A round trip that buys at the bid $b$ and sells at the ask $a$ earns $a - b$. Two deductions come from that amount. One is the expected price move against the market maker, given that someone traded with it. The other is the cost of carrying inventory. In the Glosten–Milgrom model, the spread is the level at which gains from uninformed traders exactly cover losses to informed ones.
 
 **Why it appears here.** §4.1 places market making far above a Sharpe ratio of 2, at small capacity. §4.6 describes the high hit rates of liquidity provision. §7.4 finds high Sharpe ratios where the strategy sells a service.
 
-**Deeper.** [Glosten & Milgrom (1985)](https://milgrom.people.stanford.edu/wp-content/uploads/1984/09/Bid-Ask-and-Transaction-Prices.pdf){target="_blank"}; [Systematic Trading Strategies](systematic_strategies.html), section 5.8.
+**Deeper.** [Glosten & Milgrom (1985)](https://milgrom.people.stanford.edu/wp-content/uploads/1984/09/Bid-Ask-and-Transaction-Prices.pdf){target="_blank"}; [Systematic Trading Strategies](systematic_strategies.html), section 3.8.
 
 ## B.52 The stochastic discount factor {#b52}
 
@@ -2268,9 +2241,9 @@ Part IV — Trading, data and the industry. These entries cover how information 
 
 **The idea.** An **anomaly** is a predictable pattern in returns that the standard risk model does not explain: a portfolio sorted on some characteristic ([B.36](#b36)) that earns a positive alpha ([B.33](#b33)). Three explanations compete for any anomaly. They predict different outcomes. If the anomaly is compensation for risk, it should persist. If it is mispricing, it should shrink as arbitrageurs learn of it and trade it away. If it is a product of data mining ([B.15](#b15)), it should vanish out of sample. With many researchers searching the same datasets, data mining is a persistent concern. Publication makes the mispricing explanation testable.
 
-**Formally.** McLean and Pontiff split each anomaly's history into three periods: the original study's sample, the time after the sample ends but before publication, and the time after publication. Returns fall by 26% from the first period to the second. That fall is an upper bound on the share due to data mining. The further fall after publication, to 58% below the in-sample level, measures the effect of trading on the published result.
+**Formally.** One test splits each anomaly's history into three periods: the original study's sample, the time after the sample ends but before publication, and the time after publication. Returns fall by 26% from the first period to the second. That fall is an upper bound on the share due to data mining. The further fall after publication, to 58% below the in-sample level, measures the effect of trading on the published result ([McLean & Pontiff, 2016](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2156623){target="_blank"}).
 
-**Why it appears here.** §7.5 notes that information decays as others learn it. §4.7 gives the multiple-testing case for $t > 3$ on new factors. §9.4 lists the speed of decay after discovery among the unknowns.
+**Why it appears here.** §7.5 notes that information decays as others learn it. §4.7 gives the multiple-testing case for $t > 3$ on new factors. §8.4 lists the speed of decay after discovery among the unknowns.
 
 **Deeper.** [McLean & Pontiff (2016)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2156623){target="_blank"}; [Systematic Trading Strategies](systematic_strategies.html), section 2.3; [Foundations of Econometrics](econometrics_foundations.html), section 9.6.
 

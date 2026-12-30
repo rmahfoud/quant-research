@@ -42,12 +42,12 @@ Implementation can change performance more than small differences in indicator f
 
 **What this is.** Trend-following has a long history of systematic implementation. This chapter builds the theory from first principles. It defines the object mathematically. It identifies the quantity a trend follower earns, and shows how to estimate that quantity in practice. It then covers when and why the quantity disappears. It also covers the purpose of the surrounding risk controls.
 
-**How to read this chapter.** Sections 1–3 are conceptual and historical. They cover the mental model, the candidate mechanisms, and how the industry reached its current form. Section 4 is the bibliography. Sections 5–7 contain the technical material. §5 derives what trend-following earns and what shape its payoff has. §6 surveys every serious way to estimate a trend. §7 shows that most of §6 is one estimator with three parameters. Sections 8–11 cover engineering: portfolio construction, degradation, evaluation and risk. Section 12 is the synthesis.
+**How to read this chapter.** Sections 1–2 are conceptual. They cover the mental model and the candidate mechanisms. Sections 3–5 contain the technical material. §3 derives what trend-following earns and what shape its payoff has. §4 surveys every serious way to estimate a trend. §5 shows that most of §4 is one estimator with three parameters. Sections 6–9 cover engineering: portfolio construction, degradation, evaluation and risk. Section 10 is the synthesis. Section 11 says where the ideas come from and which results researchers dispute. The rest of the chapter does not depend on it, so a reader can skip it. Section 12 lists the references.
 
 Different readers can start in different places.
 
-- Readers interested in the profit identities should read §5.4, §5.5 and §7.2.
-- Readers implementing a system should read §8 and §11, and treat the rest as reference.
+- Readers interested in the profit identities should read §3.4, §3.5 and §5.2.
+- Readers implementing a system should read §6 and §9, and treat the rest as reference.
 
 **Objectives.** This chapter develops the following skills:
 
@@ -77,34 +77,34 @@ Tags appear only where the status changes what a reader should do. A tag governs
 |---|---|---|
 | $P_t$; $p_t$ | Price at time $t$; log price, $p_t = \ln P_t$ | §1.2 |
 | $r_t$ | One-bar log return, $r_t = p_t - p_{t-1}$ | §1.2 |
-| $A$ | Number of bars per year (252 or 256 for daily data) | §8.5 |
+| $A$ | Number of bars per year (252 or 256 for daily data) | §6.5 |
 | $\mathcal{F}_t$ | Information set available at $t$ | §1.2 |
-| $\pi_t$ | **Position**: the signed exposure held over $(t, t+1]$, chosen using $\mathcal{F}_t$ only; in units of capital in §5 | §1.2, §5.1 |
-| $s_t$ | Raw **signal** | §5.1 |
-| $x_t$ | Exponentially weighted trend estimate, $x_t = (1-\alpha) x_{t-1} + \alpha r_t$ | §1.5, §5.5 |
-| $\alpha$ | EWMA decay, $\alpha \in (0,1)$, whose **span** is $2/\alpha - 1$ bars | §5.5, §6.2 |
-| $w_k$; $\{w_k\}$ | Weight a linear filter places on $r_{t-k}$; the collection of weights, the **kernel** | §1.3, §5.1 |
-| $g(\cdot)$; $z_t$ | **Response function** mapping a normalised signal to a position; the normalised signal | §1.3, §8.4 |
-| $\mu$ | Unconditional mean return (drift) | §5.2 |
-| $\gamma_k$; $\rho_k$ | Lag-$k$ autocovariance $\operatorname{Cov}(r_t, r_{t+k})$; autocorrelation $\gamma_k/\gamma_0$; $\gamma_0 = \sigma^2$ is the per-bar return variance | §5.2 |
-| $\mathrm{VR}(q)$ | Variance ratio at horizon $q$ | §5.4 |
-| $\hat\sigma_t$; $\sigma^\star$ | Estimate, formed from $\mathcal{F}_t$, of per-bar return volatility; target volatility | §1.3, §8.3 |
-| $\tilde r_{i,t}$ | Return of market $i$ after the signal stage's normalisation | §1.3, §7.1 |
-| $c_t$; IDM | Portfolio-level multiplier; instrument diversification multiplier | §1.3, §8.6 |
-| $L$; $n$ | Lookback in bars, in rules defined on returns; moving-average window, in rules defined on prices | §6.1, §6.2 |
-| $\mu_t$; $\phi$; $\tau$ | In the hidden-trend model: the unobserved drift; its autoregressive coefficient; its persistence timescale $\tau = 1/(1-\phi)$, in bars | §5.8 |
-| $\sigma_\varepsilon$; $\sigma_\eta$; $\theta$ | Noise volatility; volatility of the drift's innovations; per-bar signal-to-noise ratio $\theta = \operatorname{sd}(\mu_t)/\sigma_\varepsilon$ | §5.8 |
-| $K$; $\alpha^\star$ | Steady-state Kalman gain; the optimal EWMA decay it implies | §5.8 |
-| $N$; $\bar\rho$ | Number of instruments; average pairwise correlation *of strategy returns* | §5.9 |
-| $S$ | Sharpe ratio of a strategy, annualised | §5.9 |
+| $\pi_t$ | **Position**: the signed exposure held over $(t, t+1]$, chosen using $\mathcal{F}_t$ only; in units of capital in §3 | §1.2, §3.1 |
+| $s_t$ | Raw **signal** | §3.1 |
+| $x_t$ | Exponentially weighted trend estimate, $x_t = (1-\alpha) x_{t-1} + \alpha r_t$ | §1.5, §3.5 |
+| $\alpha$ | EWMA decay, $\alpha \in (0,1)$, whose **span** is $2/\alpha - 1$ bars | §3.5, §4.2 |
+| $w_k$; $\{w_k\}$ | Weight a linear filter places on $r_{t-k}$; the collection of weights, the **kernel** | §1.3, §3.1 |
+| $g(\cdot)$; $z_t$ | **Response function** mapping a normalised signal to a position; the normalised signal | §1.3, §6.4 |
+| $\mu$ | Unconditional mean return (drift) | §3.2 |
+| $\gamma_k$; $\rho_k$ | Lag-$k$ autocovariance $\operatorname{Cov}(r_t, r_{t+k})$; autocorrelation $\gamma_k/\gamma_0$; $\gamma_0 = \sigma^2$ is the per-bar return variance | §3.2 |
+| $\mathrm{VR}(q)$ | Variance ratio at horizon $q$ | §3.4 |
+| $\hat\sigma_t$; $\sigma^\star$ | Estimate, formed from $\mathcal{F}_t$, of per-bar return volatility; target volatility | §1.3, §6.3 |
+| $\tilde r_{i,t}$ | Return of market $i$ after the signal stage's normalisation | §1.3, §5.1 |
+| $c_t$; IDM | Portfolio-level multiplier; instrument diversification multiplier | §1.3, §6.6 |
+| $L$; $n$ | Lookback in bars, in rules defined on returns; moving-average window, in rules defined on prices | §4.1, §4.2 |
+| $\mu_t$; $\phi$; $\tau$ | In the hidden-trend model: the unobserved drift; its autoregressive coefficient; its persistence timescale $\tau = 1/(1-\phi)$, in bars | §3.8 |
+| $\sigma_\varepsilon$; $\sigma_\eta$; $\theta$ | Noise volatility; volatility of the drift's innovations; per-bar signal-to-noise ratio $\theta = \operatorname{sd}(\mu_t)/\sigma_\varepsilon$ | §3.8 |
+| $K$; $\alpha^\star$ | Steady-state Kalman gain; the optimal EWMA decay it implies | §3.8 |
+| $N$; $\bar\rho$ | Number of instruments; average pairwise correlation *of strategy returns* | §3.9 |
+| $S$ | Sharpe ratio of a strategy, annualised | §3.9 |
 
 Several symbols carry a qualification:
 
 - $\bar\rho$ is a correlation across markets, distinct from $\rho_k$, which is always an autocorrelation of one series.
 - $\alpha$ is always an EWMA decay constant, never a significance level.
 - $\sigma$ is always a return volatility, except where subscripted as $\sigma_\eta$ or $\sigma_\varepsilon$ for model innovations.
-- $\varepsilon_t$ is generic observation noise on whichever series the surrounding model observes. It is the price in §1.4 and §6.6, and the return in §5.8.
-- The *subscripted* $\tau_t$ of §1.4 and §6.7 is the smooth trend *component* of a decomposition, a different object from the unsubscripted persistence timescale $\tau$.
+- $\varepsilon_t$ is generic observation noise on whichever series the surrounding model observes. It is the price in §1.4 and §4.6, and the return in §3.8.
+- The *subscripted* $\tau_t$ of §1.4 and §4.7 is the smooth trend *component* of a decomposition, a different object from the unsubscripted persistence timescale $\tau$.
 
 ---
 
@@ -114,16 +114,16 @@ Several symbols carry a qualification:
 
 1. [What trend-following is](#1-what-trend-following-is)
 2. [Why trends could exist](#2-why-trends-could-exist)
-3. [How the practice evolved](#3-how-the-practice-evolved)
-4. [Foundational references](#4-foundational-references)
-5. [The mathematics of trend-following P&L](#5-the-mathematics-of-trend-following-pl)
-6. [Trend estimation and detection](#6-trend-estimation-and-detection)
-7. [Taxonomy and equivalences](#7-taxonomy-and-equivalences)
-8. [From signal to portfolio](#8-from-signal-to-portfolio)
-9. [When trends fade and fail](#9-when-trends-fade-and-fail)
-10. [Evaluation: testing a trend system rigorously](#10-evaluation-testing-a-trend-system-honestly)
-11. [Pitfalls and risk management](#11-pitfalls-and-risk-management)
-12. [Synthesis](#12-synthesis)
+3. [The mathematics of trend-following P&L](#5-the-mathematics-of-trend-following-pl)
+4. [Trend estimation and detection](#6-trend-estimation-and-detection)
+5. [Taxonomy and equivalences](#7-taxonomy-and-equivalences)
+6. [From signal to portfolio](#8-from-signal-to-portfolio)
+7. [When trends fade and fail](#9-when-trends-fade-and-fail)
+8. [Evaluation: testing a trend system rigorously](#10-evaluation-testing-a-trend-system-honestly)
+9. [Pitfalls and risk management](#11-pitfalls-and-risk-management)
+10. [Synthesis](#12-synthesis)
+11. [Literature](#literature)
+12. [References](#4-foundational-references)
 
 ---
 
@@ -133,7 +133,7 @@ Several symbols carry a qualification:
 
 A measured trend depends on the model and horizon used to summarize prices. A finite price sequence admits many decompositions into smooth and residual components. A 50-day moving average, a five-day moving average and a fitted straight line give different estimates. A trading rule must therefore specify how it defines and responds to trend.
 
-Return predictability can be economically useful even when it is difficult to detect in one market. The calibration in §5.9 associates a diversified trend program with a daily return autocorrelation of roughly $0.0025$. Ten years of data from a single market cannot reliably distinguish that value from zero. Portfolio diversification and implementation costs determine whether such predictability supports a profitable strategy.
+Return predictability can be economically useful even when it is difficult to detect in one market. The calibration in §3.9 associates a diversified trend program with a daily return autocorrelation of roughly $0.0025$. Ten years of data from a single market cannot reliably distinguish that value from zero. Portfolio diversification and implementation costs determine whether such predictability supports a profitable strategy.
 
 ## 1.2 A map from price histories to positions {#the-right-starting-point-a-map-from-paths-to-positions}
 
@@ -148,8 +148,8 @@ The definition contains no claim that a trend exists, no forecast, no latent sta
 
 Two questions about this function produce the main results:
 
-1. **What it earns.** The P&L is $\sum_t \pi_t r_{t+1}$. Because $\pi_t$ is a function of past returns, the expected P&L is a functional of the autocovariance structure of the return process. §5 works this out exactly. The result is that *trend-following is long autocovariance and long squared drift*. This is the central fact of the field.
-2. **The shape of the payoff.** The position $\pi_t$ grows with past returns, so the strategy is long when prices have risen and short when they have fallen. Its P&L is therefore a *convex* function of the price path. §5.5 and §5.6 make this precise. The convexity is exactly, and algebraically, a long position in long-horizon variance against short-horizon variance.
+1. **What it earns.** The P&L is $\sum_t \pi_t r_{t+1}$. Because $\pi_t$ is a function of past returns, the expected P&L is a functional of the autocovariance structure of the return process. §3 works this out exactly. The result is that *trend-following is long autocovariance and long squared drift*. This is the central fact of the field.
+2. **The shape of the payoff.** The position $\pi_t$ grows with past returns, so the strategy is long when prices have risen and short when they have fallen. Its P&L is therefore a *convex* function of the price path. §3.5 and §3.6 make this precise. The convexity is exactly, and algebraically, a long position in long-horizon variance against short-horizon variance.
 
 ## 1.3 The master form
 
@@ -168,9 +168,9 @@ Here $\tilde r_{i,t}$ is the return of market $i$ at $t$, possibly normalised. T
 | **(3) Risk scaling** $\sigma^\star/\hat\sigma_{i,t}$ | Converts exposure into a position of known risk | Volatility estimator and target |
 | **(4) Aggregation** $c_t$ | Combines markets into a portfolio at a total risk level | Correlation handling, capital constraint, drawdown control |
 
-A 200-day moving-average crossover, a Donchian channel breakout, the sign of 12-month time-series momentum, and a Kalman-filtered local-linear-trend model are all instances of this form. §6 enumerates them. §7 shows their equivalences. Several of these equivalences are exact identities rather than analogies.
+A 200-day moving-average crossover, a Donchian channel breakout, the sign of 12-month time-series momentum, and a Kalman-filtered local-linear-trend model are all instances of this form. §4 enumerates them. §5 shows their equivalences. Several of these equivalences are exact identities rather than analogies.
 
-The stage that matters most is not the stage practitioners argue about. §7.3 and §8.1 argue that **stage (3) dominates**, stage (4) comes second, and stages (1) and (2) matter least. Those two stages contain the "indicator", the part of the system that has a name and attracts the most discussion. In a simulation with realistic volatility clustering, moving from a raw signal to a volatility-scaled one took the Sharpe ratio from $0.04$ to $0.36$. Changing the kernel's timescale by a factor of two from its optimum cost about $5\%$ of the Sharpe ratio.
+The stage that matters most is not the stage practitioners argue about. §5.3 and §6.1 argue that **stage (3) dominates**, stage (4) comes second, and stages (1) and (2) matter least. Those two stages contain the "indicator", the part of the system that has a name and attracts the most discussion. In a simulation with realistic volatility clustering, moving from a raw signal to a volatility-scaled one took the Sharpe ratio from $0.04$ to $0.36$. Changing the kernel's timescale by a factor of two from its optimum cost about $5\%$ of the Sharpe ratio.
 
 ## 1.4 What trend-following is not
 
@@ -184,12 +184,14 @@ Confusing the concepts in the table causes real losses. The middle column gives 
 |---|---|---|
 | **Trend-following** | A map $\pi_t = F(\mathcal{F}_t)$ increasing in past returns | — |
 | **Momentum** | The statistical claim $\mathbb{E}[r_{t+1}\mid r_{t-L:t}]$ is increasing in past returns | Trend rules *monetise* momentum, but they also monetise drift and convexity. A profitable trend backtest is not evidence of momentum |
-| **Drift** | The unconditional mean $\mu = \mathbb{E}[r_t]$ | A long-only asset with positive drift produces a positive trend backtest with zero predictability (§5.3) |
+| **Drift** | The unconditional mean $\mu = \mathbb{E}[r_t]$ | A long-only asset with positive drift produces a positive trend backtest with zero predictability (§3.3) |
 | **Trend, as a decomposition** | The low-frequency component $\tau_t$ in a trend-plus-cycle-plus-noise split $p_t = \tau_t + \psi_t + \varepsilon_t$ | This is a modelling choice, not an observable. A perfectly trending line plus noise has *negative* return autocorrelation |
 | **Technical analysis** | A heterogeneous body of chart-pattern heuristics | Trend rules originated inside it and share its vocabulary. But a trend rule is a measurable function with a testable P&L, and a head-and-shoulders pattern is not |
 | **Market timing** | Switching between an asset and cash on a signal | A long-only trend rule *is* market timing, but trend-following in general is long/short and multi-market |
 | **Managed futures / CTA** | An industry and a fee structure | Most CTAs are trend-followers, so index returns are used as a proxy for the strategy. The proxy includes fees, survivorship and strategy drift |
-| **Buy-the-dip / mean reversion** | $\partial\pi_t/\partial r_{t-k} < 0$ | Literally the same functional with the opposite sign. The correct sign depends entirely on the horizon (§9.2) |
+| **Buy-the-dip / mean reversion** | $\partial\pi_t/\partial r_{t-k} < 0$ | Literally the same functional with the opposite sign. The correct sign depends entirely on the horizon (§7.2) |
+
+Quantitative tests have not established profitable trading from chart patterns such as head and shoulders or triangles. A test that identifies the patterns with kernel smoothing finds weak statistical content that is mostly not tradeable (Lo, Mamaysky & Wang, 2000).
 
 Two of these distinctions need expansion, because they corrupt research.
 
@@ -207,7 +209,7 @@ Trend is a property of the level. Momentum is a property of the returns. A trend
 
 ### Convexity and trading losses {#the-convexity-is-not-a-free-option}
 
-Trend-following’s payoff resembles a long straddle (§5.6), but the associated costs take a different form. A straddle buyer pays an option premium. A trend follower incurs trading losses when prices reverse before the signal adjusts. §5.5 shows this payment as a $-\sum_t r_t^2$ term in an exact algebraic identity. The strategy is profitable exactly when the profit it collects from the persistence of trends exceeds the realised variance it pays.
+Trend-following’s payoff resembles a long straddle (§3.6), but the associated costs take a different form. A straddle buyer pays an option premium. A trend follower incurs trading losses when prices reverse before the signal adjusts. §3.5 shows this payment as a $-\sum_t r_t^2$ term in an exact algebraic identity. The strategy is profitable exactly when the profit it collects from the persistence of trends exceeds the realised variance it pays.
 
 ## 1.5 The payoff in one figure
 
@@ -248,13 +250,13 @@ The figure comes from a simulation, run for this chapter, of 60,000 independent 
 2. The mean is zero, as it must be. The underlying has no predictability. The simulated mean P&L was $+0.003$ risk units, against a standard deviation of $1.0$. None of this is edge.
 3. The linear rule's P&L is right-skewed, with a negative median. It was profitable in only $41\%$ of years, with a median of $-0.21$ risk units and a skew of $+1.40$. The sign-response rule discards the magnitude of the signal. It was profitable in exactly $50\%$ of years, with a skew of $-0.01$. The symmetry follows from the structure of the rule. The sign rule's P&L is $\sum_t \operatorname{sign}(x_t) r_{t+1}$, a sum of driftless increments, each multiplied by $\pm 1$. In continuous time, the P&L is $\int_0^T \operatorname{sign}(x_t)\,dW_t$, whose quadratic variation is exactly $T$. By Lévy's characterisation, that integral *is* a Brownian motion. So the sign rule's annual P&L is exactly Gaussian, with median zero, skew zero, and a win half the time.
 
-Readers most often misread point 3. A low hit rate is not evidence of a bad strategy, and a high hit rate is not evidence of a good one. With zero edge, the choice of response function alone can produce either. [Potters and Bouchaud (2006)](https://arxiv.org/abs/physics/0508104){target="_blank"} derived this analytically. For a trend rule on a driftless random walk, the average gain per trade is exactly zero, while the fraction of winning trades falls below one half. With no drift, the win rate does not depend on scale, because volatility cancels out of the problem entirely. At a fixed drift, the win rate falls as volatility rises, because it depends on the ratio of drift to volatility. When diagnosing a trend system, the hit rate indicates the shape of $g$. It does not indicate whether the system works.
+Readers most often misread point 3. A low hit rate is not evidence of a bad strategy, and a high hit rate is not evidence of a good one. With zero edge, the choice of response function alone can produce either. The same result holds analytically. For a trend rule on a driftless random walk, the average gain per trade is exactly zero, while the fraction of winning trades falls below one half. With no drift, the win rate does not depend on scale, because volatility cancels out of the problem entirely. At a fixed drift, the win rate falls as volatility rises, because it depends on the ratio of drift to volatility. When diagnosing a trend system, the hit rate indicates the shape of $g$. It does not indicate whether the system works.
 
 > ### §1 Key takeaways
 >
 > 1. A market does not "have" a trend. A trend is a property of the imposed model. "Detecting a trend" is therefore always a modelling choice with a Type I / Type II trade-off. It is never a measurement.
 > 2. Define the object mechanically: **a trend-following system is a map from price history to position, increasing in recent returns**. Everything else derives from that map.
-> 3. The system is not a forecaster. The predictability it exploits is far too small to detect in one market (§5.9). It is visible only in aggregate.
+> 3. The system is not a forecaster. The predictability it exploits is far too small to detect in one market (§3.9). It is visible only in aggregate.
 > 4. Every production system is the same four-stage pipeline: kernel, response, risk scaling and aggregation. Named indicators are choices of the first two stages.
 > 5. **Risk scaling matters more than the indicator.** In simulation, adding volatility normalisation moved the Sharpe ratio from 0.04 to 0.36. Halving or doubling the kernel timescale cost about 5%.
 > 6. Trend $\ne$ momentum $\ne$ drift. A profitable trend backtest is consistent with zero return predictability, so it is not evidence of momentum.
@@ -273,9 +275,11 @@ Three arguments address the relation between trend returns and efficiency.
 
 **The joint-hypothesis reply.** Any test of efficiency is a joint test of efficiency and of an asset-pricing model. If trend-following earns a positive return that compensates for a risk the model does not contain, the result remains consistent with efficiency. This reply is logically valid and has almost no empirical content, because analysts can always postulate a risk factor. It does show that "trend-following works" and "markets are efficient" are not formally contradictory.
 
-**The Grossman–Stiglitz reply.** If prices were perfectly informative, no one would pay to gather information, and so prices could not be informative. Equilibrium therefore requires prices to be *slightly* wrong. The error must be large enough to cover the marginal information-gatherer's costs, and no larger. The equilibrium level of inefficiency is positive. At that level, arbitrage is barely worth doing after costs. Trend-following's measured edge, a per-market Sharpe ratio of order $0.2$–$0.4$ before costs (§5.9), is roughly the size that "barely worth doing" implies.
+**The Grossman–Stiglitz reply.** If prices were perfectly informative, no one would pay to gather information, and so prices could not be informative. Equilibrium therefore requires prices to be *slightly* wrong. The error must be large enough to cover the marginal information-gatherer's costs, and no larger. The equilibrium level of inefficiency is positive. At that level, arbitrage is barely worth doing after costs. Trend-following's measured edge, a per-market Sharpe ratio of order $0.2$–$0.4$ before costs (§3.9), is roughly the size that "barely worth doing" implies.
 
-**The empirical reply.** Researchers have documented the effect over very long samples, including in markets that did not exist when the rules were designed. [Hurst, Ooi and Pedersen (2017)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2993026){target="_blank"} report positive trend-following returns across 67 markets back to 1880. [Lempérière and co-authors (2014)](https://arxiv.org/abs/1404.3274){target="_blank"} remove the markets' own drift from spot commodity and index series. They find a $t$-statistic of about 5 since 1960, and about 10 since 1800. **[Contested]** Both are practitioner studies by firms that sell the strategy, which is a real reason to discount them. These firms are also the only groups with the data, and no one has overturned their long-horizon results. Against them, [Huang, Li, Wang and Zhou (2020)](https://ink.library.smu.edu.sg/context/lkcsb_research/article/7520/viewcontent/Time_series_momentum_JFE_sv.pdf){target="_blank"} argue that drift confounds the canonical time-series momentum test, the same drift those papers try to remove. After correcting for it, they find little evidence of the effect (§5.3). Researchers have not resolved the disagreement. The disagreement concerns how the tests control for drift.
+**The empirical reply.** The effect appears over very long samples, including in markets that did not exist when the rules were designed. Trend-following returns are positive across 67 markets back to 1880 ([Hurst, Ooi & Pedersen, 2017](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2993026){target="_blank"}). With each market's drift removed, the $t$-statistic on spot commodity and index series is about 5 since 1960 and 10 since 1800 ([Lempérière et al., 2014](https://arxiv.org/abs/1404.3274){target="_blank"}). **[Contested]** Both are practitioner studies by firms that sell the strategy, which is a real reason to discount them. These firms are also the only groups with the data, and no one has overturned their long-horizon results.
+
+The opposing argument is that drift confounds the canonical time-series momentum test (§3.3), the same drift those studies try to remove. An analysis that corrects for it finds little evidence of the effect ([Huang et al., 2020](https://ink.library.smu.edu.sg/context/lkcsb_research/article/7520/viewcontent/Time_series_momentum_JFE_sv.pdf){target="_blank"}). Researchers have not resolved the disagreement. The disagreement concerns how the tests control for drift.
 
 None of this explains why trends exist. Researchers have proposed five families of mechanism, and the subsections below take them in turn. The families are not mutually exclusive. This chapter takes the view that all five contribute, in proportions that vary by asset class and horizon.
 
@@ -283,7 +287,7 @@ None of this explains why trends exist. Researchers have proposed five families 
 
 **[Hypothesis, well-formalised]** Information reaches market participants gradually rather than instantaneously. If news reaches one group at $t$ and another at $t+k$, the price adjusts in steps. A sequence of partial adjustments in the same direction is precisely positive return autocorrelation.
 
-Hong and Stein (1999) formalise this with two types of agent. "Newswatchers" trade on private information but ignore prices. "Momentum traders" trade on price changes but ignore fundamentals. Slow diffusion among newswatchers produces underreaction, which momentum traders then amplify into overshooting and eventual reversal. The model is attractive because a single assumption generates the whole empirically observed sign pattern (§9.2), not just one piece of it. The pattern is underreaction at short horizons, momentum at medium horizons and reversal at long horizons.
+A formal model of this process uses two types of agent. "Newswatchers" trade on private information but ignore prices. "Momentum traders" trade on price changes but ignore fundamentals. Slow diffusion among newswatchers produces underreaction, which momentum traders then amplify into overshooting and eventual reversal. The model is attractive because a single assumption generates the whole empirically observed sign pattern (§7.2), not just one piece of it. The pattern is underreaction at short horizons, momentum at medium horizons and reversal at long horizons.
 
 **What would falsify it:** trends should be stronger where information diffuses more slowly, in smaller, less-covered and less-liquid markets. Equities broadly support this: momentum is stronger in small caps and in names with low analyst coverage. As an explanation for trends in Treasury futures or major FX, diffusion is much weaker. These are the most information-efficient markets in existence, and trend-following nonetheless works well in them. This gap is the strongest evidence that diffusion is not the whole explanation.
 
@@ -291,10 +295,10 @@ Hong and Stein (1999) formalise this with two types of agent. "Newswatchers" tra
 
 **[Hypothesis]** Several biases documented at the individual level produce slow price adjustment in aggregate:
 
-- **Anchoring and conservatism.** Barberis, Shleifer and Vishny (1998) model investors who update too slowly from a prior. That produces underreaction to individual news and overreaction to long streaks.
-- **Overconfidence and biased self-attribution.** Daniel, Hirshleifer and Subrahmanyam (1998) model investors who overweight private signals and attribute confirming public news to their own skill. That produces continued overreaction and eventual correction.
-- **The disposition effect.** Investors sell winners too early and hold losers too long. Grinblatt and Han (2005) show that this creates a spread between the market price and a reference price, and that the spread predicts returns. The selling pressure on winners slows the adjustment, so the price drifts toward fundamental value slowly rather than jumping.
-- **Extrapolative expectations.** Greenwood and Shleifer (2014) show from survey data that investors expect high returns after high past returns. A rational model with mean-reverting returns predicts the opposite. Barberis and co-authors (2015) build an equilibrium model on this finding.
+- **Anchoring and conservatism.** Investors who update too slowly from a prior underreact to individual news and overreact to long streaks.
+- **Overconfidence and biased self-attribution.** Investors who overweight private signals, and attribute confirming public news to their own skill, continue to overreact and later correct.
+- **The disposition effect.** Investors sell winners too early and hold losers too long. This behaviour creates a spread between the market price and a reference price, and that spread predicts returns. The selling pressure on winners slows the adjustment, so the price drifts toward fundamental value slowly rather than jumping.
+- **Extrapolative expectations.** Survey data show that investors expect high returns after high past returns (Greenwood & Shleifer, 2014). A rational model with mean-reverting returns predicts the opposite. Equilibrium models take this finding as their starting point.
 
 **The problem with this family** is the step from individual bias to price impact. The step requires the biased agents to be the marginal price-setters. In Treasury futures, they are not. The biases themselves are real and well documented at the individual level. Behavioural explanations account for more in equities and much less in the futures markets where trend-following earns most of its money.
 
@@ -302,8 +306,8 @@ Hong and Stein (1999) formalise this with two types of agent. "Newswatchers" tra
 
 **[Fact]** The following trading mechanisms occur in practice. **[Hypothesis]** Their contribution to aggregate trend returns remains uncertain. They do not require irrational behaviour. Several structural features of markets mechanically generate serially correlated order flow, and serially correlated order flow generates serially correlated returns.
 
-- **Metaorder execution.** Traders cannot execute a large institutional order at once. They split it into child orders over hours or days, and each child order pushes the price in the same direction. The empirical impact of a metaorder of size $Q$ scales as $\sqrt{Q}$. Tóth and co-authors (2011) document this "square-root law" across markets and brokers. The impact accumulates over the execution horizon. This accumulation is exactly a short-horizon trend.
-- **Risk-management flows.** Volatility targeting, portfolio insurance, stop losses, margin calls and value-at-risk limits all force selling into declines and buying into rallies. Brunnermeier and Pedersen (2009) formalise the destabilising feedback. Losses tighten funding. Tighter funding forces deleveraging. Deleveraging causes losses.
+- **Metaorder execution.** Traders cannot execute a large institutional order at once. They split it into child orders over hours or days, and each child order pushes the price in the same direction. The empirical impact of a metaorder of size $Q$ scales as $\sqrt{Q}$. This "square-root law" holds across markets and brokers. The impact accumulates over the execution horizon. This accumulation is exactly a short-horizon trend.
+- **Risk-management flows.** Volatility targeting, portfolio insurance, stop losses, margin calls and value-at-risk limits all force selling into declines and buying into rallies. The feedback is destabilising. Losses tighten funding. Tighter funding forces deleveraging. Deleveraging causes losses.
 - **Systematic rebalancing.** Leveraged ETFs must rebalance daily in the direction of the day's move. Target-date and risk-parity funds rebalance on schedules. These are price-taking flows with known signs.
 - **Central-bank and macro persistence.** Policy rates move in cycles lasting quarters to years, and inflation and growth are persistent. Futures markets on rates, bonds and currencies inherit that persistence directly. This is the most plausible single explanation for why trend-following works best in fixed income and FX. It does not involve market inefficiency at all.
 
@@ -311,7 +315,7 @@ Hong and Stein (1999) formalise this with two types of agent. "Newswatchers" tra
 
 ## 2.5 Family D — risk transfer and hedging pressure
 
-**[Contested]** Futures markets contain natural hedgers with inelastic demand, such as a producer who must sell forward or an airline that must buy fuel. Keynes argued that the speculators who take the other side need compensation. That produces a risk premium tied to the direction of hedging pressure. De Roon, Nijman and Veld (2000) find hedging-pressure effects in futures returns across markets.
+**[Contested]** Futures markets contain natural hedgers with inelastic demand, such as a producer who must sell forward or an airline that must buy fuel. The speculators who take the other side need compensation. That produces a risk premium tied to the direction of hedging pressure. Futures returns across markets show hedging-pressure effects.
 
 This mechanism explains a *return*. It explains a trend only if hedging pressure is itself persistent. Persistence is plausible, because a producer's hedging need changes with the slow-moving fundamentals of the business. On this account, trend-following does not exploit an error. Trend followers receive payment for holding risk that someone else must shed, and the payment lasts as long as the need does.
 
@@ -321,11 +325,11 @@ This account has an implication for *convexity*. A liquidity provider to forced 
 
 **[Contested]** Drift and strategy selection can account for positive backtested returns without return predictability.
 
-Most assets have positive expected returns. A trend rule applied to an asset with positive drift will be long most of the time, so it will earn the drift. §5.3 shows that this effect makes the standard time-series momentum test *positively biased*: $\mathbb{E}[r_{t+1}\cdot\operatorname{sign}(r_{t-L:t})] > 0$ whenever $\mu > 0$, even under complete independence. [Huang and co-authors (2020)](https://ink.library.smu.edu.sg/context/lkcsb_research/article/7520/viewcontent/Time_series_momentum_JFE_sv.pdf){target="_blank"} make this argument formally. In their sample, the time-series momentum effect largely disappears once the analysis controls for the unconditional mean.
+Most assets have positive expected returns. A trend rule applied to an asset with positive drift will be long most of the time, so it will earn the drift. §3.3 shows that this effect makes the standard time-series momentum test *positively biased*: $\mathbb{E}[r_{t+1}\cdot\operatorname{sign}(r_{t-L:t})] > 0$ whenever $\mu > 0$, even under complete independence. In one study's sample, the time-series momentum effect largely disappears once the analysis controls for the unconditional mean ([Huang et al., 2020](https://ink.library.smu.edu.sg/context/lkcsb_research/article/7520/viewcontent/Time_series_momentum_JFE_sv.pdf){target="_blank"}).
 
-A second problem is selection. Decades of practitioner search selected the strategy's parameters over the same price histories now used to validate it. This is the definition of data snooping. [Sullivan, Timmermann and White (1999)](https://www.kevinsheppard.com/files/teaching/mfe/advanced-econometrics/Sullivan_Timmermann_White.pdf){target="_blank"} applied White's Reality Check to a universe of nearly 8,000 technical trading rules. Rules that looked strongly significant in isolation were not significant once the test accounted for the search. Brock, Lakonishok and LeBaron (1992) had earlier found technical rules profitable on the Dow over 1897–1986. The snooping critique targets results of that kind. The survey of the whole technical-analysis literature by [Park and Irwin (2007)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=603481){target="_blank"} concludes that data snooping and ignored transaction costs substantially compromised the early positive results.
+A second problem is selection. Decades of practitioner search selected the strategy's parameters over the same price histories now used to validate it. This is the definition of data snooping. White's Reality Check corrects for the search over rules. Across nearly 8,000 technical trading rules, strong results for single rules were not significant after that correction ([Sullivan, Timmermann & White, 1999](https://www.kevinsheppard.com/files/teaching/mfe/advanced-econometrics/Sullivan_Timmermann_White.pdf){target="_blank"}). Technical rules had earlier appeared profitable on the Dow over 1897–1986 (Brock, Lakonishok & LeBaron, 1992), and the snooping critique targets results of that kind. A survey of the whole technical-analysis literature concludes that data snooping and ignored transaction costs substantially compromised the early positive results.
 
-A third problem is delivery. CTA returns that investors received are far worse than the strategy's paper returns. [Bhardwaj, Gorton and Rouwenhorst (2014)](https://www.nber.org/papers/w14424){target="_blank"} find that investors in commodity trading advisors earned close to nothing after fees. Both the funds' gross performance and its persistence were weak once the authors removed survivorship and backfill biases.
+A third problem is delivery. CTA returns that investors received are far worse than the strategy's paper returns. With survivorship and backfill biases removed, commodity trading advisors earned their investors close to nothing after fees. Gross performance and persistence were also weak ([Bhardwaj, Gorton & Rouwenhorst, 2014](https://www.nber.org/papers/w14424){target="_blank"}).
 
 **The view taken here.** Families C and D are probably real and probably small. Family E is the correct null. Long-history studies provide evidence against this null, but the inference depends on their drift and selection adjustments. Families A and B do genuine work in equities and less elsewhere. The claim that this evidence defends is narrow. *Futures markets exhibit weak positive return autocorrelation at horizons of weeks to months. The autocorrelation is large enough to support a diversified gross Sharpe ratio of roughly 0.7–1.0. Investors' experience net of fees is much worse than that.* Stronger claims require evidence after adjusting for drift.
 
@@ -359,135 +363,28 @@ The cheapest test that separates the families is family E's. [Practice] Recommen
 
 ---
 
-# 3. How the practice evolved {#3-how-the-practice-evolved}
-
-The history of trend-following is unusual. The practice ran roughly 40 years ahead of the theory, and the two communities barely spoke. Systematic futures traders ran volatility-scaled multi-market trend portfolios in the 1970s. The first academic paper to describe that object as a factor appeared in 2012. The history is worth reading in order mainly because it explains why the standard implementation has its current form. Most of its features respond to past failures. The timeline shows the four eras.
-
-```mermaid
-timeline
-    title Four eras of trend-following
-    1900-1949 : Chart reading and the Dow theory : Trend as a visual pattern
-    1950-1979 : Donchian and the first mechanical rules : Trend as a computable rule
-    1980-2007 : The managed futures industry : Trend as a diversified risk-managed portfolio
-    2008-now  : Academic formalisation and factor framing : Trend as a measurable premium with known failure modes
-```
-
-## 3.1 Era I — Chart reading (1900–1949)
-
-- **Contribution.** Price movements have a direction that persists, and a participant should align with it rather than oppose it. Dow's editorials introduced primary and secondary trends, and the confirmation of one index by another. Others later systematised these ideas as "Dow theory".
-- **What changed.** Observers could now form a systematic opinion about trend, instead of describing it after the fact.
-- **Limitations.** Nothing here was a rule. Every judgement, such as whether a trend was primary or confirmed, required a human. So nobody could test the method, and nobody could attribute its results.
-- **Lasting influence.** The influence is small and consists mostly of terminology. Quantitative tests have not established profitable trading from the specific patterns, such as head and shoulders and triangles. Lo, Mamaysky and Wang (2000) gave the patterns the fairest possible test, using kernel smoothing. They found weak statistical content that was mostly not tradeable.
-
-## 3.2 Era II — Mechanical rules (1950–1979)
-
-- **Contribution.** Richard Donchian's moving-average and channel-breakout rules turned trend-following into arithmetic. Anyone could compute the rule on a schedule, without judgement. Donchian's 5- and 20-day moving-average crossover and the "$n$-day high" breakout are still the reference implementations.
-- **What changed.** Once the rule was mechanical, analysts could backtest it and attribute its P&L to the rule rather than to the trader. This made the rules reproducible and testable.
-- **Limitations.** The rules were single-market and fixed-size, with no volatility scaling and no portfolio construction. Position size was a fixed number of contracts. So risk varied by a factor of five across markets, and across time within one market.
-- **Lasting influence.** The influence is large. Every rule in §6.1–§6.5 descends from Donchian's rules, and the breakout rule in particular is essentially unchanged.
-
-## 3.3 Era III — The industry (1980–2007)
-
-- **Contribution.** Firms built trend-following into a *portfolio* discipline. The discipline used many markets, positions sized by volatility, risk budgeted at the level of the book, and systematic roll and execution. The firms, such as Campbell, Millburn, AHL, Chesapeake, Winton, Aspect and the Dennis–Eckhardt "Turtle" cohort, developed this largely in private and largely without publishing.
-- **What changed.** The firms realised that the edge per market is small and that the portfolio effect supplies most of the return. A per-market Sharpe ratio of $0.3$ across 50 weakly correlated markets gives a portfolio Sharpe ratio of $0.7$ to $1.1$, depending on how weak the correlations are (§5.9). No single market's rule needed to be good.
-- **Limitations.** The firms published almost none of it, so the evidence base was track records. Track records contain survivorship, selection and opaque fees. [Bhardwaj, Gorton and Rouwenhorst (2014)](https://www.nber.org/papers/w14424){target="_blank"} later showed how large those biases were.
-- **Lasting influence.** The firms invented the modern implementation in this era. Volatility targeting, correlation-aware sizing, ensembles across timescales and systematic roll all date from it. §8 essentially describes what these firms worked out.
-
-## 3.4 Era IV — Formalisation (2008–present)
-
-- **Contribution.** Academic and quantitative-practitioner work made the object measurable. [Moskowitz, Ooi and Pedersen (2012)](https://w4.stern.nyu.edu/facdir/lpederse/papers/TimeSeriesMomentum.pdf){target="_blank"} introduced "time-series momentum" as a factor across 58 futures markets. [Fung and Hsieh (2001)](http://neumann.hec.ca/pages/nicolas.papageorgiou/qfm/papers/FungHsieh2001.pdf){target="_blank"} had already shown that trend followers' returns load on lookback straddles rather than on linear asset exposures. [Potters and Bouchaud (2006)](https://arxiv.org/abs/physics/0508104){target="_blank"}, [Bruder and Gaussel (2011)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2465623){target="_blank"} and [Dao and co-authors (2016)](https://arxiv.org/abs/1607.02410){target="_blank"} derived the P&L decomposition that §5 reconstructs. [Levine and Pedersen (2016)](https://www.tandfonline.com/doi/pdf/10.2469/faj.v72.n3.3){target="_blank"} and [Beekhuizen and Hallerbach (2017)](https://www.ssrn.com/abstract=2604942){target="_blank"} showed that the various trend rules are one filter with different weights.
-- **What changed.** Trend-following stopped being a strategy with a track record. It became a factor with a functional form, a risk decomposition, a set of known failure modes, and a price. Its fees also fell sharply at that point.
-- **Limitations.** The formalisation arrived alongside a decade of poor realised performance (2009–2019). It is unclear how much of the formalisation describes a real premium, and how much gives a well-specified account of a data-snooped one (§9.4).
-- **Lasting influence.** The influence is ongoing. Current work includes changepoint-aware signals, learned response functions and cost-aware dynamic portfolios. All of it builds on this era's framing.
-
-> ### §3 Key takeaways
->
-> 1. The practice preceded the theory by roughly 40 years. Practitioners invented almost everything in a modern system before anyone described it.
-> 2. Donchian made trading rules reproducible through mechanical definitions. Mechanisation made backtesting and attribution possible.
-> 3. The industry's key insight was that the per-market edge is small and the portfolio effect supplies most of the Sharpe ratio. Design for the portfolio.
-> 4. Almost all the evidence from Era III was track records. So the critiques of survivorship and fees in the 2010s undermined much of that evidence.
-> 5. The formalisation from 2008 onward coincided with a decade of weak performance. Whether that is coincidence or an effect of the formalisation is the open question of §9.
-
----
-
-# 4. Foundational references {#4-foundational-references}
-
-This section annotates the references and groups them by how a reader should use them. Every entry links to a freely readable copy where one exists.
-
-## 4.1 The P&L and payoff structure
-
-- **Fung, W. & Hsieh, D. A. (2001).** ["The Risk in Hedge Fund Strategies: Theory and Evidence from Trend Followers."](http://neumann.hec.ca/pages/nicolas.papageorgiou/qfm/papers/FungHsieh2001.pdf) *Review of Financial Studies* 14(2), 313–341. [[DOI]](https://doi.org/10.1093/rfs/14.2.313) — This paper established that trend followers' returns are option-like, and modelled them with lookback straddles. Every "crisis alpha" claim derives from it.
-- **Potters, M. & Bouchaud, J.-P. (2006).** ["Trend followers lose more often than they gain."](https://arxiv.org/abs/physics/0508104) *Wilmott Magazine.* — A short, exact paper that best resolves confusion about hit rates. On a random walk, the average gain per trade is zero while the win rate falls below one half.
-- **Bruder, B. & Gaussel, N. (2011).** ["Risk-Return Analysis of Dynamic Investment Strategies."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2465623) Lyxor White Paper Series 7. — The continuous-time decomposition of P&L into a convex "option profile" and a running cost. §5.5 derives the discrete analogue.
-- **Dao, T.-L., Nguyen, T.-T., Deremble, C., Lempérière, Y., Bouchaud, J.-P. & Potters, M. (2016).** ["Tail protection for long investors: Trend convexity at work."](https://arxiv.org/abs/1607.02410) *Journal of Investment Strategies.* — Shows that trend P&L equals the difference between long- and short-horizon realised variance. This result connects trading profits to return autocovariances.
-
-## 4.2 The empirical case
-
-- **Moskowitz, T. J., Ooi, Y. H. & Pedersen, L. H. (2012).** ["Time Series Momentum."](https://w4.stern.nyu.edu/facdir/lpederse/papers/TimeSeriesMomentum.pdf) *Journal of Financial Economics* 104(2), 228–250. — This paper made trend-following academically respectable. It covers 58 futures over 1965–2009 and horizons of one to 12 months, with partial reversal beyond.
-- **Hurst, B., Ooi, Y. H. & Pedersen, L. H. (2017).** ["A Century of Evidence on Trend-Following Investing."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2993026) *Journal of Portfolio Management* 44(1), 15–29. — 1880–2016, 67 markets. **[Contested]** AQR sells this strategy, so read it alongside §2.6.
-- **Lempérière, Y., Deremble, C., Seager, P., Potters, M. & Bouchaud, J.-P. (2014).** ["Two centuries of trend following."](https://arxiv.org/abs/1404.3274) *Journal of Investment Strategies.* — This is independent long-history evidence from a different interested party, CFM. Two firms with different books that reach the same conclusion give more evidence than either firm alone.
-- **Babu, A., Levine, A., Ooi, Y. H., Pedersen, L. H. & Stamelos, E. (2020).** ["Trends Everywhere."](https://www.aqr.com/-/media/AQR/Documents/Insights/Journal-Article/AQR-Trends-Everywhere_JOIM.pdf) *Journal of Investment Management* 18(1), 52–68. — Extends the evidence to less-traded markets and alternative instruments.
-- **Hamill, C., Rattray, S. & Van Hemert, O. (2016).** ["Trend Following: Equity and Bond Crisis Alpha."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2831926) Man AHL working paper. — Tests the crisis-alpha claim over a long sample, separated by asset class. **[Contested]** The authors are again an interested party.
-
-## 4.3 The critiques — read these next to the section above
-
-- **Huang, D., Li, J., Wang, L. & Zhou, G. (2020).** ["Time series momentum: Is it there?"](https://ink.library.smu.edu.sg/context/lkcsb_research/article/7520/viewcontent/Time_series_momentum_JFE_sv.pdf) *Journal of Financial Economics* 135(3), 774–794. — The drift-confound critique. It determines directly how researchers must specify any new test (§5.3, §10.2).
-- **Bhardwaj, G., Gorton, G. B. & Rouwenhorst, K. G. (2014).** ["Fooling Some of the People All of the Time: The Inefficient Performance and Persistence of Commodity Trading Advisors."](https://www.nber.org/papers/w14424) *Review of Financial Studies* 27(11), 3099–3132. — Measures what investors received, as opposed to what the strategy produced.
-- **Sullivan, R., Timmermann, A. & White, H. (1999).** ["Data-Snooping, Technical Trading Rule Performance, and the Bootstrap."](https://www.kevinsheppard.com/files/teaching/mfe/advanced-econometrics/Sullivan_Timmermann_White.pdf) *Journal of Finance* 54(5), 1647–1691. — The reality-check methodology, applied to a universe of thousands of technical rules.
-- **Park, C.-H. & Irwin, S. H. (2007).** ["What Do We Know About the Profitability of Technical Analysis?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=603481) *Journal of Economic Surveys* 21(4), 786–826. — The comprehensive survey. It is sober, and useful precisely because its authors have nothing to sell.
-- **Kim, A. Y., Tse, Y. & Wald, J. K. (2016).** ["Time series momentum and volatility scaling."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2786955) *Journal of Financial Markets* 30, 103–124. — Argues that much of the reported time-series momentum premium comes from the volatility scaling rather than from the trend signal. The finding is uncomfortable and important (§8.3).
-
-## 4.4 Implementation and portfolio construction
-
-- **Levine, A. & Pedersen, L. H. (2016).** ["Which Trend Is Your Friend?"](https://www.tandfonline.com/doi/pdf/10.2469/faj.v72.n3.3) *Financial Analysts Journal* 72(3), 51–66. — Relates time-series momentum and moving-average rules through their common weighting of past returns.
-- **Beekhuizen, P. & Hallerbach, W. G. (2017).** ["Uncovering Trend Rules."](https://www.ssrn.com/abstract=2604942) *Journal of Alternative Investments* 20(2), 28–38. — Derives the return-space weights implied by moving-average rules, and shows that some popular rules have inverted decay or implicit mean reversion. §7.2 builds directly on it.
-- **Zakamulin, V. (2017).** [*Market Timing with Moving Averages: The Anatomy and Performance of Trading Rules.*](https://link.springer.com/book/10.1007/978-3-319-60970-6) Palgrave Macmillan. [paywalled] — A book-length treatment of the same decomposition, plus an empirical study with explicit selection and cost controls.
-- **Baltas, N. & Kosowski, R. (2013).** ["Demystifying Time-Series Momentum Strategies: Volatility Estimators, Trading Rules and Pairwise Correlations."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2140091) *Journal of Derivatives & Hedge Funds* 19(4), 289–310. — The most directly useful implementation paper in the list. It covers the choice of volatility estimator, turnover reduction, and a correlation-adjusted leverage mechanism.
-- **Gârleanu, N. & Pedersen, L. H. (2013).** ["Dynamic Trading with Predictable Returns and Transaction Costs."](https://nbgarleanu.github.io/DynTrad.pdf) *Journal of Finance* 68(6), 2309–2340. — The closed-form optimal policy with costs. Aim in front of the target, and trade partially toward it. Section 8.7 applies it.
-- **Harvey, C. R., Hoyle, E., Korgaonkar, R., Rattray, S., Sargaison, M. & Van Hemert, O. (2018).** ["The Impact of Volatility Targeting."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3175538) *Journal of Portfolio Management* 45(1), 14–33. — What volatility targeting does to the Sharpe ratio, drawdown and skew, by asset class.
-- **Carver, R. (2015).** [📖](book-summaries/systematic_trading.html "Book abstract"){.book-summary} *Systematic Trading.* Harriman House. — The most practically complete public description of a full trend system, from signal scaling through to position rounding. The book takes firm positions and gives specific rules.
-
-## 4.5 Foundational statistical methods
-
-- **Muth, J. F. (1960).** ["Optimal Properties of Exponentially Weighted Forecasts."](https://www.tandfonline.com/doi/abs/10.1080/01621459.1960.10482064) *Journal of the American Statistical Association* 55(290), 299–306. [paywalled] — The EWMA is the minimum-mean-squared-error forecast for a random walk observed in noise. This explains why the exponential kernel is so widely used (§5.8).
-- **Lo, A. W. & MacKinlay, A. C. (1988).** "Stock Market Prices Do Not Follow Random Walks: Evidence from a Simple Specification Test." *Review of Financial Studies* 1(1), 41–66. — The variance-ratio test, which §5.4 shows is the same object as a trend rule's expected P&L.
-- **Kim, S.-J., Koh, K., Boyd, S. & Gorinevsky, D. (2009).** ["$\ell_1$ Trend Filtering."](https://web.stanford.edu/~gorin/papers/l1_trend_filter.pdf) *SIAM Review* 51(2), 339–360. — Piecewise-linear trend extraction as a convex program. It formalises the idea that "the trend changed".
-- **Kaminski, K. M. & Lo, A. W. (2014).** ["When Do Stop-Loss Rules Stop Losses?"](https://dspace.mit.edu/bitstream/handle/1721.1/114876/Lo_When%20Do%20Stop-Loss.pdf) *Journal of Financial Markets* 18, 234–254. — Stops help only when returns are positively autocorrelated. Under a random walk, they lower returns. See §11.3.
-- **Bailey, D. H. & López de Prado, M. (2014).** ["The Deflated Sharpe Ratio."](https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf) *Journal of Portfolio Management* 40(5), 94–107. — How to discount a Sharpe ratio for the number of trials that produced it.
-
-## 4.6 Selected references {#if-you-only-read-six-things}
-
-1. **[Moskowitz, Ooi & Pedersen (2012)](https://w4.stern.nyu.edu/facdir/lpederse/papers/TimeSeriesMomentum.pdf){target="_blank"}** — the empirical object, stated cleanly.
-2. **[Huang, Li, Wang & Zhou (2020)](https://ink.library.smu.edu.sg/context/lkcsb_research/article/7520/viewcontent/Time_series_momentum_JFE_sv.pdf){target="_blank"}** — read immediately after the first, for the drift adjustment required in a time-series momentum test.
-3. **[Dao et al. (2016)](https://arxiv.org/abs/1607.02410){target="_blank"}** — the P&L decomposition.
-4. **[Potters & Bouchaud (2006)](https://arxiv.org/abs/physics/0508104){target="_blank"}** — six pages that permanently correct the intuition about the payoff distribution.
-5. **[Beekhuizen & Hallerbach (2017)](https://www.ssrn.com/abstract=2604942){target="_blank"}** — which refutes the belief that different moving-average rules are different strategies.
-6. **Carver (2015)** — because the papers above leave much work before a working system exists, and this book covers most of that work.
-
----
-
-# 5. The mathematics of trend-following P&L {#5-the-mathematics-of-trend-following-pl}
+# 3. The mathematics of trend-following P&L {#5-the-mathematics-of-trend-following-pl}
 
 This section states exactly what a trend follower earns. It derives four results instead of asserting them:
 
-- §5.2: the expected P&L is a weighted sum of return autocovariances.
-- §5.4: for the canonical rule, that sum is exactly half the excess of the variance ratio over one. Trend-following and the variance-ratio test are the same statistic.
-- §5.5: an exact algebraic identity splits realised P&L into a convex term, a "trend energy" term and a realised-variance cost. It needs no distributional assumptions at all.
-- §5.8: the optimal kernel. At realistic signal-to-noise ratios, how long trends last sets the lookback almost entirely, and how strong they are matters little.
+- §3.2: the expected P&L is a weighted sum of return autocovariances.
+- §3.4: for the canonical rule, that sum is exactly half the excess of the variance ratio over one. Trend-following and the variance-ratio test are the same statistic.
+- §3.5: an exact algebraic identity splits realised P&L into a convex term, a "trend energy" term and a realised-variance cost. It needs no distributional assumptions at all.
+- §3.8: the optimal kernel. At realistic signal-to-noise ratios, how long trends last sets the lookback almost entirely, and how strong they are matters little.
 
-## 5.1 Setup
+## 3.1 Setup
 
 Fix one market. The trader sets positions from information through $t$ and holds them for one bar, so the P&L over $T$ bars is
 
 $$\Pi_T \;=\; \sum_{t=0}^{T-1} \pi_t\, r_{t+1}, \qquad \pi_t \in \mathcal{F}_t.$$
 
-Two simplifications apply. Both are harmless here, and later sections revisit both. First, $\pi_t$ is exposure measured in units of capital. Then $\pi_t = 1$ is fully invested, $\pi_t = 2$ is twice levered, and $\pi_t = -1$ is fully short. So $\pi_t r_{t+1}$ is the bar's P&L as a fraction of capital. Costs are absent here and enter in §8.8. Second, assume the signal is a *linear* filter of past returns,
+Two simplifications apply. Both are harmless here, and later sections revisit both. First, $\pi_t$ is exposure measured in units of capital. Then $\pi_t = 1$ is fully invested, $\pi_t = 2$ is twice levered, and $\pi_t = -1$ is fully short. So $\pi_t r_{t+1}$ is the bar's P&L as a fraction of capital. Costs are absent here and enter in §6.8. Second, assume the signal is a *linear* filter of past returns,
 
 $$s_t \;=\; \sum_{k \ge 0} w_k\, r_{t-k}.$$
 
-§7.2 shows that this covers the moving-average family exactly. The breakout and change-point rules of §6.5 and §6.8 violate it.
+§5.2 shows that this covers the moving-average family exactly. The breakout and change-point rules of §4.5 and §4.8 violate it.
 
-## 5.2 Expected P&L is a weighted sum of autocovariances
+## 3.2 Expected P&L is a weighted sum of autocovariances
 
 Take $\pi_t = s_t$, the linear response with no risk scaling. Assume that returns are covariance-stationary, with mean $\mu$ and autocovariances $\gamma_k = \operatorname{Cov}(r_t, r_{t+k})$. Then the expected P&L per bar is
 
@@ -498,15 +395,15 @@ $$\mathbb{E}[\pi_t r_{t+1}] \;=\; \sum_{k\ge0} w_k\, \mathbb{E}[r_{t-k}\,r_{t+1}
 
 The second step uses $\mathbb{E}[XY] = \operatorname{Cov}(X,Y) + \mathbb{E}X\,\mathbb{E}Y$, with $\mathbb{E}[r_t] = \mu$ for every $t$. The lag between $r_{t-k}$ and $r_{t+1}$ is $k+1$, so the index of the autocovariance shifts.
 
-This small identity underlies all of §5. It has three implications.
+This small identity underlies all of §3. It has three implications.
 
 **First, trend-following is long autocovariance.** The strategy's edge is a $w$-weighted inner product with the autocovariance function. If $\gamma_k = 0$ for all $k \ge 1$, as for a martingale difference sequence, the predictability term is exactly zero, whatever the kernel. No filter design extracts edge from an unpredictable series. Any backtest that suggests otherwise is measuring drift, errors in costs, or luck.
 
-Second, the kernel must match the lags where the predictability exists. The inner product $\sum_k w_k \gamma_{k+1}$ is large only when $w$ has mass at the lags where $\gamma$ does. A slow kernel run on a series whose autocorrelation decays within a day earns nothing. The series is predictable, but the filter weights the wrong lags. A simulation run for this chapter shows this directly. It applied an EWMAC(32, 128) rule, the difference between exponential moving averages of price with spans 32 and 128 (§6.3), to an AR(1) return process with $\phi = 0.03$. The rule earned a Sharpe ratio of $0.00$. That kernel's weight is concentrated around lag 30, where $\phi^{30} \approx 2\times10^{-46}$. All of the autocovariance lies at lag 1. The kernel's centre of mass must match the decay length of the autocorrelation. This is the one design decision that allows no approximation.
+Second, the kernel must match the lags where the predictability exists. The inner product $\sum_k w_k \gamma_{k+1}$ is large only when $w$ has mass at the lags where $\gamma$ does. A slow kernel run on a series whose autocorrelation decays within a day earns nothing. The series is predictable, but the filter weights the wrong lags. A simulation run for this chapter shows this directly. It applied an EWMAC(32, 128) rule, the difference between exponential moving averages of price with spans 32 and 128 (§4.3), to an AR(1) return process with $\phi = 0.03$. The rule earned a Sharpe ratio of $0.00$. That kernel's weight is concentrated around lag 30, where $\phi^{30} \approx 2\times10^{-46}$. All of the autocovariance lies at lag 1. The kernel's centre of mass must match the decay length of the autocorrelation. This is the one design decision that allows no approximation.
 
 Third, the drift term adds profit that does not come from predictability. A trend kernel has $\sum_k w_k > 0$ by construction. So the drift term $\mu^2 \sum_k w_k$ is *strictly positive* whenever $\mu \ne 0$, whatever the sign of $\mu$. The next subsection covers this.
 
-## 5.3 The drift confound, stated precisely
+## 3.3 The drift confound, stated precisely
 
 Consider the canonical time-series momentum test. It regresses $r_{t+1}$ on $\operatorname{sign}(r_{t-L:t})$, where $r_{t-L:t} = \sum_{i=1}^{L} r_{t-L+i}$ is the cumulative return over the lookback. The estimand is
 
@@ -520,17 +417,17 @@ $$\mathbb{E}\big[r_{t+1}\operatorname{sign}(R)\big]
 
 because $\mu > 0$ implies $\mathbb{P}(R > 0) > 1/2$. The test statistic is positive under the null. Take a daily market with $\mu/\sigma = 0.03$ per bar and $L = 252$. Then $\mathbb{P}(R>0) = \Phi(0.03\sqrt{252}) = \Phi(0.476) \approx 0.68$. So the bias is $0.37\mu$. This is a substantial fraction of the drift itself, and it appears as predictability.
 
-This is the critique of [Huang, Li, Wang and Zhou (2020)](https://ink.library.smu.edu.sg/context/lkcsb_research/article/7520/viewcontent/Time_series_momentum_JFE_sv.pdf){target="_blank"}. **[Contested]** Moskowitz, Ooi and Pedersen, and later replications, dispute their conclusion that little time-series momentum remains after the correction. The disagreement concerns how to demean: by the full-period in-sample mean, by an expanding window, or cross-sectionally. Nobody disputes the algebra.
+**[Contested]** After the correction, one test finds little remaining time-series momentum ([Huang et al., 2020](https://ink.library.smu.edu.sg/context/lkcsb_research/article/7520/viewcontent/Time_series_momentum_JFE_sv.pdf){target="_blank"}). The authors of the original test, and later replications, dispute this conclusion. The disagreement concerns how to demean: by the full-period in-sample mean, by an expanding window, or cross-sectionally. Nobody disputes the algebra.
 
 **What to do about it.** Three options exist, in increasing order of conservatism:
 
 1. **Demean each market's returns** with an expanding-window estimate before computing signals and P&L. This is cheap, and it removes most of the bias without look-ahead.
 2. Include the passive long position as a benchmark. Report trend P&L as an alpha against a constant long position in the same market, at the same average exposure. An alpha of zero means the strategy has rediscovered buy-and-hold.
-3. **Test on demeaned bootstrap resamples.** A block bootstrap that preserves the marginal distribution but removes serial dependence should make a genuine trend effect vanish. If the effect does not vanish, the test statistic measures something other than serial dependence (§10.4).
+3. **Test on demeaned bootstrap resamples.** A block bootstrap that preserves the marginal distribution but removes serial dependence should make a genuine trend effect vanish. If the effect does not vanish, the test statistic measures something other than serial dependence (§8.4).
 
 [Practice] Recommendation: do all three, and treat any trend result reported without at least the first as uninformative.
 
-## 5.4 The exact variance-ratio identity
+## 3.4 The exact variance-ratio identity
 
 The next result unifies the practitioner and academic literatures.
 
@@ -539,7 +436,7 @@ The **variance ratio** at horizon $q$ compares the variance of a $q$-bar return 
 $$\mathrm{VR}(q) \;=\; \frac{\operatorname{Var}\big(\sum_{i=1}^{q} r_i\big)}{q\,\gamma_0}
 \;=\; 1 + 2\sum_{k=1}^{q-1}\Big(1 - \frac{k}{q}\Big)\rho_k.$$
 
-Under a random walk, $\mathrm{VR}(q) = 1$ for all $q$. Trending series give $\mathrm{VR} > 1$, and mean-reverting series give $\mathrm{VR} < 1$. The variance ratio is the standard non-parametric test for departures from the random walk (Lo and MacKinlay, 1988).
+Under a random walk, $\mathrm{VR}(q) = 1$ for all $q$. Trending series give $\mathrm{VR} > 1$, and mean-reverting series give $\mathrm{VR} < 1$. The variance ratio is the standard non-parametric test for departures from the random walk.
 
 Now take the most-used practitioner rule in existence, **price minus its $n$-bar moving average**, and compute its expected P&L. Write $\mathrm{MA}_n(p)_t = \frac{1}{n}\sum_{i=0}^{n-1} p_{t-i}$. Then
 
@@ -548,7 +445,7 @@ $$p_t - \mathrm{MA}_n(p)_t
 \;=\; \frac{1}{n}\sum_{i=0}^{n-1}\ \sum_{j=0}^{i-1} r_{t-j}
 \;=\; \sum_{j\ge0} \frac{(n-1-j)^+}{n}\, r_{t-j},$$
 
-using $(z)^+ = \max(z,0)$. The last step counts, for each lag $j$, how many of the $n$ inner sums contain $r_{t-j}$. So the rule is a linear filter with a **triangular kernel** $w_j = (n-1-j)^+/n$. Substituting into §5.2 with $\mu = 0$ gives
+using $(z)^+ = \max(z,0)$. The last step counts, for each lag $j$, how many of the $n$ inner sums contain $r_{t-j}$. So the rule is a linear filter with a **triangular kernel** $w_j = (n-1-j)^+/n$. Substituting into §3.2 with $\mu = 0$ gives
 
 $$\mathbb{E}\Big[\big(p_t - \mathrm{MA}_n(p)_t\big)\, r_{t+1}\Big]
 = \sum_{j=0}^{n-2}\frac{n-1-j}{n}\,\gamma_{j+1}
@@ -562,10 +459,10 @@ where the last equality is the definition of the variance ratio, rearranged.
 Three consequences follow:
 
 1. The trend follower's P&L and the econometrician's random-walk test are the same object. A firm running a 200-day moving-average rule collects, in expectation, $\tfrac{1}{2}\sigma^2(\mathrm{VR}(200)-1)$ per day. To know whether trend-following should work in a market, estimate its variance-ratio profile. No backtest is needed.
-2. The horizon is not a free parameter. It is the horizon of the statistic the strategy is long. Choosing $n$ means choosing which $\mathrm{VR}(q)$ the strategy is long. $\mathrm{VR}$ is typically above one at some horizons and below one at others (§9.2). So the sign of the expected P&L depends on $n$, independently of the quality of the implementation.
+2. The horizon is not a free parameter. It is the horizon of the statistic the strategy is long. Choosing $n$ means choosing which $\mathrm{VR}(q)$ the strategy is long. $\mathrm{VR}$ is typically above one at some horizons and below one at others (§7.2). So the sign of the expected P&L depends on $n$, independently of the quality of the implementation.
 3. The result explains why trend followers and volatility traders are natural counterparties. Being long $\mathrm{VR}(n) - 1$ means being long long-horizon variance and short short-horizon variance. Someone selling a spread on the term structure of variance takes the opposite position.
 
-## 5.5 The exact P&L decomposition: long trend energy, short realised variance
+## 3.5 The exact P&L decomposition: long trend energy, short realised variance
 
 The previous result concerns expectations. This result concerns the realised path. It holds identically for any return sequence whatsoever, with no assumptions about stationarity, distribution or independence.
 
@@ -622,11 +519,11 @@ This decomposition explains the strategy's behaviour. Under a random walk, the t
 
 The two large terms reach roughly $+20$ and $-19$ basis points of cumulative contribution. The strategy's entire P&L is the residual of about $1$ basis point between them. Trend-following is a small difference between two large numbers. So it is very sensitive to costs, to the volatility estimate and to the speed of the filter, because all three move one of the two large terms.
 
-[Dao and co-authors (2016)](https://arxiv.org/abs/1607.02410){target="_blank"} reach the equivalent conclusion in continuous time. They state that trend P&L is the difference between long-horizon and short-horizon realised variance. The discrete identity above makes the same statement, with $\alpha$ setting the horizons.
+The same conclusion holds in continuous time: trend P&L is the difference between long-horizon and short-horizon realised variance. The discrete identity above makes the same statement, with $\alpha$ setting the horizons.
 
-## 5.6 The option analogy, made precise
+## 3.6 The option analogy, made precise
 
-[Fung and Hsieh (2001)](http://neumann.hec.ca/pages/nicolas.papageorgiou/qfm/papers/FungHsieh2001.pdf){target="_blank"} modelled trend followers' returns as a portfolio of **lookback straddles**. These are options that pay the high-minus-low range of the underlying over a period, so the holder receives the best entry and the best exit, chosen after the fact. Fung and Hsieh found that this explained CTA returns far better than linear asset exposures. The analogy is useful. It is exact in some respects and inexact in others. The table compares the two.
+A portfolio of **lookback straddles** can model trend followers' returns. These are options that pay the high-minus-low range of the underlying over a period, so the holder receives the best entry and the best exit, chosen after the fact. This model explains CTA returns far better than linear asset exposures do ([Fung & Hsieh, 2001](http://neumann.hec.ca/pages/nicolas.papageorgiou/qfm/papers/FungHsieh2001.pdf){target="_blank"}). The analogy is useful. It is exact in some respects and inexact in others. The table compares the two.
 
 | Property | Long straddle | Trend rule | Same? |
 |---|---|---|---|
@@ -637,13 +534,13 @@ The two large terms reach roughly $+20$ and $-19$ basis points of cumulative con
 | Maximum loss | Bounded by premium | Unbounded in principle; bounded in practice by sizing | Different |
 | Gap risk | Protected — the option is owned | Exposed — must trade to adjust | Different: gap risk depends on continued trading |
 
-The last row matters most. The option protects a straddle holder against a discontinuous move, because its payoff is already contracted. A trend follower's convexity is *synthetic*. The follower creates it by trading, which requires the market to be open and continuous. A gap through the position, such as a limit-locked commodity, a currency de-peg or a weekend, is exactly the state in which the replication fails. The trend follower is short gap risk and long diffusive convexity. This differs greatly from a straddle, even though the payoffs on smooth paths match. §11.5 returns to this.
+The last row matters most. The option protects a straddle holder against a discontinuous move, because its payoff is already contracted. A trend follower's convexity is *synthetic*. The follower creates it by trading, which requires the market to be open and continuous. A gap through the position, such as a limit-locked commodity, a currency de-peg or a weekend, is exactly the state in which the replication fails. The trend follower is short gap risk and long diffusive convexity. This differs greatly from a straddle, even though the payoffs on smooth paths match. §9.5 returns to this.
 
 Writers state a second caveat less often. The convexity in the §1.5 figure is convexity with respect to the underlying's realised move. It is not convexity with respect to the equity market. Trend-following is long convexity in each of its markets separately. It delivers "crisis alpha" only when a crisis produces a *sustained* directional move that its filters can catch. The 2008 equity decline, which took months, qualified. The February 2018 volatility spike, which took days, did not.
 
-## 5.7 The trade-level distribution
+## 3.7 The trade-level distribution
 
-Combining the convexity of §5.5 with the simulation of §1.5 gives the characteristic shape of trend-following returns. The shape serves as a calibration.
+Combining the convexity of §3.5 with the simulation of §1.5 gives the characteristic shape of trend-following returns. The shape serves as a calibration.
 
 The table comes from a simulation, run for this chapter, of a slow trend rule on a weakly autocorrelated process. The simulation covered 400,000 bars and segmented them into trades at each flip of the position.
 
@@ -659,10 +556,10 @@ The last row matters most. The best 5% of trades earned more than eight times th
 Three practical consequences follow:
 
 1. Analysts cannot evaluate a trend system on a small number of trades. With this distribution, the sample mean converges very slowly. The effective sample size is closer to the number of *large* moves in the period than to the number of trades.
-2. Any modification that truncates the right tail is likely to eliminate the strategy's edge. Profit targets are the canonical example. Modifications that truncate the left tail, such as stops, are much less harmful. §11.3 covers that asymmetry.
+2. Any modification that truncates the right tail is likely to eliminate the strategy's edge. Profit targets are the canonical example. Modifications that truncate the left tail, such as stops, are much less harmful. §9.3 covers that asymmetry.
 3. The reported hit rate is a design choice. As §1.5 showed, moving from a linear to a sign response raises the fraction of winning *years* from 41% to 50%, with no change in expected return. The same change moves the per-*trade* hit rate in the table above. A manager who advertises a high hit rate is describing their response function.
 
-## 5.8 What sets the lookback: Muth, Kalman, and the persistence timescale
+## 3.8 What sets the lookback: Muth, Kalman, and the persistence timescale
 
 So far the kernel has been arbitrary. This section finds the right one.
 
@@ -678,7 +575,7 @@ The optimal estimator of $\mu_t$ given $\mathcal{F}_t$ is the Kalman filter. For
 
 $$\hat\mu_t \;=\; \phi(1-K)\,\hat\mu_{t-1} \;+\; K\,r_t.$$
 
-The recursion is **an EWMA with decay** $\alpha^\star = 1 - \phi(1-K)$, up to an overall scale factor. The scale factor arises because the coefficients $\phi(1-K)$ and $K$ sum to $1$ only when $\phi = 1$. The scale is irrelevant, because the response function and the risk scaling of §1.3 renormalise the signal anyway. The Kalman filter fixes the *shape* of the kernel. The shape is exponential with decay $\alpha^\star$. When $\phi = 1$, a random-walk trend, the two coefficients do sum to one. The decay then reduces to $\alpha^\star = K$. This recovers the result of [Muth (1960)](https://www.tandfonline.com/doi/abs/10.1080/01621459.1960.10482064){target="_blank"}. The exponentially weighted moving average is the minimum-mean-squared-error forecast for a random walk observed in noise. This optimality explains why the exponential kernel is so common. The reason is optimality under the simplest model in which trends exist at all, and not convention.
+The recursion is **an EWMA with decay** $\alpha^\star = 1 - \phi(1-K)$, up to an overall scale factor. The scale factor arises because the coefficients $\phi(1-K)$ and $K$ sum to $1$ only when $\phi = 1$. The scale is irrelevant, because the response function and the risk scaling of §1.3 renormalise the signal anyway. The Kalman filter fixes the *shape* of the kernel. The shape is exponential with decay $\alpha^\star$. When $\phi = 1$, a random-walk trend, the two coefficients do sum to one. The decay then reduces to $\alpha^\star = K$. This case is a classical result. The exponentially weighted moving average is the minimum-mean-squared-error forecast for a random walk observed in noise. This optimality explains why the exponential kernel is so common. The reason is optimality under the simplest model in which trends exist at all, and not convention.
 
 Expanding the product gives the form that matters in practice. The step $1 - \phi(1-K) = (1-\phi) + \phi K$ is exact. The only approximation drops the $\phi$ in front of $K$. This is legitimate because $\phi \approx 1$:
 
@@ -718,11 +615,11 @@ Optimality and sensitivity are separate questions. The table sweeps the EWMA spa
 | Sharpe | 0.085 | 0.120 | 0.167 | 0.221 | 0.280 | 0.331 | 0.352 | 0.334 |
 | % of best | 24 | 34 | 47 | 63 | 79 | 94 | 100 | 95 |
 
-Being wrong by a factor of two costs about 5% of the Sharpe ratio. Being wrong by a factor of 16 costs half of it. Set the lookback approximately right, and do not optimise it. The data cannot support optimising it (§10.5).
+Being wrong by a factor of two costs about 5% of the Sharpe ratio. Being wrong by a factor of 16 costs half of it. Set the lookback approximately right, and do not optimise it. The data cannot support optimising it (§8.5).
 
 The flat optimum also tests a common practitioner claim. **[Contested]** Practitioners usually justify ensembles across timescales, which average signals over several spans, as adding return. In simulations run for this chapter, ensembles do not add return. An equal-weighted ensemble of six spans from 20 to 640 achieved 93% of the best single span on a stationary process. It achieved 97% on a process whose $\tau$ switched among 40, 150 and 600. The ensemble is never better than the best span. Without the ensemble, a wrong choice of span can lose half the Sharpe ratio. With the ensemble, the result is always about 95% of the best. That is insurance against misspecification. The simulations support ensembling as protection against choosing an unsuitable span, rather than as an increase in expected return.
 
-## 5.9 Calibration: what edge corresponds to what Sharpe
+## 3.9 Calibration: what edge corresponds to what Sharpe
 
 Putting numbers on the model shows how much predictability a given Sharpe ratio requires. Consider the local level model with $\tau = 250$ days and $\theta = 0.05$, filtered with its optimal EWMA. The table lists the resulting quantities.
 
@@ -734,13 +631,13 @@ Putting numbers on the model shows how much predictability a given Sharpe ratio 
 | $t$-statistic on $\rho_1$ from 10 years of daily data | $\approx 0.13$ |
 | Portfolio Sharpe, 50 markets at $\bar\rho = 0.15$ | $\approx 0.88$ |
 
-The first two rows need no simulation. The two parts of $r_t = \mu_t + \varepsilon_t$ are independent, so the lag-$k$ autocorrelation of returns is $\rho_k = \theta^2\phi^k/(1+\theta^2) \approx \theta^2$ for small $k$. So the lag-1 autocorrelation equals the squared signal-to-noise ratio, here $0.05^2 = 0.0025$. Inserting that $\rho_k$ into the variance-ratio formula of §5.4 gives $\mathrm{VR}(60) = 1.136$.
+The first two rows need no simulation. The two parts of $r_t = \mu_t + \varepsilon_t$ are independent, so the lag-$k$ autocorrelation of returns is $\rho_k = \theta^2\phi^k/(1+\theta^2) \approx \theta^2$ for small $k$. So the lag-1 autocorrelation equals the squared signal-to-noise ratio, here $0.05^2 = 0.0025$. Inserting that $\rho_k$ into the variance-ratio formula of §3.4 gives $\mathrm{VR}(60) = 1.136$.
 
 The portfolio row uses the standard aggregation identity. Take $N$ equally weighted strategies. Each has the same Sharpe ratio $S$ and the same volatility, and the average pairwise correlation is $\bar\rho$. The combined Sharpe ratio is
 
 $$S_{\text{portfolio}} = S\,\sqrt{\frac{N}{1 + (N-1)\bar\rho}}.$$
 
-For $N = 50$ and $\bar\rho = 0.15$, the multiplier is 2.45.
+For $N = 50$ and $\bar\rho = 0.15$, the multiplier is 2.45. The edge in one market is small, so this portfolio effect supplies most of the return. A per-market Sharpe ratio of $0.3$ across 50 weakly correlated markets gives a portfolio Sharpe ratio of $0.7$ to $1.1$, depending on how weak the correlations are.
 
 **[Fact]** A diversified trend program with a long-run Sharpe ratio near 1.0 corresponds to a daily return autocorrelation of about a quarter of a percent. Ten years of one market's data, $T \approx 2{,}520$ bars, give a standard error of $1/\sqrt{T} \approx 0.02$. So that autocorrelation produces a $t$-statistic of $0.13$. The effect behind an entire industry is undetectable market by market. Three conclusions follow:
 
@@ -748,9 +645,9 @@ For $N = 50$ and $\bar\rho = 0.15$, the multiplier is 2.45.
 2. Combining imperfectly correlated markets raises the portfolio Sharpe ratio. The $\sqrt{N/(1+(N-1)\bar\rho)}$ multiplier produces the portfolio Sharpe ratio. The per-market signal only has to be marginally positive on average.
 3. The academic difficulty in rejecting the random walk is consistent with the industry's profits. They are the same fact, observed at different levels of aggregation.
 
-The correlation term matters more than the count. Going from 50 markets to 100 at $\bar\rho = 0.15$ improves the multiplier from 2.45 to 2.51, a negligible gain. Reducing $\bar\rho$ from 0.15 to 0.05 at $N = 50$ improves it from 2.45 to 3.81, a 55% increase in the Sharpe ratio. Finding uncorrelated markets is worth far more than finding more markets. §8.6 covers this topic in full.
+The correlation term matters more than the count. Going from 50 markets to 100 at $\bar\rho = 0.15$ improves the multiplier from 2.45 to 2.51, a negligible gain. Reducing $\bar\rho$ from 0.15 to 0.05 at $N = 50$ improves it from 2.45 to 3.81, a 55% increase in the Sharpe ratio. Finding uncorrelated markets is worth far more than finding more markets. §6.6 covers this topic in full.
 
-Finally, the calibration implies a required sample size, which governs §10. For iid returns, the standard error of an annualised Sharpe ratio estimated over $T$ years is approximately $\sqrt{(1 + S^2/2)/T}$. The $S^2/2$ term is the extra uncertainty from estimating the volatility as well as the mean. The table evaluates this formula.
+Finally, the calibration implies a required sample size, which governs §8. For iid returns, the standard error of an annualised Sharpe ratio estimated over $T$ years is approximately $\sqrt{(1 + S^2/2)/T}$. The $S^2/2$ term is the extra uncertainty from estimating the volatility as well as the mean. The table evaluates this formula.
 
 | Sample | $S = 0.4$ | $S = 1.0$ |
 |---|---|---|
@@ -759,9 +656,9 @@ Finally, the calibration implies a required sample size, which governs §10. For
 | 20 years | se 0.23 ($t = 1.7$) | se 0.27 ($t = 3.7$) |
 | 50 years | se 0.15 ($t = 2.7$) | se 0.17 ($t = 5.8$) |
 
-A 20-year backtest cannot distinguish a Sharpe ratio of 0.4 from zero at conventional significance. This is why the century-long studies of §4.2 exist. It is also why the arguments about them are so hard to settle.
+A 20-year backtest cannot distinguish a Sharpe ratio of 0.4 from zero at conventional significance. This is why researchers use century-long samples (§2.1). It is also why the arguments about them are so hard to settle.
 
-> ### §5 Key takeaways
+> ### §3 Key takeaways
 >
 > 1. **The expected P&L is $\sum_k w_k\gamma_{k+1} + \mu^2\sum_k w_k$**: a weighted sum of return autocovariances plus a drift term. Trend-following is long autocovariance and long squared drift.
 > 2. The kernel must put its weight at the lags that carry the autocorrelation. A slow filter applied to fast-decaying autocorrelation earns exactly nothing, however well built.
@@ -776,13 +673,13 @@ A 20-year backtest cannot distinguish a Sharpe ratio of 0.4 from zero at convent
 
 ---
 
-# 6. Trend estimation and detection {#6-trend-estimation-and-detection}
+# 4. Trend estimation and detection {#6-trend-estimation-and-detection}
 
-This section catalogues the trend methods. Every method gets the same fields in the same order, so the reader can compare the methods directly. The fields are intuition, definition, kernel, assumptions, strengths, weaknesses, cost, failure modes, when preferred. For a linear filter, the section gives the kernel explicitly. §7 shows that the kernel distinguishes the methods.
+This section catalogues the trend methods. Every method gets the same fields in the same order, so the reader can compare the methods directly. The fields are intuition, definition, kernel, assumptions, strengths, weaknesses, cost, failure modes, when preferred. For a linear filter, the section gives the kernel explicitly. §5 shows that the kernel distinguishes the methods.
 
-Six of the ten methods are the same linear filter with different weights, so the catalogue lists fewer than ten different strategies. §5.8 showed that the weights matter far less than the timescale. Read this section for the *failure modes* more than for the definitions. The failure modes differ, and the definitions mostly do not.
+Six of the ten methods are the same linear filter with different weights, so the catalogue lists fewer than ten different strategies. §3.8 showed that the weights matter far less than the timescale. Read this section for the *failure modes* more than for the definitions. The failure modes differ, and the definitions mostly do not.
 
-## 6.1 Lookback return (time-series momentum)
+## 4.1 Lookback return (time-series momentum)
 
 **Intuition.** Check whether the price is higher than it was $L$ bars ago. If yes, be long.
 
@@ -801,22 +698,22 @@ Six of the ten methods are the same linear filter with different weights, so the
 **Failure modes.**
 
 - (i) The drop-out artefact above generates trades on no news.
-- (ii) It is maximally exposed to the drift confound of §5.3, because $\operatorname{sign}(p_t - p_{t-L})$ is positive most of the time in a drifting market.
+- (ii) It is maximally exposed to the drift confound of §3.3, because $\operatorname{sign}(p_t - p_{t-L})$ is positive most of the time in a drifting market.
 - (iii) With $g = \operatorname{sign}$, it discards the magnitude of the signal, and with it the convexity of §1.5.
 
 **When preferred.** For benchmarking and communication. [Practice] Recommendation: do not run it in production.
 
-## 6.2 Price versus moving average
+## 4.2 Price versus moving average
 
 **Intuition.** Check whether the price is above its own recent average.
 
 **Definition.** $s_t = p_t - \mathrm{MA}_n(p)_t$, where $\mathrm{MA}$ is a simple or exponential average over $n$ bars.
 
-**Kernel.** For the simple average, $w_j = (n-1-j)^+/n$, a **descending ramp** from $(n-1)/n$ at lag 0 down to zero at lag $n-1$. For the exponential average, $w_j = (1-\alpha)^{j+1}$ with $\alpha = 2/(n+1)$, so its span is also $n$. This kernel is a clean exponential decay. §5.4 and §7.2 derive both kernels.
+**Kernel.** For the simple average, $w_j = (n-1-j)^+/n$, a **descending ramp** from $(n-1)/n$ at lag 0 down to zero at lag $n-1$. For the exponential average, $w_j = (1-\alpha)^{j+1}$ with $\alpha = 2/(n+1)$, so its span is also $n$. This kernel is a clean exponential decay. §3.4 and §5.2 derive both kernels.
 
 **Assumptions.** Recent returns matter more than old ones, with weights that decay linearly (SMA) or geometrically (EWMA).
 
-**Strengths.** The decay is economically sensible, and the EWMA version has no drop-out artefact. By §5.4, on demeaned returns, its expected P&L is exactly $\tfrac12\gamma_0(\mathrm{VR}(n)-1)$. That makes it the most analytically tractable rule in the catalogue.
+**Strengths.** The decay is economically sensible, and the EWMA version has no drop-out artefact. By §3.4, on demeaned returns, its expected P&L is exactly $\tfrac12\gamma_0(\mathrm{VR}(n)-1)$. That makes it the most analytically tractable rule in the catalogue.
 
 **Weaknesses.** The rule puts its maximum weight on the most recent return. That return is the noisiest one. Microstructure effects such as bid-ask bounce and closing auctions contaminate it most. So the raw signal is erratic, and turnover is high.
 
@@ -825,21 +722,21 @@ Six of the ten methods are the same linear filter with different weights, so the
 **Failure modes.**
 
 - (i) In a market that mean-reverts quickly, the heavy weight on lag 0 makes the rule a *reversal* signal with the wrong sign.
-- (ii) It carries no information about scale. So the raw $s_t$ is not comparable across markets or across volatility regimes, and it must be normalised (§8.3). Omitting normalisation makes signal magnitudes depend on price and volatility units.
+- (ii) It carries no information about scale. So the raw $s_t$ is not comparable across markets or across volatility regimes, and it must be normalised (§6.3). Omitting normalisation makes signal magnitudes depend on price and volatility units.
 
 **When preferred.** As the default. [Practice] Recommendation: if only one trend rule is used, use this one, in its EWMA form, normalised by volatility.
 
-## 6.3 Moving-average crossover
+## 4.3 Moving-average crossover
 
 **Intuition.** Check whether the short-term average is above the long-term average. Equivalently, check whether the recent past is better than the more distant past.
 
-**Definition.** $s_t = \mathrm{MA}_{m}(p)_t - \mathrm{MA}_{n}(p)_t$, with $m < n$. The EWMA version ("EWMAC") with spans $m$ and $n$ is the industry standard.
+**Definition.** $s_t = \mathrm{MA}_{m}(p)_t - \mathrm{MA}_{n}(p)_t$, with $m < n$. The EWMA version ("EWMAC") with spans $m$ and $n$ is the industry standard. An early version, Donchian's, crosses 5-day and 20-day moving averages.
 
-**Kernel.** $w_j = \dfrac{(n-1-j)^+}{n} - \dfrac{(m-1-j)^+}{m}$. As §7.2 shows, it rises linearly to a peak at lag $m-1$, then decays linearly to zero at lag $n-1$. This kernel is a **band-pass filter** that deliberately *down-weights the most recent returns*.
+**Kernel.** $w_j = \dfrac{(n-1-j)^+}{n} - \dfrac{(m-1-j)^+}{m}$. As §5.2 shows, it rises linearly to a peak at lag $m-1$, then decays linearly to zero at lag $n-1$. This kernel is a **band-pass filter** that deliberately *down-weights the most recent returns*.
 
 **Assumptions.** The informative frequency band is bounded away from both zero and the Nyquist frequency. The very recent past is noise, and the very distant past is stale, so the rule uses neither.
 
-**Strengths.** Down-weighting recent returns removes exactly the microstructure noise that hurts the rule of §6.2. The result is materially lower turnover for a similar gross edge. That is why most production systems run this rule rather than the simpler one.
+**Strengths.** Down-weighting recent returns removes exactly the microstructure noise that hurts the rule of §4.2. The result is materially lower turnover for a similar gross edge. That is why most production systems run this rule rather than the simpler one.
 
 **Weaknesses.** It has two parameters instead of one, and their ratio interacts with the timescale. This interaction is easy to overfit. Suppressing recent returns introduces lag, which is costly at turning points.
 
@@ -847,12 +744,12 @@ Six of the ten methods are the same linear filter with different weights, so the
 
 **Failure modes.**
 
-- (i) Certain $(m, n)$ combinations produce kernels with a *negative* lobe. The lobe is an implicit mean-reversion component that the designer did not intend. [Beekhuizen and Hallerbach (2017)](https://www.ssrn.com/abstract=2604942){target="_blank"} document this for common multi-average rules. The lobe is invisible in price space and obvious in return space.
+- (i) Certain $(m, n)$ combinations produce kernels with a *negative* lobe. The lobe is an implicit mean-reversion component that the designer did not intend. Common multi-average rules have such lobes. The lobe is invisible in price space and obvious in return space.
 - (ii) In choppy markets, the signal crosses zero frequently. With a sign response, that generates a burst of loss-making trades, the classic whipsaw.
 
-**When preferred.** In production, when turnover matters. [Practice] Recommendation: use spans in a ratio of roughly 1:4, and set the slow span from $\tau$ as in §5.8.
+**When preferred.** In production, when turnover matters. [Practice] Recommendation: use spans in a ratio of roughly 1:4, and set the slow span from $\tau$ as in §3.8.
 
-## 6.4 Regression slope
+## 4.4 Regression slope
 
 **Intuition.** Fit a straight line to the recent log price, and use its slope.
 
@@ -864,7 +761,7 @@ Six of the ten methods are the same linear filter with different weights, so the
 
 **Strengths.** The $t$-statistic variant normalises itself. The symmetric kernel is maximally smooth, which gives a very stable signal.
 
-**Weaknesses.** The symmetry also causes the main weakness. The kernel weights the middle of the window most, so its centre of mass is at $(L-2)/2$ and the estimate lags by $\approx L/2$ bars. That lag is half again as long as the lag of price-versus-SMA($L$), whose centre of mass is at $(L-2)/3$. The $L$-bar lookback return of §6.1 has the same lag of $\approx L/2$. Even so, the parabola reacts more slowly to a fresh move than the rectangle does. The rectangle gives yesterday's return a $1/L$ share of the total weight. The parabola gives it only $6/(L(L+1))$. No other method in the catalogue reacts more slowly. The rule rejects noise entirely at the cost of timeliness.
+**Weaknesses.** The symmetry also causes the main weakness. The kernel weights the middle of the window most, so its centre of mass is at $(L-2)/2$ and the estimate lags by $\approx L/2$ bars. That lag is half again as long as the lag of price-versus-SMA($L$), whose centre of mass is at $(L-2)/3$. The $L$-bar lookback return of §4.1 has the same lag of $\approx L/2$. Even so, the parabola reacts more slowly to a fresh move than the rectangle does. The rectangle gives yesterday's return a $1/L$ share of the total weight. The parabola gives it only $6/(L(L+1))$. No other method in the catalogue reacts more slowly. The rule rejects noise entirely at the cost of timeliness.
 
 **Cost.** $O(1)$ per bar, with running sums of $p$, $tp$, $t$ and $t^2$.
 
@@ -875,13 +772,13 @@ Six of the ten methods are the same linear filter with different weights, so the
 
 **When preferred.** When the stability of the signal matters more than responsiveness, and in research settings where the interpretability of the $t$-statistic helps.
 
-## 6.5 Breakout and channel rules
+## 4.5 Breakout and channel rules
 
 **Intuition.** Check whether the price has exceeded its highest level of the last $L$ bars.
 
 **Definition.** The Donchian rule goes long when $P_t > \max_{1\le i\le L} P_{t-i}$, goes short when $P_t < \min_{1\le i\le L}P_{t-i}$, and holds otherwise. Variants add a shorter exit channel, or a band scaled by volatility around a moving average (Keltner, Bollinger).
 
-**Kernel.** **None.** This is not a linear filter. The signal is a function of order statistics of the price path. So the analysis of §5.2 does not apply, and no weighted sum of autocovariances gives the expected P&L.
+**Kernel.** **None.** This is not a linear filter. The signal is a function of order statistics of the price path. So the analysis of §3.2 does not apply, and no weighted sum of autocovariances gives the expected P&L.
 
 **Assumptions.** Extremes carry information beyond what the mean of the window conveys. The *maximum* carries information that the *average* does not.
 
@@ -899,25 +796,25 @@ Six of the ten methods are the same linear filter with different weights, so the
 
 **When preferred.** When costs dominate and a low-turnover system is needed. It also serves as a diversifier alongside a linear filter, since its errors are uncorrelated with the filter's.
 
-## 6.6 State-space models and the Kalman filter
+## 4.6 State-space models and the Kalman filter
 
 **Intuition.** Posit that an unobserved trend *does* exist, and estimate it optimally.
 
-**Definition.** Use the local level model of §5.8, or its local *linear* trend extension, in which both a level and a slope evolve:
+**Definition.** Use the local level model of §3.8, or its local *linear* trend extension, in which both a level and a slope evolve:
 $$\begin{aligned}
 p_t &= \ell_t + \varepsilon_t \\
 \ell_t &= \ell_{t-1} + b_{t-1} + \xi_t \\
 b_t &= \phi\, b_{t-1} + \eta_t
 \end{aligned}$$
-Here $\ell_t$ is the unobserved level, $b_t$ the trend, and $\varepsilon_t$, $\xi_t$ and $\eta_t$ are mutually independent zero-mean innovations. This model is written in *price* space. So $\varepsilon_t$ here is observation noise on the log price. It differs from the return noise that carries the same name in §5.8. The Kalman filter delivers both $\mathbb{E}[b_t\mid\mathcal{F}_t]$ and its variance.
+Here $\ell_t$ is the unobserved level, $b_t$ the trend, and $\varepsilon_t$, $\xi_t$ and $\eta_t$ are mutually independent zero-mean innovations. This model is written in *price* space. So $\varepsilon_t$ here is observation noise on the log price. It differs from the return noise that carries the same name in §3.8. The Kalman filter delivers both $\mathbb{E}[b_t\mid\mathcal{F}_t]$ and its variance.
 
-**Kernel.** For the one-state model of §5.8, the steady-state filter is exactly an EWMA with $\alpha^\star = 1 - \phi(1-K)$. So it is the exponential rule with a parameter derived from a model, and it is not a new estimator. For the two-state model above, the filter is a fixed linear combination of two exponential smoothers, one for the level and one for the slope. This combination is Holt's method with damping. It adds one parameter to the one-state case but is still built from exponential smoothers. This equivalence is the most useful point in this subsection.
+**Kernel.** For the one-state model of §3.8, the steady-state filter is exactly an EWMA with $\alpha^\star = 1 - \phi(1-K)$. So it is the exponential rule with a parameter derived from a model, and it is not a new estimator. For the two-state model above, the filter is a fixed linear combination of two exponential smoothers, one for the level and one for the slope. This combination is Holt's method with damping. It adds one parameter to the one-state case but is still built from exponential smoothers. This equivalence is the most useful point in this subsection.
 
 **Assumptions.** Linear Gaussian dynamics with known variances. Financial returns badly violate the Gaussian part. The linearity is acceptable.
 
 **Strengths.** The filter gives the *uncertainty* of the trend estimate as well as its value. No other method here does this. The uncertainty enables position sizing scaled by $\hat b_t / \operatorname{sd}(\hat b_t)$ and valid confidence intervals. The filter also handles missing data and irregular sampling directly. This matters for a global futures panel with holidays that do not coincide.
 
-**Weaknesses.** Estimating the innovation variances from data is a badly conditioned problem at realistic signal-to-noise ratios. The quantity to estimate is the ratio of state variance to observation variance. This ratio is the $\theta^2$ of §5.8, of order $10^{-3}$ at the calibration of §5.9. At that value the likelihood is nearly flat, so maximum-likelihood estimates are unstable. In practice, users set the parameters by judgement. This forfeits most of the method's claimed advantage.
+**Weaknesses.** Estimating the innovation variances from data is a badly conditioned problem at realistic signal-to-noise ratios. The quantity to estimate is the ratio of state variance to observation variance. This ratio is the $\theta^2$ of §3.8, of order $10^{-3}$ at the calibration of §3.9. At that value the likelihood is nearly flat, so maximum-likelihood estimates are unstable. In practice, users set the parameters by judgement. This forfeits most of the method's claimed advantage.
 
 **Cost.** $O(d^3)$ per bar for a $d$-dimensional state, from propagating the covariance. With $d = 2$ or $3$, the cost is negligible.
 
@@ -928,7 +825,7 @@ Here $\ell_t$ is the unobserved level, $b_t$ the trend, and $\varepsilon_t$, $\x
 
 **When preferred.** When uncertainty estimates are needed, when the data are irregular, or when a lookback should be justified from a model rather than a backtest.
 
-## 6.7 Smoothers: Hodrick–Prescott, $\ell_1$, and wavelets
+## 4.7 Smoothers: Hodrick–Prescott, $\ell_1$, and wavelets
 
 **Intuition.** Separate the price into a smooth component and a rough one, and trade the direction of the smooth one.
 
@@ -937,7 +834,7 @@ Here $\ell_t$ is the unobserved level, $b_t$ the trend, and $\varepsilon_t$, $\x
 $$\sum_{t=1}^{T} (p_t - \ell_t)^2 \;+\; \lambda_{\mathrm{HP}}\sum_{t=2}^{T-1}
 \big((\ell_{t+1}-\ell_t)-(\ell_t-\ell_{t-1})\big)^2.$$
 
-The first sum measures fit to the observed path, and the second penalises curvature. So $\lambda_{\mathrm{HP}}$ sets the weight on smoothness relative to fit. $\ell_t$ is the same kind of object as the level in §6.6. $\ell_1$ trend filtering ([Kim, Koh, Boyd and Gorinevsky, 2009](https://web.stanford.edu/~gorin/papers/l1_trend_filter.pdf){target="_blank"}) replaces the squared second differences with absolute ones. This gives a *piecewise linear* trend with a small number of kinks. The kinks formalise the statement "the trend changed here". Wavelet methods decompose the path into scales and reconstruct it from the coarse scales.
+The first sum measures fit to the observed path, and the second penalises curvature. So $\lambda_{\mathrm{HP}}$ sets the weight on smoothness relative to fit. $\ell_t$ is the same kind of object as the level in §4.6. $\ell_1$ trend filtering replaces the squared second differences with absolute ones. This gives a *piecewise linear* trend with a small number of kinks. The kinks formalise the statement "the trend changed here". Wavelet methods decompose the path into scales and reconstruct it from the coarse scales.
 
 **Kernel.** For HP, away from the ends of the sample, the kernel is symmetric and two-sided. The estimate at $t$ weights observations *after* $t$ exactly as heavily as observations before it. This use of future data is the central issue.
 
@@ -956,7 +853,7 @@ The first sum measures fit to the observed path, and the second penalises curvat
 
 **When preferred.** For *analysis*, such as labelling historical regimes, defining trend episodes for study, and generating targets for supervised learning. They are rarely right for live signals. A one-sided filter is the appropriate choice there.
 
-## 6.8 Change-point detection
+## 4.8 Change-point detection
 
 **Intuition.** Instead of estimating a trend continuously, detect the moments when the regime changes.
 
@@ -974,18 +871,18 @@ The first sum measures fit to the observed path, and the second penalises curvat
 
 **Failure modes.**
 
-- (i) The threshold $h$ sets the trade-off between false alarms and detection delay. At trend-following's signal-to-noise ratios (§5.9), the operating point is poor. A tolerable rate of false alarms comes with a delay comparable to the trend's own duration.
+- (i) The threshold $h$ sets the trade-off between false alarms and detection delay. At trend-following's signal-to-noise ratios (§3.9), the operating point is poor. A tolerable rate of false alarms comes with a delay comparable to the trend's own duration.
 - (ii) Detections cluster during volatile periods. That produces the worst behaviour. The signal changes most when markets are most expensive to trade.
 
 **When preferred.** As a *modifier* on a filter, shortening the effective lookback after a detection, rather than as a standalone signal.
 
-## 6.9 Persistence statistics
+## 4.9 Persistence statistics
 
 **Intuition.** Instead of estimating the direction of a trend, estimate whether this market is the kind of market that trends at all.
 
 **Definition.** Three statistics are in common use:
 
-- **The variance ratio** $\mathrm{VR}(q)$, as defined in §5.4. A value above one means trending. By §5.4 it is also more than a diagnostic. The quantity $\tfrac12\gamma_0(\mathrm{VR}(q)-1)$ equals the expected per-bar P&L of the price-versus-SMA($q$) rule. So estimating the statistic and backtesting that rule are the same calculation.
+- **The variance ratio** $\mathrm{VR}(q)$, as defined in §3.4. A value above one means trending. By §3.4 it is also more than a diagnostic. The quantity $\tfrac12\gamma_0(\mathrm{VR}(q)-1)$ equals the expected per-bar P&L of the price-versus-SMA($q$) rule. So estimating the statistic and backtesting that rule are the same calculation.
 - **The Hurst exponent** $H$, from the scaling $\operatorname{Var}(p_{t+q}-p_t) \propto q^{2H}$. $H = 1/2$ is a random walk, and $H > 1/2$ is persistence. Since $\mathrm{VR}(q) \propto q^{2H-1}$, $H$ and the slope of the VR profile carry the same information.
 - **The efficiency ratio** (Kaufman): $|p_t - p_{t-L}| \big/ \sum_{i=0}^{L-1}|r_{t-i}|$. It is net progress divided by gross path length, and the triangle inequality puts it in $[0,1]$. A monotone path gives 1. A random walk gives about $1/\sqrt{L}$. The numerator grows like $\sqrt{L}$, the denominator grows like $L$, and the factor $\mathbb{E}|r|$ common to both cancels. In simulation, the mean ratio at $L=100$ is $0.100$.
 
@@ -1004,11 +901,11 @@ The first sum measures fit to the observed path, and the second penalises curvat
 
 **When preferred.** For selecting markets at long horizons, and for research diagnostics. Not as a real-time regime switch.
 
-## 6.10 Machine-learned signals
+## 4.10 Machine-learned signals
 
 **Intuition.** Learn the map from past returns to position directly, instead of specifying it.
 
-**Definition.** Lim, Zohren and Roberts (2019) train an LSTM to output a position directly, by maximising a Sharpe-ratio objective. Its inputs are volatility-normalised returns and a set of standard trend signals. Later work replaces the recurrent architecture with attention and adds change-point features.
+**Definition.** One approach trains an LSTM to output a position directly, by maximising a Sharpe-ratio objective. Its inputs are volatility-normalised returns and a set of standard trend signals. Later work replaces the recurrent architecture with attention and adds change-point features.
 
 **Kernel.** Learned, nonlinear and time-varying. This is the method's main advantage and its main risk.
 
@@ -1016,9 +913,9 @@ The first sum measures fit to the observed path, and the second penalises curvat
 
 **Strengths.** The model can learn the response function $g$ and the kernel jointly. It can condition on state, such as volatility, correlation and positioning. The papers report real improvements over a classical rule.
 
-**Weaknesses.** The signal-to-noise calibration of §5.9 limits the method. With a per-market daily information coefficient of order $0.01$, and a few thousand effectively independent observations, the data support estimating a handful of parameters and not thousands. **[Contested]** The published improvements are genuine on their samples. Evidence does not establish whether these premia persist out of sample.
+**Weaknesses.** The signal-to-noise calibration of §3.9 limits the method. With a per-market daily information coefficient of order $0.01$, and a few thousand effectively independent observations, the data support estimating a handful of parameters and not thousands. **[Contested]** The published improvements are genuine on their samples. Evidence does not establish whether these premia persist out of sample.
 
-**Cost.** The cost of training is irrelevant. The relevant cost is the number of research trials, which §10.5 penalises.
+**Cost.** The cost of training is irrelevant. The relevant cost is the number of research trials, which §8.5 penalises.
 
 **Failure modes.**
 
@@ -1027,9 +924,9 @@ The first sum measures fit to the observed path, and the second penalises curvat
 
 **When preferred.** With a large cross-section, a disciplined out-of-sample protocol, and a specific hypothesis about the nonlinearity or conditioning expected. Not as a first system.
 
-## 6.11 Comparison
+## 4.11 Comparison
 
-The table compares the ten methods on the attributes that distinguish them. The ratings are this chapter's assessment. They rest on the calibration of §5.9 and not on any single dataset.
+The table compares the ten methods on the attributes that distinguish them. The ratings are this chapter's assessment. They rest on the calibration of §3.9 and not on any single dataset.
 
 ```{=latex}
 \newpage
@@ -1048,27 +945,27 @@ The table compares the ten methods on the attributes that distinguish them. The 
 | Persistence statistics | No | 1–2 | — | — | Poor | Estimator noise; selection bias |
 | Machine-learned | No | Many | Variable | Variable | Unknown | Over-parameterisation; leakage |
 
-† Linear in steady state, because it is an EWMA (§5.8).
+† Linear in steady state, because it is an EWMA (§3.8).
 ‡ Linear but two-sided, hence not a causal filter.
 § Robustness refers to real-time use. As offline analysis tools these are fine.
-¶ Detection delay, comparable to the trend's own duration at these signal-to-noise ratios (§6.8). The lag *after* an alarm is short, since the effective lookback resets.
+¶ Detection delay, comparable to the trend's own duration at these signal-to-noise ratios (§4.8). The lag *after* an alarm is short, since the effective lookback resets.
 
-> ### §6 Key takeaways
+> ### §4 Key takeaways
 >
 > 1. Six of these ten methods are the same linear filter with different weights. The catalogue compares assumptions and failure modes across estimators.
 > 2. **Price versus an exponential moving average, normalised by volatility, is the right default.** Every other choice needs a reason.
 > 3. The crossover's real advantage is that it *down-weights the most recent returns*, which cuts microstructure noise and turnover. Its advantage does not come from comparing a faster average with a slower one.
 > 4. The regression slope's symmetric kernel gives smoothness at the cost of a lag of about half the window. That trade-off is sometimes right, and it is always explicit.
-> 5. Breakouts are not linear filters, and the analysis of §5 does not cover them. Their backtests are systematically optimistic in gapping markets.
+> 5. Breakouts are not linear filters, and the analysis of §3 does not cover them. Their backtests are systematically optimistic in gapping markets.
 > 6. The Kalman filter is an EWMA with a decay derived from a model. Its main contribution is the *uncertainty estimate*, which enables sizing that reflects uncertainty.
 > 7. **HP and $\ell_1$ smoothers are two-sided.** Using full-sample estimates introduces look-ahead bias. Re-estimating on an expanding window avoids using future observations.
 > 8. Persistence statistics support market selection and diagnostics; their sampling uncertainty limits frequent switching. At any window short enough to be responsive, the noise of the estimator exceeds the effect.
 
 ---
 
-# 7. Taxonomy and equivalences {#7-taxonomy-and-equivalences}
+# 5. Taxonomy and equivalences {#7-taxonomy-and-equivalences}
 
-## 7.1 The master form, with slots
+## 5.1 The master form, with slots
 
 Write the pipeline of §1.3 as a design space instead of a single formula:
 
@@ -1076,7 +973,7 @@ $$\pi_{i,t} \;=\; \underbrace{c_t}_{\text{portfolio}}\cdot
 \underbrace{\frac{\sigma^\star}{\hat\sigma_{i,t}}}_{\text{risk}}\cdot
 \underbrace{g}_{\text{response}}\!\Big(\underbrace{{\textstyle\sum_k} w_k\,\tilde r_{i,t-k}}_{\text{kernel}}\Big)$$
 
-As in §1.3, $\tilde r_{i,t}$ is market $i$'s return after whatever normalisation the signal stage applies, in practice $r_{i,t}/\hat\sigma_{i,t}$. $c_t$ is one multiplier at the portfolio level, common to every market. The volatility estimate appears both in the kernel's input and in the risk slot. This repetition is deliberate and is not double-counting. §8.9 explains why. The table describes the four slots.
+As in §1.3, $\tilde r_{i,t}$ is market $i$'s return after whatever normalisation the signal stage applies, in practice $r_{i,t}/\hat\sigma_{i,t}$. $c_t$ is one multiplier at the portfolio level, common to every market. The volatility estimate appears both in the kernel's input and in the risk slot. This repetition is deliberate and is not double-counting. §6.9 explains why. The table describes the four slots.
 
 | Slot | What it controls | Choices |
 |---|---|---|
@@ -1085,11 +982,11 @@ As in §1.3, $\tilde r_{i,t}$ is market $i$'s return after whatever normalisatio
 | $\hat\sigma_{i,t}$ | Risk comparability across markets and time | EWMA of squared returns, range estimators, blends of horizons |
 | $c_t$ | Total portfolio risk and its dynamics | fixed target, correlation-adjusted, drawdown-modulated |
 
-The slots are close to orthogonal, which is the practical value of this form. The kernel can change without changing the response, and the volatility estimator can change without changing either. So the slots can be ranked by the effort they deserve, as §7.3 does.
+The slots are close to orthogonal, which is the practical value of this form. The kernel can change without changing the response, and the volatility estimator can change without changing either. So the slots can be ranked by the effort they deserve, as §5.3 does.
 
-## 7.2 The kernel table: exact equivalences
+## 5.2 The kernel table: exact equivalences
 
-Every linear rule in §6 is a choice of $\{w_k\}$, and the weights have closed forms. The table below is the most useful half-page in the chapter. It reduces many named "indicators" to one object, the kernel.
+Every linear rule in §4 is a choice of $\{w_k\}$, and the weights have closed forms. The table below is the most useful half-page in the chapter. It reduces many named "indicators" to one object, the kernel.
 
 ```{=latex}
 \newpage
@@ -1105,7 +1002,7 @@ Every linear rule in §6 is a choice of $\{w_k\}$, and the weights have closed f
 | OLS slope over $L$ bars | $\dfrac{6(j+1)(L-1-j)}{L(L^2-1)}$ | centred parabola | $(L-2)/2$ | $(L-2)/2$ |
 | Kalman, local level, steady state | $\propto(1-\alpha^\star)^{j}$, $\alpha^\star=1-\phi(1-K)$ | exponential | $0$ | $(1-\alpha^\star)/\alpha^\star$ |
 
-Every weight and every centre of mass in the table is an algebraic identity, not an approximation. Each was checked numerically against direct computation on simulated paths. The single approximate entry is the peak of the EWMAC, which treats the lag as continuous. It is accurate to about a bar. §5.4 and §6.4 derive the ramp and the parabola. The same telescoping argument gives the exponential row and the two band-pass rows. The last column shows a notable property of the two band-pass rules. Each one's centre of mass is the *sum* of the centres of mass of the two price-versus-average rules whose difference it is (for the SMA pair, up to a $1/3$). A crossover therefore reaches further back than either of its own components. The figure draws five of the kernels on a common lag axis.
+Every weight and every centre of mass in the table is an algebraic identity, not an approximation. Each was checked numerically against direct computation on simulated paths. The single approximate entry is the peak of the EWMAC, which treats the lag as continuous. It is accurate to about a bar. §3.4 and §4.4 derive the ramp and the parabola. The same telescoping argument gives the exponential row and the two band-pass rows. The last column shows a notable property of the two band-pass rules. Each one's centre of mass is the *sum* of the centres of mass of the two price-versus-average rules whose difference it is (for the SMA pair, up to a $1/3$). A crossover therefore reaches further back than either of its own components. The figure draws five of the kernels on a common lag axis.
 
 ```{=html}
 <img class="mdd-fig" src="quant-research/figures/kernel_weights.svg"
@@ -1122,29 +1019,29 @@ Four readings of the table change how a system should be designed.
 
 **A moving-average crossover down-weights recent returns.** The hump peaks at an interior lag. So yesterday's return, the noisiest observation available, gets less weight than the return at the hump's peak, $m-1$ bars back. That is a feature. It is the actual reason crossovers beat the simpler rule net of costs. Most descriptions of the crossover, as "fast average versus slow average", omit this property completely.
 
-Some popular rules contain hidden mean reversion. A signal built from several moving averages with badly chosen windows can have a kernel that goes negative at some lags. The rule then takes a position *against* returns from that part of the past. [Beekhuizen and Hallerbach (2017)](https://www.ssrn.com/abstract=2604942){target="_blank"} document this for common multi-average constructions. It is invisible in price space. The remedy takes one line of code. Expand the rule into return weights and plot them. If any $w_j < 0$ unintentionally, fix the rule.
+Some popular rules contain hidden mean reversion. A signal built from several moving averages with badly chosen windows can have a kernel that goes negative at some lags. The rule then takes a position *against* returns from that part of the past. Several common multi-average constructions have this property. It is invisible in price space. The remedy takes one line of code. Expand the rule into return weights and plot them. If any $w_j < 0$ unintentionally, fix the rule.
 
 The lookback of a rule has a precise meaning. Two rules with different names and similar centres of mass are nearly identical strategies. Two rules with the same name and different windows are not. Compare rules by the centres of mass of their kernels, not by their parameter labels. A price-versus-SMA(200) rule has its centre of mass at $(200-2)/3 \approx 66$ bars. A price-versus-EWMA rule of span 200 has it at $(1-\alpha)/\alpha \approx 100$ bars. Both are nominally a "200-day rule", yet their effective horizons differ by 50%.
 
 The regression slope is the slowest common rule to react. Its centre of mass is at $(L-2)/2$, against $(n-2)/3$ for the moving-average rule. For the same nominal window, it looks 50% further into the past. The $L$-bar lookback return sits at the same $\approx L/2$, but it gives yesterday's return full weight, where the parabola gives it almost none. Smoothness costs timeliness, and the centre-of-mass column measures that cost.
 
-## 7.3 Which slot matters
+## 5.3 Which slot matters
 
 The taxonomy yields a ranking of the slots. The table ranks them by the size of the effect in simulation and by what the literature supports.
 
 | Rank | Slot | Effect size | Evidence |
 |---|---|---|---|
 | 1 | **Risk scaling** $\hat\sigma_{i,t}$ | Sharpe 0.04 $\to$ 0.36 in this chapter's simulation with volatility clustering | [Kim, Tse & Wald (2016)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2786955){target="_blank"} attribute much of the reported premium to it; [Harvey et al. (2018)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3175538){target="_blank"} document its effect on drawdowns |
-| 2 | **Portfolio aggregation** $c_t$ | Sharpe $\times 2.45$ for 50 markets at $\bar\rho=0.15$ (§5.9) | Arithmetic; [Baltas & Kosowski (2013)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2140091){target="_blank"} on correlation adjustment |
-| 3 | **Kernel timescale** | $\pm$5% for a factor-of-two error, $-$50% for a factor of sixteen (§5.8) | This chapter's simulation; consistent with the flatness reported across the literature |
+| 2 | **Portfolio aggregation** $c_t$ | Sharpe $\times 2.45$ for 50 markets at $\bar\rho=0.15$ (§3.9) | Arithmetic; [Baltas & Kosowski (2013)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2140091){target="_blank"} on correlation adjustment |
+| 3 | **Kernel timescale** | $\pm$5% for a factor-of-two error, $-$50% for a factor of sixteen (§3.8) | This chapter's simulation; consistent with the flatness reported across the literature |
 | 4 | **Response function** $g$ | Changes skew and hit rate substantially; changes Sharpe modestly | §1.5; [Lempérière et al. (2014)](https://arxiv.org/abs/1404.3274){target="_blank"} find saturation for large signals |
 | 5 | **Kernel shape** at fixed timescale | Small | [Levine & Pedersen (2016)](https://www.tandfonline.com/doi/pdf/10.2469/faj.v72.n3.3){target="_blank"}; [Beekhuizen & Hallerbach (2017)](https://www.ssrn.com/abstract=2604942){target="_blank"} |
 
 The ordering is close to the inverse of the attention these slots get in the practitioner literature. That literature is dominated by discussion of indicators (rank 5) and lookbacks (rank 3). [Practice] Recommendation: given one week to improve a trend system, spend it on the volatility estimator and the correlation structure.
 
-Rank 1 comes with a caveat. Volatility scaling does not improve the *signal*. It helps for two reasons. (i) It makes risk comparable across markets, so the instrument that is currently most volatile does not dominate the portfolio. (ii) Volatility is far more predictable than returns, so dividing by a forecastable quantity improves the resulting ratio. **[Contested]** [Kim, Tse and Wald (2016)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2786955){target="_blank"} go further. They argue that the volatility scaling, and not the trend signal, produces much of the reported time-series momentum premium. If they are right, a large part of what the industry calls trend-following is really a volatility-managed long position. That would be a different product, with a different fee.
+Rank 1 comes with a caveat. Volatility scaling does not improve the *signal*. It helps for two reasons. (i) It makes risk comparable across markets, so the instrument that is currently most volatile does not dominate the portfolio. (ii) Volatility is far more predictable than returns, so dividing by a forecastable quantity improves the resulting ratio. **[Contested]** A stronger claim is that the volatility scaling, and not the trend signal, produces much of the reported time-series momentum premium ([Kim, Tse & Wald, 2016](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2786955){target="_blank"}). If this is right, a large part of what the industry calls trend-following is really a volatility-managed long position. That would be a different product, with a different fee.
 
-## 7.4 Same thing, different names; same name, different things
+## 5.4 Same thing, different names; same name, different things
 
 The table records which common identifications are exact and which are false.
 
@@ -1154,9 +1051,9 @@ The table records which common identifications are exact and which are false.
 
 | Claim | Status |
 |---|---|
-| Price-vs-MA$(n)$ rule $\equiv \frac{1}{n}\sum_{L=1}^{n-1}$ of the $L$-bar momenta | **Exact** (§5.4) |
-| Its expected P&L $\equiv \frac12\gamma_0(\mathrm{VR}(n)-1)$ | **Exact** on demeaned returns; a drifting market adds $\mu^2\frac{n-1}{2}$ (§5.2) |
-| Kalman filter on the local level model $\equiv$ EWMA with $\alpha^\star=1-\phi(1-K)$ | **Exact** in steady state (§5.8) |
+| Price-vs-MA$(n)$ rule $\equiv \frac{1}{n}\sum_{L=1}^{n-1}$ of the $L$-bar momenta | **Exact** (§3.4) |
+| Its expected P&L $\equiv \frac12\gamma_0(\mathrm{VR}(n)-1)$ | **Exact** on demeaned returns; a drifting market adds $\mu^2\frac{n-1}{2}$ (§3.2) |
+| Kalman filter on the local level model $\equiv$ EWMA with $\alpha^\star=1-\phi(1-K)$ | **Exact** in steady state (§3.8) |
 | Hurst exponent $H \equiv \frac12\big(1 + \text{slope of }\log\mathrm{VR}(q)\text{ against }\log q\big)$ | **Exact** given the scaling assumption ($\mathrm{VR}(q)\propto q^{2H-1}$) |
 | MACD $\equiv$ EWMAC | **Exact** — MACD *is* an EWMA crossover, usually spans 12 and 26 |
 | "Trend-following" $\equiv$ "time-series momentum" | **Approximate.** TSMOM is the sign-response, box-kernel special case |
@@ -1167,7 +1064,7 @@ The table records which common identifications are exact and which are false.
 
 The cross-sectional versus time-series momentum row needs attention, because the two strategies share a word and are routinely conflated. A cross-sectional momentum portfolio is dollar-neutral by construction. A time-series momentum portfolio has a net directional position, which varies with how many markets are trending. That net position causes most of trend-following's behaviour in crises. The cross-sectional version lacks it.
 
-## 7.5 The design space
+## 5.5 The design space
 
 The diagram lays out the four slots and their main choices.
 
@@ -1208,7 +1105,7 @@ flowchart TD
 
 The two teal boxes are where the return comes from. The two grey boxes are where the literature concentrates.
 
-> ### §7 Key takeaways
+> ### §5 Key takeaways
 >
 > 1. Expand every rule into its **return-space kernel**. It takes a few lines of code, and it reduces many named indicators to one comparable object.
 > 2. **The entries in the kernel table are exact identities**, not analogies. That includes the equality between the moving-average rule's expected P&L and half the excess of the variance ratio over one.
@@ -1220,24 +1117,24 @@ The two teal boxes are where the return comes from. The two grey boxes are where
 
 ---
 
-# 8. From signal to portfolio {#8-from-signal-to-portfolio}
+# 6. From signal to portfolio {#8-from-signal-to-portfolio}
 
-## 8.1 Effort ordering
+## 6.1 Effort ordering
 
 The ordering comes before any detail. The most common way to waste six months on a trend system is to spend them on the indicator.
 
-1. **Data correctness.** Correct data is a precondition, not a component. A single mis-stitched futures roll can create or destroy an entire market's apparent edge (§8.2). Data correctness deserves more effort than everything below it combined.
-2. **Volatility estimation and scaling** (§8.3). This is rank 1 of §7.3.
-3. **Universe construction** (§8.6): which markets, and how correlated they are.
-4. **Portfolio risk aggregation** (§8.6).
-5. **Kernel timescale** (§5.8).
-6. **Cost model and trading rate** (§8.7, §8.8).
-7. **Response function** (§8.4).
+1. **Data correctness.** Correct data is a precondition, not a component. A single mis-stitched futures roll can create or destroy an entire market's apparent edge (§6.2). Data correctness deserves more effort than everything below it combined.
+2. **Volatility estimation and scaling** (§6.3). This is rank 1 of §5.3.
+3. **Universe construction** (§6.6): which markets, and how correlated they are.
+4. **Portfolio risk aggregation** (§6.6).
+5. **Kernel timescale** (§3.8).
+6. **Cost model and trading rate** (§6.7, §6.8).
+7. **Response function** (§6.4).
 8. **Kernel shape.** Last.
 
 A mediocre indicator on clean data with correct sizing across 60 markets beats a superb indicator on dirty data across five.
 
-## 8.2 The data layer
+## 6.2 The data layer
 
 Trend-following trades futures. Futures data have three problems that equity data do not have.
 
@@ -1258,14 +1155,14 @@ Trend-following trades futures. Futures data have three problems that equity dat
 
 **Survivorship.** The sample must include delisted contracts, failed currencies, and markets that stopped trading. A universe of markets that still trade in 2026 is biased toward survivors. Survivors and non-survivors differ most in trend-following's tail.
 
-## 8.3 Volatility estimation
+## 6.3 Volatility estimation
 
 Volatility estimation determines the scaling of each position. The task is to forecast the next bar's return volatility from information available now.
 
 **The standard choice** is an EWMA of squared returns, $\hat\sigma_t^2 = (1-\alpha_v)\hat\sigma_{t-1}^2 + \alpha_v r_t^2$, with the decay $\alpha_v$ corresponding to a span of roughly 20–60 bars. RiskMetrics writes the same recursion with the persistence $1-\alpha_v$ in front and calls that constant $\lambda$. Its conventional value, $0.94$, is a span of about 32 bars. This is the same estimator, written with the complementary constant. Three choices need deliberate attention:
 
-- **Speed.** A fast estimator tracks changes of regime. It also adds its own noise to the position and therefore to turnover. A slow estimator is stable. It leaves positions oversized going into a spike in volatility. **[Practice]** Blend the two with $\hat\sigma_t = \tfrac{1}{2}\hat\sigma^{\text{fast}}_t + \tfrac{1}{2}\hat\sigma^{\text{slow}}_t$. Use a fast leg with a span of about a month and a slow leg with a span of six months. Average the volatilities, not the variances. Carver recommends this blend. It is meaningfully better than either estimator alone, because the slow component stabilises the estimate during transient spikes.
-- **Range estimators.** The Parkinson and Garman–Klass estimators use the bar's high and low. They are several times more efficient than close-to-close estimators for the same window. [Baltas and Kosowski (2013)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2140091){target="_blank"} find that more efficient volatility estimation cuts portfolio turnover by more than a third, without a significant loss of performance. Given §8.8, that is a large effect. These estimators are sensitive to bad prints in the high and low, so winsorise them.
+- **Speed.** A fast estimator tracks changes of regime. It also adds its own noise to the position and therefore to turnover. A slow estimator is stable. It leaves positions oversized going into a spike in volatility. **[Practice]** Blend the two with $\hat\sigma_t = \tfrac{1}{2}\hat\sigma^{\text{fast}}_t + \tfrac{1}{2}\hat\sigma^{\text{slow}}_t$. Use a fast leg with a span of about a month and a slow leg with a span of six months. Average the volatilities, not the variances. The blend is meaningfully better than either estimator alone, because the slow component stabilises the estimate during transient spikes.
+- **Range estimators.** The Parkinson and Garman–Klass estimators use the bar's high and low. They are several times more efficient than close-to-close estimators for the same window. In one study, more efficient volatility estimation cut portfolio turnover by more than a third, without a significant loss of performance ([Baltas & Kosowski, 2013](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2140091){target="_blank"}). Given §6.8, that is a large effect. These estimators are sensitive to bad prints in the high and low, so winsorise them.
 - **The floor.** In a quiet market, a volatility estimate can become arbitrarily small, and $\sigma^\star/\hat\sigma_t$ then becomes arbitrarily large. **Always floor the estimate** at something like the 10th percentile of its own *trailing* history, and cap the resulting position independently.
 
 Do not compute the volatility scaling with full-sample data. This is the most common look-ahead in trend backtests. It is very hard to see, because the resulting equity curve looks plausible rather than absurd. Every $\hat\sigma_t$ must use only $\{r_s : s \le t\}$.
@@ -1281,9 +1178,9 @@ The table shows how much volatility scaling matters. It comes from a simulation,
 
 $\operatorname{sign}(x_t)/\hat\sigma_t$ beat $x_t/\hat\sigma_t$ for the following reason. Volatility contaminates the *magnitude* of the raw signal. A big $x_t$ may mean a strong trend or a volatile market. So dividing a slow trend estimate by a fast volatility estimate leaves noise in the ratio. Taking the sign separates the two effects. The direction comes from the slow filter, and the size comes from the volatility estimate. A response sensitive to magnitude is still desirable for the convexity (§1.5). To get one, first normalise the signal by its *own* running scale. Then apply the response. Then scale by volatility.
 
-## 8.4 The response function
+## 6.4 The response function
 
-$g$ maps the normalised signal $z_t = s_t/\hat\sigma^{(s)}_t$ to an exposure. Here $\hat\sigma^{(s)}_t$ is the running standard deviation of the raw signal *itself*, estimated over a long window. It is the signal's own scale, a different object from the return volatility $\hat\sigma_t$ of §8.3. Dividing by it makes $z_t$ roughly unit-variance, so that one $g$ and one set of caps mean the same thing in every market. The table lists four canonical shapes.
+$g$ maps the normalised signal $z_t = s_t/\hat\sigma^{(s)}_t$ to an exposure. Here $\hat\sigma^{(s)}_t$ is the running standard deviation of the raw signal *itself*, estimated over a long window. It is the signal's own scale, a different object from the return volatility $\hat\sigma_t$ of §6.3. Dividing by it makes $z_t$ roughly unit-variance, so that one $g$ and one set of caps mean the same thing in every market. The table lists four canonical shapes.
 
 | $g(z)$ | Convexity | Turnover | Notes |
 |---|---|---|---|
@@ -1292,13 +1189,13 @@ $g$ maps the normalised signal $z_t = s_t/\hat\sigma^{(s)}_t$ to an exposure. He
 | $\operatorname{sign}(z)$ | None | Lowest | Discards magnitude, and with it the skew |
 | $z\,e^{-z^2/4}/0.89$ | Moderate | Lowest of the smooth ones | Fades extreme signals back toward zero |
 
-The last row is the response function popularised by Baz and co-authors (2015), and used in the deep-learning trend literature. It peaks at $z = \sqrt2$, where $z e^{-z^2/4} = \sqrt2\,e^{-1/2} \approx 0.86$. So their constant $0.89$ puts the maximum exposure just under 1. Beyond $|z| = \sqrt2$, the response decays toward zero. This decay is the fading. In simulations run for this chapter, it achieved a marginally higher Sharpe ratio than the capped-linear response, with roughly 30% lower turnover. After costs, that is a real improvement.
+The last row is a bump-shaped response that is also used in deep-learning trend models. It peaks at $z = \sqrt2$, where $z e^{-z^2/4} = \sqrt2\,e^{-1/2} \approx 0.86$. So the constant $0.89$ puts the maximum exposure just under 1. Beyond $|z| = \sqrt2$, the response decays toward zero. This decay is the fading. In simulations run for this chapter, it achieved a marginally higher Sharpe ratio than the capped-linear response, with roughly 30% lower turnover. After costs, that is a real improvement.
 
-Whether *fading* extreme signals is right is an empirical question. [Lempérière and co-authors (2014)](https://arxiv.org/abs/1404.3274){target="_blank"} find a clear **saturation** effect in the data. The return to a trend signal grows less than linearly and flattens for large signals. They interpret this as fundamentalist traders entering only once the mispricing is large enough to be worth trading against. The finding supports capping or a bump shape, and it argues against pure linearity. **[Contested]** The finding comes from a single study by an interested party. The mechanism is plausible, and the capping convention is nearly universal in practice regardless.
+Whether *fading* extreme signals is right is an empirical question. The data show a clear **saturation** effect: the return to a trend signal grows less than linearly and flattens for large signals ([Lempérière et al., 2014](https://arxiv.org/abs/1404.3274){target="_blank"}). One interpretation is that fundamentalist traders enter only once the mispricing is large enough to be worth trading against. The finding supports capping or a bump shape, and it argues against pure linearity. **[Contested]** The finding comes from a single study by an interested party. The mechanism is plausible, and the capping convention is nearly universal in practice regardless.
 
-The response function also determines the **hit rate** and the **skew** (§5.7). Choose them deliberately instead of discovering them afterwards. A fund whose investors will redeem after two losing years in three should probably not run a pure linear response, whatever its Sharpe ratio.
+The response function also determines the **hit rate** and the **skew** (§3.7). Choose them deliberately instead of discovering them afterwards. A fund whose investors will redeem after two losing years in three should probably not run a pure linear response, whatever its Sharpe ratio.
 
-## 8.5 Position sizing
+## 6.5 Position sizing
 
 The components combine into a position size. For market $i$, with signal $z_{i,t}$, price $P_{i,t}$ and contract point value $V_i$, the number of contracts is
 
@@ -1309,20 +1206,22 @@ The terms are as follows:
 
 - $\sigma^\star_{\text{portfolio}}$ is the *annualised* risk target;
 - $v_i$ is market $i$'s weight in the portfolio, and the $v_i$ sum to one;
-- IDM is the *instrument diversification multiplier* of §8.6;
+- IDM is the *instrument diversification multiplier* of §6.6;
 - $\hat\sigma_{i,t}\sqrt{A}$ annualises the per-bar volatility estimate to match the target;
 - $\text{FX}_i$ converts the contract's currency to the book's.
 
 Everything below the line is the annualised risk of one contract, expressed in the book's currency, so the quotient is a contract count. Every term except $g(z_{i,t})$ concerns risk and not the view.
+
+Sizing by volatility replaces the fixed number of contracts per market that the early mechanical rules used. With a fixed contract count, risk varies by a factor of about five across markets, and across time within one market.
 
 Two limits belong here, and users routinely omit them:
 
 - **A position cap per market**, independent of the volatility scaling, so that a volatility estimate near zero cannot produce an absurd position.
 - **A liquidity cap**, as a fraction of average daily volume or open interest. It binds in exactly the markets that trend best.
 
-## 8.6 Portfolio construction
+## 6.6 Portfolio construction
 
-The Sharpe multiplier of §5.9 is the source of the return. So portfolio construction is rank 2 in the ordering of effort.
+The Sharpe multiplier of §3.9 is the source of the return. So portfolio construction is rank 2 in the ordering of effort.
 
 **The diversification multiplier.** Give each of $N$ markets an equal $1/N$ share of the risk budget, so that their standalone volatilities sum to $\sigma^\star$. Suppose their strategy returns have average pairwise correlation $\bar\rho$. The positions then partly cancel. The portfolio's volatility is $\sigma^\star\sqrt{(1+(N-1)\bar\rho)/N}$, which is much lower than $\sigma^\star$. Reaching the target requires scaling up by
 
@@ -1335,20 +1234,20 @@ The danger is that $\bar\rho$ is unstable. Trend systems converge to the same po
 The three defences below are listed in increasing order of intrusiveness:
 
 1. Estimate $\bar\rho$ on a long window, and cap the IDM, commonly at 2.5. This is crude and effective.
-2. **Use signed correlations.** This refinement comes from [Baltas and Kosowski (2013)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2140091){target="_blank"}. The alignment of the *positions* matters, and the correlation of the markets alone does not. Two negatively correlated markets held with opposite signs are a concentrated position, not a diversified one. Compute the correlation of $\operatorname{sign}(z_i)r_i$ with $\operatorname{sign}(z_j)r_j$.
+2. **Use signed correlations.** The alignment of the *positions* matters, and the correlation of the markets alone does not. Two negatively correlated markets held with opposite signs are a concentrated position, not a diversified one. Compute the correlation of $\operatorname{sign}(z_i)r_i$ with $\operatorname{sign}(z_j)r_j$.
 3. Optimise directly on a shrunk covariance matrix, with a Ledoit–Wolf or factor-model estimator. This is better in principle. In practice, the estimation error at $N \approx 50$–$100$ with a few years of data usually exceeds the gain. The resulting weights are also unstable enough to add turnover.
 
 **[Practice]** Recommendation: use (1) and (2), and skip (3) unless $N$ is large and the history is long.
 
 **Sector caps.** Impose structural limits beyond correlations. Allow no more than some fraction of risk in bonds, in energy, or in a single currency bloc. These limits are crude. They protect against a wrong correlation estimate, which is the costly case.
 
-**Market selection.** By §5.9, reducing $\bar\rho$ from 0.15 to 0.05 is worth more than trebling $N$. In practice, prefer adding a market from an under-represented sector to adding a second contract in a well-covered one. Be sceptical of universes whose apparent breadth consists of many correlated instruments.
+**Market selection.** By §3.9, reducing $\bar\rho$ from 0.15 to 0.05 is worth more than trebling $N$. In practice, prefer adding a market from an under-represented sector to adding a second contract in a well-covered one. Be sceptical of universes whose apparent breadth consists of many correlated instruments.
 
-## 8.7 Trading rate, buffering, and the optimal-execution result
+## 6.7 Trading rate, buffering, and the optimal-execution result
 
 An implementation without a trading buffer trades to its exact target every bar. That generates enormous and mostly pointless turnover, because most of the change in the target is the volatility estimate's own noise.
 
-[Gârleanu and Pedersen (2013)](https://nbgarleanu.github.io/DynTrad.pdf){target="_blank"} give the optimal policy. With quadratic transaction costs and mean-reverting predictors, the policy is:
+The optimal policy has a known form. With quadratic transaction costs and mean-reverting predictors, the policy is:
 
 > **Trade partially toward an "aim" portfolio, where the aim over-weights the more persistent signals.**
 
@@ -1361,7 +1260,7 @@ The trading rate $\kappa \in (0,1]$ increases with risk aversion and decreases w
 
 **[Practice]** The practical approximation used in the industry is a **no-trade buffer**. Compute the target position, and trade only if it differs from the current position by more than some threshold. Common thresholds are 10% of the average position, or half the position's own volatility. This captures most of the benefit of the optimal policy, without the need to calibrate a model. In simulations run for this chapter, a buffer of this size cut turnover by 30–50% at a cost to the Sharpe ratio in the low single digits of percent.
 
-## 8.8 Costs and capacity
+## 6.8 Costs and capacity
 
 Costs are a binding constraint on the design of trend-following, not a minor deduction from its return. The table comes from a simulation, run for this chapter, that sweeps the kernel timescale and applies a proportional round-trip cost.
 
@@ -1380,12 +1279,12 @@ Costs make fast trend rules unprofitable, and slow rules remain profitable. A ro
 Three components need modelling:
 
 - **Spread and commission.** These are known, and small in liquid futures, often under a basis point. They are the easy part.
-- **Market impact.** It scales as roughly the square root of participation (Tóth et al., 2011). Trading a quantity $Q$ against an average daily volume $\mathrm{ADV}$ costs, per unit traded, on the order of $\sigma\sqrt{Q/\mathrm{ADV}}$. This cost is not linear, so doubling the assets under management more than doubles the cost.
+- **Market impact.** It scales as roughly the square root of participation. Trading a quantity $Q$ against an average daily volume $\mathrm{ADV}$ costs, per unit traded, on the order of $\sigma\sqrt{Q/\mathrm{ADV}}$. This cost is not linear, so doubling the assets under management more than doubles the cost.
 - **Slippage against the signal.** Trend followers trade in the direction the market has just moved. So they systematically take liquidity in the direction of price pressure. Cost estimates from symmetric samples underestimate what a trend program pays.
 
-**On capacity.** By the square-root law, capacity is finite, and the constraint binds at the level of the portfolio. Gross profit grows linearly in size. Total impact cost grows like $\text{AUM}^{3/2}$, because the quantity traded is proportional to $\text{AUM}$ and the cost of each unit grows like $\sqrt{\text{AUM}}$. So net profit behaves like $a\,\text{AUM} - c\,\text{AUM}^{3/2}$. It is concave, has a maximum, and falls beyond it. **[Contested]** Frazzini, Israel and Moskowitz (2018) use roughly $1.7$ trillion dollars of live executions. They find realised costs an order of magnitude below the academic proxies. This would move the capacity constraint to much larger sizes. Their firm runs these strategies at scale. That is why the data exist, and it is also why the sample may be selective.
+**On capacity.** By the square-root law, capacity is finite, and the constraint binds at the level of the portfolio. Gross profit grows linearly in size. Total impact cost grows like $\text{AUM}^{3/2}$, because the quantity traded is proportional to $\text{AUM}$ and the cost of each unit grows like $\sqrt{\text{AUM}}$. So net profit behaves like $a\,\text{AUM} - c\,\text{AUM}^{3/2}$. It is concave, has a maximum, and falls beyond it. **[Contested]** Measurement on roughly $1.7$ trillion dollars of live executions finds realised costs an order of magnitude below the academic proxies (Frazzini, Israel & Moskowitz, 2018). This would move the capacity constraint to much larger sizes. The firm behind that study runs these strategies at scale. That is why the data exist, and it is also why the sample may be selective.
 
-## 8.9 A reference implementation
+## 6.9 A reference implementation
 
 The listing gives the whole pipeline, in the order it must execute.
 
@@ -1396,31 +1295,31 @@ The listing gives the whole pipeline, in the order it must execute.
 ```
 for each bar t:
     # --- 1. data, all using information available at t ---
-    returns[i]    = stitched log return of market i           # §8.2
+    returns[i]    = stitched log return of market i           # §6.2
     sigma[i]      = blend(ewma_vol(returns[i], span=32),
-                          ewma_vol(returns[i], span=180))     # §8.3
+                          ewma_vol(returns[i], span=180))     # §6.3
     sigma[i]      = max(sigma[i], vol_floor[i])
 
     # --- 2. signal ---
-    fast[i]       = ewma(price[i], span=S)                    # §6.3
+    fast[i]       = ewma(price[i], span=S)                    # §4.3
     slow[i]       = ewma(price[i], span=4*S)
     raw[i]        = (fast[i] - slow[i]) / (sigma[i] * price[i])
     z[i]          = raw[i] / ewma_sd(raw[i], span=2500)       # unit-scale signal
-    g[i]          = clip(z[i], -2, +2)                        # §8.4
+    g[i]          = clip(z[i], -2, +2)                        # §6.4
 
     # --- 3. sizing ---
     target[i]     = capital * vol_target * IDM * weight[i] * g[i]
                     / (sigma[i] * sqrt(A) * price[i] * point_value[i] * fx[i])
-    target[i]     = clip(target[i], -pos_cap[i], +pos_cap[i]) # §8.5
+    target[i]     = clip(target[i], -pos_cap[i], +pos_cap[i]) # §6.5
     target[i]     = clip(target[i], -adv_cap[i], +adv_cap[i]) # liquidity
 
     # --- 4. portfolio overlay ---
     scale         = min(1, max_gross / sum(|target|))
-    scale        *= drawdown_multiplier(equity_curve)          # §11.4
+    scale        *= drawdown_multiplier(equity_curve)          # §9.4
     target        = target * scale
 
     # --- 5. trade ---
-    if |target[i] - position[i]| > buffer[i]:                  # §8.7
+    if |target[i] - position[i]| > buffer[i]:                  # §6.7
         trade to target[i]
 ```
 
@@ -1431,9 +1330,9 @@ Four features of this implementation determine timing and exposure:
 - The position caps are independent of the volatility scaling, so a broken $\hat\sigma$ cannot produce an unbounded position.
 - The strategy trades when the target position differs from the current position by more than the buffer.
 
-Set the signal parameters from §5.8 and not from a search. Use $S \approx \tau/2$, where $\tau$ is the estimate of trend persistence in bars, and a slow span of about $4S$.
+Set the signal parameters from §3.8 and not from a search. Use $S \approx \tau/2$, where $\tau$ is the estimate of trend persistence in bars, and a slow span of about $4S$.
 
-> ### §8 Key takeaways
+> ### §6 Key takeaways
 >
 > 1. **The ordering of effort is data, volatility, universe, aggregation, timescale, costs, response, kernel shape.** A mediocre indicator on clean data across 60 markets beats a superb one on dirty data across five.
 > 2. A continuous futures series combines observations from successive contracts under a specified adjustment rule. Use return-stitching, roll on a schedule, and never let a rule see a back-adjusted *level*.
@@ -1446,9 +1345,9 @@ Set the signal parameters from §5.8 and not from a search. Use $S \approx \tau/
 
 ---
 
-# 9. When trends fade and fail {#9-when-trends-fade-and-fail}
+# 7. When trends fade and fail {#9-when-trends-fade-and-fail}
 
-## 9.1 Three different claims
+## 7.1 Three different claims
 
 "Trend-following stops working" conflates three claims. They have different evidence, different timescales and different remedies, as the table shows.
 
@@ -1460,9 +1359,9 @@ Set the signal parameters from §5.8 and not from a search. Use $S \approx \tau/
 
 Confusing the first claim with the third causes a classic failure. Investors abandon a strategy after a normal drawdown. Confusing the third with the first causes the opposite failure. Investors keep allocating patiently to a strategy that no longer works.
 
-## 9.2 Within-trade: the sign of predictability flips with horizon
+## 7.2 Within-trade: the sign of predictability flips with horizon
 
-The first row of the table in §9.1, *this trend is exhausting*, usually appears as a claim about one position. It rests on a claim about horizons. The quantity a trend rule is long, $\sum_{k\ge0} w_k\gamma_{k+1}$ from §5.2, has no single sign. The lags the kernel touches decide whether that inner product is positive or negative. This holds before any question of estimation arises.
+The first row of the table in §7.1, *this trend is exhausting*, usually appears as a claim about one position. It rests on a claim about horizons. The quantity a trend rule is long, $\sum_{k\ge0} w_k\gamma_{k+1}$ from §3.2, has no single sign. The lags the kernel touches decide whether that inner product is positive or negative. This holds before any question of estimation arises.
 
 **[Fact]** Return autocorrelation is a function of lag. It has no single value, and its sign changes. The table gives the broad pattern. The pattern varies substantially by asset class.
 
@@ -1473,17 +1372,17 @@ The first row of the table in §9.1, *this trend is exhausting*, usually appears
 | Horizon | Dominant sign | Mechanism | Consequence for a trend rule |
 |---|---|---|---|
 | Seconds to minutes | Positive in order flow, near zero in price | Order splitting | Not accessible to a daily system |
-| 1–5 days | **Negative** (reversal) | Liquidity provision, bid-ask bounce | Fast rules trade against this, and they also pay the costs of §8.8 |
+| 1–5 days | **Negative** (reversal) | Liquidity provision, bid-ask bounce | Fast rules trade against this, and they also pay the costs of §6.8 |
 | 1 month | Negative in cross-section | Short-term reversal | The reason equity momentum skips the last month |
 | 2–12 months | **Positive** | Underreaction, flow, macro persistence | Where trend-following earns its return |
 | 1–3 years | Weak | — | Nothing to harvest |
 | 3–5 years | **Negative** (reversal) | Overreaction correction, valuation | Where a slow trend rule loses money |
 
-This is the *structural* reason a trend rule has an optimal horizon. It is stronger than the estimation argument of §5.8. Even with perfect estimation, a rule whose kernel has mass at lags of three days puts positive weight on a negative autocorrelation. The argument adds to the cost argument of §8.8 and does not replace it. Costs bind in production. But costs alone would not show that the fast end of the kernel has the wrong sign. They would show only that it is expensive.
+This is the *structural* reason a trend rule has an optimal horizon. It is stronger than the estimation argument of §3.8. Even with perfect estimation, a rule whose kernel has mass at lags of three days puts positive weight on a negative autocorrelation. The argument adds to the cost argument of §6.8 and does not replace it. Costs bind in production. But costs alone would not show that the fast end of the kernel has the wrong sign. They would show only that it is expensive.
 
-The practical corollary, from §7.2, is to **check where the kernel's mass is.** The weight in the reversal zone depends on the kernel's *shape*, not on the window in its name. Two rules with the same nominal horizon can differ by an order of magnitude. Price minus a 200-day SMA has the descending-ramp kernel $w_j = (n-1-j)^+/n$ of §7.2, which peaks at lag 0. It puts $4.9\%$ of its total weight at lags 1–5, on a negative autocorrelation. A crossover matched to the same effective horizon, SMA(50) $-$ SMA(148), has a centre of mass of 65 bars against the ramp's 66. It peaks at lag 49 and puts only $0.5\%$ of its weight at lags 1–5. That is a ninth of the exposure to the wrong sign, with no loss of horizon. This explains a large part of why band-pass crossovers beat price-versus-average rules net of costs.
+The practical corollary, from §5.2, is to **check where the kernel's mass is.** The weight in the reversal zone depends on the kernel's *shape*, not on the window in its name. Two rules with the same nominal horizon can differ by an order of magnitude. Price minus a 200-day SMA has the descending-ramp kernel $w_j = (n-1-j)^+/n$ of §5.2, which peaks at lag 0. It puts $4.9\%$ of its total weight at lags 1–5, on a negative autocorrelation. A crossover matched to the same effective horizon, SMA(50) $-$ SMA(148), has a centre of mass of 65 bars against the ramp's 66. It peaks at lag 49 and puts only $0.5\%$ of its weight at lags 1–5. That is a ninth of the exposure to the wrong sign, with no loss of horizon. This explains a large part of why band-pass crossovers beat price-versus-average rules net of costs.
 
-## 9.3 The trend life cycle
+## 7.3 The trend life cycle
 
 **[Practice / Hypothesis]** The four-phase description below organises the discussion and has partial empirical support. It is not an established taxonomy. It identifies *which statistical problem* each stage poses. The figure and table set out the phases.
 
@@ -1505,18 +1404,18 @@ The practical corollary, from §7.2, is to **check where the kernel's mass is.**
 | **Exhaustion** | Change-point detection, the hardest of the four | Strong but decaying | Reduce, tighten |
 | **Reversal** | — | Inverts abruptly | Be flat or reversed |
 
-**Initiation.** The signal-to-noise ratio is worst here by construction, because the new state has the fewest observations. The lookback sets the balance between Type I and Type II errors. No parameter removes the trade-off. Only the cost structure says which point on the trade-off curve to choose (§8.8). A short lookback detects real onsets sooner, and it also detects false onsets constantly. A long lookback does the reverse. Most detections will be false. The trade hit rate of 25% in §5.7 reflects this, because it counts the losing trades.
+**Initiation.** The signal-to-noise ratio is worst here by construction, because the new state has the fewest observations. The lookback sets the balance between Type I and Type II errors. No parameter removes the trade-off. Only the cost structure says which point on the trade-off curve to choose (§6.8). A short lookback detects real onsets sooner, and it also detects false onsets constantly. A long lookback does the reverse. Most detections will be false. The trade hit rate of 25% in §3.7 reflects this, because it counts the losing trades.
 
 **Exhaustion.** Candidate markers **[Practice, weakly supported]** are:
 
-- rising volatility with flat absolute price progress, which is a falling efficiency ratio (§6.9)
+- rising volatility with flat absolute price progress, which is a falling efficiency ratio (§4.9)
 - negative acceleration while the trend estimate is still positive
 - divergence between price extremes and oscillator extremes
 - crowding measures.
 
 None of these is a robust standalone signal in the published evidence. Treat exhaustion detection as a reason to reduce risk, never as a reason to take the opposite position. The evidence does not support the reversal trade, and the payoff structure is unfavourable to it.
 
-## 9.4 Secular decay: whether the premium has shrunk
+## 7.4 Secular decay: whether the premium has shrunk
 
 The question is open, and both sides get a full statement below.
 
@@ -1524,19 +1423,19 @@ The question is open, and both sides get a full statement below.
 
 - Realised CTA index returns were poor from roughly 2009 to 2019. A decade is long enough that calling it a "normal drawdown" is hard to believe.
 - Assets in the strategy grew by an order of magnitude between 2000 and 2015. If the premium compensates for providing liquidity to slow flows, more capital in the strategy should compress it.
-- Researchers published the mechanism. [Moskowitz, Ooi and Pedersen (2012)](https://w4.stern.nyu.edu/facdir/lpederse/papers/TimeSeriesMomentum.pdf){target="_blank"} and its successors made the signal explicit. Cheap products followed, and fees collapsed. Other anomalies have shown the same pattern after publication.
+- Researchers published the mechanism and made the signal explicit. Cheap products followed, and fees collapsed. Other anomalies have shown the same pattern after publication.
 - **[Hypothesis]** Central-bank intervention from 2009 suppressed the volatility and the dispersion of rates on which trend-following in fixed income depends.
 
 **The case that it has not.**
 
-- The 2009–2019 window is short relative to the statistical resolution of §5.9. Twenty years cannot distinguish a Sharpe ratio of 0.4 from 0, and a decade certainly cannot.
+- The 2009–2019 window is short relative to the statistical resolution of §3.9. Twenty years cannot distinguish a Sharpe ratio of 0.4 from 0, and a decade certainly cannot.
 - 2022 was one of the best years in the strategy's history, driven by trends in bonds and energy. A decayed premium does not produce such a year.
-- The long-history studies (§4.2) find the effect across eras with very different levels of participation, including eras with essentially no systematic capital at all.
+- The long-history studies (§2.1) find the effect across eras with very different levels of participation, including eras with essentially no systematic capital at all.
 - Arguably the most crowded trade of 2009–2019 was the short-volatility complex, not trend-following. Volatility stayed suppressed and reverted quickly to its mean. That environment hurt trend and favoured the opposite of trend.
 
-**The view taken here.** The premium is probably smaller than the sample before 2000 suggests, and probably not zero. Two specific components have almost certainly decayed. One is fast trend. Competition through execution technology eliminated its excess return, and it now falls inside the cost constraint of §8.8. The other is the return investors receive after fees, which competition compressed. That is good for investors and bad for managers. People often mistake it for decay of the underlying premium.
+**The view taken here.** The premium is probably smaller than the sample before 2000 suggests, and probably not zero. Two specific components have almost certainly decayed. One is fast trend. Competition through execution technology eliminated its excess return, and it now falls inside the cost constraint of §6.8. The other is the return investors receive after fees, which competition compressed. That is good for investors and bad for managers. People often mistake it for decay of the underlying premium.
 
-## 9.5 Crowding and capacity
+## 7.5 Crowding and capacity
 
 **[Contested]** Crowding is easier to assert than to measure. Three observable proxies exist:
 
@@ -1544,15 +1443,15 @@ The question is open, and both sides get a full statement below.
 2. **Return correlation among trend programs.** Rising correlation of CTA returns with each other, and with a generic trend replicator, is evidence that the programs converge on the same positions.
 3. **Forced unwinds.** Crowding appears as *conditional* behaviour. Positions that a generic trend model would hold reverse sharply, at moments when the strategy is losing.
 
-Crowding changes the shape of the loss distribution. It also lowers the average return, mildly, through impact. But the loss distribution is the main concern. Many participants holding the same positions, with similar risk limits, will deleverage at the same time. That turns a moderate adverse move into a large one. This is tail risk, so §11.7 treats crowding as a topic in risk management rather than in return forecasting.
+Crowding changes the shape of the loss distribution. It also lowers the average return, mildly, through impact. But the loss distribution is the main concern. Many participants holding the same positions, with similar risk limits, will deleverage at the same time. That turns a moderate adverse move into a large one. This is tail risk, so §9.7 treats crowding as a topic in risk management rather than in return forecasting.
 
-## 9.6 What would count as evidence
+## 7.6 What would count as evidence
 
 The nearest anecdote settles this question too easily. This section states in advance what evidence would change the view.
 
 **Evidence that the premium is gone:**
 
-- The variance-ratio profile of a broad futures panel converging to 1 at all horizons over a rolling 10-year window, tested on demeaned returns. This is the direct measurement, and by §5.4 it *is* the expected P&L.
+- The variance-ratio profile of a broad futures panel converging to 1 at all horizons over a rolling 10-year window, tested on demeaned returns. This is the direct measurement, and by §3.4 it *is* the expected P&L.
 - A statistically significant negative trend in the per-decade Sharpe ratio of trend-following across the full sample from 1880 to the present, robust to the choice of universe.
 - Trend performance failing to recover in a period with large, sustained macroeconomic dispersion. 2022 was the natural test, and trend did not fail it.
 
@@ -1563,7 +1462,7 @@ The nearest anecdote settles this question too easily. This section states in ad
 
 **[Practice]** Recommendation: run the variance-ratio monitor as standing infrastructure. It is cheap. Compute $\mathrm{VR}(q)$ on demeaned returns for $q$ from 5 to 250 bars, per market and pooled, on a rolling window. It measures directly the source of the strategy's return. It signals a change long before the P&L does, and it requires no backtest.
 
-> ### §9 Key takeaways
+> ### §7 Key takeaways
 >
 > 1. Distinguish within-trade decay, regime dependence and secular decay. They have different timescales and opposite remedies. Conflating them causes the classic error of capitulating at the bottom.
 > 2. **Autocorrelation changes sign with horizon**: negative at days, positive at 2–12 months, and negative again at 3–5 years. A kernel with mass in the wrong zone loses expected P&L on that mass.
@@ -1572,13 +1471,13 @@ The nearest anecdote settles this question too easily. This section states in ad
 > 5. Secular decay is an open question. Fast trend has decayed, and the return investors receive after fees has compressed. The underlying premium probably persists at a reduced level.
 > 6. A decade of poor performance is statistically uninformative at this Sharpe ratio. Ten years cannot distinguish 0.4 from 0.
 > 7. Crowding can increase the concentration of losses during simultaneous deleveraging. Simultaneous deleveraging turns moderate moves into large ones.
-> 8. **Run a rolling variance-ratio monitor on demeaned returns.** By §5.4, it measures the expected P&L directly, and it reacts long before the equity curve does.
+> 8. **Run a rolling variance-ratio monitor on demeaned returns.** By §3.4, it measures the expected P&L directly, and it reacts long before the equity curve does.
 
 ---
 
-# 10. Evaluation: testing a trend system rigorously {#10-evaluation-testing-a-trend-system-honestly}
+# 8. Evaluation: testing a trend system rigorously {#10-evaluation-testing-a-trend-system-honestly}
 
-## 10.1 The staged tests
+## 8.1 The staged tests
 
 Test in stages, cheapest first, and stop at the first failure. Each stage answers a different question. Running them out of order wastes effort on systems that were never viable. The table lists the stages.
 
@@ -1587,20 +1486,20 @@ Test in stages, cheapest first, and stop at the first failure. Each stage answer
 | 0 | Is there anything to harvest? | $\mathrm{VR}(q)$ profile on demeaned returns, pooled | No excess at any $q$ |
 | 1 | Does the signal carry information? | Correlation of $z_t$ with $r_{t+1}$, pooled across markets | Pooled correlation indistinguishable from 0 |
 | 2 | Does it survive the drift confound? | Repeat stage 1 on demeaned returns; alpha vs constant-long | Effect disappears |
-| 3 | Does it survive as a portfolio? | Full backtest with sizing and aggregation | Sharpe below a constant-long position at the same average exposure (§5.3) |
+| 3 | Does it survive as a portfolio? | Full backtest with sizing and aggregation | Sharpe below a constant-long position at the same average exposure (§3.3) |
 | 4 | Does it survive costs? | Re-run at 1$\times$, 3$\times$, 10$\times$ the cost estimate | Sign flips within 3$\times$ |
-| 5 | Does it survive the search? | Deflated Sharpe; walk-forward on untouched data | Deflated Sharpe below 0.95 (§10.5: it is a probability) |
+| 5 | Does it survive the search? | Deflated Sharpe; walk-forward on untouched data | Deflated Sharpe below 0.95 (§8.5: it is a probability) |
 | 6 | Does it survive implementation? | Paper trade with real fills, real rolls, real timing | Live/backtest gap unexplained |
 
-Stage 0 is unusual, and it uses the result of §5.4. The expected P&L of the moving-average rule *is* half the excess of the variance ratio over one. So measuring the variance ratio shows the opportunity before any backtest exists. If the pooled VR profile on demeaned returns is flat, the data hold nothing to find, and no rule will find it.
+Stage 0 is unusual, and it uses the result of §3.4. The expected P&L of the moving-average rule *is* half the excess of the variance ratio over one. So measuring the variance ratio shows the opportunity before any backtest exists. If the pooled VR profile on demeaned returns is flat, the data hold nothing to find, and no rule will find it.
 
-The kill criterion of stage 4 is deliberately harsh. Trend P&L is a small residual between two large terms (§5.5). Cost estimates are normally off by a factor of two, and that error moves the answer materially. A system that works only at the central cost estimate does not work.
+The kill criterion of stage 4 is deliberately harsh. Trend P&L is a small residual between two large terms (§3.5). Cost estimates are normally off by a factor of two, and that error moves the answer materially. A system that works only at the central cost estimate does not work.
 
-## 10.2 Errors specific to trend
+## 8.2 Errors specific to trend
 
 Trend systems face the following hazards in addition to the usual hazards of backtesting.
 
-**The drift confound** (§5.3). Demean the returns. This is the largest hazard.
+**The drift confound** (§3.3). Demean the returns. This is the largest hazard.
 
 **Full-sample volatility scaling.** A $\hat\sigma_t$ computed on the whole sample puts future information into every position. The resulting curve looks *plausible*, so a reviewer can overlook this error.
 
@@ -1610,15 +1509,15 @@ Trend systems face the following hazards in addition to the usual hazards of bac
 
 **Look-ahead in rolls and timing.** Three examples occur. A system uses the settlement price to decide a trade executed at that settlement. It rolls on the same day's open interest. It uses a close that occurs, in another time zone, after the decision time.
 
-**Backtesting the smoother, not the filter.** This is the look-ahead error of §6.7.
+**Backtesting the smoother, not the filter.** This is the look-ahead error of §4.7.
 
 **Symmetric cost models.** Trend systems buy after the market has risen, so they trade with the flow. Costs estimated from a symmetric sample are optimistic.
 
-**Reporting trades rather than time.** Trade-level statistics (§5.7) look informative, but the definition of a trade is arbitrary. It can mean position flips, sign changes or round turns. Report returns indexed by time, and use trade statistics only for diagnostics.
+**Reporting trades rather than time.** Trade-level statistics (§3.7) look informative, but the definition of a trade is arbitrary. It can mean position flips, sign changes or round turns. Report returns indexed by time, and use trade statistics only for diagnostics.
 
-## 10.3 Synthetic paths, where the answer is known
+## 8.3 Synthetic paths, where the answer is known
 
-Synthetic paths are the most underused validation tool. The local level model of §5.8 has a known trend structure, so it generates paths with a *specified* $\tau$ and $\theta$. A researcher can then check the implementation against the known optimum.
+Synthetic paths are the most underused validation tool. The local level model of §3.8 has a known trend structure, so it generates paths with a *specified* $\tau$ and $\theta$. A researcher can then check the implementation against the known optimum.
 
 A synthetic test catches three things that a backtest cannot:
 
@@ -1628,30 +1527,30 @@ A synthetic test catches three things that a backtest cannot:
 
 Generate paths at the believed $(\tau, \theta)$, run the full pipeline, and compare the result with the Kalman-optimal benchmark. A well-built system should reach 80–95% of the benchmark. Substantially more means a bug. A substantially lower result warrants checking the kernel, sizing and implementation.
 
-## 10.4 Bootstrapping a path-dependent strategy
+## 8.4 Bootstrapping a path-dependent strategy
 
 The standard IID bootstrap is useless here. It removes the serial dependence the strategy uses, so it always finds that the strategy has no edge.
 
 Two constructions work:
 
-- **The stationary block bootstrap** (Politis and Romano), with a mean block length comfortably longer than the kernel's centre of mass. Resampling blocks preserves the dependence within each block. Use it to get dependence-adjusted confidence intervals on the Sharpe ratio.
+- **The stationary block bootstrap**, with a mean block length comfortably longer than the kernel's centre of mass. Resampling blocks preserves the dependence within each block. Use it to get dependence-adjusted confidence intervals on the Sharpe ratio.
 - **The null bootstrap.** Remove serial dependence by shuffling returns within each market, and rerun the *whole* pipeline. This gives the distribution of the strategy's performance under the null of no predictability. The shuffle leaves the drift and the selection procedure intact. Shuffling blocks of standardised returns and re-imposing the volatility path also preserves the volatility clustering. Compare the reported Sharpe ratio with this distribution, not with zero. For a linear-response rule, the distribution is right-skewed (§1.5). Its median lies *below* zero, and its right tail extends far above zero. People notice the median first, and it makes the null look easy to beat. The tail matters more. A Sharpe ratio that looks comfortably positive against zero can still be an unremarkable draw from a strategy with no edge at all.
 
-## 10.5 Multiple testing
+## 8.5 Multiple testing
 
 A typical research process tests many strategies. It tests $n_{\text{span}}$ span choices, $n_{\text{resp}}$ response functions, $n_{\text{vol}}$ volatility estimators and $n_{\text{univ}}$ universes. The research compares the *combinations*, so the effective trial count is the product. Four of each gives 256. The maximum Sharpe ratio over that many trials is biased upward, even when every trial has zero expected excess return.
 
-The **deflated Sharpe ratio** of Bailey and López de Prado is the standard correction. It computes the Sharpe ratio that the *best* of that many trials would be expected to reach under the null of no skill. This benchmark rises with the trial count. The method adjusts for the skew and kurtosis of the returns. It reports the probability that the observed Sharpe ratio beats the benchmark. The output is a probability, so the required value is near 1, not above 0. Harvey and Liu argue, on the same grounds, for reducing reported $t$-statistics substantially.
+The **deflated Sharpe ratio** is the standard correction. It computes the Sharpe ratio that the *best* of that many trials would be expected to reach under the null of no skill. This benchmark rises with the trial count. The method adjusts for the skew and kurtosis of the returns. It reports the probability that the observed Sharpe ratio beats the benchmark. The output is a probability, so the required value is near 1, not above 0. The same grounds support reducing reported $t$-statistics substantially.
 
 Two points are specific to trend research.
 
-**The trial count includes history.** The industry selected trend rules over 50 years, on largely the same price series. The independent trials include those that a given researcher ran and everyone else's trials as well. This is the strongest form of the Sullivan–Timmermann–White critique. No statistical fix exists. Only out-of-sample data help, meaning new markets and new eras.
+**The trial count includes history.** The industry selected trend rules over 50 years, on largely the same price series. The independent trials include those that a given researcher ran and everyone else's trials as well. This is the strongest form of the data-snooping critique of §2.6. No statistical fix exists. Only out-of-sample data help, meaning new markets and new eras.
 
-**Flat optima reduce the damage.** The flatness result of §5.8 helps here. If performance is insensitive to a parameter, the maximum over a sweep of that parameter is only slightly above the average. So the selection bias from the sweep is small. [Practice] Recommendation: report the average over the sweep, not the maximum. For a flat objective, that costs almost nothing and removes most of the bias. The average is less sensitive to selecting a noisy maximum.
+**Flat optima reduce the damage.** The flatness result of §3.8 helps here. If performance is insensitive to a parameter, the maximum over a sweep of that parameter is only slightly above the average. So the selection bias from the sweep is small. [Practice] Recommendation: report the average over the sweep, not the maximum. For a flat objective, that costs almost nothing and removes most of the bias. The average is less sensitive to selecting a noisy maximum.
 
-> ### §10 Key takeaways
+> ### §8 Key takeaways
 >
-> 1. **Stage 0 measures the variance-ratio profile before testing trading rules.** By §5.4, it measures the opportunity directly. A flat profile means no rule will work.
+> 1. **Stage 0 measures the variance-ratio profile before testing trading rules.** By §3.4, it measures the opportunity directly. A flat profile means no rule will work.
 > 2. Demean every market's returns before any test. Undemeaned trend results are uninformative.
 > 3. Overlapping windows inflate $t$-statistics by roughly $\sqrt{L}$. Correct for this, or resample.
 > 4. **Test on synthetic paths with a known answer.** Beating the Kalman-optimal benchmark proves look-ahead, and it is the best such detector available.
@@ -1662,9 +1561,9 @@ Two points are specific to trend research.
 
 ---
 
-# 11. Pitfalls and risk management {#11-pitfalls-and-risk-management}
+# 9. Pitfalls and risk management {#11-pitfalls-and-risk-management}
 
-## 11.1 The pitfall catalogue
+## 9.1 The pitfall catalogue
 
 The catalogue groups the pitfalls by where they cause damage. The ones at the research stage cost time. The ones in implementation cost money. The ones in live trading cost the business.
 
@@ -1675,85 +1574,85 @@ The catalogue groups the pitfalls by where they cause damage. The ones at the re
 | # | Pitfall | Why it happens | Detection |
 |---|---|---|---|
 | **Research stage** | | | |
-| 1 | Drift confound | The test statistic is biased positive under the null (§5.3) | Demean; compare to constant-long |
+| 1 | Drift confound | The test statistic is biased positive under the null (§3.3) | Demean; compare to constant-long |
 | 2 | Full-sample volatility scaling | Looks like preprocessing but is look-ahead | Recompute causally; the curve should get worse |
-| 3 | Backtesting a two-sided smoother | HP and $\ell_1$ fits use future data (§6.7) | Re-solve on expanding windows |
+| 3 | Backtesting a two-sided smoother | HP and $\ell_1$ fits use future data (§4.7) | Re-solve on expanding windows |
 | 4 | Overlapping-window $t$-statistics | Inflated by $\sqrt{L}$ | Newey–West or block bootstrap |
 | 5 | Universe survivorship | Dead markets excluded | Count markets per year; it should not only rise |
-| 6 | Optimising the lookback | A flat, noisy objective with many trials (§5.8) | Report the sweep average |
-| 7 | Hidden negative kernel lobes | Invisible in price space (§7.2) | Plot the return weights |
+| 6 | Optimising the lookback | A flat, noisy objective with many trials (§3.8) | Report the sweep average |
+| 7 | Hidden negative kernel lobes | Invisible in price space (§5.2) | Plot the return weights |
 | **Implementation** | | | |
 | 8 | Roll gaps as returns | Unadjusted series inject fake returns | Check return distribution near roll dates |
 | 9 | Back-adjusted levels in a level rule | Breakout levels shifted by roll accumulation | Never use adjusted levels; use returns |
 | 10 | Volatility estimate collapse | Quiet market $\Rightarrow$ divide by near-zero | Floor $\hat\sigma$; cap positions separately |
-| 11 | IDM from calm-period correlations | $\bar\rho$ rises in stress (§8.6) | Cap the IDM; use long windows |
+| 11 | IDM from calm-period correlations | $\bar\rho$ rises in stress (§6.6) | Cap the IDM; use long windows |
 | 12 | Symmetric cost estimates | Trend trades with the flow | Model impact asymmetrically |
-| 13 | Trading to target every bar | Most of the change is estimator noise | Buffer (§8.7) |
+| 13 | Trading to target every bar | Most of the change is estimator noise | Buffer (§6.7) |
 | **Live** | | | |
-| 14 | Gap risk in a synthetic option | The convexity requires a tradeable market (§5.6) | Stress-test with historical gaps |
-| 15 | Simultaneous deleveraging | Everyone's risk limits bind at once (§9.5) | Monitor crowding; stagger limits |
-| 16 | Capitulating in a normal drawdown | Ten years is statistically uninformative (§5.9) | Pre-commit to a governance rule |
+| 14 | Gap risk in a synthetic option | The convexity requires a tradeable market (§3.6) | Stress-test with historical gaps |
+| 15 | Simultaneous deleveraging | Everyone's risk limits bind at once (§7.5) | Monitor crowding; stagger limits |
+| 16 | Capitulating in a normal drawdown | Ten years is statistically uninformative (§3.9) | Pre-commit to a governance rule |
 | 17 | Parameter drift | Quietly re-fitting after each drawdown | Version and date every parameter change |
 
 Item 17 requires a separate check. Re-tuning a system after each bad period fits it to the full sample, one drawdown at a time. Its live track record is therefore an in-sample result. **[Practice]** Keep a dated log of every parameter change and its justification. Compute the track record using the parameters as they stood at each point in time. The difference between that record and the backtest on current parameters directly measures how much overfitting has occurred.
 
-## 11.2 Volatility targeting
+## 9.2 Volatility targeting
 
 Scaling positions by $\sigma^\star/\hat\sigma_t$ is the core risk mechanism. The lists below state precisely what it achieves and what it does not.
 
 What it does. [Fact]
 
 - **It stabilises realised risk.** This is its primary purpose, and it works. In a simulation run for this chapter, volatility scaling cut the dispersion of realised P&L volatility across sub-periods by roughly three quarters.
-- It improves the Sharpe ratio when volatility is persistent and negatively related to future returns. [Harvey and co-authors (2018)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3175538){target="_blank"} document this across asset classes. The effect is strongest in equities, where the relation between volatility and return is strongest. It is much weaker in commodities and currencies.
+- It improves the Sharpe ratio when volatility is persistent and negatively related to future returns. Across asset classes, the effect is strongest in equities, where the relation between volatility and return is strongest. It is much weaker in commodities and currencies ([Harvey et al., 2018](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3175538){target="_blank"}).
 - It reduces the severity of the worst drawdowns, by deleveraging into rising volatility.
 
 **What it does not do.**
 
 - It does not help when volatility jumps rather than drifts. The estimator uses only past data, so the position stays at full size through a discontinuous increase in volatility. Volatility targeting protects against the 2008 pattern, when volatility rose over weeks. It does not protect against the openings of February 2018 or March 2020.
 - It does not reduce risk in aggregate. It shifts risk to other periods. Deleveraging when volatility is high means levering up when volatility is low. Fat-tailed jumps arrive from a low base in low-volatility periods.
-- **It can worsen skew.** A volatility target mechanically sells into declines. Harvey and co-authors find that it improves the Sharpe ratio but has an unfavourable effect on skewness for some asset classes.
+- **It can worsen skew.** A volatility target mechanically sells into declines. For some asset classes it improves the Sharpe ratio but has an unfavourable effect on skewness.
 
-**[Contested]** Per §7.3, [Kim, Tse and Wald (2016)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2786955){target="_blank"} argue that much of the reported time-series momentum premium comes from the volatility scaling rather than from the trend signal. If so, volatility targeting is a substantial part of the strategy rather than risk management added on afterwards. Analysts should evaluate it as such.
+**[Contested]** Per §5.3, much of the reported time-series momentum premium may come from the volatility scaling rather than from the trend signal ([Kim, Tse & Wald, 2016](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2786955){target="_blank"}). If so, volatility targeting is a substantial part of the strategy rather than risk management added on afterwards. Analysts should evaluate it as such.
 
-## 11.3 Stop losses and return autocorrelation {#stops-and-a-result-that-surprises-people}
+## 9.3 Stop losses and return autocorrelation {#stops-and-a-result-that-surprises-people}
 
 The effect of a stop-loss rule on expected return depends on return autocorrelation, drift and transaction costs.
 
-[Kaminski and Lo (2014)](https://dspace.mit.edu/bitstream/handle/1721.1/114876/Lo_When%20Do%20Stop-Loss.pdf){target="_blank"} analyse when a stop-loss overlay improves the expected return of an underlying strategy. Their result:
+The autocorrelation of the underlying strategy's returns decides whether a stop-loss overlay improves its expected return:
 
 > When returns have **positive autocorrelation**, a stop-loss rule **adds** expected return. When returns follow a random walk or mean-revert, it **subtracts** expected return.
 
-The intuition is direct. A stop sells after a loss. If more losses tend to follow a loss, which is positive autocorrelation, selling is right. Under a random walk, the future is independent of the loss, so the stop conveys no information at all. It pays a transaction cost. Suppose the underlying has a positive drift, as in Kaminski and Lo's setting of an equity position. Then the stop also gives up that drift while the position is out of the market. Under mean reversion, a stop is worse still, because it sells exactly what is about to recover.
+The intuition is direct. A stop sells after a loss. If more losses tend to follow a loss, which is positive autocorrelation, selling is right. Under a random walk, the future is independent of the loss, so the stop conveys no information at all. It pays a transaction cost. Suppose the underlying has a positive drift, as for an equity position. Then the stop also gives up that drift while the position is out of the market. Under mean reversion, a stop is worse still, because it sells exactly what is about to recover.
 
 Two consequences matter:
 
 1. A stop adds a trend-following response to losses. A stop is a fast, nonlinear trend rule, triggered by a threshold and added on top of the slow linear one. Evaluate it as a signal, with the same scrutiny, and check whether it duplicates the existing signal with more noise.
-2. The case for stops in trend-following is therefore self-consistent but redundant. The positive autocorrelation that justifies the stop already justifies the underlying rule, which reduces the position anyway as the signal decays. Adding a stop mostly adds a faster kernel, with the cost profile of a fast kernel (§8.8).
+2. The case for stops in trend-following is therefore self-consistent but redundant. The positive autocorrelation that justifies the stop already justifies the underlying rule, which reduces the position anyway as the signal decays. Adding a stop mostly adds a faster kernel, with the cost profile of a fast kernel (§6.8).
 
-Stop losses and profit targets change different parts of the payoff distribution (§5.7). A stop reduces exposure after losses, although gaps can prevent execution at the threshold. A profit target closes positions after gains and can reduce the contribution of sustained trends.
+Stop losses and profit targets change different parts of the payoff distribution (§3.7). A stop reduces exposure after losses, although gaps can prevent execution at the threshold. A profit target closes positions after gains and can reduce the contribution of sustained trends.
 
 **[Practice]** Stops do have a role against risks the signal cannot detect. A hard loss limit per position can reduce exposure after data errors or model failures. It cannot guarantee an exit price during a gap. That is a different function from trend-following. Specify the limit as an operational risk control and evaluate its cost separately from signal returns. Set its threshold relative to the expected loss distribution and the account’s risk limits.
 
-## 11.4 Drawdown control
+## 9.4 Drawdown control
 
-The theoretical baseline is Grossman and Zhou (1993). They solve for the optimal investment policy under a constraint that wealth never falls below a fixed fraction of its running maximum. The solution scales exposure with the distance from the drawdown floor. As wealth approaches the floor, exposure falls toward zero.
+The theoretical baseline is the optimal investment policy under a constraint that wealth never falls below a fixed fraction of its running maximum. The solution scales exposure with the distance from the drawdown floor. As wealth approaches the floor, exposure falls toward zero.
 
-The practical form is a multiplier on the portfolio scale, the $c_t$ slot of the master form of §1.3 and §7.1:
+The practical form is a multiplier on the portfolio scale, the $c_t$ slot of the master form of §1.3 and §5.1:
 
 $$c_t \;=\; c_0 \cdot \psi\!\left(\frac{D_t}{D_{\max}}\right), \qquad
 D_t \;=\; 1 - \frac{W_t}{\max_{s\le t} W_s}$$
 
-$W_t$ is the program's equity at $t$, so $D_t \in [0,1)$ is the current drawdown from the running high-water mark. $D_{\max} \in (0,1)$ is the drawdown chosen as tolerable. $c_0$ is the scale at which the program runs when there is no drawdown. The throttle $\psi$ maps $[0,1]$ into $[0,1]$, with $\psi(0) = 1$, and falls as $D_t$ rises toward $D_{\max}$. In Grossman and Zhou's solution it falls all the way to zero, though the recommendation below argues for stopping short of that. Every argument here is a ratio, so $c_t$ is a dimensionless multiplier applied to every position at once. Three cautions apply:
+$W_t$ is the program's equity at $t$, so $D_t \in [0,1)$ is the current drawdown from the running high-water mark. $D_{\max} \in (0,1)$ is the drawdown chosen as tolerable. $c_0$ is the scale at which the program runs when there is no drawdown. The throttle $\psi$ maps $[0,1]$ into $[0,1]$, with $\psi(0) = 1$, and falls as $D_t$ rises toward $D_{\max}$. In the solution to that problem it falls all the way to zero, though the recommendation below argues for stopping short of that. Every argument here is a ratio, so $c_t$ is a dimensionless multiplier applied to every position at once. Three cautions apply:
 
-- It converts a temporary loss into a permanent one. Deleveraging makes the drawdown permanent by removing the exposure that would recover it. Given the return distribution of §5.7, in which a handful of trades produce the entire profit, deleveraging during the recovery is expensive.
+- It converts a temporary loss into a permanent one. Deleveraging makes the drawdown permanent by removing the exposure that would recover it. Given the return distribution of §3.7, in which a handful of trades produce the entire profit, deleveraging during the recovery is expensive.
 - **It interacts badly with volatility targeting.** Both deleverage in the same states, and the product of the two multipliers can take exposure to almost nothing. Model them jointly.
-- Its path dependence makes backtesting that ignores changes to the equity path unreliable. The multiplier depends on the program's own equity curve, so a small change anywhere changes everything downstream. Confidence intervals from a block bootstrap (§10.4) are essential here.
+- Its path dependence makes backtesting that ignores changes to the equity path unreliable. The multiplier depends on the program's own equity curve, so a small change anywhere changes everything downstream. Confidence intervals from a block bootstrap (§8.4) are essential here.
 
 **[Practice]** Recommendation: use a gentle, slow-moving drawdown multiplier, with a floor of perhaps 0.5 rather than 0, engaging only well into a serious drawdown. Treat it as a tool for retaining investors and keeping the business operating, not as a way to improve returns. It does not improve returns, and the literature does not claim that it does.
 
-## 11.5 Tail and gap risk
+## 9.5 Tail and gap risk
 
-§5.6 makes this point, and this section restates it as a risk register: a trend follower is long diffusive convexity and short gap risk. Trading creates the convexity, and creating it requires a functioning market. The specific exposures follow:
+§3.6 makes this point, and this section restates it as a risk register: a trend follower is long diffusive convexity and short gap risk. Trading creates the convexity, and creating it requires a functioning market. The specific exposures follow:
 
 - **Limit moves.** Commodity futures with daily limits can lock, which prevents exit for consecutive sessions. The position stays frozen at exactly the moment the model signals an exit.
 - **Weekend and overnight gaps.** The largest moves in FX and rates have occurred while markets were closed. Examples are devaluations, broken pegs, referendum results and central-bank surprises. In January 2015, the Swiss franc de-peg moved roughly 30% in minutes. Positions had been sized on the prior volatility regime, and no way existed to reduce them.
@@ -1769,9 +1668,9 @@ $W_t$ is the program's equity at $t$, so $D_t \in [0,1)$ is the current drawdown
 
 The last is the direct solution to the replication risk of a synthetic option. It also costs the option premium that the synthetic replication was designed to avoid.
 
-## 11.6 Correlation risk
+## 9.6 Correlation risk
 
-The IDM of §8.6 makes correlation a first-order risk not a detail of modelling. Suppose the book is levered by 2.45$\times$ based on $\bar\rho = 0.15$, and correlations move to 0.6. The realised risk then roughly doubles.
+The IDM of §6.6 makes correlation a first-order risk not a detail of modelling. Suppose the book is levered by 2.45$\times$ based on $\bar\rho = 0.15$, and correlations move to 0.6. The realised risk then roughly doubles.
 
 **[Fact]** Correlations rise in stress. Trend-following adds a second mechanism to the usual one. The strategy *selects for* correlated positions. A system holding 50 markets holds the ones that are trending, and markets trend together when a common macro factor moves. The effective $N$ is smallest exactly when the shock arrives.
 
@@ -1781,35 +1680,35 @@ The IDM of §8.6 makes correlation a first-order risk not a detail of modelling.
 2. **The effective number of bets.** Take $\Sigma$, the covariance matrix of instrument returns, and the current position vector $\pi_t$. The portfolio variance $\pi_t^{\top}\Sigma\,\pi_t$ splits exactly across the eigenvectors of $\Sigma$, its principal components. Write $\omega_i$ for the fraction of that total contributed by the $i$-th component, so that $\omega_i \ge 0$ and $\sum_i \omega_i = 1$. Then $N_{\text{eff}} = 1/\sum_i \omega_i^2$ is the inverse Herfindahl index of those shares. It equals $N$ when every component carries the same risk, and 1 when a single component carries all of it. It counts independent bets rather than tickers. A sharp fall in this number signals crowding inside the program's own book.
 3. Position concentration by sector and by macro factor, such as duration, the dollar, equity beta and energy. The trend signal ignores these factors.
 
-## 11.7 Crowding and liquidity
+## 9.7 Crowding and liquidity
 
-As §9.5 argued, crowding's first-order effect is on the loss distribution rather than the mean. The mechanism is simultaneous deleveraging. Many participants with similar positions and similar risk limits hit those limits at the same time, which turns a moderate adverse move into a large one.
+As §7.5 argued, crowding's first-order effect is on the loss distribution rather than the mean. The mechanism is simultaneous deleveraging. Many participants with similar positions and similar risk limits hit those limits at the same time, which turns a moderate adverse move into a large one.
 
 Two defences do not require measuring crowding:
 
 - **Stagger the program's own risk limits**, so that its deleveraging is not a step function. If the volatility target, the drawdown multiplier and the position caps all bind at once, the program has created its own version of the same problem.
-- **Trade more slowly than other trend-followers.** The no-trade buffer of §8.7 has a useful side effect here. It keeps the program from competing for liquidity in the same minutes as everyone whose signal flipped at the same time.
+- **Trade more slowly than other trend-followers.** The no-trade buffer of §6.7 has a useful side effect here. It keeps the program from competing for liquidity in the same minutes as everyone whose signal flipped at the same time.
 
 One defence does measure crowding. **Maintain a generic trend replicator**, a simple, public, parameter-free version of the strategy, and monitor the correlation of the program's P&L with it. Rising correlation with the generic version means the program is converging on the consensus position. This gives warning before the unwind rather than during it.
 
-## 11.8 The governance layer
+## 9.8 The governance layer
 
-Trend-following programs rarely end because of a modelling error. They end when someone decides to stop during a drawdown that was statistically unremarkable. The arithmetic of §5.9 makes the case. On the same iid-Gaussian baseline, a three-year window shows a negative realised Sharpe ratio with probability $\Phi(-S\sqrt{3})$, where $S$ is the true annual Sharpe ratio and $\Phi$ the standard normal CDF. That is about one window in 24 at $S = 1.0$, and close to one in four at $S = 0.4$. Neither outcome is evidence of anything. Both last long enough to end a program.
+Trend-following programs rarely end because of a modelling error. They end when someone decides to stop during a drawdown that was statistically unremarkable. The arithmetic of §3.9 makes the case. On the same iid-Gaussian baseline, a three-year window shows a negative realised Sharpe ratio with probability $\Phi(-S\sqrt{3})$, where $S$ is the true annual Sharpe ratio and $\Phi$ the standard normal CDF. That is about one window in 24 at $S = 1.0$, and close to one in four at $S = 0.4$. Neither outcome is evidence of anything. Both last long enough to end a program.
 
 **[Practice]** Decide the following in advance, in writing, before any money is at risk:
 
 - What drawdown is consistent with the strategy working. Compute it from the simulated distribution, not from the historical maximum. The historical maximum is one draw, and it is almost certainly smaller than the drawdown that will eventually occur.
-- **What evidence would constitute genuine deterioration** (§9.6), stated as a measurement rather than a P&L threshold. The variance-ratio monitor is the right instrument, because it does not depend on the program's own returns.
+- **What evidence would constitute genuine deterioration** (§7.6), stated as a measurement rather than a P&L threshold. The variance-ratio monitor is the right instrument, because it does not depend on the program's own returns.
 - Who decides, on what schedule, with what information. A review date set in advance prevents the worst decisions, which are the ones made on the worst days.
 
 Governance belongs in a technical chapter. The strategy's statistical resolution is measured in decades, and its returns are right-skewed at the level of trades. So the governance rule *is* a risk parameter. It is one of the few risk parameters whose value the program controls.
 
-> ### §11 Key takeaways
+> ### §9 Key takeaways
 >
 > 1. The pitfalls at the research stage all reduce to one thing: information from the future, or from the drift, entering the test. Demean, and compute every estimate causally.
 > 2. **Log every parameter change with a date.** A system re-tuned after each drawdown has an in-sample live track record.
 > 3. Volatility targeting stabilises realised risk **[Fact]**, and it improves the Sharpe ratio where volatility predicts returns. It does not protect against volatility that jumps, and it may be a larger part of the premium than the signal is.
-> 4. **Stops add expected return only under positive autocorrelation** (Kaminski and Lo). In a trend system they are a redundant fast signal. Keep a hard stop as an operational circuit-breaker, not as alpha.
+> 4. **Stops add expected return only under positive autocorrelation.** In a trend system they are a redundant fast signal. Keep a hard stop as an operational circuit-breaker, not as alpha.
 > 5. Drawdown control turns temporary losses into permanent ones, and it interacts badly with volatility targeting. Use it gently, and justify it by business survival, not by return.
 > 6. **The convexity is synthetic, and it fails at gaps.** Limit moves, weekend jumps and negative prices are the exposures. Decide in advance what the code does with each.
 > 7. Correlation is a first-order risk, because the IDM sets leverage from the assumed correlation and trend-following *selects for* correlated positions. Monitor realised volatility and the effective number of bets, rather than forecasting correlation.
@@ -1817,15 +1716,15 @@ Governance belongs in a technical chapter. The strategy's statistical resolution
 
 ---
 
-# 12. Synthesis {#12-synthesis}
+# 10. Synthesis {#12-synthesis}
 
-## 12.1 The framework in one page
+## 10.1 The framework in one page
 
 Everything above reduces to three statements, each of them exact.
 
 One. What it is. A trend-following system is a map from price history to position, increasing in recent returns:
 $$\pi_t = c_t\,\frac{\sigma^\star}{\hat\sigma_t}\,g\Big(\sum_{k\ge0} w_k \tilde r_{t-k}\Big)$$
-Its four stages are the kernel, the response, risk scaling and aggregation. Every named indicator is a choice of the first two, and §7.2 gives the exact kernel for each.
+Its four stages are the kernel, the response, risk scaling and aggregation. Every named indicator is a choice of the first two, and §5.2 gives the exact kernel for each.
 
 Two. What it earns.
 $$\mathbb{E}[\pi_t r_{t+1}] = \underbrace{\sum_{k\ge0} w_k \gamma_{k+1}}_{\text{autocovariance}} + \underbrace{\mu^2\sum_{k\ge0} w_k}_{\text{drift}}$$
@@ -1835,9 +1734,9 @@ Three. What shape it is.
 $$\sum_{t=0}^{T-1} x_t r_{t+1} = \underbrace{\frac{x_T^2 - x_0^2}{2\alpha(1-\alpha)}}_{\text{convexity}} + \underbrace{\frac{2-\alpha}{2(1-\alpha)}\sum_{t=0}^{T-1} x_t^2}_{\text{trend energy}} - \underbrace{\frac{\alpha}{2(1-\alpha)}\sum_{t=1}^{T} r_t^2}_{\text{premium paid}}$$
 The strategy is long trend energy and short realised variance, in a ratio fixed by the speed of the filter. The convexity is real. The strategy pays for it continuously, and it fails at gaps because it is synthetic.
 
-These three statements, plus the calibration of §5.9, are enough to analyse almost any question in the field. The calibration says that a diversified Sharpe ratio near 1.0 corresponds to a daily autocorrelation of about 0.0025.
+These three statements, plus the calibration of §3.9, are enough to analyse almost any question in the field. The calibration says that a diversified Sharpe ratio near 1.0 corresponds to a daily autocorrelation of about 0.0025.
 
-## 12.2 Decision tree
+## 10.2 Decision tree
 
 The tree routes from the first measurement to a design, and ends in the steps that apply on every branch.
 
@@ -1847,11 +1746,11 @@ The tree routes from the first measurement to a design, and ends in the steps th
 
 ```mermaid
 flowchart TD
-  Q0["VR(q) measured on demeaned returns?"] -->|No| A0["Do that first.<br/>By 5.4 it IS the expected P and L"]
+  Q0["VR(q) measured on demeaned returns?"] -->|No| A0["Do that first.<br/>By 3.4 it IS the expected P and L"]
   Q0 -->|"Yes, flat"| A1["Stop.<br/>No rule will find what is not there"]
   Q0 -->|"Yes, excess at 2-12 months"| Q1["Number of tradeable markets?"]
 
-  Q1 -->|"Fewer than 10"| A2["Do not run this standalone.<br/>Sharpe comes from breadth 5.9"]
+  Q1 -->|"Fewer than 10"| A2["Do not run this standalone.<br/>Sharpe comes from breadth 3.9"]
   Q1 -->|"10 to 100"| Q2["Round-trip cost?"]
 
   Q2 -->|"Above 10bp"| A3["Slow only: span 250 plus,<br/>or breakout for low turnover"]
@@ -1871,9 +1770,9 @@ flowchart TD
   style A2 fill:#A8452B,color:#fff
 ```
 
-## 12.3 Building one from scratch
+## 10.3 Building one from scratch
 
-The build has stages, with a gate at each stage. Stages 1–3 are infrastructure. They are less interesting than the later stages, and skipping them is the usual cause of failure. Read the table as a *build* order. It does not show the ordering of effort of §8.1. A signal must exist before a portfolio can be built around it, which is why stage 4 comes before stage 5. Stage 4 should still take the least time.
+The build has stages, with a gate at each stage. Stages 1–3 are infrastructure. They are less interesting than the later stages, and skipping them is the usual cause of failure. Read the table as a *build* order. It does not show the ordering of effort of §6.1. A signal must exist before a portfolio can be built around it, which is why stage 4 comes before stage 5. Stage 4 should still take the least time.
 
 | Stage | Work | Gate before proceeding |
 |---|---|---|
@@ -1886,41 +1785,107 @@ The build has stages, with a gate at each stage. Stages 1–3 are infrastructure
 | **7. Validation** | Block bootstrap, null bootstrap, deflated Sharpe, walk-forward | Sharpe sits in the upper tail of the null distribution, not above zero |
 | **8. Risk** | Gap stress tests, drawdown multiplier, crowding monitor, governance rule | Written, dated, and agreed before capital |
 
-## 12.4 Advice for someone starting today
+## 10.4 Advice for someone starting today
 
-1. Measure the variance ratio before writing a backtest. It is the expected P&L (§5.4). It takes an afternoon, and it shows whether to continue.
-2. **Demean.** Every market, every test, always (§5.3). This one line removes the most common way that trend research misleads its author.
-3. Spend effort on the volatility estimate and the correlation structure, not on the indicator. That is where the return comes from (§7.3).
+1. Measure the variance ratio before writing a backtest. It is the expected P&L (§3.4). It takes an afternoon, and it shows whether to continue.
+2. **Demean.** Every market, every test, always (§3.3). This one line removes the most common way that trend research misleads its author.
+3. Spend effort on the volatility estimate and the correlation structure, not on the indicator. That is where the return comes from (§5.3).
 4. Set the lookback from trend persistence, not from backtest P&L. Use a span of $\approx 2\tau$. The optimum is flat, so an approximate value is good enough. Optimising the lookback is a common cause of overfitting.
-5. **Trade slowly.** Costs, not the quality of the signal, set the horizon (§8.8). Partial adjustment always beats full rebalancing (§8.7).
+5. **Trade slowly.** Costs, not the quality of the signal, set the horizon (§6.8). Partial adjustment always beats full rebalancing (§6.7).
 6. **Diversify across different markets.** Lowering $\bar\rho$ from 0.15 to 0.05 beats trebling the number of markets.
-7. Expect to be wrong three times out of four. The hit rate is a design choice and not a measure of quality. The strategy's entire profit comes from a handful of trades (§5.7).
+7. Expect to be wrong three times out of four. The hit rate is a design choice and not a measure of quality. The strategy's entire profit comes from a handful of trades (§3.7).
 8. Test on synthetic data where the answer is known. Beating the theoretical optimum proves a bug, and it is the best detector of look-ahead available.
 9. Cap positions independently of the volatility scaling. A collapsed $\hat\sigma$ should produce a capped position, not an unbounded one.
 10. Write the governance rule before any money is at risk. At this Sharpe ratio, a three-year losing run is unremarkable, and the decision to stop during one is the largest risk in the program.
 
-## 12.5 What is and is not known
+## 10.5 What is and is not known
 
-**Established.** The algebra is settled. The P&L identities of §5.2, §5.4 and §5.5 are theorems, and no one disputes them. The kernel equivalences of §7.2 are exact. The statistical calibration of §5.9 follows from arithmetic. The effect is undetectable market by market and visible only in aggregate. Replicated evidence shows that volatility scaling stabilises realised risk, and that it improves risk-adjusted performance where volatility predicts returns (§11.2). The convexity of the payoff in the underlying's move can be derived, and so can the dependence of the hit rate on the response function. Both have been derived.
+**Established.** The algebra is settled. The P&L identities of §3.2, §3.4 and §3.5 are theorems, and no one disputes them. The kernel equivalences of §5.2 are exact. The statistical calibration of §3.9 follows from arithmetic. The effect is undetectable market by market and visible only in aggregate. Replicated evidence shows that volatility scaling stabilises realised risk, and that it improves risk-adjusted performance where volatility predicts returns (§9.2). The convexity of the payoff in the underlying's move can be derived, and so can the dependence of the hit rate on the response function. Both have been derived.
 
 Contested, with arguments on both sides that deserve respect.
 
-- Whether the time-series momentum premium survives the drift correction (Huang and co-authors against Moskowitz and co-authors).
-- How much of the premium is the volatility scaling (Kim, Tse and Wald).
+- Whether the time-series momentum premium survives the drift correction.
+- How much of the premium is the volatility scaling.
 - Whether the premium has decayed since 2009.
-- What CTA investors have earned net of fees and biases. Here the critique (Bhardwaj, Gorton and Rouwenhorst) is stronger than the defence.
+- What CTA investors have earned net of fees and biases. Here the critique is stronger than the defence.
 
 **Not known.** Why trends exist is unknown. Five families of mechanism have support, and none is decisive. None of them comfortably explains the cross-section of results, in which trend-following works well in the most information-efficient markets in the world. No reliable method exists to detect the exhaustion of a trend, to measure crowding in real time, or to forecast when the strategy will work.
 
 The largest open risk in the field, in the view taken here, is methodological. Essentially all of the long-history evidence that trend-following persists comes from firms that sell it. This is not a reason to dismiss the evidence, because these firms are the only groups with the data. Two of them, with different books, reached the same answer independently. But this conflict means that the most valuable contribution to this literature would be a long-history study, on demeaned returns, by an author with no position.
 
-Trend-following links return autocorrelation to trading profit through specified trading rules. Those identities help distinguish statistical opportunity, payoff shape and implementation costs. Current profitability remains an empirical question. The variance-ratio monitor in §9.6 provides a diagnostic alongside realised returns and costs.
+Trend-following links return autocorrelation to trading profit through specified trading rules. Those identities help distinguish statistical opportunity, payoff shape and implementation costs. Current profitability remains an empirical question. The variance-ratio monitor in §7.6 provides a diagnostic alongside realised returns and costs.
 
-> ### §12 Key takeaways
+> ### §10 Key takeaways
 >
 > 1. Three exact statements describe the field. A trend system is a map from price history to position. Its expected P&L is long autocovariance and, for the canonical rule, exactly half the excess of the variance ratio over one. Its realised P&L is long trend energy and short realised variance.
 > 2. Measure the variance ratio and demean before any backtest. Then spend effort on volatility scaling and the correlation structure, which is where the return is.
 > 3. The algebra is settled. Why trends exist, and whether the premium has decayed, are not. Write the governance rule before capital is at risk.
+
+---
+
+# 11. Literature {#literature}
+
+The body of this chapter does not depend on this section. It records who established the results, which of them are disputed, and which sources sell the strategy.
+
+§1 and §2 rest on a practice that is older than its theory. Charles Dow's editorials introduced primary and secondary trends and the confirmation of one index by another, and others later systematised these ideas as Dow theory. Richard Donchian's moving-average and channel-breakout rules then turned trend-following into arithmetic that could be backtested. Some futures traders already ran volatility-scaled portfolios across many markets in the 1970s, roughly 40 years before [Moskowitz, Ooi & Pedersen (2012)](https://w4.stern.nyu.edu/facdir/lpederse/papers/TimeSeriesMomentum.pdf){target="_blank"} described the object as a factor. From about 1980, firms such as Campbell, Millburn, AHL, Chesapeake, Winton, Aspect and the Dennis–Eckhardt "Turtle" group built diversified, volatility-sized portfolios, with systematic roll and ensembles across timescales, largely without publishing. Lo, Mamaysky & Wang (2000) tested the chart patterns of the older tradition.
+
+§2.1: [Hurst, Ooi & Pedersen (2017)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2993026){target="_blank"}, at AQR, and [Lempérière et al. (2014)](https://arxiv.org/abs/1404.3274){target="_blank"}, at CFM, provide the long-history evidence. Both firms sell the strategy. Their agreement carries more weight than either study alone, because the two firms run different books. [Babu et al. (2020)](https://www.aqr.com/-/media/AQR/Documents/Insights/Journal-Article/AQR-Trends-Everywhere_JOIM.pdf){target="_blank"} extend the evidence to less-traded markets and alternative instruments. [Hamill, Rattray & Van Hemert (2016)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2831926){target="_blank"}, a Man AHL paper, test the claim of positive returns during equity and bond crises. [Huang, Li, Wang & Zhou (2020)](https://ink.library.smu.edu.sg/context/lkcsb_research/article/7520/viewcontent/Time_series_momentum_JFE_sv.pdf){target="_blank"} dispute the time-series momentum result.
+
+§2.2 to §2.5: Hong & Stein (1999) formalise slow information diffusion. The behavioural mechanisms draw on Barberis, Shleifer & Vishny (1998), Daniel, Hirshleifer & Subrahmanyam (1998), Grinblatt & Han (2005) on the disposition effect, Greenwood & Shleifer (2014) on survey expectations, and Barberis and co-authors (2015). The flow mechanisms draw on Tóth et al. (2011) for price impact and Brunnermeier & Pedersen (2009) for funding spirals. The hedging-pressure argument goes back to Keynes, and De Roon, Nijman and Veld (2000) test it in futures. None of these settles why trends exist.
+
+§2.6: [Sullivan, Timmermann & White (1999)](https://www.kevinsheppard.com/files/teaching/mfe/advanced-econometrics/Sullivan_Timmermann_White.pdf){target="_blank"} apply White's Reality Check to technical rules, which challenges earlier positive results such as Brock, Lakonishok & LeBaron (1992). [Park & Irwin (2007)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=603481){target="_blank"} survey the whole technical-analysis literature, and their authors have nothing to sell. [Bhardwaj, Gorton & Rouwenhorst (2014)](https://www.nber.org/papers/w14424){target="_blank"} measure what investors received rather than what the strategy produced.
+
+§3: [Potters & Bouchaud (2006)](https://arxiv.org/abs/physics/0508104){target="_blank"} derive the gap between average gain and hit rate. [Bruder & Gaussel (2011)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2465623){target="_blank"}, in a white paper from the asset manager Lyxor, split P&L into a convex option profile and a running cost in continuous time. [Dao et al. (2016)](https://arxiv.org/abs/1607.02410){target="_blank"}, with several authors from the CFM study, express trend P&L as long-horizon minus short-horizon realised variance. Lo & MacKinlay (1988) give the variance-ratio test. [Fung & Hsieh (2001)](http://neumann.hec.ca/pages/nicolas.papageorgiou/qfm/papers/FungHsieh2001.pdf){target="_blank"} introduced the lookback-straddle model. [Muth (1960)](https://www.tandfonline.com/doi/abs/10.1080/01621459.1960.10482064){target="_blank"} established the optimality of exponential weighting.
+
+§4 and §5: [Levine & Pedersen (2016)](https://www.tandfonline.com/doi/pdf/10.2469/faj.v72.n3.3){target="_blank"} and [Beekhuizen & Hallerbach (2017)](https://www.ssrn.com/abstract=2604942){target="_blank"} show that the common trend rules are weightings of past returns. [Zakamulin (2017)](https://link.springer.com/book/10.1007/978-3-319-60970-6){target="_blank"} treats the same decomposition at book length, with an empirical study that controls for selection and costs. [Kim, Koh, Boyd & Gorinevsky (2009)](https://web.stanford.edu/~gorin/papers/l1_trend_filter.pdf){target="_blank"} introduce $\ell_1$ trend filtering. Lim, Zohren & Roberts (2019) train a network to output positions directly. Later work adds attention and change-point features.
+
+§6: [Baltas & Kosowski (2013)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2140091){target="_blank"} cover volatility estimators, turnover and signed correlations. Carver (2015) describes a complete system and recommends the fast and slow volatility blend. Baz and co-authors (2015) popularised the bump-shaped response. [Gârleanu & Pedersen (2013)](https://nbgarleanu.github.io/DynTrad.pdf){target="_blank"} solve the trading problem with quadratic costs. Frazzini, Israel & Moskowitz (2018) measure lower costs than the academic proxies, using their own firm's executions.
+
+§6.3 and §7: [Kim, Tse & Wald (2016)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2786955){target="_blank"} argue that volatility scaling produces much of the time-series momentum premium, and this remains disputed. [Harvey et al. (2018)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3175538){target="_blank"}, two of whose authors also wrote the Man AHL paper, document what volatility targeting does by asset class. On decay, the open question is whether the 2009–2019 returns reflect crowding and publication or a normal weak decade. Work from 2008 onward made the strategy measurable during that weak stretch, so it is also unclear how much of the formalisation describes a real premium and how much a data-snooped one.
+
+§8: the deflated Sharpe ratio is due to [Bailey & López de Prado (2014)](https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf){target="_blank"}, and Harvey and Liu argue on similar grounds for discounting reported $t$-statistics. The stationary block bootstrap is due to Politis and Romano.
+
+§9: [Kaminski & Lo (2014)](https://dspace.mit.edu/bitstream/handle/1721.1/114876/Lo_When%20Do%20Stop-Loss.pdf){target="_blank"} analyse when stop-loss rules add return. Grossman & Zhou (1993) solve the drawdown-constrained investment problem.
+
+**Recommended reading**
+
+1. [Moskowitz, Ooi & Pedersen (2012)](https://w4.stern.nyu.edu/facdir/lpederse/papers/TimeSeriesMomentum.pdf){target="_blank"}, for the empirical object.
+2. [Huang, Li, Wang & Zhou (2020)](https://ink.library.smu.edu.sg/context/lkcsb_research/article/7520/viewcontent/Time_series_momentum_JFE_sv.pdf){target="_blank"}, for the drift adjustment a time-series momentum test requires.
+3. [Dao et al. (2016)](https://arxiv.org/abs/1607.02410){target="_blank"}, for the P&L decomposition.
+4. [Potters & Bouchaud (2006)](https://arxiv.org/abs/physics/0508104){target="_blank"}, for the payoff distribution and the hit rate.
+5. [Beekhuizen & Hallerbach (2017)](https://www.ssrn.com/abstract=2604942){target="_blank"}, for the return weights of moving-average rules.
+6. Carver (2015), for the steps between these results and a working system.
+
+---
+
+# 12. References {#4-foundational-references}
+
+- **Babu, A., Levine, A., Ooi, Y. H., Pedersen, L. H. & Stamelos, E. (2020).** ["Trends Everywhere."](https://www.aqr.com/-/media/AQR/Documents/Insights/Journal-Article/AQR-Trends-Everywhere_JOIM.pdf) *Journal of Investment Management* 18(1), 52–68.
+- **Bailey, D. H. & López de Prado, M. (2014).** ["The Deflated Sharpe Ratio."](https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf) *Journal of Portfolio Management* 40(5), 94–107.
+- **Baltas, N. & Kosowski, R. (2013).** ["Demystifying Time-Series Momentum Strategies: Volatility Estimators, Trading Rules and Pairwise Correlations."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2140091) *Journal of Derivatives & Hedge Funds* 19(4), 289–310.
+- **Beekhuizen, P. & Hallerbach, W. G. (2017).** ["Uncovering Trend Rules."](https://www.ssrn.com/abstract=2604942) *Journal of Alternative Investments* 20(2), 28–38.
+- **Bhardwaj, G., Gorton, G. B. & Rouwenhorst, K. G. (2014).** ["Fooling Some of the People All of the Time: The Inefficient Performance and Persistence of Commodity Trading Advisors."](https://www.nber.org/papers/w14424) *Review of Financial Studies* 27(11), 3099–3132.
+- **Bruder, B. & Gaussel, N. (2011).** ["Risk-Return Analysis of Dynamic Investment Strategies."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2465623) Lyxor White Paper Series 7.
+- **Carver, R. (2015).** [📖](book-summaries/systematic_trading.html "Book abstract"){.book-summary} *Systematic Trading.* Harriman House.
+- **Dao, T.-L., Nguyen, T.-T., Deremble, C., Lempérière, Y., Bouchaud, J.-P. & Potters, M. (2016).** ["Tail protection for long investors: Trend convexity at work."](https://arxiv.org/abs/1607.02410) *Journal of Investment Strategies.*
+- **Fung, W. & Hsieh, D. A. (2001).** ["The Risk in Hedge Fund Strategies: Theory and Evidence from Trend Followers."](http://neumann.hec.ca/pages/nicolas.papageorgiou/qfm/papers/FungHsieh2001.pdf) *Review of Financial Studies* 14(2), 313–341. [[DOI]](https://doi.org/10.1093/rfs/14.2.313)
+- **Gârleanu, N. & Pedersen, L. H. (2013).** ["Dynamic Trading with Predictable Returns and Transaction Costs."](https://nbgarleanu.github.io/DynTrad.pdf) *Journal of Finance* 68(6), 2309–2340.
+- **Hamill, C., Rattray, S. & Van Hemert, O. (2016).** ["Trend Following: Equity and Bond Crisis Alpha."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2831926) Man AHL working paper.
+- **Harvey, C. R., Hoyle, E., Korgaonkar, R., Rattray, S., Sargaison, M. & Van Hemert, O. (2018).** ["The Impact of Volatility Targeting."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3175538) *Journal of Portfolio Management* 45(1), 14–33.
+- **Huang, D., Li, J., Wang, L. & Zhou, G. (2020).** ["Time series momentum: Is it there?"](https://ink.library.smu.edu.sg/context/lkcsb_research/article/7520/viewcontent/Time_series_momentum_JFE_sv.pdf) *Journal of Financial Economics* 135(3), 774–794.
+- **Hurst, B., Ooi, Y. H. & Pedersen, L. H. (2017).** ["A Century of Evidence on Trend-Following Investing."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2993026) *Journal of Portfolio Management* 44(1), 15–29.
+- **Kaminski, K. M. & Lo, A. W. (2014).** ["When Do Stop-Loss Rules Stop Losses?"](https://dspace.mit.edu/bitstream/handle/1721.1/114876/Lo_When%20Do%20Stop-Loss.pdf) *Journal of Financial Markets* 18, 234–254.
+- **Kim, A. Y., Tse, Y. & Wald, J. K. (2016).** ["Time series momentum and volatility scaling."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2786955) *Journal of Financial Markets* 30, 103–124.
+- **Kim, S.-J., Koh, K., Boyd, S. & Gorinevsky, D. (2009).** ["$\ell_1$ Trend Filtering."](https://web.stanford.edu/~gorin/papers/l1_trend_filter.pdf) *SIAM Review* 51(2), 339–360.
+- **Lempérière, Y., Deremble, C., Seager, P., Potters, M. & Bouchaud, J.-P. (2014).** ["Two centuries of trend following."](https://arxiv.org/abs/1404.3274) *Journal of Investment Strategies.*
+- **Levine, A. & Pedersen, L. H. (2016).** ["Which Trend Is Your Friend?"](https://www.tandfonline.com/doi/pdf/10.2469/faj.v72.n3.3) *Financial Analysts Journal* 72(3), 51–66.
+- **Lo, A. W. & MacKinlay, A. C. (1988).** "Stock Market Prices Do Not Follow Random Walks: Evidence from a Simple Specification Test." *Review of Financial Studies* 1(1), 41–66.
+- **Moskowitz, T. J., Ooi, Y. H. & Pedersen, L. H. (2012).** ["Time Series Momentum."](https://w4.stern.nyu.edu/facdir/lpederse/papers/TimeSeriesMomentum.pdf) *Journal of Financial Economics* 104(2), 228–250.
+- **Muth, J. F. (1960).** ["Optimal Properties of Exponentially Weighted Forecasts."](https://www.tandfonline.com/doi/abs/10.1080/01621459.1960.10482064) *Journal of the American Statistical Association* 55(290), 299–306. [paywalled]
+- **Park, C.-H. & Irwin, S. H. (2007).** ["What Do We Know About the Profitability of Technical Analysis?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=603481) *Journal of Economic Surveys* 21(4), 786–826.
+- **Potters, M. & Bouchaud, J.-P. (2006).** ["Trend followers lose more often than they gain."](https://arxiv.org/abs/physics/0508104) *Wilmott Magazine.*
+- **Sullivan, R., Timmermann, A. & White, H. (1999).** ["Data-Snooping, Technical Trading Rule Performance, and the Bootstrap."](https://www.kevinsheppard.com/files/teaching/mfe/advanced-econometrics/Sullivan_Timmermann_White.pdf) *Journal of Finance* 54(5), 1647–1691.
+- **Zakamulin, V. (2017).** [*Market Timing with Moving Averages: The Anatomy and Performance of Trading Rules.*](https://link.springer.com/book/10.1007/978-3-319-60970-6) Palgrave Macmillan. [paywalled]
 
 ---
 

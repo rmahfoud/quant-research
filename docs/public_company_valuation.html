@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.10.1" />
+  <meta name="generator" content="pandoc 3.13" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Robert Mahfoud" />
   <meta name="keywords" content="equity valuation, discounted cash
@@ -22,16 +22,16 @@ flow, financial statements, reverse DCF, residual income" />
 <meta property="og:url" content="https://rmahfoud.github.io/quant-research/public_company_valuation.html" />
 <meta property="og:locale" content="en_US" />
 <meta property="article:published_time" content="2026-10-21" />
-<meta property="article:modified_time" content="2026-10-21" />
+<meta property="article:modified_time" content="2026-12-30" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Public Company Valuation" />
 <meta name="twitter:description" content="Public-company valuation from financial statements, with worked models, professional practices, and limits of inference for individual investors." />
-<meta property="og:image" content="https://rmahfoud.github.io/quant-research/og/public_company_valuation.png?v=00c482398e" />
+<meta property="og:image" content="https://rmahfoud.github.io/quant-research/og/public_company_valuation.png?v=e70c8ec77a" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Public Company Valuation" />
-<meta name="twitter:image" content="https://rmahfoud.github.io/quant-research/og/public_company_valuation.png?v=00c482398e" />
+<meta name="twitter:image" content="https://rmahfoud.github.io/quant-research/og/public_company_valuation.png?v=e70c8ec77a" />
 <meta name="twitter:image:alt" content="Public Company Valuation" />
 <script type="application/ld+json">
 {
@@ -53,7 +53,7 @@ flow, financial statements, reverse DCF, residual income" />
     "name": "Robert Mahfoud"
   },
   "datePublished": "2026-10-21",
-  "dateModified": "2026-10-21",
+  "dateModified": "2026-12-30",
   "inLanguage": "en",
   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
   "isPartOf": {
@@ -63,7 +63,7 @@ flow, financial statements, reverse DCF, residual income" />
   },
   "image": {
     "@type": "ImageObject",
-    "url": "https://rmahfoud.github.io/quant-research/og/public_company_valuation.png?v=00c482398e",
+    "url": "https://rmahfoud.github.io/quant-research/og/public_company_valuation.png?v=e70c8ec77a",
     "width": 1200,
     "height": 630
   }
@@ -94,7 +94,10 @@ flow, financial statements, reverse DCF, residual income" />
 
 html {
 color: #1a1a1a;
+color: light-dark(#1a1a1a, #fdfdfd);
 background-color: #fdfdfd;
+background-color: light-dark(#fdfdfd, #1a1a1a);
+color-scheme: light dark;
 }
 body {
 margin: 0 auto;
@@ -119,11 +122,16 @@ font-size: 1.8em;
 }
 @media print {
 html {
-background-color: white;
+color-scheme: light only;
 }
-body {
+html, body, pre, code {
 background-color: transparent;
+}
+body, a, a:visited, blockquote {
 color: black;
+}
+pre, code {
+padding: 0;
 }
 p, h2, h3 {
 orphans: 3;
@@ -136,11 +144,8 @@ page-break-after: avoid;
 p {
 margin: 1em 0;
 }
-a {
-color: #1a1a1a;
-}
-a:visited {
-color: #1a1a1a;
+a, a:visited {
+color: inherit;
 }
 img {
 max-width: 100%;
@@ -169,8 +174,11 @@ margin-top: 0;
 blockquote {
 margin: 1em 0 1em 1.7em;
 padding-left: 1em;
-border-left: 2px solid #e6e6e6;
+border-left: 2px solid;
+border-color: #e6e6e6;
+border-color: light-dark(#e6e6e6, #4c4c4c);
 color: #606060;
+color: light-dark(#606060, #b6b6b6);
 }
 code {
 white-space: pre-wrap;
@@ -194,7 +202,7 @@ overflow: visible;
 }
 hr {
 border: none;
-border-top: 1px solid #1a1a1a;
+border-top: 1px solid currentColor;
 height: 1px;
 margin: 1em 0;
 }
@@ -211,11 +219,11 @@ margin-bottom: 0.75em;
 }
 tbody {
 margin-top: 0.5em;
-border-top: 1px solid #1a1a1a;
-border-bottom: 1px solid #1a1a1a;
+border-top: 1px solid currentColor;
+border-bottom: 1px solid currentColor;
 }
 th {
-border-top: 1px solid #1a1a1a;
+border-top: 1px solid currentColor;
 padding: 0.25em 0.5em 0.25em 0.5em;
 }
 td {
@@ -1065,7 +1073,8 @@ recurring errors</a></li>
 evaluation</a></li>
 <li><a href="#synthesis" id="toc-synthesis">10. Synthesis and
 implementation roadmap</a></li>
-<li><a href="#bibliography" id="toc-bibliography">Bibliography</a></li>
+<li><a href="#literature" id="toc-literature">Literature</a></li>
+<li><a href="#bibliography" id="toc-bibliography">References</a></li>
 <li><a href="#concepts" id="toc-concepts">Concepts and
 prerequisites</a></li>
 <li><a href="#subject-index" id="toc-subject-index">Subject
@@ -1128,9 +1137,11 @@ date: October 20, 2026.</p>
 forecasts. Sections 4–6 compare methods and construct a complete
 numerical valuation. Sections 7–9 cover professional workflow, sector
 adjustments, and limits of inference. Section 10 gives a decision
-procedure. The concepts appendix supplies prerequisites. A practitioner
-with limited time can start with Sections 2, 6, 7, and 10, then return
-to the derivations.</p>
+procedure. A Literature section and the References follow it. The body
+does not depend on the Literature section, so a reader can skip it. The
+concepts appendix supplies prerequisites. A practitioner with limited
+time can start with Sections 2, 6, 7, and 10, then return to the
+derivations.</p>
 <p><strong>Objectives.</strong> Reconstruct usable financial statements,
 connect growth to reinvestment, select a model, reconcile enterprise and
 equity value, and document a range of conditional estimates. Separate an
@@ -1259,9 +1270,8 @@ flows in the numerator.</p>
 <p>For a business whose free cash flow to all capital providers in year
 <span class="math inline">\(t\)</span> is <span class="math inline">\(F_t\)</span>, a constant-rate finite-horizon
 representation is</p>
-<p><span class="math display">\[
-V_0=\sum_{t=1}^{T}\frac{F_t}{(1+k)^t}+\frac{TV_T}{(1+k)^T}. \tag{1}
-\]</span></p>
+<p><span class="math display">\[V_0=\sum_{t=1}^{T}\frac{F_t}{(1+k)^t}+\frac{TV_T}{(1+k)^T}.
+\tag{1}\]</span></p>
 <p>The discount rate <span class="math inline">\(k\)</span> must
 correspond to the risk and financing assumptions of those cash flows.
 Terminal value <span class="math inline">\(TV_T\)</span> represents
@@ -1281,9 +1291,8 @@ operating business available to its capital providers. <strong>Common
 equity value</strong> is the remainder attributable to common
 shareholders after recognizing financing and nonoperating assets. In a
 simplified company,</p>
-<p><span class="math display">\[
-E_0=V_0+C-D-L,\qquad v_0=E_0/N. \tag{2}
-\]</span></p>
+<p><span class="math display">\[E_0=V_0+C-D-L,\qquad v_0=E_0/N.
+\tag{2}\]</span></p>
 <p>Here <span class="math inline">\(C\)</span> includes only excess cash
 and separately valued nonoperating assets. Required operating cash stays
 within the operating model. Debt <span class="math inline">\(D\)</span>
@@ -1314,15 +1323,15 @@ differ in which variables the analyst forecasts most directly.</p>
 <p>The historical shift toward cash-flow analysis clarified the role of
 investment, but did not remove estimation problems. Forecasting distant
 cash flows can require more unsupported detail than forecasting
-near-term earnings and book equity. <a href="https://business.columbia.edu/faculty/research/comparison-dividend-cash-flow-and-earnings-approaches-equity-valuation" target="_blank">Penman and Sougiannis (1998)</a> compare finite-horizon
-dividend, cash-flow, and earnings implementations. Their evidence
-compares forecast implementations while preserving the underlying
-present-value identities. Section 4 explains the assumptions under which
-the representations agree.</p>
-<p>The <a href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/equity-valuation-applications-and-processes" target="_blank">CFA Institute valuation-process reading</a>
-distinguishes valuation purposes and model selection. Professional
-labels do not guarantee a model is suitable for a particular company.
-The economic claim and available evidence determine that choice.</p>
+near-term earnings and book equity. A comparison of finite-horizon
+dividend, cash-flow, and earnings implementations tests the forecasts
+that each one uses. It leaves the underlying present-value identities
+intact. Section 4 explains the assumptions under which the
+representations agree.</p>
+<p>A valuation process distinguishes the purpose of the valuation from
+the selection of the model. Professional labels do not guarantee a model
+is suitable for a particular company. The economic claim and available
+evidence determine that choice.</p>
 <blockquote>
 <h3 id="key-takeaways">§1 Key takeaways</h3>
 <ol type="1">
@@ -1344,8 +1353,7 @@ the annual report on Form 10-K provides audited statements and notes.
 Quarterly reports on Form 10-Q update them. Current reports, earnings
 releases, proxy statements, and investor presentations add events,
 management forecasts, compensation terms, and operating measures.
-Foreign issuers may use Form 20-F and Form 6-K. The <a href="https://www.sec.gov/investor/pubs/begfinstmtguide.htm" target="_blank">SEC financial-statement guide</a> explains the
-statements and the role of management discussion.</p>
+Foreign issuers may use Form 20-F and Form 6-K.</p>
 <p><strong>[Practice]</strong> Use filings as the reference for reported
 accounts, then use presentations and calls to understand the operating
 drivers. An audit gives assurance about financial reporting within its
@@ -1397,11 +1405,11 @@ performance by separating accounting timing, unusual events, and
 activities outside the forecasted business. Every adjustment needs a
 reconciliation to reported results. Keep reported, management-adjusted,
 and analyst-adjusted measures in separate columns.</p>
-<p>The SEC’s <a href="https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures" target="_blank">non-GAAP guidance</a> discusses misleading adjustments
-and presentation. Compliance alone does not make an adjusted measure
-economically suitable for valuation. A company can incur different
-restructuring programs every year. Removing every program would omit a
-recurring expected cost.</p>
+<p>Regulatory staff guidance on non-GAAP measures addresses misleading
+adjustments and presentation. Compliance alone does not make an adjusted
+measure economically suitable for valuation. A company can incur
+different restructuring programs every year. Removing every program
+would omit a recurring expected cost.</p>
 <p>A finite legal settlement may justify removing its expense from
 future operating margins while retaining the unpaid settlement as a cash
 claim. A plant closure can reduce future costs, but its severance and
@@ -1533,9 +1541,8 @@ connects earnings to cash</h3>
 <p>After-tax operating profit <span class="math inline">\(A_t\)</span>,
 also called net operating profit after tax (NOPAT), starts from revenue
 <span class="math inline">\(R_t\)</span>, operating margin <span class="math inline">\(m_t\)</span>, and an operating cash tax rate <span class="math inline">\(\tau_t\)</span>:</p>
-<p><span class="math display">\[
-A_t=R_t m_t(1-\tau_t),\qquad F_t=A_t-I_t. \tag{3}
-\]</span></p>
+<p><span class="math display">\[A_t=R_t m_t(1-\tau_t),\qquad
+F_t=A_t-I_t. \tag{3}\]</span></p>
 <p>Net operating reinvestment <span class="math inline">\(I_t\)</span>
 equals capital expenditure less depreciation, plus the increase in
 operating working capital, with other operating investments added when
@@ -1561,9 +1568,8 @@ profit <span class="math inline">\(A_t\)</span> and nonzero incremental
 return <span class="math inline">\(q\)</span>, define the reinvestment
 fraction as <span class="math inline">\(b=I_t/A_t\)</span>. Dividing the
 profit increase by current profit gives</p>
-<p><span class="math display">\[
-g=\frac{A_{t+1}-A_t}{A_t}=qb,\qquad b=g/q. \tag{4}
-\]</span></p>
+<p><span class="math display">\[g=\frac{A_{t+1}-A_t}{A_t}=qb,\qquad
+b=g/q. \tag{4}\]</span></p>
 <p>If <span class="math inline">\(q=0\)</span>, investment produces no
 profit growth in this model, and <span class="math inline">\(g/q\)</span> cannot determine reinvestment. This
 derivation assumes stable incremental returns, a one-period
@@ -1635,8 +1641,7 @@ value among financing claims.</p>
 <p><strong>Definition.</strong> Forecast free cash flow to the firm
 (FCFF), <span class="math inline">\(F_t\)</span>, using Equation (3),
 discount it at the weighted average cost of capital (WACC), and apply
-Equation (2). The <a href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/free-cash-flow-valuation" target="_blank">CFA Institute FCFF reading</a> presents the standard
-firm and equity cash-flow models.</p>
+Equation (2).</p>
 <p><strong>Assumptions.</strong> Operating cash flows exclude financing
 payments. WACC reflects the financing policy, cash-flow risk, and
 currency. A constant WACC approximates those relationships over the
@@ -1704,23 +1709,19 @@ its change equals net income <span class="math inline">\(NI_t\)</span>
 less net distributions <span class="math inline">\(d_t\)</span>. Define
 residual income <span class="math inline">\(RI_t\)</span> as profit
 after charging the required return on beginning book equity:</p>
-<p><span class="math display">\[
-B_t=B_{t-1}+NI_t-d_t,\qquad RI_t=NI_t-k_e B_{t-1}. \tag{5}
-\]</span></p>
+<p><span class="math display">\[B_t=B_{t-1}+NI_t-d_t,\qquad
+RI_t=NI_t-k_e B_{t-1}. \tag{5}\]</span></p>
 <p>Substitute <span class="math inline">\(d_t=NI_t+B_{t-1}-B_t\)</span>
 into a dividend valuation. The discounted book-value terms cancel across
 consecutive years. With a finite horizon and terminal equity value <span class="math inline">\(E_T\)</span>, the result is</p>
-<p><span class="math display">\[
-E_0=B_0+\sum_{t=1}^{T}\frac{RI_t}{(1+k_e)^t}
-+\frac{E_T-B_T}{(1+k_e)^T}. \tag{6}
-\]</span></p>
+<p><span class="math display">\[E_0=B_0+\sum_{t=1}^{T}\frac{RI_t}{(1+k_e)^t}
++\frac{E_T-B_T}{(1+k_e)^T}. \tag{6}\]</span></p>
 <p>Thus book equity is a starting accounting quantity, and future
 residual income explains the excess or shortfall in economic value. At a
 finite horizon, the terminal term vanishes only if terminal equity value
 equals terminal book equity. An infinite-horizon version instead
 requires the discounted difference to approach zero, as Appendix A.3
-specifies. The <a href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/residual-income-valuation" target="_blank">CFA Institute residual-income reading</a> develops this
-framework and its accounting qualifications.</p>
+specifies.</p>
 <p><strong>Assumptions.</strong> Earnings and book equity must
 reconcile. Items recognized directly in equity require adjustments, and
 the terminal residual must remain consistent with the distribution
@@ -1758,8 +1759,7 @@ financial claims.</p>
 cash-flow, or asset measure by a comparable ratio. Price-to-earnings
 (P/E) pairs common equity value with common earnings. Enterprise value
 to earnings before interest, tax, depreciation, and amortization
-(EV/EBITDA) pairs operating value with a pre-financing measure. The <a href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/market-based-valuation-price-enterprise-value-multiples" target="_blank">CFA Institute multiples reading</a> surveys these ratios
-and adjustments.</p>
+(EV/EBITDA) pairs operating value with a pre-financing measure.</p>
 <p><strong>Assumptions.</strong> Peers have comparable growth, returns
 on capital, risk, accounting, and measurement periods. Their prices
 provide a relevant reference. Identical industry codes do not establish
@@ -1785,9 +1785,8 @@ cross-check or an explicit relative-price thesis. Use transaction
 multiples only when the deal economics fit the valuation purpose.</p>
 <p>A justified multiple can also come from fundamentals. Under perpetual
 stable growth, Equation (4) implies</p>
-<p><span class="math display">\[
-\frac{V_0}{A_1}=\frac{1-g/q}{k-g}. \tag{7}
-\]</span></p>
+<p><span class="math display">\[\frac{V_0}{A_1}=\frac{1-g/q}{k-g}.
+\tag{7}\]</span></p>
 <p>At <span class="math inline">\(g=3\%\)</span>, <span class="math inline">\(q=12\%\)</span>, and <span class="math inline">\(k=9\%\)</span>, the ratio is 12.5 times next-year
 after-tax operating profit. The same growth with <span class="math inline">\(q=6\%\)</span> gives 8.33 times. Growth alone
 cannot justify a multiple. The investment needed to produce it changes
@@ -1988,9 +1987,8 @@ claim</h3>
 <p>A discount rate expresses compensation for time and risk within a
 valuation model. An analyst commonly estimates the cost of equity
 through the capital asset pricing model (CAPM):</p>
-<p><span class="math display">\[
-k_e=r+\beta ERP,\qquad k=w_e k_e+w_d k_d(1-\tau). \tag{8}
-\]</span></p>
+<p><span class="math display">\[k_e=r+\beta ERP,\qquad k=w_e k_e+w_d
+k_d(1-\tau). \tag{8}\]</span></p>
 <p>The risk-free rate <span class="math inline">\(r\)</span> matches the
 cash-flow currency and relevant horizon. Equity beta <span class="math inline">\(\beta\)</span> measures exposure to market
 returns, and <span class="math inline">\(ERP\)</span> is the expected
@@ -2005,11 +2003,11 @@ adjusts for financing and business differences. A corporate hurdle rate
 can exceed estimated market cost of capital. That hurdle expresses an
 investment policy and should not automatically become a claim about
 market value.</p>
-<p><a href="https://scholars.duke.edu/publication/774079" target="_blank">Graham and Harvey (2001)</a> document corporate finance
-practices through a CFO survey. Such evidence supports statements about
-corporate methods, not their accuracy in valuing listed shares. <a href="https://www.nber.org/papers/w29841" target="_blank">Graham
-(2022)</a> documents continued differences between theoretical
-prescriptions and managerial rules. These surveys establish adoption
+<p>Surveys of chief financial officers record corporate finance practice
+(<a href="https://scholars.duke.edu/publication/774079" target="_blank">Graham &amp; Harvey, 2001</a>). Such evidence supports
+statements about corporate methods, not their accuracy in valuing listed
+shares. Managerial rules continue to differ from theoretical
+prescriptions (<a href="https://www.nber.org/papers/w29841" target="_blank">Graham, 2022</a>). These surveys establish adoption
 rates rather than valuation accuracy.</p>
 <p>Currency and inflation must match. Nominal dollar cash flows require
 a nominal dollar rate. A real model removes inflation from both cash
@@ -2040,13 +2038,10 @@ valuation.</p>
 terminal value from sustainable operations</h3>
 <p>For cash flow growing at constant rate <span class="math inline">\(g\)</span>, the post-horizon value is a geometric
 series. Its first payment arrives in year <span class="math inline">\(T+1\)</span>. For annual rates <span class="math inline">\(k&gt;-1\)</span> and <span class="math inline">\(g&gt;-1\)</span>, the series converges when <span class="math inline">\(k&gt;g\)</span>. Summing it gives</p>
-<p><span class="math display">\[
-TV_T=\frac{F_{T+1}}{k-g}
-=\frac{A_{T+1}(1-g/q)}{k-g}. \tag{9}
-\]</span></p>
+<p><span class="math display">\[TV_T=\frac{F_{T+1}}{k-g}
+=\frac{A_{T+1}(1-g/q)}{k-g}. \tag{9}\]</span></p>
 <p>The second equality uses Equation (4) and assumes stable operating
-profitability and return on new capital. Damodaran’s <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/growth.htm" target="_blank">growth discussion</a> and <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/stablegrowthrate.htm" target="_blank">terminal-growth discussion</a> describe the required
-links between growth and reinvestment.</p>
+profitability and return on new capital.</p>
 <p>A terminal growth rate must fit the currency’s long-run inflation and
 the company’s eventual scale. A company cannot outgrow its relevant
 economy indefinitely while remaining a bounded share of that economy. A
@@ -2365,17 +2360,16 @@ workflow</h2>
 <h3 id="evidence-about-professional-methods">7.1 Evidence about
 professional methods</h3>
 <p>Professional analysts use both present-value methods and market
-multiples. <a href="https://onlinelibrary.wiley.com/doi/10.1002/rfe.1040" target="_blank">Pinto, Robinson, and Stowe (2019)</a> study valuation
-practice using 1,980 completed questionnaires. Their survey supports the
-coexistence of methods. It does not establish that the most frequently
-selected model produces the best forecasts or investment returns.</p>
-<p><a href="https://onlinelibrary.wiley.com/doi/abs/10.1111/1475-679X.12067" target="_blank">Brown, Call, Clement, and Sharp (2015)</a> examine
-sell-side analysts through a survey and interviews. Their work shows
-that analyst activity includes information gathering and relationships
-as well as modeling. A research report is the visible output of a
-broader process. Access to management can clarify operating details, but
-it also creates dependence on the source whose claims the analyst must
-evaluate.</p>
+multiples. A survey of valuation practice with 1,980 completed
+questionnaires supports the coexistence of methods (<a href="https://onlinelibrary.wiley.com/doi/10.1002/rfe.1040" target="_blank">Pinto, Robinson &amp; Stowe, 2019</a>). It does not
+establish that the most frequently selected model produces the best
+forecasts or investment returns.</p>
+<p>Survey and interview evidence on sell-side analysts shows that their
+activity includes information gathering and relationships as well as
+modeling (<a href="https://onlinelibrary.wiley.com/doi/abs/10.1111/1475-679X.12067" target="_blank">Brown, Call, Clement &amp; Sharp, 2015</a>). A research
+report is the visible output of a broader process. Access to management
+can clarify operating details, but it also creates dependence on the
+source whose claims the analyst must evaluate.</p>
 <p><strong>[Practice]</strong> A typical fundamental workflow combines
 historical accounts, operating forecasts, a valuation range, comparisons
 with expectations, and a written investment thesis. The exact emphasis
@@ -2498,8 +2492,8 @@ revisions.</li>
 fund assets that earn interest, so treating all deposits as ordinary
 corporate debt in an industrial FCFF model can be uninformative. Equity
 distributions depend on asset quality, funding cost, and regulatory
-capital. Damodaran’s <a href="https://people.stern.nyu.edu/adamodar/pdfiles/eqnotes/finsvc.pdf" target="_blank">financial-services valuation materials</a> explain why
-equity-based methods often fit these firms better.</p>
+capital. For these reasons, equity-based methods often fit these firms
+better.</p>
 <p>For a bank, forecast net interest income, fees, operating costs,
 credit losses, and required capital. Growth in lending can require
 retained equity even when accounting earnings are positive. Residual
@@ -2519,14 +2513,13 @@ rates, and net asset value. A capitalization rate divides stabilized
 annual property operating income by property value. It is not
 interchangeable with a DCF discount rate because growth and future
 investment affect the relationship.</p>
-<p>Nareit’s <a href="https://www.reit.com/glossary/funds-operation-ffo" target="_blank">FFO definition</a> supplies an industry convention for
-funds from operations. Nareit is an industry association, so this source
-defines its measure rather than providing independent evidence of
-valuation performance. FFO adjusts accounting earnings for specified
-real estate items, but it does not equal cash available after every
-maintenance cost. Adjusted FFO measures require checking
-company-specific deductions for recurring capital spending, leasing
-commissions, and tenant improvements.</p>
+<p>Funds from operations (FFO) is an industry convention (<a href="https://www.reit.com/glossary/funds-operation-ffo" target="_blank">Nareit definition</a>). Nareit is an industry
+association, so its definition states the measure and provides no
+independent evidence of valuation performance. FFO adjusts accounting
+earnings for specified real estate items, but it does not equal cash
+available after every maintenance cost. Adjusted FFO measures require
+checking company-specific deductions for recurring capital spending,
+leasing commissions, and tenant improvements.</p>
 <p>A mine, oil field, patent, or concession may have a finite economic
 life. Forecast production or revenue over that life, include closure or
 restoration obligations, and value residual assets explicitly. Applying
@@ -2718,15 +2711,13 @@ disagreement</h3>
 <p><strong>[Contested]</strong> A low market price relative to a
 valuation model can reflect mispricing, omitted risk, or mistaken
 forecasts. Observed returns alone rarely identify which explanation
-dominated. <a href="https://www.aeaweb.org/articles?id=10.1257/0895330042162430" target="_blank">Fama and French (2004)</a> review the empirical problems
-of CAPM. Those problems weaken confidence in precise discount-rate
-estimates, but they do not imply that risk has no price.</p>
-<p><a href="https://web.stanford.edu/~piazzesi/Reading/ShleiferVishny1997.pdf" target="_blank">Shleifer and Vishny (1997)</a> explain how financing
-constraints and interim losses can limit arbitrage. <a href="https://www.nber.org/papers/w15821" target="_blank">Gromb and
-Vayanos (2010)</a> review this theory. These mechanisms permit pricing
-discrepancies to persist. These constraints alone establish neither a
-pricing error in a particular stock nor an opportunity to profit before
-the discrepancy changes.</p>
+dominated. CAPM has empirical problems. Those problems weaken confidence
+in precise discount-rate estimates, but they do not imply that risk has
+no price.</p>
+<p>Financing constraints and interim losses can limit arbitrage. These
+mechanisms permit pricing discrepancies to persist. These constraints
+alone establish neither a pricing error in a particular stock nor an
+opportunity to profit before the discrepancy changes.</p>
 <p>An individual investor can possess useful local or industry
 knowledge, but a claimed advantage needs an observable implication.
 <strong>[Hypothesis]</strong> A practitioner who understands a
@@ -2820,7 +2811,7 @@ and its valuation.</p>
 <p>Figure 1 maps observable business conditions to initial model
 choices. The choices identify an initial method whose assumptions still
 require supporting evidence.</p>
-<p><img role="img" aria-label src="data:image/svg+xml;base64,PHN2ZyBpZD0ibXktc3ZnIiB3aWR0aD0iMTAwJSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgc3R5bGU9Im1heC13aWR0aDogODQyLjgwNXB4OyBiYWNrZ3JvdW5kLWNvbG9yOiB3aGl0ZTsiIHZpZXdCb3g9Ii04IC04IDg0Mi44MDQ2ODc1IDEyMDIuMTg3NSIgcm9sZT0iZ3JhcGhpY3MtZG9jdW1lbnQgZG9jdW1lbnQiIGFyaWEtcm9sZWRlc2NyaXB0aW9uPSJmbG93Y2hhcnQtdjIiPjxzdHlsZT4jbXktc3Zne2ZvbnQtZmFtaWx5OiJ0cmVidWNoZXQgbXMiLHZlcmRhbmEsYXJpYWwsc2Fucy1zZXJpZjtmb250LXNpemU6MTZweDtmaWxsOiMzMzM7fSNteS1zdmcgLmVycm9yLWljb257ZmlsbDojNTUyMjIyO30jbXktc3ZnIC5lcnJvci10ZXh0e2ZpbGw6IzU1MjIyMjtzdHJva2U6IzU1MjIyMjt9I215LXN2ZyAuZWRnZS10aGlja25lc3Mtbm9ybWFse3N0cm9rZS13aWR0aDoycHg7fSNteS1zdmcgLmVkZ2UtdGhpY2tuZXNzLXRoaWNre3N0cm9rZS13aWR0aDozLjVweDt9I215LXN2ZyAuZWRnZS1wYXR0ZXJuLXNvbGlke3N0cm9rZS1kYXNoYXJyYXk6MDt9I215LXN2ZyAuZWRnZS1wYXR0ZXJuLWRhc2hlZHtzdHJva2UtZGFzaGFycmF5OjM7fSNteS1zdmcgLmVkZ2UtcGF0dGVybi1kb3R0ZWR7c3Ryb2tlLWRhc2hhcnJheToyO30jbXktc3ZnIC5tYXJrZXJ7ZmlsbDojMzMzMzMzO3N0cm9rZTojMzMzMzMzO30jbXktc3ZnIC5tYXJrZXIuY3Jvc3N7c3Ryb2tlOiMzMzMzMzM7fSNteS1zdmcgc3Zne2ZvbnQtZmFtaWx5OiJ0cmVidWNoZXQgbXMiLHZlcmRhbmEsYXJpYWwsc2Fucy1zZXJpZjtmb250LXNpemU6MTZweDt9I215LXN2ZyAubGFiZWx7Zm9udC1mYW1pbHk6InRyZWJ1Y2hldCBtcyIsdmVyZGFuYSxhcmlhbCxzYW5zLXNlcmlmO2NvbG9yOiMzMzM7fSNteS1zdmcgLmNsdXN0ZXItbGFiZWwgdGV4dHtmaWxsOiMzMzM7fSNteS1zdmcgLmNsdXN0ZXItbGFiZWwgc3BhbiwjbXktc3ZnIHB7Y29sb3I6IzMzMzt9I215LXN2ZyAubGFiZWwgdGV4dCwjbXktc3ZnIHNwYW4sI215LXN2ZyBwe2ZpbGw6IzMzMztjb2xvcjojMzMzO30jbXktc3ZnIC5ub2RlIHJlY3QsI215LXN2ZyAubm9kZSBjaXJjbGUsI215LXN2ZyAubm9kZSBlbGxpcHNlLCNteS1zdmcgLm5vZGUgcG9seWdvbiwjbXktc3ZnIC5ub2RlIHBhdGh7ZmlsbDojRUNFQ0ZGO3N0cm9rZTojOTM3MERCO3N0cm9rZS13aWR0aDoxcHg7fSNteS1zdmcgLmZsb3djaGFydC1sYWJlbCB0ZXh0e3RleHQtYW5jaG9yOm1pZGRsZTt9I215LXN2ZyAubm9kZSAua2F0ZXggcGF0aHtmaWxsOiMwMDA7c3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOjFweDt9I215LXN2ZyAubm9kZSAubGFiZWx7dGV4dC1hbGlnbjpjZW50ZXI7fSNteS1zdmcgLm5vZGUuY2xpY2thYmxle2N1cnNvcjpwb2ludGVyO30jbXktc3ZnIC5hcnJvd2hlYWRQYXRoe2ZpbGw6IzMzMzMzMzt9I215LXN2ZyAuZWRnZVBhdGggLnBhdGh7c3Ryb2tlOiMzMzMzMzM7c3Ryb2tlLXdpZHRoOjIuMHB4O30jbXktc3ZnIC5mbG93Y2hhcnQtbGlua3tzdHJva2U6IzMzMzMzMztmaWxsOm5vbmU7fSNteS1zdmcgLmVkZ2VMYWJlbHtiYWNrZ3JvdW5kLWNvbG9yOiNlOGU4ZTg7dGV4dC1hbGlnbjpjZW50ZXI7fSNteS1zdmcgLmVkZ2VMYWJlbCByZWN0e29wYWNpdHk6MC41O2JhY2tncm91bmQtY29sb3I6I2U4ZThlODtmaWxsOiNlOGU4ZTg7fSNteS1zdmcgLmxhYmVsQmtne2JhY2tncm91bmQtY29sb3I6cmdiYSgyMzIsIDIzMiwgMjMyLCAwLjUpO30jbXktc3ZnIC5jbHVzdGVyIHJlY3R7ZmlsbDojZmZmZmRlO3N0cm9rZTojYWFhYTMzO3N0cm9rZS13aWR0aDoxcHg7fSNteS1zdmcgLmNsdXN0ZXIgdGV4dHtmaWxsOiMzMzM7fSNteS1zdmcgLmNsdXN0ZXIgc3BhbiwjbXktc3ZnIHB7Y29sb3I6IzMzMzt9I215LXN2ZyBkaXYubWVybWFpZFRvb2x0aXB7cG9zaXRpb246YWJzb2x1dGU7dGV4dC1hbGlnbjpjZW50ZXI7bWF4LXdpZHRoOjIwMHB4O3BhZGRpbmc6MnB4O2ZvbnQtZmFtaWx5OiJ0cmVidWNoZXQgbXMiLHZlcmRhbmEsYXJpYWwsc2Fucy1zZXJpZjtmb250LXNpemU6MTJweDtiYWNrZ3JvdW5kOmhzbCg4MCwgMTAwJSwgOTYuMjc0NTA5ODAzOSUpO2JvcmRlcjoxcHggc29saWQgI2FhYWEzMztib3JkZXItcmFkaXVzOjJweDtwb2ludGVyLWV2ZW50czpub25lO3otaW5kZXg6MTAwO30jbXktc3ZnIC5mbG93Y2hhcnRUaXRsZVRleHR7dGV4dC1hbmNob3I6bWlkZGxlO2ZvbnQtc2l6ZToxOHB4O2ZpbGw6IzMzMzt9I215LXN2ZyA6cm9vdHstLW1lcm1haWQtZm9udC1mYW1pbHk6InRyZWJ1Y2hldCBtcyIsdmVyZGFuYSxhcmlhbCxzYW5zLXNlcmlmO308L3N0eWxlPjxnPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtcG9pbnRFbmQiIGNsYXNzPSJtYXJrZXIgZmxvd2NoYXJ0IiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjYiIHJlZlk9IjUiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjEyIiBtYXJrZXJIZWlnaHQ9IjEyIiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0gMCAwIEwgMTAgNSBMIDAgMTAgeiIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMTsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiLz48L21hcmtlcj48bWFya2VyIGlkPSJteS1zdmdfZmxvd2NoYXJ0LXBvaW50U3RhcnQiIGNsYXNzPSJtYXJrZXIgZmxvd2NoYXJ0IiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjQuNSIgcmVmWT0iNSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iMTIiIG1hcmtlckhlaWdodD0iMTIiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTSAwIDUgTCAxMCAxMCBMIDEwIDAgeiIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMTsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiLz48L21hcmtlcj48bWFya2VyIGlkPSJteS1zdmdfZmxvd2NoYXJ0LWNpcmNsZUVuZCIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iMTEiIHJlZlk9IjUiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjExIiBtYXJrZXJIZWlnaHQ9IjExIiBvcmllbnQ9ImF1dG8iPjxjaXJjbGUgY3g9IjUiIGN5PSI1IiByPSI1IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAxOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtY2lyY2xlU3RhcnQiIGNsYXNzPSJtYXJrZXIgZmxvd2NoYXJ0IiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9Ii0xIiByZWZZPSI1IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSIxMSIgbWFya2VySGVpZ2h0PSIxMSIgb3JpZW50PSJhdXRvIj48Y2lyY2xlIGN4PSI1IiBjeT0iNSIgcj0iNSIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMTsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiLz48L21hcmtlcj48bWFya2VyIGlkPSJteS1zdmdfZmxvd2NoYXJ0LWNyb3NzRW5kIiBjbGFzcz0ibWFya2VyIGNyb3NzIGZsb3djaGFydCIgdmlld0JveD0iMCAwIDExIDExIiByZWZYPSIxMiIgcmVmWT0iNS4yIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSIxMSIgbWFya2VySGVpZ2h0PSIxMSIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNIDEsMSBsIDksOSBNIDEwLDEgbCAtOSw5IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAyOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtY3Jvc3NTdGFydCIgY2xhc3M9Im1hcmtlciBjcm9zcyBmbG93Y2hhcnQiIHZpZXdCb3g9IjAgMCAxMSAxMSIgcmVmWD0iLTEiIHJlZlk9IjUuMiIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iMTEiIG1hcmtlckhlaWdodD0iMTEiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTSAxLDEgbCA5LDkgTSAxMCwxIGwgLTksOSIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMjsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiLz48L21hcmtlcj48ZyBjbGFzcz0icm9vdCI+PGcgY2xhc3M9ImNsdXN0ZXJzIi8+PGcgY2xhc3M9ImVkZ2VQYXRocyI+PHBhdGggZD0iTTQxNi45NDMsNTJMNDE2Ljk0Myw1Ni4xNjdDNDE2Ljk0Myw2MC4zMzMsNDE2Ljk0Myw2OC42NjcsNDE3LjAwOSw3Ni4yQzQxNy4wNzUsODMuNzM0LDQxNy4yMDcsOTAuNDY3LDQxNy4yNzMsOTMuODM0TDQxNy4zMzksOTcuMjAxIiBpZD0iTC1BLUItMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtQSBMRS1CIiBzdHlsZT0iZmlsbDpub25lOyIgbWFya2VyLWVuZD0idXJsKCNteS1zdmdfZmxvd2NoYXJ0LXBvaW50RW5kKSIvPjxwYXRoIGQ9Ik0zNTEuMjI2LDIxOS45NzhMMzA3Ljg4MiwyMzYuNjM5QzI2NC41MzcsMjUzLjMsMTc3Ljg0OSwyODYuNjIzLDEzNC41MDQsMzIxLjIzM0M5MS4xNiwzNTUuODQyLDkxLjE2LDM5MS43NCw5MS4xNiw0MjcuNjM3QzkxLjE2LDQ2My41MzQsOTEuMTYsNDk5LjQzMSw5MS4xNiw1MzguOTNDOTEuMTYsNTc4LjQzLDkxLjE2LDYyMS41MzEsOTEuMTYsNjY0LjYzM0M5MS4xNiw3MDcuNzM0LDkxLjE2LDc1MC44MzYsOTEuMTYsNzc3LjIxMkM5MS4xNiw4MDMuNTg4LDkxLjE2LDgxMy4yMzgsOTEuMTYsODE4LjA2M0w5MS4xNiw4MjIuODg4IiBpZD0iTC1CLUMtMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtQiBMRS1DIiBzdHlsZT0iZmlsbDpub25lOyIgbWFya2VyLWVuZD0idXJsKCNteS1zdmdfZmxvd2NoYXJ0LXBvaW50RW5kKSIvPjxwYXRoIGQ9Ik00NjEuMDczLDI0Mi41NjZMNDcyLjczNCwyNTUuNDYyQzQ4NC4zOTYsMjY4LjM1OSw1MDcuNzE4LDI5NC4xNTIsNTE5LjQ1LDMxMS45NTdDNTMxLjE4MiwzMjkuNzYyLDUzMS4zMjQsMzM5LjU3OSw1MzEuMzk0LDM0NC40ODdMNTMxLjQ2NSwzNDkuMzk2IiBpZD0iTC1CLUQtMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtQiBMRS1EIiBzdHlsZT0iZmlsbDpub25lOyIgbWFya2VyLWVuZD0idXJsKCNteS1zdmdfZmxvd2NoYXJ0LXBvaW50RW5kKSIvPjxwYXRoIGQ9Ik00ODIuODYzLDQ1Mi45MDFMNDU1LjYxMiw0NjYuNjM5QzQyOC4zNjEsNDgwLjM3NiwzNzMuODU4LDUwNy44NTIsMzQ2LjYwNyw1NDMuMTQxQzMxOS4zNTUsNTc4LjQzLDMxOS4zNTUsNjIxLjUzMSwzMTkuMzU1LDY2NC42MzNDMzE5LjM1NSw3MDcuNzM0LDMxOS4zNTUsNzUwLjgzNiwzMTkuMzU1LDc3Ny4yMTJDMzE5LjM1NSw4MDMuNTg4LDMxOS4zNTUsODEzLjIzOCwzMTkuMzU1LDgxOC4wNjNMMzE5LjM1NSw4MjIuODg4IiBpZD0iTC1ELUUtMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtRCBMRS1FIiBzdHlsZT0iZmlsbDpub25lOyIgbWFya2VyLWVuZD0idXJsKCNteS1zdmdfZmxvd2NoYXJ0LXBvaW50RW5kKSIvPjxwYXRoIGQ9Ik01NjguMDcyLDQ2NS4wNDhMNTc5LjY2NCw0NzYuNzYxQzU5MS4yNTUsNDg4LjQ3NCw2MTQuNDM5LDUxMS45MDEsNjI2LjEwMiw1MjguNTIzQzYzNy43NjQsNTQ1LjE0NSw2MzcuOTA2LDU1NC45NjIsNjM3Ljk3Niw1NTkuODdMNjM4LjA0Nyw1NjQuNzc5IiBpZD0iTC1ELUYtMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtRCBMRS1GIiBzdHlsZT0iZmlsbDpub25lOyIgbWFya2VyLWVuZD0idXJsKCNteS1zdmdfZmxvd2NoYXJ0LXBvaW50RW5kKSIvPjxwYXRoIGQ9Ik01OTUuNTAzLDcxNy41NjdMNTg1LjAwNSw3MzAuMjk1QzU3NC41MDgsNzQzLjAyNCw1NTMuNTE0LDc2OC40ODEsNTQzLjAxNyw3ODYuMDM0QzUzMi41Miw4MDMuNTg4LDUzMi41Miw4MTMuMjM4LDUzMi41Miw4MTguMDYzTDUzMi41Miw4MjIuODg4IiBpZD0iTC1GLUctMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtRiBMRS1HIiBzdHlsZT0iZmlsbDpub25lOyIgbWFya2VyLWVuZD0idXJsKCNteS1zdmdfZmxvd2NoYXJ0LXBvaW50RW5kKSIvPjxwYXRoIGQ9Ik02ODAuNzQzLDcxNy41NjdMNjkxLjA3NCw3MzAuMjk1QzcwMS40MDUsNzQzLjAyNCw3MjIuMDY2LDc2OC40ODEsNzMyLjM5Niw3ODYuMDM0Qzc0Mi43MjcsODAzLjU4OCw3NDIuNzI3LDgxMy4yMzgsNzQyLjcyNyw4MTguMDYzTDc0Mi43MjcsODIyLjg4OCIgaWQ9IkwtRi1ILTAiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGZsb3djaGFydC1saW5rIExTLUYgTEUtSCIgc3R5bGU9ImZpbGw6bm9uZTsiIG1hcmtlci1lbmQ9InVybCgjbXktc3ZnX2Zsb3djaGFydC1wb2ludEVuZCkiLz48cGF0aCBkPSJNOTEuMTYsODgwLjE4OEw5MS4xNiw4ODQuMzU0QzkxLjE2LDg4OC41MjEsOTEuMTYsODk2Ljg1NCwxMzAuNDUyLDkwNy4wMDZDMTY5Ljc0Myw5MTcuMTU5LDI0OC4zMjYsOTI5LjEzLDI4Ny42MTcsOTM1LjExNkwzMjYuOTA5LDk0MS4xMDEiIGlkPSJMLUMtSS0wIiBjbGFzcz0iZWRnZS10aGlja25lc3Mtbm9ybWFsIGVkZ2UtcGF0dGVybi1zb2xpZCBmbG93Y2hhcnQtbGluayBMUy1DIExFLUkiIHN0eWxlPSJmaWxsOm5vbmU7IiBtYXJrZXItZW5kPSJ1cmwoI215LXN2Z19mbG93Y2hhcnQtcG9pbnRFbmQpIi8+PHBhdGggZD0iTTMxOS4zNTUsODgwLjE4OEwzMTkuMzU1LDg4NC4zNTRDMzE5LjM1NSw4ODguNTIxLDMxOS4zNTUsODk2Ljg1NCwzMjcuMjY2LDkwNC44MDZDMzM1LjE3Nyw5MTIuNzU4LDM1MC45OTksOTIwLjMyOSwzNTguOTEsOTI0LjExNEwzNjYuODIxLDkyNy45IiBpZD0iTC1FLUktMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtRSBMRS1JIiBzdHlsZT0iZmlsbDpub25lOyIgbWFya2VyLWVuZD0idXJsKCNteS1zdmdfZmxvd2NoYXJ0LXBvaW50RW5kKSIvPjxwYXRoIGQ9Ik01MzIuNTIsODgwLjE4OEw1MzIuNTIsODg0LjM1NEM1MzIuNTIsODg4LjUyMSw1MzIuNTIsODk2Ljg1NCw1MjQuNjA5LDkwNC44MDZDNTE2LjY5OCw5MTIuNzU4LDUwMC44NzYsOTIwLjMyOSw0OTIuOTY1LDkyNC4xMTRMNDg1LjA1NCw5MjcuOSIgaWQ9IkwtRy1JLTAiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGZsb3djaGFydC1saW5rIExTLUcgTEUtSSIgc3R5bGU9ImZpbGw6bm9uZTsiIG1hcmtlci1lbmQ9InVybCgjbXktc3ZnX2Zsb3djaGFydC1wb2ludEVuZCkiLz48cGF0aCBkPSJNNzQyLjcyNyw4ODAuMTg4TDc0Mi43MjcsODg0LjM1NEM3NDIuNzI3LDg4OC41MjEsNzQyLjcyNyw4OTYuODU0LDcwNi40MzIsOTA2Ljg2NEM2NzAuMTM3LDkxNi44NzQsNTk3LjU0OCw5MjguNTYsNTYxLjI1NCw5MzQuNDAzTDUyNC45NTksOTQwLjI0NiIgaWQ9IkwtSC1JLTAiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGZsb3djaGFydC1saW5rIExTLUggTEUtSSIgc3R5bGU9ImZpbGw6bm9uZTsiIG1hcmtlci1lbmQ9InVybCgjbXktc3ZnX2Zsb3djaGFydC1wb2ludEVuZCkiLz48cGF0aCBkPSJNNDI1LjkzOCw5ODIuMTg4TDQyNS45MzgsOTg2LjM1NEM0MjUuOTM4LDk5MC41MjEsNDI1LjkzOCw5OTguODU0LDQyNS45MzgsMTAwNi4zMDRDNDI1LjkzOCwxMDEzLjc1NCw0MjUuOTM4LDEwMjAuMzIxLDQyNS45MzgsMTAyMy42MDRMNDI1LjkzOCwxMDI2Ljg4OCIgaWQ9IkwtSS1KLTAiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGZsb3djaGFydC1saW5rIExTLUkgTEUtSiIgc3R5bGU9ImZpbGw6bm9uZTsiIG1hcmtlci1lbmQ9InVybCgjbXktc3ZnX2Zsb3djaGFydC1wb2ludEVuZCkiLz48cGF0aCBkPSJNNDI1LjkzOCwxMDg0LjE4OEw0MjUuOTM4LDEwODguMzU0QzQyNS45MzgsMTA5Mi41MjEsNDI1LjkzOCwxMTAwLjg1NCw0MjUuOTM4LDExMDguMzA0QzQyNS45MzgsMTExNS43NTQsNDI1LjkzOCwxMTIyLjMyMSw0MjUuOTM4LDExMjUuNjA0TDQyNS45MzgsMTEyOC44ODgiIGlkPSJMLUotSy0wIiBjbGFzcz0iZWRnZS10aGlja25lc3Mtbm9ybWFsIGVkZ2UtcGF0dGVybi1zb2xpZCBmbG93Y2hhcnQtbGluayBMUy1KIExFLUsiIHN0eWxlPSJmaWxsOm5vbmU7IiBtYXJrZXItZW5kPSJ1cmwoI215LXN2Z19mbG93Y2hhcnQtcG9pbnRFbmQpIi8+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWxzIj48ZyBjbGFzcz0iZWRnZUxhYmVsIj48ZyBjbGFzcz0ibGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIDApIj48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMCIgaGVpZ2h0PSIwIj48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogaW5saW5lLWJsb2NrOyB3aGl0ZS1zcGFjZTogbm93cmFwOyI+PHNwYW4gY2xhc3M9ImVkZ2VMYWJlbCI+PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDkxLjE2MDE1NjI1LCA1MzUuMzI4MTI1KSI+PGcgY2xhc3M9ImxhYmVsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTEuMzI0MjE4NzUsIC05LjI1KSI+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjIyLjY0ODQzNzUiIGhlaWdodD0iMTguNSI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJlZGdlTGFiZWwiPlllczwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0iZWRnZUxhYmVsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MzEuMDQxMDE1NjI1LCAzMTkuOTQ1MzEyNSkiPjxnIGNsYXNzPSJsYWJlbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTkuMzk4NDM3NSwgLTkuMjUpIj48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTguNzk2ODc1IiBoZWlnaHQ9IjE4LjUiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7Ij48c3BhbiBjbGFzcz0iZWRnZUxhYmVsIj5Obzwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0iZWRnZUxhYmVsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMTkuMzU1NDY4NzUsIDY2NC42MzI4MTI1KSI+PGcgY2xhc3M9ImxhYmVsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTEuMzI0MjE4NzUsIC05LjI1KSI+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjIyLjY0ODQzNzUiIGhlaWdodD0iMTguNSI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJlZGdlTGFiZWwiPlllczwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0iZWRnZUxhYmVsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MzcuNjIzMDQ2ODc1LCA1MzUuMzI4MTI1KSI+PGcgY2xhc3M9ImxhYmVsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtOS4zOTg0Mzc1LCAtOS4yNSkiPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxOC43OTY4NzUiIGhlaWdodD0iMTguNSI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJlZGdlTGFiZWwiPk5vPC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUzMi41MTk1MzEyNSwgNzkzLjkzNzUpIj48ZyBjbGFzcz0ibGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xMS4zMjQyMTg3NSwgLTkuMjUpIj48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMjIuNjQ4NDM3NSIgaGVpZ2h0PSIxOC41Ij48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogaW5saW5lLWJsb2NrOyB3aGl0ZS1zcGFjZTogbm93cmFwOyI+PHNwYW4gY2xhc3M9ImVkZ2VMYWJlbCI+WWVzPC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc0Mi43MjY1NjI1LCA3OTMuOTM3NSkiPjxnIGNsYXNzPSJsYWJlbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTkuMzk4NDM3NSwgLTkuMjUpIj48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTguNzk2ODc1IiBoZWlnaHQ9IjE4LjUiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7Ij48c3BhbiBjbGFzcz0iZWRnZUxhYmVsIj5Obzwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0iZWRnZUxhYmVsIj48ZyBjbGFzcz0ibGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIDApIj48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMCIgaGVpZ2h0PSIwIj48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogaW5saW5lLWJsb2NrOyB3aGl0ZS1zcGFjZTogbm93cmFwOyI+PHNwYW4gY2xhc3M9ImVkZ2VMYWJlbCI+PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWwiPjxnIGNsYXNzPSJsYWJlbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCwgMCkiPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIwIiBoZWlnaHQ9IjAiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7Ij48c3BhbiBjbGFzcz0iZWRnZUxhYmVsIj48L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9ImVkZ2VMYWJlbCI+PGcgY2xhc3M9ImxhYmVsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLCAwKSI+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjAiIGhlaWdodD0iMCI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJlZGdlTGFiZWwiPjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0iZWRnZUxhYmVsIj48ZyBjbGFzcz0ibGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIDApIj48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMCIgaGVpZ2h0PSIwIj48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogaW5saW5lLWJsb2NrOyB3aGl0ZS1zcGFjZTogbm93cmFwOyI+PHNwYW4gY2xhc3M9ImVkZ2VMYWJlbCI+PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWwiPjxnIGNsYXNzPSJsYWJlbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCwgMCkiPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIwIiBoZWlnaHQ9IjAiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7Ij48c3BhbiBjbGFzcz0iZWRnZUxhYmVsIj48L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9ImVkZ2VMYWJlbCI+PGcgY2xhc3M9ImxhYmVsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLCAwKSI+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjAiIGhlaWdodD0iMCI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJlZGdlTGFiZWwiPjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48L2c+PGcgY2xhc3M9Im5vZGVzIj48ZyBjbGFzcz0ibm9kZSBkZWZhdWx0IGRlZmF1bHQgZmxvd2NoYXJ0LWxhYmVsIiBpZD0iZmxvd2NoYXJ0LUEtMCIgZGF0YS1ub2RlPSJ0cnVlIiBkYXRhLWlkPSJBIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MTYuOTQzMzU5Mzc1LCAyNikiPjxyZWN0IGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiIHN0eWxlPSIiIHJ4PSIwIiByeT0iMCIgeD0iLTc4Ljk1NzAzMTI1IiB5PSItMjYiIHdpZHRoPSIxNTcuOTE0MDYyNSIgaGVpZ2h0PSI1MiIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9IiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTcxLjQ1NzAzMTI1LCAtMTguNSkiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTQyLjkxNDA2MjUiIGhlaWdodD0iMzciPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7Ij48c3BhbiBjbGFzcz0ibm9kZUxhYmVsIj5JZGVudGlmeSB0aGUgY2xhaW08YnIgLz5hbmQgZmluYW5jaW5nIG5lZWRzPC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJub2RlIGRlZmF1bHQgZGVmYXVsdCBmbG93Y2hhcnQtbGFiZWwiIGlkPSJmbG93Y2hhcnQtQi0xIiBkYXRhLW5vZGU9InRydWUiIGRhdGEtaWQ9IkIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQxNi45NDMzNTkzNzUsIDE5My44NDc2NTYyNSkiPjxwb2x5Z29uIHBvaW50cz0iOTEuODQ3NjU2MjUsMCAxODMuNjk1MzEyNSwtOTEuODQ3NjU2MjUgOTEuODQ3NjU2MjUsLTE4My42OTUzMTI1IDAsLTkxLjg0NzY1NjI1IiBjbGFzcz0ibGFiZWwtY29udGFpbmVyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtOTEuODQ3NjU2MjUsOTEuODQ3NjU2MjUpIiBzdHlsZT0iIi8+PGcgY2xhc3M9ImxhYmVsIiBzdHlsZT0iIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNTguMzQ3NjU2MjUsIC0xOC41KSI+PHJlY3QvPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxMTYuNjk1MzEyNSIgaGVpZ2h0PSIzNyI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJub2RlTGFiZWwiPkZhaWx1cmUgb3I8YnIgLz5maW5hbmNpbmcgZXZlbnQ/PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJub2RlIGRlZmF1bHQgZGVmYXVsdCBmbG93Y2hhcnQtbGFiZWwiIGlkPSJmbG93Y2hhcnQtQy0zIiBkYXRhLW5vZGU9InRydWUiIGRhdGEtaWQ9IkMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDkxLjE2MDE1NjI1LCA4NTQuMTg3NSkiPjxyZWN0IGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiIHN0eWxlPSIiIHJ4PSIwIiByeT0iMCIgeD0iLTkxLjE2MDE1NjI1IiB5PSItMjYiIHdpZHRoPSIxODIuMzIwMzEyNSIgaGVpZ2h0PSI1MiIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9IiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTgzLjY2MDE1NjI1LCAtMTguNSkiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTY3LjMyMDMxMjUiIGhlaWdodD0iMzciPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7Ij48c3BhbiBjbGFzcz0ibm9kZUxhYmVsIj5EZWNpc2lvbiB0cmVlPGJyIC8+UmVjb3ZlcmllcyBhbmQgZGlsdXRpb248L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9Im5vZGUgZGVmYXVsdCBkZWZhdWx0IGZsb3djaGFydC1sYWJlbCIgaWQ9ImZsb3djaGFydC1ELTUiIGRhdGEtbm9kZT0idHJ1ZSIgZGF0YS1pZD0iRCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTMxLjA0MTAxNTYyNSwgNDI3LjYzNjcxODc1KSI+PHBvbHlnb24gcG9pbnRzPSI3My40NDE0MDYyNSwwIDE0Ni44ODI4MTI1LC03My40NDE0MDYyNSA3My40NDE0MDYyNSwtMTQ2Ljg4MjgxMjUgMCwtNzMuNDQxNDA2MjUiIGNsYXNzPSJsYWJlbC1jb250YWluZXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC03My40NDE0MDYyNSw3My40NDE0MDYyNSkiIHN0eWxlPSIiLz48ZyBjbGFzcz0ibGFiZWwiIHN0eWxlPSIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0zOS45NDE0MDYyNSwgLTE4LjUpIj48cmVjdC8+PGZvcmVpZ25PYmplY3Qgd2lkdGg9Ijc5Ljg4MjgxMjUiIGhlaWdodD0iMzciPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7Ij48c3BhbiBjbGFzcz0ibm9kZUxhYmVsIj5GaW5hbmNpYWw8YnIgLz5pbnN0aXR1dGlvbj88L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9Im5vZGUgZGVmYXVsdCBkZWZhdWx0IGZsb3djaGFydC1sYWJlbCIgaWQ9ImZsb3djaGFydC1FLTciIGRhdGEtbm9kZT0idHJ1ZSIgZGF0YS1pZD0iRSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzE5LjM1NTQ2ODc1LCA4NTQuMTg3NSkiPjxyZWN0IGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiIHN0eWxlPSIiIHJ4PSIwIiByeT0iMCIgeD0iLTg3LjAzNTE1NjI1IiB5PSItMjYiIHdpZHRoPSIxNzQuMDcwMzEyNSIgaGVpZ2h0PSI1MiIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9IiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTc5LjUzNTE1NjI1LCAtMTguNSkiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTU5LjA3MDMxMjUiIGhlaWdodD0iMzciPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7Ij48c3BhbiBjbGFzcz0ibm9kZUxhYmVsIj5SZXNpZHVhbCBpbmNvbWU8YnIgLz5vciBlcXVpdHkgZGlzdHJpYnV0aW9uczwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0ibm9kZSBkZWZhdWx0IGRlZmF1bHQgZmxvd2NoYXJ0LWxhYmVsIiBpZD0iZmxvd2NoYXJ0LUYtOSIgZGF0YS1ub2RlPSJ0cnVlIiBkYXRhLWlkPSJGIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MzcuNjIzMDQ2ODc1LCA2NjQuNjMyODEyNSkiPjxwb2x5Z29uIHBvaW50cz0iOTUuMDU0Njg3NSwwIDE5MC4xMDkzNzUsLTk1LjA1NDY4NzUgOTUuMDU0Njg3NSwtMTkwLjEwOTM3NSAwLC05NS4wNTQ2ODc1IiBjbGFzcz0ibGFiZWwtY29udGFpbmVyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtOTUuMDU0Njg3NSw5NS4wNTQ2ODc1KSIgc3R5bGU9IiIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9IiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTYxLjU1NDY4NzUsIC0xOC41KSI+PHJlY3QvPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxMjMuMTA5Mzc1IiBoZWlnaHQ9IjM3Ij48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogaW5saW5lLWJsb2NrOyB3aGl0ZS1zcGFjZTogbm93cmFwOyI+PHNwYW4gY2xhc3M9Im5vZGVMYWJlbCI+VmFsdWUgZnJvbTxiciAvPnNlcGFyYWJsZSBhc3NldHM/PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJub2RlIGRlZmF1bHQgZGVmYXVsdCBmbG93Y2hhcnQtbGFiZWwiIGlkPSJmbG93Y2hhcnQtRy0xMSIgZGF0YS1ub2RlPSJ0cnVlIiBkYXRhLWlkPSJHIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MzIuNTE5NTMxMjUsIDg1NC4xODc1KSI+PHJlY3QgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciIgc3R5bGU9IiIgcng9IjAiIHJ5PSIwIiB4PSItNzYuMTI4OTA2MjUiIHk9Ii0yNiIgd2lkdGg9IjE1Mi4yNTc4MTI1IiBoZWlnaHQ9IjUyIi8+PGcgY2xhc3M9ImxhYmVsIiBzdHlsZT0iIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNjguNjI4OTA2MjUsIC0xOC41KSI+PHJlY3QvPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxMzcuMjU3ODEyNSIgaGVpZ2h0PSIzNyI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJub2RlTGFiZWwiPk5ldCBhc3NldHM8YnIgLz5vciBzdW0gb2YgdGhlIHBhcnRzPC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJub2RlIGRlZmF1bHQgZGVmYXVsdCBmbG93Y2hhcnQtbGFiZWwiIGlkPSJmbG93Y2hhcnQtSC0xMyIgZGF0YS1ub2RlPSJ0cnVlIiBkYXRhLWlkPSJIIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3NDIuNzI2NTYyNSwgODU0LjE4NzUpIj48cmVjdCBjbGFzcz0iYmFzaWMgbGFiZWwtY29udGFpbmVyIiBzdHlsZT0iIiByeD0iMCIgcnk9IjAiIHg9Ii04NC4wNzgxMjUiIHk9Ii0yNiIgd2lkdGg9IjE2OC4xNTYyNSIgaGVpZ2h0PSI1MiIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9IiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTc2LjU3ODEyNSwgLTE4LjUpIj48cmVjdC8+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjE1My4xNTYyNSIgaGVpZ2h0PSIzNyI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJub2RlTGFiZWwiPkZDRkY8YnIgLz5FeHBsaWNpdCByZWludmVzdG1lbnQ8L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9Im5vZGUgZGVmYXVsdCBkZWZhdWx0IGZsb3djaGFydC1sYWJlbCIgaWQ9ImZsb3djaGFydC1JLTE1IiBkYXRhLW5vZGU9InRydWUiIGRhdGEtaWQ9IkkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQyNS45Mzc1LCA5NTYuMTg3NSkiPjxyZWN0IGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiIHN0eWxlPSIiIHJ4PSIwIiByeT0iMCIgeD0iLTkzLjc4OTA2MjUiIHk9Ii0yNiIgd2lkdGg9IjE4Ny41NzgxMjUiIGhlaWdodD0iNTIiLz48ZyBjbGFzcz0ibGFiZWwiIHN0eWxlPSIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC04Ni4yODkwNjI1LCAtMTguNSkiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTcyLjU3ODEyNSIgaGVpZ2h0PSIzNyI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJub2RlTGFiZWwiPkNvbXBhcmUgYXNzdW1wdGlvbnM8YnIgLz53aXRoIHByaWNlIGFuZCBldmlkZW5jZTwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0ibm9kZSBkZWZhdWx0IGRlZmF1bHQgZmxvd2NoYXJ0LWxhYmVsIiBpZD0iZmxvd2NoYXJ0LUotMjMiIGRhdGEtbm9kZT0idHJ1ZSIgZGF0YS1pZD0iSiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDI1LjkzNzUsIDEwNTguMTg3NSkiPjxyZWN0IGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiIHN0eWxlPSIiIHJ4PSIwIiByeT0iMCIgeD0iLTcwLjI4OTA2MjUiIHk9Ii0yNiIgd2lkdGg9IjE0MC41NzgxMjUiIGhlaWdodD0iNTIiLz48ZyBjbGFzcz0ibGFiZWwiIHN0eWxlPSIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02Mi43ODkwNjI1LCAtMTguNSkiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTI1LjU3ODEyNSIgaGVpZ2h0PSIzNyI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJub2RlTGFiZWwiPkFkZCBtYXRjaGVkPGJyIC8+cGVlciBjb21wYXJpc29uczwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0ibm9kZSBkZWZhdWx0IGRlZmF1bHQgZmxvd2NoYXJ0LWxhYmVsIiBpZD0iZmxvd2NoYXJ0LUstMjUiIGRhdGEtbm9kZT0idHJ1ZSIgZGF0YS1pZD0iSyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDI1LjkzNzUsIDExNjAuMTg3NSkiPjxyZWN0IGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiIHN0eWxlPSIiIHJ4PSIwIiByeT0iMCIgeD0iLTExNyIgeT0iLTI2IiB3aWR0aD0iMjM0IiBoZWlnaHQ9IjUyIi8+PGcgY2xhc3M9ImxhYmVsIiBzdHlsZT0iIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTA5LjUsIC0xOC41KSI+PHJlY3QvPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIyMTkiIGhlaWdodD0iMzciPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7Ij48c3BhbiBjbGFzcz0ibm9kZUxhYmVsIj5TdGF0ZSByYW5nZXMsIHJldmlzaW9uIGNyaXRlcmlhLDxiciAvPmFuZCBkZWNpc2lvbiBob3Jpem9uPC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjwvZz48L2c+PC9nPjwvc3ZnPg==" alt /></p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyBpZD0ibXktc3ZnIiB3aWR0aD0iMTAwJSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgc3R5bGU9Im1heC13aWR0aDogODQyLjgwNXB4OyBiYWNrZ3JvdW5kLWNvbG9yOiB3aGl0ZTsiIHZpZXdCb3g9Ii04IC04IDg0Mi44MDQ2ODc1IDEyMDIuMTg3NSIgcm9sZT0iZ3JhcGhpY3MtZG9jdW1lbnQgZG9jdW1lbnQiIGFyaWEtcm9sZWRlc2NyaXB0aW9uPSJmbG93Y2hhcnQtdjIiPjxzdHlsZT4jbXktc3Zne2ZvbnQtZmFtaWx5OiJ0cmVidWNoZXQgbXMiLHZlcmRhbmEsYXJpYWwsc2Fucy1zZXJpZjtmb250LXNpemU6MTZweDtmaWxsOiMzMzM7fSNteS1zdmcgLmVycm9yLWljb257ZmlsbDojNTUyMjIyO30jbXktc3ZnIC5lcnJvci10ZXh0e2ZpbGw6IzU1MjIyMjtzdHJva2U6IzU1MjIyMjt9I215LXN2ZyAuZWRnZS10aGlja25lc3Mtbm9ybWFse3N0cm9rZS13aWR0aDoycHg7fSNteS1zdmcgLmVkZ2UtdGhpY2tuZXNzLXRoaWNre3N0cm9rZS13aWR0aDozLjVweDt9I215LXN2ZyAuZWRnZS1wYXR0ZXJuLXNvbGlke3N0cm9rZS1kYXNoYXJyYXk6MDt9I215LXN2ZyAuZWRnZS1wYXR0ZXJuLWRhc2hlZHtzdHJva2UtZGFzaGFycmF5OjM7fSNteS1zdmcgLmVkZ2UtcGF0dGVybi1kb3R0ZWR7c3Ryb2tlLWRhc2hhcnJheToyO30jbXktc3ZnIC5tYXJrZXJ7ZmlsbDojMzMzMzMzO3N0cm9rZTojMzMzMzMzO30jbXktc3ZnIC5tYXJrZXIuY3Jvc3N7c3Ryb2tlOiMzMzMzMzM7fSNteS1zdmcgc3Zne2ZvbnQtZmFtaWx5OiJ0cmVidWNoZXQgbXMiLHZlcmRhbmEsYXJpYWwsc2Fucy1zZXJpZjtmb250LXNpemU6MTZweDt9I215LXN2ZyAubGFiZWx7Zm9udC1mYW1pbHk6InRyZWJ1Y2hldCBtcyIsdmVyZGFuYSxhcmlhbCxzYW5zLXNlcmlmO2NvbG9yOiMzMzM7fSNteS1zdmcgLmNsdXN0ZXItbGFiZWwgdGV4dHtmaWxsOiMzMzM7fSNteS1zdmcgLmNsdXN0ZXItbGFiZWwgc3BhbiwjbXktc3ZnIHB7Y29sb3I6IzMzMzt9I215LXN2ZyAubGFiZWwgdGV4dCwjbXktc3ZnIHNwYW4sI215LXN2ZyBwe2ZpbGw6IzMzMztjb2xvcjojMzMzO30jbXktc3ZnIC5ub2RlIHJlY3QsI215LXN2ZyAubm9kZSBjaXJjbGUsI215LXN2ZyAubm9kZSBlbGxpcHNlLCNteS1zdmcgLm5vZGUgcG9seWdvbiwjbXktc3ZnIC5ub2RlIHBhdGh7ZmlsbDojRUNFQ0ZGO3N0cm9rZTojOTM3MERCO3N0cm9rZS13aWR0aDoxcHg7fSNteS1zdmcgLmZsb3djaGFydC1sYWJlbCB0ZXh0e3RleHQtYW5jaG9yOm1pZGRsZTt9I215LXN2ZyAubm9kZSAua2F0ZXggcGF0aHtmaWxsOiMwMDA7c3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOjFweDt9I215LXN2ZyAubm9kZSAubGFiZWx7dGV4dC1hbGlnbjpjZW50ZXI7fSNteS1zdmcgLm5vZGUuY2xpY2thYmxle2N1cnNvcjpwb2ludGVyO30jbXktc3ZnIC5hcnJvd2hlYWRQYXRoe2ZpbGw6IzMzMzMzMzt9I215LXN2ZyAuZWRnZVBhdGggLnBhdGh7c3Ryb2tlOiMzMzMzMzM7c3Ryb2tlLXdpZHRoOjIuMHB4O30jbXktc3ZnIC5mbG93Y2hhcnQtbGlua3tzdHJva2U6IzMzMzMzMztmaWxsOm5vbmU7fSNteS1zdmcgLmVkZ2VMYWJlbHtiYWNrZ3JvdW5kLWNvbG9yOiNlOGU4ZTg7dGV4dC1hbGlnbjpjZW50ZXI7fSNteS1zdmcgLmVkZ2VMYWJlbCByZWN0e29wYWNpdHk6MC41O2JhY2tncm91bmQtY29sb3I6I2U4ZThlODtmaWxsOiNlOGU4ZTg7fSNteS1zdmcgLmxhYmVsQmtne2JhY2tncm91bmQtY29sb3I6cmdiYSgyMzIsIDIzMiwgMjMyLCAwLjUpO30jbXktc3ZnIC5jbHVzdGVyIHJlY3R7ZmlsbDojZmZmZmRlO3N0cm9rZTojYWFhYTMzO3N0cm9rZS13aWR0aDoxcHg7fSNteS1zdmcgLmNsdXN0ZXIgdGV4dHtmaWxsOiMzMzM7fSNteS1zdmcgLmNsdXN0ZXIgc3BhbiwjbXktc3ZnIHB7Y29sb3I6IzMzMzt9I215LXN2ZyBkaXYubWVybWFpZFRvb2x0aXB7cG9zaXRpb246YWJzb2x1dGU7dGV4dC1hbGlnbjpjZW50ZXI7bWF4LXdpZHRoOjIwMHB4O3BhZGRpbmc6MnB4O2ZvbnQtZmFtaWx5OiJ0cmVidWNoZXQgbXMiLHZlcmRhbmEsYXJpYWwsc2Fucy1zZXJpZjtmb250LXNpemU6MTJweDtiYWNrZ3JvdW5kOmhzbCg4MCwgMTAwJSwgOTYuMjc0NTA5ODAzOSUpO2JvcmRlcjoxcHggc29saWQgI2FhYWEzMztib3JkZXItcmFkaXVzOjJweDtwb2ludGVyLWV2ZW50czpub25lO3otaW5kZXg6MTAwO30jbXktc3ZnIC5mbG93Y2hhcnRUaXRsZVRleHR7dGV4dC1hbmNob3I6bWlkZGxlO2ZvbnQtc2l6ZToxOHB4O2ZpbGw6IzMzMzt9I215LXN2ZyA6cm9vdHstLW1lcm1haWQtZm9udC1mYW1pbHk6InRyZWJ1Y2hldCBtcyIsdmVyZGFuYSxhcmlhbCxzYW5zLXNlcmlmO308L3N0eWxlPjxnPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtcG9pbnRFbmQiIGNsYXNzPSJtYXJrZXIgZmxvd2NoYXJ0IiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjYiIHJlZlk9IjUiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjEyIiBtYXJrZXJIZWlnaHQ9IjEyIiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0gMCAwIEwgMTAgNSBMIDAgMTAgeiIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMTsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiLz48L21hcmtlcj48bWFya2VyIGlkPSJteS1zdmdfZmxvd2NoYXJ0LXBvaW50U3RhcnQiIGNsYXNzPSJtYXJrZXIgZmxvd2NoYXJ0IiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjQuNSIgcmVmWT0iNSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iMTIiIG1hcmtlckhlaWdodD0iMTIiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTSAwIDUgTCAxMCAxMCBMIDEwIDAgeiIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMTsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiLz48L21hcmtlcj48bWFya2VyIGlkPSJteS1zdmdfZmxvd2NoYXJ0LWNpcmNsZUVuZCIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iMTEiIHJlZlk9IjUiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjExIiBtYXJrZXJIZWlnaHQ9IjExIiBvcmllbnQ9ImF1dG8iPjxjaXJjbGUgY3g9IjUiIGN5PSI1IiByPSI1IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAxOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtY2lyY2xlU3RhcnQiIGNsYXNzPSJtYXJrZXIgZmxvd2NoYXJ0IiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9Ii0xIiByZWZZPSI1IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSIxMSIgbWFya2VySGVpZ2h0PSIxMSIgb3JpZW50PSJhdXRvIj48Y2lyY2xlIGN4PSI1IiBjeT0iNSIgcj0iNSIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMTsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiLz48L21hcmtlcj48bWFya2VyIGlkPSJteS1zdmdfZmxvd2NoYXJ0LWNyb3NzRW5kIiBjbGFzcz0ibWFya2VyIGNyb3NzIGZsb3djaGFydCIgdmlld0JveD0iMCAwIDExIDExIiByZWZYPSIxMiIgcmVmWT0iNS4yIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSIxMSIgbWFya2VySGVpZ2h0PSIxMSIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNIDEsMSBsIDksOSBNIDEwLDEgbCAtOSw5IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAyOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtY3Jvc3NTdGFydCIgY2xhc3M9Im1hcmtlciBjcm9zcyBmbG93Y2hhcnQiIHZpZXdCb3g9IjAgMCAxMSAxMSIgcmVmWD0iLTEiIHJlZlk9IjUuMiIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iMTEiIG1hcmtlckhlaWdodD0iMTEiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTSAxLDEgbCA5LDkgTSAxMCwxIGwgLTksOSIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMjsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiLz48L21hcmtlcj48ZyBjbGFzcz0icm9vdCI+PGcgY2xhc3M9ImNsdXN0ZXJzIi8+PGcgY2xhc3M9ImVkZ2VQYXRocyI+PHBhdGggZD0iTTQxNi45NDMsNTJMNDE2Ljk0Myw1Ni4xNjdDNDE2Ljk0Myw2MC4zMzMsNDE2Ljk0Myw2OC42NjcsNDE3LjAwOSw3Ni4yQzQxNy4wNzUsODMuNzM0LDQxNy4yMDcsOTAuNDY3LDQxNy4yNzMsOTMuODM0TDQxNy4zMzksOTcuMjAxIiBpZD0iTC1BLUItMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtQSBMRS1CIiBzdHlsZT0iZmlsbDpub25lOyIgbWFya2VyLWVuZD0idXJsKCNteS1zdmdfZmxvd2NoYXJ0LXBvaW50RW5kKSIvPjxwYXRoIGQ9Ik0zNTEuMjI2LDIxOS45NzhMMzA3Ljg4MiwyMzYuNjM5QzI2NC41MzcsMjUzLjMsMTc3Ljg0OSwyODYuNjIzLDEzNC41MDQsMzIxLjIzM0M5MS4xNiwzNTUuODQyLDkxLjE2LDM5MS43NCw5MS4xNiw0MjcuNjM3QzkxLjE2LDQ2My41MzQsOTEuMTYsNDk5LjQzMSw5MS4xNiw1MzguOTNDOTEuMTYsNTc4LjQzLDkxLjE2LDYyMS41MzEsOTEuMTYsNjY0LjYzM0M5MS4xNiw3MDcuNzM0LDkxLjE2LDc1MC44MzYsOTEuMTYsNzc3LjIxMkM5MS4xNiw4MDMuNTg4LDkxLjE2LDgxMy4yMzgsOTEuMTYsODE4LjA2M0w5MS4xNiw4MjIuODg4IiBpZD0iTC1CLUMtMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtQiBMRS1DIiBzdHlsZT0iZmlsbDpub25lOyIgbWFya2VyLWVuZD0idXJsKCNteS1zdmdfZmxvd2NoYXJ0LXBvaW50RW5kKSIvPjxwYXRoIGQ9Ik00NjEuMDczLDI0Mi41NjZMNDcyLjczNCwyNTUuNDYyQzQ4NC4zOTYsMjY4LjM1OSw1MDcuNzE4LDI5NC4xNTIsNTE5LjQ1LDMxMS45NTdDNTMxLjE4MiwzMjkuNzYyLDUzMS4zMjQsMzM5LjU3OSw1MzEuMzk0LDM0NC40ODdMNTMxLjQ2NSwzNDkuMzk2IiBpZD0iTC1CLUQtMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtQiBMRS1EIiBzdHlsZT0iZmlsbDpub25lOyIgbWFya2VyLWVuZD0idXJsKCNteS1zdmdfZmxvd2NoYXJ0LXBvaW50RW5kKSIvPjxwYXRoIGQ9Ik00ODIuODYzLDQ1Mi45MDFMNDU1LjYxMiw0NjYuNjM5QzQyOC4zNjEsNDgwLjM3NiwzNzMuODU4LDUwNy44NTIsMzQ2LjYwNyw1NDMuMTQxQzMxOS4zNTUsNTc4LjQzLDMxOS4zNTUsNjIxLjUzMSwzMTkuMzU1LDY2NC42MzNDMzE5LjM1NSw3MDcuNzM0LDMxOS4zNTUsNzUwLjgzNiwzMTkuMzU1LDc3Ny4yMTJDMzE5LjM1NSw4MDMuNTg4LDMxOS4zNTUsODEzLjIzOCwzMTkuMzU1LDgxOC4wNjNMMzE5LjM1NSw4MjIuODg4IiBpZD0iTC1ELUUtMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtRCBMRS1FIiBzdHlsZT0iZmlsbDpub25lOyIgbWFya2VyLWVuZD0idXJsKCNteS1zdmdfZmxvd2NoYXJ0LXBvaW50RW5kKSIvPjxwYXRoIGQ9Ik01NjguMDcyLDQ2NS4wNDhMNTc5LjY2NCw0NzYuNzYxQzU5MS4yNTUsNDg4LjQ3NCw2MTQuNDM5LDUxMS45MDEsNjI2LjEwMiw1MjguNTIzQzYzNy43NjQsNTQ1LjE0NSw2MzcuOTA2LDU1NC45NjIsNjM3Ljk3Niw1NTkuODdMNjM4LjA0Nyw1NjQuNzc5IiBpZD0iTC1ELUYtMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtRCBMRS1GIiBzdHlsZT0iZmlsbDpub25lOyIgbWFya2VyLWVuZD0idXJsKCNteS1zdmdfZmxvd2NoYXJ0LXBvaW50RW5kKSIvPjxwYXRoIGQ9Ik01OTUuNTAzLDcxNy41NjdMNTg1LjAwNSw3MzAuMjk1QzU3NC41MDgsNzQzLjAyNCw1NTMuNTE0LDc2OC40ODEsNTQzLjAxNyw3ODYuMDM0QzUzMi41Miw4MDMuNTg4LDUzMi41Miw4MTMuMjM4LDUzMi41Miw4MTguMDYzTDUzMi41Miw4MjIuODg4IiBpZD0iTC1GLUctMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtRiBMRS1HIiBzdHlsZT0iZmlsbDpub25lOyIgbWFya2VyLWVuZD0idXJsKCNteS1zdmdfZmxvd2NoYXJ0LXBvaW50RW5kKSIvPjxwYXRoIGQ9Ik02ODAuNzQzLDcxNy41NjdMNjkxLjA3NCw3MzAuMjk1QzcwMS40MDUsNzQzLjAyNCw3MjIuMDY2LDc2OC40ODEsNzMyLjM5Niw3ODYuMDM0Qzc0Mi43MjcsODAzLjU4OCw3NDIuNzI3LDgxMy4yMzgsNzQyLjcyNyw4MTguMDYzTDc0Mi43MjcsODIyLjg4OCIgaWQ9IkwtRi1ILTAiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGZsb3djaGFydC1saW5rIExTLUYgTEUtSCIgc3R5bGU9ImZpbGw6bm9uZTsiIG1hcmtlci1lbmQ9InVybCgjbXktc3ZnX2Zsb3djaGFydC1wb2ludEVuZCkiLz48cGF0aCBkPSJNOTEuMTYsODgwLjE4OEw5MS4xNiw4ODQuMzU0QzkxLjE2LDg4OC41MjEsOTEuMTYsODk2Ljg1NCwxMzAuNDUyLDkwNy4wMDZDMTY5Ljc0Myw5MTcuMTU5LDI0OC4zMjYsOTI5LjEzLDI4Ny42MTcsOTM1LjExNkwzMjYuOTA5LDk0MS4xMDEiIGlkPSJMLUMtSS0wIiBjbGFzcz0iZWRnZS10aGlja25lc3Mtbm9ybWFsIGVkZ2UtcGF0dGVybi1zb2xpZCBmbG93Y2hhcnQtbGluayBMUy1DIExFLUkiIHN0eWxlPSJmaWxsOm5vbmU7IiBtYXJrZXItZW5kPSJ1cmwoI215LXN2Z19mbG93Y2hhcnQtcG9pbnRFbmQpIi8+PHBhdGggZD0iTTMxOS4zNTUsODgwLjE4OEwzMTkuMzU1LDg4NC4zNTRDMzE5LjM1NSw4ODguNTIxLDMxOS4zNTUsODk2Ljg1NCwzMjcuMjY2LDkwNC44MDZDMzM1LjE3Nyw5MTIuNzU4LDM1MC45OTksOTIwLjMyOSwzNTguOTEsOTI0LjExNEwzNjYuODIxLDkyNy45IiBpZD0iTC1FLUktMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtRSBMRS1JIiBzdHlsZT0iZmlsbDpub25lOyIgbWFya2VyLWVuZD0idXJsKCNteS1zdmdfZmxvd2NoYXJ0LXBvaW50RW5kKSIvPjxwYXRoIGQ9Ik01MzIuNTIsODgwLjE4OEw1MzIuNTIsODg0LjM1NEM1MzIuNTIsODg4LjUyMSw1MzIuNTIsODk2Ljg1NCw1MjQuNjA5LDkwNC44MDZDNTE2LjY5OCw5MTIuNzU4LDUwMC44NzYsOTIwLjMyOSw0OTIuOTY1LDkyNC4xMTRMNDg1LjA1NCw5MjcuOSIgaWQ9IkwtRy1JLTAiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGZsb3djaGFydC1saW5rIExTLUcgTEUtSSIgc3R5bGU9ImZpbGw6bm9uZTsiIG1hcmtlci1lbmQ9InVybCgjbXktc3ZnX2Zsb3djaGFydC1wb2ludEVuZCkiLz48cGF0aCBkPSJNNzQyLjcyNyw4ODAuMTg4TDc0Mi43MjcsODg0LjM1NEM3NDIuNzI3LDg4OC41MjEsNzQyLjcyNyw4OTYuODU0LDcwNi40MzIsOTA2Ljg2NEM2NzAuMTM3LDkxNi44NzQsNTk3LjU0OCw5MjguNTYsNTYxLjI1NCw5MzQuNDAzTDUyNC45NTksOTQwLjI0NiIgaWQ9IkwtSC1JLTAiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGZsb3djaGFydC1saW5rIExTLUggTEUtSSIgc3R5bGU9ImZpbGw6bm9uZTsiIG1hcmtlci1lbmQ9InVybCgjbXktc3ZnX2Zsb3djaGFydC1wb2ludEVuZCkiLz48cGF0aCBkPSJNNDI1LjkzOCw5ODIuMTg4TDQyNS45MzgsOTg2LjM1NEM0MjUuOTM4LDk5MC41MjEsNDI1LjkzOCw5OTguODU0LDQyNS45MzgsMTAwNi4zMDRDNDI1LjkzOCwxMDEzLjc1NCw0MjUuOTM4LDEwMjAuMzIxLDQyNS45MzgsMTAyMy42MDRMNDI1LjkzOCwxMDI2Ljg4OCIgaWQ9IkwtSS1KLTAiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGZsb3djaGFydC1saW5rIExTLUkgTEUtSiIgc3R5bGU9ImZpbGw6bm9uZTsiIG1hcmtlci1lbmQ9InVybCgjbXktc3ZnX2Zsb3djaGFydC1wb2ludEVuZCkiLz48cGF0aCBkPSJNNDI1LjkzOCwxMDg0LjE4OEw0MjUuOTM4LDEwODguMzU0QzQyNS45MzgsMTA5Mi41MjEsNDI1LjkzOCwxMTAwLjg1NCw0MjUuOTM4LDExMDguMzA0QzQyNS45MzgsMTExNS43NTQsNDI1LjkzOCwxMTIyLjMyMSw0MjUuOTM4LDExMjUuNjA0TDQyNS45MzgsMTEyOC44ODgiIGlkPSJMLUotSy0wIiBjbGFzcz0iZWRnZS10aGlja25lc3Mtbm9ybWFsIGVkZ2UtcGF0dGVybi1zb2xpZCBmbG93Y2hhcnQtbGluayBMUy1KIExFLUsiIHN0eWxlPSJmaWxsOm5vbmU7IiBtYXJrZXItZW5kPSJ1cmwoI215LXN2Z19mbG93Y2hhcnQtcG9pbnRFbmQpIi8+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWxzIj48ZyBjbGFzcz0iZWRnZUxhYmVsIj48ZyBjbGFzcz0ibGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIDApIj48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMCIgaGVpZ2h0PSIwIj48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogaW5saW5lLWJsb2NrOyB3aGl0ZS1zcGFjZTogbm93cmFwOyI+PHNwYW4gY2xhc3M9ImVkZ2VMYWJlbCI+PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDkxLjE2MDE1NjI1LCA1MzUuMzI4MTI1KSI+PGcgY2xhc3M9ImxhYmVsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTEuMzI0MjE4NzUsIC05LjI1KSI+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjIyLjY0ODQzNzUiIGhlaWdodD0iMTguNSI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJlZGdlTGFiZWwiPlllczwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0iZWRnZUxhYmVsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MzEuMDQxMDE1NjI1LCAzMTkuOTQ1MzEyNSkiPjxnIGNsYXNzPSJsYWJlbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTkuMzk4NDM3NSwgLTkuMjUpIj48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTguNzk2ODc1IiBoZWlnaHQ9IjE4LjUiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7Ij48c3BhbiBjbGFzcz0iZWRnZUxhYmVsIj5Obzwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0iZWRnZUxhYmVsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMTkuMzU1NDY4NzUsIDY2NC42MzI4MTI1KSI+PGcgY2xhc3M9ImxhYmVsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTEuMzI0MjE4NzUsIC05LjI1KSI+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjIyLjY0ODQzNzUiIGhlaWdodD0iMTguNSI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJlZGdlTGFiZWwiPlllczwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0iZWRnZUxhYmVsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MzcuNjIzMDQ2ODc1LCA1MzUuMzI4MTI1KSI+PGcgY2xhc3M9ImxhYmVsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtOS4zOTg0Mzc1LCAtOS4yNSkiPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxOC43OTY4NzUiIGhlaWdodD0iMTguNSI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJlZGdlTGFiZWwiPk5vPC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUzMi41MTk1MzEyNSwgNzkzLjkzNzUpIj48ZyBjbGFzcz0ibGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xMS4zMjQyMTg3NSwgLTkuMjUpIj48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMjIuNjQ4NDM3NSIgaGVpZ2h0PSIxOC41Ij48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogaW5saW5lLWJsb2NrOyB3aGl0ZS1zcGFjZTogbm93cmFwOyI+PHNwYW4gY2xhc3M9ImVkZ2VMYWJlbCI+WWVzPC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc0Mi43MjY1NjI1LCA3OTMuOTM3NSkiPjxnIGNsYXNzPSJsYWJlbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTkuMzk4NDM3NSwgLTkuMjUpIj48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTguNzk2ODc1IiBoZWlnaHQ9IjE4LjUiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7Ij48c3BhbiBjbGFzcz0iZWRnZUxhYmVsIj5Obzwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0iZWRnZUxhYmVsIj48ZyBjbGFzcz0ibGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIDApIj48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMCIgaGVpZ2h0PSIwIj48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogaW5saW5lLWJsb2NrOyB3aGl0ZS1zcGFjZTogbm93cmFwOyI+PHNwYW4gY2xhc3M9ImVkZ2VMYWJlbCI+PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWwiPjxnIGNsYXNzPSJsYWJlbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCwgMCkiPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIwIiBoZWlnaHQ9IjAiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7Ij48c3BhbiBjbGFzcz0iZWRnZUxhYmVsIj48L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9ImVkZ2VMYWJlbCI+PGcgY2xhc3M9ImxhYmVsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLCAwKSI+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjAiIGhlaWdodD0iMCI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJlZGdlTGFiZWwiPjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0iZWRnZUxhYmVsIj48ZyBjbGFzcz0ibGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIDApIj48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMCIgaGVpZ2h0PSIwIj48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogaW5saW5lLWJsb2NrOyB3aGl0ZS1zcGFjZTogbm93cmFwOyI+PHNwYW4gY2xhc3M9ImVkZ2VMYWJlbCI+PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWwiPjxnIGNsYXNzPSJsYWJlbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCwgMCkiPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIwIiBoZWlnaHQ9IjAiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7Ij48c3BhbiBjbGFzcz0iZWRnZUxhYmVsIj48L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9ImVkZ2VMYWJlbCI+PGcgY2xhc3M9ImxhYmVsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLCAwKSI+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjAiIGhlaWdodD0iMCI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJlZGdlTGFiZWwiPjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48L2c+PGcgY2xhc3M9Im5vZGVzIj48ZyBjbGFzcz0ibm9kZSBkZWZhdWx0IGRlZmF1bHQgZmxvd2NoYXJ0LWxhYmVsIiBpZD0iZmxvd2NoYXJ0LUEtMCIgZGF0YS1ub2RlPSJ0cnVlIiBkYXRhLWlkPSJBIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MTYuOTQzMzU5Mzc1LCAyNikiPjxyZWN0IGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiIHN0eWxlPSIiIHJ4PSIwIiByeT0iMCIgeD0iLTc4Ljk1NzAzMTI1IiB5PSItMjYiIHdpZHRoPSIxNTcuOTE0MDYyNSIgaGVpZ2h0PSI1MiIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9IiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTcxLjQ1NzAzMTI1LCAtMTguNSkiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTQyLjkxNDA2MjUiIGhlaWdodD0iMzciPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7Ij48c3BhbiBjbGFzcz0ibm9kZUxhYmVsIj5JZGVudGlmeSB0aGUgY2xhaW08YnIgLz5hbmQgZmluYW5jaW5nIG5lZWRzPC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJub2RlIGRlZmF1bHQgZGVmYXVsdCBmbG93Y2hhcnQtbGFiZWwiIGlkPSJmbG93Y2hhcnQtQi0xIiBkYXRhLW5vZGU9InRydWUiIGRhdGEtaWQ9IkIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQxNi45NDMzNTkzNzUsIDE5My44NDc2NTYyNSkiPjxwb2x5Z29uIHBvaW50cz0iOTEuODQ3NjU2MjUsMCAxODMuNjk1MzEyNSwtOTEuODQ3NjU2MjUgOTEuODQ3NjU2MjUsLTE4My42OTUzMTI1IDAsLTkxLjg0NzY1NjI1IiBjbGFzcz0ibGFiZWwtY29udGFpbmVyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtOTEuODQ3NjU2MjUsOTEuODQ3NjU2MjUpIiBzdHlsZT0iIi8+PGcgY2xhc3M9ImxhYmVsIiBzdHlsZT0iIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNTguMzQ3NjU2MjUsIC0xOC41KSI+PHJlY3QvPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxMTYuNjk1MzEyNSIgaGVpZ2h0PSIzNyI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJub2RlTGFiZWwiPkZhaWx1cmUgb3I8YnIgLz5maW5hbmNpbmcgZXZlbnQ/PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJub2RlIGRlZmF1bHQgZGVmYXVsdCBmbG93Y2hhcnQtbGFiZWwiIGlkPSJmbG93Y2hhcnQtQy0zIiBkYXRhLW5vZGU9InRydWUiIGRhdGEtaWQ9IkMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDkxLjE2MDE1NjI1LCA4NTQuMTg3NSkiPjxyZWN0IGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiIHN0eWxlPSIiIHJ4PSIwIiByeT0iMCIgeD0iLTkxLjE2MDE1NjI1IiB5PSItMjYiIHdpZHRoPSIxODIuMzIwMzEyNSIgaGVpZ2h0PSI1MiIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9IiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTgzLjY2MDE1NjI1LCAtMTguNSkiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTY3LjMyMDMxMjUiIGhlaWdodD0iMzciPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7Ij48c3BhbiBjbGFzcz0ibm9kZUxhYmVsIj5EZWNpc2lvbiB0cmVlPGJyIC8+UmVjb3ZlcmllcyBhbmQgZGlsdXRpb248L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9Im5vZGUgZGVmYXVsdCBkZWZhdWx0IGZsb3djaGFydC1sYWJlbCIgaWQ9ImZsb3djaGFydC1ELTUiIGRhdGEtbm9kZT0idHJ1ZSIgZGF0YS1pZD0iRCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTMxLjA0MTAxNTYyNSwgNDI3LjYzNjcxODc1KSI+PHBvbHlnb24gcG9pbnRzPSI3My40NDE0MDYyNSwwIDE0Ni44ODI4MTI1LC03My40NDE0MDYyNSA3My40NDE0MDYyNSwtMTQ2Ljg4MjgxMjUgMCwtNzMuNDQxNDA2MjUiIGNsYXNzPSJsYWJlbC1jb250YWluZXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC03My40NDE0MDYyNSw3My40NDE0MDYyNSkiIHN0eWxlPSIiLz48ZyBjbGFzcz0ibGFiZWwiIHN0eWxlPSIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0zOS45NDE0MDYyNSwgLTE4LjUpIj48cmVjdC8+PGZvcmVpZ25PYmplY3Qgd2lkdGg9Ijc5Ljg4MjgxMjUiIGhlaWdodD0iMzciPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7Ij48c3BhbiBjbGFzcz0ibm9kZUxhYmVsIj5GaW5hbmNpYWw8YnIgLz5pbnN0aXR1dGlvbj88L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9Im5vZGUgZGVmYXVsdCBkZWZhdWx0IGZsb3djaGFydC1sYWJlbCIgaWQ9ImZsb3djaGFydC1FLTciIGRhdGEtbm9kZT0idHJ1ZSIgZGF0YS1pZD0iRSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzE5LjM1NTQ2ODc1LCA4NTQuMTg3NSkiPjxyZWN0IGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiIHN0eWxlPSIiIHJ4PSIwIiByeT0iMCIgeD0iLTg3LjAzNTE1NjI1IiB5PSItMjYiIHdpZHRoPSIxNzQuMDcwMzEyNSIgaGVpZ2h0PSI1MiIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9IiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTc5LjUzNTE1NjI1LCAtMTguNSkiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTU5LjA3MDMxMjUiIGhlaWdodD0iMzciPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7Ij48c3BhbiBjbGFzcz0ibm9kZUxhYmVsIj5SZXNpZHVhbCBpbmNvbWU8YnIgLz5vciBlcXVpdHkgZGlzdHJpYnV0aW9uczwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0ibm9kZSBkZWZhdWx0IGRlZmF1bHQgZmxvd2NoYXJ0LWxhYmVsIiBpZD0iZmxvd2NoYXJ0LUYtOSIgZGF0YS1ub2RlPSJ0cnVlIiBkYXRhLWlkPSJGIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MzcuNjIzMDQ2ODc1LCA2NjQuNjMyODEyNSkiPjxwb2x5Z29uIHBvaW50cz0iOTUuMDU0Njg3NSwwIDE5MC4xMDkzNzUsLTk1LjA1NDY4NzUgOTUuMDU0Njg3NSwtMTkwLjEwOTM3NSAwLC05NS4wNTQ2ODc1IiBjbGFzcz0ibGFiZWwtY29udGFpbmVyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtOTUuMDU0Njg3NSw5NS4wNTQ2ODc1KSIgc3R5bGU9IiIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9IiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTYxLjU1NDY4NzUsIC0xOC41KSI+PHJlY3QvPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxMjMuMTA5Mzc1IiBoZWlnaHQ9IjM3Ij48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogaW5saW5lLWJsb2NrOyB3aGl0ZS1zcGFjZTogbm93cmFwOyI+PHNwYW4gY2xhc3M9Im5vZGVMYWJlbCI+VmFsdWUgZnJvbTxiciAvPnNlcGFyYWJsZSBhc3NldHM/PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJub2RlIGRlZmF1bHQgZGVmYXVsdCBmbG93Y2hhcnQtbGFiZWwiIGlkPSJmbG93Y2hhcnQtRy0xMSIgZGF0YS1ub2RlPSJ0cnVlIiBkYXRhLWlkPSJHIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MzIuNTE5NTMxMjUsIDg1NC4xODc1KSI+PHJlY3QgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciIgc3R5bGU9IiIgcng9IjAiIHJ5PSIwIiB4PSItNzYuMTI4OTA2MjUiIHk9Ii0yNiIgd2lkdGg9IjE1Mi4yNTc4MTI1IiBoZWlnaHQ9IjUyIi8+PGcgY2xhc3M9ImxhYmVsIiBzdHlsZT0iIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNjguNjI4OTA2MjUsIC0xOC41KSI+PHJlY3QvPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxMzcuMjU3ODEyNSIgaGVpZ2h0PSIzNyI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJub2RlTGFiZWwiPk5ldCBhc3NldHM8YnIgLz5vciBzdW0gb2YgdGhlIHBhcnRzPC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJub2RlIGRlZmF1bHQgZGVmYXVsdCBmbG93Y2hhcnQtbGFiZWwiIGlkPSJmbG93Y2hhcnQtSC0xMyIgZGF0YS1ub2RlPSJ0cnVlIiBkYXRhLWlkPSJIIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3NDIuNzI2NTYyNSwgODU0LjE4NzUpIj48cmVjdCBjbGFzcz0iYmFzaWMgbGFiZWwtY29udGFpbmVyIiBzdHlsZT0iIiByeD0iMCIgcnk9IjAiIHg9Ii04NC4wNzgxMjUiIHk9Ii0yNiIgd2lkdGg9IjE2OC4xNTYyNSIgaGVpZ2h0PSI1MiIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9IiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTc2LjU3ODEyNSwgLTE4LjUpIj48cmVjdC8+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjE1My4xNTYyNSIgaGVpZ2h0PSIzNyI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJub2RlTGFiZWwiPkZDRkY8YnIgLz5FeHBsaWNpdCByZWludmVzdG1lbnQ8L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9Im5vZGUgZGVmYXVsdCBkZWZhdWx0IGZsb3djaGFydC1sYWJlbCIgaWQ9ImZsb3djaGFydC1JLTE1IiBkYXRhLW5vZGU9InRydWUiIGRhdGEtaWQ9IkkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQyNS45Mzc1LCA5NTYuMTg3NSkiPjxyZWN0IGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiIHN0eWxlPSIiIHJ4PSIwIiByeT0iMCIgeD0iLTkzLjc4OTA2MjUiIHk9Ii0yNiIgd2lkdGg9IjE4Ny41NzgxMjUiIGhlaWdodD0iNTIiLz48ZyBjbGFzcz0ibGFiZWwiIHN0eWxlPSIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC04Ni4yODkwNjI1LCAtMTguNSkiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTcyLjU3ODEyNSIgaGVpZ2h0PSIzNyI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJub2RlTGFiZWwiPkNvbXBhcmUgYXNzdW1wdGlvbnM8YnIgLz53aXRoIHByaWNlIGFuZCBldmlkZW5jZTwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0ibm9kZSBkZWZhdWx0IGRlZmF1bHQgZmxvd2NoYXJ0LWxhYmVsIiBpZD0iZmxvd2NoYXJ0LUotMjMiIGRhdGEtbm9kZT0idHJ1ZSIgZGF0YS1pZD0iSiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDI1LjkzNzUsIDEwNTguMTg3NSkiPjxyZWN0IGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiIHN0eWxlPSIiIHJ4PSIwIiByeT0iMCIgeD0iLTcwLjI4OTA2MjUiIHk9Ii0yNiIgd2lkdGg9IjE0MC41NzgxMjUiIGhlaWdodD0iNTIiLz48ZyBjbGFzcz0ibGFiZWwiIHN0eWxlPSIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02Mi43ODkwNjI1LCAtMTguNSkiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTI1LjU3ODEyNSIgaGVpZ2h0PSIzNyI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1ibG9jazsgd2hpdGUtc3BhY2U6IG5vd3JhcDsiPjxzcGFuIGNsYXNzPSJub2RlTGFiZWwiPkFkZCBtYXRjaGVkPGJyIC8+cGVlciBjb21wYXJpc29uczwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0ibm9kZSBkZWZhdWx0IGRlZmF1bHQgZmxvd2NoYXJ0LWxhYmVsIiBpZD0iZmxvd2NoYXJ0LUstMjUiIGRhdGEtbm9kZT0idHJ1ZSIgZGF0YS1pZD0iSyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDI1LjkzNzUsIDExNjAuMTg3NSkiPjxyZWN0IGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiIHN0eWxlPSIiIHJ4PSIwIiByeT0iMCIgeD0iLTExNyIgeT0iLTI2IiB3aWR0aD0iMjM0IiBoZWlnaHQ9IjUyIi8+PGcgY2xhc3M9ImxhYmVsIiBzdHlsZT0iIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTA5LjUsIC0xOC41KSI+PHJlY3QvPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIyMTkiIGhlaWdodD0iMzciPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHdoaXRlLXNwYWNlOiBub3dyYXA7Ij48c3BhbiBjbGFzcz0ibm9kZUxhYmVsIj5TdGF0ZSByYW5nZXMsIHJldmlzaW9uIGNyaXRlcmlhLDxiciAvPmFuZCBkZWNpc2lvbiBob3Jpem9uPC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjwvZz48L2c+PC9nPjwvc3ZnPg==" alt /></p>
 <p><em>Figure 1. An initial method-selection procedure. Every branch
 requires source reconciliation and scenario analysis.</em></p>
 <h3 id="a-staged-implementation">10.2 A staged implementation</h3>
@@ -2878,103 +2869,117 @@ carefully as point estimates.</li>
 portfolio risk also fit.</li>
 </ol>
 </blockquote>
-<h2 id="bibliography">Bibliography</h2>
-<h3 id="financial-reporting-and-model-references">Financial reporting
-and model references</h3>
+<h2 id="literature">Literature</h2>
+<p>The body does not depend on this section. It records the sources
+behind each part of the chapter and what each one covers. The CFA
+Institute readings have free public summaries, and the full readings
+require authorization.</p>
+<p>§1. The <a href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/equity-valuation-applications-and-processes" target="_blank">CFA Institute valuation-process reading</a> defines
+valuation purposes and the analyst’s process. <a href="https://business.columbia.edu/faculty/research/comparison-dividend-cash-flow-and-earnings-approaches-equity-valuation" target="_blank">Penman and Sougiannis (1998)</a> compare finite-horizon
+implementations of theoretically related dividend, cash-flow, and
+earnings models.</p>
+<p>§2. The <a href="https://www.sec.gov/investor/pubs/begfinstmtguide.htm" target="_blank">SEC financial-statement guide</a> explains the
+statements, their distinct purposes, and the role of management
+discussion. The SEC also documents <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces" target="_blank">public access to submissions and XBRL data</a>. Its <a href="https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures" target="_blank">staff interpretations on non-GAAP measures</a> apply to
+adjusted performance measures.</p>
+<p>§3 and §5. Damodaran’s <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/growth.htm" target="_blank">growth discussion</a> connects growth to reinvestment
+and returns on capital. His <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/stablegrowthrate.htm" target="_blank">terminal-growth discussion</a> explains the conditions
+for perpetual growth. <a href="https://scholars.duke.edu/publication/774079" target="_blank">Graham and Harvey (2001)</a> survey chief financial
+officers on capital budgeting, capital structure, and the cost of
+capital. <a href="https://www.nber.org/papers/w29841" target="_blank">Graham (2022)</a> studies how managerial practice
+differs from theoretical prescriptions.</p>
+<p>§4. Three CFA Institute readings supply the conventions for the main
+methods. The <a href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/free-cash-flow-valuation" target="_blank">cash-flow reading</a> presents FCFF and FCFE. The <a href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/residual-income-valuation" target="_blank">residual-income reading</a> develops accounting-based
+value, capital charges, and the related accounting qualifications. The
+<a href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/market-based-valuation-price-enterprise-value-multiples" target="_blank">multiples reading</a> organizes the ratios, their
+denominator choices, and adjustments. Damodaran’s <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valuation/val.htm" target="_blank">valuation teaching materials</a> offer lectures,
+examples, and spreadsheets across valuation approaches.</p>
+<p>§7. <a href="https://onlinelibrary.wiley.com/doi/10.1002/rfe.1040" target="_blank">Pinto, Robinson, and Stowe (2019)</a> document which
+models professional analysts use. <a href="https://onlinelibrary.wiley.com/doi/abs/10.1111/1475-679X.12067" target="_blank">Brown, Call, Clement, and Sharp (2015)</a> study the
+information gathering and incentives of sell-side analysts. Publisher
+access to both articles may require a subscription.</p>
+<p>§8. Damodaran’s <a href="https://people.stern.nyu.edu/adamodar/pdfiles/eqnotes/finsvc.pdf" target="_blank">financial-services materials</a> explain the funding and
+regulatory-capital differences of financial institutions, and why
+equity-based methods often fit them. Nareit defines FFO. Nareit
+represents the real estate investment trust industry, so it has an
+interest in the measure.</p>
+<p>§9. <a href="https://www.aeaweb.org/articles?id=10.1257/0895330042162430" target="_blank">Fama and French (2004)</a> review the empirical
+difficulties of CAPM, the model commonly used for discount rates. <a href="https://web.stanford.edu/~piazzesi/Reading/ShleiferVishny1997.pdf" target="_blank">Shleifer and Vishny (1997)</a> explain why funding
+constraints and interim losses can limit the correction of pricing
+discrepancies. <a href="https://www.nber.org/papers/w15821" target="_blank">Gromb and Vayanos (2010)</a> review the theory of these
+constraints. <a href="https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf" target="_blank">Gneiting and Raftery (2007)</a> develop proper scoring
+rules for probabilistic forecasts, which Appendix A.8 uses.</p>
+<p><strong>Recommended reading</strong></p>
+<ol type="1">
+<li>The <a href="https://www.sec.gov/investor/pubs/begfinstmtguide.htm" target="_blank">SEC financial-statement guide</a>, for the accounting
+objects.</li>
+<li>The CFA Institute <a href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/free-cash-flow-valuation" target="_blank">cash-flow</a> and <a href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/residual-income-valuation" target="_blank">residual-income</a> summaries, to compare claims and
+representations.</li>
+<li>Damodaran’s <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/growth.htm" target="_blank">growth materials</a>, to work through while rebuilding
+§6.</li>
+<li><a href="https://onlinelibrary.wiley.com/doi/10.1002/rfe.1040" target="_blank">Pinto, Robinson, and Stowe (2019)</a>, for evidence on
+professional practice.</li>
+<li><a href="https://business.columbia.edu/faculty/research/comparison-dividend-cash-flow-and-earnings-approaches-equity-valuation" target="_blank">Penman and Sougiannis (1998)</a>, for differences
+between model implementations.</li>
+<li><a href="https://web.stanford.edu/~piazzesi/Reading/ShleiferVishny1997.pdf" target="_blank">Shleifer and Vishny (1997)</a>, to separate a valuation
+discrepancy from a feasible trade.</li>
+</ol>
+<h2 id="bibliography">References</h2>
 <ul>
-<li><strong>SEC.</strong> <a href="https://www.sec.gov/investor/pubs/begfinstmtguide.htm">Beginners’
-Guide to Financial Statement</a>. Explains the statements and their
-distinct purposes.</li>
-<li><strong>SEC.</strong> <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">EDGAR
-Application Programming Interfaces</a>. Documents public submission and
-XBRL data access.</li>
-<li><strong>SEC.</strong> <a href="https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures">Non-GAAP
-Financial Measures</a>. Provides staff interpretations relevant to
-adjusted performance measures.</li>
-<li><strong>CFA Institute (2026).</strong> <a href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/equity-valuation-applications-and-processes">Equity
-Valuation: Applications and Processes</a>. Defines valuation purposes
-and the analyst’s process. The public summary is free. Full curriculum
-access requires authorization.</li>
-<li><strong>CFA Institute (2026).</strong> <a href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/free-cash-flow-valuation">Free
-Cash Flow Valuation</a>. Supplies FCFF and FCFE conventions. Public
-summary, restricted full reading.</li>
-<li><strong>CFA Institute (2026).</strong> <a href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/residual-income-valuation">Residual
-Income Valuation</a>. Explains accounting-based value and capital
-charges. Public summary, restricted full reading.</li>
-<li><strong>CFA Institute (2026).</strong> <a href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/market-based-valuation-price-enterprise-value-multiples">Market-Based
-Valuation: Price and Enterprise Value Multiples</a>. Organizes multiples
-and their denominator choices. Public summary, restricted full
-reading.</li>
-<li><strong>Damodaran, A.</strong> <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valuation/val.htm">Valuation
-teaching materials</a>. Freely available lectures, examples, and
-spreadsheets across valuation approaches.</li>
-<li><strong>Damodaran, A.</strong> <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/growth.htm">The
-Fundamental Determinants of Growth</a>. Connects growth to reinvestment
-and returns on capital.</li>
-<li><strong>Damodaran, A.</strong> <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/stablegrowthrate.htm">The
-Stable Growth Rate</a>. Explains conditions for perpetual growth and
-terminal calculations.</li>
-<li><strong>Damodaran, A.</strong> <a href="https://people.stern.nyu.edu/adamodar/pdfiles/eqnotes/finsvc.pdf">The
-Valuation of Financial Service Firms</a>. Explains funding and
-regulatory-capital differences in financial institutions.</li>
-<li><strong>Nareit.</strong> <a href="https://www.reit.com/glossary/funds-operation-ffo">Funds From
-Operation (FFO)</a>. Defines an industry performance convention. The
-author represents the real estate investment trust industry.</li>
-</ul>
-<h3 id="evidence-on-professional-practice">Evidence on professional
-practice</h3>
-<ul>
-<li><strong>Pinto, J. E., Robinson, T. R., and Stowe, J. D.
-(2019).</strong> <a href="https://onlinelibrary.wiley.com/doi/10.1002/rfe.1040">Equity
-valuation: A survey of professional practice</a>. <em>Review of
-Financial Economics</em>. Documents professional model usage. Publisher
-access may require a subscription.</li>
 <li><strong>Brown, L. D., Call, A. C., Clement, M. B., and Sharp, N. Y.
 (2015).</strong> <a href="https://onlinelibrary.wiley.com/doi/abs/10.1111/1475-679X.12067">Inside
 the “Black Box” of Sell-Side Financial Analysts</a>. <em>Journal of
-Accounting Research</em>. Studies analysts’ information gathering and
-incentives. Publisher access may require a subscription.</li>
+Accounting Research</em>.</li>
+<li><strong>CFA Institute (2026).</strong> <a href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/equity-valuation-applications-and-processes">Equity
+Valuation: Applications and Processes</a>.</li>
+<li><strong>CFA Institute (2026).</strong> <a href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/free-cash-flow-valuation">Free
+Cash Flow Valuation</a>.</li>
+<li><strong>CFA Institute (2026).</strong> <a href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/market-based-valuation-price-enterprise-value-multiples">Market-Based
+Valuation: Price and Enterprise Value Multiples</a>.</li>
+<li><strong>CFA Institute (2026).</strong> <a href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/residual-income-valuation">Residual
+Income Valuation</a>.</li>
+<li><strong>Damodaran, A.</strong> <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/growth.htm">The
+Fundamental Determinants of Growth</a>.</li>
+<li><strong>Damodaran, A.</strong> <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/stablegrowthrate.htm">The
+Stable Growth Rate</a>.</li>
+<li><strong>Damodaran, A.</strong> <a href="https://people.stern.nyu.edu/adamodar/pdfiles/eqnotes/finsvc.pdf">The
+Valuation of Financial Service Firms</a>.</li>
+<li><strong>Damodaran, A.</strong> <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valuation/val.htm">Valuation
+teaching materials</a>.</li>
+<li><strong>Fama, E. F., and French, K. R. (2004).</strong> <a href="https://www.aeaweb.org/articles?id=10.1257/0895330042162430">The
+Capital Asset Pricing Model: Theory and Evidence</a>. <em>Journal of
+Economic Perspectives</em>.</li>
+<li><strong>Gneiting, T., and Raftery, A. E. (2007).</strong> <a href="https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf">Strictly
+Proper Scoring Rules, Prediction, and Estimation</a>. <em>Journal of the
+American Statistical Association</em>.</li>
+<li><strong>Graham, J. R. (2022).</strong> <a href="https://www.nber.org/papers/w29841">Presidential Address:
+Corporate Finance and Reality</a>. NBER working-paper version.</li>
 <li><strong>Graham, J. R., and Harvey, C. R. (2001).</strong> <a href="https://scholars.duke.edu/publication/774079">The theory and
 practice of corporate finance: Evidence from the field</a>. <em>Journal
-of Financial Economics</em>. Surveys CFOs on capital budgeting, capital
-structure, and cost of capital. Institutional record links the
-publication.</li>
-<li><strong>Graham, J. R. (2022).</strong> <a href="https://www.nber.org/papers/w29841">Presidential Address:
-Corporate Finance and Reality</a>. NBER working-paper version. Studies
-managerial practice and its differences from theoretical
-prescriptions.</li>
-</ul>
-<h3 id="critiques-equivalence-and-limits">Critiques, equivalence, and
-limits</h3>
-<ul>
-<li><p><strong>Penman, S., and Sougiannis, T. (1998).</strong> <a href="https://business.columbia.edu/faculty/research/comparison-dividend-cash-flow-and-earnings-approaches-equity-valuation">A
+of Financial Economics</em>.</li>
+<li><strong>Gromb, D., and Vayanos, D. (2010).</strong> <a href="https://www.nber.org/papers/w15821">Limits of Arbitrage: The State
+of the Theory</a>.</li>
+<li><strong>Penman, S., and Sougiannis, T. (1998).</strong> <a href="https://business.columbia.edu/faculty/research/comparison-dividend-cash-flow-and-earnings-approaches-equity-valuation">A
 Comparison of Dividend, Cash Flow, and Earnings Approaches to Equity
-Valuation</a>. Compares finite-horizon implementations of theoretically
-related models. Institutional research record.</p></li>
-<li><p><strong>Fama, E. F., and French, K. R. (2004).</strong> <a href="https://www.aeaweb.org/articles?id=10.1257/0895330042162430">The
-Capital Asset Pricing Model: Theory and Evidence</a>. <em>Journal of
-Economic Perspectives</em>. Reviews empirical difficulties in the model
-commonly used for discount rates.</p></li>
-<li><p><strong>Shleifer, A., and Vishny, R. W. (1997).</strong> <a href="https://web.stanford.edu/~piazzesi/Reading/ShleiferVishny1997.pdf">The
-Limits of Arbitrage</a>. <em>Journal of Finance</em>. Explains why
-funding and interim losses can limit correction of pricing
-discrepancies.</p></li>
-<li><p><strong>Gromb, D., and Vayanos, D. (2010).</strong> <a href="https://www.nber.org/papers/w15821">Limits of Arbitrage: The State
-of the Theory</a>. Reviews constraints that prevent frictionless
-arbitrage arguments from describing actual implementation.</p></li>
-<li><p><strong>Gneiting, T., and Raftery, A. E. (2007).</strong> <a href="https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf">Strictly
-Proper Scoring Rules, Prediction, and Estimation</a>. <em>Journal of the
-American Statistical Association</em>. Develops proper scoring rules for
-probabilistic forecasts. Author-hosted full text.</p></li>
+Valuation</a>.</li>
+<li><strong>Pinto, J. E., Robinson, T. R., and Stowe, J. D.
+(2019).</strong> <a href="https://onlinelibrary.wiley.com/doi/10.1002/rfe.1040">Equity
+valuation: A survey of professional practice</a>. <em>Review of
+Financial Economics</em>.</li>
+<li><strong>Shleifer, A., and Vishny, R. W. (1997).</strong> <a href="https://web.stanford.edu/~piazzesi/Reading/ShleiferVishny1997.pdf">The
+Limits of Arbitrage</a>. <em>Journal of Finance</em>.</li>
 </ul>
-<h3 id="a-short-reading-sequence">A short reading sequence</h3>
-<p>Read the SEC statement guide first to establish the accounting
-objects. Next use the CFA cash-flow and residual-income summaries to
-compare claims and representations. Work through Damodaran’s growth
-materials while rebuilding Section 6. Read Pinto and coauthors for
-evidence on practice, then Penman and Sougiannis for implementation
-differences. Finish with Shleifer and Vishny to separate a valuation
-discrepancy from a feasible trade.</p>
+<h3 id="data-and-official-sources">Data and official sources</h3>
+<ul>
+<li><strong>Nareit.</strong> <a href="https://www.reit.com/glossary/funds-operation-ffo">Funds From
+Operation (FFO)</a>.</li>
+<li><strong>SEC.</strong> <a href="https://www.sec.gov/investor/pubs/begfinstmtguide.htm">Beginners’
+Guide to Financial Statements</a>.</li>
+<li><strong>SEC.</strong> <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">EDGAR
+Application Programming Interfaces</a>.</li>
+<li><strong>SEC.</strong> <a href="https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures">Non-GAAP
+Financial Measures</a>.</li>
+</ul>
 <h2 id="concepts">Concepts and prerequisites</h2>
 <p>The entries follow their prerequisites. Each formal definition uses
 local symbols defined in its entry.</p>
@@ -3073,7 +3078,7 @@ gives its present value under the model.</p>
 have first discounted term <span class="math inline">\(F_{T+1}/(1+k)\)</span> and ratio <span class="math inline">\((1+g)/(1+k)\)</span>. Substitution produces
 Equation (9). The convergence condition prevents assigning a finite
 value to a perpetuity whose discounted payments fail to decline.</p>
-<p><strong>Deeper source.</strong> <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/stablegrowthrate.htm" target="_blank">Damodaran, The Stable Growth Rate</a>.</p>
+<p><strong>Where to go deeper.</strong> <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/stablegrowthrate.htm" target="_blank">Damodaran, The Stable Growth Rate</a>.</p>
 <h3 id="prereq-capital">A.2 Accruals, working capital, and invested
 capital</h3>
 <p>Accruals record performance when a company earns revenue or incurs
@@ -3092,7 +3097,7 @@ return instead relates additional profit to additional investment, as
 Equation (4) specifies.</p>
 <p>These definitions connect the statements in §2.2 to the operating
 cash flow and economic-profit models in §3.2 and §4.3.</p>
-<p><strong>Deeper sources.</strong> <a href="https://www.sec.gov/investor/pubs/begfinstmtguide.htm" target="_blank">SEC financial-statement guide</a> and <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/growth.htm" target="_blank">Damodaran, The Fundamental Determinants of
+<p><strong>Where to go deeper.</strong> <a href="https://www.sec.gov/investor/pubs/begfinstmtguide.htm" target="_blank">SEC financial-statement guide</a> and <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/growth.htm" target="_blank">Damodaran, The Fundamental Determinants of
 Growth</a>.</p>
 <h3 id="prereq-surplus">A.3 Clean surplus and terminal conditions</h3>
 <p>Clean surplus requires every change in common book equity, other than
@@ -3105,14 +3110,12 @@ identity.</p>
 and book value at a finite forecast horizon. Omitting that term at
 finite <span class="math inline">\(T\)</span> assumes <span class="math inline">\(E_T=B_T\)</span>. An infinite residual-income
 representation instead requires the limiting condition</p>
-<p><span class="math display">\[
-\lim_{T\to\infty}\frac{E_T-B_T}{(1+k_e)^T}=0.
-\]</span></p>
+<p><span class="math display">\[\lim_{T\to\infty}\frac{E_T-B_T}{(1+k_e)^T}=0.\]</span></p>
 <p>This <em>transversality condition</em> says that the discounted
 terminal difference vanishes. It does not require future residual income
 to become zero at a particular date. Section 4.3 depends on this
 distinction when comparing truncated models.</p>
-<p><strong>Deeper source.</strong> <a href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/residual-income-valuation" target="_blank">CFA Institute, Residual Income Valuation</a>.</p>
+<p><strong>Where to go deeper.</strong> <a href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/residual-income-valuation" target="_blank">CFA Institute, Residual Income Valuation</a>.</p>
 <h3 id="prereq-risk">A.4 Expected value, covariance, and CAPM beta</h3>
 <p>Expected value averages possible outcomes using their probabilities.
 For a payoff <span class="math inline">\(X\)</span> taking values <span class="math inline">\(x_j\)</span> with probabilities <span class="math inline">\(p_j\)</span>, <span class="math inline">\(\mathbb
@@ -3121,17 +3124,17 @@ realized outcome.</p>
 <p>Covariance measures whether two quantities tend to deviate from their
 means together. For stock return <span class="math inline">\(U\)</span>
 and market return <span class="math inline">\(M\)</span>, define</p>
-<p><span class="math display">\[
-\operatorname{Cov}(U,M)=\mathbb E[(U-\mathbb E[U])(M-\mathbb E[M])],
-\qquad \beta=\frac{\operatorname{Cov}(U,M)}{\operatorname{Var}(M)}.
-\]</span></p>
+<p><span class="math display">\[\operatorname{Cov}(U,M)=\mathbb
+E[(U-\mathbb E[U])(M-\mathbb E[M])],
+\qquad
+\beta=\frac{\operatorname{Cov}(U,M)}{\operatorname{Var}(M)}.\]</span></p>
 <p>Here <span class="math inline">\(\operatorname{Var}(M)=\mathbb
 E[(M-\mathbb E[M])^2]&gt;0\)</span>. Returns must use the same periods.
 CAPM relates expected return to this market exposure under its
 equilibrium assumptions. Beta measures market co-movement rather than
 total uncertainty or failure probability. This distinction explains why
 §5.2 separates expected losses from market risk premiums.</p>
-<p><strong>Deeper source.</strong> <a href="https://www.aeaweb.org/articles?id=10.1257/0895330042162430" target="_blank">Fama and French (2004), The Capital Asset Pricing Model:
+<p><strong>Where to go deeper.</strong> <a href="https://www.aeaweb.org/articles?id=10.1257/0895330042162430" target="_blank">Fama and French (2004), The Capital Asset Pricing Model:
 Theory and Evidence</a>.</p>
 <h3 id="prereq-probability">A.5 Physical and risk-neutral
 probabilities</h3>
@@ -3149,7 +3152,7 @@ consistent with traded assets. Consequently, subjective
 corporate-project probabilities do not by themselves determine an option
 price. Sections 4.6 and 6.4 require this qualification when combining
 scenarios and discount rates. This entry uses expected value from <a href="#prereq-risk">A.4</a>.</p>
-<p><strong>Deeper source.</strong> <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valuation/val.htm" target="_blank">Damodaran’s valuation teaching materials,
+<p><strong>Where to go deeper.</strong> <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valuation/val.htm" target="_blank">Damodaran’s valuation teaching materials,
 contingent-claim valuation</a>.</p>
 <h3 id="prereq-identification">A.6 Sensitivity and parameter
 identification</h3>
@@ -3165,7 +3168,7 @@ the valuation function is one-to-one over the chosen range.</p>
 <p>Section 6.5 holds all inputs except margin fixed. Its solution
 therefore identifies a conditional margin within that specification,
 rather than an independently observed market forecast.</p>
-<p><strong>Deeper source.</strong> The collection’s <a href="econometrics_foundations.html">Foundations of Econometrics</a>
+<p><strong>Where to go deeper.</strong> The collection’s <a href="econometrics_foundations.html">Foundations of Econometrics</a>
 develops identification and inference.</p>
 <h3 id="prereq-simulation">A.7 Monte Carlo and confidence intervals</h3>
 <p>Monte Carlo simulation repeatedly draws input combinations from a
@@ -3185,7 +3188,7 @@ intrinsic value.</p>
 <p>Section 9.1 relies on the distinction between model-implied
 dispersion and empirically supported uncertainty. This entry uses the
 model notation of <a href="#prereq-identification">A.6</a>.</p>
-<p><strong>Deeper source.</strong> <a href="econometrics_foundations.html">Foundations of
+<p><strong>Where to go deeper.</strong> <a href="econometrics_foundations.html">Foundations of
 Econometrics</a>.</p>
 <h3 id="prereq-calibration">A.8 Calibration and proper scoring</h3>
 <p>Calibration compares stated probabilities with observed event
@@ -3193,9 +3196,7 @@ frequencies. For forecast probability <span class="math inline">\(p\)</span> and
 this relationship imperfectly. Calibration alone also does not measure
 how much forecasts distinguish cases.</p>
 <p>The Brier score records probability errors. For <span class="math inline">\(n\)</span> forecasts <span class="math inline">\(p_i\)</span> and outcomes <span class="math inline">\(y_i\in\{0,1\}\)</span>, define</p>
-<p><span class="math display">\[
-\mathrm{BS}=\frac{1}{n}\sum_{i=1}^{n}(p_i-y_i)^2.
-\]</span></p>
+<p><span class="math display">\[\mathrm{BS}=\frac{1}{n}\sum_{i=1}^{n}(p_i-y_i)^2.\]</span></p>
 <p>Lower scores indicate smaller squared probability errors. If the true
 event probability is <span class="math inline">\(a\)</span>, the
 expected one-case loss is <span class="math inline">\((p-a)^2+a(1-a)\)</span>. The minimum occurs at
@@ -3203,7 +3204,7 @@ expected one-case loss is <span class="math inline">\((p-a)^2+a(1-a)\)</span>. T
 score. A lower score on a few outcomes does not establish calibration or
 forecasting skill. Section 9.3 can use the score to preserve a forecast
 record and compare methods on the same cases.</p>
-<p><strong>Deeper source.</strong> <a href="https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf" target="_blank">Gneiting and Raftery (2007), Strictly Proper Scoring
+<p><strong>Where to go deeper.</strong> <a href="https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf" target="_blank">Gneiting and Raftery (2007), Strictly Proper Scoring
 Rules, Prediction, and Estimation</a>.</p>
 <h3 id="prereq-history">A.9 Point-in-time data and selection biases</h3>
 <p>Point-in-time data preserve what an investor could access at each
@@ -3220,7 +3221,7 @@ which can select favorable noise. Each changes the information set or
 selection process of the historical experiment.</p>
 <p>Sections 2.1 and 9.4 require availability dates, earlier data
 versions, delisted firms, and a record of attempted model choices.</p>
-<p><strong>Deeper sources.</strong> <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces" target="_blank">SEC EDGAR APIs</a> for filing records and <a href="econometrics_foundations.html">Foundations of Econometrics</a> for
+<p><strong>Where to go deeper.</strong> <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces" target="_blank">SEC EDGAR APIs</a> for filing records and <a href="econometrics_foundations.html">Foundations of Econometrics</a> for
 selection and evaluation.</p>
 <h3 id="prereq-bank">A.10 Tangible book and regulatory capital</h3>
 <p>Tangible common book equity removes goodwill and specified other
@@ -3239,7 +3240,7 @@ buffers depend on jurisdiction and institution.</p>
 growth. Section 8.1 therefore forecasts distributable equity cash after
 satisfying capital needs, while §7.3 uses tangible book as a comparison
 denominator. This entry builds on accounting capital in <a href="#prereq-capital">A.2</a>.</p>
-<p><strong>Deeper source.</strong> <a href="https://people.stern.nyu.edu/adamodar/pdfiles/eqnotes/finsvc.pdf" target="_blank">Damodaran, The Valuation of Financial Service
+<p><strong>Where to go deeper.</strong> <a href="https://people.stern.nyu.edu/adamodar/pdfiles/eqnotes/finsvc.pdf" target="_blank">Damodaran, The Valuation of Financial Service
 Firms</a>.</p>
 <h3 id="prereq-property">A.11 Property capitalization rates and FFO</h3>
 <p>A capitalization rate expresses annual property operating income
@@ -3256,7 +3257,7 @@ definition and entity reconciliation.</p>
 <p>Section 8.2 uses these measures as property-sector inputs. Neither
 automatically deducts every recurring capital outlay or leasing cost. A
 forecast still needs those cash requirements.</p>
-<p><strong>Deeper sources.</strong> <a href="https://www.reit.com/glossary/funds-operation-ffo" target="_blank">Nareit, Funds From Operation</a> and <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valuation/val.htm" target="_blank">Damodaran’s valuation materials</a>.</p>
+<p><strong>Where to go deeper.</strong> <a href="https://www.reit.com/glossary/funds-operation-ffo" target="_blank">Nareit, Funds From Operation</a> and <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valuation/val.htm" target="_blank">Damodaran’s valuation materials</a>.</p>
 <h3 id="prereq-intangibles">A.12 Capitalized intangibles and customer
 cohorts</h3>
 <p>Analytical capitalization spreads selected spending across the
@@ -3276,7 +3277,7 @@ servicing costs.</p>
 spending and retention. Changing the accounting representation or
 extrapolating cohort performance requires consistent cash
 assumptions.</p>
-<p><strong>Deeper source.</strong> <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valuation/val.htm" target="_blank">Damodaran’s valuation teaching materials</a>.</p>
+<p><strong>Where to go deeper.</strong> <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valuation/val.htm" target="_blank">Damodaran’s valuation teaching materials</a>.</p>
 <h3 id="prereq-claims">A.13 Priority, limited liability, and
 dilution</h3>
 <p>Priority determines which claims receive available proceeds first.
@@ -3295,7 +3296,7 @@ existing share. The issue price and financing benefits matter.</p>
 employee awards, minority interests, and distressed claims.
 Noncontrolling interests are other investors’ ownership claims in
 consolidated subsidiaries.</p>
-<p><strong>Deeper source.</strong> <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valuation/val.htm" target="_blank">Damodaran’s valuation teaching materials</a>.</p>
+<p><strong>Where to go deeper.</strong> <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valuation/val.htm" target="_blank">Damodaran’s valuation teaching materials</a>.</p>
 <h3 id="prereq-arbitrage">A.14 Market efficiency and limits of
 arbitrage</h3>
 <p>An informational-efficiency claim states that available information
@@ -3313,7 +3314,7 @@ before a price discrepancy narrows. Short sellers can also face a borrow
 recall, meaning the lender requires return of the shares. Sections 7.4
 and 9.2 therefore treat price convergence, interim losses, and feasible
 funding as part of the investment decision.</p>
-<p><strong>Deeper sources.</strong> <a href="https://web.stanford.edu/~piazzesi/Reading/ShleiferVishny1997.pdf" target="_blank">Shleifer and Vishny (1997), The Limits of Arbitrage</a>
+<p><strong>Where to go deeper.</strong> <a href="https://web.stanford.edu/~piazzesi/Reading/ShleiferVishny1997.pdf" target="_blank">Shleifer and Vishny (1997), The Limits of Arbitrage</a>
 and <a href="https://www.nber.org/papers/w15821" target="_blank">Gromb
 and Vayanos (2010), Limits of Arbitrage</a>.</p>
 <h2 id="subject-index">Subject index</h2>

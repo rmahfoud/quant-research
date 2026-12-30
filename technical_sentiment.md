@@ -44,7 +44,7 @@ The common errors follow from these facts. Analysts count the same price move se
 
 **Who it is for.** The reader is technically strong and wants to build or evaluate a sentiment input for a trading strategy. The text assumes basic statistics (regression, correlation, standard errors). It assumes no knowledge of options, futures reports or technical analysis beyond their names.
 
-**How to read it.** §1 and §2 are conceptual, and later sections use their decomposition repeatedly. §3 gives the measurement procedure with code. §4 is a reference: each indicator has the same fields in the same order, so a reader can go directly to one entry. §5 reports the evidence, including tests run for this chapter. §6 lists the pitfalls. §7 turns the results into a procedure. [Appendix A](#concepts) explains the statistical and market terms that the text uses without a full definition. A reader with little time should read §2.4, §2.5, §5.3 and §6.
+**How to read it.** §1 and §2 are conceptual, and later sections use their decomposition repeatedly. §3 gives the measurement procedure with code. §4 is a reference: each indicator has the same fields in the same order, so a reader can go directly to one entry. §5 reports the evidence, including tests run for this chapter. §6 lists the pitfalls. §7 turns the results into a procedure. §8 collects the main ideas. The body states ideas and evidence and cites a source only where a number or a result depends on it. §9 records who established what and where the studies disagree, and a reader can skip it. [Appendix A](#concepts) explains the statistical and market terms that the text uses without a full definition. A reader with little time should read §2.4, §2.5, §5.3 and §6.
 
 **Relationship to the other notes.** [Classifying Market Regimes](regime_classification.html) treats breadth and sentiment as candidate inputs to a regime classifier. [Implied Volatility](implied_volatility.html) derives the VIX and the variance risk premium. [Dealer Hedging and Gamma Exposure](dealer_hedging.html) covers what option volume does to the underlying asset. [Futures Mechanics and Carry](futures_mechanics.html) covers the contracts behind the positioning reports. [Trend-Following in Financial Markets](trend_following.html) covers the rules that many speculators in those reports follow.
 
@@ -75,7 +75,8 @@ Untagged sentences are definitions, derivations or arithmetic, or they report a 
 6. [Pitfalls](#pitfalls)
 7. [A procedure for using sentiment](#procedure)
 8. [Synthesis](#synthesis)
-9. [References](#references)
+9. [Literature](#literature)
+10. [References](#references)
 
 Appendix A. [Concepts and prerequisites](#concepts)
 
@@ -87,7 +88,7 @@ Appendix A. [Concepts and prerequisites](#concepts)
 
 **Technical sentiment** is an estimate of investors' aggregate optimism or fear, inferred from data that trading generates: prices, volume, the number of rising and falling stocks, option prices and volumes, and reported positions.
 
-Two parts of the definition need separate treatment. The first is *sentiment*. [Baker & Wurgler (2007)](https://www.nber.org/papers/w13189){target="_blank"} define investor sentiment as a belief about future cash flows and investment risks that the facts at hand do not justify. The definition compares beliefs with facts. If earnings prospects improve and investors become optimistic, that optimism reflects information, and prices should respond to it. Sentiment in the strict sense is the optimism that such information does not explain.
+Two parts of the definition need separate treatment. The first is *sentiment*. Investor sentiment is a belief about future cash flows and investment risks that the facts at hand do not justify. The definition compares beliefs with facts. If earnings prospects improve and investors become optimistic, that optimism reflects information, and prices should respond to it. Sentiment in the strict sense is the optimism that such information does not explain.
 
 The second part is *technical*. It refers to the data source. Technical data come from the market itself, in contrast with surveys, news text, or company accounts.
 
@@ -141,7 +142,7 @@ Every indicator in this chapter observes one of four things. The distinction pre
 
 Sentiment matters for returns only if two conditions hold together. Investors must trade on beliefs that depart from the facts, and other investors must be unwilling to absorb those trades at an unchanged price.
 
-[De Long, Shleifer, Summers & Waldmann (1990)](https://gwern.net/doc/economics/1990-delong.pdf){target="_blank"} give the standard model of the second condition. Some traders hold mistaken beliefs that change unpredictably. A better-informed investor who trades against them bears a risk: the mistaken belief may become more extreme before it corrects. The informed investor therefore takes a limited position, and the mispricing persists. [Shleifer & Vishny (1997)](https://doi.org/10.1111/j.1540-6261.1997.tb03807.x){target="_blank"} add that outside capital leaves informed investors after losses, so their capacity is smallest when prices are furthest from value.
+In the standard noise-trader model of the second condition, some traders hold mistaken beliefs that change unpredictably. A better-informed investor who trades against them bears a risk: the mistaken belief may become more extreme before it corrects. The informed investor therefore takes a limited position, and the mispricing persists. Outside capital also leaves informed investors after losses, so their capacity is smallest when prices are furthest from value.
 
 A one-line model captures the consequence. Let the log price equal log value plus the pressure of sentiment-driven demand:
 
@@ -169,7 +170,7 @@ $$
 
 Optimism predicts below-average returns. The contrarian reading is correct.
 
-**Demand that is building.** Investors tend to extrapolate past returns, so a rise in price raises demand, which raises price again. [Barberis, Greenwood, Jin & Shleifer (2018)](https://www.nber.org/papers/w21944){target="_blank"} build a model of bubbles from this behaviour. While demand is growing, $\mathbb{E}[D_{t+h}-D_t]>0$, and optimism predicts above-average returns. The confirmation reading is correct.
+**Demand that is building.** Investors tend to extrapolate past returns, so a rise in price raises demand, which raises price again. Models of extrapolative demand generate bubbles from this behaviour. While demand is growing, $\mathbb{E}[D_{t+h}-D_t]>0$, and optimism predicts above-average returns. The confirmation reading is correct.
 
 ```mermaid
 flowchart LR
@@ -189,7 +190,7 @@ A level indicator shows the same reading in both phases. The reading alone canno
 
 ## 2.3 The "no buyers left" argument
 
-**[Practice]** The usual explanation of contrarian signals is that when nearly everyone is bullish, nobody remains to buy. Murphy (1999, Chapter 10) states it in terms of a poll: if 80–90% of traders are bullish, he assumes they have already taken their positions.
+**[Practice]** The usual explanation of contrarian signals is that when nearly everyone is bullish, nobody remains to buy. In terms of a poll, the argument assumes that if 80–90% of traders are bullish, they have already taken their positions (Murphy, 1999, Chapter 10).
 
 The argument omits the seller. Every purchase is also a sale, and someone holds every existing share at all times, so aggregate buying cannot run out. Prices also change without any trade when holders revise what they would accept.
 
@@ -199,7 +200,7 @@ A correct version uses composition. If optimistic investors with little spare ca
 
 **[Fact]** Extreme fear and extreme greed behave differently. Extreme fear arrives fast, coincides with high volatility, and often ends within weeks. Extreme optimism builds slowly, coincides with low volatility, and can last for years.
 
-Forced trading explains much of the difference. Falling prices trigger margin calls, risk-limit breaches and fund redemptions. These sellers need immediate execution, and the investors who supply it demand a discount. The discount later becomes a return to the buyers. [Nagel (2012)](https://www.nber.org/papers/w17653){target="_blank"} shows that the returns to supplying liquidity in this way are predictable with the VIX, and that they rose sharply in the turmoil of 2007–2009.
+Forced trading explains much of the difference. Falling prices trigger margin calls, risk-limit breaches and fund redemptions. These sellers need immediate execution, and the investors who supply it demand a discount. The discount later becomes a return to the buyers. The returns to supplying liquidity in this way are predictable with the VIX, and they rose sharply in the turmoil of 2007–2009 ([Nagel, 2012](https://www.nber.org/papers/w17653){target="_blank"}).
 
 No equivalent mechanism applies to optimism. Rising prices do not compel anyone to buy, except short sellers with losses. An extreme-greed reading therefore gives no indication of when a reversal will occur.
 
@@ -465,7 +466,7 @@ The running sum therefore depends only on the two current averages. A dispute ab
 
 **Conventional reading.** Rising breadth confirms a rising index. A new index high without a new high in the advance–decline line is a *divergence* and a warning. An oscillator above +100 is overbought, and one below −100 is oversold. A breadth thrust is bullish.
 
-**Evidence.** **[Contested]** [Zaremba, Szyszka, Karathanasopoulos & Mikutowski (2021)](https://doi.org/10.1016/j.econmod.2020.04.006){target="_blank"} find that high-breadth country and industry portfolios outperform low-breadth ones, and that the effect remains after controls for momentum and other characteristics. That result supports the confirmation reading. For the US market in the near term, [Brown & Cliff (2004)](https://doi.org/10.1016/j.jempfin.2002.12.001){target="_blank"} find that sentiment measures of this kind move with current returns and have little power to predict future ones. §5 reports similar results for industry breadth.
+**Evidence.** **[Contested]** High-breadth country and industry portfolios outperform low-breadth ones, and the effect remains after controls for momentum and other characteristics ([Zaremba, Szyszka, Karathanasopoulos & Mikutowski, 2021](https://doi.org/10.1016/j.econmod.2020.04.006){target="_blank"}). That result supports the confirmation reading. For the US market in the near term, sentiment measures of this kind move with current returns and have little power to predict future ones ([Brown & Cliff, 2004](https://doi.org/10.1016/j.jempfin.2002.12.001){target="_blank"}). §5 reports similar results for industry breadth.
 
 **Failure modes.**
 
@@ -491,9 +492,9 @@ TRIN equals the average volume per declining stock divided by the average volume
 
 **Worked example.** On one day 2,000 stocks advance on 3 billion shares, and 1,000 decline on 1 billion. TRIN is $(2000/1000)/(3/1) = 0.67$. On the opposite day, with advances and declines exchanged, TRIN is 1.5. The arithmetic average of the two is 1.08 although the days are exact opposites. The average of the logarithms is zero.
 
-**Conventional reading.** A 10-day average above about 1.2 is oversold, hence bullish. One below about 0.7–0.8 is overbought. Murphy (1999, Chapter 18) reports 1.20 and 0.70 as Arms's own levels.
+**Conventional reading.** A 10-day average above about 1.2 is oversold, hence bullish. One below about 0.7–0.8 is overbought. Arms's own levels are 1.20 and 0.70 (Murphy, 1999, Chapter 18).
 
-**Evidence.** **[Contested]** [Simon & Wiggins (2001)](https://doi.org/10.1002/fut.4){target="_blank"} find that the trading index, the put/call ratio and a volatility index frequently predicted S&P 500 futures returns over 10, 20 and 30 days. The sign is contrarian, and the sample runs from January 1989 to June 1999. The sample is one decade, and the market rose strongly in most of it.
+**Evidence.** **[Contested]** The trading index, the put/call ratio and a volatility index frequently predicted S&P 500 futures returns over 10, 20 and 30 days ([Simon & Wiggins, 2001](https://doi.org/10.1002/fut.4){target="_blank"}). The sign is contrarian, and the sample runs from January 1989 to June 1999. The sample is one decade, and the market rose strongly in most of it.
 
 **Failure modes.**
 
@@ -512,9 +513,9 @@ TRIN equals the average volume per declining stock divided by the average volume
 
 **Conventional reading.** Contrarian. A high equity ratio signals excess fear and is bullish. A low ratio is bearish.
 
-**Evidence.** **[Fact]** Signed option volume contains information about single stocks. [Pan & Poteshman (2006)](https://www.nber.org/papers/w10925){target="_blank"} use data that identify buyers opening new positions. Stocks with low put/call ratios outperform those with high ratios by more than 40 basis points the next day and more than 1% over the next week. Two details matter for the public ratio. The relation has the confirmation sign: heavy put buying precedes lower returns. The authors attribute the predictability to nonpublic information that option traders hold. The published ratio does not separate buyers from sellers, or opening trades from closing ones.
+**Evidence.** **[Fact]** Signed option volume contains information about single stocks. Some data identify buyers who open new positions. In such data, stocks with low put/call ratios outperform those with high ratios. The gap exceeds 40 basis points the next day and 1% over the next week ([Pan & Poteshman, 2006](https://www.nber.org/papers/w10925){target="_blank"}). Two details matter for the public ratio. The relation has the confirmation sign: heavy put buying precedes lower returns. The proposed source of the predictability is nonpublic information that option traders hold. The published ratio does not separate buyers from sellers, or opening trades from closing ones.
 
-**[Contested]** For the market as a whole, [Simon & Wiggins (2001)](https://doi.org/10.1002/fut.4){target="_blank"} find contrarian predictability. [Wang, Keswani & Taylor (2006)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=499502){target="_blank"} find that returns and volatility Granger-cause most sentiment measures (they improve forecasts of them, [A.9](#a9)), and that the reverse effect is weak.
+**[Contested]** For the market as a whole, the predictability is contrarian ([Simon & Wiggins, 2001](https://doi.org/10.1002/fut.4){target="_blank"}). Returns and volatility Granger-cause most sentiment measures (they improve forecasts of them, [A.9](#a9)), and the reverse effect is weak ([Wang, Keswani & Taylor, 2006](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=499502){target="_blank"}).
 
 **Failure modes.**
 
@@ -568,8 +569,8 @@ The premium is what buyers pay above the expected outcome. [Implied Volatility](
 **Evidence.**
 
 - **[Fact]** The VIX moves opposite to the market on the same day. **[Computed]** The correlation between its daily log change and the return of the value-weighted US market is −0.72 since 1990.
-- **[Contested]** [Giot (2005)](https://doi.org/10.3905/jpm.2005.500363){target="_blank"} finds favourable returns after very high implied volatility. The sample covers few such episodes.
-- **[Contested]** [Bollerslev, Tauchen & Zhou (2009)](https://doi.org/10.1093/rfs/hhp008){target="_blank"} find that the variance risk premium predicted quarterly market returns between 1990 and 2007. [Goyal, Welch & Zafirov (2024)](https://doi.org/10.1093/rfs/hhae044){target="_blank"} extend the sample to 2021. The in-sample $t$-statistic drops to 0.72, and they dismiss the variable.
+- **[Contested]** Returns after very high implied volatility have been favourable, but the sample covers few such episodes ([Giot, 2005](https://doi.org/10.3905/jpm.2005.500363){target="_blank"}).
+- **[Contested]** The variance risk premium predicted quarterly market returns between 1990 and 2007 ([Bollerslev, Tauchen & Zhou, 2009](https://doi.org/10.1093/rfs/hhp008){target="_blank"}). With the sample extended to 2021, the in-sample $t$-statistic drops to 0.72, and the re-examination dismisses the variable ([Goyal, Welch & Zafirov, 2024](https://doi.org/10.1093/rfs/hhae044){target="_blank"}).
 
 **Failure modes.**
 
@@ -609,13 +610,13 @@ $$
 
 The COT index applies equation 3.2 to this series over one to three years.
 
-**Conventional reading.** Follow commercials and oppose speculators at extremes. **[Practice]** Murphy (1999, Chapter 7) describes commercials as usually right.
+**Conventional reading.** Follow commercials and oppose speculators at extremes. **[Practice]** The convention rests on the view that commercials are usually right (Murphy, 1999, Chapter 7).
 
 **Evidence.**
 
-- **[Fact]** Speculators follow trends. [Moskowitz, Ooi & Pedersen (2012)](https://doi.org/10.1016/j.jfineco.2011.11.003){target="_blank"} show that they are net long after positive 12-month returns. Hedgers take the other side. A record speculative long is therefore usually evidence of a strong past trend.
-- **[Contested]** [Sanders, Irwin & Merrin (2009)](https://ageconsearch.umn.edu/record/54547/files/JARE_Aug09__04R_pp276-296.pdf){target="_blank"} test 10 agricultural markets. They find very little evidence that positions lead returns and substantial evidence that traders respond to price changes.
-- **[Contested]** [De Roon, Nijman & Veld (2000)](https://doi.org/10.1111/0022-1082.00253){target="_blank"} find that hedging pressure affects futures returns across 20 markets. [Kang, Rouwenhorst & Tang (2020)](https://doi.org/10.1111/jofi.12845){target="_blank"} reconcile the results. Hedgers pay speculators for price insurance, and speculators pay hedgers for short-term liquidity. The two premiums have opposite signs, so tests that mix them find little.
+- **[Fact]** Speculators follow trends. They are net long after positive 12-month returns. Hedgers take the other side. A record speculative long is therefore usually evidence of a strong past trend.
+- **[Contested]** Tests on 10 agricultural markets find very little evidence that positions lead returns and substantial evidence that traders respond to price changes ([Sanders, Irwin & Merrin, 2009](https://ageconsearch.umn.edu/record/54547/files/JARE_Aug09__04R_pp276-296.pdf){target="_blank"}).
+- **[Contested]** Hedging pressure affects futures returns across 20 markets ([De Roon, Nijman & Veld, 2000](https://doi.org/10.1111/0022-1082.00253){target="_blank"}). Separating two premiums reconciles these results. Hedgers pay speculators for price insurance, and speculators pay hedgers for short-term liquidity. The two premiums have opposite signs, so tests that mix them find little.
 
 **Failure modes.**
 
@@ -636,9 +637,9 @@ The COT index applies equation 3.2 to this series over one to three years.
 
 **Evidence.**
 
-- **[Contested]** [Rapach, Ringgenberg & Zhou (2016)](https://doi.org/10.1016/j.jfineco.2016.03.004){target="_blank"} find that detrended aggregate short interest predicts lower market returns, which supports the informed-pessimism reading. They call it arguably the strongest known predictor of the equity premium. In [Goyal, Welch & Zafirov (2024)](https://doi.org/10.1093/rfs/hhae044){target="_blank"}, its in-sample $t$-statistic weakens to −1.88 with data to 2021, while its out-of-sample performance remains positive. They suggest watching it.
-- [Ben-Rephael, Kandel & Wohl (2012)](https://en-coller.tau.ac.il/sites/nihul_en.tau.ac.il/files/RP_219_Wohl_0.pdf){target="_blank"} study net exchanges into US equity funds from 1984 to 2008. The flows coincide with rising prices, and 85% of that co-movement reverses within four months. This is close to direct evidence for the mechanism in §2.1.
-- [Frazzini & Lamont (2008)](https://www.nber.org/papers/w11526){target="_blank"} find that stocks held by funds with large inflows have low returns over the following years.
+- **[Contested]** Detrended aggregate short interest predicts lower market returns, which supports the informed-pessimism reading. The original study calls it arguably the strongest known predictor of the equity premium ([Rapach, Ringgenberg & Zhou, 2016](https://doi.org/10.1016/j.jfineco.2016.03.004){target="_blank"}). With data to 2021, its in-sample $t$-statistic weakens to −1.88, while its out-of-sample performance remains positive, and the re-examination suggests watching it ([Goyal, Welch & Zafirov, 2024](https://doi.org/10.1093/rfs/hhae044){target="_blank"}).
+- Net exchanges into US equity funds from 1984 to 2008 coincide with rising prices, and 85% of that co-movement reverses within four months ([Ben-Rephael, Kandel & Wohl, 2012](https://en-coller.tau.ac.il/sites/nihul_en.tau.ac.il/files/RP_219_Wohl_0.pdf){target="_blank"}). This is close to direct evidence for the mechanism in §2.1.
+- Stocks held by funds with large inflows have low returns over the following years.
 
 **Failure modes.** Short interest contains hedges for convertible bonds, options and index arbitrage. Margin debt rises with the market because collateral values rise, so its level is mainly a restatement of price. ETF flows include share creation that market makers use for hedging.
 
@@ -654,13 +655,13 @@ The COT index applies equation 3.2 to this series over one to three years.
 
 **Evidence.**
 
-- **[Fact]** Survey answers follow past returns. [Greenwood & Shleifer (2014)](https://www.nber.org/papers/w18686){target="_blank"} compare several surveys, including AAII and Investors Intelligence. Expectations correlate with each other and with past returns, and they correlate negatively with model-based expected returns.
-- **[Contested]** [Fisher & Statman (2000)](https://doi.org/10.2469/faj.v56.n2.2340){target="_blank"} find a negative, significant relation between individual investors' sentiment and later S&P 500 returns. [Solt & Statman (1988)](https://doi.org/10.2469/faj.v44.n5.45){target="_blank"} find no forecasting value in the ratio of bearish newsletter writers. [Clarke & Statman (1998)](https://econpapers.repec.org/RePEc:taf:ufajxx:v:54:y:1998:i:3:p:63-72){target="_blank"} reach the same conclusion for newsletter writers.
-- [Brown & Cliff (2005)](https://doi.org/10.1086/427633){target="_blank"} find that survey sentiment relates negatively to returns over multiyear horizons.
-- AAII examined its own survey for 1987–2013. After bullish readings more than two standard deviations below average, the S&P 500 rose 14.0% on average over six months, against 4.0% for all periods. The sample has 16 such weeks, and it counts overlapping six-month windows separately. The author concludes that the survey does not predict market direction ([Rotblut, 2013](https://www.aaii.com/journal/article3/is-the-aaii-sentiment-survey-a-contrarian-indicator){target="_blank"}).
+- **[Fact]** Survey answers follow past returns. In several surveys, including AAII and Investors Intelligence, expectations correlate with each other and with past returns, and they correlate negatively with model-based expected returns.
+- **[Contested]** Individual investors' sentiment has a negative, significant relation with later S&P 500 returns ([Fisher & Statman, 2000](https://doi.org/10.2469/faj.v56.n2.2340){target="_blank"}). The ratio of bearish newsletter writers has no forecasting value ([Solt & Statman, 1988](https://doi.org/10.2469/faj.v44.n5.45){target="_blank"}), and a later test of newsletter writers reached the same conclusion.
+- Survey sentiment relates negatively to returns over multiyear horizons.
+- AAII examined its own survey for 1987–2013. After bullish readings more than two standard deviations below average, the S&P 500 rose 14.0% on average over six months, against 4.0% for all periods. The sample has 16 such weeks, and it counts overlapping six-month windows separately. The article concludes that the survey does not predict market direction ([Rotblut, 2013](https://www.aaii.com/journal/article3/is-the-aaii-sentiment-survey-a-contrarian-indicator){target="_blank"}).
 - NAAIM states that its index is [not predictive](https://naaim.org/programs/naaim-exposure-index/faqs/){target="_blank"}.
 
-**Failure modes.** Respondents choose to respond, so the sample changes from week to week. Answers may not match positions: [Fisher & Statman (2000)](https://doi.org/10.2469/faj.v56.n2.2340){target="_blank"} find no significant relation between investors' actual stock allocations and later returns.
+**Failure modes.** Respondents choose to respond, so the sample changes from week to week. Answers may not match positions: investors' actual stock allocations have no significant relation with later returns ([Fisher & Statman, 2000](https://doi.org/10.2469/faj.v56.n2.2340){target="_blank"}).
 
 **When to use it.** As one low-frequency input to a composite, residualised on past returns.
 
@@ -675,15 +676,15 @@ $$
 \tag{4.5}
 $$
 
-The [Baker & Wurgler (2006)](https://www.nber.org/papers/w10449){target="_blank"} index is the main academic composite. It is the first principal component of several proxies, including the closed-end fund discount, share turnover, and the number and first-day returns of initial public offerings.
+The Baker–Wurgler index is the main academic composite. It is the first principal component of several proxies, including the closed-end fund discount, share turnover, and the number and first-day returns of initial public offerings.
 
 **Conventional reading.** Contrarian at extremes for fear-and-greed indices and oscillators. Practitioners read technical ratings as confirmation.
 
 **Evidence.**
 
-- **[Fact]** RSI is a function of the price path, and technical ratings are functions of price and volume. Neither contains separate evidence about investors. **[Contested]** Price-based indicators can still forecast. [Neely, Rapach, Tu & Zhou (2014)](https://doi.org/10.1287/mnsc.2013.1838){target="_blank"} find that technical indicators match or exceed macroeconomic variables in predicting the equity premium. [Goyal, Welch & Zafirov (2024)](https://doi.org/10.1093/rfs/hhae044){target="_blank"} describe their in-sample performance as marginal, and as poor since the 2008 crisis.
-- **[Contested]** The Baker–Wurgler index works mainly in the cross-section ([A.19](#a19)). After high sentiment, stocks that are hard to value and hard to arbitrage (small, young, volatile, unprofitable) earn low relative returns. [Stambaugh, Yu & Yuan (2012)](https://doi.org/10.1016/j.jfineco.2011.12.001){target="_blank"} find that anomaly strategies earn more after high sentiment, mostly on their short legs. [Sibley, Wang, Xing & Zhang (2016)](https://doi.org/10.1016/j.jbankfin.2015.10.001){target="_blank"} attribute about 63% of the index's variation to risk and business-cycle variables, and find that this part drives most of its predictive power.
-- **[Contested]** [Huang, Jiang, Tu & Zhou (2015)](https://doi.org/10.1093/rfs/hhu080){target="_blank"} reweight the Baker–Wurgler components to predict market returns. [Goyal, Welch & Zafirov (2024)](https://doi.org/10.1093/rfs/hhae044){target="_blank"} find negative out-of-sample performance and dismiss the variable.
+- **[Fact]** RSI is a function of the price path, and technical ratings are functions of price and volume. Neither contains separate evidence about investors. **[Contested]** Price-based indicators can still forecast. Technical indicators match or exceed macroeconomic variables in predicting the equity premium ([Neely, Rapach, Tu & Zhou, 2014](https://doi.org/10.1287/mnsc.2013.1838){target="_blank"}). A re-examination describes their in-sample performance as marginal, and as poor since the 2008 crisis ([Goyal, Welch & Zafirov, 2024](https://doi.org/10.1093/rfs/hhae044){target="_blank"}).
+- **[Contested]** The Baker–Wurgler index works mainly in the cross-section ([A.19](#a19)). After high sentiment, stocks that are hard to value and hard to arbitrage (small, young, volatile, unprofitable) earn low relative returns. Anomaly strategies also earn more after high sentiment, mostly on their short legs ([Stambaugh, Yu & Yuan, 2012](https://doi.org/10.1016/j.jfineco.2011.12.001){target="_blank"}). Risk and business-cycle variables explain about 63% of the index's variation, and this part drives most of its predictive power ([Sibley, Wang, Xing & Zhang, 2016](https://doi.org/10.1016/j.jbankfin.2015.10.001){target="_blank"}).
+- **[Contested]** A reweighting of the Baker–Wurgler components targets market returns. A re-examination finds negative out-of-sample performance for it and dismisses the variable ([Goyal, Welch & Zafirov, 2024](https://doi.org/10.1093/rfs/hhae044){target="_blank"}).
 
 **Failure modes.** A composite of correlated inputs counts the same information several times (§3.5). If most of the inputs restate price, their equal-weighted average is mainly a price indicator. Published composites also change their components, which breaks the history.
 
@@ -737,8 +738,8 @@ The last two columns are the author's assessment, based on §4 and §5.
 Four conclusions hold across the studies cited in §4.
 
 1. **[Fact]** Past returns drive sentiment measures. The finding holds for surveys, newsletters, option ratios and futures positions.
-2. **[Contested]** Sentiment predicts the cross-section of stock returns, mostly through low returns on speculative stocks after optimistic periods. The dispute concerns whether the predictor is sentiment or the business cycle. A spurious result from a persistent predictor appears unlikely. [Stambaugh, Yu & Yuan (2014)](https://www.nber.org/papers/w18231){target="_blank"} simulate 200 million persistent series, and none supports the full set of their conclusions as strongly as investor sentiment.
-3. **[Contested]** Sentiment predicts the aggregate market weakly. Many predictors published since 2008 lose significance in longer samples. [Goyal, Welch & Zafirov (2024)](https://doi.org/10.1093/rfs/hhae044){target="_blank"} re-examine 29 of them. More than a third are no longer significant even in sample, and half of the remainder perform poorly out of sample.
+2. **[Contested]** Sentiment predicts the cross-section of stock returns, mostly through low returns on speculative stocks after optimistic periods. The dispute concerns whether the predictor is sentiment or the business cycle. A spurious result from a persistent predictor appears unlikely. None of 200 million simulated persistent series supports the full set of conclusions about anomaly returns as strongly as investor sentiment does ([Stambaugh, Yu & Yuan, 2014](https://www.nber.org/papers/w18231){target="_blank"}).
+3. **[Contested]** Sentiment predicts the aggregate market weakly. Many predictors published since 2008 lose significance in longer samples. A re-test on longer data covers 29 such predictors. More than a third are no longer significant even in sample, and half of the remainder perform poorly out of sample ([Goyal, Welch & Zafirov, 2024](https://doi.org/10.1093/rfs/hhae044){target="_blank"}).
 4. The horizon matters. Short-horizon effects (days to weeks) relate to liquidity after sell-offs. Long-horizon effects (one to three years) relate to valuation. Evidence for the months in between, where many practitioners apply these signals, is mixed: several published predictors weakened in later data (§4.4, §4.7).
 
 ## 5.2 Design of the tests in this chapter
@@ -957,7 +958,7 @@ At 15 episodes in 33 years, collecting 87 takes about 190 years.
 
 **Error.** The analyst tries several smoothing lengths, thresholds, horizons and confirmation filters, and reports the best.
 
-**Mechanism.** Each choice is a separate test. Four smoothing windows, five thresholds, four horizons and three filters give 240 rules for one indicator. [Harvey, Liu & Zhu (2016)](https://www.nber.org/papers/w20592){target="_blank"} argue that, given the number of factors already tried, a new one needs a $t$-statistic above 3.0.
+**Mechanism.** Each choice is a separate test. Four smoothing windows, five thresholds, four horizons and three filters give 240 rules for one indicator. Given the number of factors already tried, a new one needs a $t$-statistic above 3.0 ([Harvey, Liu & Zhu, 2016](https://www.nber.org/papers/w20592){target="_blank"}).
 
 **Check.** Record every variant tried. Compare the best with the distribution of the best result from the same search on data with shuffled signals.
 
@@ -967,7 +968,7 @@ At 15 episodes in 33 years, collecting 87 takes about 190 years.
 
 **Error.** A regression of one-year returns on a slow sentiment index reports a high $R^2$ and a large $t$-statistic.
 
-**Mechanism.** Two statistical effects inflate the result. [Stambaugh (1999)](https://www.nber.org/papers/t0240){target="_blank"} shows that the slope is biased in small samples when the predictor is persistent and its shocks are correlated with returns. Both conditions hold here: a return shock changes the VIX and breadth on the same day. [Boudoukh, Richardson & Whitelaw (2008)](https://www.nber.org/papers/w11841){target="_blank"} show that with persistent predictors, estimates at different horizons are almost perfectly correlated even when nothing is predictable. An $R^2$ that rises with the horizon is therefore not independent confirmation.
+**Mechanism.** Two statistical effects inflate the result. First, the slope is biased in small samples when the predictor is persistent and its shocks are correlated with returns. Both conditions hold here: a return shock changes the VIX and breadth on the same day. Second, with persistent predictors, estimates at different horizons are almost perfectly correlated even when nothing is predictable. An $R^2$ that rises with the horizon is therefore not independent confirmation.
 
 **Check.** Simulate returns with no predictability and a predictor with the same persistence and shock correlation. Compare the actual $t$-statistic with the simulated distribution.
 
@@ -1124,72 +1125,92 @@ The evidence supports a few limited conclusions. Investors extrapolate, their fl
 \newpage
 ```
 
-# 9. References {#references}
+# 9. Literature {#literature}
 
-For entries marked *Paywalled*, the search found no free copy. Annotations say why each source matters here.
+The body does not depend on this section. It records the sources behind the body, the disagreements among them, and which sources publish or sell the indicators they discuss.
 
-## 9.1 Theory
+§1. [Baker & Wurgler (2007)](https://www.nber.org/papers/w13189){target="_blank"} give the definition of investor sentiment used in §1.1, and their article is the most accessible overview. TradingView (2026), a charting platform, documents its own technical rating. [Tetlock (2007)](https://doi.org/10.1111/j.1540-6261.2007.01232.x){target="_blank"} is an early study of text-based sentiment from the media.
 
-- **De Long, J. B., Shleifer, A., Summers, L. H. & Waldmann, R. J. (1990).** ["Noise Trader Risk in Financial Markets."](https://gwern.net/doc/economics/1990-delong.pdf){target="_blank"} *Journal of Political Economy* 98(4), 703–738. — Why informed investors do not fully offset mistaken beliefs.
-- **Shleifer, A. & Vishny, R. W. (1997).** ["The Limits of Arbitrage."](https://doi.org/10.1111/j.1540-6261.1997.tb03807.x){target="_blank"} *Journal of Finance* 52(1), 35–55. *Paywalled.* — Arbitrage capital shrinks when mispricing grows.
-- **Barberis, N., Greenwood, R., Jin, L. & Shleifer, A. (2018).** ["Extrapolation and Bubbles."](https://www.nber.org/papers/w21944){target="_blank"} *Journal of Financial Economics* 129(2), 203–227. — A model of building demand.
-- **Nagel, S. (2012).** ["Evaporating Liquidity."](https://www.nber.org/papers/w17653){target="_blank"} *Review of Financial Studies* 25(7), 2005–2039. — Returns to liquidity provision rise with the VIX.
+§2.1–2.2. [De Long, Shleifer, Summers & Waldmann (1990)](https://gwern.net/doc/economics/1990-delong.pdf){target="_blank"} model why informed investors do not fully offset mistaken beliefs. [Shleifer & Vishny (1997)](https://doi.org/10.1111/j.1540-6261.1997.tb03807.x){target="_blank"} show how arbitrage capital shrinks when mispricing grows. [Barberis, Greenwood, Jin & Shleifer (2018)](https://www.nber.org/papers/w21944){target="_blank"} model the building of demand from extrapolation.
 
-## 9.2 Sentiment and returns
+§2.3–2.4. Murphy (1999) states the conventional argument from contrary opinion. [Nagel (2012)](https://www.nber.org/papers/w17653){target="_blank"} shows that the returns to supplying liquidity rise with the VIX.
 
-- **Baker, M. & Wurgler, J. (2006).** ["Investor Sentiment and the Cross-Section of Stock Returns."](https://www.nber.org/papers/w10449){target="_blank"} *Journal of Finance* 61(4), 1645–1680. — The main composite index and its cross-sectional effect.
-- **Baker, M. & Wurgler, J. (2007).** ["Investor Sentiment in the Stock Market."](https://www.nber.org/papers/w13189){target="_blank"} *Journal of Economic Perspectives* 21(2), 129–151. — The most accessible overview, and the source of the definition in §1.1.
-- **Stambaugh, R. F., Yu, J. & Yuan, Y. (2012).** ["The Short of It: Investor Sentiment and Anomalies."](https://doi.org/10.1016/j.jfineco.2011.12.001){target="_blank"} *Journal of Financial Economics* 104(2), 288–302. *Paywalled.* — Anomaly profits come from short legs after high sentiment.
-- **Stambaugh, R. F., Yu, J. & Yuan, Y. (2014).** ["The Long of It: Odds That Investor Sentiment Spuriously Predicts Anomaly Returns."](https://www.nber.org/papers/w18231){target="_blank"} *Journal of Financial Economics* 114(3), 613–619. — A simulation test of spurious prediction.
-- **Huang, D., Jiang, F., Tu, J. & Zhou, G. (2015).** ["Investor Sentiment Aligned: A Powerful Predictor of Stock Returns."](https://doi.org/10.1093/rfs/hhu080){target="_blank"} *Review of Financial Studies* 28(3), 791–837. *Paywalled.* — Reweights the composite to forecast the market. Read with Goyal, Welch & Zafirov (2024).
-- **Brown, G. W. & Cliff, M. T. (2005).** ["Investor Sentiment and Asset Valuation."](https://doi.org/10.1086/427633){target="_blank"} *Journal of Business* 78(2), 405–440. *Paywalled.* — Surveys and multiyear returns.
-- **Greenwood, R. & Shleifer, A. (2014).** ["Expectations of Returns and Expected Returns."](https://www.nber.org/papers/w18686){target="_blank"} *Review of Financial Studies* 27(3), 714–746. — Survey expectations extrapolate past returns.
-- **Tetlock, P. C. (2007).** ["Giving Content to Investor Sentiment: The Role of Media in the Stock Market."](https://doi.org/10.1111/j.1540-6261.2007.01232.x){target="_blank"} *Journal of Finance* 62(3), 1139–1168. *Paywalled.* — Text-based sentiment.
+§4.1–4.2. [Zaremba, Szyszka, Karathanasopoulos & Mikutowski (2021)](https://doi.org/10.1016/j.econmod.2020.04.006){target="_blank"} support breadth as a confirmation signal across countries and industries. [Brown & Cliff (2004)](https://doi.org/10.1016/j.jempfin.2002.12.001){target="_blank"} find that sentiment follows returns more than it leads them in the US near term. Murphy (1999) reports the conventional levels for breadth and the Arms index. [Simon & Wiggins (2001)](https://doi.org/10.1002/fut.4){target="_blank"} give the most direct test in favour of the contrarian reading, on one decade of data.
 
-## 9.3 Individual indicators
+§4.3. [Pan & Poteshman (2006)](https://www.nber.org/papers/w10925){target="_blank"} show that signed option volume predicts single-stock returns, which the public ratio cannot reproduce because it lacks the sign. For the market as a whole, [Simon & Wiggins (2001)](https://doi.org/10.1002/fut.4){target="_blank"} support the contrarian reading, while [Wang, Keswani & Taylor (2006)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=499502){target="_blank"} find that returns and volatility lead sentiment measures. The reverse effect is weak. [Bryzgalova, Pavlova & Sikorskaya (2023)](https://doi.org/10.1111/jofi.13285){target="_blank"} document the change in who trades options. Cboe, which publishes the ratios, records the definition changes in its archive file.
 
-- **Simon, D. P. & Wiggins, R. A. (2001).** ["S&P Futures Returns and Contrary Sentiment Indicators."](https://doi.org/10.1002/fut.4){target="_blank"} *Journal of Futures Markets* 21(5), 447–462. *Paywalled.* — The most direct test in favour of the contrarian reading.
-- **Pan, J. & Poteshman, A. M. (2006).** ["The Information in Option Volume for Future Stock Prices."](https://www.nber.org/papers/w10925){target="_blank"} *Review of Financial Studies* 19(3), 871–908. — Signed option volume predicts single-stock returns.
-- **Bryzgalova, S., Pavlova, A. & Sikorskaya, T. (2023).** ["Retail Trading in Options and the Rise of the Big Three Wholesalers."](https://doi.org/10.1111/jofi.13285){target="_blank"} *Journal of Finance* 78(6), 3465–3514. *Paywalled.* — The change in who trades options.
-- **Giot, P. (2005).** ["Relationships Between Implied Volatility Indexes and Stock Index Returns."](https://doi.org/10.3905/jpm.2005.500363){target="_blank"} *Journal of Portfolio Management* 31(3), 92–100. *Paywalled.* — Returns after high implied volatility.
-- **Bollerslev, T., Tauchen, G. & Zhou, H. (2009).** ["Expected Stock Returns and Variance Risk Premia."](https://doi.org/10.1093/rfs/hhp008){target="_blank"} *Review of Financial Studies* 22(11), 4463–4492. [[Working paper]](https://repec.econ.au.dk/repec/creates/rp/08/rp08_48.pdf){target="_blank"} — The variance risk premium as a predictor.
-- **Zaremba, A., Szyszka, A., Karathanasopoulos, A. & Mikutowski, M. (2021).** ["Herding for Profits: Market Breadth and the Cross-Section of Global Equity Returns."](https://doi.org/10.1016/j.econmod.2020.04.006){target="_blank"} *Economic Modelling* 97, 348–364. *Paywalled.* — Breadth as a confirmation signal.
-- **Moskowitz, T. J., Ooi, Y. H. & Pedersen, L. H. (2012).** ["Time Series Momentum."](https://doi.org/10.1016/j.jfineco.2011.11.003){target="_blank"} *Journal of Financial Economics* 104(2), 228–250. — Speculators hold trend positions.
-- **De Roon, F. A., Nijman, T. E. & Veld, C. (2000).** ["Hedging Pressure Effects in Futures Markets."](https://doi.org/10.1111/0022-1082.00253){target="_blank"} *Journal of Finance* 55(3), 1437–1456. *Paywalled.* — Positions of hedgers and futures returns.
-- **Kang, W., Rouwenhorst, K. G. & Tang, K. (2020).** ["A Tale of Two Premiums: The Role of Hedgers and Speculators in Commodity Futures Markets."](https://doi.org/10.1111/jofi.12845){target="_blank"} *Journal of Finance* 75(1), 377–417. [[Working paper]](https://conference.nber.org/conf_papers/f69870/f69870.pdf){target="_blank"} — Separates insurance from liquidity.
-- **Sanders, D. R., Irwin, S. H. & Merrin, R. P. (2009).** ["Smart Money: The Forecasting Ability of CFTC Large Traders in Agricultural Futures Markets."](https://ageconsearch.umn.edu/record/54547/files/JARE_Aug09__04R_pp276-296.pdf){target="_blank"} *Journal of Agricultural and Resource Economics* 34(2), 276–296. — Positions follow prices.
-- **Rapach, D. E., Ringgenberg, M. C. & Zhou, G. (2016).** ["Short Interest and Aggregate Stock Returns."](https://doi.org/10.1016/j.jfineco.2016.03.004){target="_blank"} *Journal of Financial Economics* 121(1), 46–65. *Paywalled.* — Aggregate short interest as a bearish predictor.
-- **Ben-Rephael, A., Kandel, S. & Wohl, A. (2012).** ["Measuring Investor Sentiment with Mutual Fund Flows."](https://en-coller.tau.ac.il/sites/nihul_en.tau.ac.il/files/RP_219_Wohl_0.pdf){target="_blank"} *Journal of Financial Economics* 104(2), 363–382. — Price pressure and its reversal.
-- **Frazzini, A. & Lamont, O. A. (2008).** ["Dumb Money: Mutual Fund Flows and the Cross-Section of Stock Returns."](https://www.nber.org/papers/w11526){target="_blank"} *Journal of Financial Economics* 88(2), 299–322. — Fund flows as a sentiment measure for stocks.
-- **Fisher, K. L. & Statman, M. (2000).** ["Investor Sentiment and Stock Returns."](https://doi.org/10.2469/faj.v56.n2.2340){target="_blank"} *Financial Analysts Journal* 56(2), 16–23. *Paywalled.* — Individual investors as a contrarian indicator.
-- **Neely, C. J., Rapach, D. E., Tu, J. & Zhou, G. (2014).** ["Forecasting the Equity Risk Premium: The Role of Technical Indicators."](https://doi.org/10.1287/mnsc.2013.1838){target="_blank"} *Management Science* 60(7), 1772–1791. — Price-based rules as predictors.
+§4.4–4.5. [Giot (2005)](https://doi.org/10.3905/jpm.2005.500363){target="_blank"} studies returns after high implied volatility. [Bollerslev, Tauchen & Zhou (2009)](https://doi.org/10.1093/rfs/hhp008){target="_blank"} study the variance risk premium as a predictor. [Goyal, Welch & Zafirov (2024)](https://doi.org/10.1093/rfs/hhae044){target="_blank"} challenge that result on a longer sample. Cboe publishes both the VIX and SKEW.
 
-## 9.4 Critiques and statistical method
+§4.6. [Moskowitz, Ooi & Pedersen (2012)](https://doi.org/10.1016/j.jfineco.2011.11.003){target="_blank"} document that speculators hold trend positions. Murphy (1999) gives the convention of following commercials. Studies disagree on whether positions forecast returns. [Sanders, Irwin & Merrin (2009)](https://ageconsearch.umn.edu/record/54547/files/JARE_Aug09__04R_pp276-296.pdf){target="_blank"} find that positions follow prices in agricultural markets, and [De Roon, Nijman & Veld (2000)](https://doi.org/10.1111/0022-1082.00253){target="_blank"} find an effect of hedging pressure on futures returns. [Kang, Rouwenhorst & Tang (2020)](https://doi.org/10.1111/jofi.12845){target="_blank"} reconcile the two views by separating the insurance premium from the liquidity premium.
 
-- **Goyal, A., Welch, I. & Zafirov, A. (2024).** ["A Comprehensive 2022 Look at the Empirical Performance of Equity Premium Prediction."](https://doi.org/10.1093/rfs/hhae044){target="_blank"} *Review of Financial Studies* 37(11), 3490–3557. — Re-examines most of the market-level predictors cited here.
-- **Solt, M. E. & Statman, M. (1988).** ["How Useful Is the Sentiment Index?"](https://doi.org/10.2469/faj.v44.n5.45){target="_blank"} *Financial Analysts Journal* 44(5), 45–55. *Paywalled.* — Finds no forecasting value in newsletter sentiment.
-- **Clarke, R. G. & Statman, M. (1998).** ["Bullish or Bearish?"](https://econpapers.repec.org/RePEc:taf:ufajxx:v:54:y:1998:i:3:p:63-72){target="_blank"} *Financial Analysts Journal* 54(3), 63–72. *Paywalled.* — The same conclusion a decade later.
-- **Brown, G. W. & Cliff, M. T. (2004).** ["Investor Sentiment and the Near-Term Stock Market."](https://doi.org/10.1016/j.jempfin.2002.12.001){target="_blank"} *Journal of Empirical Finance* 11(1), 1–27. *Paywalled.* — Sentiment follows returns more than it leads them.
-- **Wang, Y.-H., Keswani, A. & Taylor, S. J. (2006).** ["The Relationships Between Sentiment, Returns and Volatility."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=499502){target="_blank"} *International Journal of Forecasting* 22(1), 109–123. — Returns and volatility cause sentiment measures.
-- **Sibley, S. E., Wang, Y., Xing, Y. & Zhang, X. (2016).** ["The Information Content of the Sentiment Index."](https://doi.org/10.1016/j.jbankfin.2015.10.001){target="_blank"} *Journal of Banking & Finance* 62, 164–179. *Paywalled.* — Business-cycle content of the composite index.
-- **Stambaugh, R. F. (1999).** ["Predictive Regressions."](https://www.nber.org/papers/t0240){target="_blank"} *Journal of Financial Economics* 54(3), 375–421. — Small-sample bias with persistent predictors.
-- **Boudoukh, J., Richardson, M. & Whitelaw, R. F. (2008).** ["The Myth of Long-Horizon Predictability."](https://www.nber.org/papers/w11841){target="_blank"} *Review of Financial Studies* 21(4), 1577–1605. — Why long-horizon results are not independent evidence.
-- **Harvey, C. R., Liu, Y. & Zhu, H. (2016).** ["…and the Cross-Section of Expected Returns."](https://www.nber.org/papers/w20592){target="_blank"} *Review of Financial Studies* 29(1), 5–68. — Thresholds under multiple testing.
+§4.7. [Rapach, Ringgenberg & Zhou (2016)](https://doi.org/10.1016/j.jfineco.2016.03.004){target="_blank"} propose aggregate short interest as a bearish predictor. [Goyal, Welch & Zafirov (2024)](https://doi.org/10.1093/rfs/hhae044){target="_blank"} find it weaker in sample on later data but still positive out of sample. [Ben-Rephael, Kandel & Wohl (2012)](https://en-coller.tau.ac.il/sites/nihul_en.tau.ac.il/files/RP_219_Wohl_0.pdf){target="_blank"} measure price pressure from fund flows and its reversal. [Frazzini & Lamont (2008)](https://www.nber.org/papers/w11526){target="_blank"} use fund flows as a sentiment measure for individual stocks.
 
-## 9.5 Practitioner sources
+§4.8. [Greenwood & Shleifer (2014)](https://www.nber.org/papers/w18686){target="_blank"} show that survey expectations extrapolate past returns. [Fisher & Statman (2000)](https://doi.org/10.2469/faj.v56.n2.2340){target="_blank"} find that individual investors' sentiment works as a contrarian indicator. [Solt & Statman (1988)](https://doi.org/10.2469/faj.v44.n5.45){target="_blank"} find no forecasting value in newsletter sentiment, and [Clarke & Statman (1998)](https://econpapers.repec.org/RePEc:taf:ufajxx:v:54:y:1998:i:3:p:63-72){target="_blank"} reach the same conclusion a decade later. [Brown & Cliff (2005)](https://doi.org/10.1086/427633){target="_blank"} relate surveys to multiyear returns. Two sources here publish the survey they discuss. AAII runs the AAII survey, and [Rotblut (2013)](https://www.aaii.com/journal/article3/is-the-aaii-sentiment-survey-a-contrarian-indicator){target="_blank"} is its own journal's test of that survey. NAAIM publishes the NAAIM index, states that it is not predictive, and moved it to subscription access in 2026.
 
-These authors and organisations sell research, data or trading services, so their performance claims need independent tests.
+§4.9. [Baker & Wurgler (2006)](https://www.nber.org/papers/w10449){target="_blank"} construct the main academic composite and measure its effect across stocks. [Stambaugh, Yu & Yuan (2012)](https://doi.org/10.1016/j.jfineco.2011.12.001){target="_blank"} extend the result to anomaly short legs. [Sibley, Wang, Xing & Zhang (2016)](https://doi.org/10.1016/j.jbankfin.2015.10.001){target="_blank"} argue that business-cycle and risk variables account for much of the index. [Huang, Jiang, Tu & Zhou (2015)](https://doi.org/10.1093/rfs/hhu080){target="_blank"} reweight it to forecast the market, and [Goyal, Welch & Zafirov (2024)](https://doi.org/10.1093/rfs/hhae044){target="_blank"} reject that variable out of sample. [Neely, Rapach, Tu & Zhou (2014)](https://doi.org/10.1287/mnsc.2013.1838){target="_blank"} support price-based rules as predictors of the equity premium, which the same re-examination also disputes.
 
-- **Murphy, J. J. (1999).** *Technical Analysis of the Financial Markets.* New York Institute of Finance. — Conventional readings of breadth, put/call ratios, the Commitments of Traders report and contrary opinion (Chapters 7, 10 and 18).
-- **Rotblut, C. (2013).** ["Is the AAII Sentiment Survey a Contrarian Indicator?"](https://www.aaii.com/journal/article3/is-the-aaii-sentiment-survey-a-contrarian-indicator){target="_blank"} *AAII Journal*, June 2013. — The survey's publisher tests its own survey.
+§5. [Stambaugh, Yu & Yuan (2014)](https://www.nber.org/papers/w18231){target="_blank"} test by simulation whether a persistent series could produce the anomaly results by chance. [Goyal, Welch & Zafirov (2024)](https://doi.org/10.1093/rfs/hhae044){target="_blank"} re-examine most of the market-level predictors cited in this chapter. Whether the cross-sectional predictor is sentiment or the business cycle remains disputed. So does the question of whether public technical indicators add anything to a model that already includes the price path.
 
-## 9.6 A short reading list
+§6. [Harvey, Liu & Zhu (2016)](https://www.nber.org/papers/w20592){target="_blank"} set a higher significance threshold under multiple testing. [Stambaugh (1999)](https://www.nber.org/papers/t0240){target="_blank"} derives the small-sample bias with persistent predictors, and [Boudoukh, Richardson & Whitelaw (2008)](https://www.nber.org/papers/w11841){target="_blank"} show why results at long horizons are not independent evidence.
+
+Murphy (1999) and [Rotblut (2013)](https://www.aaii.com/journal/article3/is-the-aaii-sentiment-survey-a-contrarian-indicator){target="_blank"} come from an author and an organisation that sell research, data or trading services, so their performance claims need independent tests.
+
+**Recommended reading.**
 
 1. [Baker & Wurgler (2007)](https://www.nber.org/papers/w13189){target="_blank"}, for the concept.
 2. [Greenwood & Shleifer (2014)](https://www.nber.org/papers/w18686){target="_blank"}, for what surveys measure.
 3. [Ben-Rephael, Kandel & Wohl (2012)](https://en-coller.tau.ac.il/sites/nihul_en.tau.ac.il/files/RP_219_Wohl_0.pdf){target="_blank"}, for price pressure and reversal in data.
 4. [Pan & Poteshman (2006)](https://www.nber.org/papers/w10925){target="_blank"}, for what option volume does and does not reveal.
 5. [Goyal, Welch & Zafirov (2024)](https://doi.org/10.1093/rfs/hhae044){target="_blank"}, for how few market predictors keep working.
+
+---
+
+```{=latex}
+\newpage
+```
+
+# 10. References {#references}
+
+For entries marked *Paywalled*, the search found no free copy.
+
+- **Baker, M. & Wurgler, J. (2006).** ["Investor Sentiment and the Cross-Section of Stock Returns."](https://www.nber.org/papers/w10449){target="_blank"} *Journal of Finance* 61(4), 1645–1680.
+- **Baker, M. & Wurgler, J. (2007).** ["Investor Sentiment in the Stock Market."](https://www.nber.org/papers/w13189){target="_blank"} *Journal of Economic Perspectives* 21(2), 129–151.
+- **Barberis, N., Greenwood, R., Jin, L. & Shleifer, A. (2018).** ["Extrapolation and Bubbles."](https://www.nber.org/papers/w21944){target="_blank"} *Journal of Financial Economics* 129(2), 203–227.
+- **Ben-Rephael, A., Kandel, S. & Wohl, A. (2012).** ["Measuring Investor Sentiment with Mutual Fund Flows."](https://en-coller.tau.ac.il/sites/nihul_en.tau.ac.il/files/RP_219_Wohl_0.pdf){target="_blank"} *Journal of Financial Economics* 104(2), 363–382.
+- **Bollerslev, T., Tauchen, G. & Zhou, H. (2009).** ["Expected Stock Returns and Variance Risk Premia."](https://doi.org/10.1093/rfs/hhp008){target="_blank"} *Review of Financial Studies* 22(11), 4463–4492. [[Working paper]](https://repec.econ.au.dk/repec/creates/rp/08/rp08_48.pdf){target="_blank"}
+- **Boudoukh, J., Richardson, M. & Whitelaw, R. F. (2008).** ["The Myth of Long-Horizon Predictability."](https://www.nber.org/papers/w11841){target="_blank"} *Review of Financial Studies* 21(4), 1577–1605.
+- **Brown, G. W. & Cliff, M. T. (2004).** ["Investor Sentiment and the Near-Term Stock Market."](https://doi.org/10.1016/j.jempfin.2002.12.001){target="_blank"} *Journal of Empirical Finance* 11(1), 1–27. *Paywalled.*
+- **Brown, G. W. & Cliff, M. T. (2005).** ["Investor Sentiment and Asset Valuation."](https://doi.org/10.1086/427633){target="_blank"} *Journal of Business* 78(2), 405–440. *Paywalled.*
+- **Bryzgalova, S., Pavlova, A. & Sikorskaya, T. (2023).** ["Retail Trading in Options and the Rise of the Big Three Wholesalers."](https://doi.org/10.1111/jofi.13285){target="_blank"} *Journal of Finance* 78(6), 3465–3514. *Paywalled.*
+- **Clarke, R. G. & Statman, M. (1998).** ["Bullish or Bearish?"](https://econpapers.repec.org/RePEc:taf:ufajxx:v:54:y:1998:i:3:p:63-72){target="_blank"} *Financial Analysts Journal* 54(3), 63–72. *Paywalled.*
+- **De Long, J. B., Shleifer, A., Summers, L. H. & Waldmann, R. J. (1990).** ["Noise Trader Risk in Financial Markets."](https://gwern.net/doc/economics/1990-delong.pdf){target="_blank"} *Journal of Political Economy* 98(4), 703–738.
+- **De Roon, F. A., Nijman, T. E. & Veld, C. (2000).** ["Hedging Pressure Effects in Futures Markets."](https://doi.org/10.1111/0022-1082.00253){target="_blank"} *Journal of Finance* 55(3), 1437–1456. *Paywalled.*
+- **Fisher, K. L. & Statman, M. (2000).** ["Investor Sentiment and Stock Returns."](https://doi.org/10.2469/faj.v56.n2.2340){target="_blank"} *Financial Analysts Journal* 56(2), 16–23. *Paywalled.*
+- **Frazzini, A. & Lamont, O. A. (2008).** ["Dumb Money: Mutual Fund Flows and the Cross-Section of Stock Returns."](https://www.nber.org/papers/w11526){target="_blank"} *Journal of Financial Economics* 88(2), 299–322.
+- **Giot, P. (2005).** ["Relationships Between Implied Volatility Indexes and Stock Index Returns."](https://doi.org/10.3905/jpm.2005.500363){target="_blank"} *Journal of Portfolio Management* 31(3), 92–100. *Paywalled.*
+- **Goyal, A., Welch, I. & Zafirov, A. (2024).** ["A Comprehensive 2022 Look at the Empirical Performance of Equity Premium Prediction."](https://doi.org/10.1093/rfs/hhae044){target="_blank"} *Review of Financial Studies* 37(11), 3490–3557.
+- **Greenwood, R. & Shleifer, A. (2014).** ["Expectations of Returns and Expected Returns."](https://www.nber.org/papers/w18686){target="_blank"} *Review of Financial Studies* 27(3), 714–746.
+- **Harvey, C. R., Liu, Y. & Zhu, H. (2016).** ["…and the Cross-Section of Expected Returns."](https://www.nber.org/papers/w20592){target="_blank"} *Review of Financial Studies* 29(1), 5–68.
+- **Huang, D., Jiang, F., Tu, J. & Zhou, G. (2015).** ["Investor Sentiment Aligned: A Powerful Predictor of Stock Returns."](https://doi.org/10.1093/rfs/hhu080){target="_blank"} *Review of Financial Studies* 28(3), 791–837. *Paywalled.*
+- **Kang, W., Rouwenhorst, K. G. & Tang, K. (2020).** ["A Tale of Two Premiums: The Role of Hedgers and Speculators in Commodity Futures Markets."](https://doi.org/10.1111/jofi.12845){target="_blank"} *Journal of Finance* 75(1), 377–417. [[Working paper]](https://conference.nber.org/conf_papers/f69870/f69870.pdf){target="_blank"}
+- **Moskowitz, T. J., Ooi, Y. H. & Pedersen, L. H. (2012).** ["Time Series Momentum."](https://doi.org/10.1016/j.jfineco.2011.11.003){target="_blank"} *Journal of Financial Economics* 104(2), 228–250.
+- **Murphy, J. J. (1999).** *Technical Analysis of the Financial Markets.* New York Institute of Finance.
+- **Nagel, S. (2012).** ["Evaporating Liquidity."](https://www.nber.org/papers/w17653){target="_blank"} *Review of Financial Studies* 25(7), 2005–2039.
+- **Neely, C. J., Rapach, D. E., Tu, J. & Zhou, G. (2014).** ["Forecasting the Equity Risk Premium: The Role of Technical Indicators."](https://doi.org/10.1287/mnsc.2013.1838){target="_blank"} *Management Science* 60(7), 1772–1791.
+- **Pan, J. & Poteshman, A. M. (2006).** ["The Information in Option Volume for Future Stock Prices."](https://www.nber.org/papers/w10925){target="_blank"} *Review of Financial Studies* 19(3), 871–908.
+- **Rapach, D. E., Ringgenberg, M. C. & Zhou, G. (2016).** ["Short Interest and Aggregate Stock Returns."](https://doi.org/10.1016/j.jfineco.2016.03.004){target="_blank"} *Journal of Financial Economics* 121(1), 46–65. *Paywalled.*
+- **Rotblut, C. (2013).** ["Is the AAII Sentiment Survey a Contrarian Indicator?"](https://www.aaii.com/journal/article3/is-the-aaii-sentiment-survey-a-contrarian-indicator){target="_blank"} *AAII Journal*, June 2013.
+- **Sanders, D. R., Irwin, S. H. & Merrin, R. P. (2009).** ["Smart Money: The Forecasting Ability of CFTC Large Traders in Agricultural Futures Markets."](https://ageconsearch.umn.edu/record/54547/files/JARE_Aug09__04R_pp276-296.pdf){target="_blank"} *Journal of Agricultural and Resource Economics* 34(2), 276–296.
+- **Shleifer, A. & Vishny, R. W. (1997).** ["The Limits of Arbitrage."](https://doi.org/10.1111/j.1540-6261.1997.tb03807.x){target="_blank"} *Journal of Finance* 52(1), 35–55. *Paywalled.*
+- **Sibley, S. E., Wang, Y., Xing, Y. & Zhang, X. (2016).** ["The Information Content of the Sentiment Index."](https://doi.org/10.1016/j.jbankfin.2015.10.001){target="_blank"} *Journal of Banking & Finance* 62, 164–179. *Paywalled.*
+- **Simon, D. P. & Wiggins, R. A. (2001).** ["S&P Futures Returns and Contrary Sentiment Indicators."](https://doi.org/10.1002/fut.4){target="_blank"} *Journal of Futures Markets* 21(5), 447–462. *Paywalled.*
+- **Solt, M. E. & Statman, M. (1988).** ["How Useful Is the Sentiment Index?"](https://doi.org/10.2469/faj.v44.n5.45){target="_blank"} *Financial Analysts Journal* 44(5), 45–55. *Paywalled.*
+- **Stambaugh, R. F. (1999).** ["Predictive Regressions."](https://www.nber.org/papers/t0240){target="_blank"} *Journal of Financial Economics* 54(3), 375–421.
+- **Stambaugh, R. F., Yu, J. & Yuan, Y. (2012).** ["The Short of It: Investor Sentiment and Anomalies."](https://doi.org/10.1016/j.jfineco.2011.12.001){target="_blank"} *Journal of Financial Economics* 104(2), 288–302. *Paywalled.*
+- **Stambaugh, R. F., Yu, J. & Yuan, Y. (2014).** ["The Long of It: Odds That Investor Sentiment Spuriously Predicts Anomaly Returns."](https://www.nber.org/papers/w18231){target="_blank"} *Journal of Financial Economics* 114(3), 613–619.
+- **Tetlock, P. C. (2007).** ["Giving Content to Investor Sentiment: The Role of Media in the Stock Market."](https://doi.org/10.1111/j.1540-6261.2007.01232.x){target="_blank"} *Journal of Finance* 62(3), 1139–1168. *Paywalled.*
+- **Wang, Y.-H., Keswani, A. & Taylor, S. J. (2006).** ["The Relationships Between Sentiment, Returns and Volatility."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=499502){target="_blank"} *International Journal of Forecasting* 22(1), 109–123.
+- **Zaremba, A., Szyszka, A., Karathanasopoulos, A. & Mikutowski, M. (2021).** ["Herding for Profits: Market Breadth and the Cross-Section of Global Equity Returns."](https://doi.org/10.1016/j.econmod.2020.04.006){target="_blank"} *Economic Modelling* 97, 348–364. *Paywalled.*
 
 ---
 

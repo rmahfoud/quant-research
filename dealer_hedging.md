@@ -65,7 +65,7 @@ The chapter recommends using dealer gamma as a conditioning variable for volatil
   traders on the other side use it. They show how to compute and validate a gamma-exposure signal
   without fooling independently, and they end with a synthesis.
 
-§13 is the reference list, grouped by kind. Appendix A collects every concept that the main text uses without fully explaining it. It orders the concepts by dependency, so each concept builds on the earlier ones.
+The body explains the ideas and cites a source only where a sentence needs it. §13 then records where the ideas come from, which of them researchers dispute and which sources have a commercial interest. The reader can skip it. §14 is the reference list. Appendix A collects every concept that the main text uses without fully explaining it. It orders the concepts by dependency, so each concept builds on the earlier ones.
 
 If practitioners read only four parts, read these. §4.4 gives the identity that explains why dealers hedge and what hedging costs them. §5.7–§5.8 give the quadrant on one page and show why call versus put does not matter for gamma. §6.3 explains why nobody knows the sign of dealer gamma. §7.1–§7.3 give the feedback multiplier and its realistic size.
 
@@ -175,7 +175,8 @@ Part IV — Using it
 10. [How traders on the other side use this](#10-how-traders-use-this)
 11. [Measuring it yourself](#11-measuring-it-yourself)
 12. [Synthesis](#12-synthesis)
-13. [References](#13-references)
+13. [Literature](#literature)
+14. [References](#13-references)
 
 Appendix
 
@@ -235,13 +236,12 @@ Problem one: inventory risk. Suppose the seller arrives first. The market
 maker now owns 1,000 shares that it did not plan to hold, and it owns them until a buyer
 turns up. If the price falls by 30 cents in the meantime, the $40 spread becomes a
 $260 loss. A market maker's holding of the asset it trades is its
-inventory. The risk of holding it is inventory risk. [Ho and Stoll
-(1981)](https://ideas.repec.org/a/eee/jfinec/v9y1981i1p47-73.html){target="_blank"} showed how a dealer defends against this risk. A dealer holding unwanted inventory lowers
+inventory. The risk of holding it is inventory risk. A dealer defends against this risk through its quotes. A dealer holding unwanted inventory lowers
 both quotes. This makes its bid less attractive, so fewer people sell to
 it, and its offer more attractive, so more people buy from it. The dealer does this until it has
 reduced the inventory. A market maker's quotes are therefore both a price and
-an inventory-management tool. [Avellaneda and Stoikov (2008)](https://people.orie.cornell.edu/sfs33/LimitOrderBook.pdf){target="_blank"} turned the
-same idea into the model that most electronic market makers start from. In that model the
+an inventory-management tool. The Avellaneda–Stoikov model, which most electronic market makers start from, builds on the
+same idea. In that model the
 quotes centre on a reservation price instead of the mid. The reservation price moves
 against the inventory in proportion to the dealer's risk aversion, the variance
 of the price, and the time left in the trading session.
@@ -251,10 +251,9 @@ an earnings miss that the company is about to announce, and the price drops to 9
 later. The market maker bought at 99.98 from someone who knew the stock was worth
 less. Trading with better-informed counterparties is adverse selection.
 It explains why a spread exists even for a market maker that is indifferent to risk.
-[Glosten and Milgrom (1985)](https://milgrom.people.stanford.edu/wp-content/uploads/1984/09/Bid-Ask-and-Transaction-Prices.pdf){target="_blank"} showed that if informed traders account for some fraction of order flow, a competitive market maker must widen its spread.
+If informed traders account for some fraction of order flow, a competitive market maker must widen its spread.
 The spread must be wide enough that its earnings from
-uninformed traders cover its losses to informed traders. [Kyle
-(1985)](https://www.jstor.org/stable/1913210){target="_blank"} added the matching result for prices. When market makers cannot tell
+uninformed traders cover its losses to informed traders. The matching result holds for prices. When market makers cannot tell
 informed orders from uninformed orders, every order moves the price a little, in
 proportion to its size. The slope of that relation is Kyle's lambda: how far the price moves per
 unit traded. It reappears in §7 as the price impact
@@ -263,11 +262,9 @@ of dealers' own hedging trades.
 In sum, a market maker earns the spread, loses on inventory it cannot sell, and loses to counterparties who know more than it does.
 Each of its decisions trades off those three quantities: how it quotes, how fast it hedges, and when it widens its spread
 or withdraws its quotes entirely.
-**[Fact]** These are the foundational results of market microstructure, surveyed in
-[Biais, Glosten and Spatt (2005)](https://www.sciencedirect.com/science/article/pii/S1386418104000382){target="_blank"}. The evidence that dealer inventory moves
-prices is direct. [Hendershott and Menkveld (2014)](http://faculty.haas.berkeley.edu/hender/price_pressures.pdf){target="_blank"} use New York Stock
-Exchange intermediary data and estimate that inventory-driven price pressure averages
-0.49%, with a half-life of under a day.
+**[Fact]** These are the foundational results of market microstructure. The evidence that dealer inventory moves
+prices is direct. In New York Stock Exchange intermediary data, inventory-driven price pressure averages
+0.49%, with a half-life of under a day ([Hendershott and Menkveld, 2014](http://faculty.haas.berkeley.edu/hender/price_pressures.pdf){target="_blank"}).
 
 ## 1.3 An options market maker's version of the same problem
 
@@ -295,10 +292,9 @@ The three quantities of §1.2 remain, in changed form:
 
 The second row matters most. An options market maker cannot remove all
 of its risk by trading the underlying. It can remove only the first-order,
-directional part. The remaining risk is priced into option spreads. [Jameson and
-Wilhelm (1992)](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1992.tb04409.x){target="_blank"} found that the risks of discrete rebalancing and uncertain
-volatility explain a significant share of quoted spreads on Chicago Board Options
-Exchange options. The rest of Part II is about this remaining risk.
+directional part. The remaining risk is priced into option spreads. On Chicago Board Options Exchange
+options, the risks of discrete rebalancing and uncertain volatility explain a significant share of quoted
+spreads ([Jameson and Wilhelm, 1992](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1992.tb04409.x){target="_blank"}). The rest of Part II is about this remaining risk.
 
 ## 1.4 Market maker, dealer, liquidity provider: names that overlap
 
@@ -374,7 +370,7 @@ Three features of this flow matter later.
   interest omits them.
 - Intermediaries handle retail flow. Most retail option orders reach an exchange
   through a broker. The broker routes them to a wholesaler or into a price-improvement
-  auction. The SEC's staff report on the January 2021 meme-stock episode ([SEC, 2021](https://www.sec.gov/files/staff-report-equity-options-market-struction-conditions-early-2021.pdf){target="_blank"}) is the best single public description of this structure. §8.5
+  auction. The best single public description of this structure is the SEC staff report on the January 2021 meme-stock episode ([SEC, 2021](https://www.sec.gov/files/staff-report-equity-options-market-struction-conditions-early-2021.pdf){target="_blank"}). §8.5
   returns to what the report found.
 
 > ### §1 Key takeaways
@@ -631,8 +627,7 @@ C - P = S - K .
 $$
 
 With interest rates and dividends, the same argument gives
-$C - P = S e^{-q\tau} - K e^{-r\tau}$. This is put–call parity, which [Stoll (1969)](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1969.tb01694.x){target="_blank"} stated in this
-form. The numbers of §2.3 satisfy it. The 100-strike call and put
+$C - P = S e^{-q\tau} - K e^{-r\tau}$. This is put–call parity. The numbers of §2.3 satisfy it. The 100-strike call and put
 both cost 2.29, and $S - K = 0$. The 95-strike call costs 5.57 and the 95-strike put costs
 0.57, and their difference is exactly $100 - 95 = 5$.
 
@@ -655,8 +650,8 @@ Parity holds exactly for European options such as SPX, up to financing and
 dividend assumptions. For American options it becomes a pair of inequalities,
 because early exercise has value. Prices can deviate visibly from parity when the
 stock is hard to borrow. GameStop options in January 2021 are the extreme example.
-[Hilliard and Hilliard (2023)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3911491){target="_blank"} find that the costs of short selling largely
-account for the apparent violations there, so the violations do not represent arbitrage profit.
+The costs of short selling largely
+account for the apparent violations there, so the violations do not represent arbitrage profit ([Hilliard and Hilliard, 2023](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3911491){target="_blank"}).
 **[Fact]** The gamma equivalence remains approximately valid with these frictions.
 
 > ### §2 Key takeaways
@@ -775,8 +770,7 @@ rebalancing cost that the premium assumed and the cost that the dealer incurs.
 Shrink the tree's steps towards zero and let the price follow a random walk in
 log returns with constant volatility $\sigma$. Replication still works. At
 every instant, some number of shares makes the hedged position riskless
-over the next instant. The replication cost then has a closed form, which
-[Black and Scholes (1973)](https://www.journals.uchicago.edu/doi/10.1086/260062){target="_blank"} and [Merton (1973)](https://www.maths.tcd.ie/~dmcgowan/Merton.pdf){target="_blank"} derived. For a European call and put on an
+over the next instant. The replication cost then has a closed form, the Black–Scholes formula. For a European call and put on an
 underlying that pays dividend yield $q$, with interest rate $r$:
 
 $$
@@ -965,8 +959,7 @@ skew in equity index options has been a permanent feature of the market
 since the 1987 crash. In this skew, out-of-the-money puts are priced at much
 higher implied volatility than calls. Part of the explanation is demand. End users buy
 index puts for protection. Dealers who absorb that demand cannot hedge it
-perfectly, and they charge for the risk they keep ([Bollen and Whaley, 2004](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=319261){target="_blank"};
-[Gârleanu, Pedersen and Poteshman, 2009](https://nbgarleanu.github.io/DBOP.pdf){target="_blank"}). **[Contested]** Researchers disagree about how much of the skew demand
+perfectly, and they charge for the risk they keep. **[Contested]** Researchers disagree about how much of the skew demand
 explains, relative to fear of crashes itself.
 
 Two consequences for hedging:
@@ -1251,8 +1244,7 @@ $$
 \left[ \left(\frac{\Delta S_t}{S_t}\right)^{2} - \sigma_i^2 \Delta t \right],
 $$
 
-In continuous time this becomes the robustness result of [El Karoui,
-Jeanblanc-Picqué and Shreve (1998)](https://doi.org/10.1111/1467-9965.00047){target="_blank"}. The result holds for options with convex payoffs such as calls and
+In continuous time this becomes a robustness result for hedging with the wrong volatility. The result holds for options with convex payoffs such as calls and
 puts. A seller who hedges with a volatility at or above the true one at every moment
 cannot lose on the hedged position. A seller who hedges below it cannot win. The
 size of the gain or loss is the integral of dollar gamma against the gap between the
@@ -1318,7 +1310,7 @@ the crash that eventually comes.
 
 The dealer in §4.3 computed its hedge from the implied volatility of 20%, even though
 the path it faced realised a different volatility. It could not have done otherwise, because
-realised volatility is known only afterwards. The choice still has consequences. [Carr and Madan (1998)](https://www.researchgate.net/publication/2852582_Towards_a_Theory_of_Volatility_Trading){target="_blank"} and [Ahmad and Wilmott (2005)](https://www.wilmott.com/which-free-lunch-would-you-like-today-sir-delta-hedging-volatility-arbitrage-and-optimal-portfolios-riaz-ahmad-and-paul-wilmott/){target="_blank"} set them out.
+realised volatility is known only afterwards. The choice still has consequences.
 
 - Hedging at implied volatility makes each day's P&L follow the identity of §4.4.
   The daily P&L is smooth and explainable, and it is consistent with marking the option to
@@ -1345,8 +1337,7 @@ volatility assumed. Even if implied volatility is exactly right on average, a da
 squared return differs from its average. Write the day's return as
 $\sigma\sqrt{\Delta t}\,Z$ with $Z$ standard normal. Each interval then contributes
 $\tfrac12 \Gamma S^2 \sigma^2 \Delta t\,(Z^2 - 1)$. This term has mean zero and standard
-deviation proportional to gamma. [Boyle and Emanuel (1980)](https://www.sciencedirect.com/science/article/abs/pii/0304405X80900033){target="_blank"} derived this distribution.
-[Bertsimas, Kogan and Lo (2000)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=116688){target="_blank"} showed how the accumulated error behaves for general
+deviation proportional to gamma. Theory also describes how the accumulated error behaves for general
 payoffs and processes.
 
 For an at-the-money option hedged $N_h$ times over its life, with volatility exactly
@@ -1356,8 +1347,8 @@ $$
 \operatorname{sd}(\Pi) \approx \sqrt{\frac{\pi}{4}} \cdot \nu \cdot \frac{\sigma}{\sqrt{N_h}},
 $$
 
-This is a rule of thumb due to [Derman (1999)](https://emanuelderman.com/when-you-cannot-hedge-continuously-the-corrections-of-black-scholes/){target="_blank"}. His simulations put the error at 16% of the
-premium for daily rehedging. The right-hand panel of the figure reproduces it. The errors
+This approximation is Derman's rule of thumb. In the original simulations, the error was 16% of the
+premium for daily rehedging ([Derman, 1999](https://emanuelderman.com/when-you-cannot-hedge-continuously-the-corrections-of-black-scholes/){target="_blank"}). The right-hand panel of the figure reproduces it. The errors
 are large. **[Simulated]**
 
 | Rehedges over 30 days | Error sd per option | As % of premium |
@@ -1382,8 +1373,7 @@ worse than a per-option number suggests.
 
 ## 4.8 Transaction costs and hedging bands
 
-[Leland (1985)](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1985.tb02383.x){target="_blank"} showed that proportional trading costs can be included in the
-replication argument as a change of volatility. Suppose each round trip in the underlying
+The replication argument can absorb proportional trading costs as a change of volatility. Suppose each round trip in the underlying
 costs a fraction $k$ of the price, and the hedger rebalances every $\Delta t$. The
 hedger of a *short* option should then price and hedge as if volatility were
 
@@ -1398,9 +1388,8 @@ volatility, daily hedging calls for pricing at 20.75%. Four hedges a day call fo
 Hourly hedging around the clock calls for 23.4%. A market maker that sells options at 20%
 and hedges aggressively loses its edge to hedging costs.
 
-A better answer is to avoid hedging on a clock. [Hodges and Neuberger (1989)](https://www.econbiz.de/Record/optimal-replication-of-contingent-claims-under-transactions-costs-hodges-stewart/10001083702){target="_blank"} posed
-the problem as optimal hedging under costs for a utility-maximising hedger. [Whalley
-and Wilmott (1997)](https://users.ox.ac.uk/~ofrcinfo/file_links/mf_papers/1999mf08.pdf){target="_blank"} solved the small-cost limit. The solution is to do nothing while the
+A better answer is to avoid hedging on a clock, and to treat
+the problem as optimal hedging under costs for a utility-maximising hedger. In the small-cost limit, the solution is to do nothing while the
 position's delta stays within a band around the Black–Scholes delta. When delta leaves the
 band, the hedger trades back to the edge of the band. The band's half-width, in units of delta per
 option, is
@@ -1567,9 +1556,9 @@ effect.
 Who and why. Selling calls against a stock one owns is called covered call writing
 or overwriting. Investors use it to earn income from holdings they would be willing to
 sell at a higher price. Individuals, pension funds, and a large family of
-income-oriented exchange-traded funds do it. [Lakonishok, Lee, Pearson and Poteshman (2007)](https://www.business.kaist.ac.kr/faculty/inmoo/articles/lakonishokleepearsonpoteshman22may2006.pdf){target="_blank"} found
-that a large share of call writing by non-market-maker investors was part of covered
-positions. Selling the upside is also one leg of a collar (§5.9).
+income-oriented exchange-traded funds do it. In CBOE single-stock data,
+a large share of call writing by non-market-maker investors was part of covered
+positions ([Lakonishok, Lee, Pearson and Poteshman, 2007](https://www.business.kaist.ac.kr/faculty/inmoo/articles/lakonishokleepearsonpoteshman22may2006.pdf){target="_blank"}). Selling the upside is also one leg of a collar (§5.9).
 
 The dealer's position. Long 1,000 calls: delta +511, gamma +69.5 shares per $1,
 theta −$38.11 a day (it pays decay), vega +$114 per volatility point.
@@ -1765,8 +1754,7 @@ opposite option. Replicating a long option means buying after rises and selling 
 Three of these rows need a short explanation.
 
 Portfolio insurance in the 1980s was Case 3 without the dealer. Institutions did not buy
-puts. They replicated puts by selling index futures as prices fell, following the method of
-[Rubinstein and Leland (1981)](https://www.tandfonline.com/doi/abs/10.2469/faj.v37.n4.63){target="_blank"}. The replication required selling into the
+puts. They replicated puts by selling index futures as prices fell. The replication required selling into the
 decline, and on 19 October 1987 it did. §8.1 describes that episode.
 
 Leveraged and inverse ETFs must rebalance every day to keep their leverage constant. A
@@ -1777,17 +1765,17 @@ $$
 $$
 
 in the index at the close. The amount is positive for $L > 1$, meaning the fund buys after a
-rise. The amount is also positive for inverse funds with $L < 0$ ([Cheng and Madhavan, 2009](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1539120){target="_blank"}). Take $10 billion
+rise. The amount is also positive for inverse funds with $L < 0$. Take $10 billion
 in 3× funds on an index that rises 2%. The funds must buy $1.2 billion at the close. This is a
 short-gamma position of $600 million per 1% move. **[Contested]** Studies disagree on whether
-this measurably moves prices. [Ivanov and Lenkey (2018)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2504012){target="_blank"} find that investor flows into and out of the funds
-offset much of the rebalancing. [Barbon, Beckmeyer, Buraschi and Moerke (2021)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3925725){target="_blank"} find
-end-of-day effects from both leveraged-ETF rebalancing and options delta hedging, with the
-ETF effect fading over time.
+this measurably moves prices. Investor flows into and out of the funds
+offset much of the rebalancing ([Ivanov and Lenkey, 2018](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2504012){target="_blank"}). End-of-day stock prices also show
+effects from both leveraged-ETF rebalancing and options delta hedging, with the
+ETF effect fading over time ([Barbon, Beckmeyer, Buraschi and Moerke, 2021](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3925725){target="_blank"}).
 
 Trend followers buy after prices rise and sell after prices fall, at horizons of weeks to
 months. Their returns resemble long straddles. The companion note [Trend-Following in Financial
-Markets](trend_following.html) shows in its fifth section that a trend rule is long the
+Markets](trend_following.html) shows in its third section that a trend rule is long the
 energy of the filtered trend and short realised variance. It also shows that the rule's
 convexity is synthetic and exposed to gaps. Those are the two defining properties of a
 short-gamma dealer's *hedge*. A trend follower trades like a hedger who does not hold the
@@ -1862,8 +1850,8 @@ The formula rests on six assumptions. Most of this section examines how far each
 6. Nobody else offsets the hedging. If the other side of the dealers' options also
    hedges dynamically, the two hedges cancel (§2.5).
 
-[SqueezeMetrics (2017)](https://squeezemetrics.com/download/white_paper.pdf){target="_blank"}, the practitioner white paper that popularised the term, states
-four assumptions of its own. They map onto the six above. A delta hedger
+The practitioner white paper that popularised the term states
+four assumptions of its own. It comes from a firm that sells gamma data ([SqueezeMetrics, 2017](https://squeezemetrics.com/download/white_paper.pdf){target="_blank"}). They map onto the six above. A delta hedger
 facilitates every option. Investors sell calls and market makers buy them. Investors buy puts and market
 makers sell them. Market makers hedge precisely to the option's delta. The paper says it
 adopts this last assumption because hedging bands cannot be observed.
@@ -1883,7 +1871,7 @@ convention each uses.
 | Normalised by liquidity | GEX divided by daily dollar volume or depth | Dimensionless | Yes, across assets and time |
 
 The SqueezeMetrics formula, for example, is $\Gamma \times \mathrm{OI} \times 100$, which is
-share gamma. SqueezeMetrics notes that for the index it expresses the result in dollars.
+share gamma. For the index, the vendor's white paper expresses the result in dollars.
 This document uses dollar gamma per 1% throughout.
 
 The following example gives the size of these numbers. Take the S&P 500 at 6,000 with 15%
@@ -1917,8 +1905,7 @@ series. They use five approaches.
 | Audit-trail data | Exchange or regulatory records with each side's identity | Closest to the truth | Not available in real time; mostly academic |
 
 Vendors blend these approaches in undisclosed proportions. The trade-side approach relies on quote
-rules of the kind [Lee and Ready (1991)](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1991.tb02683.x){target="_blank"} evaluated for stocks. In options, [Savickas and Wilson
-(2003)](https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/abs/on-inferring-the-direction-of-option-trades/FDA4541B57F78B2C8DCE129AFC25AAF0){target="_blank"} found that the standard rules signed only 59% to 83% of classifiable trades correctly.
+rules like those that classify stock trades. In options, the standard rules signed only 59% to 83% of classifiable trades correctly ([Savickas and Wilson, 2003](https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/abs/on-inferring-the-direction-of-option-trades/FDA4541B57F78B2C8DCE129AFC25AAF0){target="_blank"}).
 A dealer's net position is a small difference between large gross flows, so misclassifying
 a fifth of trades can reverse its sign. Exchange open–close files are the best public input.
 Cboe's file covers its four options exchanges. It tags each side as customer, professional
@@ -1951,9 +1938,9 @@ Four lessons follow. They should shape any gamma-exposure number practitioners b
   assumption makes a GEX estimate *wrong-signed*. The error changes the predicted direction of hedging demand.
 - "Dealers hedge, customers don't" is itself an approximation. Proprietary trading
   firms and volatility hedge funds hedge too, while many customers hold static positions.
-  [Ni, Pearson, Poteshman and White (2021)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=970592){target="_blank"} sort holders into those "likely to hedge" and
+  A finer classification sorts holders into those "likely to hedge" and
   those not, rather than by the dealer label. The likely hedgers are market makers and firm
-  proprietary traders.
+  proprietary traders ([Ni, Pearson, Poteshman and White, 2021](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=970592){target="_blank"}).
 
 Several sources have interests in the answer. SqueezeMetrics and other vendors sell gamma
 data. Cboe earns fees on the options whose market impact its research finds to be modest.
@@ -2171,15 +2158,11 @@ units of the market's capacity to absorb it.
   solution. The price must gap until something else breaks the loop: new sellers of the
   options, dealers abandoning their hedges, or a trading halt.
 
-This one line underlies a large theoretical literature. [Grossman (1988)](https://www.nber.org/papers/w2357){target="_blank"} argued
-that replacing traded options with synthetic ones, as portfolio insurance does, removes
-information the market needs to supply liquidity for the replication trades. [Gennotte and
-Leland (1990)](https://ideas.repec.org/a/aea/aecrev/v80y1990i5p999-1021.html){target="_blank"} showed that a small amount of hedging can produce a price *discontinuity*, a crash,
-when market participants underestimate hedging demand and liquidity is thin. [Frey and Stremme
-(1997)](https://www.ssrn.com/abstract=6267){target="_blank"} derived how the demand of dynamic hedgers transforms volatility. They found that
-volatility rises and becomes price- and time-dependent. [Sircar and Papanicolaou (1998)](http://math.stanford.edu/~papanico/pubftp/feedback.pdf){target="_blank"}, [Platen and
-Schweizer (1998)](https://people.math.ethz.ch/~mschweiz/Files/smile_sfb373.pdf){target="_blank"} and [Schönbucher and Wilmott (2000)](https://www.semanticscholar.org/paper/The-Feedback-Effect-of-Hedging-in-Illiquid-Markets-Wilmott-Sch%C3%B6nbucher/44519ebebadbf4ce61e18e17df2573a7a257d5c5){target="_blank"} built the resulting nonlinear
-Black–Scholes models. In these models, hedgers' own aggregate gamma, scaled by illiquidity, enters
+This one line underlies a large theoretical literature. Replacing traded options with synthetic ones, as portfolio
+insurance does, removes information the market needs to supply liquidity for the replication trades. A small
+amount of hedging can produce a price *discontinuity*, a crash, when market participants underestimate hedging
+demand and liquidity is thin. The demand of dynamic hedgers also transforms volatility: volatility rises and
+becomes price- and time-dependent. Nonlinear Black–Scholes models formalise this feedback. In these models, hedgers' own aggregate gamma, scaled by illiquidity, enters
 the volatility of the price they are hedging. In each of them the effective volatility has a
 denominator that approaches zero as liquidity-scaled hedging demand grows. That
 singularity is the model's crash. $\kappa$ is the same quantity with the stochastic calculus
@@ -2231,22 +2214,19 @@ The long-gamma path moves back and forth with little net change. The short-gamma
 
 The empirical literature tests both effects.
 
-- [Barbon and Buraschi (2020)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3725454){target="_blank"} link large aggregate imbalances in dealers' gamma to intraday
-  momentum when dealers are short and reversal when they are long. They argue the channel
-  depends on limited liquidity rather than on information or funding frictions.
-- [Baltussen, Da, Lammers and Martens (2021)](https://www3.nd.edu/~zda/intramom.pdf){target="_blank"} study more than 60 futures markets from 1974
-  to 2020. They find that the return over the rest of the day predicts the return over the
-  last 30 minutes of trading. They find that the effect reverses over the following days. They link
-  it to the gamma hedging demand of options market makers and leveraged ETFs. The reversal
-  is evidence of price pressure, since information does not reverse.
-- [Gao, Han, Li and Zhou (2018)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2440866){target="_blank"} documented the same intraday momentum in the S&P 500 ETF. They
-  attributed it to infrequent portfolio rebalancing and late-informed trading, which are
-  alternative mechanisms that produce the same pattern. **[Contested]** Studies disagree on how
+- Large aggregate imbalances in dealers' gamma accompany intraday momentum when dealers are short and
+  reversal when they are long. The proposed channel depends on limited liquidity rather than on information
+  or funding frictions ([Barbon and Buraschi, 2020](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3725454){target="_blank"}).
+- The return over the rest of the day predicts the return over the last 30 minutes of trading. The sample is more than 60 futures markets from 1974 to 2020 ([Baltussen, Da, Lammers and Martens, 2021](https://www3.nd.edu/~zda/intramom.pdf){target="_blank"}).
+  The effect reverses over the following days. The proposed source is the gamma hedging demand of options
+  market makers and leveraged ETFs. The reversal is evidence of price pressure, since information does not
+  reverse.
+- The same intraday momentum appears in the S&P 500 ETF. Infrequent portfolio rebalancing and
+  late-informed trading are alternative mechanisms that produce the same pattern ([Gao, Han, Li and Zhou, 2018](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2440866){target="_blank"}). **[Contested]** Studies disagree on how
   much of intraday momentum hedging explains.
-- [Ni, Pearson, Poteshman and White (2021)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=970592){target="_blank"}, across individual stocks, find that stock
-  volatility is lower when investors likely to hedge hold net purchased option positions.
-  Those investors are market makers and firm proprietary traders. Volatility is higher, with
-  more large moves, when they hold net written ones.
+- Across individual stocks, stock volatility is lower when investors likely to hedge hold net purchased
+  option positions. Those investors are market makers and firm proprietary traders. Volatility is higher, with
+  more large moves, when they hold net written ones ([Ni, Pearson, Poteshman and White, 2021](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=970592){target="_blank"}).
 
 ## 7.3 Magnitude of price impact
 
@@ -2260,14 +2240,14 @@ $$
 $$
 
 Here $Y$ is a constant of order one. **[Fact]** The relation has held across assets and decades
-of data ([Tóth and co-authors, 2011](https://arxiv.org/abs/1105.1694){target="_blank"}; [Bouchaud, Bonart, Donier and Gould, 2018](https://www.cambridgebookshop.co.uk/products/trades-quotes-and-prices){target="_blank"}). This is the price
-impact promised in §1.2, but concave rather than linear. Unlike [Kyle's (1985)](https://www.jstor.org/stable/1913210){target="_blank"} constant lambda,
+of data. This is the price
+impact promised in §1.2, but concave rather than linear. Unlike Kyle's constant lambda,
 impact grows more slowly than order size. Treat the hedge flow triggered by a 1% move as such
 an order. Then $\kappa$ is the resulting impact as a fraction of that 1%. This makes $D$
 itself depend on the size of the flow, since a concave law has no single order-independent
 depth.
 
-For the S&P 500, futures alone trade about $400 billion a day ([Cboe, 2023](https://www.cboe.com/insights/posts/volatility-insights-evaluating-the-market-impact-of-spx-0-dte-options){target="_blank"}).
+For the S&P 500, futures alone trade about $400 billion a day, by the figure of Cboe, which lists the index options ([Cboe, 2023](https://www.cboe.com/insights/posts/volatility-insights-evaluating-the-market-impact-of-spx-0-dte-options){target="_blank"}).
 Take dealer gamma of $5 billion per 1%, about what a hundred thousand at-the-money 30-day
 index contracts carry (§6.2, rounded). Under stated assumptions, the calibration gives:
 
@@ -2281,13 +2261,11 @@ index contracts carry (§6.2, rounded). Under stated assumptions, the calibratio
 The rows illustrate the arithmetic. They are not measurements. **[Simulated]** here means
 calibrated. The rows carry the model's assumptions: every dealer hedges fully, dealers do not net the
 hedge flow against other flows, and the square-root law applies to it. The first row
-agrees with the best available measurement. [Amaya, Garcia-Ares, Pearson and Vasquez (2025)](https://cdn.cboe.com/resources/education/research_publications/gammasqueezes.pdf){target="_blank"}
-use Cboe records of every SPX trade to construct market makers' actual positions from July
-2020 to June 2023. They estimate that the *largest* effect of market-maker gamma was to raise
-annualised daily volatility by 3.3 points and 30-minute volatility by 6.4 points. The median
-effect reduced daily volatility by 0.08 points. They conclude that these effects are not
+agrees with the best available measurement. Cboe records of every SPX trade give market makers' actual positions from July
+2020 to June 2023. On these positions, market-maker gamma raised annualised daily volatility by at most an estimated 3.3 points. The *largest* estimated effect on 30-minute volatility was 6.4 points ([Amaya, Garcia-Ares, Pearson and Vasquez, 2025](https://cdn.cboe.com/resources/education/research_publications/gammasqueezes.pdf){target="_blank"}). The median
+effect reduced daily volatility by 0.08 points. These effects are not
 large next to ordinary day-to-day swings in realised volatility, whose standard deviation in
-their sample was 4.5 points.
+the sample was 4.5 points.
 
 Three conditions make $\kappa$ larger than in the first row. Notable episodes arise under these conditions.
 episodes live.
@@ -2297,8 +2275,7 @@ episodes live.
 2. Stress. Depth falls and volatility rises together (row 3). **[Hypothesis]** Negative
    dealer gamma also tends to arrive after declines, which push prices towards the strikes
    of the puts customers own, just as liquidity is deteriorating. The magnitude of $\kappa$
-   tends to grow exactly when its sign is negative. The phrase
-   "gamma fragility" in Barbon and Buraschi's title refers to this interaction.
+   tends to grow exactly when its sign is negative. The term "gamma fragility" refers to this interaction.
 3. Single stocks. Dealer gamma can be a large fraction of daily volume in a stock under
    concentrated call buying. The calibration then crosses the singularity (row 4). That is
    the arithmetic of a squeeze (§7.10).
@@ -2319,15 +2296,15 @@ current price. The mechanics then predict the following market.
 - Negative intraday autocorrelation: moves that partially reverse.
 - Narrow daily ranges, and closes that move towards large strikes into expiry (§7.7).
 
-The evidence that this regime exists at all comes mostly from measured positions. Amaya and
-co-authors find index volatility falls when market-maker gamma is positive. Market-maker
-gamma was usually positive in SPX between 2020 and 2023, though the typical effect is small.
-[Adams, Fontaine and
-Ornthanalai (2024)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4881008){target="_blank"} find index volatility 60 to 90 annualised basis points lower on days when
-0DTE options trade. They attribute this to market makers' hedging of expiring positions. Ni and
-co-authors find the same direction in single stocks. [SqueezeMetrics (2017)](https://squeezemetrics.com/download/white_paper.pdf){target="_blank"} reported that S&P 500
-daily returns had a standard deviation of 0.55% after days in the highest quartile of its GEX
-measure. After days in the second-highest quartile, the standard deviation was 0.85%. The difference comes from an interested party's study without controls for other volatility predictors.
+The evidence that this regime exists at all comes mostly from measured positions. In measured SPX positions, index
+volatility falls when market-maker gamma is positive. Market-maker gamma was usually positive in SPX between 2020
+and 2023, though the typical effect is small ([Amaya, Garcia-Ares, Pearson and Vasquez, 2025](https://cdn.cboe.com/resources/education/research_publications/gammasqueezes.pdf){target="_blank"}).
+Index volatility is also 60 to 90 annualised basis points lower on days when 0DTE options trade. The proposed cause is market makers' hedging of expiring positions ([Adams, Fontaine and Ornthanalai, 2024](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4881008){target="_blank"}). Single
+stocks show the same direction.
+
+A vendor study points the same way. S&P 500 daily returns had a standard deviation of 0.55% after days in the highest
+quartile of the vendor's GEX measure, and 0.85% after days in the second-highest quartile. The difference comes from
+an interested party's study without controls for other volatility predictors ([SqueezeMetrics, 2017](https://squeezemetrics.com/download/white_paper.pdf){target="_blank"}).
 
 The SqueezeMetrics result illustrates a problem that affects the whole regime. High
 gamma-exposure readings and low volatility are linked mechanically, whether or not hedging
@@ -2354,18 +2331,16 @@ puts in a falling market. The mechanics then predict the opposite market.
   concentrates.
 - "Air pockets": declines that accelerate as they approach large put strikes.
 
-The measured evidence points in the predicted direction. Ni and co-authors find higher stock
-volatility and more frequent large moves when likely hedgers are net written. Amaya and
-co-authors find index volatility elevated when market-maker gamma turns negative. Baltussen
-and co-authors connect end-of-day momentum to short-gamma hedging demand.
+The measured evidence points in the predicted direction. Stock volatility is higher, and large moves are more
+frequent, when likely hedgers are net written. Index volatility is elevated when market-maker gamma turns negative.
+End-of-day momentum in futures connects to short-gamma hedging demand.
 
 The confound here has the opposite direction from the one in §7.4. Dealer gamma usually turns
 negative after a decline has pushed prices into the strikes of protective puts. By then
 volatility is already elevated, implied volatility has jumped, and liquidity has thinned.
 Negative gamma and high volatility therefore appear together partly because the selloff
 caused both. Studies that use lagged gamma and control for lagged volatility address part of
-this. Amaya and co-authors estimate models with lagged squared returns, and Ni and
-co-authors use stock-level panels. Measured positions establish the direction of the
+this. The index estimates come from models with lagged squared returns, and the single-stock estimates from stock-level panels. Measured positions establish the direction of the
 effect. **[Contested]** How large the effect is for broad indices, and how much of it is
 causal, remains disputed.
 
@@ -2403,7 +2378,9 @@ Four things happen as options approach expiry. Together they explain most of wha
 
 With no hedging dealers, 4.6% of simulated days close within 10 cents of the strike. With dealers long the strike, 12.2% do. With dealers short it, 0.9% do. **[Simulated]** The simulation uses liquidity-limited hedging. Its parameters are in [`figures/dh_pinning.py`](https://github.com/rmahfoud/quant-research/blob/master/figures/dh_pinning.py){target="_blank"}.
 
-[Krishnan and Nelken (2001)](https://www.risk.net/infrastructure/1530420/effect-stock-pinning-upon-option-prices){target="_blank"} and [Avellaneda and Lipkin (2003)](https://www.cis.upenn.edu/~mkearns/finread/PinningPaper.pdf){target="_blank"} developed the theory. They wrote down price dynamics with a drift towards the strike that becomes singular as expiry approaches. [Jeannin, Iori and Samuel (2008)](https://ideas.repec.org/a/taf/quantf/v8y2008i8p823-831.html){target="_blank"} extended it to show that short positions repel. [Ni, Pearson and Poteshman (2005)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=519044){target="_blank"} found that closing prices of optionable US stocks cluster at strike prices on expiration dates. The clustering alters the returns of optionable stocks by at least 16.5 basis points on each expiration date. They attributed it to hedge rebalancing by option market makers and to deliberate manipulation by firm proprietary traders. **[Fact]** This clustering appears in the single-stock evidence. [Golez and Jackwerth (2012)](https://d-nb.info/1112655492/34){target="_blank"} found that S&P 500 futures move towards the at-the-money strike on days when options on the futures expire. Just before index options expire, the futures move *away* from it. They attribute both effects to hedge rebalancing and unwinding.
+The theory of pinning writes price dynamics with a drift towards the strike that becomes singular as expiry approaches. An extension of it shows that short positions repel.
+
+Closing prices of optionable US stocks cluster at strike prices on expiration dates. The clustering alters the returns of optionable stocks by at least 16.5 basis points on each expiration date ([Ni, Pearson and Poteshman, 2005](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=519044){target="_blank"}). The proposed causes are hedge rebalancing by option market makers and deliberate manipulation by firm proprietary traders. **[Fact]** This clustering appears in the single-stock evidence. S&P 500 futures move towards the at-the-money strike on days when options on the futures expire. Just before index options expire, the futures move *away* from it. The proposed cause of both effects is hedge rebalancing and unwinding ([Golez and Jackwerth, 2012](https://d-nb.info/1112655492/34){target="_blank"}).
 
 3. Pin risk makes dealers trade. A dealer short a physically settled strike near the price does not know whether it will be assigned (§2.2). So it tends to reduce or hedge the exposure in the final hours. This adds flow at exactly the strikes that matter (§9.5). **[Practice]**
 
@@ -2447,7 +2424,7 @@ Two caveats apply. First, every sign reverses if dealers are *long* the out-of-t
 
 ## 7.9 Zero-days-to-expiry options
 
-Options that expire on the day they trade, including older contracts in their final session, have grown from a curiosity to the largest segment of index options. Cboe reports that they grew from about 5% of SPX volume in 2016 to more than 40% after daily expirations began in 2022 ([Cboe, 2023](https://www.cboe.com/insights/posts/volatility-insights-evaluating-the-market-impact-of-spx-0-dte-options){target="_blank"}). They reached a record 62% in August 2025 ([Cboe, 2025](https://www.cboe.com/insights/posts/spx-0-dte-options-jump-to-record-62-share-in-august){target="_blank"}).
+Options that expire on the day they trade, including older contracts in their final session, have grown from a curiosity to the largest segment of index options. By the figures of Cboe, which lists them, they grew from about 5% of SPX volume in 2016 to more than 40% after daily expirations began in 2022 ([Cboe, 2023](https://www.cboe.com/insights/posts/volatility-insights-evaluating-the-market-impact-of-spx-0-dte-options){target="_blank"}). They reached a record 62% in August 2025 ([Cboe, 2025](https://www.cboe.com/insights/posts/spx-0-dte-options-jump-to-record-62-share-in-august){target="_blank"}).
 
 0DTE options matter for gamma exposure for two reasons. First, their gamma per contract is enormous (§3.5). With hours left, a modest position at the money carries more hedging need than a large position a month out. Second, most 0DTE positions are opened and closed within the day, so they never appear in the open interest published the next morning. A gamma-exposure estimate built from that file necessarily misses the part of the market with the most gamma. **[Fact]**
 
@@ -2461,16 +2438,16 @@ The most publicised debate in this area asks whether 0DTE trading destabilises t
 | [Amaya, Garcia-Ares, Pearson and Vasquez (2025)](https://cdn.cboe.com/resources/education/research_publications/gammasqueezes.pdf){target="_blank"} | Cboe records of every SPX trade, market-maker positions each minute | Market-maker gamma is usually positive. The maximum effect on volatility is modest |
 | [Cboe (2023)](https://www.cboe.com/insights/posts/volatility-insights-evaluating-the-market-impact-of-spx-0-dte-options){target="_blank"} | Cboe's own capacity-coded SPX data | Market makers' net 0DTE gamma is $170 million to $670 million through the day, a fraction of a percent of S&P futures liquidity. The source is the exchange that lists the product |
 
-**[Contested]**. My read is that the studies that measure market makers' actual positions agree on two points. Those positions are usually net long gamma, and the average effect is mild dampening. When market makers are short, which Amaya and co-authors find happens regularly, the amplification they estimate is small relative to ordinary swings in volatility. The strongest destabilising result relates volatility to 0DTE *volume*, and volume differs from dealers' gamma. Every study ends by 2023 or 2024, before 0DTE options passed 60% of SPX volume.
+**[Contested]** In the author's assessment, the studies that measure market makers' actual positions agree on two points. Those positions are usually net long gamma, and the average effect is mild dampening. When market makers are short, which the trade-level SPX positions show happens regularly, the estimated amplification is small relative to ordinary swings in volatility. The strongest destabilising result relates volatility to 0DTE *volume*, and volume differs from dealers' gamma. Every study ends by 2023 or 2024, before 0DTE options passed 60% of SPX volume.
 
 ## 7.10 Single stocks and gamma squeezes
 
 A gamma squeeze is the short-gamma loop of §7.1 in a single stock, driven by call buying. Customers buy large quantities of short-dated out-of-the-money calls. Dealers who sold them are short gamma and buy stock to hedge. The price rises, and the calls move towards the money, where their gamma is larger (§3.5). Dealers must then buy more. In a stock whose daily volume is small relative to dealers' hedging needs, the calibration of §7.3 puts $\kappa$ near or past the singularity. Short sellers covering into the rally add to the same buying.
 
-The mechanism is sound, and systematic evidence shows that it operates. Ni and co-authors' result that stock volatility rises when likely hedgers are net short options is the general form. [Zaynutdinova, Strong and Baig (2025)](https://papers.ssrn.com/sol3/Delivery.cfm/5959235.pdf?abstractid=5959235&mirid=1){target="_blank"}, in a working paper, identify gamma-squeeze events followed by an average cumulative abnormal return of 5.13% over the next month.
+The mechanism is sound, and systematic evidence shows that it operates. The general form is that stock volatility rises when likely hedgers are net short options. In a working paper's sample of gamma-squeeze events, the average cumulative abnormal return over the next month was 5.13% ([Zaynutdinova, Strong and Baig, 2025](https://papers.ssrn.com/sol3/Delivery.cfm/5959235.pdf?abstractid=5959235&mirid=1){target="_blank"}).
 
-The most famous case shows why the explanation needs checking. In January 2021, GameStop's share price rose more than tenfold in a few weeks amid heavy retail options trading, and "gamma squeeze" became the popular explanation. The SEC staff's report ([SEC, 2021](https://www.sec.gov/files/staff-report-equity-options-market-struction-conditions-early-2021.pdf){target="_blank"}) found no evidence of one. Individual customers' options volume rose from
-$58.5 million on 21 January to $2.4 billion on 27 January. The increase came more from buying *puts* than from buying calls, and market makers were *buying* calls rather than writing them. An ad hoc committee of academics ([Mitts and co-authors, 2022](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4030179){target="_blank"}) argued that the staff's analysis could not rule out short or gamma squeezes. **[Contested]** The studies support a narrower common conclusion. Call buying followed by a rally is not evidence of a gamma squeeze. A squeeze requires dealers to be net short gamma and hedging, and position data can show that they were not.
+The most famous case shows why the explanation needs checking. In January 2021, GameStop's share price rose more than tenfold in a few weeks amid heavy retail options trading, and "gamma squeeze" became the popular explanation. The SEC staff's review of the episode found no evidence of one. Individual customers' options volume rose from
+$58.5 million on 21 January to $2.4 billion on 27 January. The increase came more from buying *puts* than from buying calls, and market makers were *buying* calls rather than writing them ([SEC, 2021](https://www.sec.gov/files/staff-report-equity-options-market-struction-conditions-early-2021.pdf){target="_blank"}). The critique of the staff's analysis is that it could not rule out short or gamma squeezes ([Mitts and co-authors, 2022](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4030179){target="_blank"}). **[Contested]** The studies support a narrower common conclusion. Call buying followed by a rally is not evidence of a gamma squeeze. A squeeze requires dealers to be net short gamma and hedging, and position data can show that they were not.
 
 > ### §7 Key takeaways
 >
@@ -2513,15 +2490,15 @@ timeline
 What happened. On Monday 19 October 1987 the Dow Jones Industrial Average fell 22.6%,
 the largest one-day percentage decline in its history. **[Fact]**
 
-The mechanism. Portfolio insurance, sold to pension funds through the 1980s, promised a minimum value for an equity portfolio without buying puts. [Leland and Rubinstein (1988)](https://www.researchgate.net/publication/265430746_The_Evolution_of_Portfolio_Insurance){target="_blank"} recount how it began and grew. It *replicated* a protective put by selling index futures as prices fell and buying them back as prices rose. This followed the logic of [Rubinstein and Leland (1981)](https://www.tandfonline.com/doi/abs/10.2469/faj.v37.n4.63){target="_blank"} and is Case 3 of §5.5 with no dealer in the middle. The Brady Commission's report ([Presidential Task Force on Market Mechanisms, 1988](https://www.sechistorical.org/collection/papers/1980/1988_0101_BradyReport.pdf){target="_blank"}) concluded that portfolio insurers' selling played a central role in the crash. On 19 October their futures sales amounted to the equivalent of about $4 billion of stock. That was more than 40% of futures volume excluding locals (independent floor traders dealing for their own account). Index arbitrage carried that selling into the stock market, as [Carlson (2007)](https://www.federalreserve.gov/pubs/feds/2007/200713/200713pap.pdf){target="_blank"} summarises. Index arbitrage means buying the now-cheap futures and selling the equivalent basket of stocks to close the gap.
+The mechanism. Portfolio insurance, sold to pension funds through the 1980s, promised a minimum value for an equity portfolio without buying puts. It *replicated* a protective put by selling index futures as prices fell and buying them back as prices rose. This is Case 3 of §5.5 with no dealer in the middle. The Brady Commission concluded that portfolio insurers' selling played a central role in the crash ([Presidential Task Force on Market Mechanisms, 1988](https://www.sechistorical.org/collection/papers/1980/1988_0101_BradyReport.pdf){target="_blank"}). On 19 October their futures sales amounted to the equivalent of about $4 billion of stock. That was more than 40% of futures volume excluding locals (independent floor traders dealing for their own account). Index arbitrage carried that selling into the stock market ([Carlson, 2007](https://www.federalreserve.gov/pubs/feds/2007/200713/200713pap.pdf){target="_blank"}). Index arbitrage means buying the now-cheap futures and selling the equivalent basket of stocks to close the gap.
 
-What it taught. Synthetic options behave like short gamma at market scale. Replication assumes liquidity that is absent when many replicators trade the same way at once. The episode generated the theory of §7.1. [Grossman (1988)](https://www.nber.org/papers/w2357){target="_blank"} explained why synthetic puts are not equivalent to traded ones. [Gennotte and Leland (1990)](https://ideas.repec.org/a/aea/aecrev/v80y1990i5p999-1021.html){target="_blank"} showed how thin liquidity turns a little hedging into a discontinuity. [Jacklin, Kleidon and Pfleiderer (1992)](https://academic.oup.com/rfs/article-abstract/5/1/35/1599650){target="_blank"} showed how a market that *underestimates* the amount of dynamic hedging can overprice stocks until a collapse makes the hedging visible.
+What it taught. Synthetic options behave like short gamma at market scale. Replication assumes liquidity that is absent when many replicators trade the same way at once. The episode generated the theory of §7.1. Synthetic puts are not equivalent to traded ones. Thin liquidity turns a little hedging into a discontinuity. A market that *underestimates* the amount of dynamic hedging can overprice stocks until a collapse makes the hedging visible.
 
-Still disputed. The dispute concerns how much portfolio insurance *caused* the decline, as opposed to accompanying and accelerating it. [Shiller (1988)](https://www.nber.org/system/files/chapters/c10958/c10958.pdf){target="_blank"} surveyed investors at the time and argued that the crash reflected a shift in investor sentiment. He argued that portfolio insurance was one expression of that shift and not an independent cause. **[Contested]**
+Still disputed. The dispute concerns how much portfolio insurance *caused* the decline, as opposed to accompanying and accelerating it. A survey of investors at the time points to a shift in investor sentiment as the source of the crash. On this view, portfolio insurance was one expression of that shift and not an independent cause ([Shiller, 1988](https://www.nber.org/system/files/chapters/c10958/c10958.pdf){target="_blank"}). **[Contested]**
 
 ## 8.2 2001–2012: pinning is documented
 
-What happened. A sequence of papers established that option expirations affect underlying prices. [Krishnan and Nelken (2001)](https://www.risk.net/infrastructure/1530420/effect-stock-pinning-upon-option-prices){target="_blank"} covered single stocks, and [Avellaneda and Lipkin (2003)](https://www.cis.upenn.edu/~mkearns/finread/PinningPaper.pdf){target="_blank"} covered the mechanism. [Ni, Pearson and Poteshman (2005)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=519044){target="_blank"} covered the clustering of US stock closes at strikes on expiration dates. [Golez and Jackwerth (2012)](https://d-nb.info/1112655492/34){target="_blank"} covered pinning and anti-pinning in S&P 500 futures.
+What happened. Research from 2001 to 2012 established that option expirations affect underlying prices. It covers pinning in single stocks, the mechanism behind it, the clustering of US stock closes at strikes on expiration dates, and pinning and anti-pinning in S&P 500 futures.
 
 The mechanism. Dealers who are long gamma at strikes near the price delta hedge, and charm near expiry reinforces this (§7.7). In the single-stock evidence, manipulation by proprietary traders with an interest in where the stock closed also contributes.
 
@@ -2531,7 +2508,7 @@ Still disputed. The disputes concern the split between hedging and manipulation 
 
 ## 8.3 2009–2017: from demand pressure to gamma exposure
 
-What happened. [Gârleanu, Pedersen and Poteshman (2009)](https://nbgarleanu.github.io/DBOP.pdf){target="_blank"} showed that dealers who cannot hedge perfectly charge more for options that end users demand. This explains part of the index skew. The paper also documented that end users were net long index options and net short single-stock options. [Chen, Joslin and Ni (2019)](https://www.nber.org/papers/w25573){target="_blank"} showed that the terms on which intermediaries absorb deep out-of-the-money put demand vary with their balance-sheet constraints. Meanwhile SqueezeMetrics released its gamma exposure white paper in 2016 and revised it in 2017. The term entered market commentary. Commercial data services and bank strategists' notes followed.
+What happened. Demand-based option pricing showed that dealers who cannot hedge perfectly charge more for options that end users demand. This explains part of the index skew. The same work documented that end users were net long index options and net short single-stock options ([Gârleanu, Pedersen and Poteshman, 2009](https://nbgarleanu.github.io/DBOP.pdf){target="_blank"}). The terms on which intermediaries absorb deep out-of-the-money put demand also vary with their balance-sheet constraints. Meanwhile a data vendor released a gamma exposure white paper in 2016 and revised it in 2017 ([SqueezeMetrics, 2017](https://squeezemetrics.com/download/white_paper.pdf){target="_blank"}). The term entered market commentary. Commercial data services and bank strategists' notes followed.
 
 The mechanism. Positioning, not prices alone, is the state variable. Who holds the options determines how they are priced (demand pressure). It also determines how their hedging moves the underlying (gamma exposure).
 
@@ -2541,11 +2518,11 @@ Still disputed. The dispute is whether assumed-position gamma exposure has predi
 
 ## 8.4 February 2018: Volmageddon
 
-What happened. On 5 February 2018 the S&P 500 fell 4.1% and the VIX index (§7.7) more than doubled, from 17.31 to 37.32. This was then the largest one-day rise in its history. Exchange-traded products that paid the inverse of VIX futures lost more than 90% of their value in a day. The largest was shut down (Augustin, Cheng and Van den Bergen, 2021). **[Fact]**
+What happened. On 5 February 2018 the S&P 500 fell 4.1% and the VIX index (§7.7) more than doubled, from 17.31 to 37.32. This was then the largest one-day rise in its history. Exchange-traded products that paid the inverse of VIX futures lost more than 90% of their value in a day. The largest was shut down ([Augustin, Cheng and Van den Bergen, 2021](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3819342){target="_blank"}). **[Fact]**
 
 The mechanism. The arithmetic was the same as in dealer hedging, with no options dealers involved. An inverse volatility product must rebalance daily by *buying* VIX futures after volatility rises. This is the $L(L-1)$ rebalancing of §5.10 with $L = -1$. Leveraged long-volatility products must buy too. Their combined rebalancing was large, predictable in timing, and concentrated in the final minutes of trading, in a futures market that could not absorb it.
 
-What it taught. Hedging and rebalancing feedback operates wherever a large position must trade in proportion to recent moves, not only in dealers' option books. Traders can front-run predictable rebalancing. This brings the price move earlier instead of preventing it. Augustin and co-authors draw the parallel with portfolio insurance explicitly.
+What it taught. Hedging and rebalancing feedback operates wherever a large position must trade in proportion to recent moves, not only in dealers' option books. Traders can front-run predictable rebalancing. This brings the price move earlier instead of preventing it. The parallel with portfolio insurance is direct.
 
 Still disputed. The dispute concerns the role of anticipatory trading around the known rebalancing window. **[Contested]**
 
@@ -2555,9 +2532,9 @@ What happened. GameStop's shares rose more than tenfold in a few weeks. Retail t
 
 The mechanism proposed. Retail call buying left dealers short gamma, and their hedge purchases added to the rally (a gamma squeeze, §7.10). A short squeeze acted at the same time.
 
-What it taught. The data can contradict a compelling explanation. The SEC staff ([SEC, 2021](https://www.sec.gov/files/staff-report-equity-options-market-struction-conditions-early-2021.pdf){target="_blank"}) found no evidence of a gamma squeeze. Put buying drove the surge in customer options volume more than call buying did, and market makers were buying calls rather than writing them.
+What it taught. The data can contradict a compelling explanation. The SEC staff's data showed no evidence of a gamma squeeze. Put buying drove the surge in customer options volume more than call buying did, and market makers were buying calls rather than writing them ([SEC, 2021](https://www.sec.gov/files/staff-report-equity-options-market-struction-conditions-early-2021.pdf){target="_blank"}).
 
-Still disputed. An ad hoc academic committee ([Mitts and co-authors, 2022](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4030179){target="_blank"}) argued that the staff's data and methods could not rule out short or gamma squeezes. **[Contested]** The committee included the founder of a gamma-analytics firm. This affiliation is worth knowing. It is not a reason to dismiss the committee's argument.
+Still disputed. The critique is that the staff's data and methods could not rule out short or gamma squeezes ([Mitts and co-authors, 2022](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4030179){target="_blank"}). **[Contested]** The ad hoc academic committee that made this critique included the founder of a gamma-analytics firm. This affiliation is worth knowing. It is not a reason to dismiss the committee's argument.
 
 ## 8.6 2022–2025: daily expirations and the 0DTE debate
 
@@ -2575,7 +2552,7 @@ What happened. On 5 August 2024, yen carry trades were unwinding. These are posi
 
 The mechanism proposed. In real time, dealer gamma was among the first explanations offered.
 
-What it taught. [Todorov and Vilkov (2024)](https://www.bis.org/publ/bisbull95.htm){target="_blank"} found that the spike resulted largely from market makers' *quoting*. The VIX calculation uses option quotes, not trades. Market makers widened bid–ask spreads, especially on puts, to protect themselves from an imbalanced book. This lifted the quote midpoints that enter the calculation. Volatility ETFs and dispersion trades were unlikely to have been the main driver. Dispersion trades are bets that index volatility is priced high relative to the volatility of its members (A.22). Dealers mattered through withdrawing liquidity rather than through delta hedging.
+What it taught. The spike resulted largely from market makers' *quoting* ([Todorov and Vilkov, 2024](https://www.bis.org/publ/bisbull95.htm){target="_blank"}). The VIX calculation uses option quotes, not trades. Market makers widened bid–ask spreads, especially on puts, to protect themselves from an imbalanced book. This lifted the quote midpoints that enter the calculation. Volatility ETFs and dispersion trades were unlikely to have been the main driver. Dispersion trades are bets that index volatility is priced high relative to the volatility of its members (A.22). Dealers mattered through withdrawing liquidity rather than through delta hedging.
 
 Still disputed. Researchers dispute little about the mechanism. The episode's lesson is methodological. Explaining stress events requires distinguishing hedge trades from changes in quotes and liquidity.
 
@@ -2617,9 +2594,9 @@ A risk manager reads the grid as follows. Small moves barely matter, because the
 
 ## 9.2 Pricing the inventory: quotes as a risk tool
 
-A stock market maker shades its quotes against its inventory (§1.2). An options market maker shades them against its *Greeks*. A dealer that has accumulated short downside gamma and vega raises both its bid and its offer on downside puts. This makes further put buying more expensive and put selling more attractive. The dealer keeps doing so until customers' trades bring the book back towards balance. Stoikov and Sağlam (2009) derive optimal option quotes under inventory risk and show when inventory should matter. If traders could trade the underlying continuously and costlessly, delta hedging would remove all risk, and quotes would not depend on inventory. Inventory shapes prices because of the risk that hedging cannot remove: discrete trading, volatility risk and jumps.
+A stock market maker shades its quotes against its inventory (§1.2). An options market maker shades them against its *Greeks*. A dealer that has accumulated short downside gamma and vega raises both its bid and its offer on downside puts. This makes further put buying more expensive and put selling more attractive. The dealer keeps doing so until customers' trades bring the book back towards balance. The derivation of optimal option quotes under inventory risk shows when inventory should matter. If traders could trade the underlying continuously and costlessly, delta hedging would remove all risk, and quotes would not depend on inventory. Inventory shapes prices because of the risk that hedging cannot remove: discrete trading, volatility risk and jumps.
 
-The market-level version is demand-based option pricing. [Gârleanu, Pedersen and Poteshman (2009)](https://nbgarleanu.github.io/DBOP.pdf){target="_blank"} show that when competitive dealers cannot hedge perfectly, end users' demand for an option raises its price. The price rises in proportion to the variance of the part of the option that cannot be hedged. Demand also raises the prices of other options in proportion to the covariance of their unhedgeable parts. End users' net demand for index puts then helps explain why index options are expensive and skewed. [Muravyev (2016)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1963865){target="_blank"} finds that inventory risk has a first-order effect on option prices. Order imbalances attributable to inventory risk have a much larger price impact than earlier estimates suggested. **[Fact]** Dealer positioning affects option prices in this evidence. **[Contested]** Estimates differ on how much of the index skew dealer positioning explains.
+The market-level version is demand-based option pricing. When competitive dealers cannot hedge perfectly, end users' demand for an option raises its price. The price rises in proportion to the variance of the part of the option that cannot be hedged. Demand also raises the prices of other options in proportion to the covariance of their unhedgeable parts. End users' net demand for index puts then helps explain why index options are expensive and skewed. Inventory risk has a first-order effect on option prices. Order imbalances attributable to inventory risk have a much larger price impact than earlier estimates suggested ([Muravyev, 2016](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1963865){target="_blank"}). **[Fact]** Dealer positioning affects option prices in this evidence. **[Contested]** Estimates differ on how much of the index skew dealer positioning explains.
 
 For traders on the other side, dealer positioning is already partly in option prices. When dealers are short and constrained, implied volatility and skew rise. A gamma-exposure signal that does not add information beyond implied volatility may be a noisier measure of something the options market has already priced. **[Hypothesis]** §11.4 shows how to test it.
 
@@ -2629,7 +2606,7 @@ For traders on the other side, dealer positioning is already partly in option pr
 - Use the cheapest instrument that tracks. Dealers hedge index options mostly with index futures, which trade almost around the clock. They hedge ETF options with the ETF or the index future, and single-stock options with the stock. Cross-hedging related underlyings, such as SPX, SPY and E-mini futures, is routine and leaves basis risk.
 - Hedge in bands, with judgement about time. The band logic of §4.8 sets how far delta may drift. Schedules and events set when the desk reviews the hedge. Desks often reduce gamma ahead of scheduled announcements.
 - Execute like any large trader. Desks work hedges with execution algorithms that participate in volume rather than crossing the spread at once, because a dealer's own price impact is a hedging cost. Many electronic market makers hedge within moments of an option fill, while others let hedge needs accumulate.
-- Re-hedge towards the close. Desks mark positions at the close and carry the exposure overnight, so they re-hedge towards the end of the session. That concentration is one reason hedging effects appear in the end-of-day momentum of Baltussen and co-authors (§7.2). **[Hypothesis]**
+- Re-hedge towards the close. Desks mark positions at the close and carry the exposure overnight, so they re-hedge towards the end of the session. That concentration is one reason hedging effects appear in the end-of-day momentum of futures markets (§7.2). **[Hypothesis]**
 
 ## 9.4 Hedging gamma with options, and what that does to the market
 
@@ -2652,7 +2629,7 @@ At the market level, a conservation law follows from §2.5. Gamma bought from an
 
 Capital, margin and limits manage the risks that hedging in the underlying cannot remove (§4.9). These include stress-scenario losses like the corners of the §9.1 grid, exchange margin, and bank capital rules. Those constraints bind hardest in stress, and when they bind, dealers supply less.
 
-- Prices respond. [Chen, Joslin and Ni (2019)](https://www.nber.org/papers/w25573){target="_blank"} show that when intermediaries' constraints tighten, the terms on which they absorb public demand for crash protection worsen. Options become more expensive, risk premia rise across markets, and broker-dealers deleverage. **[Fact]** The study documents this relation.
+- Prices respond. **[Fact]** When intermediaries' constraints tighten, the terms on which they absorb public demand for crash protection worsen. Options become more expensive, risk premia rise across markets, and broker-dealers deleverage ([Chen, Joslin and Ni, 2019](https://www.nber.org/papers/w25573){target="_blank"}).
 - Quotes widen. In August 2024, market makers widened option spreads, particularly on puts, to avoid imbalanced books. Because the VIX calculation uses quotes, the index spiked ([Todorov and Vilkov, 2024](https://www.bis.org/publ/bisbull95.htm){target="_blank"}).
 - Liquidity falls exactly when $\kappa$ matters. Wider quotes and smaller size are a fall in the depth $D$ of §7.1. This fall arrives together with the negative dealer gamma that follows selloffs. The dealer's rational risk management and the market's fragility result from the same event. **[Hypothesis]**
 
@@ -2685,7 +2662,7 @@ The information available within these limits is a conditioning variable. It shi
 
 ## 10.2 Use 1: a conditional volatility forecast
 
-The natural use is as an input to a forecast of realised volatility over the next session or the next few days. The natural test is whether it adds anything to a good baseline. The standard baseline is a regression of realised volatility on its own recent values at daily, weekly and monthly horizons, augmented with implied volatility such as the VIX. This is the HAR model of [Corsi (2009)](https://statmath.wu.ac.at/~hauser/LVs/FinEtricsQF/References/Corsi2009JFinEtrics_LMmodelRealizedVola.pdf){target="_blank"}. Candidate gamma features are:
+The natural use is as an input to a forecast of realised volatility over the next session or the next few days. The natural test is whether it adds anything to a good baseline. The standard baseline is a regression of realised volatility on its own recent values at daily, weekly and monthly horizons, augmented with implied volatility such as the VIX. This is the HAR model of realised volatility (A.24). Candidate gamma features are:
 
 - the sign and magnitude of dealer gamma, normalised by liquidity (dollar gamma per 1% divided by average
   daily dollar volume, a proxy for $\kappa$);
@@ -2693,11 +2670,11 @@ The natural use is as an input to a forecast of realised volatility over the nex
 - the share of gamma expiring within the forecast horizon;
 - the depth of the profile within one or two days' typical move below the price (§7.6).
 
-Expect small incremental improvements for broad indices, concentrated in particular regimes. [Maurer (2026)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6650858){target="_blank"}, a working paper, reports for example that dealer gamma adds forecasting information about the size of overnight gaps only when the VIX is low. It also reports that the effect is not detectable when the sample pools calm and stressed days. **[Hypothesis]** The study is unrefereed, but its structure is exactly the one to expect if the baseline already captures stressed regimes. A forecast improved in this way is useful for sizing positions to a volatility target, for comparing implied volatility with expected realised volatility, and for setting stops.
+Expect small incremental improvements for broad indices, concentrated in particular regimes. Dealer gamma added forecasting information about the size of overnight gaps only when the VIX was low, for example. The effect was not detectable when the sample pooled calm and stressed days ([Maurer, 2026](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6650858){target="_blank"}). **[Hypothesis]** The source is an unrefereed working paper, but its structure is exactly the one to expect if the baseline already captures stressed regimes. A forecast improved in this way is useful for sizing positions to a volatility target, for comparing implied volatility with expected realised volatility, and for setting stops.
 
 ## 10.3 Use 2: choosing between reversal and continuation
 
-The second use rests on autocorrelation (§7.2): partial reversals when dealers are long gamma, and continuations when they are short. The corresponding tactics follow. When the estimated dealer position is long gamma, fade moves and expect ranges. When it is short gamma, respect breakouts and expect extension, especially late in the session. The empirical support is Barbon and Buraschi's link between dealer gamma imbalance and intraday momentum or reversal, and the last-half-hour momentum of Baltussen and co-authors. **[Hypothesis]** as a trading rule. Two cautions apply. The effect is small relative to the costs most traders pay. The regime estimate is least reliable exactly where it changes sign.
+The second use rests on autocorrelation (§7.2): partial reversals when dealers are long gamma, and continuations when they are short. The corresponding tactics follow. When the estimated dealer position is long gamma, fade moves and expect ranges. When it is short gamma, respect breakouts and expect extension, especially late in the session. The empirical support is the link between dealer gamma imbalance and intraday momentum or reversal, and the last-half-hour momentum across futures markets (§7.2). **[Hypothesis]** as a trading rule. Two cautions apply. The effect is small relative to the costs most traders pay. The regime estimate is least reliable exactly where it changes sign.
 
 ## 10.4 Use 3: the expiry calendar
 
@@ -2888,13 +2865,13 @@ Stage 2 — fix information timing. Open interest dated $t$ is usable only from 
 Implied volatilities come from the previous close. Participant-coded files are usable from their publication
 time, not their trade date. Every feature carries the timestamp at which it became known.
 
-Stage 3 — build the comparison baseline. Use a HAR model of realised volatility ([Corsi, 2009](https://statmath.wu.ac.at/~hauser/LVs/FinEtricsQF/References/Corsi2009JFinEtrics_LMmodelRealizedVola.pdf){target="_blank"}) with daily, weekly and monthly lags. Add implied volatility, day-of-week and expiry-day indicators, and indicators for scheduled announcements such as central-bank decisions and inflation releases.
+Stage 3 — build the comparison baseline. Use a HAR model of realised volatility with daily, weekly and monthly lags. Add implied volatility, day-of-week and expiry-day indicators, and indicators for scheduled announcements such as central-bank decisions and inflation releases.
 
 Stage 4 — add the gamma features. Add the sign and magnitude of dealer gamma, normalised by liquidity. Add the distance to the flip in units of daily volatility. Add the gamma expiring within the horizon and the depth of the profile below the price (§10.2). Include interactions with liquidity, because §7.3 says the effect should scale with liquidity.
 
-Stage 5 — evaluate out of sample. Use rolling or expanding estimation windows. Compare volatility forecasts with a loss function that is robust to noise in the realised-volatility proxy, such as QLIKE ([Patton, 2011](https://public.econ.duke.edu/~ap172/Patton_vol_proxies_JoE_2011.pdf){target="_blank"}). Then test the difference in accuracy formally ([Diebold and Mariano, 1995](https://www.sas.upenn.edu/~fdiebold/papers/paper68/pa.dm.pdf){target="_blank"}).
+Stage 5 — evaluate out of sample. Use rolling or expanding estimation windows. Compare volatility forecasts with a loss function that is robust to noise in the realised-volatility proxy, such as QLIKE. Then test the difference in accuracy formally, with the Diebold–Mariano test.
 
-Stage 6 — test the result for robustness. The result must remain supported across reasonable positioning conventions. It must hold for separate products (SPX and SPY) and for sub-periods before and after daily expirations began in 2022. It must also pass placebo tests, using shuffled positioning signs or open interest shifted by a week. Count every convention, horizon and threshold practitioners tried, and discount the best result for the number of trials.
+Stage 6 — test the result for robustness. The result must remain supported across reasonable positioning conventions. It must hold for separate products (SPX and SPY) and for sub-periods before and after daily expirations began in 2022. It must also pass placebo tests, using shuffled positioning signs or open interest shifted by a week. Count every convention, horizon and threshold tried, and discount the best result for the number of trials.
 
 Stage 7 — measure economic significance. Translate the forecast improvement into volatility points and into
 the after-cost P&L of a sizing rule that uses it. A statistically significant improvement of a tenth of a
@@ -2904,7 +2881,7 @@ Three claims require different test designs.
 
 - "Volatility rises after large expiries." Run an event study around monthly expiries. Compare realised volatility before and after, split by the amount of dealer gamma that rolls off. Use non-expiry Fridays as placebos, and control for the volatility term structure and the macroeconomic calendar.
 - "Walls act as support and resistance." Measure price behaviour as the price approaches strikes with large estimated dealer gamma. Compare it with matched round-number levels without open interest (§10.5).
-- "Prices pin on expiry." Compare the distance from the close to the nearest large-open-interest strike on expiry days with the same distance on non-expiry days, following [Ni, Pearson and Poteshman (2005)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=519044){target="_blank"}.
+- "Prices pin on expiry." Compare the distance from the close to the nearest large-open-interest strike on expiry days with the same distance on non-expiry days.
 
 ## 11.5 Pitfalls checklist
 
@@ -3050,228 +3027,142 @@ Working hypotheses (the author's assessment). Four hypotheses follow from the re
 
 ---
 
-# 13. References {#13-references}
+# 13. Literature {#literature}
 
-This list groups references by kind. Where a free copy exists, it is the link. The list marks paywalled-only entries and working papers as such. It flags practitioner sources from parties with a commercial interest in the conclusion.
+The body does not depend on this section. It records where the results come from, which of them researchers dispute and which sources have a commercial interest.
 
-## 13.1 Option pricing and hedging
+§1. [Ho and Stoll (1981)](https://ideas.repec.org/a/eee/jfinec/v9y1981i1p47-73.html){target="_blank"} showed how a dealer defends against inventory risk through its quotes. [Avellaneda and Stoikov (2008)](https://people.orie.cornell.edu/sfs33/LimitOrderBook.pdf){target="_blank"} turned the idea into the reservation-price model of electronic market making. [Glosten and Milgrom (1985)](https://milgrom.people.stanford.edu/wp-content/uploads/1984/09/Bid-Ask-and-Transaction-Prices.pdf){target="_blank"} derived a spread from adverse selection alone, and [Kyle (1985)](https://www.jstor.org/stable/1913210){target="_blank"} derived price impact proportional to order size. [Biais, Glosten and Spatt (2005)](https://www.sciencedirect.com/science/article/pii/S1386418104000382){target="_blank"} survey this microstructure literature and are the survey to read first. [Hendershott and Menkveld (2014)](http://faculty.haas.berkeley.edu/hender/price_pressures.pdf){target="_blank"} provide direct evidence that intermediary inventory moves prices. On the options side, [Jameson and Wilhelm (1992)](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1992.tb04409.x){target="_blank"} tie quoted spreads to rebalancing and volatility risk. [Easley, O'Hara and Srinivas (1998)](https://www.ssrn.com/abstract=98724){target="_blank"} and [Pan and Poteshman (2006)](https://www.mit.edu/~junpan/volume.pdf){target="_blank"} study informed trading in options. [Harris (2003)](https://global.oup.com/academic/product/trading-and-exchanges-9780195144703){target="_blank"} is a book on who trades, why, and how markets organise trading.
 
-- Stoll, H. R. (1969). ["The Relationship Between Put and Call Option Prices."](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1969.tb01694.x)
-  *Journal of Finance* 24(5), 801–824. [[paywalled]] — Put–call parity, four years before Black–Scholes (§2.6).
-- Black, F. & Scholes, M. (1973). ["The Pricing of Options and Corporate Liabilities."](https://www.journals.uchicago.edu/doi/10.1086/260062)
-  *Journal of Political Economy* 81(3), 637–654. [[paywalled]] — The replication argument and the formula (§3.3).
-- Merton, R. C. (1973). ["Theory of Rational Option Pricing."](https://www.maths.tcd.ie/~dmcgowan/Merton.pdf)
-  *Bell Journal of Economics and Management Science* 4(1), 141–183. — The rigorous companion to Black–Scholes.
-- Boyle, P. P. & Emanuel, D. (1980). ["Discretely Adjusted Option Hedges."](https://www.sciencedirect.com/science/article/abs/pii/0304405X80900033)
-  *Journal of Financial Economics* 8(3), 259–282. [[paywalled]] — The distribution of hedging error when
-  rebalancing is discrete (§4.7).
-- Rubinstein, M. & Leland, H. E. (1981). ["Replicating Options with Positions in Stock and Cash."](https://www.tandfonline.com/doi/abs/10.2469/faj.v37.n4.63)
-  *Financial Analysts Journal* 37(4), 63–72. [[paywalled]] — The replication method that portfolio insurance followed (§5.10, §8.1).
-- Leland, H. E. (1985). ["Option Pricing and Replication with Transactions Costs."](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1985.tb02383.x)
-  *Journal of Finance* 40(5), 1283–1301. [[paywalled]] — Trading costs as an adjustment to volatility (§4.8).
-- Hodges, S. D. & Neuberger, A. (1989). ["Optimal Replication of Contingent Claims under Transactions Costs."](https://www.econbiz.de/Record/optimal-replication-of-contingent-claims-under-transactions-costs-hodges-stewart/10001083702)
-  *Review of Futures Markets* 8, 222–239. — Hedging under costs posed as utility maximisation. Link is a
-  catalogue record.
-- Whalley, A. E. & Wilmott, P. (1997). ["An Asymptotic Analysis of an Optimal Hedging Model for Option Pricing with Transaction Costs."](https://users.ox.ac.uk/~ofrcinfo/file_links/mf_papers/1999mf08.pdf)
-  *Mathematical Finance* 7(3), 307–324. — The no-transaction band and its cube-root scaling (§4.8). Link is a
-  working-paper version.
-- El Karoui, N., Jeanblanc-Picqué, M. & Shreve, S. E. (1998). ["Robustness of the Black and Scholes Formula."](https://doi.org/10.1111/1467-9965.00047)
-  *Mathematical Finance* 8(2), 93–126. [[paywalled]] — Hedging with the wrong volatility, made rigorous (§4.4).
-- Carr, P. & Madan, D. (1998). ["Towards a Theory of Volatility Trading."](https://www.researchgate.net/publication/2852582_Towards_a_Theory_of_Volatility_Trading)
-  In R. Jarrow (ed.), *Volatility: New Estimation Techniques for Pricing Derivatives*, Risk Books. — The P&L of a
-  delta-hedged option as a gamma-weighted bet on variance (§4.4, §4.6).
-- Derman, E. (1999). ["When You Cannot Hedge Continuously: The Corrections to Black–Scholes."](https://emanuelderman.com/when-you-cannot-hedge-continuously-the-corrections-of-black-scholes/)
-  Goldman Sachs Quantitative Strategies research note; also published in *Risk*. — The $\sqrt{\pi/4}$ rule for
-  hedging error (§4.7).
-- Bertsimas, D., Kogan, L. & Lo, A. W. (2000). ["When Is Time Continuous?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=116688)
-  *Journal of Financial Economics* 55(2), 173–204. — Replication error under discrete trading, in general (§4.7).
-- Ahmad, R. & Wilmott, P. (2005). ["Which Free Lunch Would You Like Today, Sir? Delta Hedging, Volatility Arbitrage and Optimal Portfolios."](https://www.wilmott.com/which-free-lunch-would-you-like-today-sir-delta-hedging-volatility-arbitrage-and-optimal-portfolios-riaz-ahmad-and-paul-wilmott/)
-  *Wilmott Magazine*, November, 64–79. — Hedging at implied versus realised volatility, with the consequences for
-  P&L paths (§4.6).
+§2 and §3. [Stoll (1969)](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1969.tb01694.x){target="_blank"} stated put–call parity four years before [Black and Scholes (1973)](https://www.journals.uchicago.edu/doi/10.1086/260062){target="_blank"} derived their formula. [Merton (1973)](https://www.maths.tcd.ie/~dmcgowan/Merton.pdf){target="_blank"} is the rigorous companion to that derivation. [Hilliard and Hilliard (2023)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3911491){target="_blank"} study parity under short-selling frictions in the GameStop squeeze. [Bollen and Whaley (2004)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=319261){target="_blank"} and [Gârleanu, Pedersen and Poteshman (2009)](https://nbgarleanu.github.io/DBOP.pdf){target="_blank"} connect demand for options to the skew, and how much of the skew demand explains remains disputed. [Hull (2021)](https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938){target="_blank"} is the standard textbook on contract mechanics and pricing. [Natenberg (2015)](https://www.mheducation.com/highered/mhp/product/option-volatility-pricing-advanced-trading-strategies-techniques-2nd-edition.html){target="_blank"} is the book that trading firms give new options traders. [Gatheral (2006)](https://onlinelibrary.wiley.com/doi/book/10.1002/9781119202073){target="_blank"} covers how to model the volatility surface and why it moves.
 
-## 13.2 Market making and microstructure
+§4. [Boyle and Emanuel (1980)](https://www.sciencedirect.com/science/article/abs/pii/0304405X80900033){target="_blank"} derived the distribution of hedging error under discrete rebalancing, and [Bertsimas, Kogan and Lo (2000)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=116688){target="_blank"} treated replication error for general payoffs and processes. [Derman (1999)](https://emanuelderman.com/when-you-cannot-hedge-continuously-the-corrections-of-black-scholes/){target="_blank"} gave the rule of thumb for its size. [El Karoui, Jeanblanc-Picqué and Shreve (1998)](https://doi.org/10.1111/1467-9965.00047){target="_blank"} made hedging with the wrong volatility rigorous. [Carr and Madan (1998)](https://www.researchgate.net/publication/2852582_Towards_a_Theory_of_Volatility_Trading){target="_blank"} and [Ahmad and Wilmott (2005)](https://www.wilmott.com/which-free-lunch-would-you-like-today-sir-delta-hedging-volatility-arbitrage-and-optimal-portfolios-riaz-ahmad-and-paul-wilmott/){target="_blank"} set out the choice between hedging at implied and at realised volatility. [Leland (1985)](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1985.tb02383.x){target="_blank"} treated trading costs as an adjustment to volatility. [Hodges and Neuberger (1989)](https://www.econbiz.de/Record/optimal-replication-of-contingent-claims-under-transactions-costs-hodges-stewart/10001083702){target="_blank"} posed hedging under costs as utility maximisation, and [Whalley and Wilmott (1997)](https://users.ox.ac.uk/~ofrcinfo/file_links/mf_papers/1999mf08.pdf){target="_blank"} solved the small-cost limit. [Bakshi and Kapadia (2003)](https://people.umass.edu/~nkapadia/docs/Bakshi_and_Kapadia_2003_RFS.pdf){target="_blank"} and [Carr and Wu (2009)](https://doi.org/10.1093/rfs/hhn038){target="_blank"} measured what sellers of index volatility earned. [Sinclair (2013)](https://onlinelibrary.wiley.com/doi/book/10.1002/9781118662724){target="_blank"} covers hedging, the variance premium and trade evaluation for traders, and Taleb (1997) is a practitioner's book on what hedging involves, with dated products.
 
-- Ho, T. & Stoll, H. R. (1981). ["Optimal Dealer Pricing under Transactions and Return Uncertainty."](https://ideas.repec.org/a/eee/jfinec/v9y1981i1p47-73.html)
-  *Journal of Financial Economics* 9(1), 47–73. [[paywalled]] — Quotes shaded against inventory (§1.2).
-- Glosten, L. R. & Milgrom, P. R. (1985). ["Bid, Ask and Transaction Prices in a Specialist Market with Heterogeneously Informed Traders."](https://milgrom.people.stanford.edu/wp-content/uploads/1984/09/Bid-Ask-and-Transaction-Prices.pdf)
-  *Journal of Financial Economics* 14(1), 71–100. — Why adverse selection alone produces a spread (§1.2).
-- Kyle, A. S. (1985). ["Continuous Auctions and Insider Trading."](https://www.jstor.org/stable/1913210)
-  *Econometrica* 53(6), 1315–1335. [[paywalled]] — Price impact proportional to order size (§1.2).
-- Lee, C. M. C. & Ready, M. J. (1991). ["Inferring Trade Direction from Intraday Data."](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1991.tb02683.x)
-  *Journal of Finance* 46(2), 733–746. [[paywalled]] — The standard trade-classification rule (§6.3).
-- Jameson, M. & Wilhelm, W. (1992). ["Market Making in the Options Markets and the Costs of Discrete Hedge Rebalancing."](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1992.tb04409.x)
-  *Journal of Finance* 47(2), 765–779. [[paywalled]] — Rebalancing and volatility risk priced in option spreads (§1.3).
-- Easley, D., O'Hara, M. & Srinivas, P. S. (1998). ["Option Volume and Stock Prices: Evidence on Where Informed Traders Trade."](https://www.ssrn.com/abstract=98724)
-  *Journal of Finance* 53(2), 431–465. — Informed trading moves to options (§1.3).
-- Savickas, R. & Wilson, A. J. (2003). ["On Inferring the Direction of Option Trades."](https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/abs/on-inferring-the-direction-of-option-trades/FDA4541B57F78B2C8DCE129AFC25AAF0)
-  *Journal of Financial and Quantitative Analysis* 38(4), 881–902. [[paywalled]] — How often trade-side rules
-  misclassify option trades (§6.3).
-- Biais, B., Glosten, L. & Spatt, C. (2005). ["Market Microstructure: A Survey of Microfoundations, Empirical Results, and Policy Implications."](https://www.sciencedirect.com/science/article/pii/S1386418104000382)
-  *Journal of Financial Markets* 8(2), 217–264. — The survey to read first on microstructure (§1.2).
-- Avellaneda, M. & Stoikov, S. (2008). ["High-Frequency Trading in a Limit Order Book."](https://people.orie.cornell.edu/sfs33/LimitOrderBook.pdf)
-  *Quantitative Finance* 8(3), 217–224. — The reservation-price model of electronic market making (§1.2).
-- Stoikov, S. & Sağlam, M. (2009). ["Option Market Making under Inventory Risk."](https://people.orie.cornell.edu/sfs33/StoikovSaglam.pdf)
-  *Review of Derivatives Research* 12(1), 55–79. — When inventory should move option quotes (§9.2).
-- Tóth, B., Lempérière, Y., Deremble, C., de Lataillade, J., Kockelkoren, J. & Bouchaud, J.-P. (2011). ["Anomalous Price Impact and the Critical Nature of Liquidity in Financial Markets."](https://arxiv.org/abs/1105.1694)
-  *Physical Review X* 1, 021006. — The square-root impact law and why liquidity is fragile (§7.3).
-- Hendershott, T. & Menkveld, A. J. (2014). ["Price Pressures."](http://faculty.haas.berkeley.edu/hender/price_pressures.pdf)
-  *Journal of Financial Economics* 114(3), 405–423. — Direct evidence that intermediary inventory moves prices (§1.2).
+§5. [Lakonishok, Lee, Pearson and Poteshman (2007)](https://www.business.kaist.ac.kr/faculty/inmoo/articles/lakonishokleepearsonpoteshman22may2006.pdf){target="_blank"} measured which side of single-stock options each participant type holds and how common covered calls are. [Rubinstein and Leland (1981)](https://www.tandfonline.com/doi/abs/10.2469/faj.v37.n4.63){target="_blank"} gave the replication method that portfolio insurance followed. [Cheng and Madhavan (2009)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1539120){target="_blank"} worked out the rebalancing arithmetic of leveraged ETFs. Researchers disagree on whether that rebalancing moves prices. [Ivanov and Lenkey (2018)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2504012){target="_blank"} find that fund flows offset much of it. [Barbon, Beckmeyer, Buraschi and Moerke (2021)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3925725){target="_blank"} separate its end-of-day effect from that of options hedging.
 
-## 13.3 Who holds options, and what demand does to prices
+§6. [SqueezeMetrics (2017)](https://squeezemetrics.com/download/white_paper.pdf){target="_blank"}, a white paper first released in 2016, popularised gamma exposure and states its positioning assumptions. [Gârleanu, Pedersen and Poteshman (2009)](https://nbgarleanu.github.io/DBOP.pdf){target="_blank"} supply measured positions that differ between index and single-stock options. [Ni, Pearson, Poteshman and White (2021)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=970592){target="_blank"} replace the dealer label with a classification by likely hedging. [Lee and Ready (1991)](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1991.tb02683.x){target="_blank"} evaluated the standard trade-classification rule, and [Savickas and Wilson (2003)](https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/abs/on-inferring-the-direction-of-option-trades/FDA4541B57F78B2C8DCE129AFC25AAF0){target="_blank"} measured how often such rules misclassify option trades. The Cboe open–close files are the participant-coded input.
 
-- Bakshi, G. & Kapadia, N. (2003). ["Delta-Hedged Gains and the Negative Market Volatility Risk Premium."](https://people.umass.edu/~nkapadia/docs/Bakshi_and_Kapadia_2003_RFS.pdf)
-  *Review of Financial Studies* 16(2), 527–566. — Buyers of delta-hedged index options lose on average (§4.5).
-- Bollen, N. P. B. & Whaley, R. E. (2004). ["Does Net Buying Pressure Affect the Shape of Implied Volatility Functions?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=319261)
-  *Journal of Finance* 59(2), 711–753. — Demand for index puts moves the skew (§3.7).
-- Pan, J. & Poteshman, A. M. (2006). ["The Information in Option Volume for Future Stock Prices."](https://www.mit.edu/~junpan/volume.pdf)
-  *Review of Financial Studies* 19(3), 871–908. — Option order flow predicts stock returns (§1.3).
-- Lakonishok, J., Lee, I., Pearson, N. D. & Poteshman, A. M. (2007). ["Option Market Activity."](https://www.business.kaist.ac.kr/faculty/inmoo/articles/lakonishokleepearsonpoteshman22may2006.pdf)
-  *Review of Financial Studies* 20(3), 813–857. — Who holds which side of single-stock options, and how common covered calls are (§5.4, §6.3). Link is a
-  working-paper version.
-- Gârleanu, N., Pedersen, L. H. & Poteshman, A. M. (2009). ["Demand-Based Option Pricing."](https://nbgarleanu.github.io/DBOP.pdf)
-  *Review of Financial Studies* 22(10), 4259–4299. — End users are long index options and short single-stock options. Demand pressure is priced through the unhedgeable part of the option. This paper supplies the position data used in §6.3 and §9.2.
-- Carr, P. & Wu, L. (2009). ["Variance Risk Premiums."](https://doi.org/10.1093/rfs/hhn038)
-  *Review of Financial Studies* 22(3), 1311–1341. [[paywalled]] — The variance risk premium measured directly (§4.5).
-- Muravyev, D. (2016). ["Order Flow and Expected Option Returns."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1963865)
-  *Journal of Finance* 71(2), 673–708. — Inventory risk is first-order in option prices (§9.2).
-- Chen, H., Joslin, S. & Ni, S. X. (2019). ["Demand for Crash Insurance, Intermediary Constraints, and Risk Premia in Financial Markets."](https://www.nber.org/papers/w25573)
-  *Review of Financial Studies* 32(1), 228–265. — Intermediary constraints and the price of crash protection (§6.3, §9.6).
+§7.1 and §7.2. [Grossman (1988)](https://www.nber.org/papers/w2357){target="_blank"}, [Gennotte and Leland (1990)](https://ideas.repec.org/a/aea/aecrev/v80y1990i5p999-1021.html){target="_blank"} and [Frey and Stremme (1997)](https://www.ssrn.com/abstract=6267){target="_blank"} established that dynamic hedging can change volatility and produce discontinuities. [Sircar and Papanicolaou (1998)](http://math.stanford.edu/~papanico/pubftp/feedback.pdf){target="_blank"}, [Platen and Schweizer (1998)](https://people.math.ethz.ch/~mschweiz/Files/smile_sfb373.pdf){target="_blank"} and [Schönbucher and Wilmott (2000)](https://www.semanticscholar.org/paper/The-Feedback-Effect-of-Hedging-in-Illiquid-Markets-Wilmott-Sch%C3%B6nbucher/44519ebebadbf4ce61e18e17df2573a7a257d5c5){target="_blank"} built the nonlinear pricing models. The intraday evidence comes from [Barbon and Buraschi (2020)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3725454){target="_blank"}, whose title is the source of the term "gamma fragility", [Baltussen, Da, Lammers and Martens (2021)](https://www3.nd.edu/~zda/intramom.pdf){target="_blank"} and [Ni and co-authors (2021)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=970592){target="_blank"}. [Gao, Han, Li and Zhou (2018)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2440866){target="_blank"} explain the same momentum pattern without hedging.
 
-## 13.4 Hedging feedback: theory
+§7.3 to §7.6. [Tóth and co-authors (2011)](https://arxiv.org/abs/1105.1694){target="_blank"} and [Bouchaud, Bonart, Donier and Gould (2018)](https://www.cambridgebookshop.co.uk/products/trades-quotes-and-prices){target="_blank"} support the square-root law. [Amaya, Garcia-Ares, Pearson and Vasquez (2025)](https://cdn.cboe.com/resources/education/research_publications/gammasqueezes.pdf){target="_blank"} give the measurement from actual market-maker positions that §7.3 compares with the calibration.
 
-- Grossman, S. J. (1988). ["An Analysis of the Implications for Stock and Futures Price Volatility of Program Trading and Dynamic Hedging Strategies."](https://www.nber.org/papers/w2357)
-  *Journal of Business* 61(3), 275–298. — Why synthetic options are not the same as traded ones (§7.1, §8.1).
-- Gennotte, G. & Leland, H. (1990). ["Market Liquidity, Hedging, and Crashes."](https://ideas.repec.org/a/aea/aecrev/v80y1990i5p999-1021.html)
-  *American Economic Review* 80(5), 999–1021. [[paywalled]] — A small amount of hedging in a thin market causes a discontinuity (§7.1).
-- Jacklin, C. J., Kleidon, A. W. & Pfleiderer, P. (1992). ["Underestimation of Portfolio Insurance and the Crash of October 1987."](https://academic.oup.com/rfs/article-abstract/5/1/35/1599650)
-  *Review of Financial Studies* 5(1), 35–63. [[paywalled]] — Crashes from underestimated hedging demand (§8.1).
-- Frey, R. & Stremme, A. (1997). ["Market Volatility and Feedback Effects from Dynamic Hedging."](https://www.ssrn.com/abstract=6267)
-  *Mathematical Finance* 7(4), 351–374. — How hedging demand transforms volatility (§7.1).
-- Platen, E. & Schweizer, M. (1998). ["On Feedback Effects from Hedging Derivatives."](https://people.math.ethz.ch/~mschweiz/Files/smile_sfb373.pdf)
-  *Mathematical Finance* 8(1), 67–84. — Feedback as a source of smile-like implied volatility (§7.1).
-- Sircar, K. R. & Papanicolaou, G. (1998). ["General Black-Scholes Models Accounting for Increased Market Volatility from Hedging Strategies."](http://math.stanford.edu/~papanico/pubftp/feedback.pdf)
-  *Applied Mathematical Finance* 5(1), 45–82. — The nonlinear pricing equation with feedback (§7.1).
-- Schönbucher, P. J. & Wilmott, P. (2000). ["The Feedback Effect of Hedging in Illiquid Markets."](https://www.semanticscholar.org/paper/The-Feedback-Effect-of-Hedging-in-Illiquid-Markets-Wilmott-Sch%C3%B6nbucher/44519ebebadbf4ce61e18e17df2573a7a257d5c5)
-  *SIAM Journal on Applied Mathematics* 61(1), 232–272. — Replication in illiquid markets (§7.1).
-- Krishnan, H. & Nelken, I. (2001). ["The Effect of Stock Pinning upon Option Prices."](https://www.risk.net/infrastructure/1530420/effect-stock-pinning-upon-option-prices)
-  *Risk*, December. [[paywalled]] — Early statement of pinning (§7.7).
-- Avellaneda, M. & Lipkin, M. D. (2003). ["A Market-Induced Mechanism for Stock Pinning."](https://www.cis.upenn.edu/~mkearns/finread/PinningPaper.pdf)
-  *Quantitative Finance* 3(6), 417–425. — The pinning model with a singular drift at the strike (§7.7).
-- Jeannin, M., Iori, G. & Samuel, D. (2008). ["Modeling Stock Pinning."](https://ideas.repec.org/a/taf/quantf/v8y2008i8p823-831.html)
-  *Quantitative Finance* 8(8), 823–831. [[paywalled]] — Extends the model. Short positions repel (§7.7).
+§7.7. [Krishnan and Nelken (2001)](https://www.risk.net/infrastructure/1530420/effect-stock-pinning-upon-option-prices){target="_blank"} stated pinning early, [Avellaneda and Lipkin (2003)](https://www.cis.upenn.edu/~mkearns/finread/PinningPaper.pdf){target="_blank"} modelled it with a singular drift, and [Jeannin, Iori and Samuel (2008)](https://ideas.repec.org/a/taf/quantf/v8y2008i8p823-831.html){target="_blank"} extended the model to repulsion. [Ni, Pearson and Poteshman (2005)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=519044){target="_blank"} document clustering at strikes in single stocks, the best evidence in the field. [Golez and Jackwerth (2012)](https://d-nb.info/1112655492/34){target="_blank"} document pinning and anti-pinning in S&P 500 futures. The split between hedging and manipulation remains disputed.
 
-## 13.5 Hedging feedback: evidence
+§7.9 and §7.10. [Brogaard, Han and Won (2023)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4426358){target="_blank"} argue that 0DTE volume raises index volatility. [Dim, Eraker and Vilkov (2024)](https://papers.ssrn.com/sol3/Delivery.cfm/4692190.pdf?abstractid=4692190){target="_blank"} find no propagation, [Adams, Fontaine and Ornthanalai (2024)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4881008){target="_blank"} find dampening, and [Amaya and co-authors (2025)](https://cdn.cboe.com/resources/education/research_publications/gammasqueezes.pdf){target="_blank"} find modest effects. [Cboe (2023)](https://www.cboe.com/insights/posts/volatility-insights-evaluating-the-market-impact-of-spx-0-dte-options){target="_blank"} and [Cboe (2025)](https://www.cboe.com/insights/posts/spx-0-dte-options-jump-to-record-62-share-in-august){target="_blank"} report the exchange's own positions and volume shares. [Zaynutdinova, Strong and Baig (2025)](https://papers.ssrn.com/sol3/Delivery.cfm/5959235.pdf?abstractid=5959235&mirid=1){target="_blank"} study gamma-squeeze events in a working paper.
 
-- Ni, S. X., Pearson, N. D. & Poteshman, A. M. (2005). ["Stock Price Clustering on Option Expiration Dates."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=519044)
-  *Journal of Financial Economics* 78(1), 49–87. — The best evidence in the field. Closing prices cluster at strikes (§7.7).
-- Cheng, M. & Madhavan, A. (2009). ["The Dynamics of Leveraged and Inverse Exchange-Traded Funds."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1539120)
-  *Journal of Investment Management* 7(4). — The rebalancing arithmetic of leveraged ETFs (§5.10).
-- Golez, B. & Jackwerth, J. C. (2012). ["Pinning in the S&P 500 Futures."](https://d-nb.info/1112655492/34)
-  *Journal of Financial Economics* 106(3), 566–585. — Pinning and anti-pinning in index futures (§7.7).
-- Gao, L., Han, Y., Li, S. Z. & Zhou, G. (2018). ["Market Intraday Momentum."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2440866)
-  *Journal of Financial Economics* 129(2), 394–414. — Intraday momentum in the S&P 500 ETF, with non-hedging
-  explanations (§7.2).
-- Ivanov, I. T. & Lenkey, S. L. (2018). ["Do Leveraged ETFs Really Amplify Late-Day Returns and Volatility?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2504012)
-  *Journal of Financial Markets* 41, 36–56. — Fund flows offset much of the rebalancing (§5.10).
-- Barbon, A. & Buraschi, A. (2020). ["Gamma Fragility."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3725454)
-  Working paper, University of St. Gallen. — Dealer gamma imbalance, liquidity, and intraday momentum or reversal (§7.2).
-- Baltussen, G., Da, Z., Lammers, S. & Martens, M. (2021). ["Hedging Demand and Market Intraday Momentum."](https://www3.nd.edu/~zda/intramom.pdf)
-  *Journal of Financial Economics* 142(1), 377–403. — Last-half-hour momentum across 60 futures markets, linked to
-  short-gamma hedging (§7.2).
-- Barbon, A., Beckmeyer, H., Buraschi, A. & Moerke, M. (2021). ["Liquidity Provision to Leveraged ETFs and Equity Options Rebalancing Flows: Evidence from End-of-Day Stock Prices."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3925725)
-  Working paper, Swiss Finance Institute. — Separates leveraged-ETF and options hedging effects at the close (§5.10).
-- Ni, S. X., Pearson, N. D., Poteshman, A. M. & White, J. (2021). ["Does Option Trading Have a Pervasive Impact on Underlying Stock Prices?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=970592)
-  *Review of Financial Studies* 34(4), 1952–1986. — Net positions of likely hedgers and stock volatility (§6.3, §7.2).
-- Zaynutdinova, G. R., Strong, C. & Baig, A. S. (2025). ["Seeking Gamma: Lessons from the Meme Frenzy."](https://papers.ssrn.com/sol3/Delivery.cfm/5959235.pdf?abstractid=5959235&mirid=1)
-  Working paper. — Identifies gamma-squeeze events and their returns (§7.10).
-- Maurer, M. (2026). ["Dealer Gamma Exposure and Overnight Gap Risk: Incremental Information in Low-Volatility Regimes."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6650858)
-  Working paper, unrefereed. — Dealer gamma's forecasting value conditional on the VIX regime (§10.2).
+§8. On October 1987, the [Presidential Task Force on Market Mechanisms (1988)](https://www.sechistorical.org/collection/papers/1980/1988_0101_BradyReport.pdf){target="_blank"} is the official report, and [Carlson (2007)](https://www.federalreserve.gov/pubs/feds/2007/200713/200713pap.pdf){target="_blank"} summarises it. [Leland and Rubinstein (1988)](https://www.researchgate.net/publication/265430746_The_Evolution_of_Portfolio_Insurance){target="_blank"} give the history of portfolio insurance as its inventors. [Jacklin, Kleidon and Pfleiderer (1992)](https://academic.oup.com/rfs/article-abstract/5/1/35/1599650){target="_blank"} attribute crashes to underestimated hedging demand. [Shiller (1988)](https://www.nber.org/system/files/chapters/c10958/c10958.pdf){target="_blank"} disputes that insurance was an independent cause. [Augustin, Cheng and Van den Bergen (2021)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3819342){target="_blank"} cover February 2018 and draw the parallel with portfolio insurance. For [GameStop, SEC (2021)](https://www.sec.gov/files/staff-report-equity-options-market-struction-conditions-early-2021.pdf){target="_blank"} found no gamma squeeze and [Mitts and co-authors (2022)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4030179){target="_blank"} argue that its analysis could not rule one out. [Todorov and Vilkov (2024)](https://www.bis.org/publ/bisbull95.htm){target="_blank"} trace the August 2024 VIX spike to quoting.
 
-## 13.6 Zero-days-to-expiry options
+§9 and §10. [Stoikov and Sağlam (2009)](https://people.orie.cornell.edu/sfs33/StoikovSaglam.pdf){target="_blank"} derive option quotes under inventory risk. [Gârleanu and co-authors (2009)](https://nbgarleanu.github.io/DBOP.pdf){target="_blank"} and [Muravyev (2016)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1963865){target="_blank"} study how demand and dealer inventory affect option prices. [Chen, Joslin and Ni (2019)](https://www.nber.org/papers/w25573){target="_blank"} do the same for intermediary constraints and crash protection. [Maurer (2026)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6650858){target="_blank"}, an unrefereed working paper, finds that the forecasting value of dealer gamma depends on the VIX regime.
 
-- Brogaard, J., Han, J. & Won, P. Y. (2023). ["Does 0DTE Options Trading Increase Volatility?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4426358)
-  Working paper. Earlier titled "How Does Zero-Day-to-Expiry Options Trading Affect the Volatility of Underlying
-  Assets?" — The case that 0DTE volume raises index volatility (§7.9).
-- Dim, C., Eraker, B. & Vilkov, G. (2024). ["0DTEs: Trading, Gamma Risk and Volatility Propagation."](https://papers.ssrn.com/sol3/Delivery.cfm/4692190.pdf?abstractid=4692190)
-  Working paper. — 0DTE gamma does not propagate volatility (§7.9).
-- Adams, G., Fontaine, J.-S. & Ornthanalai, C. (2024). ["The Market for 0DTE: The Role of Liquidity Providers in Volatility Attenuation."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4881008)
-  Working paper. — Identification from days without 0DTE expiries. Market makers dampen volatility (§6.3, §7.9).
-- Amaya, D., Garcia-Ares, P. A., Pearson, N. D. & Vasquez, A. (2025). ["0DTE Index Options and Market Volatility: How Large is Their Impact?"](https://cdn.cboe.com/resources/education/research_publications/gammasqueezes.pdf)
-  Working paper. — Market-maker positions from every SPX trade, and the maximum effect on volatility (§6.3, §7.3).
-  Uses data provided by Cboe. Cboe hosts the paper.
-- Cboe (2023). ["Volatility Insights: Much Ado About 0DTEs — Evaluating the Market Impact of SPX 0DTE Options."](https://www.cboe.com/insights/posts/volatility-insights-evaluating-the-market-impact-of-spx-0-dte-options)
-  Cboe Global Markets, by M. Xu. — Market makers' net 0DTE gamma from exchange data (§6.3, §7.9). Interested party:
-  Cboe lists SPX options.
-- Cboe (2025). ["SPX 0DTE Options Jump to Record 62% Share in August."](https://www.cboe.com/insights/posts/spx-0-dte-options-jump-to-record-62-share-in-august)
-  Cboe Global Markets. — 0DTE share of SPX volume (§7.9). Interested party.
+§11. [Corsi (2009)](https://statmath.wu.ac.at/~hauser/LVs/FinEtricsQF/References/Corsi2009JFinEtrics_LMmodelRealizedVola.pdf){target="_blank"} gives the HAR baseline, [Patton (2011)](https://public.econ.duke.edu/~ap172/Patton_vol_proxies_JoE_2011.pdf){target="_blank"} identifies the loss functions that rank volatility forecasts correctly, and [Diebold and Mariano (1995)](https://www.sas.upenn.edu/~fdiebold/papers/paper68/pa.dm.pdf){target="_blank"} test whether one forecast beats another.
 
-## 13.7 Episodes and official reports
+Interests. SqueezeMetrics and other vendors sell dealer-positioning and gamma-exposure data. [SqueezeMetrics (2017)](https://squeezemetrics.com/download/white_paper.pdf){target="_blank"} is such a vendor's white paper, and its regime comparison lacks controls for other volatility predictors. Cboe lists SPX options and earns fees on the options whose market impact its research finds to be modest. Cboe also supplied the data for [Amaya and co-authors (2025)](https://cdn.cboe.com/resources/education/research_publications/gammasqueezes.pdf){target="_blank"} and hosts the paper. One author of the committee report on GameStop founded a gamma-analytics firm. These interests are a reason to weight independent replications more heavily, not to dismiss the work.
 
-- Presidential Task Force on Market Mechanisms (1988). ["Report of the Presidential Task Force on Market Mechanisms."](https://www.sechistorical.org/collection/papers/1980/1988_0101_BradyReport.pdf)
-  US Government Printing Office. — The Brady report on October 1987 (§8.1).
-- Leland, H. E. & Rubinstein, M. (1988). ["The Evolution of Portfolio Insurance."](https://www.researchgate.net/publication/265430746_The_Evolution_of_Portfolio_Insurance)
-  In D. Luskin (ed.), *Portfolio Insurance: A Guide to Dynamic Hedging*, Wiley. — The history, by its inventors (§8.1).
-- Shiller, R. J. (1988). ["Portfolio Insurance and Other Investor Fashions as Factors in the 1987 Stock Market Crash."](https://www.nber.org/system/files/chapters/c10958/c10958.pdf)
-  *NBER Macroeconomics Annual* 3, 287–297. — Survey evidence that sentiment, not only insurance, drove the crash (§8.1).
-- Carlson, M. (2007). ["A Brief History of the 1987 Stock Market Crash with a Discussion of the Federal Reserve Response."](https://www.federalreserve.gov/pubs/feds/2007/200713/200713pap.pdf)
-  Finance and Economics Discussion Series 2007-13, Federal Reserve Board. — Accessible summary, including the Brady
-  report's figures (§8.1).
-- Augustin, P., Cheng, I.-H. & Van den Bergen, L. (2021). ["Volmageddon and the Failure of Short Volatility Products."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3819342)
-  *Financial Analysts Journal* 77(3), 35–51. — February 2018 (§8.4).
-- SEC (2021). ["Staff Report on Equity and Options Market Structure Conditions in Early 2021."](https://www.sec.gov/files/staff-report-equity-options-market-struction-conditions-early-2021.pdf)
-  US Securities and Exchange Commission. — GameStop, and the best public description of US options market
-  structure for individual investors (§1.5, §7.10, §8.5).
-- Mitts, J., Battalio, R. H., Brogaard, J., Cain, M. D., Glosten, L. R. & Kochuba, B. (2022). ["A Report by the Ad Hoc Academic Committee on Equity and Options Market Structure Conditions in Early 2021."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4030179)
-  Working paper. — The critique of the SEC report (§8.5). One author founded a gamma-analytics firm.
-- Hilliard, J. E. & Hilliard, J. (2023). ["The GameStop Short Squeeze: Put–Call Parity and the Effect of Frictions Before, During and After the Squeeze."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3911491)
-  *Journal of Futures Markets* 43(5), 635–661. — Put–call parity under short-selling frictions, in the most
-  extreme case on record (§2.6).
-- Todorov, K. & Vilkov, G. (2024). ["Anatomy of the VIX Spike in August 2024."](https://www.bis.org/publ/bisbull95.htm)
-  *BIS Bulletin* 95, Bank for International Settlements. — Quotes, not hedging, drove the spike (§8.7, §9.6).
+**Recommended reading**, in order:
 
-## 13.8 Practitioner sources and data
+1. [Gârleanu, Pedersen and Poteshman (2009)](https://nbgarleanu.github.io/DBOP.pdf){target="_blank"}, for who holds options and why their holdings affect option prices.
+2. [Derman (1999)](https://emanuelderman.com/when-you-cannot-hedge-continuously-the-corrections-of-black-scholes/){target="_blank"}, for what hedging costs, in six pages, with the rule of thumb for hedging error.
+3. [SqueezeMetrics (2017)](https://squeezemetrics.com/download/white_paper.pdf){target="_blank"}, for the practitioner framing. The firm sells the data, and it states its assumptions plainly enough to criticise.
+4. [Ni, Pearson and Poteshman (2005)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=519044){target="_blank"}, for the strongest evidence that hedging moves prices.
+5. [Ni, Pearson, Poteshman and White (2021)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=970592){target="_blank"}, for measured hedger positions and volatility across stocks.
+6. [Baltussen, Da, Lammers and Martens (2021)](https://www3.nd.edu/~zda/intramom.pdf){target="_blank"}, for the intraday pattern across markets and decades.
+7. [Amaya, Garcia-Ares, Pearson and Vasquez (2025)](https://cdn.cboe.com/resources/education/research_publications/gammasqueezes.pdf){target="_blank"}, for how large the effect is when positions are measured.
+8. [SEC (2021)](https://www.sec.gov/files/staff-report-equity-options-market-struction-conditions-early-2021.pdf){target="_blank"}, then [Mitts and co-authors (2022)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4030179){target="_blank"}, for a gamma-squeeze episode, the data and the dispute.
 
-- SqueezeMetrics (2017). ["Gamma Exposure (GEX): Quantifying Hedge Rebalancing in SPX Options."](https://squeezemetrics.com/download/white_paper.pdf)
-  White paper, March 2016, revised December 2017. — The document that popularised gamma exposure, with its four
-  assumptions stated (§6.1, §6.3, §7.4). Interested party: the firm sells the data.
+---
+
+# 14. References {#13-references}
+
+Where a free copy exists, it is the link.
+
+## Books
+
+- Bouchaud, J.-P., Bonart, J., Donier, J. & Gould, M. (2018). [📖](book-summaries/trades_quotes_and_prices.html "Book abstract"){.book-summary} ["Trades, Quotes and Prices: Financial Markets Under the Microscope."](https://www.cambridgebookshop.co.uk/products/trades-quotes-and-prices) Cambridge University Press.
+- Gatheral, J. (2006). [📖](book-summaries/volatility_surface.html "Book abstract"){.book-summary} ["The Volatility Surface: A Practitioner's Guide."](https://onlinelibrary.wiley.com/doi/book/10.1002/9781119202073) Wiley.
+- Harris, L. (2003). [📖](book-summaries/trading_and_exchanges.html "Book abstract"){.book-summary} ["Trading and Exchanges: Market Microstructure for Practitioners."](https://global.oup.com/academic/product/trading-and-exchanges-9780195144703) Oxford University Press.
+- Hull, J. C. (2021). ["Options, Futures, and Other Derivatives."](https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938) 11th ed., Pearson.
+- Natenberg, S. (2015). [📖](book-summaries/option_volatility_and_pricing.html "Book abstract"){.book-summary} ["Option Volatility and Pricing."](https://www.mheducation.com/highered/mhp/product/option-volatility-pricing-advanced-trading-strategies-techniques-2nd-edition.html) 2nd ed., McGraw-Hill.
+- Sinclair, E. (2013). [📖](book-summaries/volatility_trading.html "Book abstract"){.book-summary} ["Volatility Trading."](https://onlinelibrary.wiley.com/doi/book/10.1002/9781118662724) 2nd ed., Wiley.
+- Taleb, N. N. (1997). *Dynamic Hedging: Managing Vanilla and Exotic Options.* Wiley.
+
+## Papers
+
+- Adams, G., Fontaine, J.-S. & Ornthanalai, C. (2024). ["The Market for 0DTE: The Role of Liquidity Providers in Volatility Attenuation."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4881008) Working paper.
+- Ahmad, R. & Wilmott, P. (2005). ["Which Free Lunch Would You Like Today, Sir? Delta Hedging, Volatility Arbitrage and Optimal Portfolios."](https://www.wilmott.com/which-free-lunch-would-you-like-today-sir-delta-hedging-volatility-arbitrage-and-optimal-portfolios-riaz-ahmad-and-paul-wilmott/) *Wilmott Magazine*, November, 64–79.
+- Amaya, D., Garcia-Ares, P. A., Pearson, N. D. & Vasquez, A. (2025). ["0DTE Index Options and Market Volatility: How Large is Their Impact?"](https://cdn.cboe.com/resources/education/research_publications/gammasqueezes.pdf) Working paper.
+- Augustin, P., Cheng, I.-H. & Van den Bergen, L. (2021). ["Volmageddon and the Failure of Short Volatility Products."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3819342) *Financial Analysts Journal* 77(3), 35–51.
+- Avellaneda, M. & Lipkin, M. D. (2003). ["A Market-Induced Mechanism for Stock Pinning."](https://www.cis.upenn.edu/~mkearns/finread/PinningPaper.pdf) *Quantitative Finance* 3(6), 417–425.
+- Avellaneda, M. & Stoikov, S. (2008). ["High-Frequency Trading in a Limit Order Book."](https://people.orie.cornell.edu/sfs33/LimitOrderBook.pdf) *Quantitative Finance* 8(3), 217–224.
+- Bakshi, G. & Kapadia, N. (2003). ["Delta-Hedged Gains and the Negative Market Volatility Risk Premium."](https://people.umass.edu/~nkapadia/docs/Bakshi_and_Kapadia_2003_RFS.pdf) *Review of Financial Studies* 16(2), 527–566.
+- Baltussen, G., Da, Z., Lammers, S. & Martens, M. (2021). ["Hedging Demand and Market Intraday Momentum."](https://www3.nd.edu/~zda/intramom.pdf) *Journal of Financial Economics* 142(1), 377–403.
+- Barbon, A. & Buraschi, A. (2020). ["Gamma Fragility."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3725454) Working paper, University of St. Gallen.
+- Barbon, A., Beckmeyer, H., Buraschi, A. & Moerke, M. (2021). ["Liquidity Provision to Leveraged ETFs and Equity Options Rebalancing Flows: Evidence from End-of-Day Stock Prices."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3925725) Working paper, Swiss Finance Institute.
+- Bertsimas, D., Kogan, L. & Lo, A. W. (2000). ["When Is Time Continuous?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=116688) *Journal of Financial Economics* 55(2), 173–204.
+- Biais, B., Glosten, L. & Spatt, C. (2005). ["Market Microstructure: A Survey of Microfoundations, Empirical Results, and Policy Implications."](https://www.sciencedirect.com/science/article/pii/S1386418104000382) *Journal of Financial Markets* 8(2), 217–264.
+- Black, F. & Scholes, M. (1973). ["The Pricing of Options and Corporate Liabilities."](https://www.journals.uchicago.edu/doi/10.1086/260062) *Journal of Political Economy* 81(3), 637–654. [[paywalled]]
+- Bollen, N. P. B. & Whaley, R. E. (2004). ["Does Net Buying Pressure Affect the Shape of Implied Volatility Functions?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=319261) *Journal of Finance* 59(2), 711–753.
+- Boyle, P. P. & Emanuel, D. (1980). ["Discretely Adjusted Option Hedges."](https://www.sciencedirect.com/science/article/abs/pii/0304405X80900033) *Journal of Financial Economics* 8(3), 259–282. [[paywalled]]
+- Brogaard, J., Han, J. & Won, P. Y. (2023). ["Does 0DTE Options Trading Increase Volatility?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4426358) Working paper. Earlier titled "How Does Zero-Day-to-Expiry Options Trading Affect the Volatility of Underlying Assets?"
+- Carlson, M. (2007). ["A Brief History of the 1987 Stock Market Crash with a Discussion of the Federal Reserve Response."](https://www.federalreserve.gov/pubs/feds/2007/200713/200713pap.pdf) Finance and Economics Discussion Series 2007-13, Federal Reserve Board.
+- Carr, P. & Madan, D. (1998). ["Towards a Theory of Volatility Trading."](https://www.researchgate.net/publication/2852582_Towards_a_Theory_of_Volatility_Trading) In R. Jarrow (ed.), *Volatility: New Estimation Techniques for Pricing Derivatives*, Risk Books.
+- Carr, P. & Wu, L. (2009). ["Variance Risk Premiums."](https://doi.org/10.1093/rfs/hhn038) *Review of Financial Studies* 22(3), 1311–1341. [[paywalled]]
+- Chen, H., Joslin, S. & Ni, S. X. (2019). ["Demand for Crash Insurance, Intermediary Constraints, and Risk Premia in Financial Markets."](https://www.nber.org/papers/w25573) *Review of Financial Studies* 32(1), 228–265.
+- Cheng, M. & Madhavan, A. (2009). ["The Dynamics of Leveraged and Inverse Exchange-Traded Funds."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1539120) *Journal of Investment Management* 7(4).
+- Corsi, F. (2009). ["A Simple Approximate Long-Memory Model of Realized Volatility."](https://statmath.wu.ac.at/~hauser/LVs/FinEtricsQF/References/Corsi2009JFinEtrics_LMmodelRealizedVola.pdf) *Journal of Financial Econometrics* 7(2), 174–196.
+- Derman, E. (1999). ["When You Cannot Hedge Continuously: The Corrections to Black–Scholes."](https://emanuelderman.com/when-you-cannot-hedge-continuously-the-corrections-of-black-scholes/) Goldman Sachs Quantitative Strategies research note; also published in *Risk*.
+- Diebold, F. X. & Mariano, R. S. (1995). ["Comparing Predictive Accuracy."](https://www.sas.upenn.edu/~fdiebold/papers/paper68/pa.dm.pdf) *Journal of Business and Economic Statistics* 13(3), 253–263.
+- Dim, C., Eraker, B. & Vilkov, G. (2024). ["0DTEs: Trading, Gamma Risk and Volatility Propagation."](https://papers.ssrn.com/sol3/Delivery.cfm/4692190.pdf?abstractid=4692190) Working paper.
+- Easley, D., O'Hara, M. & Srinivas, P. S. (1998). ["Option Volume and Stock Prices: Evidence on Where Informed Traders Trade."](https://www.ssrn.com/abstract=98724) *Journal of Finance* 53(2), 431–465.
+- El Karoui, N., Jeanblanc-Picqué, M. & Shreve, S. E. (1998). ["Robustness of the Black and Scholes Formula."](https://doi.org/10.1111/1467-9965.00047) *Mathematical Finance* 8(2), 93–126. [[paywalled]]
+- Frey, R. & Stremme, A. (1997). ["Market Volatility and Feedback Effects from Dynamic Hedging."](https://www.ssrn.com/abstract=6267) *Mathematical Finance* 7(4), 351–374.
+- Gao, L., Han, Y., Li, S. Z. & Zhou, G. (2018). ["Market Intraday Momentum."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2440866) *Journal of Financial Economics* 129(2), 394–414.
+- Gârleanu, N., Pedersen, L. H. & Poteshman, A. M. (2009). ["Demand-Based Option Pricing."](https://nbgarleanu.github.io/DBOP.pdf) *Review of Financial Studies* 22(10), 4259–4299.
+- Gennotte, G. & Leland, H. (1990). ["Market Liquidity, Hedging, and Crashes."](https://ideas.repec.org/a/aea/aecrev/v80y1990i5p999-1021.html) *American Economic Review* 80(5), 999–1021. [[paywalled]]
+- Glosten, L. R. & Milgrom, P. R. (1985). ["Bid, Ask and Transaction Prices in a Specialist Market with Heterogeneously Informed Traders."](https://milgrom.people.stanford.edu/wp-content/uploads/1984/09/Bid-Ask-and-Transaction-Prices.pdf) *Journal of Financial Economics* 14(1), 71–100.
+- Golez, B. & Jackwerth, J. C. (2012). ["Pinning in the S&P 500 Futures."](https://d-nb.info/1112655492/34) *Journal of Financial Economics* 106(3), 566–585.
+- Grossman, S. J. (1988). ["An Analysis of the Implications for Stock and Futures Price Volatility of Program Trading and Dynamic Hedging Strategies."](https://www.nber.org/papers/w2357) *Journal of Business* 61(3), 275–298.
+- Hendershott, T. & Menkveld, A. J. (2014). ["Price Pressures."](http://faculty.haas.berkeley.edu/hender/price_pressures.pdf) *Journal of Financial Economics* 114(3), 405–423.
+- Hilliard, J. E. & Hilliard, J. (2023). ["The GameStop Short Squeeze: Put–Call Parity and the Effect of Frictions Before, During and After the Squeeze."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3911491) *Journal of Futures Markets* 43(5), 635–661.
+- Ho, T. & Stoll, H. R. (1981). ["Optimal Dealer Pricing under Transactions and Return Uncertainty."](https://ideas.repec.org/a/eee/jfinec/v9y1981i1p47-73.html) *Journal of Financial Economics* 9(1), 47–73. [[paywalled]]
+- Hodges, S. D. & Neuberger, A. (1989). ["Optimal Replication of Contingent Claims under Transactions Costs."](https://www.econbiz.de/Record/optimal-replication-of-contingent-claims-under-transactions-costs-hodges-stewart/10001083702) *Review of Futures Markets* 8, 222–239. Link is a catalogue record.
+- Ivanov, I. T. & Lenkey, S. L. (2018). ["Do Leveraged ETFs Really Amplify Late-Day Returns and Volatility?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2504012) *Journal of Financial Markets* 41, 36–56.
+- Jacklin, C. J., Kleidon, A. W. & Pfleiderer, P. (1992). ["Underestimation of Portfolio Insurance and the Crash of October 1987."](https://academic.oup.com/rfs/article-abstract/5/1/35/1599650) *Review of Financial Studies* 5(1), 35–63. [[paywalled]]
+- Jameson, M. & Wilhelm, W. (1992). ["Market Making in the Options Markets and the Costs of Discrete Hedge Rebalancing."](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1992.tb04409.x) *Journal of Finance* 47(2), 765–779. [[paywalled]]
+- Jeannin, M., Iori, G. & Samuel, D. (2008). ["Modeling Stock Pinning."](https://ideas.repec.org/a/taf/quantf/v8y2008i8p823-831.html) *Quantitative Finance* 8(8), 823–831. [[paywalled]]
+- Krishnan, H. & Nelken, I. (2001). ["The Effect of Stock Pinning upon Option Prices."](https://www.risk.net/infrastructure/1530420/effect-stock-pinning-upon-option-prices) *Risk*, December. [[paywalled]]
+- Kyle, A. S. (1985). ["Continuous Auctions and Insider Trading."](https://www.jstor.org/stable/1913210) *Econometrica* 53(6), 1315–1335. [[paywalled]]
+- Lakonishok, J., Lee, I., Pearson, N. D. & Poteshman, A. M. (2007). ["Option Market Activity."](https://www.business.kaist.ac.kr/faculty/inmoo/articles/lakonishokleepearsonpoteshman22may2006.pdf) *Review of Financial Studies* 20(3), 813–857. Link is a working-paper version.
+- Lee, C. M. C. & Ready, M. J. (1991). ["Inferring Trade Direction from Intraday Data."](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1991.tb02683.x) *Journal of Finance* 46(2), 733–746. [[paywalled]]
+- Leland, H. E. & Rubinstein, M. (1988). ["The Evolution of Portfolio Insurance."](https://www.researchgate.net/publication/265430746_The_Evolution_of_Portfolio_Insurance) In D. Luskin (ed.), *Portfolio Insurance: A Guide to Dynamic Hedging*, Wiley.
+- Leland, H. E. (1985). ["Option Pricing and Replication with Transactions Costs."](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1985.tb02383.x) *Journal of Finance* 40(5), 1283–1301. [[paywalled]]
+- Maurer, M. (2026). ["Dealer Gamma Exposure and Overnight Gap Risk: Incremental Information in Low-Volatility Regimes."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6650858) Working paper, unrefereed.
+- Merton, R. C. (1973). ["Theory of Rational Option Pricing."](https://www.maths.tcd.ie/~dmcgowan/Merton.pdf) *Bell Journal of Economics and Management Science* 4(1), 141–183.
+- Mitts, J., Battalio, R. H., Brogaard, J., Cain, M. D., Glosten, L. R. & Kochuba, B. (2022). ["A Report by the Ad Hoc Academic Committee on Equity and Options Market Structure Conditions in Early 2021."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4030179) Working paper.
+- Muravyev, D. (2016). ["Order Flow and Expected Option Returns."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1963865) *Journal of Finance* 71(2), 673–708.
+- Ni, S. X., Pearson, N. D. & Poteshman, A. M. (2005). ["Stock Price Clustering on Option Expiration Dates."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=519044) *Journal of Financial Economics* 78(1), 49–87.
+- Ni, S. X., Pearson, N. D., Poteshman, A. M. & White, J. (2021). ["Does Option Trading Have a Pervasive Impact on Underlying Stock Prices?"](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=970592) *Review of Financial Studies* 34(4), 1952–1986.
+- Pan, J. & Poteshman, A. M. (2006). ["The Information in Option Volume for Future Stock Prices."](https://www.mit.edu/~junpan/volume.pdf) *Review of Financial Studies* 19(3), 871–908.
+- Patton, A. J. (2011). ["Volatility Forecast Comparison Using Imperfect Volatility Proxies."](https://public.econ.duke.edu/~ap172/Patton_vol_proxies_JoE_2011.pdf) *Journal of Econometrics* 160(1), 246–256.
+- Platen, E. & Schweizer, M. (1998). ["On Feedback Effects from Hedging Derivatives."](https://people.math.ethz.ch/~mschweiz/Files/smile_sfb373.pdf) *Mathematical Finance* 8(1), 67–84.
+- Rubinstein, M. & Leland, H. E. (1981). ["Replicating Options with Positions in Stock and Cash."](https://www.tandfonline.com/doi/abs/10.2469/faj.v37.n4.63) *Financial Analysts Journal* 37(4), 63–72. [[paywalled]]
+- Savickas, R. & Wilson, A. J. (2003). ["On Inferring the Direction of Option Trades."](https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/abs/on-inferring-the-direction-of-option-trades/FDA4541B57F78B2C8DCE129AFC25AAF0) *Journal of Financial and Quantitative Analysis* 38(4), 881–902. [[paywalled]]
+- Schönbucher, P. J. & Wilmott, P. (2000). ["The Feedback Effect of Hedging in Illiquid Markets."](https://www.semanticscholar.org/paper/The-Feedback-Effect-of-Hedging-in-Illiquid-Markets-Wilmott-Sch%C3%B6nbucher/44519ebebadbf4ce61e18e17df2573a7a257d5c5) *SIAM Journal on Applied Mathematics* 61(1), 232–272.
+- Shiller, R. J. (1988). ["Portfolio Insurance and Other Investor Fashions as Factors in the 1987 Stock Market Crash."](https://www.nber.org/system/files/chapters/c10958/c10958.pdf) *NBER Macroeconomics Annual* 3, 287–297.
+- Sircar, K. R. & Papanicolaou, G. (1998). ["General Black-Scholes Models Accounting for Increased Market Volatility from Hedging Strategies."](http://math.stanford.edu/~papanico/pubftp/feedback.pdf) *Applied Mathematical Finance* 5(1), 45–82.
+- Stoikov, S. & Sağlam, M. (2009). ["Option Market Making under Inventory Risk."](https://people.orie.cornell.edu/sfs33/StoikovSaglam.pdf) *Review of Derivatives Research* 12(1), 55–79.
+- Stoll, H. R. (1969). ["The Relationship Between Put and Call Option Prices."](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1969.tb01694.x) *Journal of Finance* 24(5), 801–824. [[paywalled]]
+- Todorov, K. & Vilkov, G. (2024). ["Anatomy of the VIX Spike in August 2024."](https://www.bis.org/publ/bisbull95.htm) *BIS Bulletin* 95, Bank for International Settlements.
+- Tóth, B., Lempérière, Y., Deremble, C., de Lataillade, J., Kockelkoren, J. & Bouchaud, J.-P. (2011). ["Anomalous Price Impact and the Critical Nature of Liquidity in Financial Markets."](https://arxiv.org/abs/1105.1694) *Physical Review X* 1, 021006.
+- Whalley, A. E. & Wilmott, P. (1997). ["An Asymptotic Analysis of an Optimal Hedging Model for Option Pricing with Transaction Costs."](https://users.ox.ac.uk/~ofrcinfo/file_links/mf_papers/1999mf08.pdf) *Mathematical Finance* 7(3), 307–324. Link is a working-paper version.
+- Zaynutdinova, G. R., Strong, C. & Baig, A. S. (2025). ["Seeking Gamma: Lessons from the Meme Frenzy."](https://papers.ssrn.com/sol3/Delivery.cfm/5959235.pdf?abstractid=5959235&mirid=1) Working paper.
+
+## Data and official sources
+
+- Cboe (2023). ["Volatility Insights: Much Ado About 0DTEs — Evaluating the Market Impact of SPX 0DTE Options."](https://www.cboe.com/insights/posts/volatility-insights-evaluating-the-market-impact-of-spx-0-dte-options) Cboe Global Markets, by M. Xu.
+- Cboe (2025). ["SPX 0DTE Options Jump to Record 62% Share in August."](https://www.cboe.com/insights/posts/spx-0-dte-options-jump-to-record-62-share-in-august) Cboe Global Markets.
 - Cboe Open-Close Volume Summary. [Product description.](https://datashop.cboe.com/cboe-options-open-close-volume-summary)
-  — Participant-coded opening and closing volume for Cboe's options exchanges (§6.3, §11.2).
-
-## 13.9 Books and econometric tools
-
-- Taleb, N. N. (1997). *Dynamic Hedging: Managing Vanilla and Exotic Options.* Wiley. — A practitioner's
-  book on what hedging involves. Its products are dated. Its insight still holds.
-- Harris, L. (2003). [📖](book-summaries/trading_and_exchanges.html "Book abstract"){.book-summary} ["Trading and Exchanges: Market Microstructure for Practitioners."](https://global.oup.com/academic/product/trading-and-exchanges-9780195144703)
-  Oxford University Press. — Who trades, why, and how markets organise trading.
-- Gatheral, J. (2006). [📖](book-summaries/volatility_surface.html "Book abstract"){.book-summary} ["The Volatility Surface: A Practitioner's Guide."](https://onlinelibrary.wiley.com/doi/book/10.1002/9781119202073)
-  Wiley. — How to model the surface and why it moves.
-- Sinclair, E. (2013). [📖](book-summaries/volatility_trading.html "Book abstract"){.book-summary} ["Volatility Trading."](https://onlinelibrary.wiley.com/doi/book/10.1002/9781118662724)
-  2nd ed., Wiley. — Hedging, the variance premium and trade evaluation, for traders.
-- Natenberg, S. (2015). [📖](book-summaries/option_volatility_and_pricing.html "Book abstract"){.book-summary} ["Option Volatility and Pricing."](https://www.mheducation.com/highered/mhp/product/option-volatility-pricing-advanced-trading-strategies-techniques-2nd-edition.html)
-  2nd ed., McGraw-Hill. — The book trading firms give new options traders.
-- Bouchaud, J.-P., Bonart, J., Donier, J. & Gould, M. (2018). [📖](book-summaries/trades_quotes_and_prices.html "Book abstract"){.book-summary} ["Trades, Quotes and Prices: Financial Markets Under the Microscope."](https://www.cambridgebookshop.co.uk/products/trades-quotes-and-prices)
-  Cambridge University Press. — Market impact and liquidity, analysed from the data (§7.3).
-- Hull, J. C. (2021). ["Options, Futures, and Other Derivatives."](https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938)
-  11th ed., Pearson. — The standard textbook reference for contract mechanics and pricing.
-- Diebold, F. X. & Mariano, R. S. (1995). ["Comparing Predictive Accuracy."](https://www.sas.upenn.edu/~fdiebold/papers/paper68/pa.dm.pdf)
-  *Journal of Business and Economic Statistics* 13(3), 253–263. — Testing whether one forecast beats another (§11.4).
-- Corsi, F. (2009). ["A Simple Approximate Long-Memory Model of Realized Volatility."](https://statmath.wu.ac.at/~hauser/LVs/FinEtricsQF/References/Corsi2009JFinEtrics_LMmodelRealizedVola.pdf)
-  *Journal of Financial Econometrics* 7(2), 174–196. — The HAR baseline every gamma signal must beat (§10.2, §11.4).
-- Patton, A. J. (2011). ["Volatility Forecast Comparison Using Imperfect Volatility Proxies."](https://public.econ.duke.edu/~ap172/Patton_vol_proxies_JoE_2011.pdf)
-  *Journal of Econometrics* 160(1), 246–256. — Which loss functions rank volatility forecasts correctly (§11.4).
-
-## 13.10 Eight recommended references
-
-In order:
-
-1. [Gârleanu, Pedersen and Poteshman (2009)](https://nbgarleanu.github.io/DBOP.pdf){target="_blank"} — who holds options, and why their holdings affect option prices.
-2. [Derman (1999)](https://emanuelderman.com/when-you-cannot-hedge-continuously-the-corrections-of-black-scholes/){target="_blank"} — six pages on what hedging costs, with the rule of thumb for hedging error.
-3. [SqueezeMetrics (2017)](https://squeezemetrics.com/download/white_paper.pdf){target="_blank"} — the practitioner framing. It states its assumptions plainly enough to criticise.
-4. [Ni, Pearson and Poteshman (2005)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=519044){target="_blank"} — the strongest evidence that hedging moves prices.
-5. [Ni, Pearson, Poteshman and White (2021)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=970592){target="_blank"} — measured hedger positions and volatility, across stocks.
-6. [Baltussen, Da, Lammers and Martens (2021)](https://www3.nd.edu/~zda/intramom.pdf){target="_blank"} — the intraday pattern, across markets and decades.
-7. [Amaya, Garcia-Ares, Pearson and Vasquez (2025)](https://cdn.cboe.com/resources/education/research_publications/gammasqueezes.pdf){target="_blank"} — how large the effect is when the authors measure positions.
-8. [SEC (2021)](https://www.sec.gov/files/staff-report-equity-options-market-struction-conditions-early-2021.pdf){target="_blank"}, then [Mitts and co-authors (2022)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4030179){target="_blank"} — a gamma-squeeze episode, the data, and the dispute.
+- Presidential Task Force on Market Mechanisms (1988). ["Report of the Presidential Task Force on Market Mechanisms."](https://www.sechistorical.org/collection/papers/1980/1988_0101_BradyReport.pdf) US Government Printing Office.
+- SEC (2021). ["Staff Report on Equity and Options Market Structure Conditions in Early 2021."](https://www.sec.gov/files/staff-report-equity-options-market-struction-conditions-early-2021.pdf) US Securities and Exchange Commission.
+- SqueezeMetrics (2017). ["Gamma Exposure (GEX): Quantifying Hedge Rebalancing in SPX Options."](https://squeezemetrics.com/download/white_paper.pdf) White paper, March 2016, revised December 2017.
 
 ---
 
@@ -3402,9 +3293,9 @@ S)^2$ term does not vanish. The explanation "why the $(\Delta S)^2$ term remains
 
 **The idea.** Some problems have no closed-form solution but have a small, natural parameter, such as a trading cost or a rebalancing interval. The problem simplifies in the limit where this parameter vanishes. Asymptotic analysis expands the true solution as a power series in the small parameter around the solvable limit. It keeps the first term or two and discards the rest as negligible. The choice of power matters. The right expansion is sometimes in a fractional power of the parameter, not in the parameter itself. The correct power is the scaling at which the terms of the problem balance.
 
-**Formally.** For a small parameter $\varepsilon$, seek a solution of the form $f(x;\varepsilon) = f_0(x) + \varepsilon^{p} f_1(x) + O(\varepsilon^{2p})$. Choose the power $p$ so that the leading correction balances a term otherwise left out of $f_0$. This is a distinguished limit. Whalley and Wilmott solve their hedging-band problem (§4.8) this way in the small proportional cost $c$. Balancing the cost of trading against the risk of not trading makes the band's half-width scale as $c^{1/3}$. This gives $w = (3c\Gamma^2S/2a)^{1/3}$. The optimum follows a cube-root relation. It is a textbook example of a distinguished limit, rather than a regular first-order expansion.
+**Formally.** For a small parameter $\varepsilon$, seek a solution of the form $f(x;\varepsilon) = f_0(x) + \varepsilon^{p} f_1(x) + O(\varepsilon^{2p})$. Choose the power $p$ so that the leading correction balances a term otherwise left out of $f_0$. This is a distinguished limit. The hedging-band problem of §4.8 has a solution of this kind in the small proportional cost $c$. Balancing the cost of trading against the risk of not trading makes the band's half-width scale as $c^{1/3}$. This gives $w = (3c\Gamma^2S/2a)^{1/3}$. The optimum follows a cube-root relation. It is a textbook example of a distinguished limit, rather than a regular first-order expansion.
 
-**Why it appears here.** §4.8's source is named for this technique. [Whalley and Wilmott (1997)](https://users.ox.ac.uk/~ofrcinfo/file_links/mf_papers/1999mf08.pdf){target="_blank"} is titled "An Asymptotic Analysis of an Optimal Hedging Model for Option Pricing with Transaction Costs." The section observes that "the band scales as the cube root of cost, so doubling costs widens it by only 26%". This is the distinguished-limit scaling.
+**Why it appears here.** §4.8's band comes from an asymptotic analysis of an optimal hedging model for option pricing with transaction costs. The section observes that "the band scales as the cube root of cost, so doubling costs widens it by only 26%". This is the distinguished-limit scaling.
 
 **Deeper.** [Whalley and Wilmott (1997)](https://users.ox.ac.uk/~ofrcinfo/file_links/mf_papers/1999mf08.pdf){target="_blank"} is the direct source. [Hodges and Neuberger (1989)](https://www.econbiz.de/Record/optimal-replication-of-contingent-claims-under-transactions-costs-hodges-stewart/10001083702){target="_blank"} cover the utility-maximisation problem of which it is the small-cost limit.
 
@@ -3444,12 +3335,11 @@ Part II — Market microstructure and trading mechanics. §1 sketches why a mark
 
 ## A.13 Inventory models of market making {#a13}
 
-**The idea.** A market maker holding unwanted shares bears risk for every further minute it holds them. The natural defence is to make holding them less likely. The dealer quotes a less attractive price on the side that would add to the position, and a more attractive price on the side that would reduce it. Ho and Stoll formalised this first, for how both quotes should shade against inventory. Avellaneda and Stoikov later gave the idea a usable form. They centre the quotes on a shifted price, not on the market's mid-price. The shift equals the amount a risk-averse dealer with that inventory would accept. The dealer then sets a bid and ask symmetrically around the shifted price.
+**The idea.** A market maker holding unwanted shares bears risk for every further minute it holds them. The natural defence is to make holding them less likely. The dealer quotes a less attractive price on the side that would add to the position, and a more attractive price on the side that would reduce it. The Ho–Stoll model formalises how both quotes should shade against inventory. The Avellaneda–Stoikov model gives the idea a usable form. It centres the quotes on a shifted price, not on the market's mid-price. The shift equals the amount a risk-averse dealer with that inventory would accept. The dealer then sets a bid and ask symmetrically around the shifted price.
 
-**Formally.** Let $y$ be the dealer's current signed inventory in shares (not $q$, which the document reserves for the dividend yield). Let $s$ be the mid-price, $\sigma^2$ the variance of the asset's return, and $a$ the risk-aversion coefficient (A.12). Let $T-t$ be the time left in the trading session. This is a session horizon, distinct from the document's option-expiry $\tau=T-t$. Avellaneda and Stoikov's reservation price is $R(s,t) = s - y\,a\,\sigma^2\,(T-t)$. It lies below the mid when the dealer is long ($y>0$) and above it when short. The gap grows with inventory, risk aversion, variance and remaining time. The dealer then sets bid and ask symmetrically around $R$, not around $s$. The fuller model sets them asymmetrically.
+**Formally.** Let $y$ be the dealer's current signed inventory in shares (not $q$, which the document reserves for the dividend yield). Let $s$ be the mid-price, $\sigma^2$ the variance of the asset's return, and $a$ the risk-aversion coefficient (A.12). Let $T-t$ be the time left in the trading session. This is a session horizon, distinct from the document's option-expiry $\tau=T-t$. The Avellaneda–Stoikov reservation price is $R(s,t) = s - y\,a\,\sigma^2\,(T-t)$. It lies below the mid when the dealer is long ($y>0$) and above it when short. The gap grows with inventory, risk aversion, variance and remaining time. The dealer then sets bid and ask symmetrically around $R$, not around $s$. The fuller model sets them asymmetrically.
 
-**Why it appears here.** §1.2 says: "[Ho and Stoll (1981)](https://ideas.repec.org/a/eee/jfinec/v9y1981i1p47-73.html){target="_blank"} showed how a dealer defends against this risk. A dealer holding unwanted inventory lowers both quotes... [Avellaneda
-and Stoikov (2008)](https://people.orie.cornell.edu/sfs33/LimitOrderBook.pdf){target="_blank"} turned the same idea into the model that most electronic market makers start from. In that model the quotes centre on a reservation price instead of the mid."
+**Why it appears here.** §1.2 says: "A dealer defends against this risk through its quotes. A dealer holding unwanted inventory lowers both quotes... The Avellaneda–Stoikov model, which most electronic market makers start from, builds on the same idea. In that model the quotes centre on a reservation price instead of the mid."
 
 **Deeper.** [Ho and Stoll (1981)](https://ideas.repec.org/a/eee/jfinec/v9y1981i1p47-73.html){target="_blank"}. [Avellaneda and Stoikov (2008)](https://people.orie.cornell.edu/sfs33/LimitOrderBook.pdf){target="_blank"}.
 
@@ -3459,7 +3349,7 @@ and Stoikov (2008)](https://people.orie.cornell.edu/sfs33/LimitOrderBook.pdf){ta
 
 **Formally.** At each of a sequence of times, one trader arrives and buys, sells, or does not trade. With probability $\mu\in(0,1)$ the trader is informed. An informed trader knows the asset's true value $V\in\{V_L,V_H\}$ and trades in the direction it implies. With probability $1-\mu$ the trader is uninformed and buys or sells for reasons unrelated to value. A competitive, zero-profit market maker cannot tell the two apart. By Bayes' rule it sets $\text{ask}=\mathbb E[V\mid\text{buy arrives}]$ and $\text{bid}=\mathbb E[V\mid\text{sell arrives}]$. A buy is relatively more likely when $V=V_H$. So the ask exceeds the unconditional mean and the bid falls short of it. A spread opens with no inventory motive at all.
 
-**Why it appears here.** §1.2 says: "[Glosten and Milgrom (1985)](https://milgrom.people.stanford.edu/wp-content/uploads/1984/09/Bid-Ask-and-Transaction-Prices.pdf){target="_blank"} showed that if informed traders account for some fraction of order flow, a competitive market maker must widen its spread. The spread must be wide enough that its earnings from uninformed traders cover its losses to informed traders." This entry makes that model explicit.
+**Why it appears here.** §1.2 says: "If informed traders account for some fraction of order flow, a competitive market maker must widen its spread. The spread must be wide enough that its earnings from uninformed traders cover its losses to informed traders." This entry makes that model explicit.
 
 **Deeper.** [Glosten and Milgrom (1985)](https://milgrom.people.stanford.edu/wp-content/uploads/1984/09/Bid-Ask-and-Transaction-Prices.pdf){target="_blank"}.
 
@@ -3479,7 +3369,7 @@ and Stoikov (2008)](https://people.orie.cornell.edu/sfs33/LimitOrderBook.pdf){ta
 
 **Formally.** A wholesaler pays a retail broker a per-share (or per-contract) rebate for first refusal on that broker's marketable order flow. The wholesaler then either internalises the order or exposes it to a price-improvement auction. To internalise, it executes against its own book at or better than the National Best Bid and Offer (NBBO). A price-improvement auction is a brief competitive window in which other participants may execute at a price better than the NBBO. The wholesaler's profit is the spread it captures on internalised flow, net of the rebate paid and the cost of hedging the resulting position.
 
-**Why it appears here.** §1.5's flow diagram routes retail orders through "a retail broker" to a "wholesaler or exchange auction... often for payment". It notes that "the same large firms are often both wholesalers and exchange market makers" (§1.4). This entry describes the arrangement that the diagram shows as one arrow.
+**Why it appears here.** §1.5's flow diagram routes retail orders through a retail broker to a wholesaler or exchange auction, often for payment. It notes that "the same large firms are often both wholesalers and exchange market makers" (§1.4). This entry describes the arrangement that the diagram shows as one arrow.
 
 **Deeper.** [SEC (2021)](https://www.sec.gov/files/staff-report-equity-options-market-struction-conditions-early-2021.pdf){target="_blank"} is the report that the main text calls "the best single public description of this structure."
 
@@ -3489,7 +3379,7 @@ and Stoikov (2008)](https://people.orie.cornell.edu/sfs33/LimitOrderBook.pdf){ta
 
 **Formally.** A short seller borrows shares through their broker. The short seller posts cash collateral (typically around 102% of the position's value) and pays an annualised borrow fee $f$ on that value. The lender pays a rebate rate on the posted collateral. The rebate rate equals a reference rate minus $f$. When $f$ exceeds the reference rate, the rebate is negative and the short seller pays net cash to maintain the position. A stock is hard to borrow (HTB) when scarce lendable supply pushes $f$ to a level that materially changes the economics of shorting it. The same holds for positions that implicitly require a short stock position to enforce them, such as the reverse-conversion arbitrage behind put–call parity.
 
-**Why it appears here.** §2.6 says: "Prices can deviate visibly from parity when the stock is hard to borrow. GameStop options in January 2021 are the extreme example. [Hilliard and Hilliard (2023)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3911491){target="_blank"} find that the apparent violations there are largely accounted for by the costs of short selling rather than free money."
+**Why it appears here.** §2.6 says: "Prices can deviate visibly from parity when the stock is hard to borrow. GameStop options in January 2021 are the extreme example. The costs of short selling largely account for the apparent violations there, so the violations do not represent arbitrage profit."
 
 **Deeper.** [Hilliard and Hilliard (2023)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3911491){target="_blank"}. D'Avolio, G. (2002). "The Market for Borrowing Stock." *Journal of Financial Economics* 66(2–3), 271–306, the standard reference on the stock-loan market itself.
 
@@ -3591,7 +3481,7 @@ $$
 
 Here $\overline{RV}_{t-5,t}$ and $\overline{RV}_{t-22,t}$ are the averages of $RV$ over the past 5 and 22 trading days (roughly a week and a month). All three coefficients are typically positive, which reflects persistence at every horizon at once.
 
-**Why it appears here.** §10.2 says: "The standard baseline is a regression of realised volatility on its own recent values at daily, weekly and monthly horizons, augmented with implied volatility such as the VIX. This is the HAR model of [Corsi (2009)](https://statmath.wu.ac.at/~hauser/LVs/FinEtricsQF/References/Corsi2009JFinEtrics_LMmodelRealizedVola.pdf){target="_blank"}." §11.4 then turns this baseline into a test the signal must pass: "build the comparison baseline."
+**Why it appears here.** §10.2 says: "The standard baseline is a regression of realised volatility on its own recent values at daily, weekly and monthly horizons, augmented with implied volatility such as the VIX. This is the HAR model of realised volatility (A.24)." §11.4 then turns this baseline into a test the signal must pass: "build the comparison baseline."
 
 **Deeper.** [Corsi (2009)](https://statmath.wu.ac.at/~hauser/LVs/FinEtricsQF/References/Corsi2009JFinEtrics_LMmodelRealizedVola.pdf){target="_blank"}.
 
@@ -3609,7 +3499,7 @@ QLIKE is non-negative and zero only when $h=\sigma_r^2$. It is asymmetric. It pe
 
 **Why it appears here.** §11.4 Stage 5: "Compare volatility forecasts with a
 loss function that is robust to noise in the realised-volatility proxy, such as
-QLIKE ([Patton, 2011](https://public.econ.duke.edu/~ap172/Patton_vol_proxies_JoE_2011.pdf){target="_blank"})."
+QLIKE."
 
 **Deeper.** [Patton (2011)](https://public.econ.duke.edu/~ap172/Patton_vol_proxies_JoE_2011.pdf){target="_blank"}.
 
@@ -3626,7 +3516,7 @@ $$
 
 Here $\bar d = T^{-1}\sum_t d_t$. The denominator is a heteroskedasticity- and autocorrelation-consistent standard error of the mean (not the document's market depth $D$, an unrelated use of a similar-looking letter). Rejecting $H_0$ means one forecast beats the other by more than sampling noise would produce.
 
-**Why it appears here.** §11.4 Stage 5 says, immediately after QLIKE: "test the difference in accuracy formally ([Diebold and Mariano, 1995](https://www.sas.upenn.edu/~fdiebold/papers/paper68/pa.dm.pdf){target="_blank"})". A candidate gamma feature must pass this test against the HAR baseline (A.24).
+**Why it appears here.** §11.4 Stage 5 says, immediately after QLIKE: "test the difference in accuracy formally, with the Diebold–Mariano test". A candidate gamma feature must pass this test against the HAR baseline (A.24).
 
 **Deeper.** [Diebold and Mariano (1995)](https://www.sas.upenn.edu/~fdiebold/papers/paper68/pa.dm.pdf){target="_blank"}.
 
@@ -3648,7 +3538,7 @@ survey.
 
 **Formally.** Suppose $m$ independent trials each test a true null at significance level $\alpha$. Here $m$ is lowercase, distinct from the document's contract multiplier $M$. The chance that *at least one* trial is falsely significant is $1-(1-\alpha)^m$. This approaches 1 quickly as $m$ grows. Suppose each trial's statistic is, under the null, a draw from a standard normal. Then the *expected maximum* over $m$ independent draws grows like $\sqrt{2\ln m}$, not staying at zero. So the best of $m$ trials must beat this inflated benchmark, not the single-trial null. Two simple corrections restore an honest test. The Bonferroni correction requires $p<\alpha/m$ for any one trial to count. The alternative is explicit deflation by $\sqrt{2\ln m}$.
 
-**Why it appears here.** §11.4 Stage 6 says: "The result must remain supported across reasonable positioning conventions... Count every convention, horizon and threshold you tried, and discount the best result for the number of trials". This entry makes that requirement precise.
+**Why it appears here.** §11.4 Stage 6 says: "The result must remain supported across reasonable positioning conventions... Count every convention, horizon and threshold tried, and discount the best result for the number of trials". This entry makes that requirement precise.
 
 **Deeper.** White, H. (2000). "A Reality Check for Data Snooping." *Econometrica* 68(5), 1097–1126. Harvey, C. R., Liu, Y. & Zhu, H. (2016). "...and the Cross-Section of Expected Returns." *Review of Financial Studies* 29(1), 5–68, the finance-specific treatment.
 

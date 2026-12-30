@@ -40,7 +40,7 @@ Finite-dimensional distributions specify the joint behavior at every finite set 
 
 ---
 
-**How to read this document.** Part I (Sections 1–9) is the main text. Sections 1–5 explain the formal definition of a stochastic process. Each component of the definition has a separate section. Sections 6–8 cover how the definition is used: the two ways to read a process, the finite-dimensional distributions that identify it, and the filtration that almost every application adds. Section 9 applies the definition to five standard processes and collects the equivalences between its objects. Part II, the appendix (Sections A–K), defines the measure-theoretic terms from the beginning. It covers $\sigma$-algebras, measurable spaces, measures, probability spaces, random variables, integration, conditioning, and product spaces. A reader who knows measure theory can skip Part II. A reader who does not can read it first, or consult it whenever Part I uses an unfamiliar term.
+**How to read this document.** Part I (Sections 1–9) is the main text. Sections 1–5 explain the formal definition of a stochastic process. Each component of the definition has a separate section. Sections 6–8 cover how the definition is used: the two ways to read a process, the finite-dimensional distributions that identify it, and the filtration that almost every application adds. Section 9 applies the definition to five standard processes and collects the equivalences between its objects. Part II, the appendix (Sections A–K), defines the measure-theoretic terms from the beginning. It covers $\sigma$-algebras, measurable spaces, measures, probability spaces, random variables, integration, conditioning, and product spaces. A reader who knows measure theory can skip Part II. A reader who does not can read it first, or consult it whenever Part I uses an unfamiliar term. Part II ends with a glossary, a Literature section on the sources, and the list of references. The body does not depend on the Literature section, so a reader can skip it.
 
 **Objectives.** The chapter develops the concepts needed to:
 
@@ -122,7 +122,8 @@ Two notation conventions apply throughout. In this chapter, $\sigma$ appears onl
 - [J. Independence and conditioning](#app-j)
 - [K. Product spaces](#app-k)
 - [Glossary](#glossary)
-- [Further reading](#further-reading)
+- [Literature](#literature)
+- [References](#further-reading)
 
 ---
 
@@ -257,7 +258,7 @@ The condition matters because $\mathbb{P}$ is defined only on $\mathcal{F}$. The
 
 Measurability translates between two kinds of question. A question about values, such as whether the price is below 90, becomes a question about outcomes: which $\omega$ produce a price below 90. Measurability guarantees that $\mathbb{P}$ answers the second question.
 
-**Measurable at each $t$ versus jointly measurable.** The definition requires each $X_t$ to be measurable on its own. That does not make the map $(t, \omega) \mapsto X_t(\omega)$ measurable on $T \times \Omega$. Joint measurability is a strictly stronger property. For an example, take $T = [0,1]$, let $V \subseteq [0,1]$ be a set that has no length ([Section A](#app-a)), and set $X_t(\omega) = 1$ if $t \in V$ and 0 otherwise. Each $X_t$ is constant in $\omega$, so it is measurable, yet no path can be integrated in $t$. For a real-valued process, joint measurability makes every path measurable in time. If the process is non-negative, its time integral is an extended-valued random variable. For an integrable process, the integral is finite almost surely. [Practice] Continuous-time texts usually assume joint measurability rather than derive it. For a real-valued process on a time interval, right-continuous paths imply joint measurability. [Section K](#app-k) defines the $\sigma$-algebra on $T \times \Omega$.
+**Measurable at each $t$ versus jointly measurable.** The definition requires each $X_t$ to be measurable on its own. That does not make the map $(t, \omega) \mapsto X_t(\omega)$ measurable on $T \times \Omega$. Joint measurability is a strictly stronger property. For an example, take $T = [0,1]$, let $V \subseteq [0,1]$ be a set that has no length ([Section A](#app-a)), and set $X_t(\omega) = 1$ if $t \in V$ and 0 otherwise. Each $X_t$ is constant in $\omega$, so it is measurable, yet no path can be integrated in $t$. For a real-valued process, joint measurability makes every path measurable in time. If the process is non-negative, its time integral is an extended-valued random variable. For an integrable process, the integral is finite almost surely. [Practice] Continuous-time theory usually assumes joint measurability instead of deriving it. For a real-valued process on a time interval, right-continuous paths imply joint measurability. [Section K](#app-k) defines the $\sigma$-algebra on $T \times \Omega$.
 
 > ### §5 Key takeaways
 >
@@ -608,7 +609,7 @@ Several objects in this chapter have more than one description, and a few pairs 
 
 Part II defines the terms that Part I uses, starting from sets. Sections A–F build the probability space in steps: sets, $\sigma$-algebras, measurable spaces, measures, and probability spaces. Sections G–I describe the objects defined on it: measurable functions, distributions, and expectation. Sections J and K cover independence, conditioning, and product spaces. A glossary follows.
 
-Each entry starts with the idea in words, gives the formal definition, and then points back to the place in Part I that relies on it. For proofs, [Further reading](#further-reading) lists the standard texts in order of difficulty.
+Each entry starts with the idea in words, gives the formal definition, and then points back to the place in Part I that relies on it. For proofs, [Literature](#literature) describes the standard texts and the measure theory they assume.
 
 Part II uses $(U, \mathcal{U})$ and $(V, \mathcal{V})$ for generic measurable spaces, so that $X$ stays reserved for random variables and processes.
 
@@ -738,7 +739,7 @@ The probability measure $\mathbb{P}$ of [§2](#probability-space) is a measure o
 
 A probability space is a measure space whose total size is one, with the sizes read as probabilities.
 
-**Definition.** A **probability space** is a measure space $(\Omega, \mathcal{F}, \mathbb{P})$ with $\mathbb{P}(\Omega) = 1$. The axioms are $\mathbb{P}(A) \ge 0$ for all $A \in \mathcal{F}$, $\mathbb{P}(\Omega) = 1$, and $\mathbb{P}$ is countably additive over disjoint sequences. In modern form, these are the axioms of [Kolmogorov (1933)](https://archive.org/details/kolmogorov_202112){target="_blank"}. He stated finite additivity plus a continuity axiom, which together amount to countable additivity.
+**Definition.** A **probability space** is a measure space $(\Omega, \mathcal{F}, \mathbb{P})$ with $\mathbb{P}(\Omega) = 1$. The axioms are $\mathbb{P}(A) \ge 0$ for all $A \in \mathcal{F}$, $\mathbb{P}(\Omega) = 1$, and $\mathbb{P}$ is countably additive over disjoint sequences. In modern form, these are the Kolmogorov axioms. The original 1933 statement uses finite additivity plus a continuity axiom, which together amount to countable additivity ([Kolmogorov, 1933](https://archive.org/details/kolmogorov_202112){target="_blank"}).
 
 Probability uses the following names for the components of a normalized measure space:
 
@@ -751,7 +752,7 @@ Probability uses the following names for the components of a normalized measure 
 
 Two definitions describe events of probability zero. A **null set** is an event $A$ with $\mathbb{P}(A) = 0$. A statement holds **almost surely** (a.s.) if the outcomes where it fails lie inside a null set. Almost-sure statements allow exceptional outcomes with total probability zero. The space of continuous paths that carries Brownian motion ([§9](#instantiated)) contains smooth paths, such as the constant path at zero. The theorem that Brownian paths are nowhere differentiable therefore cannot hold for every outcome. It shows instead that the outcomes where it fails, taken together, form a null set.
 
-Completeness determines whether subsets of null sets are measurable. A measure space is **complete** if every subset of a null set is measurable, with measure zero. The probability axioms allow incomplete spaces. Completing a space makes every subset of a null set measurable without changing the probabilities of existing events. [Practice] Authors conventionally complete probability spaces. Continuous-time texts usually also assume that $\mathcal{F}_0$ contains every null set and that the filtration is right-continuous, meaning $\mathcal{F}_t = \bigcap_{u > t} \mathcal{F}_u$. Together these two assumptions are called the **usual conditions**. Completeness of the filtration ensures that a measurable modification of an adapted process remains adapted, even when its exceptional null set depends on time ([§7](#fdd)).
+Completeness determines whether subsets of null sets are measurable. A measure space is **complete** if every subset of a null set is measurable, with measure zero. The probability axioms allow incomplete spaces. Completing a space makes every subset of a null set measurable without changing the probabilities of existing events. [Practice] Completing probability spaces is the usual convention. Continuous-time theory usually also assumes that $\mathcal{F}_0$ contains every null set and that the filtration is right-continuous, meaning $\mathcal{F}_t = \bigcap_{u > t} \mathcal{F}_u$. Together these two assumptions are called the **usual conditions**. Completeness of the filtration ensures that a measurable modification of an adapted process remains adapted, even when its exceptional null set depends on time ([§7](#fdd)).
 
 ### Sets, measurable spaces, and probability spaces
 
@@ -909,27 +910,33 @@ Part I relied on this construction in two places.
 
 ---
 
-## Further reading {#further-reading}
+## Literature {#literature}
 
-All of the material in this chapter is standard. The texts below supply the proofs, ordered roughly by how much measure theory they assume.
+The body does not depend on this section. The material in this chapter is standard, and the texts below supply the proofs.
 
-**The measure-theoretic foundation.**
+§§1–9 and Sections A–K: for the measure theory, [Williams (1991)](https://doi.org/10.1017/CBO9780511813658){target="_blank"} gives an introduction to the prerequisites of Part II. Its first hundred pages or so cover $\sigma$-algebras, measure, integration and conditional expectation, and the rest covers discrete-time martingales. [Billingsley (2012)](https://www.wiley.com/en-us/Probability+and+Measure,+Anniversary+Edition-p-9781118122372){target="_blank"} is a graduate reference with more detailed constructions and proofs. [Durrett (2019)](https://sites.math.duke.edu/~rtd/PTE/pte.html){target="_blank"} covers the same ground, then continues into Brownian motion and martingales, and its author posts the full text free.
 
-- **Williams, D. (1991).** [*Probability with Martingales.*](https://doi.org/10.1017/CBO9780511813658) Cambridge University Press. — An introduction that develops the measure-theoretic prerequisites used in Part II. It covers $\sigma$-algebras, measure, integration, and conditional expectation in about a hundred pages. The rest covers discrete-time martingales.
-- **Billingsley, P. (2012).** [*Probability and Measure*, Anniversary ed.](https://www.wiley.com/en-us/Probability+and+Measure,+Anniversary+Edition-p-9781118122372) Wiley. [[paywalled]] — A graduate reference for measure theory. It provides detailed constructions and proofs beyond the introductory treatment in Williams.
-- **Durrett, R. (2019).** [*Probability: Theory and Examples*, 5th ed.](https://sites.math.duke.edu/~rtd/PTE/pte.html) Cambridge University Press. — Covers the same ground, then continues into Brownian motion and martingales. The author posts the full text free. The text provides proofs for the topics introduced here.
+§§1–8: for processes, [Çınlar (2011)](https://doi.org/10.1007/978-0-387-87859-1){target="_blank"} introduces them alongside their measure-theoretic foundations, an approach similar to the one in this chapter. [Kallenberg (2021)](https://doi.org/10.1007/978-3-030-61871-1){target="_blank"} assumes familiarity with measure-theoretic probability. It states the Kolmogorov extension theorem, the Kolmogorov–Chentsov continuity criterion and the Doob–Dynkin lemma in their general forms. For stochastic differential equations and the Itô calculus, which build on the objects defined here, the introduction is [Øksendal (2003)](https://doi.org/10.1007/978-3-642-14394-6){target="_blank"}. Its treatment emphasizes applications more than measure-theoretic constructions.
 
-**Stochastic processes.**
+Section F: the historical source is [Kolmogorov (1933)](https://archive.org/details/kolmogorov_202112){target="_blank"}, the monograph that made probability a branch of measure theory and the source of the axioms.
 
-- **Çınlar, E. (2011).** [*Probability and Stochastics.*](https://doi.org/10.1007/978-0-387-87859-1) Springer, Graduate Texts in Mathematics 261. [[paywalled]] — Introduces processes alongside their measure-theoretic foundations, following an approach similar to this chapter.
-- **Kallenberg, O. (2021).** [*Foundations of Modern Probability*, 3rd ed.](https://doi.org/10.1007/978-3-030-61871-1) Springer. [[paywalled]] — A reference that assumes familiarity with measure-theoretic probability. It states the Kolmogorov extension theorem ([§7](#fdd)), the Kolmogorov–Chentsov continuity criterion, and the Doob–Dynkin lemma ([Section G](#app-g)) in their general forms.
-- **Øksendal, B. (2003).** [*Stochastic Differential Equations: An Introduction with Applications*, 6th ed.](https://doi.org/10.1007/978-3-642-14394-6) Springer. [[paywalled]] — An introduction to stochastic differential equations using the objects defined here. It covers the Itô calculus, which builds on them. Its treatment emphasizes stochastic calculus and applications rather than detailed measure-theoretic constructions.
+**Recommended reading**
 
-**The historical source.**
+1. [Williams (1991)](https://doi.org/10.1017/CBO9780511813658){target="_blank"}, for the measure-theoretic foundation.
+2. [Çınlar (2011)](https://doi.org/10.1007/978-0-387-87859-1){target="_blank"}, for stochastic processes.
+3. [Durrett (2019)](https://sites.math.duke.edu/~rtd/PTE/pte.html){target="_blank"}, as the free alternative to both.
 
-- **Kolmogorov, A. N. (1933).** [*Grundbegriffe der Wahrscheinlichkeitsrechnung*](https://archive.org/details/kolmogorov_202112) (trans. *Foundations of the Theory of Probability*, Chelsea, 1956). Springer. — The monograph that made probability a branch of measure theory. It is the source of the axioms in [Section F](#app-f).
+---
 
-**Recommended sequence.** Recommendation: [Williams (1991)](https://doi.org/10.1017/CBO9780511813658){target="_blank"} for the foundation, then [Çınlar (2011)](https://doi.org/10.1007/978-0-387-87859-1){target="_blank"} for processes. [Durrett (2019)](https://sites.math.duke.edu/~rtd/PTE/pte.html){target="_blank"} is the free alternative to both.
+## References {#further-reading}
+
+- **Billingsley, P. (2012).** [*Probability and Measure*, Anniversary ed.](https://www.wiley.com/en-us/Probability+and+Measure,+Anniversary+Edition-p-9781118122372) Wiley. [[paywalled]]
+- **Çınlar, E. (2011).** [*Probability and Stochastics.*](https://doi.org/10.1007/978-0-387-87859-1) Springer, Graduate Texts in Mathematics 261. [[paywalled]]
+- **Durrett, R. (2019).** [*Probability: Theory and Examples*, 5th ed.](https://sites.math.duke.edu/~rtd/PTE/pte.html) Cambridge University Press.
+- **Kallenberg, O. (2021).** [*Foundations of Modern Probability*, 3rd ed.](https://doi.org/10.1007/978-3-030-61871-1) Springer. [[paywalled]]
+- **Kolmogorov, A. N. (1933).** [*Grundbegriffe der Wahrscheinlichkeitsrechnung*](https://archive.org/details/kolmogorov_202112) (trans. *Foundations of the Theory of Probability*, Chelsea, 1956). Springer.
+- **Øksendal, B. (2003).** [*Stochastic Differential Equations: An Introduction with Applications*, 6th ed.](https://doi.org/10.1007/978-3-642-14394-6) Springer. [[paywalled]]
+- **Williams, D. (1991).** [*Probability with Martingales.*](https://doi.org/10.1017/CBO9780511813658) Cambridge University Press.
 
 ---
 

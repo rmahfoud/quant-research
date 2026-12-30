@@ -44,15 +44,15 @@ The chapter recommends a return-consistent research series, current contract pri
 
 This chapter explains futures starting from the contract. It covers what the specification sheet says and why the futures price differs from the spot price. It covers where a futures position's return comes from and what rolling does and does not cost. It shows how to turn a sequence of expiring contracts into a usable price history. It also shows how margin and leverage work and what micro contracts change for a small account. Carry is the return a futures position earns if nothing happens. It recurs throughout the chapter, because it is the part of the return that a trader can see in advance.
 
-**How to read this chapter.** §1 gives the concepts: the contract, the three ideas the rest depends on, and one position followed for a quarter. §2 explains a contract specification, with a reference table of the contracts an individual is most likely to trade. §3 gives the history, and §4 is the bibliography. §5 and §6 cover the economics: what sets the futures price, and what a futures position earns. §7 to §10 cover the mechanics: rolling, continuous price series, margin, and micro contracts and position sizing. §11 turns carry into a trading input. §12 shows that most of the chapter reduces to a handful of identities. §13 is the implementation: the data needed and about 60 lines of code. §14 catalogues how things go wrong, with case studies, and §15 is the synthesis.
+**How to read this chapter.** §1 gives the concepts: the contract, the three ideas the rest depends on, and one position followed for a quarter. §2 explains a contract specification, with a reference table of the contracts an individual is most likely to trade. §3 and §4 cover the economics: what sets the futures price, and what a futures position earns. §5 to §8 cover the mechanics: rolling, continuous price series, margin, and micro contracts and position sizing. §9 turns carry into a trading input. §10 shows that most of the chapter reduces to a handful of identities. §11 is the implementation: the data needed and about 60 lines of code. §12 catalogues how things go wrong, with case studies, and §13 is the synthesis. §14 says where the ideas come from, and a reader can skip it because the body does not depend on it. §15 lists the references.
 
 Different readers can start in different places.
 
 - Readers who already trade futures and want the parts that are usually skipped
-  should read §1.1, §6.3, §8.4 and §9.3.
-- Readers about to place a first futures trade should read §1, §2, §9 and §10
-  first, and §7 before the first expiry.
-- Readers who build backtests should read §7.5, §8 and §13, which change
+  should read §1.1, §4.3, §6.4 and §7.3.
+- Readers about to place a first futures trade should read §1, §2, §7 and §8
+  first, and §5 before the first expiry.
+- Readers who build backtests should read §5.5, §6 and §11, which change
   results.
 
 Appendix A defines the market and statistical terms that the main text uses, in dependency order.
@@ -67,7 +67,7 @@ Appendix A defines the market and statistical terms that the main text uses, in 
 - measure carry in each asset class, and use it as a signal or as a breakeven.
 
 **Relationship to the other notes.**
-[Systematic Trading Strategies](systematic_strategies.html) treats carry as a strategy family and computes the minimum account size for a diversified futures portfolio. This chapter supplies the mechanics that both rely on. [Trend-Following in Financial Markets](trend_following.html) uses futures throughout. It summarises the stitching problem that §8 treats in full. [Bonds and Bond Markets](bond_markets.html) covers Treasury futures, the cheapest-to-deliver bond and the cash–futures basis trade, which §5.2 only sketches. [Implied Volatility](implied_volatility.html) explains the VIX, the index on which VIX futures settle. [Value at Risk](value_at_risk.html) explains the risk measure that exchanges use to set margin. Each note can be read on its own.
+[Systematic Trading Strategies](systematic_strategies.html) treats carry as a strategy family and computes the minimum account size for a diversified futures portfolio. This chapter supplies the mechanics that both rely on. [Trend-Following in Financial Markets](trend_following.html) uses futures throughout. It summarises the stitching problem that §6 treats in full. [Bonds and Bond Markets](bond_markets.html) covers Treasury futures, the cheapest-to-deliver bond and the cash–futures basis trade, which §3.2 only sketches. [Implied Volatility](implied_volatility.html) explains the VIX, the index on which VIX futures settle. [Value at Risk](value_at_risk.html) explains the risk measure that exchanges use to set margin. Each note can be read on its own.
 
 **Where the numbers come from.** Contract specifications are the exchanges' own. They were checked against the exchanges' published pages in 2026. Specifications change, and §2.3 says how to check them. Worked examples use round illustrative prices, not quotes. The chapter labels a worked example **[Computed]** when the number follows from the chapter's own arithmetic. The three figures use stylised or simulated markets, not market data, because each one illustrates a mechanism rather than a history. Their generators are
 [`figures/fm_*.py`](https://github.com/rmahfoud/quant-research/tree/master/figures){target="_blank"}
@@ -87,7 +87,7 @@ This chapter adds a fifth tag:
 
 - **[Computed]** — arithmetic from the chapter's own worked examples.
 
-Tags appear only where the status changes what a reader should do. A tag governs the sentence or clause it opens. Untagged sentences are definitions, derivations, or contract terms. They follow from the stated definitions, assumptions or contract rules. The dated events in the history of §3 are also untagged. The chapter sources each one where it recurs later.
+Tags appear only where the status changes what a reader should do. A tag governs the sentence or clause it opens. Untagged sentences are definitions, derivations, or contract terms. They follow from the stated definitions, assumptions or contract rules. Sentences that report dated historical events also carry no tag.
 
 ---
 
@@ -98,41 +98,41 @@ unless stated otherwise.
 
 | Symbol | Meaning | Defined in |
 |---|---|---|
-| $S_t$ | **Spot price** of the underlying at time $t$: the price for immediate delivery, or the index level | §1.5, §5.1 |
+| $S_t$ | **Spot price** of the underlying at time $t$: the price for immediate delivery, or the index level | §1.5, §3.1 |
 | $F_t(T)$; $F_t$ | **Futures price** at time $t$ of the contract that expires at $T$; the futures price of whichever contract is held | §1.2, §1.5 |
 | $\tau = T - t$ | **Time to expiry**, in years | §1.5 |
-| $F^{(1)}, F^{(2)}, \dots$ | Prices of the first contract (the nearest, or after a roll date the contract held), the second, and so on | §6.2 |
-| $T_1 < T_2 < \dots$; $\tau_1 < \tau_2 < \dots$ | Their expiries, and their times to expiry | §6.2, §11.1 |
-| $r$ | **Financing rate**: the risk-free rate, or the **repo** rate on a loan secured by the asset itself | §1.5, §5.1 |
-| $q$ | **Income yield** the asset pays its holder: dividends, coupons, or a foreign interest rate | §1.5, §5.1 |
-| $u$ | **Storage cost**: warehousing and insurance | §5.1 |
-| $y$ | **Convenience yield**: the implicit benefit of having the physical commodity on hand | §5.1 |
-| $c = r + u - q - y$ | **Net cost of carry**: positive when holding the asset costs money, negative when it pays | §1.5, §5.1 |
-| $c_t(T)$ | Observed slope of the curve: the annualised log gap between a contract and spot | §6.2 |
-| $\kappa = -c$ | **Carry**: the return a long futures position earns per year if spot does not move and the curve keeps its slope | §1.5, §6.2 |
-| $U$; $I$ | Storage cost and income in dollars, rather than as yields | §5.1, §5.6 |
-| $F_t - S_t$ | The **basis** (§12.3 lists the other things "basis" means) | §5.4 |
-| $\pi_t(T)$ | **Risk premium** in price units: the profit a long position expects for bearing the risk | §5.4 |
-| $r^{\text{impl}}$; $r^{\text{bill}}$ | Implied financing rate of an index future; Treasury bill rate (simple) | §5.2; §6.1 |
+| $F^{(1)}, F^{(2)}, \dots$ | Prices of the first contract (the nearest, or after a roll date the contract held), the second, and so on | §4.2 |
+| $T_1 < T_2 < \dots$; $\tau_1 < \tau_2 < \dots$ | Their expiries, and their times to expiry | §4.2, §9.1 |
+| $r$ | **Financing rate**: the risk-free rate, or the **repo** rate on a loan secured by the asset itself | §1.5, §3.1 |
+| $q$ | **Income yield** the asset pays its holder: dividends, coupons, or a foreign interest rate | §1.5, §3.1 |
+| $u$ | **Storage cost**: warehousing and insurance | §3.1 |
+| $y$ | **Convenience yield**: the implicit benefit of having the physical commodity on hand | §3.1 |
+| $c = r + u - q - y$ | **Net cost of carry**: positive when holding the asset costs money, negative when it pays | §1.5, §3.1 |
+| $c_t(T)$ | Observed slope of the curve: the annualised log gap between a contract and spot | §4.2 |
+| $\kappa = -c$ | **Carry**: the return a long futures position earns per year if spot does not move and the curve keeps its slope | §1.5, §4.2 |
+| $U$; $I$ | Storage cost and income in dollars, rather than as yields | §3.1, §3.6 |
+| $F_t - S_t$ | The **basis** (§10.3 lists the other things "basis" means) | §3.4 |
+| $\pi_t(T)$ | **Risk premium** in price units: the profit a long position expects for bearing the risk | §3.4 |
+| $r^{\text{impl}}$; $r^{\text{bill}}$ | Implied financing rate of an index future; Treasury bill rate (simple) | §3.2; §4.1 |
 | $m$ | Contract **multiplier**: dollars per point of the futures price (50 for the E-mini S&P 500, 1,000 for crude oil quoted per barrel) | §1.2 |
 | $N$ | Number of contracts, signed: positive for long, negative for short | §1.2 |
 | $N m F_t$ | **Notional**, or **exposure**, of a position | §1.5 |
 | $h$; $mh$ | **Tick**, the minimum price change; **tick value** in dollars | §2.6 |
-| $A$ | Account **equity**, in dollars | §9.1 |
-| $M^{\mathrm{M}}$ | **Maintenance margin** per contract | §9.1 |
-| $\mu = M^{\mathrm{M}} / (m F_t)$ | Maintenance margin as a fraction of one contract's notional | §9.1 |
-| $L = \lvert N\rvert m F_t / A$ | **Notional leverage** | §9.1 |
-| $x^\star$ | Adverse price move, as a fraction, that takes an account to liquidation | §9.1 |
-| $\sigma$; $\sigma^\star$ | Annualised volatility of a contract's percentage returns; annual volatility the account targets | §10.2 |
-| $w$ | Share of the risk budget given to one market | §10.2 |
-| $N^\star$ | Ideal, unrounded number of contracts that the risk budget implies | §10.2 |
-| $b$ | Half-width of the no-trade buffer around $N^\star$ | §10.4 |
-| $s$ | Trading signal, scaled to lie between −1 and 1 | §12.1 |
-| $\Delta$; $\Delta x$ | Short holding period, in years; change in $x$ over it | §1.5, §6.1 |
-| $E_t[\cdot]$ | Expectation given the information available at $t$ | §5.4 |
+| $A$ | Account **equity**, in dollars | §7.1 |
+| $M^{\mathrm{M}}$ | **Maintenance margin** per contract | §7.1 |
+| $\mu = M^{\mathrm{M}} / (m F_t)$ | Maintenance margin as a fraction of one contract's notional | §7.1 |
+| $L = \lvert N\rvert m F_t / A$ | **Notional leverage** | §7.1 |
+| $x^\star$ | Adverse price move, as a fraction, that takes an account to liquidation | §7.1 |
+| $\sigma$; $\sigma^\star$ | Annualised volatility of a contract's percentage returns; annual volatility the account targets | §8.2 |
+| $w$ | Share of the risk budget given to one market | §8.2 |
+| $N^\star$ | Ideal, unrounded number of contracts that the risk budget implies | §8.2 |
+| $b$ | Half-width of the no-trade buffer around $N^\star$ | §8.4 |
+| $s$ | Trading signal, scaled to lie between −1 and 1 | §10.1 |
+| $\Delta$; $\Delta x$ | Short holding period, in years; change in $x$ over it | §1.5, §4.1 |
+| $E_t[\cdot]$ | Expectation given the information available at $t$ | §3.4 |
 | $\ln$ | Natural logarithm; returns written $\Delta \ln F$ are log returns | §1.5 |
 
-Three notes on reading the symbols. First, $c$ has two readings. In the cost-of-carry model, it is $r + u - q - y$. From §6.2 on, in the second identity of §1.5 and in §5.3, $c_t(T)$ is the observed slope of the curve. The two are equal when the cost-of-carry relation holds. Second, the chapter writes the period $\Delta$ after a rate that it multiplies. So $\kappa\,\Delta$ is the carry earned over the period, not a change in $\kappa$. Third, the chapter follows the collection's reserved letters. $S_t$ is always the spot price, $r$ the financing rate, and $\sigma$ a volatility.
+Three notes on reading the symbols. First, $c$ has two readings. In the cost-of-carry model, it is $r + u - q - y$. From §4.2 on, in the second identity of §1.5 and in §3.3, $c_t(T)$ is the observed slope of the curve. The two are equal when the cost-of-carry relation holds. Second, the chapter writes the period $\Delta$ after a rate that it multiplies. So $\kappa\,\Delta$ is the carry earned over the period, not a change in $\kappa$. Third, the chapter follows the collection's reserved letters. $S_t$ is always the spot price, $r$ the financing rate, and $\sigma$ a volatility.
 
 ---
 
@@ -142,19 +142,19 @@ Three notes on reading the symbols. First, $c$ has two readings. In the cost-of-
 
 1. [What a futures contract is](#1-what-a-futures-contract-is)
 2. [Reading a contract specification](#2-reading-a-contract-specification)
-3. [How futures markets evolved](#3-how-futures-markets-evolved)
-4. [Foundational references](#4-foundational-references)
-5. [The futures price: cost of carry and the term structure](#5-the-futures-price)
-6. [Where a futures return comes from](#6-where-a-futures-return-comes-from)
-7. [Rolling](#7-rolling)
-8. [Continuous price series](#8-continuous-price-series)
-9. [Margin and leverage](#9-margin-and-leverage)
-10. [Micro contracts and sizing a small account](#10-micro-contracts-and-sizing)
-11. [Carry as a trading signal](#11-carry-as-a-trading-signal)
-12. [Taxonomy and equivalences](#12-taxonomy-and-equivalences)
-13. [Building it: data, calendars and code](#13-building-it)
-14. [Failure modes and case studies](#14-failure-modes-and-case-studies)
-15. [Synthesis](#15-synthesis)
+3. [The futures price: cost of carry and the term structure](#5-the-futures-price)
+4. [Where a futures return comes from](#6-where-a-futures-return-comes-from)
+5. [Rolling](#7-rolling)
+6. [Continuous price series](#8-continuous-price-series)
+7. [Margin and leverage](#9-margin-and-leverage)
+8. [Micro contracts and sizing a small account](#10-micro-contracts-and-sizing)
+9. [Carry as a trading signal](#11-carry-as-a-trading-signal)
+10. [Taxonomy and equivalences](#12-taxonomy-and-equivalences)
+11. [Building it: data, calendars and code](#13-building-it)
+12. [Failure modes and case studies](#14-failure-modes-and-case-studies)
+13. [Synthesis](#15-synthesis)
+14. [Literature](#literature)
+15. [References](#4-foundational-references)
 
 - [Appendix A. Concepts and prerequisites](#appendix-a-concepts-and-prerequisites)
 
@@ -168,14 +168,14 @@ Futures differ from shares in pricing, settlement and collateral requirements. T
 
 | The intuition | What is true | Where |
 |---|---|---|
-| The futures price is the market's forecast of the future spot price | For anything that can be stored or financed, the futures price is mostly today's spot price plus the cost of carrying the asset to expiry. Only a few contracts, such as VIX futures, price a forecast, and that forecast is biased | §5 |
-| Contango loses money at the roll, when the trader "sells low and buys high" | The roll swaps one contract for another at market prices and has no value of its own. The trader pays the cost of contango every day, as the contract held drifts down toward spot | §6.3 |
-| Contango is bearish and backwardation bullish | The slope gives the carry, the return if spot does not move. A market in contango can rally, and a backwardated one can collapse. The slope is a cost or a credit, not a direction | §5.4, §6.2 |
-| Buying a contract costs the margin | Buying a contract requires no payment. Margin is a deposit that still belongs to the trader and can earn interest. The exposure is the full notional value | §1.2, §9 |
-| Futures are leveraged, so they are dangerous | Leverage is notional exposure divided by equity, and the trader chooses it. One E-mini contract held against 330,000 dollars of cash is unlevered | §9.3 |
-| A continuous futures chart is a price history | A continuous chart is a construction. Each method preserves one property and breaks another, and some show prices that never traded, including negative ones | §8 |
-| An index future tracks the index | An index future tracks the index's total return, dividends included, minus a financing rate | §5.2, §6.2 |
-| Micro contracts are a cheap way to trade | Per dollar of exposure, micros cost more to trade. Their benefit is granularity | §10 |
+| The futures price is the market's forecast of the future spot price | For anything that can be stored or financed, the futures price is mostly today's spot price plus the cost of carrying the asset to expiry. Only a few contracts, such as VIX futures, price a forecast, and that forecast is biased | §3 |
+| Contango loses money at the roll, when the trader "sells low and buys high" | The roll swaps one contract for another at market prices and has no value of its own. The trader pays the cost of contango every day, as the contract held drifts down toward spot | §4.3 |
+| Contango is bearish and backwardation bullish | The slope gives the carry, the return if spot does not move. A market in contango can rally, and a backwardated one can collapse. The slope is a cost or a credit, not a direction | §3.4, §4.2 |
+| Buying a contract costs the margin | Buying a contract requires no payment. Margin is a deposit that still belongs to the trader and can earn interest. The exposure is the full notional value | §1.2, §7 |
+| Futures are leveraged, so they are dangerous | Leverage is notional exposure divided by equity, and the trader chooses it. One E-mini contract held against 330,000 dollars of cash is unlevered | §7.3 |
+| A continuous futures chart is a price history | A continuous chart is a construction. Each method preserves one property and breaks another, and some show prices that never traded, including negative ones | §6 |
+| An index future tracks the index | An index future tracks the index's total return, dividends included, minus a financing rate | §3.2, §4.2 |
+| Micro contracts are a cheap way to trade | Per dollar of exposure, micros cost more to trade. Their benefit is granularity | §8 |
 
 ## 1.2 The contract: an agreement, settled every day
 
@@ -196,12 +196,12 @@ $$
 on trading day $t$, where $F_t$ is that day's settlement price and $F_{t-1}$ the previous day's. For a long position ($N > 0$), the amount is negative when the futures price fell, and a negative amount is a payment. Daily settlement resets the contract's value to zero every evening. The exchange marks the position to the new settlement price and measures the next day's gain or loss from there. A trader who holds a contract overnight therefore holds an exposure to the next day's price change. The trader does not hold an asset with a value.
 
 Most contracts never reach delivery. Traders close them, or **roll** them into a
-later contract (§7), before expiry. Only a small fraction, commonly put at under
+later contract (§5), before expiry. Only a small fraction, commonly put at under
 2%, ends in physical delivery. A contract that reaches expiry settles in one of
 two ways:
 
 - **Physical delivery.** The short delivers the commodity, bond or currency, and the long pays the final settlement price for it. Examples include barrels of crude oil at Cushing, Oklahoma. They also include Treasury notes from a deliverable basket and euros paid into a bank account.
-- **Cash settlement.** No goods change hands. The exchange computes the final variation-margin payment against a reference price, such as the opening prices of the 500 stocks in the S&P 500 on expiry morning.
+- **Cash settlement.** No goods change hands. The exchange computes the final variation-margin payment against a reference price, such as the opening prices of the 500 stocks in the S&P 500 on expiry morning. Cash settlement makes futures possible on underlyings that are impractical or impossible to deliver, such as a stock index or the VIX.
 
 ## 1.3 Who stands behind it
 
@@ -219,11 +219,11 @@ flowchart LR
 
 The clearing house replaces the credit exposures between pairs of traders with one exposure from each trader to itself. It protects itself with three resources: margin, a guarantee fund contributed by its members, and its own capital. If a member defaults, these absorb the losses in a fixed order called the **default waterfall**. First come the defaulter's own margin and its share of the guarantee fund. Next comes a tranche of the clearing house's capital. Last come the other members' shares of the fund.
 
-An FCM must keep customer money in **segregated accounts**, separate from the firm's own money. **[Fact]** This protection is strong but not absolute. When MF Global failed in October 2011, about 1.6 billion dollars of segregated customer money was missing. Customers recovered the full amount only years later. An individual has direct exposure to the broker’s handling of customer funds (§14.2).
+An FCM must keep customer money in **segregated accounts**, separate from the firm's own money. **[Fact]** This protection is strong but not absolute. When MF Global failed in October 2011, about 1.6 billion dollars of segregated customer money was missing. Customers recovered the full amount only years later. An individual has direct exposure to the broker’s handling of customer funds (§12.2).
 
 ## 1.4 Forward versus futures
 
-A **forward** is the same agreement made privately between two parties. It has no exchange and no daily settlement. The losing party pays the whole loss at expiry. If interest rates were known in advance, forward and futures prices would be identical ([Cox, Ingersoll & Ross, 1981](https://doi.org/10.1016/0304-405X(81)90002-7){target="_blank"}). The two prices differ only when interest rates move with the futures price.
+A **forward** is the same agreement made privately between two parties. It has no exchange and no daily settlement. The losing party pays the whole loss at expiry. If interest rates were known in advance, forward and futures prices would be identical. The two prices differ only when interest rates move with the futures price.
 
 Suppose the futures price tends to rise when rates rise. The long then receives variation margin when rates are high, so the long can invest it at a high rate. The long pays variation margin when rates are low, so the long can borrow cheaply to fund it. That timing has value to the long, so the futures price settles above the forward price. If the futures price tends to fall when rates rise, the futures price settles below the forward price.
 
@@ -241,7 +241,7 @@ $$
 F_t(T) \;=\; S_t\, e^{c\,\tau}, \qquad c = r + u - q - y .
 $$
 
-Financing and storage raise the cost of holding the asset, which puts the futures price above spot. Income and convenience lower that cost, which puts the futures price below spot. The sign of $c$ therefore decides whether the curve slopes up (**contango**) or down (**backwardation**). For assets that cannot be stored, such as electricity or the VIX, this relation fails. There the futures price is an expectation adjusted by a risk premium (§5.4).
+Financing and storage raise the cost of holding the asset, which puts the futures price above spot. Income and convenience lower that cost, which puts the futures price below spot. The sign of $c$ therefore decides whether the curve slopes up (**contango**) or down (**backwardation**). For assets that cannot be stored, such as electricity or the VIX, this relation fails. There the futures price is an expectation adjusted by a risk premium (§3.4).
 
 2. The return: spot move plus carry. Over a short period $\Delta$, a futures position earns three components. They are the log return of the spot price, the carry, and a term for any change in the slope of the curve:
 
@@ -249,15 +249,15 @@ $$
 \Delta \ln F \;=\; \Delta \ln S \;+\; \kappa_t\,\Delta \;+\; (c_{t+\Delta} - c_t)(\tau - \Delta) .
 $$
 
-Carry, $\kappa_t = -c_t$, is the part of the return known in advance. It is what the position earns if nothing else happens. In contango, carry is negative. The position pays it daily, as the contract converges to spot, and not at the roll (§6). The last term is the change in the slope $c$ over the period, multiplied by the time the contract has left to expiry. A steeper or flatter curve therefore moves a distant contract more than a near one. The term is small for a contract a few weeks from expiry. The equation is an exact identity when $c$ is the observed slope of the curve, rather than the model's $r + u - q - y$ (§6.2).
+Carry, $\kappa_t = -c_t$, is the part of the return known in advance. It is what the position earns if nothing else happens. In contango, carry is negative. The position pays it daily, as the contract converges to spot, and not at the roll (§4). The last term is the change in the slope $c$ over the period, multiplied by the time the contract has left to expiry. A steeper or flatter curve therefore moves a distant contract more than a near one. The term is small for a contract a few weeks from expiry. The equation is an exact identity when $c$ is the observed slope of the curve, rather than the model's $r + u - q - y$ (§4.2).
 
-3. The collateral: exposure is notional, margin is a bond. A futures position is exposure to $N m F$ dollars of the underlying, acquired with no money. The trader's cash, including the margin deposit, stays the trader's. It can earn interest separately, provided it sits in Treasury bills or with a broker that pays interest (§9.5). A fully collateralised futures position is one backed by cash equal to its notional. It earns
+3. The collateral: exposure is notional, margin is a bond. A futures position is exposure to $N m F$ dollars of the underlying, acquired with no money. The trader's cash, including the margin deposit, stays the trader's. It can earn interest separately, provided it sits in Treasury bills or with a broker that pays interest (§7.5). A fully collateralised futures position is one backed by cash equal to its notional. It earns
 
 $$
 \text{total return} \;=\; \text{interest on the collateral} \;+\; \text{futures excess return},
 $$
 
-where the **futures excess return** is the change in the futures price as a fraction of the notional, $\Delta F / F$ (§6.1). Leverage is then a choice the trader makes through the number of contracts. It is not a feature of the instrument. Margin caps the leverage a trader may take and determines when the broker forces the trader out. Margin does not measure risk (§9).
+where the **futures excess return** is the change in the futures price as a fraction of the notional, $\Delta F / F$ (§4.1). Leverage is then a choice the trader makes through the number of contracts. It is not a feature of the instrument. Margin caps the leverage a trader may take and determines when the broker forces the trader out. Margin does not measure risk (§7).
 
 The first identity says what a buyer pays for. The second says what the position earns. The third says how much exposure the account holds and what can force the account to close it. Every later section elaborates one of the three.
 
@@ -303,7 +303,7 @@ The contract converged toward the index a little every day.
 Meanwhile the account's cash earned interest. Count only the part that matches
 the notional, 98,046 dollars, because that is what an investor buying the stocks
 would have spent. The remaining 1,954 dollars earns the same interest either way.
-Assume the margin cash also earns the bill rate (§9.5). The collateral then
+Assume the margin cash also earns the bill rate (§7.5). The collateral then
 earned $98{,}046 \times 3.75\% \times 72/365 = 725$ dollars of interest. This
 figure uses simple interest, the way a money-market fund pays it. Continuous
 compounding, the convention of the price formula, adds about 3 dollars over a
@@ -325,10 +325,10 @@ The table separates a futures contract from six instruments that people often co
 |---|---|
 | An option | Both sides are obliged to trade. The payoff is linear in the price, with no premium and no limit on the loss |
 | A loan or a share | A contract pays no dividend or coupon and owns nothing. It is a commitment to trade at a fixed price |
-| A forecast | Its price is mostly spot plus carry (§5.4) |
+| A forecast | Its price is mostly spot plus carry (§3.4) |
 | An exchange-traded fund | A fund holds assets or futures and charges a fee. A contract is a standardised obligation with no manager, no fee, and an expiry |
-| Bought "on margin" | Securities margin is a loan that charges interest. Futures margin is a deposit that can earn interest (§9) |
-| A continuous instrument | Each contract expires. A continuous series is a construction (§8) |
+| Bought "on margin" | Securities margin is a loan that charges interest. Futures margin is a deposit that can earn interest (§7) |
+| A continuous instrument | Each contract expires. A continuous series is a construction (§6) |
 
 > ### §1 Key takeaways
 >
@@ -338,7 +338,7 @@ The table separates a futures contract from six instruments that people often co
 > 4. A futures position earns the spot move plus carry. Carry is the part known in
 >    advance, and it accrues daily, not at the roll.
 > 5. Futures plus cash in Treasury bills is the underlying asset, income included,
->    to within a financing spread (§5.2). The worked Micro E-mini quarter matches
+>    to within a financing spread (§3.2). The worked Micro E-mini quarter matches
 >    to within a dollar.
 > 6. Leverage is the notional exposure of the contracts held divided by the cash behind them. The trader chooses it. The instrument does not impose it.
 > 7. The clearing house removes counterparty risk between traders. It does not
@@ -506,7 +506,7 @@ $$
 
 Assume commissions of about 2.25 dollars a side for the E-mini and 0.60 for the micro. These are illustrative 2026 retail figures that include exchange fees. At an index level of 6,500, a round trip in one E-mini costs $12.50 + 4.50 = 17.00$ dollars on 325,000 of exposure, or 0.52 basis points. A round trip in one micro costs $1.25 + 1.20 = 2.45$ dollars on 32,500, or 0.75 basis points. **[Computed]** The micro is about 45% more expensive per dollar of exposure, because commissions do not scale down by a factor of 10.
 
-Both costs are small. A round trip in either contract costs about what a fund charging 0.10% a year costs its holders in three weeks (E-mini) to four weeks (micro). The micro's value is the ability to hold the intended position size (§10). It is not cheapness.
+Both costs are small. A round trip in either contract costs about what a fund charging 0.10% a year costs its holders in three weeks (E-mini) to four weeks (micro). The micro's value is the ability to hold the intended position size (§8). It is not cheapness.
 
 > ### §2 Key takeaways
 >
@@ -525,324 +525,9 @@ Both costs are small. A round trip in either contract costs about what a fund ch
 > 7. Micro contracts cost more per dollar of exposure than the corresponding standard contracts. Their
 >    smaller contract size improves sizing precision.
 
-# 3. How futures markets evolved {#3-how-futures-markets-evolved}
+# 3. The futures price: cost of carry and the term structure {#5-the-futures-price}
 
-Futures began as a solution to a storage problem. They became widely used instruments for financial exposures. The history matters for practice in one respect. The rules in §2 address delivery, settlement and counterparty risks. Economists worked out the theory in §5 while trying to explain grain prices. The timeline marks the main steps, and the four eras below describe them.
-
-```mermaid
-timeline
-    title Futures markets, from rice to micro contracts
-    1730 : Dojima rice market recognised in Osaka
-    1848 to 1865 : Chicago Board of Trade founded, then standardised grain futures with margin
-    1930 to 1958 : Keynes on normal backwardation, Kaldor, Working and Brennan on storage
-    1972 to 1982 : Currency, Treasury, Eurodollar and stock index futures
-    1992 to 1997 : Electronic trading on Globex, and the first E-mini index future
-    2004 to 2008 : VIX futures, and the commodity index boom
-    2017 to 2019 : Bitcoin futures, and Micro E-minis
-    2020 to 2023 : Negative oil, nickel cancelled, Eurodollars replaced by SOFR
-```
-
-Era I — storage and the grain trade (1730–1960s). *Thesis: a futures price
-is the price of storing something.*
-
-- *Contribution.* Osaka officially recognised organised forward trading in rice
-  in 1730. The Chicago Board of Trade, founded in 1848, standardised grain
-  contracts and imposed margin in 1865. A separate clearing corporation followed
-  in 1925. Keynes (1930) argued that producers hedge by selling forward, so the
-  speculators who take the other side need compensation for doing so. Futures prices
-  should therefore sit below expected spot prices, a pattern he called **normal
-  backwardation**.
-  [Kaldor (1939)](https://doi.org/10.2307/2967593){target="_blank"}, [Working (1949)](https://news.fbc.keio.ac.jp/~hayami/pdf/finance/futures/Working1949.pdf){target="_blank"}
-  and Brennan (1958) answered with the **theory of storage**. In that theory, the
-  gap between futures and spot is the price of storage. When inventories are
-  scarce, holding the physical commodity yields a **convenience** that can make
-  the gap negative.
-- *What changed.* Economists stopped treating the futures price as a forecast of future
-  prices. They started treating it as a relationship between today's price and
-  the cost of carrying the commodity forward.
-- *Limitations.* Neither theory was decisively tested. The data and the
-  econometrics came decades later.
-- *Lasting influence.* Both theories remain in use, and §5.4 sets out the argument
-  between them.
-
-**Era II — financial futures (1972–1990).** *Thesis: anything with a cost of
-carry can have a futures contract.*
-
-- *Contribution.* Currency futures opened in Chicago in 1972, after the end of
-  fixed exchange rates. Treasury bill, Treasury bond and mortgage futures
-  followed. Eurodollar futures arrived in 1981 as the first contract to settle in
-  cash rather than by delivery. Cash settlement made index futures possible, and
-  Value Line and S&P 500 index futures began in 1982.
-  [Black (1976)](https://doi.org/10.1016/0304-405X(76)90024-6){target="_blank"}
-  priced options on futures, and
-  [Cox, Ingersoll & Ross (1981)](https://doi.org/10.1016/0304-405X(81)90002-7){target="_blank"}
-  showed exactly when futures and forward prices differ.
-- *What changed.* The cost-of-carry relation of §5.1 stopped being only an
-  economist's model. Index arbitrageurs and bond dealers now enforced it as an
-  arbitrage relation. Futures provided institutions with a liquid way to adjust
-  equity and bond exposure.
-- *Limitations.* The October 1987 crash showed that the arbitrage could break.
-  Index futures traded far below the value of the stocks, because the stock
-  market's trading systems could not process the volume of orders.
-- *Lasting influence.* Cash settlement, index futures, and the treatment of a
-  futures price as "spot plus financing" all date from this era.
-
-Era III — electronic markets and smaller contracts (1992–2019). *Thesis:
-futures become a retail instrument.*
-
-- *Contribution.* CME's Globex electronic platform launched in 1992. The E-mini
-  S&P 500, a fifth of the original contract's size and electronic from the
-  start, followed in 1997. Electronic trading overtook the trading pits in the
-  2000s, and CME closed most of its futures pits in 2015. VIX futures listed
-  in 2004. Commodity index funds hold rolling long positions in a basket of
-  commodity futures, and they grew rapidly from about 2003. Bitcoin futures
-  listed in December 2017. Micro E-mini equity index futures, a tenth of the
-  E-mini, launched on 6 May 2019 and traded more than 310,000 contracts on their
-  first day ([CME, 2019](https://www.cmegroup.com/media-room/press-releases/2019/5/07/micro_e-mini_futuresmakebigimpressiononfirstdayoftrading.html){target="_blank"}).
-- *What changed.* An individual with a few hundred thousand dollars could now
-  hold a diversified futures portfolio sized in reasonable steps. A smaller
-  account could hold a handful of markets in fine steps. Both could trade nearly
-  around the clock, at institutional spreads.
-- *Limitations.* Retail access brought retail margin products, such as intraday
-  margins of a few hundred dollars per E-mini. These make it easy to take extreme
-  leverage by accident (§9.2).
-- *Lasting influence.* This is the market an individual trades today.
-
-Era IV — the mechanics under stress (2008–present). *Thesis: settlement, delivery and margin rules can amplify losses during unusual market conditions.*
-
-- *Contribution.* The 2008 commodity spike started a long argument over whether
-  the rolling purchases of index funds had distorted futures prices (§4.4). CME
-  raised silver margins five times in nine days in 2011, as prices collapsed. The
-  broker MF Global failed in October 2011 with about 1.6 billion dollars of
-  customer money missing (§14.2). On 20 April 2020 the May 2020 WTI crude
-  contract settled at −37.63 dollars a barrel, because storage at the delivery
-  point was nearly full ([CFTC staff, 2020](https://www.cftc.gov/media/5296/InterimStaffReportNYMEX_WTICrudeOil/download){target="_blank"}).
-  The London Metal Exchange suspended nickel trading and cancelled trades in
-  March 2022. SOFR futures replaced Eurodollar futures in 2023. In 2023–2024 CME
-  moved its equity and energy margin to SPAN 2, a model based on historical value
-  at risk.
-- *What changed.* Practitioners learned that three common beliefs are assumptions and not facts. The beliefs are "the price can't go below zero", "the exchange will always let me trade", and "margin is stable".
-- *Limitations.* Exchanges handled each event after the fact, by changing rules.
-- *Lasting influence.* Most of §14.
-
-> ### §3 Key takeaways
->
-> 1. The theory of futures prices is a theory of storage. The gap between
->    futures and spot is the cost of carrying the asset, net of what holding it
->    yields.
-> 2. Cash settlement, introduced in 1981, made index, volatility and crypto
->    futures possible.
-> 3. Since 2019, micro contracts have brought diversified, reasonably sized
->    futures portfolios within reach of accounts in the low hundreds of thousands
->    of dollars.
-> 4. The large failures of the last 15 years were mechanical: negative prices,
->    margin spirals, cancelled trades and broker failures. Unusual price moves
->    alone did not cause them.
-
-# 4. Foundational references {#4-foundational-references}
-
-## 4.1 The theory of the futures price
-
-- **Keynes, J. M. (1930).** *A Treatise on Money*, vol. 2. Macmillan. — The
-  origin of normal backwardation. Speculators earn a payment for absorbing hedgers'
-  short positions. No authoritative free copy exists, but most libraries hold it.
-- **Kaldor, N. (1939).** ["Speculation and Economic Stability."](https://doi.org/10.2307/2967593)
-  *Review of Economic Studies* 7(1), 1–27. [paywalled] — Introduces the
-  convenience yield of holding stocks of a commodity.
-- **Working, H. (1949).** ["The Theory of Price of Storage."](https://news.fbc.keio.ac.jp/~hayami/pdf/finance/futures/Working1949.pdf)
-  *American Economic Review* 39(6), 1254–1262. — Treats the spread between futures
-  months as the market price of storage. It is short and still the clearest
-  statement.
-- **Brennan, M. J. (1958).** "The Supply of Storage." *American Economic Review*
-  48(1), 50–72. — Formalises the supply of storage and the convenience yield
-  that rises as inventories fall.
-- **Samuelson, P. A. (1965).** ["Proof That Properly Anticipated Prices Fluctuate Randomly."](https://doi.org/10.1142/9789814566926_0002)
-  *Industrial Management Review* 6(2), 41–49. [paywalled] — Also the source of
-  the "Samuelson effect", in which futures prices become more volatile as expiry
-  approaches.
-- **Black, F. (1976).** ["The Pricing of Commodity Contracts."](https://doi.org/10.1016/0304-405X(76)90024-6)
-  *Journal of Financial Economics* 3(1–2), 167–179. [paywalled] — Treats futures
-  as contracts that cost nothing to enter, and prices options on them.
-- **Cox, J. C., Ingersoll, J. E. & Ross, S. A. (1981).** ["The Relation between Forward Prices and Futures Prices."](https://doi.org/10.1016/0304-405X(81)90002-7)
-  *Journal of Financial Economics* 9(4), 321–346. [paywalled] — Shows when daily
-  settlement makes a futures price differ from a forward price (§1.4).
-- **Gibson, R. & Schwartz, E. S. (1990).** ["Stochastic Convenience Yield and the Pricing of Oil Contingent Claims."](https://doi.org/10.1111/j.1540-6261.1990.tb05114.x)
-  *Journal of Finance* 45(3), 959–976. [paywalled] — Models the convenience yield
-  as a second, mean-reverting state variable.
-- **Schwartz, E. S. (1997).** ["The Stochastic Behavior of Commodity Prices: Implications for Valuation and Hedging."](https://doi.org/10.1111/j.1540-6261.1997.tb02721.x)
-  *Journal of Finance* 52(3), 923–973. [paywalled] — The standard one-, two- and
-  three-factor models of the commodity term structure.
-- **Litzenberger, R. H. & Rabinowitz, N. (1995).** ["Backwardation in Oil Futures Markets: Theory and Empirical Evidence."](https://doi.org/10.1111/j.1540-6261.1995.tb05187.x)
-  *Journal of Finance* 50(5), 1517–1545. [paywalled] — Explains why oil is
-  usually backwardated. Reserves are options, and producers defer extraction
-  when volatility is high.
-- **Pindyck, R. S. (2001).** ["The Dynamics of Commodity Spot and Futures Markets: A Primer."](http://web.mit.edu/rpindyck/www/Papers/Dynamics_Comm_Spot.pdf)
-  *Energy Journal* 22(3), 1–29. — The best short introduction to how inventories,
-  spot prices, futures prices and volatility move together.
-
-## 4.2 Futures risk premia and carry
-
-- **Fama, E. F. & French, K. R. (1987).** ["Commodity Futures Prices: Some Evidence on Forecast Power, Premiums, and the Theory of Storage."](https://doi.org/10.1086/296385)
-  *Journal of Business* 60(1), 55–73. [paywalled] — Splits the basis into a
-  forecast of the spot change and a premium. The mix differs by commodity.
-- **Bessembinder, H. (1992).** ["Systematic Risk, Hedging Pressure, and Risk Premiums in Futures Markets."](https://doi.org/10.1093/rfs/5.4.637)
-  *Review of Financial Studies* 5(4), 637–667. [paywalled] — Returns in some
-  futures markets vary with hedgers' net positions.
-- **de Roon, F. A., Nijman, T. E. & Veld, C. (2000).** ["Hedging Pressure Effects in Futures Markets."](https://doi.org/10.1111/0022-1082.00253)
-  *Journal of Finance* 55(3), 1437–1456. [paywalled] — Hedging pressure, in its
-  own market and in related ones, predicts futures returns.
-- **Gorton, G. & Rouwenhorst, K. G. (2006).** ["Facts and Fantasies about Commodity Futures."](https://www.nber.org/papers/w10595)
-  *Financial Analysts Journal* 62(2), 47–68. — A fully collateralised
-  commodity futures index earned an equity-like premium in 1959–2004, with
-  negative correlation to stocks and bonds.
-- **Erb, C. B. & Harvey, C. R. (2006).** ["The Strategic and Tactical Value of Commodity Futures."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=903770)
-  *Financial Analysts Journal* 62(2), 69–97. — Finds that the average individual
-  commodity future earned about nothing, and that the term structure explains
-  which ones earned. It is the critique to read next to Gorton and Rouwenhorst.
-- **Gorton, G. B., Hayashi, F. & Rouwenhorst, K. G. (2013).** ["The Fundamentals of Commodity Futures Returns."](https://www.nber.org/papers/w13249)
-  *Review of Finance* 17(1), 35–105. — Shows that inventories drive the basis and
-  the premium, the link the theory of storage predicted.
-- **Hong, H. & Yogo, M. (2012).** ["What Does Futures Market Interest Tell Us about the Macroeconomy and Asset Prices?"](https://www.nber.org/papers/w16712)
-  *Journal of Financial Economics* 105(3), 473–490. — Open interest predicts
-  returns where prices do not.
-- **Szymanowska, M., de Roon, F., Nijman, T. & van den Goorbergh, R. (2014).** ["An Anatomy of Commodity Futures Risk Premia."](https://doi.org/10.1111/jofi.12096)
-  *Journal of Finance* 69(1), 453–482. [paywalled] — Separates spot premia from
-  term premia, and finds that sorting on the basis earns both.
-- **Bhardwaj, G., Gorton, G. & Rouwenhorst, K. G. (2015).** ["Facts and Fantasies about Commodity Futures Ten Years Later."](https://www.nber.org/papers/w21243)
-  NBER Working Paper 21243. — Finds that the 2006 conclusions largely held out of
-  sample.
-- **Koijen, R. S. J., Moskowitz, T. J., Pedersen, L. H. & Vrugt, E. B. (2018).** ["Carry."](https://www.nber.org/papers/w19325)
-  *Journal of Financial Economics* 127(2), 197–225. [[DOI]](https://doi.org/10.1016/j.jfineco.2017.11.002)
-  — Defines carry uniformly across asset classes as the return if prices do not
-  change, and shows that it predicts returns in each (§11). The authors' firm
-  runs carry strategies.
-- **Brunnermeier, M. K., Nagel, S. & Pedersen, L. H. (2008).** ["Carry Trades and Currency Crashes."](https://www.nber.org/papers/w14473)
-  *NBER Macroeconomics Annual* 23, 313–347. — Shows that currency carry has
-  negative skewness. High-yield currencies crash together when funding liquidity
-  falls (§11.3).
-- **Levine, A., Ooi, Y. H., Richardson, M. & Sasseville, C. (2018).** ["Commodities for the Long Run."](https://www.nber.org/papers/w22793)
-  *Financial Analysts Journal* 74(2), 55–68. — Reconstructs commodity futures
-  index returns since 1877. They are positive on average, with premia from both
-  carry and spot. The authors include AQR employees.
-- **Kang, W., Rouwenhorst, K. G. & Tang, K. (2020).** ["A Tale of Two Premiums: The Role of Hedgers and Speculators in Commodity Futures Markets."](https://doi.org/10.1111/jofi.12845)
-  *Journal of Finance* 75(1), 377–417. [paywalled] — Finds that hedgers pay an
-  insurance premium over long horizons but earn a liquidity premium over short
-  ones.
-- **Rouwenhorst, K. G. & Tang, K. (2012).** ["Commodity Investing."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2079664)
-  *Annual Review of Financial Economics* 4, 447–467. — A survey. It finds weak
-  support for normal backwardation and stronger support for storage.
-
-## 4.3 Financial futures and the basis
-
-- **Du, W., Tepper, A. & Verdelhan, A. (2018).** ["Deviations from Covered Interest Rate Parity."](https://www.nber.org/papers/w23170)
-  *Journal of Finance* 73(3), 915–957. [[DOI]](https://doi.org/10.1111/jofi.12620)
-  — Shows that since 2008, currency forwards and futures have persistently
-  deviated from the interest-rate differential (§5.2).
-- **Hazelkorn, T. M., Moskowitz, T. J. & Vasudevan, K. (2023).** ["Beyond Basis Basics: Liquidity Demand and Deviations from the Law of One Price."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3543296)
-  *Journal of Finance* 78(1), 301–345. [[DOI]](https://doi.org/10.1111/jofi.13198)
-  — Shows that the equity index futures basis measures demand for leveraged
-  exposure and predicts returns.
-- **Simon, D. P. & Campasano, J. (2014).** ["The VIX Futures Basis: Evidence and Trading Strategies."](https://jod.pm-research.com/content/21/3/54.abstract)
-  *Journal of Derivatives* 21(3), 54–69. [paywalled] — Finds that the VIX futures
-  basis predicts futures returns, not changes in the VIX.
-- **Eraker, B. & Wu, Y. (2017).** ["Explaining the Negative Returns to Volatility Claims: An Equilibrium Approach."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2340070)
-  *Journal of Financial Economics* 125(1), 72–98. The working paper was titled
-  "Explaining the Negative Returns to VIX Futures and ETNs". — Finds that a
-  constant one-month VIX futures position lost about 30% a year in 2006–2013.
-- **Schmeling, M., Schrimpf, A. & Todorov, K. (2023).** ["Crypto Carry."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4268371)
-  BIS Working Paper / SSRN. — Finds that bitcoin futures and perpetual swaps
-  trade at large, variable premia to spot, driven by leveraged demand.
-
-## 4.4 Rolling, index flows, and the financialisation debate
-
-- **Mou, Y. (2011).** ["Limits to Arbitrage and Commodity Index Investment: Front-Running the Goldman Roll."](https://doi.org/10.2139/ssrn.1716841)
-  Working paper, Columbia. — Finds that the predictable roll of the largest
-  commodity index moved prices. Strategies that traded ahead of it earned large
-  risk-adjusted returns in 2000–2010 (§7.4).
-- **Bessembinder, H., Carrion, A., Tuttle, L. & Venkataraman, K. (2016).** ["Liquidity, Resiliency and Market Quality around Predictable Trades: Theory and Evidence."](https://cpb-us-w2.wpmucdn.com/people.smu.edu/dist/6/414/files/2020/07/Liquidity-reiliency-and-markey-quality-around-predictable-trades-theory-and-evidence-2016.pdf)
-  *Journal of Financial Economics* 121(1), 142–166. — Studies the US Oil Fund's
-  monthly rolls in 2008–2009. The rolls were predictable, but resilient markets
-  absorbed them cheaply.
-- **Tang, K. & Xiong, W. (2012).** ["Index Investment and the Financialization of Commodities."](https://doi.org/10.2469/faj.v68.n6.5)
-  *Financial Analysts Journal* 68(6), 54–74. [paywalled] — Finds that commodities
-  in the major indices became more correlated with oil and with each other.
-- **Irwin, S. H. & Sanders, D. R. (2011).** ["Index Funds, Financialization, and Commodity Futures Markets."](https://doi.org/10.1093/aepp/ppq032)
-  *Applied Economic Perspectives and Policy* 33(1), 1–31. [paywalled] — Finds no
-  direct link between index fund positions and futures price levels. This is the
-  opposing view.
-
-## 4.5 Exchange and regulatory documents
-
-- **CME Group.** Contract specification pages, one per product, and the
-  [equity index price limits FAQ](https://www.cmegroup.com/trading/equity-index/faq-us-based-equity-index-price-limits.html).
-  The authoritative source for every number in §2.
-- **CME Group.** ["SPAN 2 framework rollout."](https://www.cmegroup.com/solutions/risk-management/performance-bonds-margins/span-methodology-overview/launching-span-2.html)
-  — How the exchange computes margin (§9.2).
-- US Code of Federal Regulations, 17 CFR 39.13. ["Risk management."](https://www.ecfr.gov/current/title-17/chapter-I/part-39/subpart-B/section-39.13)
-  — The rule that requires clearing houses to set futures margin at no less than
-  99% confidence over a one-day liquidation period.
-- **CFTC staff (2020).** ["Interim Staff Report on Trading in NYMEX WTI Crude Oil Futures Contract Leading up to, on, and around April 20, 2020."](https://www.cftc.gov/media/5296/InterimStaffReportNYMEX_WTICrudeOil/download)
-  — The official account of the negative oil price (§5.6, §14.2).
-
-## 4.6 Books
-
-- **Hull, J. C. (2021).** ["Options, Futures, and Other Derivatives."](https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938)
-  11th ed., Pearson. — The standard textbook for contract mechanics, cost of carry
-  and hedging.
-- **Geman, H. (2005).** *Commodities and Commodity Derivatives: Modeling and
-  Pricing for Agriculturals, Metals and Energy.* Wiley. — Market-by-market
-  commodity term structures.
-- **Burghardt, G. & Belton, T. (2005).** *The Treasury Bond Basis*, 3rd ed.
-  McGraw-Hill. — The reference on Treasury futures delivery, the
-  cheapest-to-deliver bond and the basis.
-- **Schwager, J. D. & Etzkorn, M. (2017).** *A Complete Guide to the Futures
-  Market*, 2nd ed. Wiley. — Includes the classic practitioner treatment of
-  continuous-contract construction.
-- **Carver, R. (2015).** [📖](book-summaries/systematic_trading.html "Book abstract"){.book-summary} *Systematic Trading.* Harriman House. — Volatility
-  targeting, position rounding and buffering for futures portfolios.
-- **Carver, R. (2019).** [*Leveraged Trading.*](https://www.harriman-house.com/leveragedtrading)
-  Harriman House. — Written for individuals using futures and other leveraged
-  products with small accounts.
-- **Carver, R. (2023).** *Advanced Futures Trading Strategies.* Harriman House.
-  — Covers 30 strategies on more than 100 futures, with explicit treatment of
-  rolling, carry measurement, minimum capital and contract selection. For an
-  individual trading futures systematically, it provides a practical
-  reference.
-
-## 4.7 Critiques
-
-This literature contains three open arguments. The reader should know both sides of each.
-
-- **Whether a commodity futures premium exists.** Gorton and Rouwenhorst find
-  that an index of commodity futures earned an equity-like premium. Erb and
-  Harvey find that the average individual commodity future earned about nothing.
-  In their reading, the index's return came from rebalancing and from the term
-  structure. Bhardwaj, Gorton and Rouwenhorst's out-of-sample update and Levine
-  et al.'s long history both support a positive but noisy premium. §6.4 gives
-  this chapter's assessment.
-- **Normal backwardation versus storage.** Keynes's hedging-pressure theory has weak
-  direct support (Rouwenhorst and Tang). The storage theory has stronger support
-  (Gorton, Hayashi and Rouwenhorst). Kang, Rouwenhorst and Tang reconcile the two
-  by horizon.
-- **Whether index investors moved prices.** Tang and Xiong find the investors'
-  effect in correlations, and Mou finds it in prices around the roll. Irwin
-  and Sanders find no link to price levels.
-
-## 4.8 Selected references {#if-you-only-read-six-things}
-
-1. **[Pindyck (2001)](http://web.mit.edu/rpindyck/www/Papers/Dynamics_Comm_Spot.pdf){target="_blank"}**, for the economics of spot, storage and futures prices.
-2. **[Koijen, Moskowitz, Pedersen and Vrugt (2018)](https://www.nber.org/papers/w19325){target="_blank"}**, for carry as one idea across
-   every asset class.
-3. **[Gorton and Rouwenhorst (2006)](https://www.nber.org/papers/w10595){target="_blank"}** with **[Erb and Harvey (2006)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=903770){target="_blank"}**, read as a
-   pair, for what a futures position in commodities earns.
-4. **[Hull (2021)](https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938){target="_blank"}**, the futures chapters, for the mechanics in standard form.
-5. **Carver (2023)**, for the practical implementation an individual needs.
-6. The CFTC staff report on 20 April 2020, for what happens when the
-   mechanics in §2.4 meet a full storage tank.
-
-# 5. The futures price: cost of carry and the term structure {#5-the-futures-price}
-
-## 5.1 The cash-and-carry argument
+## 3.1 The cash-and-carry argument
 
 Start with an asset that a trader can buy today and hold. Let its spot price be $S$. Holding it until expiry costs $U$ dollars of storage and pays $I$ dollars of income. Both amounts are values at expiry, interest included. A trader can borrow or lend money at a simple rate $r$ for the $\tau$ years to expiry.
 
@@ -900,7 +585,7 @@ bonds through repo. For crude oil, copper or wheat, the holders of inventory hol
 it because they need it. A refinery that sells its crude to capture a futures
 discount has to shut down.
 
-The reverse trade therefore does not enforce the lower bound. The futures price can fall below $S e^{(r+u)\tau}$ by any amount. This bound is the price above with $q = 0$, because most commodities pay no income. Gold's lease rate (§5.2) is the exception. Only the upper bound continues to apply, because the cash-and-carry trade still enforces it:
+The reverse trade therefore does not enforce the lower bound. The futures price can fall below $S e^{(r+u)\tau}$ by any amount. This bound is the price above with $q = 0$, because most commodities pay no income. Gold's lease rate (§3.2) is the exception. Only the upper bound continues to apply, because the cash-and-carry trade still enforces it:
 
 $$
 F_t(T) \;\le\; S_t\, e^{(r + u)\tau} \qquad \text{(storable commodity, with spare storage).}
@@ -913,11 +598,9 @@ $$
 F_t(T) = S_t\, e^{(r + u - q - y)\tau}, \qquad c = r + u - q - y .
 $$
 
-The convenience yield is the implicit return to having the physical commodity on hand. It is the value of not running out
-([Kaldor, 1939](https://doi.org/10.2307/2967593){target="_blank"}; Brennan,
-1958). Nobody observes $y$ directly. Analysts back it out of the futures price, so the equation is true by construction. The economic content lies in what moves $y$. It rises as inventories fall.
+The convenience yield is the implicit return to having the physical commodity on hand. It is the value of not running out. Nobody observes $y$ directly. Analysts back it out of the futures price, so the equation is true by construction. The economic content lies in what moves $y$. It rises as inventories fall.
 
-## 5.2 Asset by asset
+## 3.2 Asset by asset
 
 Every futures market uses the same equation. Each market applies a different
 subset of its ingredients. For each kind of underlying, the table lists the
@@ -960,13 +643,14 @@ through futures than to buy the stocks with money borrowed at that rate.
 **[Fact]** The spread is nonzero and varies over time. It widens at
 quarter-ends, when bank balance sheets are expensive, and it moves with demand
 for leveraged equity exposure.
-[Hazelkorn, Moskowitz & Vasudevan (2023)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3543296){target="_blank"}
-study index futures across global markets. They show that a rich basis coincides
-with heavy long demand from investors and predicts lower subsequent returns.
+Across global equity index futures markets, a rich basis coincides with heavy long demand from investors and predicts lower subsequent returns ([Hazelkorn, Moskowitz & Vasudevan, 2023](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3543296){target="_blank"}).
 **[Contested]** Researchers have not settled how much of the spread is a
 balance-sheet cost and how much is a demand premium. For an individual, the
-financing spread embedded in an index future is the instrument's true cost. It
-can be larger than any commission.
+financing spread embedded in an index future is the instrument's true cost. It can be larger than any commission.
+
+Index arbitrage needs a functioning cash market. In the October 1987 crash,
+index futures traded far below the value of the stocks, because the stock
+market's trading systems could not process the volume of orders.
 
 **Currencies.** Take a currency quoted as dollars per unit of foreign currency.
 **Covered interest parity** says that
@@ -1013,9 +697,7 @@ commodities, inventories and the slope of the futures curve move together, as
 the theory predicts
 ([Gorton, Hayashi & Rouwenhorst, 2013](https://www.nber.org/papers/w13249){target="_blank"}).
 
-Crude oil has spent long periods in backwardation.
-[Litzenberger & Rabinowitz (1995)](https://doi.org/10.1111/j.1540-6261.1995.tb05187.x){target="_blank"}
-explain this with an option argument. A producer with oil in the ground can
+Crude oil has spent long periods in backwardation. An option argument explains this. A producer with oil in the ground can
 always pump it later. The producer pumps now only if the discounted futures
 price is below spot. Higher volatility makes waiting more valuable. Gold is
 overwhelmingly an investment asset, and vaults hold plenty of it, so its curve
@@ -1032,7 +714,7 @@ The VIX is an index computed from option prices, so nobody can buy it. Without a
 way to buy and hold the underlying, no cash-and-carry argument applies. The
 market therefore prices a VIX future as an expectation of where the VIX will be
 at expiry, plus a risk premium. Most of the curve's usual upward slope is that
-premium (§5.4).
+premium (§3.4).
 
 **Bitcoin.** Cash and carry is possible here. Buy bitcoin or a spot fund, and
 sell futures. The trade ties up capital and carries custody and exchange risk.
@@ -1041,7 +723,7 @@ The basis has ranged from near zero to well above the risk-free rate. The
 annualised basis between perpetual swaps and spot has been large and volatile
 ([Schmeling, Schrimpf & Todorov, 2023](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4268371){target="_blank"}).
 
-## 5.3 Contango and backwardation, precisely
+## 3.3 Contango and backwardation, precisely
 
 "Contango" and "backwardation" each have two meanings, and the literature uses
 both without saying which. The table compares them.
@@ -1065,11 +747,11 @@ at a profit. **[Practice]** Traders therefore read a commodity spread as a
 percentage of full carry. A calendar spread at 90% of full carry indicates that
 inventories are comfortable. A spread in backwardation indicates that they are
 tight, and deeper backwardation means tighter inventories. The upper bound has
-one exception, which §5.6 describes. When storage itself runs out, its price can
+one exception, which §3.6 describes. When storage itself runs out, its price can
 rise sharply, and the curve can become steeper than any normal full-carry
 calculation. Traders call this state **super-contango**.
 
-## 5.4 The futures price as a forecast
+## 3.4 The futures price as a forecast
 
 To ask whether the futures price forecasts the spot price, write it as an
 expectation adjusted by a premium:
@@ -1099,30 +781,17 @@ $\pi$ have competed for 90 years.
 - **Normal backwardation (hedging pressure).** Producers hedge by selling
   futures. They hedge more than consumers, who hedge by buying. Hedgers must
   therefore pay speculators to take the net long side, so $\pi > 0$.
-  **[Contested]** Hedgers' net positions predict returns in some markets
-  ([Bessembinder, 1992](https://doi.org/10.1093/rfs/5.4.637){target="_blank"};
-  [de Roon, Nijman & Veld, 2000](https://doi.org/10.1111/0022-1082.00253){target="_blank"}).
-  Direct support for the theory as the general explanation of the commodity
-  premium is weak, however
-  ([Rouwenhorst & Tang, 2012](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2079664){target="_blank"}).
+  **[Contested]** Hedgers' net positions predict returns in some markets. Direct support for the theory as the general explanation of the commodity
+  premium is weak, however.
 - **Storage.** The basis reflects inventories. Premia are higher when
   inventories are low and prices are more volatile. **[Fact]** The link between
-  basis and inventories is robust
-  ([Gorton, Hayashi & Rouwenhorst, 2013](https://www.nber.org/papers/w13249){target="_blank"}).
+  basis and inventories is robust.
 
-[Fama & French (1987)](https://doi.org/10.1086/296385){target="_blank"}
-estimated two parts of that split. One part of the basis forecasts the spot
-change. The other part is a premium. They found both parts, in different
-proportions for different commodities.
-[Kang, Rouwenhorst & Tang (2020)](https://doi.org/10.1111/jofi.12845){target="_blank"}
-reconcile the two theories by horizon. Over long horizons, hedgers pay an
+Estimates of that split in commodity futures find both parts. One part of the basis forecasts the spot change, and the other is a premium, in different proportions for different commodities ([Fama & French, 1987](https://doi.org/10.1086/296385){target="_blank"}). The two theories of the premium apply at different horizons. Over long horizons, hedgers pay an
 insurance premium. Over days and weeks, they earn a liquidity premium from
-speculators who trade with momentum.
+speculators who trade with momentum ([Kang, Rouwenhorst & Tang, 2020](https://doi.org/10.1111/jofi.12845){target="_blank"}).
 
-The VIX is the clearest case of a premium. **[Fact]**
-[Simon & Campasano (2014)](https://jod.pm-research.com/content/21/3/54.abstract){target="_blank"}
-find that the VIX futures basis predicts the futures' own returns, not changes
-in the VIX. When the curve is in contango, the futures price falls toward the
+The VIX is the clearest case of a premium. **[Fact]** The VIX futures basis predicts the futures' own returns, not changes in the VIX ([Simon & Campasano, 2014](https://jod.pm-research.com/content/21/3/54.abstract){target="_blank"}). When the curve is in contango, the futures price falls toward the
 VIX. The VIX does not rise toward the futures price. **[Fact]** A constant
 one-month position in VIX futures lost about 30% a year from 2006 to 2013
 ([Eraker & Wu, 2017](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2340070){target="_blank"}).
@@ -1133,7 +802,7 @@ slope is a cost or a credit known in advance. For non-storables and the VIX,
 read the slope as mostly a premium that the long pays. In both cases, contango
 alone gives no reason to expect the spot price to rise.
 
-## 5.5 Reading a term structure
+## 3.5 Reading a term structure
 
 The figure shows the six curve shapes an individual meets most often. The figure
 draws five of them from the cost-of-carry relation, using the ingredient that
@@ -1157,20 +826,20 @@ Read five features off any curve.
 **The front spread.** Take the log price of the first contract minus that of the
 second, and divide by the years between their expiries. The result is the
 annualised roll-down of the second contract into the first. It is also
-approximately the front contract's own carry (§6.2 derives this). It measures carry
-between the front contracts (§11.1).
+approximately the front contract's own carry (§4.2 derives this). It measures carry
+between the front contracts (§9.1).
 
 **The shape further out.** Carry varies along the curve. Crude oil in
 backwardation is often steepest at the front. VIX futures in contango are always
 steepest at the front, and nearly flat beyond the fourth month. The contract a
-trader holds therefore decides how much carry the trader earns (§7.3).
+trader holds therefore decides how much carry the trader earns (§5.3).
 
 **Seasonality.** In natural gas, grains, heating oil and gasoline, contracts for
 different calendar months are effectively different commodities. December corn
 is the new crop and July corn is the old crop, and January gas is winter gas.
 The spread between adjacent months therefore mixes carry with seasonality.
 Measure carry between contracts a year apart, or against the usual seasonal
-shape (§11.2).
+shape (§9.2).
 
 **Volatility by maturity.** **[Fact]** In most commodities, front contracts move
 more than deferred ones. This pattern is the **Samuelson effect**. Shocks to
@@ -1183,11 +852,11 @@ position in one month against a short position in another. It has almost no
 exposure to the level of prices. It is a pure position on the slope. In storable
 commodities the slope reflects inventories, so the spread is a position on
 inventories. Exchanges list spreads as separate instruments and margin them far
-below the outright contracts (§9.6).
+below the outright contracts (§7.6).
 
-## 5.6 When storage runs out: super-contango and negative prices
+## 3.6 When storage runs out: super-contango and negative prices
 
-The upper bound of §5.1 assumes spare storage. In April 2020 that assumption
+The upper bound of §3.1 assumes spare storage. In April 2020 that assumption
 failed at the delivery point of the WTI crude contract. **[Fact]** The pandemic
 had cut oil demand, and storage at Cushing, Oklahoma, was nearly full. The May
 contract, physically delivered at Cushing, was about to expire. Anyone long the
@@ -1202,7 +871,7 @@ Three lessons generalise.
 
 - **A futures price can be negative when the contract obliges the holder to take
   something costly to hold.** The cost-of-carry relation still held, in its
-  dollar form. Read $F = S(1 + r\tau) + U - I$ from §5.1 with June as the
+  dollar form. Read $F = S(1 + r\tau) + U - I$ from §3.1 with June as the
   futures and May as the spot. A trader could take May barrels, store them for a
   month and deliver them into June. May could therefore trade below June by as
   much as the dollar cost $U$ of that month's storage. For the few days left on
@@ -1216,9 +885,9 @@ Three lessons generalise.
 - **Research tools fail at zero.** Log returns, ratio-adjusted series and
   percentage-based position sizing are undefined at a negative price. A data
   pipeline must either use additive methods for negative prices or exclude the
-  episode on purpose and document the exclusion (§8, §13).
+  episode on purpose and document the exclusion (§6, §11).
 
-> ### §5 Key takeaways
+> ### §3 Key takeaways
 >
 > 1. Replication sets the futures price of anything that traders can buy and
 >    hold: spot plus financing plus storage, minus income. Expectations play no
@@ -1243,9 +912,9 @@ Three lessons generalise.
 > 8. When storage runs out, the front of a physically delivered curve can take
 >    any price, including below zero. Pipelines built on log returns fail there.
 
-# 6. Where a futures return comes from {#6-where-a-futures-return-comes-from}
+# 4. Where a futures return comes from {#6-where-a-futures-return-comes-from}
 
-## 6.1 Excess return and total return
+## 4.1 Excess return and total return
 
 A futures contract has zero initial value, although entry requires margin and
 trading costs. Its profit and loss needs a specified capital denominator. Divide by the notional to express it as a return. The
@@ -1274,7 +943,7 @@ Two practical consequences follow.
   future and an index fund differ by the cash rate, even before costs or
   tracking error.
 
-## 6.2 The decomposition: spot, carry, and the curve
+## 4.2 The decomposition: spot, carry, and the curve
 
 The return decomposition starts from a definition. The futures contract's
 **annualised log basis** is the log gap between the futures price and spot, per
@@ -1285,7 +954,7 @@ c_t(T) = \frac{\ln F_t(T) - \ln S_t}{\tau},
 $$
 
 so that $\ln F_t(T) = \ln S_t + c_t(T)\,\tau$ holds by construction. Under the
-cost-of-carry model, this $c$ is the net cost of carry of §5.1. In general it is
+cost-of-carry model, this $c$ is the net cost of carry of §3.1. In general it is
 the slope of the curve from spot to this contract.
 
 Now hold the same contract for a short period $\Delta$. During that period its
@@ -1322,7 +991,7 @@ The identity is the same in every market. The content of $c$ differs by market.
   $\Delta \ln S - (r - q)\,\Delta + r\,\Delta = \Delta \ln S + q\,\Delta$, which
   is the asset's price return plus its income. **Futures plus cash is the
   asset.** The Micro E-mini quarter in §1.6 showed this to within a dollar. The
-  equality holds up to the financing spread of §5.2.
+  equality holds up to the financing spread of §3.2.
 - **Storable commodities.** Take $c = r + u - y$, again constant. Let the
   collateral earn $r$. The total return is then
   $\Delta \ln S + (y - u)\,\Delta$. This is the return from buying and storing
@@ -1332,7 +1001,7 @@ The identity is the same in every market. The content of $c$ differs by market.
   underperform spot.
 - **The VIX.** The identity holds with $S$ as the VIX index, but nothing ties
   $c$ to a cost. The carry term is the roll-down of the futures toward the
-  index. As §5.4 showed, the index has not, on average, risen toward the futures
+  index. As §3.4 showed, the index has not, on average, risen toward the futures
   price.
 
 **Measuring carry without a spot price.** Many commodities have no clean spot
@@ -1348,12 +1017,10 @@ $$
 \kappa_t \;\approx\; \frac{\ln F^{(1)}_t - \ln F^{(2)}_t}{T_2 - T_1} .
 $$
 
-Practitioners use this carry measure for commodities, and
-[Koijen et al. (2018)](https://www.nber.org/papers/w19325){target="_blank"} use
-it in simple rather than log form. It equals the spot-based carry exactly when
+Practitioners use this carry measure for commodities, in either log or simple form. It equals the spot-based carry exactly when
 the log curve is a straight line in maturity. When the curve bends, the two
 measures differ. This difference explains why the choice of contract matters
-(§7.3).
+(§5.3).
 
 The figure illustrates both mechanisms. The left panel shows convergence to a
 fixed spot price, and the right panel shows roll-down along an unchanged curve.
@@ -1369,7 +1036,7 @@ fixed spot price, and the right panel shows roll-down along an unchanged curve.
      alt="Left: with spot held at 100, a futures price in contango falls to 100 and one in backwardation rises to 100 over 90 days. Right: a 3-month contract on an upward-sloping curve slides to the 2-month point on the same curve one month later">
 ```
 
-## 6.3 Nothing happens at the roll
+## 4.3 Nothing happens at the roll
 
 One explanation of contango’s cost says that a long position must
 "sell the cheap expiring contract and buy the expensive next one" at every roll.
@@ -1395,7 +1062,7 @@ month. The folk version places the loss at the roll, and three mistakes follow:
 1. **It suggests that rolling less often, or at a better moment, avoids the
    cost.** It does not. A contract held longer converges for longer. Holding a
    deferred contract changes the cost only if the curve is not a straight line
-   (§7.3).
+   (§5.3).
 2. **It double counts in backtests.** The daily profit and loss of the contract
    held already contains the convergence. Subtracting the gap at each roll as a
    "roll cost" charges it a second time.
@@ -1410,14 +1077,14 @@ exposure constant, the trader buys $F^{(1)}/F^{(2)} = 0.989$ new contracts per
 old one in this example. For a handful of contracts, rounding removes the
 difference. For a large position it is a small rebalancing trade.
 
-## 6.4 What futures positions have earned
+## 4.4 What futures positions have earned
 
 The decomposition gives the expected sources of return. The historical record
 shows what happened.
 
 **Equity index futures** earn the index's total return minus the financing rate
 embedded in the basis. That rate is the risk-free rate plus a spread that varies
-with demand for leverage (§5.2). For an individual, index futures are close
+with demand for leverage (§3.2). For an individual, index futures are close
 substitutes for an index fund plus cash.
 
 **Currency futures** earn the spot change plus the interest differential. The
@@ -1427,27 +1094,23 @@ a positive premium, with severe crash risk (see the carry section of
 
 Studies of **commodity futures** disagree.
 
-- [Gorton & Rouwenhorst (2006)](https://www.nber.org/papers/w10595){target="_blank"}
-  studied an equally weighted, fully collateralised index of commodity futures
-  from 1959 to 2004. It earned about the same excess return and Sharpe ratio as
+- An equally weighted, fully collateralised index of commodity futures
+  from 1959 to 2004 earned about the same excess return and Sharpe ratio as
   US equities. It was negatively correlated with stocks and bonds and positively
-  correlated with inflation. **[Fact]**
-  [Bhardwaj, Gorton & Rouwenhorst (2015)](https://www.nber.org/papers/w21243){target="_blank"}
-  found that these conclusions largely held in the following decade.
-- [Erb & Harvey (2006)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=903770){target="_blank"}
-  found that the average *individual* commodity future earned roughly nothing.
+  correlated with inflation ([Gorton & Rouwenhorst, 2006](https://www.nber.org/papers/w10595){target="_blank"}). **[Fact]**
+  These conclusions largely held in the following decade ([Bhardwaj, Gorton & Rouwenhorst, 2015](https://www.nber.org/papers/w21243){target="_blank"}).
+- The average *individual* commodity future earned roughly nothing.
   An index earned a premium mainly from rebalancing across volatile, weakly
   correlated contracts. The term structure explained the cross-section of
-  returns. Commodities in backwardation earned more than those in contango.
-- [Levine, Ooi, Richardson & Sasseville (2018)](https://www.nber.org/papers/w22793){target="_blank"}
-  used data back to 1877. They found positive average returns to commodity
-  futures indices, with premia associated with both carry and spot returns. The
-  premia varied with inflation and the business cycle.
+  returns. Commodities in backwardation earned more than those in contango ([Erb & Harvey, 2006](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=903770){target="_blank"}).
+- Commodity futures indices reconstructed back to 1877 had positive
+  average returns, with premia associated with both carry and spot returns. The
+  premia varied with inflation and the business cycle ([Levine et al., 2018](https://www.nber.org/papers/w22793){target="_blank"}).
 - **[Fact]**
-  [Szymanowska et al. (2014)](https://doi.org/10.1111/jofi.12096){target="_blank"}
-  split the premia earned by sorting commodities on the basis. Spot premia,
+  The premia earned by sorting commodities on the basis split into two
+  parts. Spot premia,
   which compensate for spot-price risk, were 5–14% a year. Term premia, which
-  compensate for changes in the basis, were 1–3%.
+  compensate for changes in the basis, were 1–3% ([Szymanowska et al., 2014](https://doi.org/10.1111/jofi.12096){target="_blank"}).
 
 **[Contested]** This chapter's view is that a diversified long-only commodity
 futures index has earned a positive but noisy excess return over long histories.
@@ -1463,7 +1126,7 @@ position lost about 30% a year from 2006 to 2013
 The loss comes from roll-down on a curve that is usually in contango. The
 futures price falls toward an index that does not, on average, rise toward it.
 
-## 6.5 Carry as a breakeven
+## 4.5 Carry as a breakeven
 
 Take expectations of the decomposition:
 
@@ -1473,7 +1136,7 @@ $$
 
 Of the three terms, only carry is known at the start. Carry is therefore a
 **breakeven**: the spot move needed to offset it. In the crude oil example of
-§6.3, a long position needs spot to rise 13.6% over a year just to match a
+§4.3, a long position needs spot to rise 13.6% over a year just to match a
 position in cash. **[Practice]** **Recommendation: before taking any directional
 view in futures, compute the carry over the intended holding period, and check
 whether the expected move is larger.** In steep curves it often is not. VIX
@@ -1484,9 +1147,9 @@ needs a large, fast move to profit.
 The same number works in favour of a short position. A short VIX futures position
 in contango earns the roll-down every day the VIX stays put. That is why the
 trade is popular. It is also why the trade loses catastrophically on the day the
-VIX doubles (§14.2). Carry is observable in advance under the stated unchanged-price assumption, but realised returns remain risky.
+VIX doubles (§12.2). Carry is observable in advance under the stated unchanged-price assumption, but realised returns remain risky.
 
-> ### §6 Key takeaways
+> ### §4 Key takeaways
 >
 > 1. A futures return is an excess return. Add the cash rate to compare it with
 >    an asset, and do not subtract the risk-free rate again when computing its
@@ -1509,9 +1172,9 @@ VIX doubles (§14.2). Carry is observable in advance under the stated unchanged-
 > 7. Carry is a breakeven: the spot move that a directional view must exceed. In
 >    steep curves it is large.
 
-# 7. Rolling {#7-rolling}
+# 5. Rolling {#7-rolling}
 
-## 7.1 What a roll is, and how to execute it
+## 5.1 What a roll is, and how to execute it
 
 A **roll** closes a position in an expiring contract and opens the same position
 in a later one. For a long position, a roll sells the near contract and buys the
@@ -1536,7 +1199,7 @@ buying the nearer month and selling the deferred one. A long position therefore
 rolls by *selling* the spread, and a short position rolls by buying it. Confirm
 the platform's convention on a small order before the first real roll.
 
-## 7.2 When liquidity moves
+## 5.2 When liquidity moves
 
 Liquidity moves from the expiring contract to the next one over a window
 specific to each market. Rolling inside that window gives the tightest prices.
@@ -1560,7 +1223,7 @@ broker's, not the exchange's. It is the date by which the broker requires long
 positions to be closed. Find that date for every contract held, put it in a
 calendar, and roll before it.
 
-## 7.3 Which contract to hold
+## 5.3 Which contract to hold
 
 In equity, bond and currency futures the question barely arises. The deferred
 contracts are illiquid, and every contract moves with spot, so the trader holds
@@ -1573,13 +1236,13 @@ contract would roll down at the same annual rate, and the choice would not
 matter. Real curves are not straight. In crude oil backwardation, the front of
 the curve is usually steepest, so the front contract earns the most carry. In
 VIX contango, the front is always steepest, so the front contract pays the most
-carry. Constant-maturity products (§8.3) that hold mid-curve VIX futures have
+carry. Constant-maturity products (§6.3) that hold mid-curve VIX futures have
 therefore lost less to roll-down than one-month products. The trade-off is that
 they track the VIX less closely.
 
-**Volatility varies along the curve.** Through the Samuelson effect (§5.5),
+**Volatility varies along the curve.** Through the Samuelson effect (§3.5),
 deferred commodity contracts move less than the front contract. A position sized
-by volatility (§10.2) will therefore hold more deferred contracts. This does not
+by volatility (§8.2) will therefore hold more deferred contracts. This does not
 make the position better or worse, but it changes the contract count and the
 margin.
 
@@ -1597,24 +1260,19 @@ it cuts the number of rolls.
 
 **Optimised rolling.** At each roll, some commodity indices choose the contract
 with the most favourable implied roll yield among those available. The implied
-roll yield is the carry of §6.2, measured for each candidate contract.
+roll yield is the carry of §4.2, measured for each candidate contract.
 **[Fact]** The DBIQ Optimum Yield index family, tracked by the Invesco DB
 Commodity Index Tracking Fund, works this way. The rule is a carry strategy
 applied to contract selection, and it inherits carry's risks.
 
-## 7.4 Predictable rolls, and who trades against them
+## 5.4 Predictable rolls, and who trades against them
 
 When everyone can predict a roll, someone will trade ahead of it. **[Fact]** The
 S&P GSCI rolls its positions from the fifth to the ninth business day of each
 month, a fifth of the position each day.
-[Mou (2011)](https://doi.org/10.2139/ssrn.1716841){target="_blank"} found that
-this "Goldman roll" moved calendar spreads measurably. Strategies that traded
-ahead of it earned Sharpe ratios as high as 4.39 from 2000 to early 2010. Index
-investors lost about 3.6% a year to the price impact.
-[Bessembinder, Carrion, Tuttle & Venkataraman (2016)](https://cpb-us-w2.wpmucdn.com/people.smu.edu/dist/6/414/files/2020/07/Liquidity-reiliency-and-markey-quality-around-predictable-trades-theory-and-evidence-2016.pdf){target="_blank"}
-studied the US Oil Fund's monthly rolls in 2008–2009 and reached a milder
-conclusion. Strategic traders did trade ahead of the fund. But the market was
-resilient enough that their activity improved liquidity and the fund's proceeds.
+From 2000 to early 2010, this "Goldman roll" moved calendar spreads measurably. Strategies that traded ahead of it earned Sharpe ratios as high as 4.39, and index investors lost about 3.6% a year to the price impact ([Mou, 2011](https://doi.org/10.2139/ssrn.1716841){target="_blank"}).
+The US Oil Fund's monthly rolls in 2008–2009 give a milder result. Strategic traders did trade ahead of the fund. But the market was
+resilient enough that their activity improved liquidity and the fund's proceeds ([Bessembinder et al., 2016](https://cpb-us-w2.wpmucdn.com/people.smu.edu/dist/6/414/files/2020/07/Liquidity-reiliency-and-markey-quality-around-predictable-trades-theory-and-evidence-2016.pdf){target="_blank"}).
 
 **[Contested]** Researchers have not settled how large the effect is today. They
 have published the research, and index funds now spread their rolls over more
@@ -1623,7 +1281,15 @@ windows with execution during those windows. Spreading a large roll over
 several days may reduce concentrated market impact, but liquidity and changes
 in the calendar spread determine the result.
 
-## 7.5 Roll rules for backtests and live trading
+**[Contested]** Studies also disagree about the effect of index funds on
+commodity prices. A commodity price spike in 2008 started the argument over
+whether their rolling purchases had distorted futures prices. Commodities in the
+major indices became more correlated with oil and with each other
+([Tang & Xiong, 2012](https://doi.org/10.2469/faj.v68.n6.5){target="_blank"}).
+Index fund positions show no direct link to futures price levels
+([Irwin & Sanders, 2011](https://doi.org/10.1093/aepp/ppq032){target="_blank"}).
+
+## 5.5 Roll rules for backtests and live trading
 
 A roll rule decides, for each date, which contract the position is in. The rule
 must be computable from information available at the time.
@@ -1633,7 +1299,7 @@ must be computable from information available at the time.
   **[Practice]** Five business days is a common default for cash-settled
   contracts. For physically delivered contracts held at a retail broker, roll
   before the broker's own deadline. The rule is reproducible and needs only the
-  contract calendar. It is the rule §13 implements.
+  contract calendar. It is the rule §11 implements.
 - **Volume or open-interest crossover.** Roll when the next contract's volume or
   open interest (the number of contracts still open) overtakes the current
   contract's. This rule tracks real liquidity. But the exchange publishes open
@@ -1645,7 +1311,7 @@ must be computable from information available at the time.
 - **Prices.** In a backtest, roll at both contracts' settlement prices on the
   roll date. Charge the cost of the spread order, which is about half a tick of
   the calendar spread plus two commissions. Do not also charge the price gap
-  between the contracts (§6.3).
+  between the contracts (§4.3).
 - Never hold into delivery in the data. In its last days, after most traders
   have left, a physically delivered contract trades thinly and sometimes at
   extreme prices. A backtest that holds through those days reports prices that
@@ -1656,7 +1322,7 @@ roll schedule for every contract when opening the position. Set an alert a few
 days before each roll date. Before rolling, check that the new contract has the
 expected open interest.
 
-> ### §7 Key takeaways
+> ### §5 Key takeaways
 >
 > 1. A roll is a calendar spread trade. Execute it as one spread order, which is
 >    cheaper and has no legging risk.
@@ -1674,9 +1340,9 @@ expected open interest.
 > 7. In a backtest, charge the cost of the spread trade at the roll, never the
 >    price gap between the contracts.
 
-# 8. Continuous price series {#8-continuous-price-series}
+# 6. Continuous price series {#8-continuous-price-series}
 
-## 8.1 The problem
+## 6.1 The problem
 
 A futures "price history" does not exist. The market offers a sequence of
 contracts instead. Each one trades for a few months or years and then expires.
@@ -1688,7 +1354,7 @@ percentage returns, and dollar profit and loss per contract cannot all be
 correct at once. [Trend-Following in Financial Markets](trend_following.html)
 summarises the choice, and this section works through it.
 
-## 8.2 A worked example
+## 6.2 A worked example
 
 The example uses two contracts over eight days, with one roll at the close of
 day 4. On day 4 the expiring contract settles at 102.00 and the new one at
@@ -1734,12 +1400,12 @@ series rises by exactly 3.00, from 102 to 105. The unadjusted series rises by
 5.00, overstating the gain by the gap. The ratio-adjusted series rises by 3.04,
 because it scales up the point changes before the roll by 104/102. It measures a
 position of 1.0196 old contracts that rolls into one new contract. This roll
-keeps the notional unchanged (§6.3). The old contract rose 2.00 before the roll
+keeps the notional unchanged (§4.3). The old contract rose 2.00 before the roll
 and the new one rose 1.00 after it, so this position made
 $1.0196 \times 2.00 + 1.00 = 3.04$. The ratio-adjusted series therefore tracks a
 constant-notional position, not a constant contract count.
 
-## 8.3 The constructions
+## 6.3 The constructions
 
 Each construction below has the same four fields: what it does, what it keeps,
 what it breaks, and what it is for. A comparison table follows the six
@@ -1767,7 +1433,7 @@ descriptions.
   profit and loss, per unit of multiplier, of holding one contract throughout and
   rolling it.
 - *Breaks.* Levels before the last roll, and therefore percentage returns. The
-  level on a past date is not a price anyone saw, and it can be negative (§8.4).
+  level on a past date is not a price anyone saw, and it can be negative (§6.4).
   Every roll restates the entire history.
 - *Use for.* Rules and accounting in price points with a constant contract
   count. It is the classic choice for systems specified in points. Do not use it
@@ -1832,14 +1498,14 @@ The table compares the six constructions on the properties that separate them.
 | Constant-maturity | No | Approximately | No | No | Only if prices do |
 | Forward-adjusted | First segment only | No | Yes | No | Yes |
 
-## 8.4 What an adjusted level means
+## 6.4 What an adjusted level means
 
 The two adjusted series have exact interpretations. These interpretations
 explain every strange feature of an adjusted chart.
 
 Let $\Delta F_j$ be the day-$j$ price change of the contract held over day $j$.
 Let $R_j = \Delta F_j / F_{j-1}$ be its return, where $F_{j-1}$ is the same
-contract's price the day before. (On day 5 of §8.2, $F_{j-1}$ is the new
+contract's price the day before. (On day 5 of §6.2, $F_{j-1}$ is the new
 contract's 104, not the old contract's 102.) Write $F_{\text{today}}$ for the
 current contract's latest price. Write $P^{\text{back}}_t$ and
 $P^{\text{ratio}}_t$ for the back-adjusted and ratio-adjusted levels on date $t$.
@@ -1852,7 +1518,7 @@ P^{\text{back}}_t = F_{\text{today}} - \sum_{t < j \le \text{today}} \Delta F_j,
 P^{\text{ratio}}_t = \frac{F_{\text{today}}}{\prod_{t < j \le \text{today}} (1 + R_j)} .
 $$
 
-In §8.2, for day 1, these give $105 - 3.00 = 102.00$ and $105 / 1.0298 = 101.96$.
+In §6.2, for day 1, these give $105 - 3.00 = 102.00$ and $105 / 1.0298 = 101.96$.
 
 **The back-adjusted level on a past date is today's price minus the dollars one
 contract has earned since then** (per unit of multiplier). If a contract has
@@ -1898,7 +1564,7 @@ with a flat spot price, then six years in backwardation while spot quadruples.
   during the contango years while spot is flat. It rises faster than spot during
   the backwardation years.
 
-## 8.5 Which series for which job
+## 6.5 Which series for which job
 
 The table matches each common task to the series that serves it.
 
@@ -1918,7 +1584,7 @@ prices, and build a return-stitched series for research from them.** Rebuild the
 ratio-adjusted series on demand when a rule needs levels. Size every position
 from the current contract's actual price.
 
-## 8.6 Data pitfalls
+## 6.6 Data pitfalls
 
 - **Vendors differ.** Continuous series from different vendors use different
   roll rules and adjustments, often without saying which. Two "continuous crude
@@ -1944,7 +1610,7 @@ from the current contract's actual price.
 - **Survivorship.** Exchanges delist markets and discontinue contracts. A
   universe built from markets that trade today contains only survivors.
 
-> ### §8 Key takeaways
+> ### §6 Key takeaways
 >
 > 1. No continuous series keeps traded price levels, percentage returns and
 >    dollar profit and loss at once. Choose the series by the job.
@@ -1961,9 +1627,9 @@ from the current contract's actual price.
 > 6. Every roll restates adjusted histories. Store raw contract prices and
 >    rebuild. Never store adjusted levels.
 
-# 9. Margin and leverage {#9-margin-and-leverage}
+# 7. Margin and leverage {#9-margin-and-leverage}
 
-## 9.1 How the account works
+## 7.1 How the account works
 
 A futures account has two numbers that matter. The cash balance changes every
 evening through daily settlement. The margin requirement depends on the
@@ -2001,7 +1667,7 @@ rate.** Margin rates are a few percent of notional. At low leverage, $1/L$ is
 large and $\mu$ hardly matters. As leverage rises, $1/L$ shrinks toward $\mu$,
 and the distance shrinks toward zero. The formula holds the maintenance margin
 fixed in dollars. In a fast market, however, maintenance margin tends to rise
-(§9.4), which brings liquidation closer.
+(§7.4), which brings liquidation closer.
 
 **[Computed]** Take the three Micro E-mini contracts of §1.6, about 98,000
 dollars of exposure, but now held against 10,000 dollars instead of 100,000.
@@ -2010,7 +1676,7 @@ $1/9.8 - 7\% \approx 3.2\%$ therefore triggers liquidation. **[Fact]** In most
 years the S&P 500 falls 3.2% within a week at some point. Ordinary market noise
 will therefore eventually liquidate this position.
 
-## 9.2 How margin is set
+## 7.2 How margin is set
 
 **Exchange margin.** The clearing house sets minimum margins. For futures, US
 rules require these margins to cover at least 99% of price moves over a
@@ -2046,13 +1712,13 @@ about eight index points loses the whole deposit. **[Practice]** Treat day-trade
 margin as a broker's convenience for very short-term traders, not as a guide to
 how much to hold.
 
-## 9.3 Leverage is chosen, not given
+## 7.3 Leverage is chosen, not given
 
 Margin caps how much exposure a trader can take. It does not say how much the
 trader should take. The same 100,000-dollar account can hold the S&P 500 at very
 different leverage, as the table shows. Margin used and losses are percentages
 of the account's equity. The table takes initial margin as 2,500 dollars a micro
-(§1.6) and 25,000 an E-mini (§9.2). The fall to liquidation is $1/L - \mu$ with
+(§1.6) and 25,000 an E-mini (§7.2). The fall to liquidation is $1/L - \mu$ with
 $\mu \approx 7\%$. **[Computed]**
 
 | Position (index at 6,500) | Notional | Leverage $L$ | Margin used | Loss on a 5% fall | Loss on a 12% fall | Fall to liquidation |
@@ -2073,13 +1739,13 @@ ratio of roughly 10–20%. An individual with margin at 50% or more of equity is
 either very concentrated or very levered. In a crisis margin rates can double,
 and that would force such a trader to cut positions at the worst moment.
 
-**[Practice]** **Recommendation: size every position by risk first (§10.2), then
+**[Practice]** **Recommendation: size every position by risk first (§8.2), then
 check two numbers.** First, margin used should stay below about a quarter to a
 third of equity, so that margins can double without forcing a sale. Second, the
 distance to liquidation, $1/L - \mu$, should be comfortably larger than the
 worst historical move over a few days.
 
-## 9.4 When margin moves against a position
+## 7.4 When margin moves against a position
 
 **Margins rise when prices fall.** Margin models respond to volatility. The
 requirement therefore rises after a large move, exactly when equity has fallen.
@@ -2095,9 +1761,9 @@ The broker is most likely to liquidate the account that sized its positions by
 the margin available. The defence is the rule above. Leave enough room that the
 margin required in the worst week is still well inside the account's equity.
 
-## 9.5 Cash management
+## 7.5 Cash management
 
-The collateral's interest is part of the return. The identity of §6.2 says
+The collateral's interest is part of the return. The identity of §4.2 says
 that futures plus cash equals the asset. It assumes that the cash earns the bill
 rate. Some brokers pay little or nothing on small balances. Cash left idle at
 such a broker loses that rate entirely. In the §1.6 example the lost rate is
@@ -2115,7 +1781,7 @@ Bund position on Eurex settles daily in euros. The euro balance that accumulates
 is a currency position. If the account is measured in dollars, convert that
 balance periodically.
 
-## 9.6 Spread margins
+## 7.6 Spread margins
 
 Clearing houses net offsetting risks. A calendar spread is long one month and
 short another month of the same contract. Clearing houses margin it at a
@@ -2132,7 +1798,7 @@ The low margin on those positions reflected how rarely the spreads moved, not
 how far they could move. Size spreads by their own volatility, including how
 they behave in a squeeze, not by their margin.
 
-> ### §9 Key takeaways
+> ### §7 Key takeaways
 >
 > 1. Margin is a deposit set by a value-at-risk model for the exchange's
 >    protection. It caps leverage. It does not measure the risk a trader should
@@ -2152,9 +1818,9 @@ they behave in a squeeze, not by their margin.
 > 8. Spread positions are cheap to margin and easy to over-lever. Size them by
 >    their own risk.
 
-# 10. Micro contracts and sizing a small account {#10-micro-contracts-and-sizing}
+# 8. Micro contracts and sizing a small account {#10-micro-contracts-and-sizing}
 
-## 10.1 What micro contracts are
+## 8.1 What micro contracts are
 
 Micro contracts are copies of existing futures at a fraction of the size. For
 equity indices they are a tenth of the E-mini. For crude oil, gold and the main
@@ -2184,7 +1850,7 @@ Three properties matter in practice.
   half as much again as the same exposure in the parent (§2.6). In return,
   micros offer granularity.
 
-## 10.2 Sizing a position from risk
+## 8.2 Sizing a position from risk
 
 Size positions by risk, not by margin or by notional. Suppose the account
 targets an annual volatility $\sigma^\star$ and allocates a share $w$ of that
@@ -2201,7 +1867,7 @@ The formula divides the dollar risk the account targets by the dollar risk one
 contract adds. For a contract priced in a foreign currency, multiply the
 denominator by the exchange rate, in dollars per unit of that currency, so that
 both sides are in dollars. Use the volatility of the return-stitched series
-(§8.5) and the current contract's actual price. Volatility grows with the square
+(§6.5) and the current contract's actual price. Volatility grows with the square
 root of time. An annual figure is therefore the daily standard deviation times
 $\sqrt{252}$, where 252 is the number of trading days in a year. A volatility of
 1% a day is about 16% a year.
@@ -2218,7 +1884,7 @@ of it in the S&P 500 ($w = 1$). The S&P 500's volatility is 16%. **[Computed]**
 The E-mini cannot express this account's target at all. The micro expresses it
 to within a few percent.
 
-## 10.3 How finely each contract can size a position
+## 8.3 How finely each contract can size a position
 
 For sizing, the useful property of a contract is its annual dollar risk,
 $m F \sigma$. One contract consumes this amount of the risk budget.
@@ -2275,7 +1941,7 @@ contracts of the coarse ones. The fine-grained contracts are currencies, micro
 crude and small-cap equity. The coarse ones are micro gold, micro Nasdaq and
 Treasury notes.
 
-## 10.4 Buffering
+## 8.4 Buffering
 
 Suppose an ideal position drifts between 2.4 and 2.6 contracts as volatility
 changes. The rounded position will flip between 2 and 3 contracts every few days.
@@ -2285,11 +1951,10 @@ $N^\star \pm b$, rounded to whole contracts. If the current position is outside
 the band, trade to the nearer edge, not to $N^\star$. With $b = 0.5$ and the ideal
 drifting between 2.4 and 2.6, the band runs from 2 to 3 throughout. The trader therefore leaves a position
 of either 2 or 3 alone. A buffer $b$ of half a contract or more
-stops the flipping in small positions. For larger positions, Carver (2015)
-suggests about a tenth of the average position. §13.3 implements the rule in
+stops the flipping in small positions. For larger positions, a buffer of about a tenth of the average position is a common suggestion (Carver, 2015). §11.3 implements the rule in
 four lines.
 
-## 10.5 Choosing between micros, standard contracts and funds
+## 8.5 Choosing between micros, standard contracts and funds
 
 For most exposures an individual can choose between micro futures, standard
 futures and exchange-traded funds. The table compares them.
@@ -2319,7 +1984,7 @@ For a US taxpayer running a strategy that trades often, the Section 1256
 treatment alone can decide in favour of futures. The tax section of
 [Systematic Trading Strategies](systematic_strategies.html) has the comparison.
 
-> ### §10 Key takeaways
+> ### §8 Key takeaways
 >
 > 1. Micro contracts are mostly a tenth of the corresponding standard contracts. Their value is
 >    granularity. Per dollar of exposure, they cost more to trade.
@@ -2336,7 +2001,7 @@ treatment alone can decide in favour of futures. The tax section of
 >    coarse. Futures win on capital efficiency, shorting and hours, and for US
 >    taxpayers often on tax.
 
-# 11. Carry as a trading signal {#11-carry-as-a-trading-signal}
+# 9. Carry as a trading signal {#11-carry-as-a-trading-signal}
 
 Carry is the part of a futures return known in advance. It therefore plays two
 roles. It is a cost or credit to account for in any position. It has also
@@ -2346,11 +2011,9 @@ right. The carry section of
 strategy family. This section covers how to measure carry correctly and how to
 use it.
 
-## 11.1 Measuring carry, market by market
+## 9.1 Measuring carry, market by market
 
-[Koijen et al. (2018)](https://www.nber.org/papers/w19325){target="_blank"}
-define carry uniformly as the return of a futures position if the spot price
-does not change. That return is $(S - F)/F$, earned over the contract's
+Carry has one definition across asset classes: the return of a futures position if the spot price does not change. That return is $(S - F)/F$, earned over the contract's
 remaining life $\tau$, or $(S - F)/(F\tau)$ annualised. In practice each asset class needs its own formula and inputs, as the table
 shows.
 
@@ -2359,8 +2022,8 @@ shows.
 | Equity index | $(S - F)/(F\tau) \approx q - r$ | Index level, front future, days to expiry | Dividends are seasonal, so a quarter's carry swings. Average over a year, or use dividend futures |
 | Currencies | $r_{\text{foreign}} - r_{\text{domestic}}$, or $(S - F)/(F\tau)$ | Spot and future, or the two interest rates | Quoting conventions: dollars per unit of foreign currency for CME contracts, the reverse in the spot market for some pairs |
 | Government bonds | Coupon minus repo, plus roll-down along the curve | Yield curve and repo rate, or adjacent contracts | Deferred bond futures are illiquid, and the cheapest-to-deliver bond can differ between contracts |
-| Commodities | $(\ln F^{(1)} - \ln F^{(2)})/(T_2 - T_1)$ | The two nearest liquid contracts | Seasonality (§11.2); illiquid or model-priced deferred months; the front month during delivery |
-| VIX | $(\ln \text{VIX} - \ln F^{(1)})/\tau_1$, with $\tau_1 = T_1 - t$, or between the first two futures | Index and futures | Very large in calm markets, and mostly a premium (§5.4) |
+| Commodities | $(\ln F^{(1)} - \ln F^{(2)})/(T_2 - T_1)$ | The two nearest liquid contracts | Seasonality (§9.2); illiquid or model-priced deferred months; the front month during delivery |
+| VIX | $(\ln \text{VIX} - \ln F^{(1)})/\tau_1$, with $\tau_1 = T_1 - t$, or between the first two futures | Index and futures | Very large in calm markets, and mostly a premium (§3.4) |
 | Bitcoin | $(S - F)/(F\tau)$, or the perpetual swap's funding rate | Reference rate and future | Large and volatile; exchange risk on the spot leg |
 
 The simple form $(S - F)/(F\tau)$ and the log form $(\ln S - \ln F)/\tau$ agree
@@ -2375,11 +2038,10 @@ the two forms differ. Pick one and use it consistently across markets.
   position would earn from carry alone, if the spot price were a random walk
   without drift. It is the quantity to compare across markets.
 - **Smooth it.** Measured carry jumps when the pair of contracts used changes at
-  a roll, and seasonal carry swings within the year. **[Fact]** Koijen et al.
-  find that averaging carry over the previous 12 months keeps most of the
-  signal's performance while roughly halving turnover.
+  a roll, and seasonal carry swings within the year. **[Fact]** Averaging carry over the previous 12 months keeps most of the
+  signal's performance while roughly halving turnover ([Koijen et al., 2018](https://www.nber.org/papers/w19325){target="_blank"}).
 
-## 11.2 Seasonality: compare like with like
+## 9.2 Seasonality: compare like with like
 
 In natural gas, the grains, heating oil and gasoline, the spread between
 adjacent contracts mixes carry with the seasonal pattern of the curve. Consider
@@ -2397,10 +2059,10 @@ a reason unrelated to inventory.
   spread, minus the average spread between the same calendar months in previous
   years.
 
-Holding only one calendar month a year in seasonal markets (§7.3) makes the
+Holding only one calendar month a year in seasonal markets (§5.3) makes the
 first remedy automatic.
 
-## 11.3 The evidence
+## 9.3 The evidence
 
 **[Fact]** Carry predicts futures returns in every major asset class, both in
 the cross-section and over time. Consider a strategy that is long the
@@ -2409,10 +2071,7 @@ class. Averaged across asset classes, it earned a Sharpe ratio of about 0.8. A
 diversified combination across asset classes earned about 1.2
 ([Koijen et al., 2018](https://www.nber.org/papers/w19325){target="_blank"}).
 The authors' firm runs carry strategies. Commodities show the same pattern.
-Sorting on the basis earns sizeable spot and term premia
-([Szymanowska et al., 2014](https://doi.org/10.1111/jofi.12096){target="_blank"}).
-The basis tracks inventories
-([Gorton, Hayashi & Rouwenhorst, 2013](https://www.nber.org/papers/w13249){target="_blank"}).
+Sorting on the basis earns sizeable spot and term premia. The basis tracks inventories.
 The relation between basis and returns also held up out of sample
 ([Bhardwaj, Gorton & Rouwenhorst, 2015](https://www.nber.org/papers/w21243){target="_blank"}).
 
@@ -2429,7 +2088,7 @@ costs, publication and capacity constraints. The view taken here is that carry i
 positive, modest and crash-prone premium. It is most valuable as one component
 of a diversified futures portfolio.
 
-## 11.4 Five ways to use carry
+## 9.4 Five ways to use carry
 
 1. **As a strategy.** Go long the highest risk-adjusted carry and short the
    lowest, within an asset class. Alternatively, go long or short each market on
@@ -2441,43 +2100,43 @@ of a diversified futures portfolio.
    times. Sharp reversals hurt trend. Crises, which trend can catch, hurt carry. A
    trend position that pays heavy carry needs a stronger trend to justify it.
 3. **As a contract-selection rule.** Where the curve bends, hold the contract
-   with the best carry per unit of risk among the liquid ones (§7.3).
+   with the best carry per unit of risk among the liquid ones (§5.3).
 4. **As a cost line.** Before any directional futures trade, compute the carry
    over the intended holding period. The view must beat this breakeven
-   (§6.5).
+   (§4.5).
 5. **As a curve trade.** A calendar spread isolates the slope. In storable
    commodities it is a position on inventories. A long front contract against a
    short back contract profits if stocks tighten. Size the spread by its own
-   volatility, including its behaviour in squeezes (§9.6).
+   volatility, including its behaviour in squeezes (§7.6).
 
 A minimal monthly carry process for a futures portfolio has five steps.
 **[Practice]**
 
 1. For each market, measure carry from the two nearest liquid contracts, or from
    contracts a year apart in seasonal markets.
-2. Average carry over recent months (Koijen et al. use 12) to smooth roll jumps
+2. Average carry over recent months (for example 12, §9.1) to smooth roll jumps
    and seasonal swings.
 3. Divide by the market's volatility.
 4. Rank the markets, or scale positions in proportion to the result.
-5. Size each position with the risk formula of §10.2, then round and buffer
-   (§10.4).
+5. Size each position with the risk formula of §8.2, then round and buffer
+   (§8.4).
 
-## 11.5 How carry signals fail
+## 9.5 How carry signals fail
 
 - **Crashes.** The return distribution is negatively skewed. Size by what a
   crash does to the position, not by its volatility in quiet periods.
-- **Seasonal mismeasurement.** Adjacent-month carry in a seasonal market responds to the calendar, not the curve (§11.2).
+- **Seasonal mismeasurement.** Adjacent-month carry in a seasonal market responds to the calendar, not the curve (§9.2).
 - **Fictitious prices.** For deferred months that barely trade, the exchange
   derives settlement prices partly from spreads to the front month. Carry
   computed from them can show an opportunity that no one could trade.
 - **Delivery-month distortions.** A front contract in its delivery period, or
   one squeezed near expiry, shows a carry that reflects that contract's delivery
-  problem, not the market's (§5.6).
+  problem, not the market's (§3.6).
 - **Crowding.** Carry is a well-known premium, and many traders hold it with
   leverage. When they unwind together, the losses are correlated across markets
   and across firms.
 
-> ### §11 Key takeaways
+> ### §9 Key takeaways
 >
 > 1. Carry is the return if spot does not move. Measure it from the index and the
 >    future for financial contracts, and from the two nearest liquid contracts
@@ -2494,14 +2153,14 @@ A minimal monthly carry process for a futures portfolio has five steps.
 > 6. Size carry positions by their crash risk, not by their quiet-period
 >    volatility.
 
-# 12. Taxonomy and equivalences {#12-taxonomy-and-equivalences}
+# 10. Taxonomy and equivalences {#12-taxonomy-and-equivalences}
 
-## 12.1 The master form
+## 10.1 The master form
 
 Every futures position, in any market, is the same calculation with a handful of
 slots. Over a period, the profit and loss of a futures portfolio is the sum, over
 markets, of contracts times multiplier times price change. The number of
-contracts in each market comes from the risk formula of §10.2, scaled by a
+contracts in each market comes from the risk formula of §8.2, scaled by a
 signal and rounded with a buffer:
 
 $$
@@ -2510,35 +2169,35 @@ $$
 N_i = \operatorname{round}_b\!\left(\frac{A\,\sigma^\star\,w_i\,s_i}{m_i\,F_i\,\sigma_i}\right).
 $$
 
-Here the sizing symbols are those of §10.2, for market $i$. The signal $s_i$ is
+Here the sizing symbols are those of §8.2, for market $i$. The signal $s_i$ is
 scaled to lie between −1 and 1, and $\operatorname{round}_b$ is rounding with a
-buffer $b$ around the ideal position (§10.4). Each price change, written as
+buffer $b$ around the ideal position (§8.4). Each price change, written as
 $\Delta F_i \approx F_i\,\Delta \ln F_i$, splits into spot return, carry and
-curve shock (§6.2). The table lists the slots.
+curve shock (§4.2). The table lists the slots.
 
 | Slot | What it decides | Choices | Where |
 |---|---|---|---|
-| Underlying | Which carry ingredients are switched on | Index, currency, bond, storable commodity, non-storable, volatility | §5.2 |
-| Contract | Where on the curve the position sits | Front, deferred, one seasonal month, best carry | §7.3 |
-| Roll rule | When the position changes contract | Fixed schedule; lagged volume or open-interest crossover | §7.5 |
-| Series construction | What history the signal and volatility estimate see | Return-stitched, ratio-adjusted, back-adjusted | §8 |
-| Signal | Direction and strength | Trend, carry, combinations | §11; the other notes |
-| Sizing | How many contracts | Risk formula, rounding, buffer | §10 |
-| Collateral and margin | What the cash earns; how much room there is | Bills, cash buffer, margin-to-equity limit | §9 |
+| Underlying | Which carry ingredients are switched on | Index, currency, bond, storable commodity, non-storable, volatility | §3.2 |
+| Contract | Where on the curve the position sits | Front, deferred, one seasonal month, best carry | §5.3 |
+| Roll rule | When the position changes contract | Fixed schedule; lagged volume or open-interest crossover | §5.5 |
+| Series construction | What history the signal and volatility estimate see | Return-stitched, ratio-adjusted, back-adjusted | §6 |
+| Signal | Direction and strength | Trend, carry, combinations | §9; the other notes |
+| Sizing | How many contracts | Risk formula, rounding, buffer | §8 |
+| Collateral and margin | What the cash earns; how much room there is | Bills, cash buffer, margin-to-equity limit | §7 |
 
 **[Practice]** Which slots matter depends on what the trader is trying to
 protect.
 
 - **For returns**, the underlying and the signal dominate.
 - **For avoiding forced liquidation**, sizing and margin dominate, with the delivery calendar close
-  behind. None of the losses in §14 came from a bad signal. They came from
+  behind. None of the losses in §12 came from a bad signal. They came from
   sizing, margin, delivery, exchange rules or a broker.
 - **For a backtest's validity**, the series construction and the roll rule
   dominate. The wrong series adds or removes the carry.
 - **For cost**, the contract choice dominates in steep, bent curves such as the
   VIX. It barely matters in equity, bond and currency futures.
 
-## 12.2 Equivalences
+## 10.2 Equivalences
 
 Several objects in this chapter look different but are the same, exactly or
 approximately. The table lists them, with the conditions under which each
@@ -2553,12 +2212,12 @@ equivalence holds.
 | Commodity carry from the first two contracts | Carry measured from spot | Exact when the log curve, from spot out to the second contract, is a straight line in maturity; approximate otherwise |
 | A long currency future | The carry trade: a deposit in the foreign currency financed in the domestic one | Exact under covered interest parity; the cross-currency basis is the gap |
 | An equity index future | The index, financed at the implied financing rate | Exact, by definition of the implied rate |
-| Roll yield, read as convergence | Carry, realised | Exact when the contract's annualised log basis $c$ is unchanged, whatever spot does; otherwise the curve shock of §6.2 is the gap |
-| A calendar spread | A position on the curve's slope, nearly immune to its level | Approximate; immune to a parallel shift in log prices only with legs weighted by the price ratio (§6.3) |
+| Roll yield, read as convergence | Carry, realised | Exact when the contract's annualised log basis $c$ is unchanged, whatever spot does; otherwise the curve shock of §4.2 is the gap |
+| A calendar spread | A position on the curve's slope, nearly immune to its level | Approximate; immune to a parallel shift in log prices only with legs weighted by the price ratio (§4.3) |
 | A forward price | The futures price | Exact with non-random interest rates; a convexity adjustment otherwise |
 | Exchange margin | A one-day 99% value at risk of the position, plus add-ons | Approximate, by regulatory design |
 
-## 12.3 Same name, different thing
+## 10.3 Same name, different thing
 
 The reverse problem also occurs. One name covers several different objects. The
 table lists the terms most often confused.
@@ -2571,9 +2230,9 @@ table lists the terms most often confused.
 | Roll yield | The return from convergence toward spot: realised carry | The price gap between contracts at the roll: not a return at all | In index reporting, the excess return minus the spot return: a residual that includes curve shocks |
 | Margin | Futures: a performance bond that can earn interest | Securities: a loan that charges it | |
 | Front month | The nearest expiry | The most liquid contract, which after the roll date is the second | |
-| Excess return | A futures return, earned on top of the collateral | An asset's return minus the risk-free rate | For financial futures at fair value the two coincide (§6.2) |
+| Excess return | A futures return, earned on top of the collateral | An asset's return minus the risk-free rate | For financial futures at fair value the two coincide (§4.2) |
 
-> ### §12 Key takeaways
+> ### §10 Key takeaways
 >
 > 1. Every futures position is one formula: contracts times multiplier times
 >    price change. A risk budget, a signal and a rounding buffer set the number of
@@ -2587,9 +2246,9 @@ table lists the terms most often confused.
 >    carry, two of the meanings have opposite signs. Check which one a source
 >    means before using its numbers.
 
-# 13. Building it: data, calendars and code {#13-building-it}
+# 11. Building it: data, calendars and code {#13-building-it}
 
-## 13.1 Where the effort should go
+## 11.1 Where the effort should go
 
 **[Practice]** The six layers of a futures system follow, in order of
 the damage an error in each one does.
@@ -2612,7 +2271,7 @@ the damage an error in each one does.
 6. **The signal.** The signal comes last. Its output depends on
    correct data and operations in the five preceding layers.
 
-## 13.2 The contract master
+## 11.2 The contract master
 
 The contract master has one row per product. The trader maintains it by hand from the
 exchange's specification page and the broker's rules. The trader also versions
@@ -2639,12 +2298,12 @@ is the earliest of the last trading day, the first notice day and the broker's
 deadline. The code below rolls a fixed number of exchange business days before
 it.
 
-## 13.3 The code
+## 11.3 The code
 
 The core fits in about 60 lines of Python with pandas. Its inputs are three
 objects. The table `closes` holds daily settlement prices, with one column per
 contract and missing values outside each contract's life. The series `last_day`
-gives each contract's last safe day (§13.2). The series `expiry` gives expiry
+gives each contract's last safe day (§11.2). The series `expiry` gives expiry
 dates. Both are indexed by contract. **[Practice]** The functions assume two things. Each contract
 has a price on every day the trader holds it and on the roll date. The next contract is
 listed. Check both before trusting the output.
@@ -2723,7 +2382,7 @@ For one market, the functions combine as follows:
 cal = pd.offsets.CustomBusinessDay(holidays=exchange_holidays)
 held = held_contract(closes.index, roll_dates(last_day, 5, cal))
 series = stitch(closes, held)
-kappa = carry(closes, held, expiry)          # carry, for §11
+kappa = carry(closes, held, expiry)          # carry, for §9
 sigma = volatility(series["ret"])
 ideal = contracts(100_000, 0.15, 1.0, 5, series["front"].iloc[-1], sigma.iloc[-1])
 target = rebalance(current_position, ideal, 0.5)
@@ -2733,32 +2392,32 @@ Five details in the code implement the arguments of this chapter.
 
 - `held_contract` decides, at each close, which contract the trader holds *from*
   that close. The code therefore always computes a day's return within one
-  contract (§8.2).
+  contract (§6.2).
   For the same reason, `front` already shows the new contract on a roll date. It
-  switches one day earlier than the unadjusted column of §8.2.
+  switches one day earlier than the unadjusted column of §6.2.
 - `stitch` builds every series from within-contract changes. The ratio-adjusted
   series is the compounded returns rescaled to today's price. The back-adjusted
   series is today's price minus what one contract has earned since, per unit of
-  multiplier (§8.4). By construction, the final values of both equal the current
+  multiplier (§6.4). By construction, the final values of both equal the current
   contract's price.
 - Sizing uses the current contract's actual price, `front`, and the volatility
-  of `ret`. It never uses an adjusted level (§8.5).
+  of `ret`. It never uses an adjusted level (§6.5).
 - `carry` reads two contracts on the same day, because carry is a cross-section
-  of the curve, not a time series (§6.2). It measures the slope to the next
+  of the curve, not a time series (§4.2). It measures the slope to the next
   contract in `expiry`. In a seasonal market, pass it only one calendar month's
-  contracts, so that it measures the slope a year apart (§11.2).
+  contracts, so that it measures the slope a year apart (§9.2).
 - `rebalance` trades only when the position leaves the band, and then only to
-  the band's edge (§10.4).
+  the band's edge (§8.4).
 
 For a backtest, compute the simulated position's profit and loss on each day as
 the previous day's contract count, times the multiplier, times that day's change
 in `back`. That change is the price change of the contract held over the day,
 roll days included. Charge the cost of the spread order on each roll date, and
-nothing for the price gap (§6.3). For periods with negative prices, use the
+nothing for the price gap (§4.3). For periods with negative prices, use the
 back-adjusted series and dollar profit and loss only, because `ret`, `ratio` and
-`carry` are undefined there (§5.6).
+`carry` are undefined there (§3.6).
 
-## 13.4 The daily routine
+## 11.4 The daily routine
 
 **[Practice]** Run a short checklist after the settlement prices arrive.
 
@@ -2774,13 +2433,13 @@ back-adjusted series and dollar profit and loss only, because `ret`, `ratio` and
   US petroleum inventory report and the monthly USDA crop report.
 - **Broker notices.** Check for margin changes and close-out deadlines.
 
-## 13.5 Executing a roll
+## 11.5 Executing a roll
 
 **[Practice]** A roll takes five steps.
 
 1. Confirm the next contract. Check that its open interest and volume have
    overtaken the current contract's, or are approaching them.
-2. Find the listed calendar spread and confirm its sign convention (§7.1).
+2. Find the listed calendar spread and confirm its sign convention (§5.1).
 3. During the main session, place a limit order on the spread near its
    mid-price. If it does not fill, improve the price in one-tick steps.
 4. Confirm that both legs filled. Check that the position, contract identifiers
@@ -2788,7 +2447,7 @@ back-adjusted series and dollar profit and loss only, because `ret`, `ratio` and
 5. For micro crude, remember that it stops trading a day before the standard
    contract.
 
-> ### §13 Key takeaways
+> ### §11 Key takeaways
 >
 > 1. Effort goes in this order: calendars, raw prices, roll rule and series,
 >    sizing and margin, execution, and only then the signal.
@@ -2802,35 +2461,35 @@ back-adjusted series and dollar profit and loss only, because `ret`, `ratio` and
 > 5. A daily routine checks prices, positions, margin, distance to liquidation,
 >    and every date that could force a trade.
 
-# 14. Failure modes and case studies {#14-failure-modes-and-case-studies}
+# 12. Failure modes and case studies {#14-failure-modes-and-case-studies}
 
-## 14.1 The catalogue
+## 12.1 The catalogue
 
 The table collects the failures described in earlier sections. Each row gives
 the mechanism, the symptom a trader sees, and the prevention.
 
 | Failure | Mechanism | Symptom | Prevention |
 |---|---|---|---|
-| Wrong size | Misread multiplier; standard contract confused with micro; contract priced in another currency | Profit and loss 10 times what was expected | Compute $mF$ before every new contract; a contract master (§13.2) |
+| Wrong size | Misread multiplier; standard contract confused with micro; contract priced in another currency | Profit and loss 10 times what was expected | Compute $mF$ before every new contract; a contract master (§11.2) |
 | Forced close or delivery near expiry | A physically delivered contract held past the broker's deadline | The broker closes the position at a poor price, or a delivery notice arrives | Roll before the earliest of first notice, last trading day and the broker's deadline (§2.4) |
 | Expiry settlement surprise | An index future held into its opening-auction settlement | Final price far from the previous close | Roll before expiry morning (§2.4) |
-| Liquidation by routine noise | Position sized by the margin available | Closed out on an ordinary move | Size by risk; check $1/L - \mu$ (§9.1) |
-| Margin spiral | Margins raised after a shock, when equity has already fallen | Forced selling near the low | Keep margin below a quarter to a third of equity (§9.3) |
+| Liquidation by routine noise | Position sized by the margin available | Closed out on an ordinary move | Size by risk; check $1/L - \mu$ (§7.1) |
+| Margin spiral | Margins raised after a shock, when equity has already fallen | Forced selling near the low | Keep margin below a quarter to a third of equity (§7.3) |
 | Locked limit | The market at its price limit, with no one trading | Cannot exit; a stop does not fill | Size for gaps; do not rely on stops (§2.5) |
-| Carry mismeasured in a backtest | Returns computed from an unadjusted series | Performance overstated in contango, understated in backwardation | Return-stitched series (§8) |
-| Roll cost counted twice | The roll gap charged on top of daily profit and loss | Performance understated in contango | Charge only the spread trade's cost (§6.3) |
-| Look-ahead in the roll | Same-day open interest used to decide the roll | A backtest that cannot be reproduced live | Fixed schedule, or lag by a day (§7.5) |
-| Irreproducible research | Adjusted histories restated at every roll | Signals that change between downloads | Store raw contract prices; rebuild (§8.6) |
-| Seasonal carry misread | Adjacent-month spreads in seasonal markets | A carry signal that trades the calendar | Compare contracts a year apart (§11.2) |
-| Pipeline failure at negative prices | Log returns and ratios undefined | Missing or infinite values; crashes | Additive methods; handle the episode explicitly (§5.6) |
-| Idle collateral | Cash that earns nothing | Futures lag the asset by the cash rate | Bills or a money-market fund (§9.5) |
-| Broker failure | Customer money missing from segregated accounts | Funds frozen for years | Keep only needed cash at the broker; hold the rest separately (§14.2) |
-| Short volatility through futures | Earning VIX roll-down | Years of small gains, then a catastrophic day | Size by the crash (§14.2) |
-| Spread over-leverage | Low spread margins | Losses many times the margin on a squeeze | Size spreads by their own risk (§9.6) |
+| Carry mismeasured in a backtest | Returns computed from an unadjusted series | Performance overstated in contango, understated in backwardation | Return-stitched series (§6) |
+| Roll cost counted twice | The roll gap charged on top of daily profit and loss | Performance understated in contango | Charge only the spread trade's cost (§4.3) |
+| Look-ahead in the roll | Same-day open interest used to decide the roll | A backtest that cannot be reproduced live | Fixed schedule, or lag by a day (§5.5) |
+| Irreproducible research | Adjusted histories restated at every roll | Signals that change between downloads | Store raw contract prices; rebuild (§6.6) |
+| Seasonal carry misread | Adjacent-month spreads in seasonal markets | A carry signal that trades the calendar | Compare contracts a year apart (§9.2) |
+| Pipeline failure at negative prices | Log returns and ratios undefined | Missing or infinite values; crashes | Additive methods; handle the episode explicitly (§3.6) |
+| Idle collateral | Cash that earns nothing | Futures lag the asset by the cash rate | Bills or a money-market fund (§7.5) |
+| Broker failure | Customer money missing from segregated accounts | Funds frozen for years | Keep only needed cash at the broker; hold the rest separately (§12.2) |
+| Short volatility through futures | Earning VIX roll-down | Years of small gains, then a catastrophic day | Size by the crash (§12.2) |
+| Spread over-leverage | Low spread margins | Losses many times the margin on a squeeze | Size spreads by their own risk (§7.6) |
 
-## 14.2 Case studies
+## 12.2 Case studies
 
-**Negative oil, April 2020.** **[Fact]** §5.6 covers this episode. The May WTI
+**Negative oil, April 2020.** **[Fact]** §3.6 covers this episode. The May WTI
 contract settled at −37.63 dollars on 20 April 2020. Anyone still long at expiry
 had to take barrels at a nearly full storage hub
 ([CFTC staff, 2020](https://www.cftc.gov/media/5296/InterimStaffReportNYMEX_WTICrudeOil/download){target="_blank"}).
@@ -2843,10 +2502,8 @@ The inverse VIX note, 5 February 2018. **[Fact]** The VelocityShares Daily
 Inverse VIX Short-Term note held a short position in VIX futures, rebalanced
 daily. It earned the roll-down of a curve that is usually in contango. On
 5 February the VIX more than doubled in a day. The note's indicative value fell
-by about 96%, from 115.55 to 4.22 dollars. This triggered the issuer's right to
-redeem it
-([Credit Suisse, 2018](https://www.sec.gov/Archives/edgar/data/1053092/000095010318001572/dp86358_ex9901.htm){target="_blank"};
-[ETF.com](https://www.etf.com/sections/news/inverse-vix-etn-shuts-down){target="_blank"}).
+by about 96%, from 115.55 to 4.22 dollars ([Credit Suisse, 2018](https://www.sec.gov/Archives/edgar/data/1053092/000095010318001572/dp86358_ex9901.htm){target="_blank"}).
+This triggered the issuer's right to redeem it ([ETF.com](https://www.etf.com/sections/news/inverse-vix-etn-shuts-down){target="_blank"}).
 **[Contested]** Such products had to buy VIX futures during the spike to
 rebalance. Analysts debate how much that buying worsened the move. *Lesson:* carry is
 the known part of a return, not the safe part. A short-volatility position earns
@@ -2889,7 +2546,7 @@ Spreads look low-risk because they usually move little, and exchanges margin
 them accordingly. *Lesson:* size a spread by how it behaves when the seasonal
 relationship breaks, not by its margin or its quiet-period volatility.
 
-> ### §14 Key takeaways
+> ### §12 Key takeaways
 >
 > 1. Most futures disasters are mechanical: size, delivery, margin, liquidity
 >    and broker failures. Unusual prices alone rarely cause them.
@@ -2901,9 +2558,9 @@ relationship breaks, not by its margin or its quiet-period volatility.
 >    brokers can fail. The defences are headroom, and keeping only the needed cash
 >    at the broker.
 
-# 15. Synthesis {#15-synthesis}
+# 13. Synthesis {#15-synthesis}
 
-## 15.1 The framework on one page
+## 13.1 The framework on one page
 
 Three identities underlie almost everything in this chapter.
 
@@ -2941,7 +2598,7 @@ flowchart TB
     style PL fill:#a8452b,color:#fff
 ```
 
-## 15.2 A decision tree for an individual
+## 13.2 A decision tree for an individual
 
 The decision tree turns the chapter into a sequence of choices for an individual
 account. It ends in one of three instruments, then in the checks that apply to
@@ -2967,7 +2624,7 @@ flowchart TD
     style ALL fill:#1e40af,color:#fff
 ```
 
-## 15.3 A staged build, with gates
+## 13.3 A staged build, with gates
 
 **[Practice]** The early stages validate infrastructure before trading begins. Futures projects usually
 fail in these stages. Each stage below ends in a gate. A gate is a check that
@@ -2979,18 +2636,18 @@ must pass before the next stage starts.
 2. **Raw prices and stitched series.** *Gate:* the stitched S&P 500 futures
    excess return, plus a bill rate, tracks the index's total return. The two differ by no more than a
    financing spread, a fraction of a percent a year. The continuous series also
-   reproduce the adjusted columns of §8.2.
+   reproduce the adjusted columns of §6.2.
 3. **Sizing and risk reporting.** *Gate:* a daily report shows positions against
    targets, margin used, distance to liquidation, the cash buffer, and the dates
    in the next 10 business days.
 4. **One market at the smallest size**, one to three micros, held through at
    least two rolls. *Gate:* the trader executes rolls as spread orders at the planned
    time, and the trader's records match the broker's.
-5. **The diversified set the account supports** (§10.3). *Gate:* the margin and
+5. **The diversified set the account supports** (§8.3). *Gate:* the margin and
    buffer rules hold through a volatile month without a forced trade.
-6. **Signals**: trend, carry, or both, from the other notes and §11.
+6. **Signals**: trend, carry, or both, from the other notes and §9.
 
-## 15.4 Advice for someone starting today
+## 13.4 Advice for someone starting today
 
 These recommendations condense the chapter for an individual starting to trade
 futures.
@@ -3015,7 +2672,7 @@ futures.
 10. Carry is observable in advance under the stated unchanged-price assumption, but realised returns remain risky. Size carry and
     short-volatility positions by the loss they would take in a crash.
 
-## 15.5 What is known, and what is not
+## 13.5 What is known, and what is not
 
 The mechanics are settled. The cost-of-carry relation for financial
 futures and convergence at expiry are definitions and arbitrage relations. So
@@ -3044,6 +2701,92 @@ diversification and inflation properties, not by an expected return. Spend the
 first months on the calendar, the data and the sizing. These decide whether an
 individual's futures trading succeeds.
 
+# 14. Literature {#literature}
+
+The body does not depend on this section. It records where the ideas come from, where the evidence conflicts and which sources have an interest.
+
+§1 and §2: Osaka officially recognised organised forward trading in rice, at the Dojima market, in 1730. The Chicago Board of Trade, founded in 1848, standardised grain contracts and imposed margin in 1865, and a separate clearing corporation followed in 1925. Currency futures opened in Chicago in 1972, after the end of fixed exchange rates, and Treasury bill, Treasury bond and mortgage futures followed. Eurodollar futures arrived in 1981 as the first contract to settle in cash. Value Line and S&P 500 index futures began in 1982. [Cox, Ingersoll & Ross (1981)](<https://doi.org/10.1016/0304-405X(81)90002-7>){target="_blank"} showed when futures and forward prices differ. CME's Globex platform launched in 1992, and the E-mini S&P 500, a fifth of the original contract's size and electronic from the start, followed in 1997. Electronic trading overtook the pits in the 2000s, and CME closed most of its futures pits in 2015. VIX futures listed in 2004, bitcoin futures in December 2017, Micro E-mini futures in May 2019, and SOFR futures replaced Eurodollar futures in 2023. The specifications in §2 come from the exchanges' own pages. [Hull (2021)](https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938){target="_blank"} is the standard textbook for contract mechanics, cost of carry and hedging.
+
+§3: Economists worked out the theory of the futures price while trying to explain grain prices. Keynes (1930) argued that hedgers pay speculators to take their risk, which he called normal backwardation. [Kaldor (1939)](https://doi.org/10.2307/2967593){target="_blank"} introduced the convenience yield, [Working (1949)](https://news.fbc.keio.ac.jp/~hayami/pdf/finance/futures/Working1949.pdf){target="_blank"} treated the spread between futures months as the market price of storage, and Brennan (1958) formalised the supply of storage. The data and econometrics needed to test these theories came decades later. [Black (1976)](<https://doi.org/10.1016/0304-405X(76)90024-6>){target="_blank"} treated futures as contracts that cost nothing to enter and priced options on them. [Litzenberger & Rabinowitz (1995)](https://doi.org/10.1111/j.1540-6261.1995.tb05187.x){target="_blank"} gave the option explanation of oil backwardation. [Pindyck (2001)](http://web.mit.edu/rpindyck/www/Papers/Dynamics_Comm_Spot.pdf){target="_blank"} is a short introduction to how inventories, spot prices, futures prices and volatility move together. [Samuelson (1965)](https://doi.org/10.1142/9789814566926_0002){target="_blank"} is the source of the Samuelson effect. [Gibson & Schwartz (1990)](https://doi.org/10.1111/j.1540-6261.1990.tb05114.x){target="_blank"} and [Schwartz (1997)](https://doi.org/10.1111/j.1540-6261.1997.tb02721.x){target="_blank"} built the factor models of the commodity curve.
+
+§3: On premia, [Fama & French (1987)](https://doi.org/10.1086/296385){target="_blank"} split the commodity basis into a forecast and a premium. [Bessembinder (1992)](https://doi.org/10.1093/rfs/5.4.637){target="_blank"} and [de Roon, Nijman & Veld (2000)](https://doi.org/10.1111/0022-1082.00253){target="_blank"} found that hedging pressure predicts returns in some futures markets. [Kang, Rouwenhorst & Tang (2020)](https://doi.org/10.1111/jofi.12845){target="_blank"} reconcile hedging pressure and storage by horizon. The survey of [Rouwenhorst & Tang (2012)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2079664){target="_blank"} finds weak support for normal backwardation and stronger support for storage. [Gorton, Hayashi & Rouwenhorst (2013)](https://www.nber.org/papers/w13249){target="_blank"} show that inventories drive the basis and the premium. [Du, Tepper & Verdelhan (2018)](https://www.nber.org/papers/w23170){target="_blank"} document the departures from covered interest parity since 2008, and [Hazelkorn, Moskowitz & Vasudevan (2023)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3543296){target="_blank"} study the equity index basis as a measure of demand for leverage. [Simon & Campasano (2014)](https://jod.pm-research.com/content/21/3/54.abstract){target="_blank"} and [Eraker & Wu (2017)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2340070){target="_blank"} study the VIX futures curve. [Schmeling, Schrimpf & Todorov (2023)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4268371){target="_blank"} study the bitcoin basis. The CFTC staff (2020) report is the official account of the negative oil price.
+
+§4: Estimates of the size of the commodity premium conflict. [Gorton & Rouwenhorst (2006)](https://www.nber.org/papers/w10595){target="_blank"} found an equity-like premium on an index of commodity futures. [Erb & Harvey (2006)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=903770){target="_blank"} found that the average individual commodity future earned about nothing, and attributed the index's return to rebalancing and the term structure. The update by [Bhardwaj, Gorton & Rouwenhorst (2015)](https://www.nber.org/papers/w21243){target="_blank"} and the long history of [Levine, Ooi, Richardson & Sasseville (2018)](https://www.nber.org/papers/w22793){target="_blank"} both support a positive but noisy premium. The authors of the latter include employees of AQR. [Szymanowska, de Roon, Nijman & van den Goorbergh (2014)](https://doi.org/10.1111/jofi.12096){target="_blank"} separated spot premia from term premia.
+
+§9: [Koijen, Moskowitz, Pedersen & Vrugt (2018)](https://www.nber.org/papers/w19325){target="_blank"} defined carry uniformly across asset classes, using the simple form, and tested it as a signal. The authors' firm runs carry strategies. [Brunnermeier, Nagel & Pedersen (2008)](https://www.nber.org/papers/w14473){target="_blank"} linked currency carry crashes to falls in funding liquidity. [Hong & Yogo (2012)](https://www.nber.org/papers/w16712){target="_blank"} study what futures open interest predicts.
+
+§5: Commodity index funds grew rapidly from about 2003, and the 2008 commodity price spike started the argument over their effect. [Tang & Xiong (2012)](https://doi.org/10.2469/faj.v68.n6.5){target="_blank"} find the effect in correlations, and [Mou (2011)](https://doi.org/10.2139/ssrn.1716841){target="_blank"} finds it in prices around the roll. [Irwin & Sanders (2011)](https://doi.org/10.1093/aepp/ppq032){target="_blank"}, on the opposing side, find no direct link between index positions and price levels. [Bessembinder, Carrion, Tuttle & Venkataraman (2016)](https://cpb-us-w2.wpmucdn.com/people.smu.edu/dist/6/414/files/2020/07/Liquidity-reiliency-and-markey-quality-around-predictable-trades-theory-and-evidence-2016.pdf){target="_blank"} reach a milder conclusion about predictable rolls than Mou does.
+
+§6 to §11: Schwager & Etzkorn (2017) give a practitioner treatment of continuous-contract construction. Carver (2015), [Carver (2019)](https://www.harriman-house.com/leveragedtrading){target="_blank"} and Carver (2023) cover volatility targeting, position rounding, buffering, rolling and contract selection for individuals and small accounts. Burghardt & Belton (2005) is the reference on Treasury futures delivery, and Geman (2005) covers commodity term structures market by market. The press releases cited in §8.1 come from the exchange that lists the contracts.
+
+§7 and §12: CME raised silver margins five times in nine days in 2011, and the broker MF Global failed later that year. Oil settled below zero in April 2020. The London Metal Exchange cancelled nickel trades in March 2022. CME moved its equity and energy margin to SPAN 2 in 2023 and 2024.
+
+**Recommended reading**, in order:
+
+1. [Pindyck (2001)](http://web.mit.edu/rpindyck/www/Papers/Dynamics_Comm_Spot.pdf){target="_blank"}, for the economics of spot, storage and futures prices.
+2. [Koijen et al. (2018)](https://www.nber.org/papers/w19325){target="_blank"}, for carry as one idea across asset classes.
+3. [Gorton & Rouwenhorst (2006)](https://www.nber.org/papers/w10595){target="_blank"}, read together with the next item, for what commodity futures earned.
+4. [Erb & Harvey (2006)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=903770){target="_blank"}, for the opposing assessment of the same question.
+5. [Hull (2021)](https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938){target="_blank"}, the futures chapters, for the mechanics in standard form.
+6. Carver (2023), for the implementation an individual needs.
+7. CFTC staff (2020), for what happens when delivery mechanics meet full storage.
+
+# 15. References {#4-foundational-references}
+
+## Books
+
+- **Burghardt, G. & Belton, T. (2005).** *The Treasury Bond Basis*, 3rd ed. McGraw-Hill.
+- **Carver, R. (2015).** [📖](book-summaries/systematic_trading.html "Book abstract"){.book-summary} *Systematic Trading.* Harriman House.
+- **Carver, R. (2019).** [📖](book-summaries/leveraged_trading.html "Book abstract"){.book-summary} [*Leveraged Trading.*](https://www.harriman-house.com/leveragedtrading) Harriman House.
+- **Carver, R. (2023).** [📖](book-summaries/advanced_futures_trading_strategies.html "Book abstract"){.book-summary} *Advanced Futures Trading Strategies.* Harriman House.
+- **Geman, H. (2005).** *Commodities and Commodity Derivatives: Modeling and Pricing for Agriculturals, Metals and Energy.* Wiley.
+- **Hull, J. C. (2021).** ["Options, Futures, and Other Derivatives."](https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938) 11th ed., Pearson.
+- **Keynes, J. M. (1930).** *A Treatise on Money*, vol. 2. Macmillan.
+- **Schwager, J. D. & Etzkorn, M. (2017).** *A Complete Guide to the Futures Market*, 2nd ed. Wiley.
+
+## Papers
+
+- **Bessembinder, H. (1992).** ["Systematic Risk, Hedging Pressure, and Risk Premiums in Futures Markets."](https://doi.org/10.1093/rfs/5.4.637) *Review of Financial Studies* 5(4), 637–667. [paywalled]
+- **Bessembinder, H., Carrion, A., Tuttle, L. & Venkataraman, K. (2016).** ["Liquidity, Resiliency and Market Quality around Predictable Trades: Theory and Evidence."](https://cpb-us-w2.wpmucdn.com/people.smu.edu/dist/6/414/files/2020/07/Liquidity-reiliency-and-markey-quality-around-predictable-trades-theory-and-evidence-2016.pdf) *Journal of Financial Economics* 121(1), 142–166.
+- **Bhardwaj, G., Gorton, G. & Rouwenhorst, K. G. (2015).** ["Facts and Fantasies about Commodity Futures Ten Years Later."](https://www.nber.org/papers/w21243) NBER Working Paper 21243.
+- **Black, F. (1976).** ["The Pricing of Commodity Contracts."](https://doi.org/10.1016/0304-405X(76)90024-6) *Journal of Financial Economics* 3(1–2), 167–179. [paywalled]
+- **Brennan, M. J. (1958).** "The Supply of Storage." *American Economic Review* 48(1), 50–72.
+- **Brunnermeier, M. K., Nagel, S. & Pedersen, L. H. (2008).** ["Carry Trades and Currency Crashes."](https://www.nber.org/papers/w14473) *NBER Macroeconomics Annual* 23, 313–347.
+- **Cox, J. C., Ingersoll, J. E. & Ross, S. A. (1981).** ["The Relation between Forward Prices and Futures Prices."](https://doi.org/10.1016/0304-405X(81)90002-7) *Journal of Financial Economics* 9(4), 321–346. [paywalled]
+- **de Roon, F. A., Nijman, T. E. & Veld, C. (2000).** ["Hedging Pressure Effects in Futures Markets."](https://doi.org/10.1111/0022-1082.00253) *Journal of Finance* 55(3), 1437–1456. [paywalled]
+- **Du, W., Tepper, A. & Verdelhan, A. (2018).** ["Deviations from Covered Interest Rate Parity."](https://www.nber.org/papers/w23170) *Journal of Finance* 73(3), 915–957. [[DOI]](https://doi.org/10.1111/jofi.12620)
+- **Eraker, B. & Wu, Y. (2017).** ["Explaining the Negative Returns to Volatility Claims: An Equilibrium Approach."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2340070) *Journal of Financial Economics* 125(1), 72–98. The working paper was titled "Explaining the Negative Returns to VIX Futures and ETNs".
+- **Erb, C. B. & Harvey, C. R. (2006).** ["The Strategic and Tactical Value of Commodity Futures."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=903770) *Financial Analysts Journal* 62(2), 69–97.
+- **Fama, E. F. & French, K. R. (1987).** ["Commodity Futures Prices: Some Evidence on Forecast Power, Premiums, and the Theory of Storage."](https://doi.org/10.1086/296385) *Journal of Business* 60(1), 55–73. [paywalled]
+- **Gibson, R. & Schwartz, E. S. (1990).** ["Stochastic Convenience Yield and the Pricing of Oil Contingent Claims."](https://doi.org/10.1111/j.1540-6261.1990.tb05114.x) *Journal of Finance* 45(3), 959–976. [paywalled]
+- **Gorton, G. & Rouwenhorst, K. G. (2006).** ["Facts and Fantasies about Commodity Futures."](https://www.nber.org/papers/w10595) *Financial Analysts Journal* 62(2), 47–68.
+- **Gorton, G. B., Hayashi, F. & Rouwenhorst, K. G. (2013).** ["The Fundamentals of Commodity Futures Returns."](https://www.nber.org/papers/w13249) *Review of Finance* 17(1), 35–105.
+- **Hazelkorn, T. M., Moskowitz, T. J. & Vasudevan, K. (2023).** ["Beyond Basis Basics: Liquidity Demand and Deviations from the Law of One Price."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3543296) *Journal of Finance* 78(1), 301–345. [[DOI]](https://doi.org/10.1111/jofi.13198)
+- **Hong, H. & Yogo, M. (2012).** ["What Does Futures Market Interest Tell Us about the Macroeconomy and Asset Prices?"](https://www.nber.org/papers/w16712) *Journal of Financial Economics* 105(3), 473–490.
+- **Irwin, S. H. & Sanders, D. R. (2011).** ["Index Funds, Financialization, and Commodity Futures Markets."](https://doi.org/10.1093/aepp/ppq032) *Applied Economic Perspectives and Policy* 33(1), 1–31. [paywalled]
+- **Kaldor, N. (1939).** ["Speculation and Economic Stability."](https://doi.org/10.2307/2967593) *Review of Economic Studies* 7(1), 1–27. [paywalled]
+- **Kang, W., Rouwenhorst, K. G. & Tang, K. (2020).** ["A Tale of Two Premiums: The Role of Hedgers and Speculators in Commodity Futures Markets."](https://doi.org/10.1111/jofi.12845) *Journal of Finance* 75(1), 377–417. [paywalled]
+- **Koijen, R. S. J., Moskowitz, T. J., Pedersen, L. H. & Vrugt, E. B. (2018).** ["Carry."](https://www.nber.org/papers/w19325) *Journal of Financial Economics* 127(2), 197–225. [[DOI]](https://doi.org/10.1016/j.jfineco.2017.11.002)
+- **Levine, A., Ooi, Y. H., Richardson, M. & Sasseville, C. (2018).** ["Commodities for the Long Run."](https://www.nber.org/papers/w22793) *Financial Analysts Journal* 74(2), 55–68.
+- **Litzenberger, R. H. & Rabinowitz, N. (1995).** ["Backwardation in Oil Futures Markets: Theory and Empirical Evidence."](https://doi.org/10.1111/j.1540-6261.1995.tb05187.x) *Journal of Finance* 50(5), 1517–1545. [paywalled]
+- **Mou, Y. (2011).** ["Limits to Arbitrage and Commodity Index Investment: Front-Running the Goldman Roll."](https://doi.org/10.2139/ssrn.1716841) Working paper, Columbia.
+- **Pindyck, R. S. (2001).** ["The Dynamics of Commodity Spot and Futures Markets: A Primer."](http://web.mit.edu/rpindyck/www/Papers/Dynamics_Comm_Spot.pdf) *Energy Journal* 22(3), 1–29.
+- **Rouwenhorst, K. G. & Tang, K. (2012).** ["Commodity Investing."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2079664) *Annual Review of Financial Economics* 4, 447–467.
+- **Samuelson, P. A. (1965).** ["Proof That Properly Anticipated Prices Fluctuate Randomly."](https://doi.org/10.1142/9789814566926_0002) *Industrial Management Review* 6(2), 41–49. [paywalled]
+- **Schmeling, M., Schrimpf, A. & Todorov, K. (2023).** ["Crypto Carry."](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4268371) BIS Working Paper / SSRN.
+- **Schwartz, E. S. (1997).** ["The Stochastic Behavior of Commodity Prices: Implications for Valuation and Hedging."](https://doi.org/10.1111/j.1540-6261.1997.tb02721.x) *Journal of Finance* 52(3), 923–973. [paywalled]
+- **Simon, D. P. & Campasano, J. (2014).** ["The VIX Futures Basis: Evidence and Trading Strategies."](https://jod.pm-research.com/content/21/3/54.abstract) *Journal of Derivatives* 21(3), 54–69. [paywalled]
+- **Szymanowska, M., de Roon, F., Nijman, T. & van den Goorbergh, R. (2014).** ["An Anatomy of Commodity Futures Risk Premia."](https://doi.org/10.1111/jofi.12096) *Journal of Finance* 69(1), 453–482. [paywalled]
+- **Tang, K. & Xiong, W. (2012).** ["Index Investment and the Financialization of Commodities."](https://doi.org/10.2469/faj.v68.n6.5) *Financial Analysts Journal* 68(6), 54–74. [paywalled]
+- **Working, H. (1949).** ["The Theory of Price of Storage."](https://news.fbc.keio.ac.jp/~hayami/pdf/finance/futures/Working1949.pdf) *American Economic Review* 39(6), 1254–1262.
+
+## Data and official sources
+
+- **CFTC staff (2020).** ["Interim Staff Report on Trading in NYMEX WTI Crude Oil Futures Contract Leading up to, on, and around April 20, 2020."](https://www.cftc.gov/media/5296/InterimStaffReportNYMEX_WTICrudeOil/download)
+- **CME Group.** Contract specification pages, one per product, and the [equity index price limits FAQ](https://www.cmegroup.com/trading/equity-index/faq-us-based-equity-index-price-limits.html).
+- **CME Group.** ["SPAN 2 framework rollout."](https://www.cmegroup.com/solutions/risk-management/performance-bonds-margins/span-methodology-overview/launching-span-2.html)
+- US Code of Federal Regulations, 17 CFR 39.13. ["Risk management."](https://www.ecfr.gov/current/title-17/chapter-I/part-39/subpart-B/section-39.13)
+
 ---
 
 ```{=latex}
@@ -3054,8 +2797,8 @@ individual's futures trading succeeds.
 
 This appendix explains the concepts that the main text uses without building
 them up. It targets a reader who knows mathematics but does not work in
-finance. Such a reader meets "the repo rate" in §5.1, "the
-cheapest-to-deliver bond" in §5.2 or "SPAN 2" in §9.2. That reader wants the
+finance. Such a reader meets "the repo rate" in §3.1, "the
+cheapest-to-deliver bond" in §3.2 or "SPAN 2" in §7.2. That reader wants the
 idea, not a citation, and prefers not to leave the chapter to get it.
 
 The entries follow **dependency** order, not alphabetical order, so later
@@ -3083,33 +2826,33 @@ The reader needs much of it to check the argument or to act on it.
 
 | Concept | First used | Concept | First used |
 |---|---|---|---|
-| [Continuous compounding, basis points](#a1) | §1.5 | [Storage, convenience yield](#a28) | §3 |
+| [Continuous compounding, basis points](#a1) | §1.5 | [Storage, convenience yield](#a28) | §1.5 |
 | [Log returns](#a2) | §1.5 | [Hubs, grades and units](#a29) | §1.2 |
-| [Conditional expectation, martingales](#a3) | §5.4 | [Seasonal markets](#a30) | §5.2 |
-| [Volatility, EWMA](#a4) | §9.2 | [Gold lease rate](#a31) | §5.2 |
-| [Correlation, portfolio volatility](#a5) | §4.2 | [Real options](#a32) | §5.2 |
-| [Sharpe ratio](#a6) | §6.1 | [Normal backwardation, COT](#a33) | §3 |
-| [Skewness, crash risk](#a7) | §6.4 | [Spot, term, insurance premia](#a34) | §5.4 |
-| [Rebalancing return](#a8) | §6.4 | [Samuelson effect, factor models](#a35) | §5.5 |
-| [Exchanges, sessions, calendars](#a9) | §2.1 | [Squeezes and corners](#a36) | §9.6 |
+| [Conditional expectation, martingales](#a3) | §3.4 | [Seasonal markets](#a30) | §3.2 |
+| [Volatility, EWMA](#a4) | §7.2 | [Gold lease rate](#a31) | §3.2 |
+| [Correlation, portfolio volatility](#a5) | §4.4 | [Real options](#a32) | §3.2 |
+| [Sharpe ratio](#a6) | §4.1 | [Normal backwardation, COT](#a33) | §3.3 |
+| [Skewness, crash risk](#a7) | §4.4 | [Spot, term, insurance premia](#a34) | §3.4 |
+| [Rebalancing return](#a8) | §4.4 | [Samuelson effect, factor models](#a35) | §3.5 |
+| [Exchanges, sessions, calendars](#a9) | §2.1 | [Squeezes and corners](#a36) | §7.6 |
 | [Clearing houses, FCMs](#a10) | §1.3 | [VIX, volatility risk premium](#a37) | §1.1 |
 | [Settlement, marking to market](#a11) | §1.2 | [Bitcoin reference rate, perpetuals](#a38) | §2.3 |
-| [The margin account](#a12) | §1.2 | [Commodity indices](#a39) | §3 |
-| [Orders, the order book](#a13) | §2.1 | [Financialisation, price impact](#a40) | §3 |
-| [Listed calendar spreads](#a14) | §5.3 | [Value at risk](#a41) | §3 |
-| [Price limits, circuit breakers](#a15) | §2.1 | [SPAN and SPAN 2](#a42) | §3 |
-| [Expiry, notice, delivery](#a16) | §2.1 | [Leverage, margin-to-equity](#a43) | §9.3 |
-| [Volume, open interest](#a17) | §2.3 | [Volatility targeting](#a44) | §10.2 |
-| [Bills, money-market funds](#a18) | §1.6 | [Turnover, no-trade buffers](#a45) | §10.4 |
-| [Repo](#a19) | §5.1 | [Crowding, carry unwinds](#a46) | §11.3 |
-| [Arbitrage, replication](#a20) | §5.1 | [ETFs, ETNs, leveraged funds](#a47) | §1.7 |
-| [SOFR, Eurodollar futures](#a21) | §1.4 | [Section 1256](#a48) | §10.5 |
-| [Forwards, convexity, tailing](#a22) | §1.4 | [Roll-down, roll yield, roll gap](#a49) | §6.2 |
-| [Duration, DV01](#a23) | §5.2 | [Non-synchronous closes](#a50) | §8.6 |
-| [Treasury futures, CTD](#a24) | §2.3 | [Backtest biases](#a51) | §4.2 |
-| [Covered interest parity](#a25) | §5.2 | [Cross-sectional, time-series](#a52) | §6.4 |
-| [Index arbitrage, implied financing](#a26) | §3 | [Trend, momentum, breakouts](#a53) | §5.4 |
-| [Options, Black model](#a27) | §1.7 | [Scheduled releases](#a54) | §13.4 |
+| [The margin account](#a12) | §1.2 | [Commodity indices](#a39) | §4.1 |
+| [Orders, the order book](#a13) | §2.1 | [Financialisation, price impact](#a40) | §5.4 |
+| [Listed calendar spreads](#a14) | §3.3 | [Value at risk](#a41) | §7.2 |
+| [Price limits, circuit breakers](#a15) | §2.1 | [SPAN and SPAN 2](#a42) | §7.2 |
+| [Expiry, notice, delivery](#a16) | §2.1 | [Leverage, margin-to-equity](#a43) | §7.3 |
+| [Volume, open interest](#a17) | §2.3 | [Volatility targeting](#a44) | §8.2 |
+| [Bills, money-market funds](#a18) | §1.6 | [Turnover, no-trade buffers](#a45) | §8.4 |
+| [Repo](#a19) | §3.1 | [Crowding, carry unwinds](#a46) | §9.3 |
+| [Arbitrage, replication](#a20) | §3.1 | [ETFs, ETNs, leveraged funds](#a47) | §1.7 |
+| [SOFR, Eurodollar futures](#a21) | §1.4 | [Section 1256](#a48) | §8.5 |
+| [Forwards, convexity, tailing](#a22) | §1.4 | [Roll-down, roll yield, roll gap](#a49) | §4.2 |
+| [Duration, DV01](#a23) | §3.2 | [Non-synchronous closes](#a50) | §6.6 |
+| [Treasury futures, CTD](#a24) | §2.3 | [Backtest biases](#a51) | §5.5 |
+| [Covered interest parity](#a25) | §3.2 | [Cross-sectional, time-series](#a52) | §4.4 |
+| [Index arbitrage, implied financing](#a26) | §3.2 | [Trend, momentum, breakouts](#a53) | §3.4 |
+| [Options, Black model](#a27) | §1.7 | [Scheduled releases](#a54) | §11.4 |
 
 ---
 
@@ -3141,16 +2884,16 @@ $$
 r = \frac{\ln(1 + r_s\tau)}{\tau} = \ln(1 + r_a) .
 $$
 
-For small $r\tau$, $e^{r\tau} \approx 1 + r\tau$. §5.1 uses this step to pass
+For small $r\tau$, $e^{r\tau} \approx 1 + r\tau$. §3.1 uses this step to pass
 between its two forms of the cost-of-carry relation. The discount factor
 $e^{-r\tau}$ is the value today of a dollar paid at $T$. A **basis point** (bp)
 is $10^{-4}$, one hundredth of a percent. A rate that rises from 3.75% to 3.80%
 has risen 5 bp. A cost of 0.52 bp of notional is 0.0052% of notional.
 
 **Why it appears here.** The notation table makes $r$, $q$, $u$ and $y$
-continuously compounded, so $F_t(T) = S_t e^{c\tau}$ in §1.5 and §5.1 is exact.
+continuously compounded, so $F_t(T) = S_t e^{c\tau}$ in §1.5 and §3.1 is exact.
 §1.6 computes the interest on cash at a simple rate. §2.6 states trading costs in
-basis points, and §5.2 gives the cross-currency basis in them.
+basis points, and §3.2 gives the cross-currency basis in them.
 
 **Deeper.** [Hull (2021)](https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938){target="_blank"}, the chapter on interest rates.
 
@@ -3173,14 +2916,14 @@ $$
 $$
 
 So $\Delta \ln F \approx \Delta F / F$ to first order, which is the
-approximation §12.1 uses. Log returns add over time but not across assets. A
+approximation §10.1 uses. Log returns add over time but not across assets. A
 portfolio's simple return is the weighted sum of its holdings' simple returns,
 but its log return is not the weighted sum of theirs. The logarithm is defined
 only for positive arguments. Any series, ratio or signal built from $\ln F$ or
 $F_t/F_{t-1}$ therefore fails at $F \le 0$.
 
-**Why it appears here.** The return identity of §1.5 and §6.2 uses log
-returns, which makes it exact. §5.6 and §13.3 deal with the failure at
+**Why it appears here.** The return identity of §1.5 and §4.2 uses log
+returns, which makes it exact. §3.6 and §11.3 deal with the failure at
 negative prices. The May 2020 WTI contract made log returns, ratio-adjusted
 series and percentage-based sizing undefined.
 
@@ -3194,8 +2937,7 @@ best guess of $X$ that uses only information available at $t$. A martingale is a
 process whose best forecast of its own future value is its current value.
 Nothing known today predicts which way it will move. A random walk is the
 simplest example. Its steps are independent draws from one fixed distribution.
-[Samuelson (1965)](https://doi.org/10.1142/9789814566926_0002){target="_blank"}
-observed that a price equal to the expectation of a future value must be a
+A price equal to the expectation of a future value must be a
 martingale. Suppose the futures price is today's best forecast of the spot price
 at expiry. Any predictable change in the futures price would then already be part
 of it.
@@ -3207,7 +2949,7 @@ The tower property, $E_t\big[E_{t+\Delta}[X]\big] = E_t[X]$, says that today's
 forecast of tomorrow's forecast is today's forecast. A process $X_t$ is a
 **martingale** if $E_t[X_{t+\Delta}] = X_t$ for all $\Delta > 0$. If
 $F_t(T) = E_t[S_T]$, the tower property gives $E_t[F_{t+\Delta}(T)] = F_t(T)$,
-so an unbiased futures price is a martingale. Now add the premium of §5.4,
+so an unbiased futures price is a martingale. Now add the premium of §3.4,
 $F_t(T) = E_t[S_T] - \pi_t(T)$. The expected change in the futures price is then
 the amount by which the premium falls over the period:
 
@@ -3221,9 +2963,9 @@ walk** is $X_{t+1} = X_t + \varepsilon_{t+1}$, with the $\varepsilon$
 independent and identically distributed. It is a martingale when
 $E[\varepsilon] = 0$, and a random walk *with drift* otherwise.
 
-**Why it appears here.** §5.4 writes the futures price as
-$E_t[S_T] - \pi_t(T)$. §6.5 takes $E_t$ of the return identity to show that
-carry is a breakeven. §11.1 reads carry divided by volatility as a Sharpe ratio.
+**Why it appears here.** §3.4 writes the futures price as
+$E_t[S_T] - \pi_t(T)$. §4.5 takes $E_t$ of the return identity to show that
+carry is a breakeven. §9.1 reads carry divided by volatility as a Sharpe ratio.
 That reading assumes the spot price is a random walk without drift, so that
 carry is the whole expected return.
 
@@ -3262,9 +3004,9 @@ The pandas method `ewm(span=...)` uses this parameterisation, with a correction
 for small-sample bias.
 
 **Why it appears here.** In the notation table, $\sigma$ is the annualised
-volatility of a contract's percentage returns. §9.2 turns 1% daily volatility
-into a one-day 99% loss, and §10.2 sizes positions from $\sigma$. The
-`volatility` function in §13.3 is the EWMA above, annualised with $\sqrt{252}$.
+volatility of a contract's percentage returns. §7.2 turns 1% daily volatility
+into a one-day 99% loss, and §8.2 sizes positions from $\sigma$. The
+`volatility` function in §11.3 is the EWMA above, annualised with $\sqrt{252}$.
 
 **Deeper.** [Hull (2021)](https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938){target="_blank"}, the chapter on estimating volatilities and correlations;
 Carver (2015) and Carver (2023), on volatility estimates for sizing.
@@ -3296,9 +3038,9 @@ remains. As $n$ grows, the
 fraction falls toward $\sqrt{\bar\rho}$. Average correlation therefore determines the limiting portfolio variance as the number of markets grows. Correlation estimated from same-day returns is biased
 toward zero when markets close at different times (A.50).
 
-**Why it appears here.** §4.2 and §6.4 report that commodity futures were
-negatively correlated with stocks and bonds. §8.6 warns of the bias from markets
-that close at different times. §10.3 uses the square-root formula, with
+**Why it appears here.** §4.4 reports that commodity futures were
+negatively correlated with stocks and bonds. §6.6 warns of the bias from markets
+that close at different times. §8.3 uses the square-root formula, with
 $n = 10$ and $\bar\rho = 0.2$, to get the diversification multiplier (A.44).
 
 **Deeper.** H. Markowitz, "Portfolio Selection," *Journal of Finance* 7(1)
@@ -3317,7 +3059,7 @@ $\mathrm{SR} = E[R^e]/\operatorname{sd}(R^e)$. With $n$ periods a year and
 independent returns, the mean scales by $n$ and the standard deviation by
 $\sqrt n$. An annual Sharpe ratio is therefore $\sqrt{252}$ times a daily one.
 For an asset, $R^e = R - r^{\text{bill}}\Delta$. A futures return $\Delta F/F$ is
-already an excess return (§6.1), because nothing funds the position and the
+already an excess return (§4.1), because nothing funds the position and the
 analyst counts the collateral's interest separately. Its Sharpe ratio is therefore its
 own mean over its own standard deviation. Subtracting the bill rate again
 understates it by $r^{\text{bill}}/\sigma$ a year. Suppose spot is a driftless
@@ -3325,8 +3067,8 @@ random walk (A.3) and carry $\kappa$ is known in advance. A futures position's
 expected excess return is then $\kappa$, so $\kappa/\sigma$ is the Sharpe ratio
 of carry alone.
 
-**Why it appears here.** §6.1 warns against subtracting the risk-free rate
-twice. §7.4 and §11.3 report the Sharpe ratios of strategies, and §11.1 divides
+**Why it appears here.** §4.1 warns against subtracting the risk-free rate
+twice. §5.4 and §9.3 report the Sharpe ratios of strategies, and §9.1 divides
 carry by volatility to compare markets.
 
 **Deeper.** W. F. Sharpe, "The Sharpe Ratio," *Journal of Portfolio Management*
@@ -3351,9 +3093,9 @@ sample shorter than about $1/p$ periods, the loss is often absent, so the sample
 Sharpe ratio overstates the strategy's prospects. In this chapter, "crash risk"
 means this left tail: large losses that arrive together across markets.
 
-**Why it appears here.** §6.4 notes the crash risk of the currency carry trade.
-§11.3 and §11.5 describe carry's distribution as negatively skewed, and advise
-sizing by the crash. §6.5 and §14.2 describe short VIX futures positions, which
+**Why it appears here.** §4.4 notes the crash risk of the currency carry trade.
+§9.3 and §9.5 describe carry's distribution as negatively skewed, and advise
+sizing by the crash. §4.5 and §12.2 describe short VIX futures positions, which
 have exactly the insurance-selling shape.
 
 **Deeper.** [Brunnermeier, Nagel & Pedersen (2008)](https://www.nber.org/papers/w14473){target="_blank"},
@@ -3385,7 +3127,7 @@ holdings with 30% volatility and pairwise correlation 0.2. Then
 $\sigma_p^2 = 0.09 \times 0.28 \approx 0.025$, and the bracket is about
 $\tfrac12(0.09 - 0.025) \approx 0.032$, or 3.2% a year.
 
-**Why it appears here.** §4.7 and §6.4 report Erb and Harvey's finding. An
+**Why it appears here.** §4.4 reports that an
 index's commodity premium came mainly from rebalancing across volatile, weakly
 correlated contracts, while the average individual contract earned roughly
 nothing.
@@ -3430,8 +3172,8 @@ out to three months, then weekly and monthly dates further out. Its benchmark
 rolling, constant-maturity forward rather than a contract with a fixed expiry.
 
 **Why it appears here.** §2.1 and §2.5 describe the sessions, and §2.3 lists
-contracts by exchange. §7.5 and §13.3 build roll dates on exchange calendars.
-§14.2 quotes the nickel case at the LME's three-month price.
+contracts by exchange. §5.5 and §11.3 build roll dates on exchange calendars.
+§12.2 quotes the nickel case at the LME's three-month price.
 
 **Deeper.** The exchanges' own contract-specification and holiday-calendar pages;
 [Hull (2021)](https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938){target="_blank"}, the chapter on futures markets and central counterparties.
@@ -3466,7 +3208,7 @@ shortfall can be shared across its customers. Second, the insurance that covers 
 (SIPC) does not cover futures accounts.
 
 **Why it appears here.** §1.3 describes the arrangement and diagrams it. The MF
-Global case in §14.2 was a failure at the FCM layer, which the clearing house
+Global case in §12.2 was a failure at the FCM layer, which the clearing house
 does not guarantee.
 
 **Deeper.** [Hull (2021)](https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938){target="_blank"}, the chapter on futures markets and central
@@ -3493,9 +3235,9 @@ set by the contract's own rule (A.16) makes the last payment. Data vendors' dail
 "close" for futures is usually the settlement price, not the last trade.
 
 **Why it appears here.** §1.2 introduces daily settlement, and §2.1 and §2.5 warn
-that settlement is not the last trade. §11.5 notes that carry measured from
+that settlement is not the last trade. §9.5 notes that carry measured from
 spread-derived settlements of illiquid months can show an opportunity no one could
-trade. §8.6, §13.1 and §13.3 treat raw settlement prices as the stored data.
+trade. §6.6, §11.1 and §11.3 treat raw settlement prices as the stored data.
 
 **Deeper.** The settlement-procedure documents each exchange publishes per
 product; [Hull (2021)](https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938){target="_blank"}, the chapter on futures markets and central counterparties.
@@ -3507,7 +3249,7 @@ product; [Hull (2021)](https://www.pearson.com/en-us/subject-catalog/p/options-f
 symbol). $A$ is the account's equity. Daily settlement changes it by the
 variation margin.
 
-- The **initial** requirement for $|N|$ contracts is $|N| M^{\mathrm{I}}$. The **maintenance** requirement is $|N| M^{\mathrm{M}}$, which is lower. At the exchange it is about nine-tenths of the initial requirement (§9.1).
+- The **initial** requirement for $|N|$ contracts is $|N| M^{\mathrm{I}}$. The **maintenance** requirement is $|N| M^{\mathrm{M}}$, which is lower. At the exchange it is about nine-tenths of the initial requirement (§7.1).
 - The **excess** is $A$ minus the requirement in force. Opening a position needs
   $A$ to cover the initial requirement summed over all positions.
 - If $A$ falls below the maintenance requirement, exchange convention is a **margin call** to restore $A$ to the initial requirement. Retail brokers more often liquidate positions automatically at market.
@@ -3522,7 +3264,7 @@ borrows up to half the purchase price from the broker and pays interest on the
 loan.
 
 **Why it appears here.** §1.2 calls margin a performance bond, and §1.7 contrasts
-it with securities margin. §9.1, §9.2 and §9.3 build the liquidation distance
+it with securities margin. §7.1, §7.2 and §7.3 build the liquidation distance
 $x^\star = 1/L - \mu$, day-trade margin and the sizing rules on these definitions.
 
 **Deeper.** [Hull (2021)](https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938){target="_blank"}, the chapter on futures markets and central
@@ -3543,7 +3285,7 @@ round trip costs the full spread. The main order types are these:
 - A **stop order** waits until the market trades at its trigger price. It then becomes a market order. It guarantees execution once triggered, but not the price. If the market jumps past the trigger, the fill can be far from it. If the market locks at a limit (A.15), the order may not fill at all.
 - A **stop-limit** order becomes a limit order when triggered. This caps the price, but the order may not fill.
 
-**Why it appears here.** §2.1 and §2.6 measure costs in ticks of spread. §2.5 and §14.1 warn that a stop does not guarantee an exit. §10.1 notes that micro contracts share the corresponding standard contracts' spreads but not their depth. §13.5 rolls with a limit order on the spread near its mid-price.
+**Why it appears here.** §2.1 and §2.6 measure costs in ticks of spread. §2.5 and §12.1 warn that a stop does not guarantee an exit. §8.1 notes that micro contracts share the corresponding standard contracts' spreads but not their depth. §11.5 rolls with a limit order on the spread near its mid-price.
 
 **Deeper.** L. Harris, *Trading and Exchanges: Market Microstructure for
 Practitioners* (Oxford University Press, 2003).
@@ -3553,7 +3295,7 @@ Practitioners* (Oxford University Press, 2003).
 
 **Formally.** The exchange quotes a spread as the near leg's price minus the far leg's price. On CME, buying the spread buys the near month and sells the far one. An order in the spread fills both legs at once, at prices that differ by exactly the traded spread. **Implied** pricing combines orders across books in two ways. A bid for the near month and an offer for the far month together imply a bid for the spread (implied-in). A resting spread order and an outright order in one leg together imply an order in the other leg (implied-out). An **outright** order is an order in a single contract. Executing a roll as two outright orders pays two spreads instead of one. It also carries **legging risk**. The price can move between the two fills. Clearing houses set the margin on a calendar spread far below the margin on two outright positions (A.42).
 
-**Why it appears here.** §5.3 reads spreads against full carry, and §5.5 calls the spread the curve's own market. §7.1 and §13.5 roll with a spread order. §9.6 and §14.2 show how cheap spread margin encourages over-leverage.
+**Why it appears here.** §3.3 reads spreads against full carry, and §3.5 calls the spread the curve's own market. §5.1 and §11.5 roll with a spread order. §7.6 and §12.2 show how cheap spread margin encourages over-leverage.
 
 **Deeper.** Carver (2023), on executing rolls; the exchange's documentation of
 its implied-matching functionality.
@@ -3571,7 +3313,7 @@ resumes with the band re-centred.
 
 **Why it appears here.** §2.1 lists price limits among the specification's
 fields. §2.5 describes the equity index tiers, the overnight band and locked
-markets. §9.4 and §14.1 warn that liquidation can happen at a limit, or not at
+markets. §7.4 and §12.1 warn that liquidation can happen at a limit, or not at
 all.
 
 **Deeper.** [CME, equity index price limits FAQ](https://www.cmegroup.com/trading/equity-index/faq-us-based-equity-index-price-limits.html){target="_blank"};
@@ -3595,9 +3337,9 @@ Grains and metals have their FND before their LTD, so the clearing house can ass
 
 A cash-settled index future settles to a **special opening quotation** (SOQ). The SOQ is the index computed from each constituent stock's opening price on expiry morning. VIX futures settle to an SOQ of the VIX. It is computed from the opening prices of S&P 500 options on the futures' expiry morning.
 
-**Why it appears here.** §2.1 and §2.4 describe the dates and the SOQ, and §7.2
-and §7.5 set roll dates from them. §13.2 records them in the contract master.
-§14.1 lists the forced closes and settlement surprises they cause.
+**Why it appears here.** §2.1 and §2.4 describe the dates and the SOQ, and §5.2
+and §5.5 set roll dates from them. §11.2 records them in the contract master.
+§12.1 lists the forced closes and settlement surprises they cause.
 
 **Deeper.** [Hull (2021)](https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938){target="_blank"}, the chapter on futures markets and central
 counterparties; each contract's specification page (§2.3 gives CME's URL
@@ -3618,9 +3360,9 @@ In most markets both measures concentrate in one or two months at a time, called
 
 **Formally.** Let $V_t$ be the number of contracts traded on day $t$. Let $\mathrm{OI}_t$ be the number open at the end of day $t$, counting each contract once rather than once per side. Then $\mathrm{OI}_t - \mathrm{OI}_{t-1}$ equals the number of trades that opened two new positions minus the number that closed two existing ones. Open interest is known only after the clearing house has processed the day's trades, so exchanges publish it the following morning, often first as a preliminary figure. A rule that rolls when the next contract's open interest exceeds the current one's can therefore use $\mathrm{OI}_{t-1}$ on day $t$, but not $\mathrm{OI}_t$. **Active months** are the cycle of months where liquidity concentrates. For gold these are February, April, June, August, October and December. Other months trade thinly.
 
-**Why it appears here.** §2.3 warns about inactive metal months. §7.2 and §7.5
-time rolls by the migration of liquidity, and §7.5 and §14.1 lag open interest to
-avoid look-ahead (A.51). §13.5 checks open interest before rolling.
+**Why it appears here.** §2.3 warns about inactive metal months. §5.2 and §5.5
+time rolls by the migration of liquidity, and §5.5 and §12.1 lag open interest to
+avoid look-ahead (A.51). §11.5 checks open interest before rolling.
 
 **Deeper.** [Hong & Yogo (2012)](https://www.nber.org/papers/w16712){target="_blank"},
 on what open interest predicts; [Hull (2021)](https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938){target="_blank"}, the chapter on futures markets and
@@ -3635,8 +3377,8 @@ Part III — Rates, arbitrage and financial underlyings. This part covers the mo
 
 **Formally.** A bill bought at price $P$ that repays 100 in $\tau$ years yields the simple rate $r^{\text{bill}} = (100/P - 1)/\tau$. The Treasury issues bills with maturities from a few weeks to a year. The market quotes them on a discount basis and on a bond-equivalent basis, both close to this rate for short bills. A government **money-market fund** holds bills, repurchase agreements backed by Treasuries (A.19) and similar instruments, and pays close to the bill rate less its fee. Collateral with market value $V$ and **haircut** $\eta$ counts as $(1 - \eta)V$ towards a margin requirement. Traders pay variation margin in cash, so bills held as collateral cover the requirement but not a day's loss.
 
-**Why it appears here.** §1.5, §1.6 and §6.1 count the collateral's interest at
-the bill rate as one of the two parts of a futures position's total return. §9.5
+**Why it appears here.** §1.5, §1.6 and §4.1 count the collateral's interest at
+the bill rate as one of the two parts of a futures position's total return. §7.5
 sets out cash management. Idle cash goes into bills or a money-market fund, bills
 pledged as collateral carry a haircut, and a cash buffer covers variation margin.
 
@@ -3646,12 +3388,12 @@ pledged as collateral carry a haircut, and a cash buffer covers variation margin
 ## A.19 Repo and the repo rate {#a19}
 **The idea.** A repurchase agreement, or repo, is a loan secured by a security. The borrower sells a bond to the lender today and agrees to buy it back later at a slightly higher price. The difference is the interest. If the borrower fails, the lender keeps the bond, so the rate is close to risk-free. Dealers finance their bond holdings with repo. Repo is also the rate at which an arbitrageur could borrow to buy a bond and carry it. The opposite trade, a reverse repo, lends cash against a bond. A dealer uses it to borrow a bond and sell it short.
 
-**Formally.** A repo sells a security for $P_0$ and repurchases it after $d$ days for $P_1 > P_0$. The **repo rate** is the simple rate $r^{\text{repo}} = (P_1/P_0 - 1) \times 360/d$, on the money-market convention of a 360-day year. The cash lent is usually less than the security's value by a haircut. *General collateral* repo accepts any security from a class and pays a rate close to other secured overnight rates. A security in high demand to borrow trades *special*, at a lower repo rate. Lenders of cash accept less interest to get that particular bond. For a bond held with repo financing, carry over a period is the coupon income minus the repo interest, the "coupon minus repo" of §11.1. Overnight Treasury repo trades are the input to the Secured Overnight Financing Rate (A.21).
+**Formally.** A repo sells a security for $P_0$ and repurchases it after $d$ days for $P_1 > P_0$. The **repo rate** is the simple rate $r^{\text{repo}} = (P_1/P_0 - 1) \times 360/d$, on the money-market convention of a 360-day year. The cash lent is usually less than the security's value by a haircut. *General collateral* repo accepts any security from a class and pays a rate close to other secured overnight rates. A security in high demand to borrow trades *special*, at a lower repo rate. Lenders of cash accept less interest to get that particular bond. For a bond held with repo financing, carry over a period is the coupon income minus the repo interest, the "coupon minus repo" of §9.1. Overnight Treasury repo trades are the input to the Secured Overnight Financing Rate (A.21).
 
 **Why it appears here.** The notation table defines $r$ as the risk-free rate or
-the repo rate. In §5.1, dealers borrow and lend bonds through repo to enforce the
-cost-of-carry bound. §5.2
-and §11.1 make a bond future's carry the coupon of the cheapest-to-deliver bond
+the repo rate. In §3.1, dealers borrow and lend bonds through repo to enforce the
+cost-of-carry bound. §3.2
+and §9.1 make a bond future's carry the coupon of the cheapest-to-deliver bond
 minus its repo cost.
 
 **Deeper.** Burghardt & Belton (2005); Tuckman & Serrat (2011).
@@ -3661,12 +3403,12 @@ minus its repo cost.
 
 **Formally.** A self-financing strategy with value $V_t$ is an **arbitrage** if $V_0 \le 0$, $V_T \ge 0$ in every state, and $V_T > 0$ with positive probability. The fundamental theorem of asset pricing gives a test for arbitrage. A market has no arbitrage if and only if a probability measure $Q$ exists under which every traded price, discounted at the riskless rate, is a martingale (A.3). The measure $Q$ is the **risk-neutral** or pricing measure. Prices are the discounted $Q$-expectations of payoffs. A futures position requires no outlay and pays $\Delta F$ daily, so the futures price itself is a $Q$-martingale: $F_t(T) = E^Q_t[S_T]$.
 
-**Short selling** means borrowing an asset, selling it, and buying it back later to return it. Meanwhile the short seller pays the lender a **borrow fee**. When shorting is impossible or costly, any bound that requires it fails. So §5.1 keeps only the upper bound for physical commodities. *Limits to arbitrage* are the capital, margin and funding constraints that allow prices to differ from arbitrage values for a while.
+**Short selling** means borrowing an asset, selling it, and buying it back later to return it. Meanwhile the short seller pays the lender a **borrow fee**. When shorting is impossible or costly, any bound that requires it fails. So §3.1 keeps only the upper bound for physical commodities. *Limits to arbitrage* are the capital, margin and funding constraints that allow prices to differ from arbitrage values for a while.
 
-**Why it appears here.** §5.1 prices futures by replication and derives the
-one-sided bound for commodities. §3 and §5.2 name the arbitrage that enforces
+**Why it appears here.** §3.1 prices futures by replication and derives the
+one-sided bound for commodities. §3.2 names the arbitrage that enforces
 each market: index arbitrage, covered interest parity, and the cash–futures basis
-trade. §4.3 cites deviations from the law of one price, and §10.5 contrasts
+trade. §3.2 also reports deviations from the law of one price, and §8.5 contrasts
 shorting futures with paying stock borrow fees.
 
 **Deeper.** [Hull (2021)](https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938){target="_blank"}, the chapter on the determination of forward and futures
@@ -3680,8 +3422,7 @@ Finance* 52(1) (1997), 35–55.
 
 **Why it appears here.** §1.4 uses SOFR futures several years out as the case
 where futures and forward prices differ measurably, and §2.3 lists the contract.
-§3 records Eurodollar futures as the first cash-settled contract and their
-replacement by SOFR futures in 2023. §5.2 measures the financing spread in index
+§3.2 measures the financing spread in index
 futures over SOFR.
 
 **Deeper.** [Hull (2021)](https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938){target="_blank"}, the chapter on interest rate futures.
@@ -3707,7 +3448,7 @@ ends at $T_h$. A hedge that needs the exposure of $N$ contracts at $T_h$
 therefore holds $N e^{-r(T_h - t)}$ contracts on day $t$.
 
 **Why it appears here.** §1.4 states the forward–futures difference, the SOFR
-convexity adjustment and tailing. §12.2 lists forward and futures prices as equal
+convexity adjustment and tailing. §10.2 lists forward and futures prices as equal
 exactly only when rates are not random.
 
 **Deeper.** [Cox, Ingersoll & Ross (1981)](https://doi.org/10.1016/0304-405X(81)90002-7){target="_blank"};
@@ -3729,9 +3470,9 @@ yield curve slopes up, long yields sit above short ones. A bond's coupon yield
 then usually exceeds the overnight repo rate, so holding it with repo financing
 has positive carry (A.19).
 
-**Why it appears here.** §5.2 uses duration and DV01 to explain why a 10-year
+**Why it appears here.** §3.2 uses duration and DV01 to explain why a 10-year
 note future behaves like a seven-year note, and the slope of the yield curve to
-sign a bond future's carry. §11.1 adds roll-down along the curve to bond carry.
+sign a bond future's carry. §9.1 adds roll-down along the curve to bond carry.
 
 **Deeper.** [Bonds and Bond Markets](bond_markets.html) in this collection;
 Tuckman & Serrat (2011).
@@ -3743,7 +3484,7 @@ Tuckman & Serrat (2011).
 face value of bond $i$ at a 6% yield, with its maturity rounded down to whole
 months or quarters. On delivery the long pays the short $F\,\mathrm{CF}_i$ plus
 accrued interest per unit of face. The short delivers the bond that minimises the
-**gross basis** of §12.3, $P_i - F\,\mathrm{CF}_i$. Since $F$ is common to all
+**gross basis** of §10.3, $P_i - F\,\mathrm{CF}_i$. Since $F$ is common to all
 bonds, this is approximately the bond with the smallest $P_i / \mathrm{CF}_i$.
 For a yield $Y$ not too far from 6%, with duration $D_i$ (A.23),
 $P_i(Y)/\mathrm{CF}_i \approx e^{D_i(0.06 - Y)}$, because $\mathrm{CF}_i \approx P_i(6\%)$.
@@ -3760,8 +3501,8 @@ The short holds three **delivery options**:
 The market quotes prices in points and thirty-seconds of a point per 100 of face. For example, 112-16 means $112 + 16/32$. The 10-year note's tick of half a thirty-second is worth $100{,}000 \times (0.5/32)/100 = 15.625$ dollars. The **cash–futures basis trade** buys the CTD with repo financing and sells futures. It earns the gap between two rates: the financing rate that the futures price implies (the *implied repo rate*) and the actual repo rate.
 
 **Why it appears here.** §2.3 lists the contracts and their deliverable baskets.
-§5.2 explains the CTD, the delivery options and why the 10-year future behaves
-like a seven-year note. §12.3 defines the Treasury basis.
+§3.2 explains the CTD, the delivery options and why the 10-year future behaves
+like a seven-year note. §10.3 defines the Treasury basis.
 
 **Deeper.** Burghardt & Belton (2005); [Bonds and Bond Markets](bond_markets.html).
 
@@ -3781,9 +3522,9 @@ $$
 
 the cost-of-carry relation with $q = r_{\text{foreign}}$. The **cross-currency basis** is the annualised spread that one must add to one of the two interest rates to make this hold at market prices. Its sign depends on the convention. A long futures position in the foreign currency earns carry of $r_{\text{foreign}} - r_{\$}$ if spot does not move. *Uncovered* interest parity is the hypothesis that the high-rate currency is expected to depreciate by exactly the rate differential, so that the carry trade earns nothing on average. The main text records that the carry trade has in fact earned a premium, with crash risk (A.7).
 
-**Why it appears here.** §5.2 states covered interest parity and the post-2008
-basis. §6.4 and §12.2 equate a long currency future with the carry trade, and
-§11.1 measures currency carry as the rate differential.
+**Why it appears here.** §3.2 states covered interest parity and the post-2008
+basis. §4.4 and §10.2 equate a long currency future with the carry trade, and
+§9.1 measures currency carry as the rate differential.
 
 **Deeper.** [Du, Tepper & Verdelhan (2018)](https://www.nber.org/papers/w23170){target="_blank"};
 [Hull (2021)](https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938){target="_blank"}, the chapter on the determination of forward and futures prices; the
@@ -3797,7 +3538,7 @@ $F^\star = S e^{(r - q)\tau}$. With discrete dividends $D_j$ paid at times $t_j$
 it is $F^\star = \big(S - \sum_j D_j e^{-r(t_j - t)}\big)e^{r\tau}$. If $F$
 exceeds $F^\star$ by more than costs, arbitrageurs buy the stocks and sell futures.
 If $F$ falls below $F^\star$ by more than costs, they sell or short the stocks and
-buy futures. The **implied financing rate** of §5.2,
+buy futures. The **implied financing rate** of §3.2,
 $r^{\text{impl}} = q + \ln(F/S)/\tau$, is the $r$ that makes the observed $F$
 fair. Its spread over SOFR (A.21) measures how much more, or less, futures holders
 pay than a borrower at the benchmark rate.
@@ -3808,9 +3549,8 @@ sheet is scarcest at quarter-ends. **Dividend futures**, listed on some indices,
 settle to the dividends the index's constituents pay over a stated period. They
 let a trader replace an estimated dividend yield $q$ with a traded one.
 
-**Why it appears here.** §3 credits index arbitrageurs with turning cost of carry
-into an enforced relation. §5.2 defines the implied financing rate and describes
-its quarter-end behaviour. §6.2 treats financial futures at fair value, and §11.1
+**Why it appears here.** §3.2 defines the implied financing rate and describes
+its quarter-end behaviour. §4.2 treats financial futures at fair value, and §9.1
 suggests dividend futures for equity carry.
 
 **Deeper.** [Hazelkorn, Moskowitz & Vasudevan (2023)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3543296){target="_blank"};
@@ -3819,12 +3559,12 @@ on quarter-end balance-sheet effects; [Hull (2021)](https://www.pearson.com/en-u
 determination of forward and futures prices.
 
 ## A.27 Options, options on futures and the Black model {#a27}
-**The idea.** An option is the right, but not the obligation, to buy (a call) or sell (a put) at a fixed price, the strike, on or before a date. The holder exercises only when exercise pays, so the payoff is one-sided. The buyer pays a premium up front and can lose no more than that premium. The seller can lose a great deal. An option's value depends on how much the underlying is likely to move, so option prices reflect the market's volatility expectations. Traders compare options by their implied volatility, the volatility that reproduces each option's price. An option on a futures contract delivers a futures position on exercise. Black's 1976 model prices it.
+**The idea.** An option is the right, but not the obligation, to buy (a call) or sell (a put) at a fixed price, the strike, on or before a date. The holder exercises only when exercise pays, so the payoff is one-sided. The buyer pays a premium up front and can lose no more than that premium. The seller can lose a great deal. An option's value depends on how much the underlying is likely to move, so option prices reflect the market's volatility expectations. Traders compare options by their implied volatility, the volatility that reproduces each option's price. An option on a futures contract delivers a futures position on exercise. The Black model prices it.
 
 **Formally.** A European call on a futures price pays $(F_T - K)^+$ at expiry for
 strike $K$, and a put pays $(K - F_T)^+$. Suppose $F$ follows a geometric Brownian
 motion with volatility $\sigma$ (here the model's assumed volatility, not the
-notation table's estimate). The [Black (1976)](<https://doi.org/10.1016/0304-405X(76)90024-6>){target="_blank"} call and put prices $C$ and $P$ are
+notation table's estimate). The Black call and put prices $C$ and $P$ are
 
 $$
 \begin{aligned}
@@ -3838,7 +3578,7 @@ volatility** is the $\sigma$ that makes the formula equal an option's market
 price. A futures contract has a linear payoff, $F_T - F_t$ per unit, while an
 option's payoff is convex.
 
-**Why it appears here.** §1.7 contrasts futures with options. §3 and §4.1 credit [Black (1976)](<https://doi.org/10.1016/0304-405X(76)90024-6>){target="_blank"} with pricing options on futures. §5.1 compares futures replication with option replication. §5.2 and §5.4 rely on the VIX, which Cboe computes from option prices (A.37).
+**Why it appears here.** §1.7 contrasts futures with options. §3.1 compares futures replication with option replication. §3.2 and §3.4 rely on the VIX, which Cboe computes from option prices (A.37).
 
 **Deeper.** [Black (1976)](https://doi.org/10.1016/0304-405X(76)90024-6){target="_blank"};
 [Hull (2021)](https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938){target="_blank"}, the chapter on futures options and Black's model;
@@ -3851,7 +3591,7 @@ Part IV — Commodities, volatility and premia. This part covers the economics o
 
 ## A.28 The theory of storage: convenience yield and full carry {#a28}
 **The idea.** For a storable commodity, the gap between a later futures month and
-an earlier one is the price of storing the commodity between the two dates. When inventories are ample, the gap equals the full cost of carrying the commodity, which is financing plus warehousing. A larger gap would let anyone buy now, store and sell forward at a profit. When inventories are scarce, holders value having the commodity on hand, for example to keep a refinery running or to meet an order. They value it more than any futures contract can compensate. So they will not sell it to capture a futures discount. That value is the convenience yield. It rises steeply as inventories fall. It turns a curve from contango into backwardation. [Working (1949)](https://news.fbc.keio.ac.jp/~hayami/pdf/finance/futures/Working1949.pdf){target="_blank"} called the spread "the price of storage". [Kaldor (1939)](https://doi.org/10.2307/2967593){target="_blank"} and Brennan (1958) introduced the convenience yield.
+an earlier one is the price of storing the commodity between the two dates. When inventories are ample, the gap equals the full cost of carrying the commodity, which is financing plus warehousing. A larger gap would let anyone buy now, store and sell forward at a profit. When inventories are scarce, holders value having the commodity on hand, for example to keep a refinery running or to meet an order. They value it more than any futures contract can compensate. So they will not sell it to capture a futures discount. That value is the convenience yield. It rises steeply as inventories fall. It turns a curve from contango into backwardation. The spread between two months has been called "the price of storage" ([Working, 1949](https://news.fbc.keio.ac.jp/~hayami/pdf/finance/futures/Working1949.pdf){target="_blank"}).
 
 **Formally.** Let $Z$ be the level of inventories. The theory posits a marginal
 convenience yield $y(Z)$ that is decreasing and convex in $Z$. It is near zero when
@@ -3870,7 +3610,7 @@ cost. When storage fills, its marginal cost rises, and $u$ stops being a constan
 The spread can then exceed any normal full-carry figure, a state called
 **super-contango**.
 
-**Why it appears here.** §3 introduces the theory and §5.1 defines the convenience yield. §5.2 and §5.3 use full carry, and spreads as a fraction of it, as an inventory measure. §5.6 describes super-contango and negative prices. §11.4 calls a calendar spread a position on inventories.
+**Why it appears here.** §3.1 defines the convenience yield. §3.2 and §3.3 use full carry, and spreads as a fraction of it, as an inventory measure. §3.6 describes super-contango and negative prices. §9.4 calls a calendar spread a position on inventories.
 
 **Deeper.** [Working (1949)](https://news.fbc.keio.ac.jp/~hayami/pdf/finance/futures/Working1949.pdf){target="_blank"};
 [Pindyck (2001)](http://web.mit.edu/rpindyck/www/Papers/Dynamics_Comm_Spot.pdf){target="_blank"};
@@ -3896,8 +3636,8 @@ The spread can then exceed any normal full-carry figure, a state called
   approved warehouses.
 
 **Why it appears here.** §1.2 and §2.1 cite delivery at Cushing, and §2.3 lists
-the units. §5.6 and §14.2 explain negative oil as a storage problem at Cushing.
-§7.2 times rolls by each market's delivery rules.
+the units. §3.6 and §12.2 explain negative oil as a storage problem at Cushing.
+§5.2 times rolls by each market's delivery rules.
 
 **Deeper.** [CFTC staff (2020)](https://www.cftc.gov/media/5296/InterimStaffReportNYMEX_WTICrudeOil/download){target="_blank"},
 for Cushing in practice; Geman (2005), for market-by-market detail.
@@ -3907,9 +3647,9 @@ for Cushing in practice; Geman (2005), for market-by-market detail.
 
 **Formally.** Operators fill US gas storage in the *injection* season, roughly April to October, and draw it down in the *withdrawal* season, roughly November to March. Both have limits on total capacity and on daily injection and withdrawal rates. The arbitrage bound of A.28 therefore links a summer month to a winter month only up to the volume that storage can move. The winter premium can then exceed the cost of storage. The **shoulder seasons**, spring and autumn, fall between heating and cooling demand, when demand is lowest. In grains, the **old crop** is the stock from the last harvest and the **new crop** is the coming one. For US corn, harvested in the autumn, July is conventionally the last old-crop contract and December the first new-crop one. A July–December spread therefore prices the coming harvest against existing stocks, not a storage cost. Carry in such markets is measured between contracts a year apart, or as the deviation of the adjacent spread from its seasonal average.
 
-**Why it appears here.** §5.2 explains the seasonality of the gas curve, and §5.5
-the distinction between new crop and old crop. §6.5 notes gas's steep negative
-carry in the shoulder seasons. §7.3, §11.2 and §14.2 draw the consequences for
+**Why it appears here.** §3.2 explains the seasonality of the gas curve, and §3.5
+the distinction between new crop and old crop. §4.5 notes gas's steep negative
+carry in the shoulder seasons. §5.3, §9.2 and §12.2 draw the consequences for
 contract choice, carry measurement and Amaranth's spreads.
 
 **Deeper.** Geman (2005); [Pindyck (2001)](http://web.mit.edu/rpindyck/www/Papers/Dynamics_Comm_Spot.pdf){target="_blank"}.
@@ -3926,8 +3666,8 @@ $$
 
 so $\ell$ enters as $q$ does for an index, and $u$ is small. The futures curve therefore implies a lease rate, $\ell = r + u - \ln(F/S)/\tau$. The bullion market used to quote the gold forward offered rate (GOFO). GOFO is a dollar interest rate minus the lease rate. It expresses the same relation in the other direction. A rise in the lease rate signals that metal is scarce for immediate use, and it flattens the curve.
 
-**Why it appears here.** §5.2 lists the lease rate as gold's income yield and uses
-it to explain gold's near-full-carry curve. §5.3 cites gold as a curve in contango
+**Why it appears here.** §3.2 lists the lease rate as gold's income yield and uses
+it to explain gold's near-full-carry curve. §3.3 cites gold as a curve in contango
 that could still pay a premium in Keynes's sense.
 
 **Deeper.** [Hull (2021)](https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938){target="_blank"}, the chapter on the determination of forward and futures
@@ -3949,17 +3689,17 @@ So in an equilibrium with positive production, the curve is in at least *weak*
 backwardation, with discounted futures below spot. The backwardation is steeper
 when volatility is high.
 
-**Why it appears here.** §4.1 and §5.2 cite Litzenberger and Rabinowitz's
-explanation of why crude oil has spent long periods in backwardation.
+**Why it appears here.** §3.2 uses this argument to explain why crude oil has spent long periods in
+backwardation.
 
 **Deeper.** [Litzenberger & Rabinowitz (1995)](https://doi.org/10.1111/j.1540-6261.1995.tb05187.x){target="_blank"};
 A. K. Dixit & R. S. Pindyck, *Investment under Uncertainty* (Princeton University
 Press, 1994).
 
 ## A.33 Normal backwardation, hedging pressure and the Commitments of Traders {#a33}
-**The idea.** Keynes argued as follows. Producers of a commodity want to lock in a price for what they will sell, so they sell futures. Consumers hedge less. Speculators must take up the difference, and they will do so only if they expect to profit. The futures price must then be below the expected spot price, and longs earn a premium for providing insurance. The imbalance between hedgers' shorts and longs is called hedging pressure. It should drive the premium. Measuring it requires data on who holds what. The US regulator publishes such data weekly.
+**The idea.** The argument for normal backwardation runs as follows. Producers of a commodity want to lock in a price for what they will sell, so they sell futures. Consumers hedge less. Speculators must take up the difference, and they will do so only if they expect to profit. The futures price must then be below the expected spot price, and longs earn a premium for providing insurance. The imbalance between hedgers' shorts and longs is called hedging pressure. It should drive the premium. Measuring it requires data on who holds what. The US regulator publishes such data weekly.
 
-**Formally.** Normal backwardation means $\pi_t(T) > 0$ in $F_t(T) = E_t[S_T] - \pi_t(T)$ (§5.4). It is a statement about expected returns, so the shape of the curve alone does not reveal it. **Hedging pressure** in a market is commonly measured as hedgers' net short position, as a fraction of their total position:
+**Formally.** Normal backwardation means $\pi_t(T) > 0$ in $F_t(T) = E_t[S_T] - \pi_t(T)$ (§3.4). It is a statement about expected returns, so the shape of the curve alone does not reveal it. **Hedging pressure** in a market is commonly measured as hedgers' net short position, as a fraction of their total position:
 
 $$
 \mathrm{HP} = \frac{\text{hedgers' short positions} - \text{hedgers' long positions}}{\text{hedgers' short positions} + \text{hedgers' long positions}} .
@@ -3973,9 +3713,9 @@ Positive values mean hedgers are net short, and by Keynes's argument the market 
 Traders classify themselves as commercial, so the split between hedgers and
 speculators is approximate.
 
-**Why it appears here.** §3 and §4.1 introduce Keynes's theory, and §5.3 separates
-his sense of backwardation from the curve's. §4.7 and §5.4 weigh the evidence for
-hedging pressure from [Bessembinder (1992)](https://doi.org/10.1093/rfs/5.4.637){target="_blank"} and [de Roon, Nijman and Veld (2000)](https://doi.org/10.1111/0022-1082.00253){target="_blank"}.
+**Why it appears here.** §3.3 separates
+Keynes's sense of backwardation from the curve's. §3.4 weighs the evidence for
+hedging pressure.
 
 **Deeper.** [Bessembinder (1992)](https://doi.org/10.1093/rfs/5.4.637){target="_blank"};
 [de Roon, Nijman & Veld (2000)](https://doi.org/10.1111/0022-1082.00253){target="_blank"};
@@ -3996,11 +3736,11 @@ splits it in two ways.
   speculators who trade with momentum pay hedgers a *liquidity* premium for taking
   the other side of their trades.
 
-**Formally.** In the notation of §5.4 the premium is $\pi_t(T) = E_t[S_T] - F_t(T)$ in price units, or $\pi_t(T)/F_t(T)$ as an expected return to expiry. An *unbiased* futures price has $\pi = 0$. In log terms, write $s_t = \ln S_t$ and $f^{(n)}_t$ for the log price of a contract with $n$ periods to expiry. Holding the one-period contract to expiry earns the **spot premium** $E_t[s_{t+1}] - f^{(1)}_t$. Holding an $n$-period contract for one period earns $E_t[f^{(n-1)}_{t+1}] - f^{(n)}_t$. The excess of that over the spot premium is the **term premium** for maturity $n$, compensation for bearing changes in the basis. Horizon separates the insurance and liquidity premia. The insurance premium appears in returns over months, and the liquidity premium in returns over days and weeks.
+**Formally.** In the notation of §3.4 the premium is $\pi_t(T) = E_t[S_T] - F_t(T)$ in price units, or $\pi_t(T)/F_t(T)$ as an expected return to expiry. An *unbiased* futures price has $\pi = 0$. In log terms, write $s_t = \ln S_t$ and $f^{(n)}_t$ for the log price of a contract with $n$ periods to expiry. Holding the one-period contract to expiry earns the **spot premium** $E_t[s_{t+1}] - f^{(1)}_t$. Holding an $n$-period contract for one period earns $E_t[f^{(n-1)}_{t+1}] - f^{(n)}_t$. The excess of that over the spot premium is the **term premium** for maturity $n$, compensation for bearing changes in the basis. Horizon separates the insurance and liquidity premia. The insurance premium appears in returns over months, and the liquidity premium in returns over days and weeks.
 
-**Why it appears here.** §5.4 defines the premium and reports Kang, Rouwenhorst
-and Tang's reconciliation of the two theories by horizon. §6.4 and §11.3 report
-Szymanowska et al.'s spot and term premia from sorting on the basis.
+**Why it appears here.** §3.4 defines the premium and reconciles the two theories by
+horizon. §4.4 and §9.3 report the spot and term premia from sorting on the
+basis.
 
 **Deeper.** [Szymanowska, de Roon, Nijman & van den Goorbergh (2014)](https://doi.org/10.1111/jofi.12096){target="_blank"};
 [Kang, Rouwenhorst & Tang (2020)](https://doi.org/10.1111/jofi.12845){target="_blank"};
@@ -4009,7 +3749,7 @@ Szymanowska et al.'s spot and term premia from sorting on the basis.
 ## A.35 The Samuelson effect and factor models of the curve {#a35}
 **The idea.** Front commodity contracts are more volatile than deferred ones, because of mean reversion. A shock to today's supply or demand moves today's scarcity a lot. Traders also expect inventories, production and consumption to adjust. They therefore expect the shock to fade by later delivery dates, and later contracts move less. Models of the term structure make this precise by treating the log spot price, or the convenience yield, as a variable that reverts toward a long-run level. The speed of that reversion sets how fast volatility decays along the curve.
 
-**Formally.** In the one-factor model of [Schwartz (1997)](https://doi.org/10.1111/j.1540-6261.1997.tb02721.x){target="_blank"}, the log spot price
+**Formally.** In the one-factor mean-reversion model, the log spot price
 $x_t = \ln S_t$ follows $dx_t = \theta(\bar x - x_t)\,dt + \sigma_S\,dW_t$. This
 is an Ornstein–Uhlenbeck process with mean-reversion speed $\theta$, long-run
 level $\bar x$ and volatility $\sigma_S$, where $W$ is a Brownian motion. The log
@@ -4020,10 +3760,9 @@ $$
 \operatorname{sd}\big(d \ln F_t(T)\big) = \sigma_S\,e^{-\theta\tau}\sqrt{dt} .
 $$
 
-Volatility falls with time to expiry. This is the **Samuelson effect**. Without mean reversion ($\theta = 0$), every contract has the spot's volatility, as in financial futures. [Gibson and Schwartz (1990)](https://doi.org/10.1111/j.1540-6261.1990.tb05114.x){target="_blank"} add a second factor, a mean-reverting convenience yield correlated with the spot price. [Schwartz (1997)](https://doi.org/10.1111/j.1540-6261.1997.tb02721.x){target="_blank"} adds a third that makes the interest rate random. These models fit the whole curve with a few state variables. Analysts use them to value longer-dated commodity claims.
+Volatility falls with time to expiry. This is the **Samuelson effect**. Without mean reversion ($\theta = 0$), every contract has the spot's volatility, as in financial futures. A two-factor model adds a mean-reverting convenience yield correlated with the spot price. A three-factor model also makes the interest rate random. These models fit the whole curve with a few state variables. Analysts use them to value longer-dated commodity claims.
 
-**Why it appears here.** §4.1 introduces Samuelson, Gibson and Schwartz, and
-Schwartz, and §5.5 describes volatility by maturity. §7.3 notes that under
+**Why it appears here.** §3.5 describes volatility by maturity. §5.3 notes that under
 volatility sizing, deferred contracts' lower volatility changes the contract
 count.
 
@@ -4041,8 +3780,8 @@ count.
 
 - emergency powers to order liquidation or change margins.
 
-**Why it appears here.** §9.6 and §11.4 say to size calendar spreads by how they
-behave in a squeeze, not by their margin. §11.5 warns that a front contract
+**Why it appears here.** §7.6 and §9.4 say to size calendar spreads by how they
+behave in a squeeze, not by their margin. §9.5 warns that a front contract
 squeezed near expiry shows a carry that reflects one contract's delivery problem.
 
 **Deeper.** Geman (2005); the CFTC's rules on speculative position limits.
@@ -4052,10 +3791,10 @@ squeezed near expiry shows a carry that reflects one contract's delivery problem
 
 **Formally.** The VIX is $100\sqrt{V}$, where $V$ is a weighted sum of out-of-the-money put and call prices across strikes $K_i$, with weights proportional to $1/K_i^2$. $V$ estimates the risk-neutral expected variance of the S&P 500's log return over the next 30 days, annualised. The **variance risk premium** is defined here as $E^Q_t[\text{realised variance}] - E_t[\text{realised variance}]$, the risk-neutral expectation (A.20) minus the real-world one. It is positive on average. Some authors use the opposite sign. A VIX future's price is $F_t(T) = E_t[\mathrm{VIX}_T] - \pi_t(T)$, with $\pi_t(T) < 0$ in the usual case. The futures price then exceeds the expected VIX, and longs pay the premium. **Constant-maturity** VIX products hold a mix of adjacent futures, rebalanced daily so that their average time to expiry stays fixed. That time is about a month for short-term products, and longer for mid-term ones. They incur the roll-down of whichever part of the curve they hold.
 
-**Why it appears here.** §1.1 and §5.2 make the VIX the case where the futures
-price is an expectation plus a premium. §5.4, §6.4 and §6.5 report the premium's
-size and the short position's appeal. §7.3 and §8.3 discuss constant-maturity
-products, and §14.2 describes the collapse of the inverse VIX note.
+**Why it appears here.** §1.1 and §3.2 make the VIX the case where the futures
+price is an expectation plus a premium. §3.4, §4.4 and §4.5 report the premium's
+size and the short position's appeal. §5.3 and §6.3 discuss constant-maturity
+products, and §12.2 describes the collapse of the inverse VIX note.
 
 **Deeper.** [Implied Volatility](implied_volatility.html) in this collection;
 [Simon & Campasano (2014)](https://jod.pm-research.com/content/21/3/54.abstract){target="_blank"};
@@ -4069,8 +3808,8 @@ P. Carr & L. Wu, "Variance Risk Premiums," *Review of Financial Studies* 22(3)
 **Formally.** The **CME CF Bitcoin Reference Rate** (BRR) is a once-a-day dollar price of bitcoin. CF Benchmarks calculates it from trades on a set of constituent spot exchanges during a fixed one-hour window in the London afternoon. Its method limits the effect of any one exchange's outliers. CME bitcoin futures settle to it at expiry. A **perpetual swap** makes a **funding payment** at the end of every funding interval, commonly eight hours. The payment is proportional to the gap between the perpetual's price and a spot index, plus a small interest component. When the perpetual trades above spot, longs pay shorts. The annualised funding rate is the perpetual's analogue of the annualised basis. A long perpetual position earns minus the funding rate as carry.
 
 **Why it appears here.** §2.3 notes that bitcoin futures settle to a reference
-rate. §4.3 and §5.2 report the large and variable basis of futures and perpetuals
-over spot. §11.1 measures bitcoin carry from the basis or from the funding rate.
+rate. §3.2 reports the large and variable basis of futures and perpetuals
+over spot. §9.1 measures bitcoin carry from the basis or from the funding rate.
 
 **Deeper.** [Schmeling, Schrimpf & Todorov (2023)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4268371){target="_blank"};
 CF Benchmarks' published methodology for the BRR.
@@ -4081,19 +3820,18 @@ CF Benchmarks' published methodology for the BRR.
 **Formally.** The three versions are:
 
 - The **spot index** tracks the price level of the nearby contracts and ignores
-  the roll. It is the unadjusted series of §8.3, aggregated across commodities.
+  the roll. It is the unadjusted series of §6.3, aggregated across commodities.
 - The **excess-return index** compounds the returns of the futures positions
   held, rolling on the index's schedule. It is a return-stitched series
-  (§8.3).
+  (§6.3).
 - The **total-return index** adds interest on Treasury bills equal to the
   notional: $\mathrm{TR}_t/\mathrm{TR}_{t-1} = \mathrm{ER}_t/\mathrm{ER}_{t-1} + r^{\text{bill}}\Delta$.
 
-The main indices differ in weights and roll rules. The **S&P GSCI** weights commodities by world production, which makes it heavily weighted to energy. It rolls from the fifth to the ninth business day of each month, a fifth each day. This is the "Goldman roll" of §7.4. The **Bloomberg Commodity Index** weights by liquidity and production, with caps on any one sector. The **DBIQ Optimum Yield** indices choose, at each roll, the contract with the most favourable implied roll yield (A.49). The "roll yield" reported in index fact sheets is usually the excess-return index's return minus the spot index's.
+The main indices differ in weights and roll rules. The **S&P GSCI** weights commodities by world production, which makes it heavily weighted to energy. It rolls from the fifth to the ninth business day of each month, a fifth each day. This is the "Goldman roll" of §5.4. The **Bloomberg Commodity Index** weights by liquidity and production, with caps on any one sector. The **DBIQ Optimum Yield** indices choose, at each roll, the contract with the most favourable implied roll yield (A.49). The "roll yield" reported in index fact sheets is usually the excess-return index's return minus the spot index's.
 
-**Why it appears here.** §3 and §4.4 introduce index funds and the
-financialisation debate, and §6.1 defines excess-return and total-return indices.
-§7.3 describes optimised rolling, and §7.4 the Goldman roll and the traders who
-trade ahead of it.
+**Why it appears here.** §4.1 defines excess-return and total-return indices.
+§5.3 describes optimised rolling, and §5.4 the Goldman roll, the traders who
+trade ahead of it and the financialisation debate.
 
 **Deeper.** [Gorton & Rouwenhorst (2006)](https://www.nber.org/papers/w10595){target="_blank"};
 [Mou (2011)](https://doi.org/10.2139/ssrn.1716841){target="_blank"}; the index
@@ -4104,9 +3842,8 @@ providers' methodology documents.
 
 **Formally.** An order to buy $X$ contracts moves the price by an impact $\mathcal{I}(X)$, which increases with $X$ and is larger the less liquid the market. Impact has a *permanent* part, from the information the trade reveals or a lasting shift in supply and demand. It also has a *transient* part that decays after the trade. **Resilience** is the speed of that decay. A trader who knows a large order is coming can buy first and then sell to it. That trader captures part of the order's transient impact. The order's cost rises by the same amount. A flow that is large relative to the market and fixed in its timing is the easiest to trade against. Spreading it over more days, or varying its timing, reduces the transient impact it suffers. **Financialisation** is the broader hypothesis that index investors changed how commodity prices behave, for instance by raising their correlation with each other and with other assets.
 
-**Why it appears here.** §3 and §4.4 introduce the debate, and §4.7 summarises
-the opposing findings of Tang and Xiong, Mou, and Irwin and Sanders. §7.4 applies
-it to the Goldman roll and the US Oil Fund's rolls, and draws the practical rule:
+**Why it appears here.** §5.4 sets out the
+evidence on the Goldman roll, the US Oil Fund's rolls and price levels, and draws the practical rule:
 roll outside the large funds' windows.
 
 **Deeper.** [Mou (2011)](https://doi.org/10.2139/ssrn.1716841){target="_blank"};
@@ -4134,9 +3871,9 @@ $$
 
 so 1% daily volatility gives a one-day 99% VaR of 2.33% of notional. With independent days, an $n$-day VaR is about $\sqrt{n}$ times the one-day figure. *Historical* VaR drops the normal assumption. It applies each day of a historical window to today's positions, and takes the empirical quantile of the resulting losses. The **liquidation period** is the horizon over which the model assumes the exchange closes out a defaulter's positions. Exchange models add two components to the VaR. A **stress** component covers losses in chosen historical or hypothetical crises. A **liquidity** or concentration component adds margin for positions too large to close within the liquidation period.
 
-**Why it appears here.** §3 and §9.2 describe SPAN 2 as a historical VaR with
-stress and liquidity add-ons, and §9.2 compares margin with a normal one-day 99%
-loss. §9.5 and §13.4 size the cash buffer at three times that loss. §12.2 equates
+**Why it appears here.** §7.2 describes SPAN 2 as a historical VaR with
+stress and liquidity add-ons, and compares margin with a normal one-day 99%
+loss. §7.5 and §11.4 size the cash buffer at three times that loss. §10.2 equates
 exchange margin with a one-day 99% VaR plus add-ons.
 
 **Deeper.** [Value at Risk](value_at_risk.html) in this collection; [Hull (2021)](https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938){target="_blank"},
@@ -4159,9 +3896,9 @@ is the worst of the 16. On top of it SPAN makes three adjustments:
 
 **SPAN 2** replaces the scenario grid with a historical VaR of the portfolio (A.41), plus stress, liquidity and concentration components. Under 17 CFR 39.13, a derivatives clearing organization (A.10) must set initial margin for futures to cover at least 99% of price changes. The liquidation period must be at least one day. **Procyclicality** is the tendency of margin to rise with realised volatility. The usual remedies are long look-back windows, stress periods kept in the sample, and margin floors.
 
-**Why it appears here.** §3 records the move to SPAN 2, and §9.2 describes both
-models and the regulatory minimum. §9.4 and §14.2 cover the silver and nickel
-margin spirals. §9.6 covers the spread credits that make spreads cheap to margin.
+**Why it appears here.** §7.2 describes both
+models and the regulatory minimum. §7.4 and §12.2 cover the silver and nickel
+margin spirals. §7.6 covers the spread credits that make spreads cheap to margin.
 
 **Deeper.** [CME, SPAN 2 framework rollout](https://www.cmegroup.com/solutions/risk-management/performance-bonds-margins/span-methodology-overview/launching-span-2.html){target="_blank"};
 [17 CFR 39.13](https://www.ecfr.gov/current/title-17/chapter-I/part-39/subpart-B/section-39.13){target="_blank"}.
@@ -4182,9 +3919,9 @@ $$
 
 For a single market it equals $L$ times the initial margin rate $M^{\mathrm{I}}/(mF)$. Doubling the margin rate doubles it. When margins double, an account at 50% margin-to-equity must cut positions. An account at 25% need not.
 
-**Why it appears here.** §1.1 and §9.3 define leverage as a choice. §9.3 reports
+**Why it appears here.** §1.1 and §7.3 define leverage as a choice. §7.3 reports
 managed-futures funds' typical margin-to-equity, and sets the rule of keeping
-margin below a quarter to a third of equity. §15.1 restates the liquidation
+margin below a quarter to a third of equity. §13.1 restates the liquidation
 distance in terms of $L$.
 
 **Deeper.** Carver (2015) and Carver (2023), on leverage and margin in futures
@@ -4195,7 +3932,7 @@ portfolios.
 
 **Formally.** With target $\sigma^\star$, risk share $w_i$, and one contract's
 annual dollar risk $m_i F_i \sigma_i$, the ideal position is
-$N^\star_i = A\sigma^\star w_i/(m_i F_i \sigma_i)$ (§10.2). If every position sat
+$N^\star_i = A\sigma^\star w_i/(m_i F_i \sigma_i)$ (§8.2). If every position sat
 exactly at its budget, the portfolio's annual dollar volatility would be
 $A\sigma^\star\sqrt{\mathbf{w}^\top \mathbf{P}\,\mathbf{w}}$. Here $\mathbf{w}$ is
 the vector of risk shares and $\mathbf{P}$ the correlation matrix of the markets'
@@ -4205,11 +3942,11 @@ $$
 \mathrm{DM} = \frac{1}{\sqrt{\mathbf{w}^\top \mathbf{P}\,\mathbf{w}}}
 $$
 
-restores the target. The multiplier is the reciprocal of the fraction of risk that remains after diversification. With $n$ equal shares and average correlation $\bar\rho$ it is $1/\sqrt{1/n + (1 - 1/n)\bar\rho}$ (A.5). Practitioners estimate $\mathbf{P}$ conservatively and cap the multiplier, because correlations rise in crises. An overstated multiplier overstates every position. The signal $s_i$ of §12.1 scales each position within its budget.
+restores the target. The multiplier is the reciprocal of the fraction of risk that remains after diversification. With $n$ equal shares and average correlation $\bar\rho$ it is $1/\sqrt{1/n + (1 - 1/n)\bar\rho}$ (A.5). Practitioners estimate $\mathbf{P}$ conservatively and cap the multiplier, because correlations rise in crises. An overstated multiplier overstates every position. The signal $s_i$ of §10.1 scales each position within its budget.
 
 **Why it appears here.** The notation table defines $\sigma^\star$, $w$ and
-$N^\star$. §10.2 derives the sizing formula, §10.3 the multiplier and the minimum
-account, and §12.1 builds the master formula on both.
+$N^\star$. §8.2 derives the sizing formula, §8.3 the multiplier and the minimum
+account, and §10.1 builds the master formula on both.
 
 **Deeper.** Carver (2015); [Systematic Trading
 Strategies](systematic_strategies.html), which works through the minimum account.
@@ -4219,16 +3956,16 @@ Strategies](systematic_strategies.html), which works through the minimum account
 
 **Formally.** Annual turnover can be measured as the year's sum of
 $|N_t - N_{t-1}|\,m F_t$, divided by average exposure or by equity. Annual cost is
-turnover times the cost per unit traded (§2.6). The buffered rule of §10.4 sets
+turnover times the cost per unit traded (§2.6). The buffered rule of §8.4 sets
 the band $[\,\operatorname{round}(N^\star - b),\ \operatorname{round}(N^\star + b)\,]$,
 where $b$ is the buffer's half-width. If the position is outside the band, the
 rule moves it to the nearer edge. For a single asset with proportional costs, a classical
 result in portfolio choice shows that the optimal policy takes exactly this
-no-trade-region form (Davis and Norman, 1990). Smoothing a signal before sizing,
-as §11.1 does for carry, reduces turnover by the same mechanism.
+no-trade-region form. Smoothing a signal before sizing,
+as §9.1 does for carry, reduces turnover by the same mechanism.
 
-**Why it appears here.** §10.4 and §13.3 implement the buffer. §11.1 reports that
-smoothing carry roughly halves turnover. §12.1 writes rounding with a buffer into
+**Why it appears here.** §8.4 and §11.3 implement the buffer. §9.1 reports that
+smoothing carry roughly halves turnover. §10.1 writes rounding with a buffer into
 the master formula.
 
 **Deeper.** Carver (2015); M. H. A. Davis & A. R. Norman, "Portfolio Selection
@@ -4251,8 +3988,8 @@ The spiral makes the strategy's losses correlated across markets and across
 firms, precisely in crises. A volatility estimate from calm periods does not
 capture this.
 
-**Why it appears here.** §11.3 describes currency carry crashes, and §11.5 lists
-crowding among the ways carry signals fail. §7.4's advice not to roll with the
+**Why it appears here.** §9.3 describes currency carry crashes, and §9.5 lists
+crowding among the ways carry signals fail. §5.4's advice not to roll with the
 crowd rests on the same price-impact mechanism.
 
 **Deeper.** [Brunnermeier, Nagel & Pedersen (2008)](https://www.nber.org/papers/w14473){target="_blank"};
@@ -4288,8 +4025,8 @@ an inverse fund ($\beta = -1$) it is $-\sigma^2$, and for a twice-levered fund i
 is also $-\sigma^2$. A fund that holds commodity futures also earns the futures'
 carry, so in contango it lags spot by the roll-down.
 
-**Why it appears here.** §1.7 and §10.5 compare futures with ETFs, and §10.5
-mentions the decay of inverse funds. §14.2's inverse VIX note was an ETN that the
+**Why it appears here.** §1.7 and §8.5 compare futures with ETFs, and §8.5
+mentions the decay of inverse funds. §12.2's inverse VIX note was an ETN that the
 issuer redeemed after its indicative value collapsed.
 
 **Deeper.** M. Avellaneda & S. Zhang, "Path-Dependence of Leveraged ETF Returns,"
@@ -4302,7 +4039,7 @@ issuer redeemed after its indicative value collapsed.
 **Formally.** Section 1256 of the Internal Revenue Code (26 U.S.C. 1256) covers regulated futures contracts. The code treats gains and losses on them as 60% long-term and 40% short-term capital gains, whatever the holding period. Every open position is **marked to market** at its fair value on the last business day of the tax year. The gain or loss is recognised then, and the cost basis is reset. A commodity pool organised as a publicly traded partnership reports each holder's share of its income on **Schedule K-1** rather than Form 1099. The IRS taxes the holder on that share each year, whether or not the fund distributes anything. Equity ETFs, by contrast, follow the ordinary holding-period rules.
 
 **Why it appears here.** The chapter's opening paragraph calls futures often the
-most tax-efficient choice for a US taxpayer. §10.5 lists the 60/40 treatment and
+most tax-efficient choice for a US taxpayer. §8.5 lists the 60/40 treatment and
 partnership forms in its comparison of micros, standard contracts and funds.
 
 **Deeper.** 26 U.S.C. 1256; IRS Publication 550; the tax section of [Systematic
@@ -4317,10 +4054,10 @@ Trading Strategies](systematic_strategies.html).
   zero-value position for another.
 - Index providers' **"roll yield"** is a residual, defined below.
 
-A related distinction underlies the continuous series of §8. The distinction is whether a position keeps its contract count or its notional at each roll.
+A related distinction underlies the continuous series of §6. The distinction is whether a position keeps its contract count or its notional at each roll.
 
 **Formally.** With the curve unchanged in time-to-expiry terms, a contract held
-for $\Delta$ years earns roll-down of $\kappa_t\Delta$ (§6.2). The *implied roll
+for $\Delta$ years earns roll-down of $\kappa_t\Delta$ (§4.2). The *implied roll
 yield* of contract $j$ is $(\ln F^{(j)} - \ln F^{(j+1)})/(T_{j+1} - T_j)$, the
 annualised slope of the curve next to it. The roll gap at a roll from the first
 contract to the second is $F^{(2)} - F^{(1)}$, a difference between two prices on
@@ -4331,9 +4068,9 @@ hold constant at a roll:
 - A **constant-count** position keeps $N$ contracts through the roll. The back-adjusted series tracks its profit.
 - A **constant-notional** position buys $F^{(1)}/F^{(2)}$ new contracts for each old one, keeping $N m F$ unchanged. The ratio-adjusted and return-stitched series track it.
 
-**Why it appears here.** §6.2 and §6.3 separate roll-down from the roll gap. §7.3
-uses implied roll yield to select contracts. §8.2 and §8.4 interpret the adjusted
-series as constant-count and constant-notional positions. §12.3 lists the three
+**Why it appears here.** §4.2 and §4.3 separate roll-down from the roll gap. §5.3
+uses implied roll yield to select contracts. §6.2 and §6.4 interpret the adjusted
+series as constant-count and constant-notional positions. §10.3 lists the three
 meanings of roll yield.
 
 **Deeper.** [Koijen, Moskowitz, Pedersen & Vrugt (2018)](https://www.nber.org/papers/w19325){target="_blank"};
@@ -4355,8 +4092,8 @@ Forward-filling across a roll also joins the prices of two different contracts. 
 outcry** was face-to-face trading in an exchange's pit, with its own session
 hours. CME closed most of its futures pits in 2015.
 
-**Why it appears here.** §8.6 warns about markets in different time zones,
-forward-filling across rolls, and floor sessions in old histories. §2.1 and §8.6
+**Why it appears here.** §6.6 warns about markets in different time zones,
+forward-filling across rolls, and floor sessions in old histories. §2.1 and §6.6
 warn against mixing settlement and last-trade clocks.
 
 **Deeper.** M. Scholes & J. Williams, "Estimating Betas from Nonsynchronous
@@ -4378,9 +4115,9 @@ Statistical Association* 74(366) (1979), 291–298.
 
 **Formally.** A decision at $t$ may depend only on the information set $\mathcal{F}_t$ (A.3). Using any value published after $t$, such as day-$t$ open interest released on day $t + 1$ (A.17), is look-ahead. Survivorship bias is the difference between two averages. The first is the performance of a universe selected by its state at the end of the sample. The second is the performance of the universe as it existed at each date. An in-sample estimate uses the data that selected or fitted the rule. An out-of-sample estimate uses data that did not. Suppose a researcher tries $M$ variants. The best in-sample result is then biased upward, even if no variant has an edge, by an amount that grows with $M$. Publication decay is the fall in a strategy's returns after publication. Capacity is the capital a strategy can deploy before its own price impact (A.40) uses up the expected return.
 
-**Why it appears here.** §4.2 cites Bhardwaj, Gorton and Rouwenhorst's
-out-of-sample update. §7.4 and §11.3 question how much remains after publication,
-costs and capacity constraints. §7.5 and §14.1 forbid look-ahead in roll rules, and §8.6
+**Why it appears here.** §4.4 and §9.3 cite
+an out-of-sample update of the commodity results. §5.4 and §9.3 question how much remains after publication,
+costs and capacity constraints. §5.5 and §12.1 forbid look-ahead in roll rules, and §6.6
 warns about survivorship in a universe of markets.
 
 **Deeper.** R. D. McLean & J. Pontiff, "Does Academic Research Destroy Stock
@@ -4412,7 +4149,7 @@ In the empirical literature, "in the cross-section" means comparing different
 markets at the same date. "Over time", or "in the time series", means comparing
 one market with itself at different dates.
 
-**Why it appears here.** §6.4 reports that the term structure explains the cross-section of commodity returns. §11.3 reports that carry predicts returns "in the cross-section and over time". §11.4 gives both versions of the carry strategy.
+**Why it appears here.** §4.4 reports that the term structure explains the cross-section of commodity returns. §9.3 reports that carry predicts returns "in the cross-section and over time". §9.4 gives both versions of the carry strategy.
 
 **Deeper.** [Koijen, Moskowitz, Pedersen & Vrugt (2018)](https://www.nber.org/papers/w19325){target="_blank"};
 T. J. Moskowitz, Y. H. Ooi & L. H. Pedersen, "Time Series Momentum," *Journal of
@@ -4430,13 +4167,13 @@ Financial Economics* 104(2) (2012), 228–250.
 - A *breakout* signal fires when $P_t > \max_{t-n \le k < t} P_k$.
 - A distance such as "5% below the 52-week high" is
   $P_t/\max_{t-252 < k \le t} P_k - 1$. Because it is a ratio, ratio adjustment
-  preserves it and back adjustment does not (§8.3).
+  preserves it and back adjustment does not (§6.3).
 - Support and resistance are statements about traded prices, so they need each
   contract's actual prices.
 
-**Why it appears here.** §5.4 mentions speculators who trade with momentum. §8.3
-and §8.5 choose the series for momentum, breakout, 52-week-high and
-support-and-resistance rules. §11.4 combines trend with carry.
+**Why it appears here.** §3.4 mentions speculators who trade with momentum. §6.3
+and §6.5 choose the series for momentum, breakout, 52-week-high and
+support-and-resistance rules. §9.4 combines trend with carry.
 
 **Deeper.** [Trend-Following in Financial Markets](trend_following.html) and
 [Momentum in Financial Markets](momentum_deep_dive.html) in this collection;
@@ -4447,7 +4184,7 @@ Moskowitz, Ooi & Pedersen (2012).
 
 **Formally.** The US Energy Information Administration (EIA) publishes the **Weekly Petroleum Status Report**, with US crude and product inventories, usually on Wednesday mornings. It also publishes a weekly natural gas storage report on Thursdays. The US Department of Agriculture publishes the **World Agricultural Supply and Demand Estimates** (WASDE) monthly, with projections of supply, use and ending stocks by crop. The *surprise* moves the price. The surprise is the release minus the market's expectation. The market has already priced the expected part (A.3).
 
-**Why it appears here.** The daily routine of §13.4 checks the calendar for these
+**Why it appears here.** The daily routine of §11.4 checks the calendar for these
 releases, alongside central-bank meetings and inflation data.
 
 **Deeper.** The EIA and USDA release calendars, published on their websites.

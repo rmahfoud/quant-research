@@ -65,7 +65,7 @@ Relationship to the other notes. [Dealer Hedging and Gamma Exposure](dealer_hedg
 - **[Hypothesis]** — A proposed mechanism that nobody has decisively tested.
 - **[Practice]** — A practitioner convention. It may well be right. The evidence is private or absent.
 
-Untagged sentences are definitions, derivations or arithmetic. **[Simulated]** marks numbers from simulations or stylised surfaces prepared for this chapter. The generating code accompanies the document in [`figures/iv_*.py`](https://github.com/rmahfoud/quant-research/tree/master/figures){target="_blank"}. Each script prints the numbers quoted in the text, so practitioners can change the parameters and rerun.
+Untagged sentences are definitions, derivations or arithmetic. **[Simulated]** marks numbers from simulations or stylised surfaces prepared for this chapter. The generating code is `figures/iv_*.py`. Each script prints the numbers quoted in the text, so practitioners can change the parameters and rerun.
 
 ---
 
@@ -3063,7 +3063,4 @@ volatility is the forward-looking measure of that. This is the Merton structural
 
 ---
 
-These documents were generated in whole or in part with the help of a large language model.
-Dedicated to the public domain under the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).
-
-[Index](index.html) · [Source](https://github.com/rmahfoud/quant-research)
+[Index](index.html) · [About](about.html)

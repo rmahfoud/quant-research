@@ -2647,7 +2647,4 @@ Distinguishing a true Sharpe ratio of 0.5 from zero at 95% confidence therefore 
 
 ---
 
-These documents were generated in whole or in part with the help of a large language model.
-Dedicated to the public domain under the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).
-
-[Index](index.html) · [Source](https://github.com/rmahfoud/quant-research)
+[Index](index.html) · [About](about.html)

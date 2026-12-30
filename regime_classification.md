@@ -93,7 +93,7 @@ the interpretation or use of the claim:
 
 Untagged sentences are definitions, derivations, or arithmetic. The numbers in §6
 and every number attributed to "the worked example" come from public data.
-[`figures/rc_common.py`](https://github.com/rmahfoud/quant-research/blob/master/figures/rc_common.py){target="_blank"}
+`figures/rc_common.py`
 prints them, so practitioners can change a parameter and rerun.
 
 ---
@@ -2338,11 +2338,11 @@ definitions of a "bad" regime on a century of US stock returns. It measures how
 much they agree. It measures how much hindsight is worth in the most popular one.
 It then trains causal classifiers with and without cross-asset inputs, to measure
 what each kind of label allows them to learn. The script
-[`figures/rc_common.py`](https://github.com/rmahfoud/quant-research/blob/master/figures/rc_common.py){target="_blank"}
+`figures/rc_common.py`
 prints every number. The scripts
-[`figures/rc_labels.py`](https://github.com/rmahfoud/quant-research/blob/master/figures/rc_labels.py){target="_blank"}
+`figures/rc_labels.py`
 and
-[`figures/rc_classifier.py`](https://github.com/rmahfoud/quant-research/blob/master/figures/rc_classifier.py){target="_blank"}
+`figures/rc_classifier.py`
 draw the figures.
 
 ## 6.1 Data and protocol
@@ -4295,7 +4295,4 @@ returns, $H = \tfrac{1}{2}$.
 
 ---
 
-These documents were generated in whole or in part with the help of a large language model.
-Dedicated to the public domain under the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).
-
-[Index](index.html) · [Source](https://github.com/rmahfoud/quant-research)
+[Index](index.html) · [About](about.html)

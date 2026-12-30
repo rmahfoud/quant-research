@@ -76,7 +76,7 @@ Readers short of time should read four parts. **§1.5–§1.6** cover the master
 - **[Hypothesis]** — a proposed mechanism that still needs decisive testing.
 - **[Practice]** — practitioner or professional convention. The evidence may be informal or absent. A [Practice] tag does not mean the claim has been debunked.
 
-A tag governs the sentence or clause it opens. Untagged sentences are definitions, derivations, or arithmetic, true by construction rather than by evidence. A fifth label, **[Simulated]**, marks results from simulations run for this chapter. It records provenance and not epistemic status. The generating code is in [`figures/em_*.py`](https://github.com/rmahfoud/quant-research/tree/master/figures){target="_blank"}, committed alongside this chapter. Each script prints the numbers quoted in the text. Readers can change the parameters and rerun the scripts.
+A tag governs the sentence or clause it opens. Untagged sentences are definitions, derivations, or arithmetic, true by construction rather than by evidence. A fifth label, **[Simulated]**, marks results from simulations run for this chapter. It records provenance and not epistemic status. The generating code is `figures/em_*.py`. Each script prints the numbers quoted in the text. Readers can change the parameters and rerun the scripts.
 
 ---
 
@@ -3649,7 +3649,4 @@ prediction error. With normal errors and known $\sigma^2$, ranking models by $C_
 
 ---
 
-These documents were generated in whole or in part with the help of a large language model.
-Dedicated to the public domain under the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).
-
-[Index](index.html) · [Source](https://github.com/rmahfoud/quant-research)
+[Index](index.html) · [About](about.html)

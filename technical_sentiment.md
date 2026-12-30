@@ -55,7 +55,7 @@ The common errors follow from these facts. Analysts count the same price move se
 - **[Hypothesis]** — A proposed mechanism that no test has decisively confirmed.
 - **[Practice]** — A practitioner convention. The evidence may be private or absent.
 
-Untagged sentences are definitions, derivations or arithmetic, or they report a cited study. **[Computed]** marks results calculated for this chapter from public data. The scripts are in [`figures/ts_*.py`](https://github.com/rmahfoud/quant-research/tree/master/figures){target="_blank"}, and they print most of the numbers quoted here.
+Untagged sentences are definitions, derivations or arithmetic, or they report a cited study. **[Computed]** marks results calculated for this chapter from public data. The scripts are in `figures/ts_*.py`, and they print most of the numbers quoted here.
 
 ---
 
@@ -1519,7 +1519,4 @@ An investor who buys 100 of stock with a loan of 50 and faces $k = 25\%$ receive
 
 ---
 
-These documents were generated in whole or in part with the help of a large language model.
-Dedicated to the public domain under the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).
-
-[Index](index.html) · [Source](https://github.com/rmahfoud/quant-research)
+[Index](index.html) · [About](about.html)

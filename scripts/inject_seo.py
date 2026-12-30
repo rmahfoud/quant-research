@@ -14,8 +14,8 @@ per-document metadata of its own to drift out of sync. The share card it links
 as og:image is drawn beforehand by og_cards.py.
 
 The favicon links are added here too, for the same reason as the canonical.
-book_summaries.py takes them from favicon_links(); docs/index.html, which is
-hand-maintained, carries its own copy.
+book_summaries.py takes them from favicon_links() for the Book Abstracts and
+About pages; docs/index.html, which is hand-maintained, carries its own copy.
 
 Usage:
     python3 inject_seo.py <docs-dir> --site-url <url> [--repo-root <path>]
@@ -39,8 +39,8 @@ SENTINEL_END = "<!-- seo:end -->"
 
 SITE_NAME = "Quant Research"
 _BOOK_SUMMARIES = "book-summaries"
+_ABOUT = "about"
 AUTHOR = "Robert Mahfoud"
-LICENSE_URL = "https://creativecommons.org/publicdomain/zero/1.0/"
 
 TITLE_RE = re.compile(r"<title>(.*?)</title>", re.DOTALL)
 DESCRIPTION_RE = re.compile(r'<meta\s+name="description"\s+content="(.*?)"\s*/?>', re.DOTALL)
@@ -175,7 +175,6 @@ def build_block(
         "datePublished": published,
         "dateModified": modified,
         "inLanguage": "en",
-        "license": LICENSE_URL,
         "isPartOf": {"@type": "CollectionPage", "name": SITE_NAME, "url": site_url},
     }
     if image:
@@ -277,10 +276,10 @@ def main() -> int:
 
     for page in sorted(docs_dir.glob("*.html")):
         markup = page.read_text(encoding="utf-8")
-        if not PANDOC_RE.search(markup):
-            continue  # index.html and anything else hand-maintained
-
         slug = page.stem
+        if slug == _ABOUT or not PANDOC_RE.search(markup):
+            continue  # about.html carries its own metadata; index.html is hand-maintained
+
         title, description = read_meta(markup)
         if not title or title == slug:
             complain(slug, f"no page title — add `pagetitle:` to {slug}.md front matter")
@@ -310,6 +309,8 @@ def main() -> int:
 
     if entries:
         entries += _book_summary_entries(docs_dir, args.repo_root)
+        if (docs_dir / f"{_ABOUT}.html").exists():
+            entries.append((f"{_ABOUT}.html", git_dates(source_dir / "assets" / f"{_ABOUT}.md", args.repo_root)[1]))
         sitemap = write_sitemap(docs_dir, site_url, entries)
         print(f"✅ search metadata: {len(entries)} page(s), {sitemap.parent.name}/{sitemap.name}")
 

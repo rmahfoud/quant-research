@@ -63,7 +63,7 @@ Appendix A defines the statistical, market and regulatory terms that the main te
 
 **Relationship to the other chapters.** [Portfolio Construction and the Covariance Matrix](portfolio_construction.html) gives the detail behind the covariance matrix that §3.3 and §4.3 take as given. Its section 4.3, on exponentially weighted estimates, matters here. [Simple and Log Returns](log_returns.html) covers the return conventions and the aggregation rules behind §3.4. [Trend-Following in Financial Markets](trend_following.html) treats volatility targeting as a sizing rule, and §11.3 shows that it equals a VaR budget. [Implied Volatility](implied_volatility.html) gives background for the option examples in §4.10. Each chapter can be read on its own.
 
-**Where the numbers come from.** Most of the numerical results come from calculations run for this chapter. They are not quotations from published studies, and the text says so where it matters. The calculations use daily US equity returns from the Kenneth R. French data library. The value-weighted market series runs from July 1926 to December 2025. Five of the library's value-weighted industry portfolios represent sector funds in a worked \$100,000 account. The script that produces every such number and figure is [`figures/var_common.py`](https://github.com/rmahfoud/quant-research/blob/master/figures/var_common.py){target="_blank"} in the source repository. Each figure has its own [`figures/var_*.py`](https://github.com/rmahfoud/quant-research/tree/master/figures){target="_blank"} script. One market and one century do not represent every market. The same exercise on currencies, rates or single stocks would change the numbers. On the reading of the literature taken here, it would not change the conclusions.
+**Where the numbers come from.** Most of the numerical results come from calculations run for this chapter. They are not quotations from published studies, and the text says so where it matters. The calculations use daily US equity returns from the Kenneth R. French data library. The value-weighted market series runs from July 1926 to December 2025. Five of the library's value-weighted industry portfolios represent sector funds in a worked \$100,000 account. The script that produces every such number and figure is `figures/var_common.py`. Each figure has its own `figures/var_*.py` script. One market and one century do not represent every market. The same exercise on currencies, rates or single stocks would change the numbers. On the reading of the literature taken here, it would not change the conclusions.
 
 **A warning about scope.** [Practice] Nothing here is investment advice. The worked account is an illustration chosen to make the arithmetic visible, not a recommended portfolio.
 
@@ -1843,7 +1843,7 @@ The table records each design decision and its reason.
 
 ## 12.2 The code
 
-The code uses only numpy. The array `R` holds daily simple returns, with one row per day, oldest first, and one column per holding. The array `pos` holds the dollar value of each holding today, the vector $x$ of the notation. The functions `minimal_report` and `minimal_backtest` are in [`figures/var_common.py`](https://github.com/rmahfoud/quant-research/blob/master/figures/var_common.py){target="_blank"}. They produced every number in §12.3 and all but the replays in §8.7.
+The code uses only numpy. The array `R` holds daily simple returns, with one row per day, oldest first, and one column per holding. The array `pos` holds the dollar value of each holding today, the vector $x$ of the notation. The functions `minimal_report` and `minimal_backtest` are in `figures/var_common.py`. They produced every number in §12.3 and all but the replays in §8.7.
 
 ```{=latex}
 \newpage
@@ -3062,7 +3062,4 @@ Here, at the 97.5% level, $\operatorname{ES}_{10}(P)$ is the 10-day ES of the po
 
 ---
 
-These documents were generated in whole or in part with the help of a large language model.
-Dedicated to the public domain under the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).
-
-[Index](index.html) · [Source](https://github.com/rmahfoud/quant-research)
+[Index](index.html) · [About](about.html)

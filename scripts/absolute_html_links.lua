@@ -1,7 +1,7 @@
 -- Rewrites relative *.html links to absolute URLs on the published site.
 -- Used for PDF only: PDF viewers do not resolve paths like index.html against
--- the GitHub Pages root, so the footer Index link (and cross-document and
--- book-summary links) would otherwise be dead while https:// Source links still work.
+-- the GitHub Pages root, so the footer's Index and About links (and
+-- cross-document and book-summary links) would otherwise be dead.
 --
 -- Metadata: qr-site-url (trailing slash optional; defaults to the published
 -- site root).

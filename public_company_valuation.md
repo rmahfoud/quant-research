@@ -662,7 +662,7 @@ An investor forecasting 16% margin has little disagreement with this conditional
 
 Year-one depreciation is 31.8 and operating profit is 169.6, so EBITDA is 201.4. The base DCF implies enterprise value of about 8.76 times year-one EBITDA. It also implies equity value of about 13.65 times year-one earnings if interest stays at 12 and the tax rate stays at 25%. These are consequences of this forecast. A peer median of 11 times EBITDA would require investigation of differences in growth, capital intensity, risk, and market pricing before substituting it.
 
-The companion [calculation script](https://github.com/rmahfoud/quant-research/blob/master/figures/valuation_worked_numbers.py){target="_blank"} reproduces the forecast, sensitivities, scenarios, and reverse margin. It contains no market-data dependency. The calculations deliberately preserve separate operating assumptions, financing claims, and share count so a practitioner can change one convention and trace its effects.
+The calculation script `figures/valuation_worked_numbers.py` reproduces the forecast, sensitivities, scenarios, and reverse margin. It contains no market-data dependency. The calculations deliberately preserve separate operating assumptions, financing claims, and share count so a practitioner can change one convention and trace its effects.
 
 ```{=latex}
 \begin{samepage}
@@ -1223,7 +1223,4 @@ Financing constraints can require an investor to close a position before a price
 
 ---
 
-These documents were generated in whole or in part with the help of a large language model.
-Dedicated to the public domain under the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).
-
-[Index](index.html) · [Source](https://github.com/rmahfoud/quant-research)
+[Index](index.html) · [About](about.html)

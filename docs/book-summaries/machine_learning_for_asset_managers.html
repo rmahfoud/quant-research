@@ -1,126 +1,338 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Robert Mahfoud" />
+  <meta name="description" content="López de Prado's guide to machine learning for investment research: denoising, clustering, feature importance, portfolio construction, false discoveries." />
   <title>Machine Learning for Asset Managers — Book Abstracts</title>
-  <meta name="description" content="López de Prado&#x27;s guide to machine learning for investment research: denoising, clustering, feature importance, portfolio construction, false discoveries.">
-  <link rel="canonical" href="https://rmahfoud.github.io/quant-research/book-summaries/machine_learning_for_asset_managers.html">
-  <link rel="icon" type="image/svg+xml" sizes="any" href="../favicon.svg">
-  <link rel="icon" type="image/png" sizes="96x96" href="../favicon.png">
-  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <meta name="author" content="Robert Mahfoud">
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Quant Research">
-  <meta property="og:title" content="Machine Learning for Asset Managers — Book Abstracts">
-  <meta property="og:description" content="López de Prado&#x27;s guide to machine learning for investment research: denoising, clustering, feature importance, portfolio construction, false discoveries.">
-  <meta property="og:url" content="https://rmahfoud.github.io/quant-research/book-summaries/machine_learning_for_asset_managers.html">
-  <meta property="og:locale" content="en_US">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Machine Learning for Asset Managers — Book Abstracts">
-  <meta name="twitter:description" content="López de Prado&#x27;s guide to machine learning for investment research: denoising, clustering, feature importance, portfolio construction, false discoveries.">
-  <meta property="og:image" content="https://rmahfoud.github.io/quant-research/book-summaries/covers/machine_learning_for_asset_managers.jpg?v=48f28db96f">
-  <meta name="twitter:image" content="https://rmahfoud.github.io/quant-research/book-summaries/covers/machine_learning_for_asset_managers.jpg?v=48f28db96f">
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": "Machine Learning for Asset Managers — Book Abstracts",
-  "description": "López de Prado's guide to machine learning for investment research: denoising, clustering, feature importance, portfolio construction, false discoveries.",
-  "url": "https://rmahfoud.github.io/quant-research/book-summaries/machine_learning_for_asset_managers.html",
-  "inLanguage": "en",
-  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "author": {
-    "@type": "Person",
-    "name": "Robert Mahfoud"
-  },
-  "about": {
-    "@type": "Book",
-    "name": "Machine Learning for Asset Managers",
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 64em;
+      padding-left: 32px;
+      padding-right: 32px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+    <link rel="canonical" href="https://rmahfoud.github.io/quant-research/book-summaries/machine_learning_for_asset_managers.html">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="../favicon.svg">
+    <link rel="icon" type="image/png" sizes="96x96" href="../favicon.png">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Quant Research">
+    <meta property="og:title" content="Machine Learning for Asset Managers — Book Abstracts">
+    <meta property="og:description" content="López de Prado&#x27;s guide to machine learning for investment research: denoising, clustering, feature importance, portfolio construction, false discoveries.">
+    <meta property="og:url" content="https://rmahfoud.github.io/quant-research/book-summaries/machine_learning_for_asset_managers.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://rmahfoud.github.io/quant-research/book-summaries/covers/machine_learning_for_asset_managers.jpg?v=48f28db96f">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Machine Learning for Asset Managers — Book Abstracts">
+    <meta name="twitter:description" content="López de Prado&#x27;s guide to machine learning for investment research: denoising, clustering, feature importance, portfolio construction, false discoveries.">
+    <meta name="twitter:image" content="https://rmahfoud.github.io/quant-research/book-summaries/covers/machine_learning_for_asset_managers.jpg?v=48f28db96f">
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Machine Learning for Asset Managers — Book Abstracts",
+    "description": "López de Prado's guide to machine learning for investment research: denoising, clustering, feature importance, portfolio construction, false discoveries.",
+    "url": "https://rmahfoud.github.io/quant-research/book-summaries/machine_learning_for_asset_managers.html",
+    "inLanguage": "en",
     "author": {
       "@type": "Person",
-      "name": "Marcos M. López de Prado"
+      "name": "Robert Mahfoud"
     },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Cambridge University Press"
-    },
-    "datePublished": "2020",
-    "image": "https://rmahfoud.github.io/quant-research/book-summaries/covers/machine_learning_for_asset_managers.jpg?v=48f28db96f",
-    "isbn": "9781108792899"
-  }
-}
-  </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Quant Research",
-      "item": "https://rmahfoud.github.io/quant-research/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Book Abstracts",
-      "item": "https://rmahfoud.github.io/quant-research/book-summaries/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
+    "about": {
+      "@type": "Book",
       "name": "Machine Learning for Asset Managers",
-      "item": "https://rmahfoud.github.io/quant-research/book-summaries/machine_learning_for_asset_managers.html"
+      "author": {
+        "@type": "Person",
+        "name": "Marcos M. López de Prado"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Cambridge University Press"
+      },
+      "datePublished": "2020",
+      "image": "https://rmahfoud.github.io/quant-research/book-summaries/covers/machine_learning_for_asset_managers.jpg?v=48f28db96f",
+      "isbn": "9781108792899"
     }
-  ]
-}
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<!-- Reading widget: theme + text size control for rendered HTML documents.
-
-     Injected into <head> via pandoc --include-in-header (HTML output only).
-     Self-contained: no external fonts, icons, or scripts, so the page stays
-     usable offline under --embed-resources.
-
-     Class/variable prefix is "rdw-" to avoid colliding with the "rw-" prefix
-     used by the random-walk figure in stochastic_processes.md.
--->
-
-<style>
-  :root {
-    --rdw-size: 17.5px;
-
-    --rdw-bg: #fdfdfd;
-    --rdw-fg: #1a1a1a;
-    --rdw-muted: #5c6570;
-    --rdw-rule: #d8dde3;
-    --rdw-link: #0b6e4f;
-    --rdw-surface: #f4f6f8;
-    --rdw-surface-2: #eceff3;
-    /* Figures are opaque images; they only need a backing plate in dark mode. */
-    --rdw-plate: transparent;
-    --rdw-plate-pad: 0;
   }
-
-  :root[data-theme="dark"] {
-    --rdw-bg: #14181d;
-    --rdw-fg: #d5dbe2;
-    --rdw-muted: #98a3ae;
-    --rdw-rule: #2b323a;
-    --rdw-link: #5cb995;
-    --rdw-surface: #1b2027;
-    --rdw-surface-2: #232a32;
-    --rdw-plate: #f2f4f7;
-    --rdw-plate-pad: 0.85rem 1rem;
+    </script>
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Quant Research",
+        "item": "https://rmahfoud.github.io/quant-research/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Book Abstracts",
+        "item": "https://rmahfoud.github.io/quant-research/book-summaries/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Machine Learning for Asset Managers",
+        "item": "https://rmahfoud.github.io/quant-research/book-summaries/machine_learning_for_asset_managers.html"
+      }
+    ]
   }
+    </script>
+  <style>
+    .crumbs {
+      margin-bottom: 1.5rem;
+      color: var(--rdw-muted);
+      font-size: 0.9em;
+    }
 
-  /* Without JS, still honour the OS preference. */
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme]) {
+    .crumbs p, .byline p { margin: 0; }
+
+    .book-head {
+      display: grid;
+      grid-template-columns: 9rem 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .book-head h1 { margin-top: 0; }
+
+    .entry {
+      display: grid;
+      grid-template-columns: 5.5rem 1fr;
+      gap: 1.25rem;
+      align-items: start;
+      padding: 1.4rem 0;
+      border-top: 1px solid var(--rdw-rule);
+    }
+
+    .entry h2 { margin: 0 0 0.2rem; }
+    .entry h2 a, .entry h2 a:visited { color: inherit; text-decoration: none; }
+    .entry h2 a:hover, .entry h2 a:focus-visible { color: var(--rdw-link); text-decoration: underline; }
+    .entry p { margin: 0.5rem 0 0; }
+
+    .cover {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--rdw-rule);
+      box-shadow: 0 2px 8px rgba(20, 24, 29, 0.12);
+    }
+
+    .byline { color: var(--rdw-muted); font-size: 0.95em; }
+    .byline .buy { margin-left: 0.35rem; text-decoration: none; }
+    .book-rights { color: var(--rdw-muted); font-size: 0.9em; }
+
+    /* Below pandoc's narrow breakpoint the breadcrumb would sit under the sidebar's toggle. */
+    @media (max-width: 600px) {
+      .crumbs { margin-top: 44px; }
+    }
+
+    @media (max-width: 34rem) {
+      .entry { grid-template-columns: 4.25rem 1fr; gap: 0.9rem; }
+      .book-head { grid-template-columns: 6.5rem 1fr; gap: 1rem; }
+    }
+  </style>
+  <!-- Reading widget: theme + text size control for rendered HTML documents.
+
+       Injected into <head> via pandoc --include-in-header (HTML output only).
+       Self-contained: no external fonts, icons, or scripts, so the page stays
+       usable offline under --embed-resources.
+
+       Class/variable prefix is "rdw-" to avoid colliding with the "rw-" prefix
+       used by the random-walk figure in stochastic_processes.md.
+  -->
+
+  <style>
+    :root {
+      --rdw-size: 17.5px;
+
+      --rdw-bg: #fdfdfd;
+      --rdw-fg: #1a1a1a;
+      --rdw-muted: #5c6570;
+      --rdw-rule: #d8dde3;
+      --rdw-link: #0b6e4f;
+      --rdw-surface: #f4f6f8;
+      --rdw-surface-2: #eceff3;
+      /* Figures are opaque images; they only need a backing plate in dark mode. */
+      --rdw-plate: transparent;
+      --rdw-plate-pad: 0;
+    }
+
+    :root[data-theme="dark"] {
       --rdw-bg: #14181d;
       --rdw-fg: #d5dbe2;
       --rdw-muted: #98a3ae;
@@ -131,658 +343,881 @@
       --rdw-plate: #f2f4f7;
       --rdw-plate-pad: 0.85rem 1rem;
     }
-  }
 
-  /* ---- document theming ------------------------------------------------ */
-  /* Pandoc's default stylesheet sets html{color,background-color} and does not
-     set font-size, so owning font-size here is uncontested. */
-
-  html {
-    font-size: var(--rdw-size, 17.5px);
-    color: var(--rdw-fg);
-    background-color: var(--rdw-bg);
-  }
-
-  body { color: var(--rdw-fg); }
-
-  h1, h2, h3, h4, h5, h6 { color: var(--rdw-fg); }
-
-  a, a:visited { color: var(--rdw-link); }
-
-  hr { border-color: var(--rdw-rule); background-color: var(--rdw-rule); }
-
-  blockquote {
-    color: var(--rdw-muted);
-    border-left-color: var(--rdw-rule);
-  }
-
-  th, td { border-color: var(--rdw-rule); }
-  thead tr, tr.header { border-color: var(--rdw-rule); }
-
-  code { color: inherit; }
-
-  pre, pre > code.sourceCode {
-    background-color: var(--rdw-surface);
-    border-radius: 4px;
-  }
-
-  :root[data-theme="dark"] pre { color: var(--rdw-fg); }
-
-  /* Inline code needs a surface to stay legible once the page is dark. */
-  :root[data-theme="dark"] p > code,
-  :root[data-theme="dark"] li > code,
-  :root[data-theme="dark"] td > code {
-    background-color: var(--rdw-surface-2);
-    padding: 0.05em 0.3em;
-    border-radius: 3px;
-  }
-
-  /* Display equations are typeset at their natural width and can run wider
-     than the text column — much wider on a phone, which would otherwise widen
-     the whole page and push the fixed controls out of reach. Give each one its
-     own horizontal scroll instead. Overflow clips at the padding box, so the
-     vertical padding leaves room for what tall constructs (stretchy braces,
-     overlines) draw beyond MathJax's own 0.3em. MathJax injects its stylesheet
-     after this one, so the `body` prefix is what wins the padding against it. */
-  body mjx-container[display="true"] {
-    max-width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding-top: 0.7em;
-    padding-bottom: 0.7em;
-  }
-
-  /* Figures are baked-in SVG/PNG images (mermaid diagrams, matplotlib plots)
-     with dark ink on transparent backgrounds. CSS cannot recolour their
-     interiors, so in dark mode they sit on a light plate and read as printed
-     figures rather than inverting into mud. */
-  :root[data-theme="dark"] img[src^="data:image/"],
-  :root[data-theme="dark"] .rw-fig {
-    background: var(--rdw-plate);
-    padding: var(--rdw-plate-pad);
-    border-radius: 6px;
-  }
-
-  /* ---- the widget ------------------------------------------------------ */
-
-  .rdw {
-    position: fixed;
-    top: 0.9rem;
-    right: 0.9rem;
-    z-index: 999;
-    font-size: 13px;
-    line-height: 1.2;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    opacity: 0.22;
-    transition: opacity 0.3s ease;
-  }
-
-  .rdw:hover,
-  .rdw:focus-within,
-  .rdw[data-open="true"],
-  .rdw[data-intro="true"] { opacity: 1; }
-
-  .rdw-toggle {
-    display: block;
-    margin-left: auto;
-    width: 2.1rem;
-    height: 2.1rem;
-    border: 1px solid var(--rdw-rule);
-    border-radius: 50%;
-    background: var(--rdw-bg);
-    color: var(--rdw-muted);
-    font: inherit;
-    font-size: 12.5px;
-    cursor: pointer;
-  }
-
-  .rdw-toggle:hover { color: var(--rdw-fg); }
-
-  .rdw-panel {
-    margin-top: 0.4rem;
-    padding: 0.7rem 0.8rem;
-    min-width: 11.5rem;
-    border: 1px solid var(--rdw-rule);
-    border-radius: 7px;
-    background: var(--rdw-bg);
-    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.13);
-  }
-
-  .rdw-panel[hidden] { display: none; }
-
-  .rdw-row + .rdw-row { margin-top: 0.65rem; }
-
-  .rdw-label {
-    display: block;
-    margin-bottom: 0.3rem;
-    color: var(--rdw-muted);
-    font-size: 10.5px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  .rdw-seg {
-    display: flex;
-    border: 1px solid var(--rdw-rule);
-    border-radius: 5px;
-    overflow: hidden;
-  }
-
-  .rdw-seg button {
-    flex: 1;
-    padding: 0.32rem 0.2rem;
-    border: 0;
-    border-left: 1px solid var(--rdw-rule);
-    background: var(--rdw-bg);
-    color: var(--rdw-muted);
-    font: inherit;
-    font-size: 11.5px;
-    cursor: pointer;
-    transition: background 0.15s ease, color 0.15s ease;
-  }
-
-  .rdw-seg button:first-child { border-left: 0; }
-  .rdw-seg button:hover { background: var(--rdw-surface); color: var(--rdw-fg); }
-
-  .rdw-seg button[aria-checked="true"] {
-    background: var(--rdw-surface-2);
-    color: var(--rdw-fg);
-    font-weight: 600;
-  }
-
-  .rdw-seg button:focus-visible {
-    outline: 2px solid var(--rdw-link);
-    outline-offset: -2px;
-  }
-
-  .rdw-a { font-family: Georgia, "Times New Roman", serif; }
-  .rdw-a1 { font-size: 9px; }
-  .rdw-a2 { font-size: 11px; }
-  .rdw-a3 { font-size: 13px; }
-  .rdw-a4 { font-size: 15px; }
-
-  @media print { .rdw { display: none !important; } }
-
-  @media (prefers-reduced-motion: reduce) {
-    .rdw, .rdw * { transition: none !important; }
-  }
-</style>
-
-<script>
-  // Runs in <head>, before first paint, so a dark-mode reader never sees a
-  // white flash. Only <html> is needed, which already exists at this point.
-  (function () {
-    var THEME_KEY = "qr-theme";
-    var SIZE_KEY = "qr-size";
-    var SIZES = ["15.5", "17.5", "19.5", "22"];
-    var DEFAULT_SIZE = "17.5";
-
-    var root = document.documentElement;
-    var store = null;
-    try { store = window.localStorage; } catch (e) { /* private mode */ }
-
-    function read(key, fallback) {
-      try { return (store && store.getItem(key)) || fallback; }
-      catch (e) { return fallback; }
-    }
-    function write(key, value) {
-      try { store && store.setItem(key, value); } catch (e) { /* ignore */ }
-    }
-
-    var mq = window.matchMedia("(prefers-color-scheme: dark)");
-    var pref = read(THEME_KEY, "auto");
-    if (["auto", "light", "dark"].indexOf(pref) === -1) pref = "auto";
-
-    var size = read(SIZE_KEY, DEFAULT_SIZE);
-    if (SIZES.indexOf(size) === -1) size = DEFAULT_SIZE;
-
-    function resolve(p) {
-      return p === "auto" ? (mq.matches ? "dark" : "light") : p;
-    }
-
-    function applyTheme() {
-      root.setAttribute("data-theme", resolve(pref));
-      root.setAttribute("data-theme-pref", pref);
-    }
-
-    function applySize() {
-      root.style.setProperty("--rdw-size", size + "px");
-    }
-
-    applyTheme();
-    applySize();
-
-    // Track OS changes while the preference is "auto".
-    var onChange = function () { if (pref === "auto") applyTheme(); };
-    if (mq.addEventListener) mq.addEventListener("change", onChange);
-    else if (mq.addListener) mq.addListener(onChange);
-
-    function seg(labelText, groupLabel, items, current, onPick) {
-      var row = document.createElement("div");
-      row.className = "rdw-row";
-
-      var label = document.createElement("span");
-      label.className = "rdw-label";
-      label.textContent = labelText;
-      row.appendChild(label);
-
-      var group = document.createElement("div");
-      group.className = "rdw-seg";
-      group.setAttribute("role", "radiogroup");
-      group.setAttribute("aria-label", groupLabel);
-
-      items.forEach(function (item) {
-        var b = document.createElement("button");
-        b.type = "button";
-        b.setAttribute("role", "radio");
-        b.setAttribute("aria-label", item.label);
-        b.setAttribute("aria-checked", String(item.value === current));
-        b.innerHTML = item.html;
-        b.addEventListener("click", function () {
-          Array.prototype.forEach.call(group.children, function (c) {
-            c.setAttribute("aria-checked", "false");
-          });
-          b.setAttribute("aria-checked", "true");
-          onPick(item.value);
-        });
-        group.appendChild(b);
-      });
-
-      row.appendChild(group);
-      return row;
-    }
-
-    function build() {
-      var wrap = document.createElement("div");
-      wrap.className = "rdw";
-      wrap.setAttribute("data-open", "false");
-
-      var toggle = document.createElement("button");
-      toggle.type = "button";
-      toggle.className = "rdw-toggle";
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Reading settings");
-      toggle.title = "Reading settings";
-      toggle.innerHTML = '<span class="rdw-a">Aa</span>';
-
-      var panel = document.createElement("div");
-      panel.className = "rdw-panel";
-      panel.hidden = true;
-
-      panel.appendChild(seg("Theme", "Colour theme", [
-        { value: "auto", label: "Match system", html: "Auto" },
-        { value: "light", label: "Light", html: "Light" },
-        { value: "dark", label: "Dark", html: "Dark" }
-      ], pref, function (v) {
-        pref = v;
-        write(THEME_KEY, v);
-        applyTheme();
-      }));
-
-      panel.appendChild(seg("Text size", "Text size", [
-        { value: SIZES[0], label: "Small", html: '<span class="rdw-a rdw-a1">A</span>' },
-        { value: SIZES[1], label: "Medium", html: '<span class="rdw-a rdw-a2">A</span>' },
-        { value: SIZES[2], label: "Large", html: '<span class="rdw-a rdw-a3">A</span>' },
-        { value: SIZES[3], label: "Extra large", html: '<span class="rdw-a rdw-a4">A</span>' }
-      ], size, function (v) {
-        size = v;
-        write(SIZE_KEY, v);
-        applySize();
-      }));
-
-      function setOpen(open) {
-        panel.hidden = !open;
-        wrap.setAttribute("data-open", String(open));
-        toggle.setAttribute("aria-expanded", String(open));
-      }
-
-      toggle.addEventListener("click", function () {
-        setOpen(panel.hidden);
-      });
-
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && !panel.hidden) {
-          setOpen(false);
-          toggle.focus();
-        }
-      });
-
-      document.addEventListener("click", function (e) {
-        if (!panel.hidden && !wrap.contains(e.target)) setOpen(false);
-      });
-
-      wrap.appendChild(toggle);
-      wrap.appendChild(panel);
-      document.body.appendChild(wrap);
-
-      // Show at full opacity briefly so the control is discoverable, then let
-      // it settle back to the faint resting state.
-      wrap.setAttribute("data-intro", "true");
-      setTimeout(function () { wrap.removeAttribute("data-intro"); }, 2600);
-    }
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", build);
-    } else {
-      build();
-    }
-  })();
-</script>
-  <style>
-    :root {
-      --ink: #1a2332;
-      --muted: #5a6578;
-      --line: #d5dbe6;
-      --bg: #f0f3f8;
-      --accent: #0b6e4f;
-      --accent-hover: #095c42;
-    }
-
-    /* Dark theme, set by the reading widget (data-theme) or by the OS without JS. */
-    :root[data-theme="dark"] {
-      --ink: #d5dbe2;
-      --muted: #98a3ae;
-      --line: #2b323a;
-      --bg: #14181d;
-      --accent: #5cb995;
-      --accent-hover: #7fcbad;
-    }
-
+    /* Without JS, still honour the OS preference. */
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme]) {
-        --ink: #d5dbe2;
-        --muted: #98a3ae;
-        --line: #2b323a;
-        --bg: #14181d;
-        --accent: #5cb995;
-        --accent-hover: #7fcbad;
+        --rdw-bg: #14181d;
+        --rdw-fg: #d5dbe2;
+        --rdw-muted: #98a3ae;
+        --rdw-rule: #2b323a;
+        --rdw-link: #5cb995;
+        --rdw-surface: #1b2027;
+        --rdw-surface-2: #232a32;
+        --rdw-plate: #f2f4f7;
+        --rdw-plate-pad: 0.85rem 1rem;
       }
     }
 
-    /* The reading widget's panel and base rules use the page's palette. */
-    :root,
-    :root[data-theme] {
-      --rdw-fg: var(--ink);
-      --rdw-bg: var(--bg);
-      --rdw-muted: var(--muted);
-      --rdw-rule: var(--line);
-      --rdw-link: var(--accent);
-    }
+    /* ---- document theming ------------------------------------------------ */
+    /* Pandoc's default stylesheet sets html{color,background-color} and does not
+       set font-size, so owning font-size here is uncontested. */
 
-    /* The widget's text sizes are tuned for the documents (17.5px medium);
-       scale them so medium is this page's 16px. */
     html {
-      font-size: calc(var(--rdw-size, 17.5px) * 16 / 17.5);
+      font-size: var(--rdw-size, 17.5px);
+      color: var(--rdw-fg);
+      background-color: var(--rdw-bg);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { color: var(--rdw-fg); }
 
-    body {
-      min-height: 100vh;
-      font-family: "Source Sans 3", Georgia, sans-serif;
-      color: var(--ink);
-      background:
-        radial-gradient(ellipse 80% 50% at 10% -10%, #dce6f5 0%, transparent 55%),
-        radial-gradient(ellipse 60% 40% at 100% 0%, #d8ebe3 0%, transparent 50%),
-        var(--bg);
-      line-height: 1.55;
+    h1, h2, h3, h4, h5, h6 { color: var(--rdw-fg); }
+
+    a, a:visited { color: var(--rdw-link); }
+
+    hr { border-color: var(--rdw-rule); background-color: var(--rdw-rule); }
+
+    blockquote {
+      color: var(--rdw-muted);
+      border-left-color: var(--rdw-rule);
     }
 
-    :root[data-theme="dark"] body {
-      background:
-        radial-gradient(ellipse 80% 50% at 10% -10%, #1c2633 0%, transparent 55%),
-        radial-gradient(ellipse 60% 40% at 100% 0%, #18292a 0%, transparent 50%),
-        var(--bg);
+    th, td { border-color: var(--rdw-rule); }
+    thead tr, tr.header { border-color: var(--rdw-rule); }
+
+    code { color: inherit; }
+
+    pre, pre > code.sourceCode {
+      background-color: var(--rdw-surface);
+      border-radius: 4px;
     }
 
-    main {
-      max-width: 40rem;
-      margin: 0 auto;
-      padding: 4.5rem 1.5rem 5rem;
+    :root[data-theme="dark"] pre { color: var(--rdw-fg); }
+
+    /* Inline code needs a surface to stay legible once the page is dark. */
+    :root[data-theme="dark"] p > code,
+    :root[data-theme="dark"] li > code,
+    :root[data-theme="dark"] td > code {
+      background-color: var(--rdw-surface-2);
+      padding: 0.05em 0.3em;
+      border-radius: 3px;
     }
 
-    header {
-      margin-bottom: 2.75rem;
-      animation: rise 0.7s ease-out both;
+    /* Display equations are typeset at their natural width and can run wider
+       than the text column — much wider on a phone, which would otherwise widen
+       the whole page and push the fixed controls out of reach. Give each one its
+       own horizontal scroll instead. Overflow clips at the padding box, so the
+       vertical padding leaves room for what tall constructs (stretchy braces,
+       overlines) draw beyond MathJax's own 0.3em. MathJax injects its stylesheet
+       after this one, so the `body` prefix is what wins the padding against it. */
+    body mjx-container[display="true"] {
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-top: 0.7em;
+      padding-bottom: 0.7em;
     }
 
-    h1 {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-weight: 400;
-      font-size: clamp(2.6rem, 7vw, 3.5rem);
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      margin-bottom: 0.85rem;
+    /* Figures are baked-in SVG/PNG images (mermaid diagrams, matplotlib plots)
+       with dark ink on transparent backgrounds. CSS cannot recolour their
+       interiors, so in dark mode they sit on a light plate and read as printed
+       figures rather than inverting into mud. */
+    :root[data-theme="dark"] img[src^="data:image/"],
+    :root[data-theme="dark"] .rw-fig {
+      background: var(--rdw-plate);
+      padding: var(--rdw-plate-pad);
+      border-radius: 6px;
     }
 
-    header p {
-      color: var(--muted);
-      font-size: 1.1rem;
-      max-width: 32rem;
+    /* ---- the widget ------------------------------------------------------ */
+
+    .rdw {
+      position: fixed;
+      top: 0.9rem;
+      right: 0.9rem;
+      z-index: 999;
+      font-size: 13px;
+      line-height: 1.2;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      opacity: 0.22;
+      transition: opacity 0.3s ease;
     }
 
-    nav {
+    .rdw:hover,
+    .rdw:focus-within,
+    .rdw[data-open="true"],
+    .rdw[data-intro="true"] { opacity: 1; }
+
+    .rdw-toggle {
+      display: block;
+      margin-left: auto;
+      width: 2.1rem;
+      height: 2.1rem;
+      border: 1px solid var(--rdw-rule);
+      border-radius: 50%;
+      background: var(--rdw-bg);
+      color: var(--rdw-muted);
+      font: inherit;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .rdw-toggle:hover { color: var(--rdw-fg); }
+
+    .rdw-panel {
+      margin-top: 0.4rem;
+      padding: 0.7rem 0.8rem;
+      min-width: 11.5rem;
+      border: 1px solid var(--rdw-rule);
+      border-radius: 7px;
+      background: var(--rdw-bg);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.13);
+    }
+
+    .rdw-panel[hidden] { display: none; }
+
+    .rdw-row + .rdw-row { margin-top: 0.65rem; }
+
+    .rdw-label {
+      display: block;
+      margin-bottom: 0.3rem;
+      color: var(--rdw-muted);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .rdw-seg {
+      display: flex;
+      border: 1px solid var(--rdw-rule);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .rdw-seg button {
+      flex: 1;
+      padding: 0.32rem 0.2rem;
+      border: 0;
+      border-left: 1px solid var(--rdw-rule);
+      background: var(--rdw-bg);
+      color: var(--rdw-muted);
+      font: inherit;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .rdw-seg button:first-child { border-left: 0; }
+    .rdw-seg button:hover { background: var(--rdw-surface); color: var(--rdw-fg); }
+
+    .rdw-seg button[aria-checked="true"] {
+      background: var(--rdw-surface-2);
+      color: var(--rdw-fg);
+      font-weight: 600;
+    }
+
+    .rdw-seg button:focus-visible {
+      outline: 2px solid var(--rdw-link);
+      outline-offset: -2px;
+    }
+
+    .rdw-a { font-family: Georgia, "Times New Roman", serif; }
+    .rdw-a1 { font-size: 9px; }
+    .rdw-a2 { font-size: 11px; }
+    .rdw-a3 { font-size: 13px; }
+    .rdw-a4 { font-size: 15px; }
+
+    @media print { .rdw { display: none !important; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rdw, .rdw * { transition: none !important; }
+    }
+  </style>
+
+  <script>
+    // Runs in <head>, before first paint, so a dark-mode reader never sees a
+    // white flash. Only <html> is needed, which already exists at this point.
+    (function () {
+      var THEME_KEY = "qr-theme";
+      var SIZE_KEY = "qr-size";
+      var SIZES = ["15.5", "17.5", "19.5", "22"];
+      var DEFAULT_SIZE = "17.5";
+
+      var root = document.documentElement;
+      var store = null;
+      try { store = window.localStorage; } catch (e) { /* private mode */ }
+
+      function read(key, fallback) {
+        try { return (store && store.getItem(key)) || fallback; }
+        catch (e) { return fallback; }
+      }
+      function write(key, value) {
+        try { store && store.setItem(key, value); } catch (e) { /* ignore */ }
+      }
+
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      var pref = read(THEME_KEY, "auto");
+      if (["auto", "light", "dark"].indexOf(pref) === -1) pref = "auto";
+
+      var size = read(SIZE_KEY, DEFAULT_SIZE);
+      if (SIZES.indexOf(size) === -1) size = DEFAULT_SIZE;
+
+      function resolve(p) {
+        return p === "auto" ? (mq.matches ? "dark" : "light") : p;
+      }
+
+      function applyTheme() {
+        root.setAttribute("data-theme", resolve(pref));
+        root.setAttribute("data-theme-pref", pref);
+      }
+
+      function applySize() {
+        root.style.setProperty("--rdw-size", size + "px");
+      }
+
+      applyTheme();
+      applySize();
+
+      // Track OS changes while the preference is "auto".
+      var onChange = function () { if (pref === "auto") applyTheme(); };
+      if (mq.addEventListener) mq.addEventListener("change", onChange);
+      else if (mq.addListener) mq.addListener(onChange);
+
+      function seg(labelText, groupLabel, items, current, onPick) {
+        var row = document.createElement("div");
+        row.className = "rdw-row";
+
+        var label = document.createElement("span");
+        label.className = "rdw-label";
+        label.textContent = labelText;
+        row.appendChild(label);
+
+        var group = document.createElement("div");
+        group.className = "rdw-seg";
+        group.setAttribute("role", "radiogroup");
+        group.setAttribute("aria-label", groupLabel);
+
+        items.forEach(function (item) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.setAttribute("role", "radio");
+          b.setAttribute("aria-label", item.label);
+          b.setAttribute("aria-checked", String(item.value === current));
+          b.innerHTML = item.html;
+          b.addEventListener("click", function () {
+            Array.prototype.forEach.call(group.children, function (c) {
+              c.setAttribute("aria-checked", "false");
+            });
+            b.setAttribute("aria-checked", "true");
+            onPick(item.value);
+          });
+          group.appendChild(b);
+        });
+
+        row.appendChild(group);
+        return row;
+      }
+
+      function build() {
+        var wrap = document.createElement("div");
+        wrap.className = "rdw";
+        wrap.setAttribute("data-open", "false");
+
+        var toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "rdw-toggle";
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Reading settings");
+        toggle.title = "Reading settings";
+        toggle.innerHTML = '<span class="rdw-a">Aa</span>';
+
+        var panel = document.createElement("div");
+        panel.className = "rdw-panel";
+        panel.hidden = true;
+
+        panel.appendChild(seg("Theme", "Colour theme", [
+          { value: "auto", label: "Match system", html: "Auto" },
+          { value: "light", label: "Light", html: "Light" },
+          { value: "dark", label: "Dark", html: "Dark" }
+        ], pref, function (v) {
+          pref = v;
+          write(THEME_KEY, v);
+          applyTheme();
+        }));
+
+        panel.appendChild(seg("Text size", "Text size", [
+          { value: SIZES[0], label: "Small", html: '<span class="rdw-a rdw-a1">A</span>' },
+          { value: SIZES[1], label: "Medium", html: '<span class="rdw-a rdw-a2">A</span>' },
+          { value: SIZES[2], label: "Large", html: '<span class="rdw-a rdw-a3">A</span>' },
+          { value: SIZES[3], label: "Extra large", html: '<span class="rdw-a rdw-a4">A</span>' }
+        ], size, function (v) {
+          size = v;
+          write(SIZE_KEY, v);
+          applySize();
+        }));
+
+        function setOpen(open) {
+          panel.hidden = !open;
+          wrap.setAttribute("data-open", String(open));
+          toggle.setAttribute("aria-expanded", String(open));
+        }
+
+        toggle.addEventListener("click", function () {
+          setOpen(panel.hidden);
+        });
+
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !panel.hidden) {
+            setOpen(false);
+            toggle.focus();
+          }
+        });
+
+        document.addEventListener("click", function (e) {
+          if (!panel.hidden && !wrap.contains(e.target)) setOpen(false);
+        });
+
+        wrap.appendChild(toggle);
+        wrap.appendChild(panel);
+        document.body.appendChild(wrap);
+
+        // Show at full opacity briefly so the control is discoverable, then let
+        // it settle back to the faint resting state.
+        wrap.setAttribute("data-intro", "true");
+        setTimeout(function () { wrap.removeAttribute("data-intro"); }, 2600);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", build);
+      } else {
+        build();
+      }
+    })();
+  </script>
+  <!-- Outline sidebar: a collapsible left bar holding the document outline, with
+       links to the index and to the About page.
+
+       Defines the <qr-sidebar> custom element. Injected into <head> via pandoc
+       --include-in-header (HTML output only); render_docs.sh places the element
+       itself at the top of <body>:
+
+         <qr-sidebar></qr-sidebar>
+
+       Attributes: index and about, the two links' targets (default index.html
+       and about.html; pages in a subfolder set them). Once the document is
+       parsed, the element adopts pandoc's <nav id="TOC">; without JS the outline
+       stays inline as before.
+
+       Self-contained like the reading widget, whose --rdw-* colour tokens it
+       reuses. Class prefix is "qrs-". Open/closed is persisted in localStorage
+       under qr-sidebar, next to the widget's qr-theme and qr-size.
+  -->
+
+  <style>
+    :root { --qrs-width: 290px; }
+
+    qr-sidebar { display: block; }
+
+    /* Hidden until the sidebar adopts it, so it never flashes at the top. */
+    :root[data-qrs] body > #TOC { display: none; }
+
+    /* Docked beside the text on wide screens, a drawer over it on narrow ones.
+       The breakpoint is repeated in the script. */
+    @media (min-width: 1024px) {
+      :root[data-qrs="open"] { padding-left: var(--qrs-width); }
+    }
+
+    .qrs-panel {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 997;
+      box-sizing: border-box;
       display: flex;
       flex-direction: column;
-      gap: 0;
-      border-top: 1px solid var(--line);
-      animation: rise 0.7s ease-out 0.12s both;
+      width: var(--qrs-width);
+      max-width: 85vw;
+      border-right: 1px solid var(--rdw-rule, #d8dde3);
+      background: var(--rdw-surface, #f4f6f8);
+      color: var(--rdw-fg, #1a1a1a);
+      font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      hyphens: manual;
+      transition: transform 0.2s ease, visibility 0s;
     }
 
-    .doc {
-      padding: 1.35rem 0;
-      border-bottom: 1px solid var(--line);
+    :root[data-qrs="closed"] .qrs-panel {
+      transform: translateX(-100%);
+      visibility: hidden;
+      transition: transform 0.2s ease, visibility 0s 0.2s;
     }
 
-    .chapter {
-      color: var(--accent);
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      margin-bottom: 0.1rem;
-    }
-
-    .title {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: 1.55rem;
-      font-weight: 400;
-      color: var(--ink);
-      margin-bottom: 0.35rem;
-    }
-
-    .desc {
-      color: var(--muted);
-      font-size: 0.98rem;
-      margin-bottom: 0.7rem;
-    }
-
-    .formats {
+    .qrs-head {
       display: flex;
-      gap: 1.1rem;
-      font-size: 0.95rem;
-      font-weight: 600;
+      flex: none;
+      align-items: center;
+      gap: 6px;
+      min-height: 64px;
+      padding: 0 12px 0 62px;
+      border-bottom: 1px solid var(--rdw-rule, #d8dde3);
     }
 
-    header p.book {
-      margin-top: 1rem;
-      font-size: 1rem;
-    }
-
-    .formats a,
-    .book a {
-      color: var(--accent);
-      text-decoration: none;
-      transition: color 0.15s ease;
-    }
-
-    .book a {
-      font-weight: 600;
-    }
-
-    .formats a:hover,
-    .formats a:focus-visible,
-    .book a:hover,
-    .book a:focus-visible {
-      color: var(--accent-hover);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    footer {
-      margin-top: 2.75rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.92rem;
-      animation: rise 0.7s ease-out 0.2s both;
-    }
-
-    footer a {
-      color: var(--accent);
+    .qrs-link,
+    .qrs-link:visited {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px 5px 9px;
+      border: 1px solid var(--rdw-rule, #d8dde3);
+      border-radius: 999px;
+      background: var(--rdw-bg, #fdfdfd);
+      color: var(--rdw-fg, #1a1a1a);
+      font-size: 13px;
       text-decoration: none;
     }
 
-    footer a:hover,
-    footer a:focus-visible {
-      color: var(--accent-hover);
-      text-decoration: underline;
-      text-underline-offset: 3px;
+    .qrs-link:hover { border-color: var(--rdw-muted, #5c6570); }
+    .qrs-link svg { flex: none; color: var(--rdw-muted, #5c6570); }
+
+    .qrs-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 10px 8px 28px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--rdw-rule, #d8dde3) transparent;
     }
 
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    qr-sidebar #TOC ul { margin: 0; padding: 0; list-style: none; }
+    qr-sidebar #TOC li { position: relative; margin: 0; }
+    qr-sidebar #TOC li > ul { display: none; }
+    qr-sidebar #TOC li.qrs-open > ul { display: block; }
+
+    /* Subsections hang off a guide line under their parent's chevron. */
+    qr-sidebar #TOC ul ul {
+      margin: 1px 0 6px 13px;
+      padding-left: 6px;
+      border-left: 1px solid var(--rdw-rule, #d8dde3);
     }
 
-    /* book-summaries: added by scripts/book_summaries.py */
-    .crumbs {
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin-bottom: 1.6rem;
-    }
-
-    .crumbs a,
-    .title a,
-    .byline a,
-    .intro a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .title a {
-      color: var(--ink);
-    }
-
-    .crumbs a:hover,
-    .crumbs a:focus-visible,
-    .title a:hover,
-    .title a:focus-visible,
-    .intro a:hover,
-    .intro a:focus-visible {
-      color: var(--accent-hover);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .entry {
-      display: grid;
-      grid-template-columns: 5.5rem 1fr;
-      gap: 1.15rem;
-      align-items: start;
-    }
-
-    .entry .thumb img,
-    .book-head .cover {
+    qr-sidebar #TOC a {
       display: block;
-      width: 100%;
-      height: auto;
-      border: 1px solid var(--line);
-      box-shadow: 0 2px 8px rgba(26, 35, 50, 0.12);
-    }
-
-    .byline {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 0.45rem;
-    }
-
-    .book-head {
-      display: grid;
-      grid-template-columns: 9rem 1fr;
-      gap: 1.5rem;
-      align-items: start;
-      margin-bottom: 2.25rem;
-    }
-
-    .book-head h1 {
-      font-size: clamp(2rem, 5.5vw, 2.6rem);
-      margin-bottom: 0.4rem;
-    }
-
-    .book-head .subtitle {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: 1.3rem;
-      color: var(--muted);
-      margin-bottom: 0.6rem;
-      max-width: none;
-    }
-
-    .byline .buy {
-      margin-left: 0.35rem;
+      padding: 5px 8px 5px 26px;
+      border-radius: 6px;
+      color: var(--rdw-fg, #1a1a1a);
       text-decoration: none;
     }
 
+    qr-sidebar #TOC ul ul a {
+      padding-left: 9px;
+      color: var(--rdw-muted, #5c6570);
+      font-size: 13.5px;
+    }
+
+    qr-sidebar #TOC ul ul .qrs-branch > a { padding-left: 26px; }
+
+    qr-sidebar #TOC a:hover {
+      background: var(--rdw-surface-2, #eceff3);
+      color: var(--rdw-fg, #1a1a1a);
+    }
+
+    qr-sidebar #TOC a[aria-current] {
+      background: var(--rdw-surface-2, #eceff3);
+      color: var(--rdw-link, #0b6e4f);
+    }
+
+    .qrs-twisty {
+      position: absolute;
+      top: 4px;
+      left: 2px;
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border: 0;
+      border-radius: 5px;
+      background: none;
+      color: var(--rdw-muted, #5c6570);
+      cursor: pointer;
+    }
+
+    .qrs-twisty:hover { color: var(--rdw-fg, #1a1a1a); }
+    .qrs-twisty svg { transition: transform 0.15s ease; }
+    .qrs-open > .qrs-twisty svg { transform: rotate(90deg); }
+
+    .qrs-toggle {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 998;
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: 1px solid var(--rdw-rule, #d8dde3);
+      border-radius: 50%;
+      background: var(--rdw-bg, #fdfdfd);
+      color: var(--rdw-muted, #5c6570);
+      cursor: pointer;
+      transition: opacity 0.3s ease;
+    }
+
+    .qrs-toggle:hover { color: var(--rdw-fg, #1a1a1a); }
+
+    /* Closed, the toggle floats over the text: rest faint, like the reading widget. */
+    :root[data-qrs="closed"] .qrs-toggle:not(:hover):not(:focus-visible) { opacity: 0.35; }
+
+    .qrs-toggle:focus-visible,
+    .qrs-twisty:focus-visible,
+    .qrs-link:focus-visible,
+    qr-sidebar #TOC a:focus-visible {
+      outline: 2px solid var(--rdw-link, #0b6e4f);
+      outline-offset: -2px;
+    }
+
+    .qrs-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 996;
+      background: rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0s 0.2s;
+    }
+
+    @media (max-width: 1023.98px) {
+      .qrs-panel { box-shadow: 0 0 28px rgba(0, 0, 0, 0.18); }
+
+      :root[data-qrs="open"] .qrs-scrim {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.2s ease;
+      }
+    }
+
+    @media print {
+      qr-sidebar { display: none !important; }
+      :root[data-qrs] { padding-left: 0 !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      qr-sidebar, qr-sidebar * { transition: none !important; }
+    }
+  </style>
+
+  <script>
+    (() => {
+      if (!window.customElements) return;
+
+      const KEY = "qr-sidebar";
+      const root = document.documentElement;
+      // Keep in sync with the min-width breakpoint in the stylesheet.
+      const wide = window.matchMedia("(min-width: 1024px)");
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      const remembered = () => {
+        try { return localStorage.getItem(KEY) !== "closed"; } catch (e) { return true; }
+      };
+      const remember = (open) => {
+        try { localStorage.setItem(KEY, open ? "open" : "closed"); } catch (e) { /* private mode */ }
+      };
+
+      // Before first paint, so the text column never jumps sideways.
+      root.setAttribute("data-qrs", wide.matches && remembered() ? "open" : "closed");
+      document.addEventListener("DOMContentLoaded", () => {
+        if (!document.querySelector("qr-sidebar")) root.removeAttribute("data-qrs");
+      });
+
+      const icon = (size, paths) =>
+        `<svg width="${size}" height="${size}" viewBox="0 0 16 16" aria-hidden="true" focusable="false">${paths}</svg>`;
+      const line = 'fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"';
+      const ICON_SIDEBAR = icon(17, `<rect x="2" y="2.75" width="12" height="10.5" rx="1.75" ${line}/><path d="M6.25 2.75v10.5" ${line}/>`);
+      const ICON_BACK = icon(13, `<path d="M10 3.5 5.5 8l4.5 4.5" ${line}/>`);
+      const ICON_CHEVRON = icon(12, `<path d="M6 3.5 10.5 8 6 12.5" ${line}/>`);
+      const ICON_INFO = icon(14, `<circle cx="8" cy="8" r="6" ${line}/><path d="M8 7.25v3.75M8 5v.01" ${line}/>`);
+
+      // The innermost element at the reader's eye line. Docking reflows the text
+      // column, so its position is restored afterwards to keep the reader's place.
+      const readingAnchor = () => {
+        const { left, width } = document.body.getBoundingClientRect();
+        for (let y = window.innerHeight / 4; y < window.innerHeight / 2; y += 16) {
+          const el = document.elementFromPoint(left + width / 2, y);
+          if (el && el !== document.body && el !== root) return el;
+        }
+        return null;
+      };
+
+      class QrSidebar extends HTMLElement {
+        connectedCallback() {
+          if (this.panel) return;
+          this.innerHTML = `
+            <aside class="qrs-panel" id="qrs-panel" aria-label="Document outline">
+              <div class="qrs-head">
+                <a class="qrs-link">${ICON_BACK}<span>Index</span></a>
+                <a class="qrs-link">${ICON_INFO}<span>About</span></a>
+              </div>
+              <div class="qrs-scroll"></div>
+            </aside>
+            <div class="qrs-scrim"></div>
+            <button type="button" class="qrs-toggle" aria-controls="qrs-panel">${ICON_SIDEBAR}</button>`;
+          this.panel = this.querySelector(".qrs-panel");
+          this.scroller = this.querySelector(".qrs-scroll");
+          this.toggle = this.querySelector(".qrs-toggle");
+
+          const [index, about] = this.querySelectorAll(".qrs-link");
+          index.setAttribute("href", this.getAttribute("index") || "index.html");
+          about.setAttribute("href", this.getAttribute("about") || "about.html");
+
+          this.toggle.addEventListener("click", () => this.setOpen(!this.open, true));
+          this.querySelector(".qrs-scrim").addEventListener("click", () => this.setOpen(false));
+          document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && this.open && !wide.matches) {
+              this.setOpen(false);
+              this.toggle.focus();
+            }
+          });
+          wide.addEventListener("change", () => this.setOpen(wide.matches && remembered()));
+          this.sync();
+
+          if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", () => this.adopt(), { once: true });
+          } else {
+            this.adopt();
+          }
+        }
+
+        get open() {
+          return root.getAttribute("data-qrs") === "open";
+        }
+
+        setOpen(open, byUser) {
+          if (byUser && wide.matches) remember(open);
+          const anchor = wide.matches && readingAnchor();
+          const before = anchor && anchor.getBoundingClientRect().top;
+          root.setAttribute("data-qrs", open ? "open" : "closed");
+          if (anchor) window.scrollBy(0, anchor.getBoundingClientRect().top - before);
+          this.sync();
+        }
+
+        sync() {
+          const label = this.open ? "Hide outline" : "Show outline";
+          this.toggle.setAttribute("aria-expanded", String(this.open));
+          this.toggle.setAttribute("aria-label", label);
+          this.toggle.title = label;
+        }
+
+        adopt() {
+          const toc = document.getElementById("TOC");
+          if (!toc) return;
+          this.scroller.appendChild(toc);
+
+          this.branches = [...toc.querySelectorAll("li")].filter((li) => li.querySelector(":scope > ul > li"));
+          for (const li of this.branches) {
+            li.classList.add("qrs-branch");
+            li.insertAdjacentHTML("afterbegin",
+              `<button type="button" class="qrs-twisty" aria-expanded="false" aria-label="Subsections">${ICON_CHEVRON}</button>`);
+          }
+          this.items = [...toc.querySelectorAll('a[href^="#"]')]
+            .map((a) => ({ a, heading: document.getElementById(a.getAttribute("href").slice(1)) }))
+            .filter((item) => item.heading);
+          this.current = -1;
+          this.path = new Set();
+          this.overrides = new Map();
+
+          toc.addEventListener("click", (e) => {
+            const twisty = e.target.closest(".qrs-twisty");
+            if (twisty) this.flip(twisty.parentElement);
+            else if (e.target.closest("a") && !wide.matches) this.setOpen(false);
+          });
+          const touched = () => { this.touchedAt = Date.now(); };
+          this.scroller.addEventListener("wheel", touched, { passive: true });
+          this.scroller.addEventListener("touchmove", touched, { passive: true });
+
+          let queued = false;
+          const schedule = () => {
+            if (queued) return;
+            queued = true;
+            requestAnimationFrame(() => { queued = false; this.spy(); });
+          };
+          window.addEventListener("scroll", schedule, { passive: true });
+          window.addEventListener("resize", schedule);
+          this.spy();
+        }
+
+        // The current section is the last heading above 30% of the viewport.
+        spy() {
+          const limit = window.innerHeight * 0.3;
+          const passed = (i) => this.items[i].heading.getBoundingClientRect().top <= limit;
+          let i = this.current;
+          while (i + 1 < this.items.length && passed(i + 1)) i++;
+          while (i >= 0 && !passed(i)) i--;
+          if (i === this.current) return;
+
+          if (this.current >= 0) this.items[this.current].a.removeAttribute("aria-current");
+          this.current = i;
+          const link = i >= 0 ? this.items[i].a : null;
+          if (link) link.setAttribute("aria-current", "location");
+          this.expand(link);
+          if (link) this.reveal(link);
+        }
+
+        // Branches on the current section's path open automatically. A chevron
+        // click overrides that: a branch the reader opens stays open, and one
+        // they close stays closed until the current section leaves it.
+        expand(link) {
+          this.path = new Set();
+          for (let li = link && link.closest("li"); li; li = li.parentElement.closest("li")) this.path.add(li);
+          for (const li of this.branches) {
+            const onPath = this.path.has(li);
+            if (!onPath && this.overrides.get(li) === false) this.overrides.delete(li);
+            this.show(li, this.overrides.get(li) ?? onPath);
+          }
+        }
+
+        flip(li) {
+          const open = !li.classList.contains("qrs-open");
+          if (open === this.path.has(li)) this.overrides.delete(li);
+          else this.overrides.set(li, open);
+          this.show(li, open);
+        }
+
+        show(li, open) {
+          li.classList.toggle("qrs-open", open);
+          li.firstElementChild.setAttribute("aria-expanded", String(open));
+        }
+
+        // Keep the current section in view, unless the reader is scrolling the
+        // outline themselves.
+        reveal(link) {
+          if (Date.now() - (this.touchedAt || 0) < 1500 || !link.getClientRects().length) return;
+          const box = this.scroller.getBoundingClientRect();
+          const { top, bottom } = link.getBoundingClientRect();
+          if (top >= box.top + 16 && bottom <= box.bottom - 16) return;
+          this.scroller.scrollTo({
+            top: this.scroller.scrollTop + top - box.top - box.height / 3,
+            behavior: calm.matches ? "auto" : "smooth",
+          });
+        }
+      }
+
+      customElements.define("qr-sidebar", QrSidebar);
+    })();
+  </script>
+  <!-- Abstract card — the summary of key ideas and conclusions that opens each
+       document.
+
+       In the markdown the card is a raw <aside class="abstract"> … </aside> pair
+       wrapped around a real markdown heading, so the heading still reaches
+       pandoc's outline (and therefore the sidebar) while its body renders as a
+       set-apart card rather than as body text.
+
+       Colours are the reading widget's --rdw-* tokens, so the card follows the
+       Auto/Light/Dark control without rules of its own. CSS class is "abstract",
+       kept distinct from the reading widget's "rdw-", the sidebar's "qrs-", and
+       the per-document figure prefixes. The PDF counterpart is the
+       chapterabstract environment in assets/preamble.tex; change the two
+       together. -->
+  <style>
     .abstract {
-      border-top: 1px solid var(--line);
-      padding-top: 1.4rem;
-      animation: rise 0.7s ease-out 0.12s both;
+      margin: 1.75rem 0 2.75rem;
+      padding: 1.1rem 1.5rem 1.35rem;
+      border: 1px solid var(--rdw-rule, #d8dde3);
+      border-left: 4px solid var(--rdw-link, #0b6e4f);
+      border-radius: 10px;
+      background: var(--rdw-surface, #f4f6f8);
+      box-shadow: 0 1px 3px rgba(20, 24, 29, 0.06);
+      font-size: 0.95em;
+      line-height: 1.5;
     }
 
-    .abstract h2 {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-weight: 400;
-      font-size: 1.55rem;
-      margin-bottom: 0.7rem;
+    /* The heading is a real <h1> so it reaches the outline; here it reads as the
+       card's label instead of as a document title. */
+    .abstract > h1 {
+      margin: 0 0 0.9rem;
+      padding: 0;
+      border: 0;
+      font-size: 0.82em;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--rdw-link, #0b6e4f);
     }
 
-    .abstract p {
-      margin-bottom: 0.95rem;
-      font-size: 1.05rem;
-    }
+    .abstract > p:first-of-type { margin-top: 0; }
+    .abstract > :last-child { margin-bottom: 0; }
 
-    footer p + p {
-      margin-top: 0.6rem;
-    }
+    .abstract p { margin: 0.7rem 0; }
 
-    @media (max-width: 34rem) {
-      .entry { grid-template-columns: 4.25rem 1fr; gap: 0.9rem; }
-      .book-head { grid-template-columns: 6.5rem 1fr; gap: 1rem; }
+    @media (max-width: 600px) {
+      .abstract { padding: 0.9rem 1rem 1.1rem; border-radius: 8px; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <div class="crumbs"><a href="../index.html">Quant Research</a> › <a href="index.html">Book Abstracts</a></div>
-    <header class="book-head">
-      <img class="cover" src="covers/machine_learning_for_asset_managers.jpg?v=48f28db96f" alt="Cover of Machine Learning for Asset Managers" width="144">
-      <div>
-        <h1>Machine Learning for Asset Managers</h1>
-        <p class="byline">Marcos M. López de Prado · Cambridge University Press, 2020<a class="buy" href="https://www.amazon.com/dp/1108792898?tag=quantresearch-20" target="_blank" rel="sponsored noopener" title="Find on Amazon" aria-label="Find Machine Learning for Asset Managers on Amazon">🛒</a></p>
-      </div>
-    </header>
-
-    <section class="abstract" aria-labelledby="abstract">
-      <h2 id="abstract">Abstract</h2>
-      <p>López de Prado argues that a successful investment strategy implements a theory, and that machine learning serves asset managers best as a means of discovering such theories. He regards a strategy without a theory as likely to be false. A backtest can expose a false strategy but cannot prove a true one. Machine learning can identify which variables matter before the researcher assumes how they are related.</p>
-      <p>The book develops a sequence of methods. It uses random matrix theory to separate noise from signal in a covariance matrix. It adds distances from information theory that capture nonlinear dependence, and it presents a clustering algorithm that selects the number of clusters. It compares ways to label financial outcomes, including one based on the most significant price trend. It then measures the importance of groups of related features, because p-values and single-feature measures become unreliable when features are correlated. For portfolios, it optimizes within clusters first and across clusters second. In the book's simulations, cleaning the covariance matrix cut the error in minimum variance weights by about 60 percent, against 30 percent for a standard shrinkage method. In a separate simulation, clustered optimization cut the error in minimum variance weights by 47 percent relative to standard optimization.</p>
-      <p>The last part addresses false discoveries. If one strategy in 100 is true, about 86 percent of the strategies that pass a conventional 5 percent test, with 80 percent power, are false. The expected best Sharpe ratio among many strategies with no skill rises with the number of trials. The book recommends recording all trials and clustering them to estimate how many were effectively independent. It then corrects the Sharpe ratio or its significance level for that number and for non-Normal returns. The performance evidence for the methods comes from simulations, not from live or historical investment results.</p>
-    </section>
-
-    <footer>
-      <p>These abstracts were generated in whole or in part with the help of a large language model. The abstract text is dedicated to the public domain under the <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal Public Domain Dedication</a>.</p>
-      <p><em>Machine Learning for Asset Managers</em> is © True Positive Technologies, LP 2020, published by Cambridge University Press. The cover image is shown to identify the book.</p>
-      <p><a href="index.html">Book Abstracts</a> · <a href="../index.html">Quant Research index</a> · <a href="https://github.com/rmahfoud/quant-research">Source</a></p>
-    </footer>
-  </main>
+<qr-sidebar index="../index.html" about="../about.html"></qr-sidebar>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#machine-learning-for-asset-managers"
+id="toc-machine-learning-for-asset-managers">Machine Learning for Asset
+Managers</a></li>
+<li><a href="#abstract" id="toc-abstract">Abstract</a></li>
+</ul>
+</nav>
+<div class="crumbs">
+<p><a href="../index.html">Quant Research</a> › <a
+href="index.html">Book Abstracts</a></p>
+</div>
+<div class="book-head">
+<img class="cover" src="covers/machine_learning_for_asset_managers.jpg?v=48f28db96f" alt="Cover of Machine Learning for Asset Managers" width="144">
+<div>
+<h1 id="machine-learning-for-asset-managers">Machine Learning for Asset
+Managers</h1>
+<div class="byline">Marcos M. López de Prado · Cambridge University Press, 2020<a class="buy" href="https://www.amazon.com/dp/1108792898?tag=quantresearch-20" target="_blank" rel="sponsored noopener" title="Find on Amazon" aria-label="Find Machine Learning for Asset Managers on Amazon">🛒</a></div>
+</div>
+</div>
+<hr />
+<aside class="abstract">
+<h1 id="abstract">Abstract</h1>
+<p>López de Prado argues that a successful investment strategy
+implements a theory, and that machine learning serves asset managers
+best as a means of discovering such theories. He regards a strategy
+without a theory as likely to be false. A backtest can expose a false
+strategy but cannot prove a true one. Machine learning can identify
+which variables matter before the researcher assumes how they are
+related.</p>
+<p>The book develops a sequence of methods. It uses random matrix theory
+to separate noise from signal in a covariance matrix. It adds distances
+from information theory that capture nonlinear dependence, and it
+presents a clustering algorithm that selects the number of clusters. It
+compares ways to label financial outcomes, including one based on the
+most significant price trend. It then measures the importance of groups
+of related features, because p-values and single-feature measures become
+unreliable when features are correlated. For portfolios, it optimizes
+within clusters first and across clusters second. In the book’s
+simulations, cleaning the covariance matrix cut the error in minimum
+variance weights by about 60 percent, against 30 percent for a standard
+shrinkage method. In a separate simulation, clustered optimization cut
+the error in minimum variance weights by 47 percent relative to standard
+optimization.</p>
+<p>The last part addresses false discoveries. If one strategy in 100 is
+true, about 86 percent of the strategies that pass a conventional 5
+percent test, with 80 percent power, are false. The expected best Sharpe
+ratio among many strategies with no skill rises with the number of
+trials. The book recommends recording all trials and clustering them to
+estimate how many were effectively independent. It then corrects the
+Sharpe ratio or its significance level for that number and for
+non-Normal returns. The performance evidence for the methods comes from
+simulations, not from live or historical investment results.</p>
+</aside>
+<div class="book-rights">
+<p><em>Machine Learning for Asset Managers</em> is © True Positive
+Technologies, LP 2020, published by Cambridge University Press. The
+cover image is shown to identify the book.</p>
+</div>
+<hr />
+<p><a href="index.html">Book Abstracts</a> · <a
+href="../index.html">Index</a> · <a href="../about.html">About</a></p>
 </body>
 </html>

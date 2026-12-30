@@ -103,9 +103,8 @@ stands alone.
 
 Untagged sentences are definitions, derivations, or arithmetic. Several results
 come from simulations run for this chapter. The chapter labels them **[Simulated]**.
-The worked example of §4.11 uses real data. The repository holds the generating
-code for both, alongside this document, in
-[`figures/`](https://github.com/rmahfoud/quant-research/tree/master/figures){target="_blank"}. Practitioners can change the parameters and rerun it.
+The worked example of §4.11 uses real data. The generating code for both
+is in `figures/regime_*.py`. Practitioners can change the parameters and rerun it.
 
 ---
 
@@ -1279,7 +1278,7 @@ on. Each refit uses an expanding window of all earlier data and is warm-started
 from the previous one. States are sorted by volatility inside every fit. Every
 out-of-sample number uses only the predicted probability $\xi_{t|t-1}$ computed
 with that year's parameters. That is rung 5 of §3.1, over 20,337 days. The
-script [`figures/regime_hmm_worked.py`](https://github.com/rmahfoud/quant-research/blob/master/figures/regime_hmm_worked.py){target="_blank"} prints every number. It implements the EM of §4.1
+script `figures/regime_hmm_worked.py` prints every number. It implements the EM of §4.1
 with the Student-t extension of §4.3 in numpy. It uses plain EM with a variance
 floor and no priors (§4.7). For each full-sample fit it keeps the best of eight
 random starts, fewer than §4.1 advises, to keep the run to a few minutes.
@@ -1783,7 +1782,7 @@ true process exactly.
 ```
 
 **[Simulated]** The table gives the numbers, with a 30-year arm added for scale.
-[`figures/regime_identification.py`](https://github.com/rmahfoud/quant-research/blob/master/figures/regime_identification.py){target="_blank"} prints both arms.
+`figures/regime_identification.py` prints both arms.
 
 | Quantity | True | 10 years: mean (sd) | 30 years: mean (sd) |
 |---|---|---|---|
@@ -3162,7 +3161,7 @@ volatility and beats buy-and-hold by 0.50 − 0.42 = 0.08 Sharpe. This is
 $0.08 \times 0.150 \approx$ 118 basis points a year gross. The figure is 118 rather than
 the 120 the rounded factors suggest, because the underlying Sharpe gap is 0.0785,
 not exactly 0.08. The script
-[`figures/regime_filtration.py`](https://github.com/rmahfoud/quant-research/blob/master/figures/regime_filtration.py){target="_blank"} prints all four numbers.
+`figures/regime_filtration.py` prints all four numbers.
 
 | One-way cost | Annual cost | Net of 118 bp gross |
 |---|---|---|
@@ -4908,7 +4907,4 @@ of Operations Research* 15(4) (1990), 676–713, covers the continuous-time band
 
 ---
 
-These documents were generated in whole or in part with the help of a large language model.
-Dedicated to the public domain under the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).
-
-[Index](index.html) · [Source](https://github.com/rmahfoud/quant-research)
+[Index](index.html) · [About](about.html)

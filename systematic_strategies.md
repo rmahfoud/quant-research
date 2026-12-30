@@ -69,7 +69,7 @@ Appendix A explains every concept that the main text relies on without stopping 
 
 **Relationship to the other chapters.** This chapter is an overview of several deeper chapters. [Momentum in Financial Markets](momentum_deep_dive.html) and [Trend-Following in Financial Markets](trend_following.html) treat two of the strategy families of §3 in depth. [Portfolio Construction and the Covariance Matrix](portfolio_construction.html) gives the detail behind sizing and combining strategies (§5.8). [Foundations of Econometrics](econometrics_foundations.html) gives the detail behind the statistics of §6. [Implied Volatility](implied_volatility.html) and [Dealer Hedging and Gamma Exposure](dealer_hedging.html) are the background to volatility selling (§3.7). [Market Regimes and Hidden Markov Models](market_regimes.html) is the background to regime filters and purged cross-validation. Each chapter stands alone. This one shows which of them a reader needs.
 
-**Where the numbers come from.** Numbers described as a calculation run for this chapter come either from the Kenneth French data library or from simulations. The generators are in [`figures/`](https://github.com/rmahfoud/quant-research/tree/master/figures){target="_blank"}. They illustrate mechanisms. They are not recommendations of anything tradeable.
+**Where the numbers come from.** Numbers described as a calculation run for this chapter come either from the Kenneth French data library or from simulations. The generators are in `figures/`. They illustrate mechanisms. They are not recommendations of anything tradeable.
 
 **A warning about scope.** [Practice] Nothing here is investment advice. The retail implementation details apply to the United States as of September 2026. They include taxes, margin rules and account types. They change, and other jurisdictions differ materially. Where a source has a commercial interest in its own conclusion, the text says so.
 
@@ -237,7 +237,7 @@ Two refinements matter in practice. First, the split is per asset. So in a cross
 
 ## 1.6 A worked instance: the 10-month moving average
 
-Many individuals still run a simple timing rule. Hold the stock market when its price is above its 10-month moving average, and hold cash otherwise. Here the rule applies to the US market, and the identity of §1.5 splits its return. The data are the Kenneth French library's monthly total returns. The signal uses the total-return index at each month-end, and the rule holds the resulting position for the following month. Cash earns the T-bill rate, and there are no costs. This is a calculation run for this chapter, and the generator is [`figures/st_factor_history.py`](https://github.com/rmahfoud/quant-research/blob/master/figures/st_factor_history.py){target="_blank"}.
+Many individuals still run a simple timing rule. Hold the stock market when its price is above its 10-month moving average, and hold cash otherwise. Here the rule applies to the US market, and the identity of §1.5 splits its return. The data are the Kenneth French library's monthly total returns. The signal uses the total-return index at each month-end, and the rule holds the resulting position for the following month. Cash earns the T-bill rate, and there are no costs. This is a calculation run for this chapter, and the generator is `figures/st_factor_history.py`.
 
 What the rule earned, split into its static and timing parts:
 
@@ -1958,7 +1958,4 @@ The deflated Sharpe ratio evaluates it with $\mathrm{SR}^\ast$ set to the expect
 
 ---
 
-These documents were generated in whole or in part with the help of a large language model.
-Dedicated to the public domain under the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).
-
-[Index](index.html) · [Source](https://github.com/rmahfoud/quant-research)
+[Index](index.html) · [About](about.html)

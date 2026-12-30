@@ -71,11 +71,6 @@ SITE_URL = "https://rmahfoud.github.io/quant-research/"
 TITLE = "Quant Research"
 SUBTITLE = "Notes on Quantitative Finance"
 AUTHOR = "Robert Mahfoud"
-RIGHTS = (
-    "These documents were generated in whole or in part with the help of a large language model. "
-    "Dedicated to the public domain under the "
-    "[CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/)."
-)
 
 ARTICLE_RE = re.compile(r'<article class="doc">.*?</article>', re.DOTALL)
 SLUG_RE = re.compile(r'href="([a-z0-9_]+)\.html"')
@@ -305,7 +300,6 @@ def main() -> int:
         "author": AUTHOR,
         "lang": "en",
         "description": description,
-        "rights": RIGHTS,
         # Stable across builds, so an e-reader replaces the book rather than
         # shelving a second copy.
         "identifier": f"urn:uuid:{uuid.uuid5(uuid.NAMESPACE_URL, SITE_URL)}",

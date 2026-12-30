@@ -45,7 +45,7 @@ Equities and spreads move together, with a monthly correlation near minus 0.42, 
 
 **Order of reading.** Part I (§1–§6) describes the structure of the market. Part II (§7–§8) defines the measurements. Part III (§9–§12) covers the dynamics and contains the empirical work. Part IV (§13–§14) turns the material into a monitoring procedure and an implementation plan. Two closing sections collect the sources: §15 describes the literature, which the reader can skip, and §16 lists the references. A reader who wants only the dynamics can read §1.3, §7.2, §8.1 and then Part III. Appendix A defines concepts the main text uses without deriving them.
 
-**Data.** The worked numbers use public series from the Federal Reserve, FRED and the Kenneth French data library. Most are pinned to June 2026, and the dated reading in §8.8 uses October 2026 values. Size figures are dated where they appear, and they change every quarter. The generators are [`figures/cm_*.py`](https://github.com/rmahfoud/quant-research/tree/master/figures){target="_blank"}, and [`figures/cm_common.py`](https://github.com/rmahfoud/quant-research/blob/master/figures/cm_common.py){target="_blank"} prints every number quoted from them.
+**Data.** The worked numbers use public series from the Federal Reserve, FRED and the Kenneth French data library. Most are pinned to June 2026, and the dated reading in §8.8 uses October 2026 values. Size figures are dated where they appear, and they change every quarter. The generators are `figures/cm_*.py`, and `figures/cm_common.py` prints every number quoted from them.
 
 **Epistemic tags.** A tag appears where it changes what the reader should do.
 
@@ -144,7 +144,7 @@ Figure 1 places the main borrowers on one scale. Federal debt held by the public
 \end{center}
 ```
 
-*Figure 1. US debt by borrower as a percent of GDP. Source: Federal Reserve Financial Accounts through FRED, Bureau of Economic Analysis. Generator: [`figures/cm_debt_stocks.py`](https://github.com/rmahfoud/quant-research/blob/master/figures/cm_debt_stocks.py){target="_blank"}.*
+*Figure 1. US debt by borrower as a percent of GDP. Source: Federal Reserve Financial Accounts through FRED, Bureau of Economic Analysis. Generator: `figures/cm_debt_stocks.py`.*
 
 Table 1 gives approximate sizes. The two kinds of figure overlap and do not sum: a borrower total includes both securities and loans, and an instrument total can include foreign issuers. Estimates for private markets vary with the definition.
 
@@ -599,7 +599,7 @@ A single spread cannot describe credit conditions. A useful monitor separates si
 \end{center}
 ```
 
-*Figure 3. GZ spread and excess bond premium, 1973 to June 2026. Source: Federal Reserve, FRED. The peak of 7.84 occurred in November 2008. Generator: [`figures/cm_spread_history.py`](https://github.com/rmahfoud/quant-research/blob/master/figures/cm_spread_history.py){target="_blank"}.*
+*Figure 3. GZ spread and excess bond premium, 1973 to June 2026. Source: Federal Reserve, FRED. The peak of 7.84 occurred in November 2008. Generator: `figures/cm_spread_history.py`.*
 
 **CDS indexes.** CDX and iTraxx indexes reference baskets of firms with standardized terms. They trade actively and reflect credit risk without funding a bond position, though they contain counterparty, index-roll and basis effects. The **CDS-bond basis** equals the CDS spread minus the bond's spread. It moved sharply in 2008 and 2020 when bond sellers needed cash and arbitrageurs lacked balance sheet.
 
@@ -794,7 +794,7 @@ Figure 5 (left panel) shows that spreads rise mainly around and after business-c
 \end{center}
 ```
 
-*Figure 5. Left: median Baa−10y (11 peaks since 1953) and EBP (6 peaks since 1980) around NBER business-cycle peaks, in percentage points. Right: correlation between monthly GZ spread changes and equity excess returns at leads and lags, 1973–2026. Negative horizontal values mean the equity return came first. Sources: Federal Reserve, FRED, Kenneth French data library. Generator: [`figures/cm_event_study.py`](https://github.com/rmahfoud/quant-research/blob/master/figures/cm_event_study.py){target="_blank"}.*
+*Figure 5. Left: median Baa−10y (11 peaks since 1953) and EBP (6 peaks since 1980) around NBER business-cycle peaks, in percentage points. Right: correlation between monthly GZ spread changes and equity excess returns at leads and lags, 1973–2026. Negative horizontal values mean the equity return came first. Sources: Federal Reserve, FRED, Kenneth French data library. Generator: `figures/cm_event_study.py`.*
 
 Table 11 lists individual recessions since 1973. The median GZ spread at the seven peaks, 1.35, is below the full-sample median of 1.52. The GZ spread fell into the 1990 peak, from 1.96 to 1.12, and then reached a maximum of only 1.48. Its maximum in the 2008–2009 episode, 7.84, was far above other cycles. The 2008–2009 episode is consistent with the §9.4 relation between the size of the spread increase and the depth of the following output decline.
 
@@ -1494,7 +1494,4 @@ The entries follow dependency order. Each gives the idea, a definition, its use 
 
 ---
 
-These documents were generated in whole or in part with the help of a large language model.
-Dedicated to the public domain under the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).
-
-[Index](index.html) · [Source](https://github.com/rmahfoud/quant-research)
+[Index](index.html) · [About](about.html)

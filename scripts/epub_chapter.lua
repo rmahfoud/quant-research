@@ -7,8 +7,8 @@
 -- book, and links between documents become links within it.
 --
 -- Web-only blocks are dropped: styles, scripts and the interactive canvas
--- figure, whose print still stands in for it, plus the per-document footer,
--- which the book's title page replaces. The raw-HTML abstract card becomes a div.
+-- figure, whose print still stands in for it, plus the per-document footer of
+-- site links. The raw-HTML abstract card becomes a div.
 --
 -- Metadata in: epub-chapter (slug), epub-number, epub-chapters (all slugs,
 -- comma-separated), epub-book-summaries (slugs of the Book Abstracts appendix

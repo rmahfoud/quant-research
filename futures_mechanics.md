@@ -70,8 +70,7 @@ Appendix A defines the market and statistical terms that the main text uses, in 
 [Systematic Trading Strategies](systematic_strategies.html) treats carry as a strategy family and computes the minimum account size for a diversified futures portfolio. This chapter supplies the mechanics that both rely on. [Trend-Following in Financial Markets](trend_following.html) uses futures throughout. It summarises the stitching problem that §6 treats in full. [Bonds and Bond Markets](bond_markets.html) covers Treasury futures, the cheapest-to-deliver bond and the cash–futures basis trade, which §3.2 only sketches. [Implied Volatility](implied_volatility.html) explains the VIX, the index on which VIX futures settle. [Value at Risk](value_at_risk.html) explains the risk measure that exchanges use to set margin. Each note can be read on its own.
 
 **Where the numbers come from.** Contract specifications are the exchanges' own. They were checked against the exchanges' published pages in 2026. Specifications change, and §2.3 says how to check them. Worked examples use round illustrative prices, not quotes. The chapter labels a worked example **[Computed]** when the number follows from the chapter's own arithmetic. The three figures use stylised or simulated markets, not market data, because each one illustrates a mechanism rather than a history. Their generators are
-[`figures/fm_*.py`](https://github.com/rmahfoud/quant-research/tree/master/figures){target="_blank"}
-in the source repository.
+`figures/fm_*.py`.
 
 **A warning about scope.** [Practice] Nothing here is investment advice. Futures can lose more than the money deposited against them. The rules described are US exchange rules as of 2026 unless stated otherwise, and brokers add their own rules.
 
@@ -4191,7 +4190,4 @@ releases, alongside central-bank meetings and inflation data.
 
 ---
 
-These documents were generated in whole or in part with the help of a large language model.
-Dedicated to the public domain under the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).
-
-[Index](index.html) · [Source](https://github.com/rmahfoud/quant-research)
+[Index](index.html) · [About](about.html)

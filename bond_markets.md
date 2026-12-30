@@ -84,7 +84,7 @@ Relationship to the other chapters. [Simple and Log Returns](log_returns.html) c
 
 Tags appear only where the status changes what a reader should do. A tag governs the sentence or clause it opens. Untagged sentences are definitions, derivations or arithmetic. Their validity follows from the stated definitions and assumptions.
 
-This chapter adds a fifth label. **[Computed]** marks numbers that the models in this chapter produce. The repository includes the generating code as [`figures/bd_*.py`](https://github.com/rmahfoud/quant-research/tree/master/figures){target="_blank"}. Each script prints the numbers quoted in the text. A reader can change the assumptions and regenerate the numbers.
+This chapter adds a fifth label. **[Computed]** marks numbers that the models in this chapter produce. The generating code is `figures/bd_*.py`. Each script prints the numbers quoted in the text. A reader can change the assumptions and regenerate the numbers.
 
 ---
 
@@ -3124,7 +3124,4 @@ Where to go deeper. Section 5 of [Portfolio Construction and the Covariance Matr
 
 ---
 
-These documents were generated in whole or in part with the help of a large language model.
-Dedicated to the public domain under the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).
-
-[Index](index.html) · [Source](https://github.com/rmahfoud/quant-research)
+[Index](index.html) · [About](about.html)

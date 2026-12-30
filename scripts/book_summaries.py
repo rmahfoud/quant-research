@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Builds the Book Abstracts section of the site: docs/book-summaries/.
+Builds the site's pages that are not chapters: the Book Abstracts section,
+docs/book-summaries/, and docs/about.html.
 
 Sources are book_summaries/<slug>.md, one per book: YAML front matter, the
 title, a subtitle line, a two-to-three-sentence blurb and the abstract. The
@@ -8,7 +9,7 @@ full summaries they are excerpted from live beside the book files in Phoenix's
 references/ folder and are not published.
 
     book_summaries.py publish <summary.md>   excerpt a full summary, then render
-    book_summaries.py render [--check]       rewrite index.html and every book page
+    book_summaries.py render [--check]       rewrite the section, About and the index's widget
     book_summaries.py link-notes [--check]   link the notes' citations of summarized books
 
 publish also runs link-notes: in every research note, a bibliography entry
@@ -19,15 +20,17 @@ epub_chapter.lua (e-book) point it at the published site. The notes it changes n
 re-render; it prints the command. `link-notes --check` exits non-zero while an
 entry lacks its link; push_to_repo.sh runs it before mirroring.
 
-The pages take their stylesheet from the <style> block of docs/index.html, so a
-restyle of the main index carries over on the next render. Every page, and
-docs/index.html itself between reading-widget sentinels, embeds
-assets/reading_widget.html, the documents' theme and text-size control. `render --check`
-exits non-zero when a page on disk differs from what render would write;
+The pages have the chapters' layout. Pandoc renders them with its default
+template and the chapters' assets: the reading widget, the outline sidebar and
+the abstract card. Unlike render_docs.sh this leaves out MathJax and
+--embed-resources, which these pages do not need. The About page's text is
+assets/about.md. `render` also copies assets/reading_widget.html into
+docs/index.html, between reading-widget sentinels. `render --check` exits
+non-zero when a page on disk differs from what render would write;
 push_to_repo.sh runs it before mirroring.
 
 Covers are docs/book-summaries/covers/<slug>.jpg, drawn from the book file by
-the book-summary skill. Stdlib only.
+the book-summary skill. Needs pandoc.
 """
 
 from __future__ import annotations
@@ -40,6 +43,8 @@ import pathlib
 import re
 import subprocess
 import sys
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
 
 from inject_seo import favicon_links
 
@@ -48,16 +53,19 @@ _SOURCE_DIR = _QR_DIR / "book_summaries"
 _DOCS_DIR = _QR_DIR / "docs"
 _OUT_DIR = _DOCS_DIR / "book-summaries"
 _MAIN_INDEX = _DOCS_DIR / "index.html"
-_READING_WIDGET = _QR_DIR / "assets" / "reading_widget.html"
+_ABOUT_PAGE = _DOCS_DIR / "about.html"
+_ASSETS = _QR_DIR / "assets"
+_READING_WIDGET = _ASSETS / "reading_widget.html"
+_ABOUT_SOURCE = _ASSETS / "about.md"
+_LAYOUT_ASSETS = ("reading_widget.html", "sidebar.html", "abstract.html")
 
 _SITE_URL = "https://rmahfoud.github.io/quant-research/"
 _SECTION = "book-summaries"
 _SECTION_URL = f"{_SITE_URL}{_SECTION}/"
-_REPO_URL = "https://github.com/rmahfoud/quant-research"
 _SITE_NAME = "Quant Research"
 _SECTION_NAME = "Book Abstracts"
 _AUTHOR = "Robert Mahfoud"
-_LICENSE_URL = "https://creativecommons.org/publicdomain/zero/1.0/"
+_LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/"
 _AFFILIATE_TAG = "quantresearch-20"
 
 _REQUIRED = ("title", "author", "publisher", "year", "asin", "slug", "description", "copyright")
@@ -75,9 +83,9 @@ _PUBLISHED_FIELDS = (
 )
 
 _FRONT_RE = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
-_STYLE_RE = re.compile(r"<style>\n(.*?)\n[ \t]*</style>", re.DOTALL)
 _FONTS_RE = re.compile(r"[ \t]*<link rel=\"preconnect\".*?rel=\"stylesheet\">\n", re.DOTALL)
 _SUBTITLE_RE = re.compile(r"^### .*$", re.MULTILINE)
+_MARKDOWN_SPECIAL_RE = re.compile(r"([\\`*_{}\[\]<>#$~^|@&])")
 _LEADING_ARTICLE_RE = re.compile(r"^(the|a|an)\s+", re.IGNORECASE)
 _BIB_ENTRY_RE = re.compile(r"^\s*[-*] \*\*(.+?)\*\* ")
 _NOT_NOTES = {"AGENTS.md", "README.md"}
@@ -92,112 +100,63 @@ _SECTION_DESCRIPTION = (
     "Abstracts of books on quantitative finance, portfolio management and trading, "
     "with what each book covers and concludes."
 )
+_ABOUT_DESCRIPTION = "How the Quant Research notes on quantitative finance were written, and the license and attribution for reusing them."
 
-_EXTRA_CSS = """
-    /* book-summaries: added by scripts/book_summaries.py */
-    .crumbs {
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin-bottom: 1.6rem;
-    }
+# On the reading widget's tokens, so the rules follow the theme control.
+_CSS = """<style>
+  .crumbs {
+    margin-bottom: 1.5rem;
+    color: var(--rdw-muted);
+    font-size: 0.9em;
+  }
 
-    .crumbs a,
-    .title a,
-    .byline a,
-    .intro a {
-      color: var(--accent);
-      text-decoration: none;
-    }
+  .crumbs p, .byline p { margin: 0; }
 
-    .title a {
-      color: var(--ink);
-    }
+  .book-head {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 1.75rem;
+    align-items: start;
+  }
 
-    .crumbs a:hover,
-    .crumbs a:focus-visible,
-    .title a:hover,
-    .title a:focus-visible,
-    .intro a:hover,
-    .intro a:focus-visible {
-      color: var(--accent-hover);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
+  .book-head h1 { margin-top: 0; }
 
-    .entry {
-      display: grid;
-      grid-template-columns: 5.5rem 1fr;
-      gap: 1.15rem;
-      align-items: start;
-    }
+  .entry {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 1.25rem;
+    align-items: start;
+    padding: 1.4rem 0;
+    border-top: 1px solid var(--rdw-rule);
+  }
 
-    .entry .thumb img,
-    .book-head .cover {
-      display: block;
-      width: 100%;
-      height: auto;
-      border: 1px solid var(--line);
-      box-shadow: 0 2px 8px rgba(26, 35, 50, 0.12);
-    }
+  .entry h2 { margin: 0 0 0.2rem; }
+  .entry h2 a, .entry h2 a:visited { color: inherit; text-decoration: none; }
+  .entry h2 a:hover, .entry h2 a:focus-visible { color: var(--rdw-link); text-decoration: underline; }
+  .entry p { margin: 0.5rem 0 0; }
 
-    .byline {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 0.45rem;
-    }
+  .cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rdw-rule);
+    box-shadow: 0 2px 8px rgba(20, 24, 29, 0.12);
+  }
 
-    .book-head {
-      display: grid;
-      grid-template-columns: 9rem 1fr;
-      gap: 1.5rem;
-      align-items: start;
-      margin-bottom: 2.25rem;
-    }
+  .byline { color: var(--rdw-muted); font-size: 0.95em; }
+  .byline .buy { margin-left: 0.35rem; text-decoration: none; }
+  .book-rights { color: var(--rdw-muted); font-size: 0.9em; }
 
-    .book-head h1 {
-      font-size: clamp(2rem, 5.5vw, 2.6rem);
-      margin-bottom: 0.4rem;
-    }
+  /* Below pandoc's narrow breakpoint the breadcrumb would sit under the sidebar's toggle. */
+  @media (max-width: 600px) {
+    .crumbs { margin-top: 44px; }
+  }
 
-    .book-head .subtitle {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: 1.3rem;
-      color: var(--muted);
-      margin-bottom: 0.6rem;
-      max-width: none;
-    }
-
-    .byline .buy {
-      margin-left: 0.35rem;
-      text-decoration: none;
-    }
-
-    .abstract {
-      border-top: 1px solid var(--line);
-      padding-top: 1.4rem;
-      animation: rise 0.7s ease-out 0.12s both;
-    }
-
-    .abstract h2 {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-weight: 400;
-      font-size: 1.55rem;
-      margin-bottom: 0.7rem;
-    }
-
-    .abstract p {
-      margin-bottom: 0.95rem;
-      font-size: 1.05rem;
-    }
-
-    footer p + p {
-      margin-top: 0.6rem;
-    }
-
-    @media (max-width: 34rem) {
-      .entry { grid-template-columns: 4.25rem 1fr; gap: 0.9rem; }
-      .book-head { grid-template-columns: 6.5rem 1fr; gap: 1rem; }
-    }"""
+  @media (max-width: 34rem) {
+    .entry { grid-template-columns: 4.25rem 1fr; gap: 0.9rem; }
+    .book-head { grid-template-columns: 6.5rem 1fr; gap: 1rem; }
+  }
+</style>"""
 
 
 def _fail(message: str) -> None:
@@ -249,18 +208,12 @@ def _split_body(body: str, path: pathlib.Path) -> tuple[list[str], list[str]]:
     return blurb, paragraphs
 
 
-def _inline(text: str) -> str:
-    out = html.escape(text, quote=False)
-    out = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", out)
-    out = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", out)
-    out = re.sub(r"(?<!\w)_(?!\s)(.+?)(?<!\s)_(?!\w)", r"<em>\1</em>", out)
-    out = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)\{[^}]*\}|\[([^\]]+)\]\((https?://[^)\s]+)\)", _link, out)
-    return out.replace("\\$", "$").replace("\\%", "%")
+def _md(value: object) -> str:
+    return _MARKDOWN_SPECIAL_RE.sub(r"\\\1", str(value))
 
 
-def _link(match: re.Match[str]) -> str:
-    label, url = (match.group(1), match.group(2)) if match.group(1) else (match.group(3), match.group(4))
-    return f'<a href="{url}" target="_blank" rel="noopener">{label}</a>'
+def _raw(markup: str) -> str:
+    return f"```{{=html}}\n{markup}\n```"
 
 
 def _publish(summary: pathlib.Path) -> pathlib.Path:
@@ -371,17 +324,6 @@ def _cover_url(book: dict[str, object], absolute: bool) -> str:
     return f"{_SECTION_URL if absolute else ''}covers/{book['slug']}.jpg?v={version}"
 
 
-def _shared_head() -> tuple[str, str, str]:
-    """(font links, stylesheet, reading widget): the index's styling and the documents' widget, so changes carry over."""
-    index = _WIDGET_BLOCK_RE.sub("", _MAIN_INDEX.read_text(encoding="utf-8"))
-    style = _STYLE_RE.search(index)
-    fonts = _FONTS_RE.search(index)
-    if not style or not fonts:
-        _fail(f"{_MAIN_INDEX}: cannot find the <style> block or the font links")
-    widget = _READING_WIDGET.read_text(encoding="utf-8").strip()
-    return fonts.group(0).rstrip("\n"), style.group(1) + "\n" + _EXTRA_CSS, widget
-
-
 def _a(value: object) -> str:
     return html.escape(str(value), quote=True)
 
@@ -391,50 +333,64 @@ def _jsonld(payload: dict[str, object]) -> str:
     return f'  <script type="application/ld+json">\n{body}\n  </script>'
 
 
-def _head(*, title: str, description: str, canonical: str, image: str | None, og_type: str, jsonld: list[str]) -> str:
-    fonts, style, widget = _shared_head()
-    image_card = "summary_large_image" if image and image.endswith("default.png") else "summary"
-    lines = [
-        "<!DOCTYPE html>",
-        '<html lang="en">',
-        "<head>",
-        '  <meta charset="utf-8">',
-        '  <meta name="viewport" content="width=device-width, initial-scale=1">',
-        f"  <title>{html.escape(title)}</title>",
-        f'  <meta name="description" content="{_a(description)}">',
+def _page(
+    body: list[str],
+    *,
+    title: str,
+    description: str,
+    canonical: str,
+    image: str,
+    og_type: str,
+    jsonld: list[str],
+    root: str = "",
+) -> str:
+    """A page in the chapters' layout, from markdown blocks; root is the relative path from the page to docs/."""
+    image_card = "summary_large_image" if image.endswith("default.png") else "summary"
+    head = [
         f'  <link rel="canonical" href="{_a(canonical)}">',
-        *(f"  {link}" for link in favicon_links("../")),
-        f'  <meta name="author" content="{_a(_AUTHOR)}">',
+        *(f"  {link}" for link in favicon_links(root)),
         f'  <meta property="og:type" content="{og_type}">',
         f'  <meta property="og:site_name" content="{_a(_SITE_NAME)}">',
         f'  <meta property="og:title" content="{_a(title)}">',
         f'  <meta property="og:description" content="{_a(description)}">',
         f'  <meta property="og:url" content="{_a(canonical)}">',
         '  <meta property="og:locale" content="en_US">',
+        f'  <meta property="og:image" content="{_a(image)}">',
         f'  <meta name="twitter:card" content="{image_card}">',
         f'  <meta name="twitter:title" content="{_a(title)}">',
         f'  <meta name="twitter:description" content="{_a(description)}">',
+        f'  <meta name="twitter:image" content="{_a(image)}">',
+        *jsonld,
+        _CSS,
     ]
-    if image:
-        lines += [
-            f'  <meta property="og:image" content="{_a(image)}">',
-            f'  <meta name="twitter:image" content="{_a(image)}">',
-        ]
-    lines += jsonld
-    lines += [fonts, widget, "  <style>", style, "  </style>", "</head>"]
-    return "\n".join(lines)
-
-
-def _footer(extra: list[str], links: list[tuple[str, str]]) -> str:
-    nav = " · ".join(f'<a href="{_a(href)}">{html.escape(label)}</a>' for label, href in links)
-    paragraphs = [
-        "These abstracts were generated in whole or in part with the help of a large language model. "
-        "The abstract text is dedicated to the public domain under the "
-        f'<a href="{_LICENSE_URL}">CC0 1.0 Universal Public Domain Dedication</a>.',
-        *extra,
-        nav,
-    ]
-    return "    <footer>\n" + "\n".join(f"      <p>{p}</p>" for p in paragraphs) + "\n    </footer>"
+    sidebar = f'<qr-sidebar index="{root}index.html" about="{root}about.html"></qr-sidebar>'
+    with tempfile.NamedTemporaryFile("w", suffix=".html", encoding="utf-8") as extra:
+        extra.write("\n".join(head) + "\n")
+        extra.flush()
+        # The layout options match HTML_ARGS in render_docs.sh.
+        result = subprocess.run(
+            [
+                "pandoc",
+                "--from=markdown",
+                "--to=html",
+                "--standalone",
+                "--toc",
+                "--toc-depth=2",
+                f"--include-in-header={extra.name}",
+                *(f"--include-in-header={_ASSETS / name}" for name in _LAYOUT_ASSETS),
+                *("-V", "maxwidth=64em", "-V", "margin-left=32px", "-V", "margin-right=32px"),
+                *("-V", f"include-before={sidebar}"),
+                *("-M", f"pagetitle={title}", "-M", f"description={description}"),
+                *("-M", f"author-meta={_AUTHOR}", "-M", "lang=en"),
+            ],
+            input="\n\n".join(body) + "\n",
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    if result.returncode:
+        _fail(f"pandoc failed on {canonical}: {result.stderr}")
+    return result.stdout
 
 
 def _render_index(books: list[dict[str, object]]) -> str:
@@ -461,62 +417,38 @@ def _render_index(books: list[dict[str, object]]) -> str:
             }
         )
     ]
-    head = _head(
+    body = [
+        f"::: crumbs\n[{_SITE_NAME}](../index.html) › {_SECTION_NAME}\n:::",
+        f"# {_SECTION_NAME}",
+        "### Books on quantitative finance, portfolio management and trading",
+        "---",
+        "The books are in alphabetical order. Each entry states what the book covers. Its page gives the abstract: "
+        "the book's main ideas, results and conclusions.",
+    ]
+    for b in books:
+        page = f"{b['slug']}.html"
+        body += [
+            _raw(
+                f'<div class="entry">\n<a href="{page}" tabindex="-1" aria-hidden="true">'
+                f'<img class="cover" src="{_a(_cover_url(b, False))}" alt="" loading="lazy" width="88"></a>\n<div>'
+            ),
+            f"## [{_md(b['title'])}]({page}) {{#{b['slug']}}}",
+            _raw(f'<div class="byline">{html.escape(f"{b['author']} · {b['year']}")}{_buy_link(b)}</div>'),
+            *b["blurb"],
+            f"[Abstract]({page})",
+            _raw("</div>\n</div>"),
+        ]
+    body += ["---", "[Index](../index.html) · [About](../about.html)"]
+    return _page(
+        body,
         title=f"{_SECTION_NAME} — {_SITE_NAME}",
         description=_SECTION_DESCRIPTION,
         canonical=_SECTION_URL,
         image=f"{_SITE_URL}og/default.png",
         og_type="website",
         jsonld=jsonld,
+        root="../",
     )
-    entries = []
-    for b in books:
-        page = f"{b['slug']}.html"
-        entries.append(
-            "\n".join(
-                [
-                    '      <article class="doc entry">',
-                    f'        <a class="thumb" href="{page}" tabindex="-1" aria-hidden="true">'
-                    f'<img src="{_a(_cover_url(b, False))}" alt="" loading="lazy" width="88"></a>',
-                    "        <div>",
-                    f'          <div class="title"><a href="{page}">{html.escape(str(b["title"]))}</a></div>',
-                    f'          <div class="byline">{html.escape(str(b["author"]))} · {html.escape(str(b["year"]))}'
-                    f"{_buy_link(b)}</div>",
-                    f'          <p class="desc">{_inline(" ".join(b["blurb"]))}</p>',
-                    '          <div class="formats">',
-                    f'            <a href="{page}">Abstract</a>',
-                    "          </div>",
-                    "        </div>",
-                    "      </article>",
-                ]
-            )
-        )
-    listing = "\n".join(entries) if entries else '      <p class="desc">No book abstracts yet.</p>'
-    body = [
-        "<body>",
-        "  <main>",
-        "    <header>",
-        f'      <div class="crumbs"><a href="../index.html">{_SITE_NAME}</a> › {_SECTION_NAME}</div>',
-        f"      <h1>{_SECTION_NAME}</h1>",
-        '      <p class="intro">',
-        "        Abstracts of books on quantitative finance, portfolio management and trading,",
-        "        in alphabetical order. Each entry states what the book covers; its page gives",
-        "        the abstract: the book's main ideas, results and conclusions.",
-        f'        The research notes are in the <a href="../index.html">{_SITE_NAME} index</a>.',
-        "      </p>",
-        "    </header>",
-        "",
-        f'    <nav aria-label="{_SECTION_NAME}">',
-        listing,
-        "    </nav>",
-        "",
-        _footer([], [(f"{_SITE_NAME} index", "../index.html"), ("Source", _REPO_URL)]),
-        "  </main>",
-        "</body>",
-        "</html>",
-        "",
-    ]
-    return head + "\n" + "\n".join(body)
 
 
 def _render_book(book: dict[str, object]) -> str:
@@ -541,7 +473,6 @@ def _render_book(book: dict[str, object]) -> str:
                 "description": book["description"],
                 "url": canonical,
                 "inLanguage": "en",
-                "license": _LICENSE_URL,
                 "author": {"@type": "Person", "name": _AUTHOR},
                 "about": about,
             }
@@ -558,50 +489,67 @@ def _render_book(book: dict[str, object]) -> str:
             }
         ),
     ]
-    head = _head(
+    byline = html.escape(f"{book['author']} · {book['publisher']}, {book['year']}")
+    body = [
+        f"::: crumbs\n[{_SITE_NAME}](../index.html) › [{_SECTION_NAME}](index.html)\n:::",
+        _raw(
+            f'<div class="book-head">\n<img class="cover" src="{_a(_cover_url(book, False))}" '
+            f'alt="Cover of {_a(book["title"])}" width="144">\n<div>'
+        ),
+        f"# {_md(book['title'])}",
+        *([f"### {_md(book['subtitle'])}"] if book.get("subtitle") else []),
+        _raw(f'<div class="byline">{byline}{_buy_link(book)}</div>\n</div>\n</div>'),
+        "---",
+        _raw('<aside class="abstract">'),
+        "# Abstract {#abstract}",
+        *book["abstract"],
+        _raw("</aside>"),
+        f"::: book-rights\n*{_md(book['title'])}* is {_md(book['copyright'])}, published by {_md(book['publisher'])}. "
+        "The cover image is shown to identify the book.\n:::",
+        "---",
+        f"[{_SECTION_NAME}](index.html) · [Index](../index.html) · [About](../about.html)",
+    ]
+    return _page(
+        body,
         title=title,
         description=str(book["description"]),
         canonical=canonical,
         image=_cover_url(book, True),
         og_type="article",
         jsonld=jsonld,
+        root="../",
     )
-    subtitle = f'        <p class="subtitle">{html.escape(str(book["subtitle"]))}</p>' if book.get("subtitle") else ""
-    abstract = "\n".join(f"      <p>{_inline(p)}</p>" for p in book["abstract"])
-    copyright_line = (
-        f"<em>{html.escape(str(book['title']))}</em> is {html.escape(str(book['copyright']))}, "
-        f"published by {html.escape(str(book['publisher']))}. The cover image is shown to identify the book."
+
+
+def _render_about() -> str:
+    canonical = f"{_SITE_URL}{_ABOUT_PAGE.name}"
+    title = f"About — {_SITE_NAME}"
+    jsonld = _jsonld(
+        {
+            "@context": "https://schema.org",
+            "@type": "AboutPage",
+            "name": title,
+            "description": _ABOUT_DESCRIPTION,
+            "url": canonical,
+            "inLanguage": "en",
+            "isPartOf": {
+                "@type": "WebSite",
+                "name": _SITE_NAME,
+                "url": _SITE_URL,
+                "license": _LICENSE_URL,
+                "author": {"@type": "Person", "name": _AUTHOR},
+            },
+        }
     )
-    body = [
-        "<body>",
-        "  <main>",
-        f'    <div class="crumbs"><a href="../index.html">{_SITE_NAME}</a> › '
-        f'<a href="index.html">{_SECTION_NAME}</a></div>',
-        '    <header class="book-head">',
-        f'      <img class="cover" src="{_a(_cover_url(book, False))}" alt="Cover of {_a(book["title"])}" width="144">',
-        "      <div>",
-        f"        <h1>{html.escape(str(book['title']))}</h1>",
-        *([subtitle] if subtitle else []),
-        f'        <p class="byline">{html.escape(str(book["author"]))} · '
-        f"{html.escape(str(book['publisher']))}, {html.escape(str(book['year']))}{_buy_link(book)}</p>",
-        "      </div>",
-        "    </header>",
-        "",
-        '    <section class="abstract" aria-labelledby="abstract">',
-        '      <h2 id="abstract">Abstract</h2>',
-        abstract,
-        "    </section>",
-        "",
-        _footer(
-            [copyright_line],
-            [(_SECTION_NAME, "index.html"), (f"{_SITE_NAME} index", "../index.html"), ("Source", _REPO_URL)],
-        ),
-        "  </main>",
-        "</body>",
-        "</html>",
-        "",
-    ]
-    return head + "\n" + "\n".join(body)
+    return _page(
+        [_ABOUT_SOURCE.read_text(encoding="utf-8").strip(), "---", "[Index](index.html)"],
+        title=title,
+        description=_ABOUT_DESCRIPTION,
+        canonical=canonical,
+        image=f"{_SITE_URL}og/default.png",
+        og_type="website",
+        jsonld=[jsonld],
+    )
 
 
 def _index_with_widget() -> str:
@@ -618,8 +566,13 @@ def _index_with_widget() -> str:
 
 def _render(check: bool) -> int:
     books = load_books()
-    pages = {_MAIN_INDEX: _index_with_widget(), _OUT_DIR / "index.html": _render_index(books)}
-    pages.update({_OUT_DIR / f"{b['slug']}.html": _render_book(b) for b in books})
+    pages = {
+        _MAIN_INDEX: _index_with_widget(),
+        _ABOUT_PAGE: _render_about(),
+        _OUT_DIR / "index.html": _render_index(books),
+    }
+    with ThreadPoolExecutor() as pool:
+        pages.update(zip((_OUT_DIR / f"{b['slug']}.html" for b in books), pool.map(_render_book, books), strict=True))
     stale = []
     for book in books:
         if not _cover(book).exists():
@@ -644,7 +597,7 @@ def _render(check: bool) -> int:
         print(f"removed {path.relative_to(_QR_DIR)}")
     print(f"✅ book abstracts: {len(books)} book(s), {len(stale)} page(s) rewritten", flush=True)
     if stale or orphans:
-        # Refresh the sitemap, which lists the section's pages.
+        # Refresh the sitemap, which lists these pages.
         subprocess.run(
             [
                 sys.executable,
@@ -665,7 +618,7 @@ def main() -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     publish = sub.add_parser("publish", help="excerpt a full summary into book_summaries/, then render")
     publish.add_argument("summary", type=pathlib.Path)
-    render = sub.add_parser("render", help="rewrite the index and every book page")
+    render = sub.add_parser("render", help="rewrite the section, the About page and the index's widget")
     render.add_argument("--check", action="store_true", help="exit non-zero if any page is stale; write nothing")
     link = sub.add_parser("link-notes", help="link the notes' bibliography entries of summarized books to their pages")
     link.add_argument("--check", action="store_true", help="exit non-zero if an entry lacks its link; write nothing")

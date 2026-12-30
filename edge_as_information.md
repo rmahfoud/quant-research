@@ -63,7 +63,7 @@ Appendix A covers the information theory: entropy, mutual information, relative 
 
 **Relationship to the other notes.** [Systematic Trading Strategies](systematic_strategies.html) uses the fundamental law to explain why diversified rules win. This chapter shows where the law comes from and where it breaks. [Momentum in Financial Markets](momentum_deep_dive.html) applies these metrics to one family of signals in its section on testing. [Simple and Log Returns](log_returns.html) derives the Kelly growth rate that §3.2 relies on. [Portfolio Construction and the Covariance Matrix](portfolio_construction.html) covers in detail how forecasts become weights, the step the transfer coefficient scores. [Foundations of Econometrics](econometrics_foundations.html) covers effective sample size and multiple testing in general. [Value at Risk](value_at_risk.html) covers the tail measures that appear in §5. A reader can read each note on its own.
 
-**Where the numbers come from.** Every number in the text is either arithmetic from a stated formula or the output of a seeded simulation on synthetic data. The chapter uses no market data. The scripts that produce the numbers are [`figures/ei_*.py`](https://github.com/rmahfoud/quant-research/tree/master/figures){target="_blank"} in the source repository. [`figures/ei_numbers.py`](https://github.com/rmahfoud/quant-research/blob/master/figures/ei_numbers.py){target="_blank"} prints the tables that have no figure. Synthetic data is a deliberate choice. The chapter explains what the ratios mean. A simulation is the only setting where the true value is known. A reader can then compare the measured value with it.
+**Where the numbers come from.** Every number in the text is either arithmetic from a stated formula or the output of a seeded simulation on synthetic data. The chapter uses no market data. The scripts that produce the numbers are `figures/ei_*.py`. `figures/ei_numbers.py` prints the tables that have no figure. Synthetic data is a deliberate choice. The chapter explains what the ratios mean. A simulation is the only setting where the true value is known. A reader can then compare the measured value with it.
 
 **A warning about scope.** Nothing here is investment advice. The worked strategies are illustrations that make the arithmetic visible.
 
@@ -2259,7 +2259,4 @@ Part IV — Trading, data and the industry. These entries cover how information 
 
 ---
 
-These documents were generated in whole or in part with the help of a large language model.
-Dedicated to the public domain under the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).
-
-[Index](index.html) · [Source](https://github.com/rmahfoud/quant-research)
+[Index](index.html) · [About](about.html)

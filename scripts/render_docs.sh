@@ -58,7 +58,7 @@ PDF_ARGS=(
     # overrides any `header-includes:` a document sets in its YAML front matter,
     # so preamble additions belong in that file, not in the document.
     --include-in-header="$REL_PREFIX/assets/preamble.tex"
-    # Relative *.html links (Index, cross-document) resolve on the site but not
+    # Relative *.html links (Index, About, cross-document) resolve on the site but not
     # inside a PDF viewer; point them at the published root.
     --lua-filter="$REL_PREFIX/scripts/absolute_html_links.lua"
 )
@@ -78,10 +78,8 @@ HTML_ARGS=(
     -V maxwidth=64em
     -V margin-left=32px
     -V margin-right=32px
+    -V include-before="<qr-sidebar></qr-sidebar>"
 )
-
-# Target of the sidebar's Source link: <doc>.md in the public repo.
-SOURCE_URL="https://github.com/rmahfoud/quant-research/blob/master"
 
 # Published site root, used for canonical URLs, Open Graph, the sitemap, and
 # absolutizing relative *.html links in the PDF pass.
@@ -142,10 +140,7 @@ render() {
         ensure_xelatex
         args+=("${PDF_ARGS[@]}" -M qr-site-url="$SITE_URL")
     else
-        args+=(
-            "${HTML_ARGS[@]}"
-            -V include-before="<qr-sidebar source=\"$SOURCE_URL/$doc.md\"></qr-sidebar>"
-        )
+        args+=("${HTML_ARGS[@]}")
     fi
 
     if (( uses_mermaid )); then

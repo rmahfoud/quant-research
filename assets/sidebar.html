@@ -1,15 +1,16 @@
 <!-- Outline sidebar: a collapsible left bar holding the document outline, with
-     links to the index and to the markdown source on GitHub.
+     links to the index and to the About page.
 
      Defines the <qr-sidebar> custom element. Injected into <head> via pandoc
      --include-in-header (HTML output only); render_docs.sh places the element
      itself at the top of <body>:
 
-       <qr-sidebar source="https://github.com/…/<doc>.md"></qr-sidebar>
+       <qr-sidebar></qr-sidebar>
 
-     Attributes: source (the Source link is omitted without it) and index
-     (defaults to index.html). Once the document is parsed, the element adopts
-     pandoc's <nav id="TOC">; without JS the outline stays inline as before.
+     Attributes: index and about, the two links' targets (default index.html
+     and about.html; pages in a subfolder set them). Once the document is
+     parsed, the element adopts pandoc's <nav id="TOC">; without JS the outline
+     stays inline as before.
 
      Self-contained like the reading widget, whose --rdw-* colour tokens it
      reuses. Class prefix is "qrs-". Open/closed is persisted in localStorage
@@ -239,7 +240,7 @@
     const ICON_SIDEBAR = icon(17, `<rect x="2" y="2.75" width="12" height="10.5" rx="1.75" ${line}/><path d="M6.25 2.75v10.5" ${line}/>`);
     const ICON_BACK = icon(13, `<path d="M10 3.5 5.5 8l4.5 4.5" ${line}/>`);
     const ICON_CHEVRON = icon(12, `<path d="M6 3.5 10.5 8 6 12.5" ${line}/>`);
-    const ICON_GITHUB = icon(14, '<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>');
+    const ICON_INFO = icon(14, `<circle cx="8" cy="8" r="6" ${line}/><path d="M8 7.25v3.75M8 5v.01" ${line}/>`);
 
     // The innermost element at the reader's eye line. Docking reflows the text
     // column, so its position is restored afterwards to keep the reader's place.
@@ -259,7 +260,7 @@
           <aside class="qrs-panel" id="qrs-panel" aria-label="Document outline">
             <div class="qrs-head">
               <a class="qrs-link">${ICON_BACK}<span>Index</span></a>
-              <a class="qrs-link">${ICON_GITHUB}<span>Source</span></a>
+              <a class="qrs-link">${ICON_INFO}<span>About</span></a>
             </div>
             <div class="qrs-scroll"></div>
           </aside>
@@ -269,15 +270,9 @@
         this.scroller = this.querySelector(".qrs-scroll");
         this.toggle = this.querySelector(".qrs-toggle");
 
-        const [index, source] = this.querySelectorAll(".qrs-link");
+        const [index, about] = this.querySelectorAll(".qrs-link");
         index.setAttribute("href", this.getAttribute("index") || "index.html");
-        const src = this.getAttribute("source");
-        if (src) {
-          source.setAttribute("href", src);
-          source.title = `${src.split("/").pop()} on GitHub`;
-        } else {
-          source.remove();
-        }
+        about.setAttribute("href", this.getAttribute("about") || "about.html");
 
         this.toggle.addEventListener("click", () => this.setOpen(!this.open, true));
         this.querySelector(".qrs-scrim").addEventListener("click", () => this.setOpen(false));

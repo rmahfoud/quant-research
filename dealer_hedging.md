@@ -88,8 +88,8 @@ the interpretation or use of the claim:
 - **[Practice]** — A practitioner convention. It may be right, but the evidence is
   private or absent.
 
-Untagged sentences are definitions, derivations or arithmetic. **[Simulated]** marks results from simulations prepared for this chapter. The repository holds the generating code
-alongside this document, in [`figures/dh_*.py`](https://github.com/rmahfoud/quant-research/tree/master/figures){target="_blank"}.
+Untagged sentences are definitions, derivations or arithmetic. **[Simulated]** marks results from simulations prepared for this chapter. The generating code is
+`figures/dh_*.py`.
 Each script prints
 the numbers quoted in the text, so practitioners can change the parameters and rerun.
 
@@ -2376,7 +2376,7 @@ Four things happen as options approach expiry. Together they explain most of wha
      alt="Histograms of closing price minus strike on expiry day: a broad distribution with no hedging dealers, a sharp spike at zero when dealers are long gamma, and a hole at zero when dealers are short gamma.">
 ```
 
-With no hedging dealers, 4.6% of simulated days close within 10 cents of the strike. With dealers long the strike, 12.2% do. With dealers short it, 0.9% do. **[Simulated]** The simulation uses liquidity-limited hedging. Its parameters are in [`figures/dh_pinning.py`](https://github.com/rmahfoud/quant-research/blob/master/figures/dh_pinning.py){target="_blank"}.
+With no hedging dealers, 4.6% of simulated days close within 10 cents of the strike. With dealers long the strike, 12.2% do. With dealers short it, 0.9% do. **[Simulated]** The simulation uses liquidity-limited hedging. Its parameters are in `figures/dh_pinning.py`.
 
 The theory of pinning writes price dynamics with a drift towards the strike that becomes singular as expiry approaches. An extension of it shows that short positions repel.
 
@@ -3544,7 +3544,4 @@ survey.
 
 ---
 
-These documents were generated in whole or in part with the help of a large language model.
-Dedicated to the public domain under the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).
-
-[Index](index.html) · [Source](https://github.com/rmahfoud/quant-research)
+[Index](index.html) · [About](about.html)

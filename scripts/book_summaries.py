@@ -41,6 +41,8 @@ import re
 import subprocess
 import sys
 
+from inject_seo import favicon_links
+
 _QR_DIR = pathlib.Path(__file__).resolve().parent.parent
 _SOURCE_DIR = _QR_DIR / "book_summaries"
 _DOCS_DIR = _QR_DIR / "docs"
@@ -401,6 +403,7 @@ def _head(*, title: str, description: str, canonical: str, image: str | None, og
         f"  <title>{html.escape(title)}</title>",
         f'  <meta name="description" content="{_a(description)}">',
         f'  <link rel="canonical" href="{_a(canonical)}">',
+        *(f"  {link}" for link in favicon_links("../")),
         f'  <meta name="author" content="{_a(_AUTHOR)}">',
         f'  <meta property="og:type" content="{og_type}">',
         f'  <meta property="og:site_name" content="{_a(_SITE_NAME)}">',

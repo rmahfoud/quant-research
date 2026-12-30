@@ -32,17 +32,17 @@ GREY = "#8A979D"
 FAINT = "#DCE4E6"
 GOLD = "#B07D1A"
 
-A = 252
+_A = 252
 END = 20251231
 SEED = 20261227
-CACHE = Path(tempfile.gettempdir()) / "quant_research_sentiment"
+_CACHE = Path(tempfile.gettempdir()) / "quant_research_sentiment"
 _FRENCH = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/"
 _CBOE = "https://cdn.cboe.com/api/global/us_indices/daily_prices/{}_History.csv"
 _PUT_CALL = "https://cdn.cboe.com/resources/options/volume_and_call_put_ratios/equitypc.csv"
 _COT = "https://publicreporting.cftc.gov/resource/gpe5-46if.json?"
 
-MIN_HISTORY = 3 * A  # burn-in before an expanding percentile is used
-PAST = (5, 21, 63, 252)  # trailing-return windows in the price-path control
+_MIN_HISTORY = 3 * _A  # burn-in before an expanding percentile is used
+_PAST = (5, 21, 63, 252)  # trailing-return windows in the price-path control
 
 # Annual means of the Cboe equity put/call ratio. 2007-2018 come from the archive
 # file; later years were averaged from Cboe's daily market statistics pages, which
@@ -55,8 +55,8 @@ EQUITY_PC_LATER = {2019: 0.630, 2020: 0.542, 2021: 0.475, 2022: 0.687, 2023: 0.6
 
 
 def _fetch(url: str, name: str) -> bytes:
-    CACHE.mkdir(exist_ok=True)
-    path = CACHE / name
+    _CACHE.mkdir(exist_ok=True)
+    path = _CACHE / name
     if not path.exists():
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=120) as r:
@@ -84,7 +84,7 @@ def _french(name: str) -> tuple[np.ndarray, np.ndarray]:
     return np.array(dates), x / 100
 
 
-def load_market() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def _load_market() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     dates, x = _french("F-F_Research_Data_Factors_daily_CSV.zip")
     return dates, x[:, 0] + x[:, -1], x[:, -1]
 
@@ -94,7 +94,7 @@ def _parse_day(s: str) -> int:
     return y * 10000 + m * 100 + d
 
 
-def load_cboe(symbol: str) -> dict[int, float]:
+def _load_cboe(symbol: str) -> dict[int, float]:
     out = {}
     for line in _fetch(_CBOE.format(symbol), f"cboe_{symbol}.csv").decode().splitlines()[1:]:
         cells = line.split(",")
@@ -112,7 +112,7 @@ def load_put_call() -> dict[int, float]:
     return out
 
 
-def load_positions() -> dict[int, tuple[float, float]]:
+def _load_positions() -> dict[int, tuple[float, float]]:
     # Net position over open interest, for leveraged funds and asset managers, keyed
     # by the Friday the report is published (positions are as of Tuesday).
     query = urllib.parse.urlencode({"cftc_contract_market_code": "13874A", "$limit": 5000})
@@ -128,18 +128,18 @@ def load_positions() -> dict[int, tuple[float, float]]:
     return out
 
 
-def asof(dates: np.ndarray, series: dict[int, float], stale: int = 10) -> np.ndarray:
+def _asof(dates: np.ndarray, series: dict[int, float], stale: int = 10) -> np.ndarray:
     # The last value on or before each date, blank once it is `stale` calendar days old.
     keys = np.array(sorted(series))
     vals = np.array([series[k] for k in keys])
     i = np.searchsorted(keys, dates, side="right") - 1
     out = np.where(i >= 0, vals[np.clip(i, 0, None)], np.nan)
-    gap = to_day(dates) - to_day(keys[np.clip(i, 0, None)])
+    gap = _to_day(dates) - _to_day(keys[np.clip(i, 0, None)])
     out[(i < 0) | (gap.astype(int) > stale)] = np.nan
     return out
 
 
-def to_day(d: np.ndarray) -> np.ndarray:
+def _to_day(d: np.ndarray) -> np.ndarray:
     return np.array([f"{x // 10000:04d}-{x // 100 % 100:02d}-{x % 100:02d}" for x in d], dtype="datetime64[D]")
 
 
@@ -158,7 +158,7 @@ def rolling_mean(x: np.ndarray, n: int) -> np.ndarray:
     return out
 
 
-def trailing_return(logr: np.ndarray, n: int) -> np.ndarray:
+def _trailing_return(logr: np.ndarray, n: int) -> np.ndarray:
     return rolling_mean(logr, n) * n
 
 
@@ -170,7 +170,7 @@ def forward_return(logr: np.ndarray, h: int) -> np.ndarray:
     return out
 
 
-def breadth(industries: np.ndarray, n: int = 200) -> np.ndarray:
+def _breadth(industries: np.ndarray, n: int = 200) -> np.ndarray:
     # Share of industries whose total-return index is above its n-day average.
     level = np.exp(np.nancumsum(np.log1p(industries), axis=0))
     level[~np.isfinite(industries)] = np.nan
@@ -181,7 +181,7 @@ def breadth(industries: np.ndarray, n: int = 200) -> np.ndarray:
     )
 
 
-def expanding_rank(x: np.ndarray, burn: int = MIN_HISTORY) -> np.ndarray:
+def expanding_rank(x: np.ndarray, burn: int = _MIN_HISTORY) -> np.ndarray:
     # Percentile of x[t] within its own history up to and including t.
     import bisect
 
@@ -214,7 +214,7 @@ def ols(y: np.ndarray, x: np.ndarray, lags: int = 0) -> tuple[np.ndarray, np.nda
     return b, b / np.sqrt(np.diag(v)), 1 - e.var() / y.var(), e
 
 
-def oos_r2(y: np.ndarray, x: np.ndarray, h: int, burn: int = 5 * A) -> float:
+def _oos_r2(y: np.ndarray, x: np.ndarray, h: int, burn: int = 5 * _A) -> float:
     # Out-of-sample R-squared against the expanding mean; a forecast made at t uses
     # only outcomes that had been realised by t. Refitted every 21 rows.
     err, base = 0.0, 0.0
@@ -234,28 +234,28 @@ def oos_r2(y: np.ndarray, x: np.ndarray, h: int, burn: int = 5 * A) -> float:
 
 
 def panel() -> dict[str, np.ndarray]:
-    dates, mkt, rf = load_market()
+    dates, mkt, rf = _load_market()
     logr = np.log1p(mkt)
     ind_dates, ind = _french("49_Industry_Portfolios_daily_CSV.zip")
     row = {d: i for i, d in enumerate(ind_dates)}
     ind = ind[[row[d] for d in dates]]
-    pos = load_positions()
-    vix = asof(dates, load_cboe("VIX"))
+    pos = _load_positions()
+    vix = _asof(dates, _load_cboe("VIX"))
     out = {
         "dates": dates,
         "logr": logr,
         "excess": logr - np.log1p(rf),
-        "rv": np.sqrt(rolling_mean(logr**2, 21) * A),
-        "breadth": breadth(ind),
+        "rv": np.sqrt(rolling_mean(logr**2, 21) * _A),
+        "breadth": _breadth(ind),
         "adv10": rolling_mean((ind > 0).sum(axis=1) / np.maximum(np.isfinite(ind).sum(axis=1), 1), 10),
         "vix": np.log(vix),
-        "term": np.log(vix / asof(dates, load_cboe("VIX3M"))),
-        "skew": asof(dates, load_cboe("SKEW")),
-        "pc": np.log(rolling_mean(asof(dates, load_put_call(), 5), 10)),
-        "lev": asof(dates, {k: v[0] for k, v in pos.items()}),
-        "am": asof(dates, {k: v[1] for k, v in pos.items()}),
+        "term": np.log(vix / _asof(dates, _load_cboe("VIX3M"))),
+        "skew": _asof(dates, _load_cboe("SKEW")),
+        "pc": np.log(rolling_mean(_asof(dates, load_put_call(), 5), 10)),
+        "lev": _asof(dates, {k: v[0] for k, v in pos.items()}),
+        "am": _asof(dates, {k: v[1] for k, v in pos.items()}),
     }
-    out["controls"] = np.column_stack([*(trailing_return(logr, n) for n in PAST), np.log(out["rv"])])
+    out["controls"] = np.column_stack([*(_trailing_return(logr, n) for n in _PAST), np.log(out["rv"])])
     return out
 
 
@@ -272,17 +272,17 @@ INDICATORS = [
 ]
 
 
-def year(day: int) -> str:
+def _year(day: int) -> str:
     return f"{day // 10000}-{day // 100 % 100:02d}"
 
 
-def clusters(mask: np.ndarray, gap: int = 63) -> int:
+def _clusters(mask: np.ndarray, gap: int = 63) -> int:
     # Signals more than `gap` rows apart count as separate episodes.
     i = np.flatnonzero(mask)
     return 0 if len(i) == 0 else 1 + int((np.diff(i) > gap).sum())
 
 
-def report(start: int = 19900101) -> None:
+def _report(start: int = 19900101) -> None:
     p = panel()
     d = p["dates"]
     print(f"{'indicator':46s} sample            n   R2 on price path (ret, +vol)")
@@ -293,7 +293,7 @@ def report(start: int = 19900101) -> None:
         r_all = ols(x[ok], p["controls"][ok])[2]
         ac = np.corrcoef(x[ok][:-21], x[ok][21:])[0, 1]
         print(
-            f"{name:46s} {year(d[ok][0])}..{year(d[ok][-1])} {ok.sum():5d}  {r_ret:5.2f} {r_all:5.2f}   21d autocorr {ac:4.2f}"
+            f"{name:46s} {_year(d[ok][0])}..{_year(d[ok][-1])} {ok.sum():5d}  {r_ret:5.2f} {r_all:5.2f}   21d autocorr {ac:4.2f}"
         )
 
     for h in (21, 63):
@@ -310,8 +310,8 @@ def report(start: int = 19900101) -> None:
             e = e / e.std()
             be, te, _, _ = ols(y, e[:, None], lags=int(1.5 * h))
             print(
-                f"{name:46s} {100 * b[1]:8.2f} {t[1]:5.2f} {100 * r2:5.1f} {100 * oos_r2(y, z[:, None], h):6.1f}"
-                f"  |      {100 * be[1]:8.2f} {te[1]:5.2f} {100 * oos_r2(y, e[:, None], h):6.1f}"
+                f"{name:46s} {100 * b[1]:8.2f} {t[1]:5.2f} {100 * r2:5.1f} {100 * _oos_r2(y, z[:, None], h):6.1f}"
+                f"  |      {100 * be[1]:8.2f} {te[1]:5.2f} {100 * _oos_r2(y, e[:, None], h):6.1f}"
             )
 
     fwd = forward_return(p["excess"], 21)
@@ -322,14 +322,14 @@ def report(start: int = 19900101) -> None:
         ok = np.isfinite(rank) & np.isfinite(fwd)
         lo, hi, mid = ok & (rank < 0.1), ok & (rank > 0.9), ok & (rank >= 0.1) & (rank <= 0.9)
         cell = lambda m: (
-            f"{100 * fwd[m].mean():6.2f} {(fwd[m] > 0).mean():4.0%} {m.sum():5d} {clusters(m):3d}"
+            f"{100 * fwd[m].mean():6.2f} {(fwd[m] > 0).mean():4.0%} {m.sum():5d} {_clusters(m):3d}"
             if m.any()
             else "   -"
         )
         print(f"{name:46s}   {cell(lo)} | {100 * fwd[mid].mean():5.2f} | {cell(hi)}")
 
 
-def report_counts(start: int = 19900101) -> None:
+def _report_counts(start: int = 19900101) -> None:
     # Numbers the text quotes on drift, composites, episodes and base rates.
     p = panel()
     d, logr = p["dates"], p["logr"]
@@ -394,5 +394,5 @@ def report_counts(start: int = 19900101) -> None:
 
 
 if __name__ == "__main__":
-    report()
-    report_counts()
+    _report()
+    _report_counts()

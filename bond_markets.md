@@ -2514,11 +2514,11 @@ The references are grouped by kind, because readers use each kind differently. E
 
 Modern technical references
 
-- Tuckman, B. & Serrat, A. (2022). [*Fixed Income Securities: Tools for Today's Markets*, 4th ed.](https://www.wiley.com/en-us/Fixed+Income+Securities%3A+Tools+for+Today%27s+Markets%2C+4th+Edition-p-9781119835554) Wiley. — The standard text that connects practitioner and academic work. It is careful on conventions, curve construction and relative value.
+- Tuckman, B. & Serrat, A. (2022). [📖](book-summaries/fixed_income_securities.html "Book abstract"){.book-summary} [*Fixed Income Securities: Tools for Today's Markets*, 4th ed.](https://www.wiley.com/en-us/Fixed+Income+Securities%3A+Tools+for+Today%27s+Markets%2C+4th+Edition-p-9781119835554) Wiley. — The standard text that connects practitioner and academic work. It is careful on conventions, curve construction and relative value.
 - Veronesi, P. (2010). [*Fixed Income Securities: Valuation, Risk, and Risk Management*.](https://www.wiley.com/en-us/Fixed+Income+Securities%3A+Valuation%2C+Risk%2C+and+Risk+Management-p-9780470109106) Wiley. — More model-oriented. Good on term-structure models and risk management.
 - Fabozzi, F. J. (ed.) (2021). *The Handbook of Fixed Income Securities*, 9th ed. McGraw-Hill. — An encyclopaedic reference for individual fixed-income topics. It is the place to look up an unfamiliar instrument.
 - Duffie, D. & Singleton, K. (2003). [*Credit Risk: Pricing, Measurement, and Management*.](https://press.princeton.edu/books/hardcover/9780691090467/credit-risk) Princeton University Press. — The standard treatment of reduced-form credit modelling.
-- Ilmanen, A. (2011). [*Expected Returns: An Investor's Guide to Harvesting Market Rewards*.](https://www.wiley.com/en-us/Expected+Returns%3A+An+Investor%27s+Guide+to+Harvesting+Market+Rewards-p-9781119990727) Wiley. — A detailed account of what each risk premium has paid. The bond chapters are excellent.
+- Ilmanen, A. (2011). [📖](book-summaries/expected_returns.html "Book abstract"){.book-summary} [*Expected Returns: An Investor's Guide to Harvesting Market Rewards*.](https://www.wiley.com/en-us/Expected+Returns%3A+An+Investor%27s+Guide+to+Harvesting+Market+Rewards-p-9781119990727) Wiley. — A detailed account of what each risk premium has paid. The bond chapters are excellent.
 
 Historical and institutional
 

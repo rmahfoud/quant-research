@@ -13,6 +13,10 @@ writes them from each document's YAML front matter — so this script holds no
 per-document metadata of its own to drift out of sync. The share card it links
 as og:image is drawn beforehand by og_cards.py.
 
+The favicon links are added here too, for the same reason as the canonical.
+book_summaries.py takes them from favicon_links(); docs/index.html, which is
+hand-maintained, carries its own copy.
+
 Usage:
     python3 inject_seo.py <docs-dir> --site-url <url> [--repo-root <path>]
 """
@@ -87,6 +91,15 @@ def attr(value: str) -> str:
     return html.escape(value, quote=True)
 
 
+def favicon_links(root: str = "") -> list[str]:
+    """Links to the site icons in docs/; root is the relative path from the page to docs/."""
+    return [
+        f'<link rel="icon" type="image/svg+xml" sizes="any" href="{root}favicon.svg">',
+        f'<link rel="icon" type="image/png" sizes="96x96" href="{root}favicon.png">',
+        f'<link rel="apple-touch-icon" href="{root}apple-touch-icon.png">',
+    ]
+
+
 def share_card(docs_dir: pathlib.Path, site_url: str, slug: str) -> tuple[str, int, int] | None:
     """
     (URL, width, height) of the page's share card from og_cards.py, if drawn.
@@ -120,6 +133,7 @@ def build_block(
     lines = [
         SENTINEL_BEGIN,
         f'<link rel="canonical" href="{attr(canonical)}" />',
+        *favicon_links(),
     ]
     if (docs_dir / f"{slug}.pdf").exists():
         lines.append(f'<link rel="alternate" type="application/pdf" href="{attr(slug)}.pdf" />')

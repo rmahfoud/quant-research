@@ -23,14 +23,14 @@ import numpy as np
 from ts_common import EQUITY_PC_LATER, FAINT, GREY, INK, MUTED, RUST, TEAL, load_put_call, rolling_mean
 
 
-def save(fig: plt.Figure) -> None:
+def _save(fig: plt.Figure) -> None:
     fig.tight_layout()
     out = Path(__file__).with_suffix("")
     for ext in ("pdf", "svg"):
         fig.savefig(f"{out}.{ext}", transparent=True, bbox_inches="tight")
 
 
-def bare(ax: plt.Axes) -> None:
+def _bare(ax: plt.Axes) -> None:
     ax.tick_params(labelsize=8.8, colors=MUTED)
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
@@ -67,8 +67,8 @@ def main() -> None:
     ax.set_xticks(range(2007, 2026, 3))
     ax.set_ylim(0.43, 0.86)
     ax.set_ylabel("equity put/call volume ratio\n(annual mean)", fontsize=9.5, color=MUTED)
-    bare(ax)
-    save(fig)
+    _bare(ax)
+    _save(fig)
 
 
 main()

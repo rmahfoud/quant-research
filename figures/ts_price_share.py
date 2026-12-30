@@ -23,14 +23,14 @@ import numpy as np
 from ts_common import FAINT, GOLD, GREY, INDICATORS, INK, MUTED, TEAL, ols, panel
 
 
-def save(fig: plt.Figure) -> None:
+def _save(fig: plt.Figure) -> None:
     fig.tight_layout()
     out = Path(__file__).with_suffix("")
     for ext in ("pdf", "svg"):
         fig.savefig(f"{out}.{ext}", transparent=True, bbox_inches="tight")
 
 
-def bare(ax: plt.Axes) -> None:
+def _bare(ax: plt.Axes) -> None:
     ax.tick_params(labelsize=8.8, colors=MUTED)
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
@@ -38,7 +38,7 @@ def bare(ax: plt.Axes) -> None:
         ax.spines[side].set_color(GREY)
 
 
-LABELS = {
+_LABELS = {
     "breadth": "Breadth\n(industries above 200-day average)",
     "adv10": "Advancing industries\n(10-day average)",
     "vix": "VIX",
@@ -56,7 +56,7 @@ def main() -> None:
     for _, key, _ in INDICATORS:
         ok = np.isfinite(p[key]) & np.isfinite(p["controls"]).all(axis=1) & (p["dates"] >= 19900101)
         c = p["controls"][ok]
-        rows.append((LABELS[key], ols(p[key][ok], c[:, :4])[2], ols(p[key][ok], c)[2]))
+        rows.append((_LABELS[key], ols(p[key][ok], c[:, :4])[2], ols(p[key][ok], c)[2]))
     rows.sort(key=lambda r: r[2])
     y = np.arange(len(rows))
     fig, ax = plt.subplots(figsize=(8.4, 5.0))
@@ -71,8 +71,8 @@ def main() -> None:
     ax.set_xticks([0, 0.25, 0.5, 0.75, 1], ["0%", "25%", "50%", "75%", "100%"])
     ax.set_xlabel("share of the indicator's daily variance", fontsize=9.5, color=MUTED)
     ax.legend(loc="lower center", bbox_to_anchor=(0.4, 1.0), ncol=3, frameon=False, fontsize=9.2)
-    bare(ax)
-    save(fig)
+    _bare(ax)
+    _save(fig)
 
 
 main()

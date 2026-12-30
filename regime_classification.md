@@ -3525,7 +3525,7 @@ publisher.
   Learning.*](https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086)
   Wiley. — Triple-barrier labels, meta-labels, sample uniqueness, and purged and
   embargoed cross-validation.
-- López de Prado, M. (2020). [*Machine Learning for Asset
+- López de Prado, M. (2020). [📖](book-summaries/machine_learning_for_asset_managers.html "Book abstract"){.book-summary} [*Machine Learning for Asset
   Managers.*](https://www.cambridge.org/core/books/machine-learning-for-asset-managers/6D9211305EA2E425D33A9F38D0AE3545)
   Cambridge Elements in Quantitative Finance. — Trend-scanning labels (chapter 5).
 - Glattfelder, J. B., Dupuis, A. & Olsen, R. B. (2011). ["Patterns in
